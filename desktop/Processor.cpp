@@ -10,7 +10,8 @@ class Processor final : public juce::AudioProcessor {
   add("output","Output",-24,6,0,"dB"); add("fatness","Fatness",0,100,0,"%");
   add("color","Color",0,100,50,"%"); add("gain","Gain",-24,24,0,"dB");
   add("mix","Mix",0,100,100,"%");
-  l.add(std::make_unique<juce::AudioParameterBool>(juce::ParameterID{"auto_gain",1},"Auto Gain",false)); return l;
+  l.add(std::make_unique<juce::AudioParameterBool>(juce::ParameterID{"auto_gain",1},"Auto Gain",false));
+  l.add(std::make_unique<juce::AudioParameterChoice>(juce::ParameterID{"oversampling",1},"Oversampling",juce::StringArray{"1x","2x","4x"},2)); return l;
  }
  State state{*this,nullptr,"FATSTACK",layout()};
  FatstackDSP dsp;
@@ -36,7 +37,7 @@ public:
   if(b.getNumChannels()!=2){b.clear();return;}
   const float* in[]={b.getReadPointer(0),b.getReadPointer(1)};
   float* out[]={b.getWritePointer(0),b.getWritePointer(1)};
-  dsp.process(in,out,2,2,b.getNumSamples(),v("fatness"),v("color"),v("gain"),v("output"),v("mix"),v("auto_gain")>=.5f);
+  dsp.process(in,out,2,2,b.getNumSamples(),v("fatness"),v("color"),v("gain"),v("output"),v("mix"),v("auto_gain")>=.5f,int(v("oversampling")));
  }
  bool hasEditor() const override{return true;}
  juce::AudioProcessorEditor* createEditor() override{return new juce::GenericAudioProcessorEditor(*this);}
