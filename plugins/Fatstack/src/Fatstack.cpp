@@ -23,6 +23,15 @@ constexpr double detectorNormalization = limiterUnityGain * limiterUnityGain;
 constexpr double kneeStart = .9 * ceiling, kneeSpan = .1 * ceiling;
 constexpr int tableSize = 4096;
 
+// Measured audio boundaries use float graph samples. Saturate only at
+// these boundaries for finite values outside float range. A double product
+// of two float operands is exact, so its final cast gives the same normal
+// rounding as one float multiply without overflowing first at extreme input.
+float measuredAudioFloat(double value) {
+    const double maximum = std::numeric_limits<float>::max();
+    return static_cast<float>(std::clamp(value, -maximum, maximum));
+}
+
 struct Tables {
     std::array<double, tableSize + 1> tanhValues{}, powerValues{}, exp2Values{};
     std::array<double, 512> exponentValues{};
@@ -108,6 +117,15 @@ struct Biquad {
         x2 = x1; x1 = x; y2 = y1; y1 = y;
         return y;
     }
+    // Preserve the exact identity subspace without generating a numerical tail.
+    // Unequal audio state may contain a real tail and uses the original kernel.
+    double processUnityAware(double x) {
+        if(c.b0==1. && c.b1==c.a1 && c.b2==c.a2 && x1==y1 && x2==y2) {
+            x2=y2=x1;x1=y1=x;
+            return x;
+        }
+        return process(x);
+    }
 };
 Coefficients highpass(double rate, double frequency, double q) {
     const double w = 2 * pi * std::min(frequency, rate * .499999) / rate;
@@ -165,8 +183,8 @@ class Fatstack : public mpc::Plugin {
 public:
     static mpc::PluginInfo makeInfo() {
         mpc::PluginInfo info;
-        info.name = "FATSTACK"; info.vendor = "Corey Nolet";
-        info.uniqueId = MPC_FOURCC('C', 'n', 'F', 's'); info.version = 207;
+        info.name = "Fatstack"; info.vendor = "FreqHeads";
+        info.uniqueId = MPC_FOURCC('C', 'n', 'F', 's'); info.version = 208;
         info.isInstrument = false; info.numInputs = 2; info.numOutputs = 2;
         return info;
     }
@@ -355,7 +373,9 @@ public:
                     filters[ch][stage].c=stage<2?p[n].hp[stage]:p[n].eq;
                     b[ch][n]=!awake?a[ch][n]:(stage<2 && identifiedHpPair)
                         ?filters[ch][stage].processMeasured(static_cast<float>(a[ch][n]))
-                        :filters[ch][stage].process(a[ch][n]);
+                        :(stage==2 && identifiedHpPair)
+                            ?filters[ch][stage].processUnityAware(a[ch][n])
+                            :filters[ch][stage].process(a[ch][n]);
                 }
                 idleGates[stage].end(a[0],a[1],b[0],b[1],count,sampleRate);
                 for(int ch=0;ch<2;++ch)std::copy(b[ch],b[ch]+count,a[ch]);
@@ -375,14 +395,28 @@ public:
                 const double ratio=envelope/(p[n].threshold*detectorNormalization);
                 const double reduction=activated && ratio>1
                     ?fatstackMath::pow(static_cast<float>(std::min(ratio,double(std::numeric_limits<float>::max()))),-.9f):1;
-                for(int ch=0;ch<2;++ch)
-                    b[ch][n]=compAwake?a[ch][n]*linear*reduction*p[n].fatGain/limiterUnityGain:a[ch][n];
+                for(int ch=0;ch<2;++ch) {
+                    if(compAwake && identifiedHpPair) {
+                        const float input=measuredAudioFloat(a[ch][n]);
+                        const float reduced=measuredAudioFloat(double(input)*static_cast<float>(reduction));
+                        b[ch][n]=measuredAudioFloat(double(reduced)*static_cast<float>(p[n].rawMakeup));
+                    } else {
+                        b[ch][n]=compAwake?a[ch][n]*linear*reduction*p[n].fatGain/limiterUnityGain:a[ch][n];
+                    }
+                }
             }
             idleGates[4].end(a[0],a[1],b[0],b[1],count,sampleRate);
             for(int ch=0;ch<2;++ch)std::copy(b[ch],b[ch]+count,a[ch]);
             const bool limitAwake=idleGates[5].begin(a[0],a[1],count);
-            for(int ch=0;ch<2;++ch)for(int n=0;n<count;++n)
-                b[ch][n]=limitAwake?tables.limit(a[ch][n]*limiterUnityGain,p[n].knee):a[ch][n];
+            for(int ch=0;ch<2;++ch)for(int n=0;n<count;++n) {
+                if(limitAwake && identifiedHpPair) {
+                    const float input=measuredAudioFloat(a[ch][n]);
+                    const float driven=measuredAudioFloat(double(input)*static_cast<float>(limiterInputGain));
+                    b[ch][n]=static_cast<float>(tables.limit(double(driven)*ceiling,p[n].knee));
+                } else {
+                    b[ch][n]=limitAwake?tables.limit(a[ch][n]*limiterUnityGain,p[n].knee):a[ch][n];
+                }
+            }
             idleGates[5].end(a[0],a[1],b[0],b[1],count,sampleRate);
             for(int ch=0;ch<std::min(context.numOutputs,2);++ch)for(int n=0;n<count;++n)
                 context.outputs[ch][offset+n]=static_cast<float>(b[ch][n]*p[n].outGain);

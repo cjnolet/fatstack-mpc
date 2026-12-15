@@ -1,0 +1,38 @@
+{
+  "status": "ALL_SDK_TARGETS_AND_19_HOST_CHECKS_PASS",
+  "source_sha256": "3f53c1836f6db809ad06b54a6d879a044a6ec0235cca815382773bee091ae3e1",
+  "sdk_build": {
+    "tool_chunk_id": "47ba41",
+    "exit_code": 0,
+    "targets": [
+      "native",
+      "arm32",
+      "arm64"
+    ],
+    "validator_errors": 0,
+    "validator_warnings": 0,
+    "compiler_warnings": "Two existing unused kneeStart/kneeSpan constants per target; retained."
+  },
+  "host_sim": {
+    "tool_chunk_id": "1ff6f9",
+    "passed": 19,
+    "warnings": 0,
+    "failures": 0,
+    "seconds": 3,
+    "rate": 44100,
+    "block": 128,
+    "additional_blocks": [
+      32,
+      512
+    ],
+    "state_roundtrip": true,
+    "invalid_chunk_tolerated": true,
+    "same_history_alias": "Verified independently in unity safety study; simulator compares different histories."
+  },
+  "artifact_sha256": {
+    "project/plugins/Fatstack/build/FreqHeads - VST - Fatstack/VST/fatstack-arm32.so": "6b3e910c2a12cd5da7af3b29ca8c9e7c4aa616a8b2405b7569e7b017caaaec09",
+    "project/plugins/Fatstack/build/FreqHeads - VST - Fatstack/VST/fatstack-arm64.so": "6cb748c77d8e330784ac923e77ff1f58a46a35e2d434575384497a2b9e48cde4",
+    "project/plugins/Fatstack/build/native/fatstack.dylib": "ae1ca3f8c671d4b8e8fe9048512db20198cbc2ee4c4298ace3eb1a57a139ca40"
+  },
+  "no_install_restart_or_publication": true
+}

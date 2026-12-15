@@ -1,0 +1,30 @@
+{
+  "status": "REQUIREMENTS_FOR_LATER_SEPARATELY_FROZEN_DRIVER_NOT_AN_EXECUTION_STAGE",
+  "phase_order": [
+    "Bind and pin final candidate source/headers/SDK/compiler/signed bundle and old/reference/host artifacts.",
+    "Freeze exact native bridge, driver, metadata expectations and raw scorer before any output.",
+    "Publish/hash all102native predictions before any actual reference.",
+    "Render reference thenoldARM thennewARM thennewIntel,102each; score complete raw audio."
+  ],
+  "metadata": {
+    "normalized_parameters_and_events": "Exact keysets and requested float32 words; eventframes exact.",
+    "actual_parameters": "Public VST3 host/controller cache read-back equals requested normalized float32 words, not predicted core SDK roundtrip.",
+    "peak": "Exact float32word(metadata_peak)==float32word(actual_saved_WAV_peak), including tiny scientific values. No double-relative precision assumption.",
+    "rms": "Independently recompute from savedWAV and allow only documented host serial-sum/JSON precision; unchanged raw scoring.",
+    "artifact_identity": "Final name/vendor/public versus rawversions must be bound to exact final artifact metadata, not assumed from filenames; parent validates stable IDs."
+  },
+  "native": {
+    "parameter_order": [
+      "Output",
+      "Fatness",
+      "Color",
+      "Gain"
+    ],
+    "mapping": "Explicit floatFMA(max-min,requested_normalized,min), then unchanged SDK dsp.set plain/normalized roundtrip; public cache read-back is a separate coordinate.",
+    "ABI": "Bind render_schedule restype=c_int; require0 on everycall and finite NaN-prefilled stereo output.",
+    "scheduling": "Hostrelative blocks restart after every exact automation boundary; sync allparameters eachcall; prepare/reset sequence mirrors host.",
+    "freeze": "Compile/pin predictor before nativeaudio; pin compiler/SDK/source/flags; exactactualARM/native gate decides any contraction differences."
+  },
+  "scoring": "Float64 difference/RMS of all original float32samples, rawbytes/uint32 exactness. No alignment/scaling/fit/trim. Primary maingates exclude silence and reusedodd.",
+  "not_implemented_or_executed_yet": true
+}

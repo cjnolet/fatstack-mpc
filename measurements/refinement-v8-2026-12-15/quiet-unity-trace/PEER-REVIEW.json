@@ -1,0 +1,9 @@
+{
+  "reviewer": "/root/exact_startup/trace_review",
+  "read_only_no_renders": true,
+  "frozen_hashes_checked": {"trace": 26, "projection": 4},
+  "source_review": "Frozen own model matches original; trace.patch exactly describes the traced delta. Only copies and a diagnostic cast were added. Bridge/SDK/helper copies match declared transformations.",
+  "saved_array_review": "Independently decoded WAV/NPY/raw artifacts with Python stdlib. All 508858 float32 words / 2035432 sample bytes match new ARM, native208 and new Intel. All 1190 trace values are finite; all34 rows and derived words/differences/final-output values match RESULTS.json.",
+  "arithmetic_review": "Only frame155194L in the traced window changes HP2 word to Color cast, b02e5262 to b02e5263, residue -5.591663113502583e-17. Independently recomputed scalar projections: actual input gives b0439478; HP2 gives reference b0439477.",
+  "limits": "Audio payload equality, not complete WAV-file equality. No independent rebuild/rerender or freeze-chronology verification. One observed sample with dynamics held fixed identifies neither proprietary topology nor a general correction."
+}

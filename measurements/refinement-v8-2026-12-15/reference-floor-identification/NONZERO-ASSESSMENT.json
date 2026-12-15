@@ -1,0 +1,120 @@
+{
+  "frozen_before_sha256": "f14b05f7b12fb4adbb4a1f7cc91a4d46f0765f3593b0f3fc14c7c724fefcdeb6",
+  "scope": "Read-only arithmetic on complete saved quiet input/output arrays; no DSP, native/model/plugin execution or new audio files.",
+  "rows": [
+    {
+      "rate": 44100,
+      "samples": 233788,
+      "baseline": {
+        "different_words": 0,
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "raw_sha256": "b460203a06ab96ea3fdc72ef67df98ece80afc1c1f4c42a45086fccfe3c6d7bb"
+      },
+      "H0_post_rounded_float_addition": {
+        "different_words": 2,
+        "max_abs_error": 1.0028870095490916e-18,
+        "rmse": 2.9283453397363894e-21,
+        "raw_sha256": "4686b5ed6721e7f8f453ecd6a2bc0e6281251ef3805d9a2f7753ba79c7cf5d23",
+        "breaks_previously_exact_words": 2,
+        "repairs_previously_different_words": 0,
+        "predicted_changed_vs_baseline_words": 2
+      },
+      "H1_same_final_product_FMA_necessary_sign_bound": {
+        "violating_words": 0,
+        "violations": []
+      },
+      "H2_float_input_addition": {
+        "changed_input_words": 0,
+        "minimum_input_rounding_half_spacing": 3.552713678800501e-15,
+        "entire_silence_amplitude_cell_below_all_input_half_spacings": true,
+        "no_DSP_rerender": true
+      },
+      "H3_silence_idle_only": {
+        "minimum_joint_input_magnitude": 6.287526048254222e-05,
+        "all_joint_input_frames_exceed_known_idle_threshold": true,
+        "unexplained_baseline_different_words": 0
+      }
+    },
+    {
+      "rate": 48000,
+      "samples": 254458,
+      "baseline": {
+        "different_words": 0,
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "raw_sha256": "98f7f3239fec5118cedb727770c9c066859fce079473e63c062097f95a8462ec"
+      },
+      "H0_post_rounded_float_addition": {
+        "different_words": 0,
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "raw_sha256": "98f7f3239fec5118cedb727770c9c066859fce079473e63c062097f95a8462ec",
+        "breaks_previously_exact_words": 0,
+        "repairs_previously_different_words": 0,
+        "predicted_changed_vs_baseline_words": 0
+      },
+      "H1_same_final_product_FMA_necessary_sign_bound": {
+        "violating_words": 0,
+        "violations": []
+      },
+      "H2_float_input_addition": {
+        "changed_input_words": 0,
+        "minimum_input_rounding_half_spacing": 1.7763568394002505e-15,
+        "entire_silence_amplitude_cell_below_all_input_half_spacings": true,
+        "no_DSP_rerender": true
+      },
+      "H3_silence_idle_only": {
+        "minimum_joint_input_magnitude": 6.123899220256135e-05,
+        "all_joint_input_frames_exceed_known_idle_threshold": true,
+        "unexplained_baseline_different_words": 0
+      }
+    },
+    {
+      "rate": 96000,
+      "samples": 508858,
+      "baseline": {
+        "different_words": 1,
+        "max_abs_error": 5.551115123125783e-17,
+        "rmse": 7.781833435625239e-20,
+        "raw_sha256": "a4b02916e7fffec6a2a9b7663dfe6c71dfe20cf02c05974d646aebba89f42cb7"
+      },
+      "H0_post_rounded_float_addition": {
+        "different_words": 1,
+        "max_abs_error": 5.551115123125783e-17,
+        "rmse": 7.781833435625239e-20,
+        "raw_sha256": "a4b02916e7fffec6a2a9b7663dfe6c71dfe20cf02c05974d646aebba89f42cb7",
+        "breaks_previously_exact_words": 0,
+        "repairs_previously_different_words": 0,
+        "predicted_changed_vs_baseline_words": 0
+      },
+      "H1_same_final_product_FMA_necessary_sign_bound": {
+        "violating_words": 1,
+        "violations": [
+          {
+            "frame": 155194,
+            "channel": 0,
+            "zero_based_call": 1212,
+            "predicted_bias_sign": -1,
+            "reference_word": "0xb0439477",
+            "baseline_word": "0xb0439478",
+            "reference_minus_baseline": 5.551115123125783e-17
+          }
+        ]
+      },
+      "H2_float_input_addition": {
+        "changed_input_words": 0,
+        "minimum_input_rounding_half_spacing": 8.881784197001252e-16,
+        "entire_silence_amplitude_cell_below_all_input_half_spacings": true,
+        "no_DSP_rerender": true
+      },
+      "H3_silence_idle_only": {
+        "minimum_joint_input_magnitude": 6.375652446877211e-05,
+        "all_joint_input_frames_exceed_known_idle_threshold": true,
+        "unexplained_baseline_different_words": 1
+      }
+    }
+  ],
+  "no_source_candidate_correction_or_fit": true,
+  "interpretation": "H0 tests one direct observed-float representative. H1 is a necessary monotonic constraint valid throughout the silence rounding cell under its same-product/phase assumption. H2 whole-cell input invariance is proved only when its spacing bound holds. H3 is limited to an input-inactive emission path and does not identify downstream stage wake/bypass states. None establishes an injection stage or causal explanation; untested double/internal bias and unity-IIR roundoff remain competitors."
+}

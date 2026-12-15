@@ -1,0 +1,1733 @@
+{
+  "status": "IDENTIFIED_USING_LITERAL_SILENCE_ONLY_BEFORE_NEW_NONZERO_ASSESSMENT",
+  "recordings": 24,
+  "reference_words": 7976832,
+  "own_native_words": 31907328,
+  "amplitude": {
+    "observed_float32_word": "0x219392ef",
+    "observed_value": 1.000000045813705e-18,
+    "observed_exact": {
+      "numerator": 9671407,
+      "denominator": 9671406556917033397649408
+    },
+    "positive_rounding_cell": {
+      "lower": {
+        "numerator": 19342813,
+        "denominator": 19342813113834066795298816
+      },
+      "upper": {
+        "numerator": 19342815,
+        "denominator": 19342813113834066795298816
+      },
+      "both_endpoints_open_RNE": true,
+      "reason": "Observed word has odd significand; ties round to adjacent even words."
+    },
+    "identifiability": "Silence identifies the rounded float word and this interval, not a unique unrounded internal bias or injection stage."
+  },
+  "exact_rule": "L[n]=R[n]=A*(-1)^(j(n)+1), where j is the zero-based actual host process call; j=0 negative.",
+  "schedule": "Each call ends at min(start+128,next automation frame,N), exactly as the frozen host. All calls including event splits and final short call share one sign and every call boundary flips.",
+  "static_rule": "A*(-1)^(floor(n/128)+1)",
+  "controls": "Seven static settings/rate have identical complete raw audio; combined events alter only host-call phase, and call rule remains exact. No observed amplitude effect of Fatness/Color/Gain or rate.",
+  "channel_relation": "Identical same sign in both channels, never opposite.",
+  "chunk_relation": "No extra per-sample or 64-frame subchunk sign flips.",
+  "rate_relation": "Static common frame prefixes are byte-identical across rates; wall-clock sign period therefore scales with rate.",
+  "own_zero": "Every corresponding oldARM/newARM/newIntel/native208 sample is literal positive zero.",
+  "scope": "Only nominal block128 with measured event-split call lengths on literal numerical zero; no proof for unrelated blocks, active signals, injection site or causal mechanism.",
+  "prior_knowledge": "The closed cohort already exposed a one-word96k quiet discrepancy. This is a post-primary mechanism investigation, not blind validation; amplitude/sign/phase here use silence only.",
+  "rows": [
+    {
+      "rate": 44100,
+      "case": "F0_C0_G0",
+      "frames": 116894,
+      "channel_words": 233788,
+      "reference_sha256": "f6374bf02fa4eadefc41991ebb6fce79f44592032119b5587cdf05242503730b",
+      "raw_audio_sha256": "64e06d0aeb2e052b8204dbfd826f65e24877e2afa31fce3d6396bd19b6f7283e",
+      "public_parameters": {
+        "0": 0.0,
+        "1": 0.0,
+        "2": 0.5
+      },
+      "events": [],
+      "L_equals_R_all_words": true,
+      "call_model_all_words_exact": true,
+      "call_count": 914,
+      "transition_count": 913,
+      "first_transition_frames": [
+        128,
+        256,
+        384,
+        512,
+        640,
+        768,
+        896,
+        1024,
+        1152,
+        1280,
+        1408,
+        1536
+      ],
+      "last_transition_frames": [
+        116480,
+        116608,
+        116736,
+        116864
+      ],
+      "last_call_length": 30,
+      "countermodels_mismatched_left_words": {
+        "fixed_negative": 58398,
+        "per_sample_flip": 58447,
+        "absolute64_frame_flip": 58462,
+        "absolute128_frame_flip": 0
+      },
+      "own": {
+        "old-arm64": {
+          "sha256": "d6c60397562d260c2d62f51e2b119f3cde85804ff27f4b6150adea36f0f9c41a",
+          "positive_zero_words": 233788
+        },
+        "new-arm64": {
+          "sha256": "d6c60397562d260c2d62f51e2b119f3cde85804ff27f4b6150adea36f0f9c41a",
+          "positive_zero_words": 233788
+        },
+        "new-x86_64": {
+          "sha256": "d6c60397562d260c2d62f51e2b119f3cde85804ff27f4b6150adea36f0f9c41a",
+          "positive_zero_words": 233788
+        },
+        "native208": {
+          "sha256": "c03d28adfa3725a2c49cfb06d03a782b9436c26806d2a28f9f3b814c0df52748",
+          "positive_zero_words": 233788
+        }
+      }
+    },
+    {
+      "rate": 44100,
+      "case": "F0_C0_Gn1137",
+      "frames": 116894,
+      "channel_words": 233788,
+      "reference_sha256": "f6374bf02fa4eadefc41991ebb6fce79f44592032119b5587cdf05242503730b",
+      "raw_audio_sha256": "64e06d0aeb2e052b8204dbfd826f65e24877e2afa31fce3d6396bd19b6f7283e",
+      "public_parameters": {
+        "0": 0.0,
+        "1": 0.0,
+        "2": 0.3420833349227905
+      },
+      "events": [],
+      "L_equals_R_all_words": true,
+      "call_model_all_words_exact": true,
+      "call_count": 914,
+      "transition_count": 913,
+      "first_transition_frames": [
+        128,
+        256,
+        384,
+        512,
+        640,
+        768,
+        896,
+        1024,
+        1152,
+        1280,
+        1408,
+        1536
+      ],
+      "last_transition_frames": [
+        116480,
+        116608,
+        116736,
+        116864
+      ],
+      "last_call_length": 30,
+      "countermodels_mismatched_left_words": {
+        "fixed_negative": 58398,
+        "per_sample_flip": 58447,
+        "absolute64_frame_flip": 58462,
+        "absolute128_frame_flip": 0
+      },
+      "own": {
+        "old-arm64": {
+          "sha256": "d6c60397562d260c2d62f51e2b119f3cde85804ff27f4b6150adea36f0f9c41a",
+          "positive_zero_words": 233788
+        },
+        "new-arm64": {
+          "sha256": "d6c60397562d260c2d62f51e2b119f3cde85804ff27f4b6150adea36f0f9c41a",
+          "positive_zero_words": 233788
+        },
+        "new-x86_64": {
+          "sha256": "d6c60397562d260c2d62f51e2b119f3cde85804ff27f4b6150adea36f0f9c41a",
+          "positive_zero_words": 233788
+        },
+        "native208": {
+          "sha256": "c03d28adfa3725a2c49cfb06d03a782b9436c26806d2a28f9f3b814c0df52748",
+          "positive_zero_words": 233788
+        }
+      }
+    },
+    {
+      "rate": 44100,
+      "case": "F0_C0_Gp583",
+      "frames": 116894,
+      "channel_words": 233788,
+      "reference_sha256": "f6374bf02fa4eadefc41991ebb6fce79f44592032119b5587cdf05242503730b",
+      "raw_audio_sha256": "64e06d0aeb2e052b8204dbfd826f65e24877e2afa31fce3d6396bd19b6f7283e",
+      "public_parameters": {
+        "0": 0.0,
+        "1": 0.0,
+        "2": 0.5809721946716309
+      },
+      "events": [],
+      "L_equals_R_all_words": true,
+      "call_model_all_words_exact": true,
+      "call_count": 914,
+      "transition_count": 913,
+      "first_transition_frames": [
+        128,
+        256,
+        384,
+        512,
+        640,
+        768,
+        896,
+        1024,
+        1152,
+        1280,
+        1408,
+        1536
+      ],
+      "last_transition_frames": [
+        116480,
+        116608,
+        116736,
+        116864
+      ],
+      "last_call_length": 30,
+      "countermodels_mismatched_left_words": {
+        "fixed_negative": 58398,
+        "per_sample_flip": 58447,
+        "absolute64_frame_flip": 58462,
+        "absolute128_frame_flip": 0
+      },
+      "own": {
+        "old-arm64": {
+          "sha256": "d6c60397562d260c2d62f51e2b119f3cde85804ff27f4b6150adea36f0f9c41a",
+          "positive_zero_words": 233788
+        },
+        "new-arm64": {
+          "sha256": "d6c60397562d260c2d62f51e2b119f3cde85804ff27f4b6150adea36f0f9c41a",
+          "positive_zero_words": 233788
+        },
+        "new-x86_64": {
+          "sha256": "d6c60397562d260c2d62f51e2b119f3cde85804ff27f4b6150adea36f0f9c41a",
+          "positive_zero_words": 233788
+        },
+        "native208": {
+          "sha256": "c03d28adfa3725a2c49cfb06d03a782b9436c26806d2a28f9f3b814c0df52748",
+          "positive_zero_words": 233788
+        }
+      }
+    },
+    {
+      "rate": 44100,
+      "case": "F317_C0_Gn279",
+      "frames": 116894,
+      "channel_words": 233788,
+      "reference_sha256": "f6374bf02fa4eadefc41991ebb6fce79f44592032119b5587cdf05242503730b",
+      "raw_audio_sha256": "64e06d0aeb2e052b8204dbfd826f65e24877e2afa31fce3d6396bd19b6f7283e",
+      "public_parameters": {
+        "0": 0.317,
+        "1": 0.0,
+        "2": 0.4612500071525574
+      },
+      "events": [],
+      "L_equals_R_all_words": true,
+      "call_model_all_words_exact": true,
+      "call_count": 914,
+      "transition_count": 913,
+      "first_transition_frames": [
+        128,
+        256,
+        384,
+        512,
+        640,
+        768,
+        896,
+        1024,
+        1152,
+        1280,
+        1408,
+        1536
+      ],
+      "last_transition_frames": [
+        116480,
+        116608,
+        116736,
+        116864
+      ],
+      "last_call_length": 30,
+      "countermodels_mismatched_left_words": {
+        "fixed_negative": 58398,
+        "per_sample_flip": 58447,
+        "absolute64_frame_flip": 58462,
+        "absolute128_frame_flip": 0
+      },
+      "own": {
+        "old-arm64": {
+          "sha256": "d6c60397562d260c2d62f51e2b119f3cde85804ff27f4b6150adea36f0f9c41a",
+          "positive_zero_words": 233788
+        },
+        "new-arm64": {
+          "sha256": "d6c60397562d260c2d62f51e2b119f3cde85804ff27f4b6150adea36f0f9c41a",
+          "positive_zero_words": 233788
+        },
+        "new-x86_64": {
+          "sha256": "d6c60397562d260c2d62f51e2b119f3cde85804ff27f4b6150adea36f0f9c41a",
+          "positive_zero_words": 233788
+        },
+        "native208": {
+          "sha256": "c03d28adfa3725a2c49cfb06d03a782b9436c26806d2a28f9f3b814c0df52748",
+          "positive_zero_words": 233788
+        }
+      }
+    },
+    {
+      "rate": 44100,
+      "case": "F863_C0_Gp237",
+      "frames": 116894,
+      "channel_words": 233788,
+      "reference_sha256": "f6374bf02fa4eadefc41991ebb6fce79f44592032119b5587cdf05242503730b",
+      "raw_audio_sha256": "64e06d0aeb2e052b8204dbfd826f65e24877e2afa31fce3d6396bd19b6f7283e",
+      "public_parameters": {
+        "0": 0.863,
+        "1": 0.0,
+        "2": 0.5329166650772095
+      },
+      "events": [],
+      "L_equals_R_all_words": true,
+      "call_model_all_words_exact": true,
+      "call_count": 914,
+      "transition_count": 913,
+      "first_transition_frames": [
+        128,
+        256,
+        384,
+        512,
+        640,
+        768,
+        896,
+        1024,
+        1152,
+        1280,
+        1408,
+        1536
+      ],
+      "last_transition_frames": [
+        116480,
+        116608,
+        116736,
+        116864
+      ],
+      "last_call_length": 30,
+      "countermodels_mismatched_left_words": {
+        "fixed_negative": 58398,
+        "per_sample_flip": 58447,
+        "absolute64_frame_flip": 58462,
+        "absolute128_frame_flip": 0
+      },
+      "own": {
+        "old-arm64": {
+          "sha256": "d6c60397562d260c2d62f51e2b119f3cde85804ff27f4b6150adea36f0f9c41a",
+          "positive_zero_words": 233788
+        },
+        "new-arm64": {
+          "sha256": "d6c60397562d260c2d62f51e2b119f3cde85804ff27f4b6150adea36f0f9c41a",
+          "positive_zero_words": 233788
+        },
+        "new-x86_64": {
+          "sha256": "d6c60397562d260c2d62f51e2b119f3cde85804ff27f4b6150adea36f0f9c41a",
+          "positive_zero_words": 233788
+        },
+        "native208": {
+          "sha256": "c03d28adfa3725a2c49cfb06d03a782b9436c26806d2a28f9f3b814c0df52748",
+          "positive_zero_words": 233788
+        }
+      }
+    },
+    {
+      "rate": 44100,
+      "case": "F271_C083_Gn419",
+      "frames": 116894,
+      "channel_words": 233788,
+      "reference_sha256": "f6374bf02fa4eadefc41991ebb6fce79f44592032119b5587cdf05242503730b",
+      "raw_audio_sha256": "64e06d0aeb2e052b8204dbfd826f65e24877e2afa31fce3d6396bd19b6f7283e",
+      "public_parameters": {
+        "0": 0.271,
+        "1": 0.083,
+        "2": 0.44180554151535034
+      },
+      "events": [],
+      "L_equals_R_all_words": true,
+      "call_model_all_words_exact": true,
+      "call_count": 914,
+      "transition_count": 913,
+      "first_transition_frames": [
+        128,
+        256,
+        384,
+        512,
+        640,
+        768,
+        896,
+        1024,
+        1152,
+        1280,
+        1408,
+        1536
+      ],
+      "last_transition_frames": [
+        116480,
+        116608,
+        116736,
+        116864
+      ],
+      "last_call_length": 30,
+      "countermodels_mismatched_left_words": {
+        "fixed_negative": 58398,
+        "per_sample_flip": 58447,
+        "absolute64_frame_flip": 58462,
+        "absolute128_frame_flip": 0
+      },
+      "own": {
+        "old-arm64": {
+          "sha256": "d6c60397562d260c2d62f51e2b119f3cde85804ff27f4b6150adea36f0f9c41a",
+          "positive_zero_words": 233788
+        },
+        "new-arm64": {
+          "sha256": "d6c60397562d260c2d62f51e2b119f3cde85804ff27f4b6150adea36f0f9c41a",
+          "positive_zero_words": 233788
+        },
+        "new-x86_64": {
+          "sha256": "d6c60397562d260c2d62f51e2b119f3cde85804ff27f4b6150adea36f0f9c41a",
+          "positive_zero_words": 233788
+        },
+        "native208": {
+          "sha256": "c03d28adfa3725a2c49cfb06d03a782b9436c26806d2a28f9f3b814c0df52748",
+          "positive_zero_words": 233788
+        }
+      }
+    },
+    {
+      "rate": 44100,
+      "case": "F613_C59_Gp171",
+      "frames": 116894,
+      "channel_words": 233788,
+      "reference_sha256": "f6374bf02fa4eadefc41991ebb6fce79f44592032119b5587cdf05242503730b",
+      "raw_audio_sha256": "64e06d0aeb2e052b8204dbfd826f65e24877e2afa31fce3d6396bd19b6f7283e",
+      "public_parameters": {
+        "0": 0.613,
+        "1": 0.59,
+        "2": 0.5237499475479126
+      },
+      "events": [],
+      "L_equals_R_all_words": true,
+      "call_model_all_words_exact": true,
+      "call_count": 914,
+      "transition_count": 913,
+      "first_transition_frames": [
+        128,
+        256,
+        384,
+        512,
+        640,
+        768,
+        896,
+        1024,
+        1152,
+        1280,
+        1408,
+        1536
+      ],
+      "last_transition_frames": [
+        116480,
+        116608,
+        116736,
+        116864
+      ],
+      "last_call_length": 30,
+      "countermodels_mismatched_left_words": {
+        "fixed_negative": 58398,
+        "per_sample_flip": 58447,
+        "absolute64_frame_flip": 58462,
+        "absolute128_frame_flip": 0
+      },
+      "own": {
+        "old-arm64": {
+          "sha256": "d6c60397562d260c2d62f51e2b119f3cde85804ff27f4b6150adea36f0f9c41a",
+          "positive_zero_words": 233788
+        },
+        "new-arm64": {
+          "sha256": "d6c60397562d260c2d62f51e2b119f3cde85804ff27f4b6150adea36f0f9c41a",
+          "positive_zero_words": 233788
+        },
+        "new-x86_64": {
+          "sha256": "d6c60397562d260c2d62f51e2b119f3cde85804ff27f4b6150adea36f0f9c41a",
+          "positive_zero_words": 233788
+        },
+        "native208": {
+          "sha256": "c03d28adfa3725a2c49cfb06d03a782b9436c26806d2a28f9f3b814c0df52748",
+          "positive_zero_words": 233788
+        }
+      }
+    },
+    {
+      "rate": 44100,
+      "case": "combined_events",
+      "frames": 116894,
+      "channel_words": 233788,
+      "reference_sha256": "a540667a0c192861762aa78903778f89d8b565e7a7dfb8e34675c4be2b6dfc23",
+      "raw_audio_sha256": "60e92b073d4e872a96cf5d2f18ee31cef9c50bf26462b142915cd6398a6b84a5",
+      "public_parameters": {
+        "0": 0.283,
+        "1": 0.43,
+        "2": 0.4734721779823303
+      },
+      "events": [
+        1,
+        31,
+        63,
+        64,
+        65,
+        21137,
+        74416,
+        76448,
+        99124
+      ],
+      "L_equals_R_all_words": true,
+      "call_model_all_words_exact": true,
+      "call_count": 920,
+      "transition_count": 919,
+      "first_transition_frames": [
+        1,
+        31,
+        63,
+        64,
+        65,
+        193,
+        321,
+        449,
+        577,
+        705,
+        833,
+        961
+      ],
+      "last_transition_frames": [
+        116404,
+        116532,
+        116660,
+        116788
+      ],
+      "last_call_length": 106,
+      "countermodels_mismatched_left_words": {
+        "fixed_negative": 58585,
+        "per_sample_flip": 58446,
+        "absolute64_frame_flip": 58395,
+        "absolute128_frame_flip": 73613
+      },
+      "own": {
+        "old-arm64": {
+          "sha256": "d6c60397562d260c2d62f51e2b119f3cde85804ff27f4b6150adea36f0f9c41a",
+          "positive_zero_words": 233788
+        },
+        "new-arm64": {
+          "sha256": "d6c60397562d260c2d62f51e2b119f3cde85804ff27f4b6150adea36f0f9c41a",
+          "positive_zero_words": 233788
+        },
+        "new-x86_64": {
+          "sha256": "d6c60397562d260c2d62f51e2b119f3cde85804ff27f4b6150adea36f0f9c41a",
+          "positive_zero_words": 233788
+        },
+        "native208": {
+          "sha256": "c03d28adfa3725a2c49cfb06d03a782b9436c26806d2a28f9f3b814c0df52748",
+          "positive_zero_words": 233788
+        }
+      }
+    },
+    {
+      "rate": 48000,
+      "case": "F0_C0_G0",
+      "frames": 127229,
+      "channel_words": 254458,
+      "reference_sha256": "0e34bc67a16a51f6637968d472003e1d13ccb695266530c77531db34a794ed0e",
+      "raw_audio_sha256": "869aa620f049385a999b86c277fcb013d41a668c7fcd1325cc0f915c90458c16",
+      "public_parameters": {
+        "0": 0.0,
+        "1": 0.0,
+        "2": 0.5
+      },
+      "events": [],
+      "L_equals_R_all_words": true,
+      "call_model_all_words_exact": true,
+      "call_count": 994,
+      "transition_count": 993,
+      "first_transition_frames": [
+        128,
+        256,
+        384,
+        512,
+        640,
+        768,
+        896,
+        1024,
+        1152,
+        1280,
+        1408,
+        1536
+      ],
+      "last_transition_frames": [
+        126720,
+        126848,
+        126976,
+        127104
+      ],
+      "last_call_length": 125,
+      "countermodels_mismatched_left_words": {
+        "fixed_negative": 63613,
+        "per_sample_flip": 63615,
+        "absolute64_frame_flip": 63616,
+        "absolute128_frame_flip": 0
+      },
+      "own": {
+        "old-arm64": {
+          "sha256": "97ce5de9867a75011a0f37dcdc4e7f1e82e81c09ede59894eb1183742251605e",
+          "positive_zero_words": 254458
+        },
+        "new-arm64": {
+          "sha256": "97ce5de9867a75011a0f37dcdc4e7f1e82e81c09ede59894eb1183742251605e",
+          "positive_zero_words": 254458
+        },
+        "new-x86_64": {
+          "sha256": "97ce5de9867a75011a0f37dcdc4e7f1e82e81c09ede59894eb1183742251605e",
+          "positive_zero_words": 254458
+        },
+        "native208": {
+          "sha256": "5a4dced7482f255a3fb5051a2b93211f6002245856e3219e0529b1c8b4c06095",
+          "positive_zero_words": 254458
+        }
+      }
+    },
+    {
+      "rate": 48000,
+      "case": "F0_C0_Gn1137",
+      "frames": 127229,
+      "channel_words": 254458,
+      "reference_sha256": "0e34bc67a16a51f6637968d472003e1d13ccb695266530c77531db34a794ed0e",
+      "raw_audio_sha256": "869aa620f049385a999b86c277fcb013d41a668c7fcd1325cc0f915c90458c16",
+      "public_parameters": {
+        "0": 0.0,
+        "1": 0.0,
+        "2": 0.3420833349227905
+      },
+      "events": [],
+      "L_equals_R_all_words": true,
+      "call_model_all_words_exact": true,
+      "call_count": 994,
+      "transition_count": 993,
+      "first_transition_frames": [
+        128,
+        256,
+        384,
+        512,
+        640,
+        768,
+        896,
+        1024,
+        1152,
+        1280,
+        1408,
+        1536
+      ],
+      "last_transition_frames": [
+        126720,
+        126848,
+        126976,
+        127104
+      ],
+      "last_call_length": 125,
+      "countermodels_mismatched_left_words": {
+        "fixed_negative": 63613,
+        "per_sample_flip": 63615,
+        "absolute64_frame_flip": 63616,
+        "absolute128_frame_flip": 0
+      },
+      "own": {
+        "old-arm64": {
+          "sha256": "97ce5de9867a75011a0f37dcdc4e7f1e82e81c09ede59894eb1183742251605e",
+          "positive_zero_words": 254458
+        },
+        "new-arm64": {
+          "sha256": "97ce5de9867a75011a0f37dcdc4e7f1e82e81c09ede59894eb1183742251605e",
+          "positive_zero_words": 254458
+        },
+        "new-x86_64": {
+          "sha256": "97ce5de9867a75011a0f37dcdc4e7f1e82e81c09ede59894eb1183742251605e",
+          "positive_zero_words": 254458
+        },
+        "native208": {
+          "sha256": "5a4dced7482f255a3fb5051a2b93211f6002245856e3219e0529b1c8b4c06095",
+          "positive_zero_words": 254458
+        }
+      }
+    },
+    {
+      "rate": 48000,
+      "case": "F0_C0_Gp583",
+      "frames": 127229,
+      "channel_words": 254458,
+      "reference_sha256": "0e34bc67a16a51f6637968d472003e1d13ccb695266530c77531db34a794ed0e",
+      "raw_audio_sha256": "869aa620f049385a999b86c277fcb013d41a668c7fcd1325cc0f915c90458c16",
+      "public_parameters": {
+        "0": 0.0,
+        "1": 0.0,
+        "2": 0.5809721946716309
+      },
+      "events": [],
+      "L_equals_R_all_words": true,
+      "call_model_all_words_exact": true,
+      "call_count": 994,
+      "transition_count": 993,
+      "first_transition_frames": [
+        128,
+        256,
+        384,
+        512,
+        640,
+        768,
+        896,
+        1024,
+        1152,
+        1280,
+        1408,
+        1536
+      ],
+      "last_transition_frames": [
+        126720,
+        126848,
+        126976,
+        127104
+      ],
+      "last_call_length": 125,
+      "countermodels_mismatched_left_words": {
+        "fixed_negative": 63613,
+        "per_sample_flip": 63615,
+        "absolute64_frame_flip": 63616,
+        "absolute128_frame_flip": 0
+      },
+      "own": {
+        "old-arm64": {
+          "sha256": "97ce5de9867a75011a0f37dcdc4e7f1e82e81c09ede59894eb1183742251605e",
+          "positive_zero_words": 254458
+        },
+        "new-arm64": {
+          "sha256": "97ce5de9867a75011a0f37dcdc4e7f1e82e81c09ede59894eb1183742251605e",
+          "positive_zero_words": 254458
+        },
+        "new-x86_64": {
+          "sha256": "97ce5de9867a75011a0f37dcdc4e7f1e82e81c09ede59894eb1183742251605e",
+          "positive_zero_words": 254458
+        },
+        "native208": {
+          "sha256": "5a4dced7482f255a3fb5051a2b93211f6002245856e3219e0529b1c8b4c06095",
+          "positive_zero_words": 254458
+        }
+      }
+    },
+    {
+      "rate": 48000,
+      "case": "F317_C0_Gn279",
+      "frames": 127229,
+      "channel_words": 254458,
+      "reference_sha256": "0e34bc67a16a51f6637968d472003e1d13ccb695266530c77531db34a794ed0e",
+      "raw_audio_sha256": "869aa620f049385a999b86c277fcb013d41a668c7fcd1325cc0f915c90458c16",
+      "public_parameters": {
+        "0": 0.317,
+        "1": 0.0,
+        "2": 0.4612500071525574
+      },
+      "events": [],
+      "L_equals_R_all_words": true,
+      "call_model_all_words_exact": true,
+      "call_count": 994,
+      "transition_count": 993,
+      "first_transition_frames": [
+        128,
+        256,
+        384,
+        512,
+        640,
+        768,
+        896,
+        1024,
+        1152,
+        1280,
+        1408,
+        1536
+      ],
+      "last_transition_frames": [
+        126720,
+        126848,
+        126976,
+        127104
+      ],
+      "last_call_length": 125,
+      "countermodels_mismatched_left_words": {
+        "fixed_negative": 63613,
+        "per_sample_flip": 63615,
+        "absolute64_frame_flip": 63616,
+        "absolute128_frame_flip": 0
+      },
+      "own": {
+        "old-arm64": {
+          "sha256": "97ce5de9867a75011a0f37dcdc4e7f1e82e81c09ede59894eb1183742251605e",
+          "positive_zero_words": 254458
+        },
+        "new-arm64": {
+          "sha256": "97ce5de9867a75011a0f37dcdc4e7f1e82e81c09ede59894eb1183742251605e",
+          "positive_zero_words": 254458
+        },
+        "new-x86_64": {
+          "sha256": "97ce5de9867a75011a0f37dcdc4e7f1e82e81c09ede59894eb1183742251605e",
+          "positive_zero_words": 254458
+        },
+        "native208": {
+          "sha256": "5a4dced7482f255a3fb5051a2b93211f6002245856e3219e0529b1c8b4c06095",
+          "positive_zero_words": 254458
+        }
+      }
+    },
+    {
+      "rate": 48000,
+      "case": "F863_C0_Gp237",
+      "frames": 127229,
+      "channel_words": 254458,
+      "reference_sha256": "0e34bc67a16a51f6637968d472003e1d13ccb695266530c77531db34a794ed0e",
+      "raw_audio_sha256": "869aa620f049385a999b86c277fcb013d41a668c7fcd1325cc0f915c90458c16",
+      "public_parameters": {
+        "0": 0.863,
+        "1": 0.0,
+        "2": 0.5329166650772095
+      },
+      "events": [],
+      "L_equals_R_all_words": true,
+      "call_model_all_words_exact": true,
+      "call_count": 994,
+      "transition_count": 993,
+      "first_transition_frames": [
+        128,
+        256,
+        384,
+        512,
+        640,
+        768,
+        896,
+        1024,
+        1152,
+        1280,
+        1408,
+        1536
+      ],
+      "last_transition_frames": [
+        126720,
+        126848,
+        126976,
+        127104
+      ],
+      "last_call_length": 125,
+      "countermodels_mismatched_left_words": {
+        "fixed_negative": 63613,
+        "per_sample_flip": 63615,
+        "absolute64_frame_flip": 63616,
+        "absolute128_frame_flip": 0
+      },
+      "own": {
+        "old-arm64": {
+          "sha256": "97ce5de9867a75011a0f37dcdc4e7f1e82e81c09ede59894eb1183742251605e",
+          "positive_zero_words": 254458
+        },
+        "new-arm64": {
+          "sha256": "97ce5de9867a75011a0f37dcdc4e7f1e82e81c09ede59894eb1183742251605e",
+          "positive_zero_words": 254458
+        },
+        "new-x86_64": {
+          "sha256": "97ce5de9867a75011a0f37dcdc4e7f1e82e81c09ede59894eb1183742251605e",
+          "positive_zero_words": 254458
+        },
+        "native208": {
+          "sha256": "5a4dced7482f255a3fb5051a2b93211f6002245856e3219e0529b1c8b4c06095",
+          "positive_zero_words": 254458
+        }
+      }
+    },
+    {
+      "rate": 48000,
+      "case": "F271_C083_Gn419",
+      "frames": 127229,
+      "channel_words": 254458,
+      "reference_sha256": "0e34bc67a16a51f6637968d472003e1d13ccb695266530c77531db34a794ed0e",
+      "raw_audio_sha256": "869aa620f049385a999b86c277fcb013d41a668c7fcd1325cc0f915c90458c16",
+      "public_parameters": {
+        "0": 0.271,
+        "1": 0.083,
+        "2": 0.44180554151535034
+      },
+      "events": [],
+      "L_equals_R_all_words": true,
+      "call_model_all_words_exact": true,
+      "call_count": 994,
+      "transition_count": 993,
+      "first_transition_frames": [
+        128,
+        256,
+        384,
+        512,
+        640,
+        768,
+        896,
+        1024,
+        1152,
+        1280,
+        1408,
+        1536
+      ],
+      "last_transition_frames": [
+        126720,
+        126848,
+        126976,
+        127104
+      ],
+      "last_call_length": 125,
+      "countermodels_mismatched_left_words": {
+        "fixed_negative": 63613,
+        "per_sample_flip": 63615,
+        "absolute64_frame_flip": 63616,
+        "absolute128_frame_flip": 0
+      },
+      "own": {
+        "old-arm64": {
+          "sha256": "97ce5de9867a75011a0f37dcdc4e7f1e82e81c09ede59894eb1183742251605e",
+          "positive_zero_words": 254458
+        },
+        "new-arm64": {
+          "sha256": "97ce5de9867a75011a0f37dcdc4e7f1e82e81c09ede59894eb1183742251605e",
+          "positive_zero_words": 254458
+        },
+        "new-x86_64": {
+          "sha256": "97ce5de9867a75011a0f37dcdc4e7f1e82e81c09ede59894eb1183742251605e",
+          "positive_zero_words": 254458
+        },
+        "native208": {
+          "sha256": "5a4dced7482f255a3fb5051a2b93211f6002245856e3219e0529b1c8b4c06095",
+          "positive_zero_words": 254458
+        }
+      }
+    },
+    {
+      "rate": 48000,
+      "case": "F613_C59_Gp171",
+      "frames": 127229,
+      "channel_words": 254458,
+      "reference_sha256": "0e34bc67a16a51f6637968d472003e1d13ccb695266530c77531db34a794ed0e",
+      "raw_audio_sha256": "869aa620f049385a999b86c277fcb013d41a668c7fcd1325cc0f915c90458c16",
+      "public_parameters": {
+        "0": 0.613,
+        "1": 0.59,
+        "2": 0.5237499475479126
+      },
+      "events": [],
+      "L_equals_R_all_words": true,
+      "call_model_all_words_exact": true,
+      "call_count": 994,
+      "transition_count": 993,
+      "first_transition_frames": [
+        128,
+        256,
+        384,
+        512,
+        640,
+        768,
+        896,
+        1024,
+        1152,
+        1280,
+        1408,
+        1536
+      ],
+      "last_transition_frames": [
+        126720,
+        126848,
+        126976,
+        127104
+      ],
+      "last_call_length": 125,
+      "countermodels_mismatched_left_words": {
+        "fixed_negative": 63613,
+        "per_sample_flip": 63615,
+        "absolute64_frame_flip": 63616,
+        "absolute128_frame_flip": 0
+      },
+      "own": {
+        "old-arm64": {
+          "sha256": "97ce5de9867a75011a0f37dcdc4e7f1e82e81c09ede59894eb1183742251605e",
+          "positive_zero_words": 254458
+        },
+        "new-arm64": {
+          "sha256": "97ce5de9867a75011a0f37dcdc4e7f1e82e81c09ede59894eb1183742251605e",
+          "positive_zero_words": 254458
+        },
+        "new-x86_64": {
+          "sha256": "97ce5de9867a75011a0f37dcdc4e7f1e82e81c09ede59894eb1183742251605e",
+          "positive_zero_words": 254458
+        },
+        "native208": {
+          "sha256": "5a4dced7482f255a3fb5051a2b93211f6002245856e3219e0529b1c8b4c06095",
+          "positive_zero_words": 254458
+        }
+      }
+    },
+    {
+      "rate": 48000,
+      "case": "combined_events",
+      "frames": 127229,
+      "channel_words": 254458,
+      "reference_sha256": "5b43ae1a268299be175bc477aad5fc10538907216121177c219f685b8954fb2e",
+      "raw_audio_sha256": "835cc76bccc944c490d2223ffb33efab5fd687ba23140af60bf974e49aa6be4e",
+      "public_parameters": {
+        "0": 0.283,
+        "1": 0.43,
+        "2": 0.4734721779823303
+      },
+      "events": [
+        1,
+        31,
+        63,
+        64,
+        65,
+        23005,
+        80995,
+        83207,
+        107887
+      ],
+      "L_equals_R_all_words": true,
+      "call_model_all_words_exact": true,
+      "call_count": 1002,
+      "transition_count": 1001,
+      "first_transition_frames": [
+        1,
+        31,
+        63,
+        64,
+        65,
+        193,
+        321,
+        449,
+        577,
+        705,
+        833,
+        961
+      ],
+      "last_transition_frames": [
+        126831,
+        126959,
+        127087,
+        127215
+      ],
+      "last_call_length": 14,
+      "countermodels_mismatched_left_words": {
+        "fixed_negative": 63765,
+        "per_sample_flip": 63613,
+        "absolute64_frame_flip": 63640,
+        "absolute128_frame_flip": 94084
+      },
+      "own": {
+        "old-arm64": {
+          "sha256": "97ce5de9867a75011a0f37dcdc4e7f1e82e81c09ede59894eb1183742251605e",
+          "positive_zero_words": 254458
+        },
+        "new-arm64": {
+          "sha256": "97ce5de9867a75011a0f37dcdc4e7f1e82e81c09ede59894eb1183742251605e",
+          "positive_zero_words": 254458
+        },
+        "new-x86_64": {
+          "sha256": "97ce5de9867a75011a0f37dcdc4e7f1e82e81c09ede59894eb1183742251605e",
+          "positive_zero_words": 254458
+        },
+        "native208": {
+          "sha256": "5a4dced7482f255a3fb5051a2b93211f6002245856e3219e0529b1c8b4c06095",
+          "positive_zero_words": 254458
+        }
+      }
+    },
+    {
+      "rate": 96000,
+      "case": "F0_C0_G0",
+      "frames": 254429,
+      "channel_words": 508858,
+      "reference_sha256": "277df2b064dd0106f7c84b422e03af0eeb5561abf6e786ffd5d5edd82c70504a",
+      "raw_audio_sha256": "7c989939b99cd1850dfa234b715993962f05606ad4f9e746b52ab7c53724d159",
+      "public_parameters": {
+        "0": 0.0,
+        "1": 0.0,
+        "2": 0.5
+      },
+      "events": [],
+      "L_equals_R_all_words": true,
+      "call_model_all_words_exact": true,
+      "call_count": 1988,
+      "transition_count": 1987,
+      "first_transition_frames": [
+        128,
+        256,
+        384,
+        512,
+        640,
+        768,
+        896,
+        1024,
+        1152,
+        1280,
+        1408,
+        1536
+      ],
+      "last_transition_frames": [
+        253952,
+        254080,
+        254208,
+        254336
+      ],
+      "last_call_length": 93,
+      "countermodels_mismatched_left_words": {
+        "fixed_negative": 127197,
+        "per_sample_flip": 127215,
+        "absolute64_frame_flip": 127232,
+        "absolute128_frame_flip": 0
+      },
+      "own": {
+        "old-arm64": {
+          "sha256": "e2abe8a78af20882927102a22a4d732154c2bc840d46049d23285204537a4d12",
+          "positive_zero_words": 508858
+        },
+        "new-arm64": {
+          "sha256": "e2abe8a78af20882927102a22a4d732154c2bc840d46049d23285204537a4d12",
+          "positive_zero_words": 508858
+        },
+        "new-x86_64": {
+          "sha256": "e2abe8a78af20882927102a22a4d732154c2bc840d46049d23285204537a4d12",
+          "positive_zero_words": 508858
+        },
+        "native208": {
+          "sha256": "8b2ad8a53383baf6e3f352b46cca44dad2702613f96415566544e63d0ed31565",
+          "positive_zero_words": 508858
+        }
+      }
+    },
+    {
+      "rate": 96000,
+      "case": "F0_C0_Gn1137",
+      "frames": 254429,
+      "channel_words": 508858,
+      "reference_sha256": "277df2b064dd0106f7c84b422e03af0eeb5561abf6e786ffd5d5edd82c70504a",
+      "raw_audio_sha256": "7c989939b99cd1850dfa234b715993962f05606ad4f9e746b52ab7c53724d159",
+      "public_parameters": {
+        "0": 0.0,
+        "1": 0.0,
+        "2": 0.3420833349227905
+      },
+      "events": [],
+      "L_equals_R_all_words": true,
+      "call_model_all_words_exact": true,
+      "call_count": 1988,
+      "transition_count": 1987,
+      "first_transition_frames": [
+        128,
+        256,
+        384,
+        512,
+        640,
+        768,
+        896,
+        1024,
+        1152,
+        1280,
+        1408,
+        1536
+      ],
+      "last_transition_frames": [
+        253952,
+        254080,
+        254208,
+        254336
+      ],
+      "last_call_length": 93,
+      "countermodels_mismatched_left_words": {
+        "fixed_negative": 127197,
+        "per_sample_flip": 127215,
+        "absolute64_frame_flip": 127232,
+        "absolute128_frame_flip": 0
+      },
+      "own": {
+        "old-arm64": {
+          "sha256": "e2abe8a78af20882927102a22a4d732154c2bc840d46049d23285204537a4d12",
+          "positive_zero_words": 508858
+        },
+        "new-arm64": {
+          "sha256": "e2abe8a78af20882927102a22a4d732154c2bc840d46049d23285204537a4d12",
+          "positive_zero_words": 508858
+        },
+        "new-x86_64": {
+          "sha256": "e2abe8a78af20882927102a22a4d732154c2bc840d46049d23285204537a4d12",
+          "positive_zero_words": 508858
+        },
+        "native208": {
+          "sha256": "8b2ad8a53383baf6e3f352b46cca44dad2702613f96415566544e63d0ed31565",
+          "positive_zero_words": 508858
+        }
+      }
+    },
+    {
+      "rate": 96000,
+      "case": "F0_C0_Gp583",
+      "frames": 254429,
+      "channel_words": 508858,
+      "reference_sha256": "277df2b064dd0106f7c84b422e03af0eeb5561abf6e786ffd5d5edd82c70504a",
+      "raw_audio_sha256": "7c989939b99cd1850dfa234b715993962f05606ad4f9e746b52ab7c53724d159",
+      "public_parameters": {
+        "0": 0.0,
+        "1": 0.0,
+        "2": 0.5809721946716309
+      },
+      "events": [],
+      "L_equals_R_all_words": true,
+      "call_model_all_words_exact": true,
+      "call_count": 1988,
+      "transition_count": 1987,
+      "first_transition_frames": [
+        128,
+        256,
+        384,
+        512,
+        640,
+        768,
+        896,
+        1024,
+        1152,
+        1280,
+        1408,
+        1536
+      ],
+      "last_transition_frames": [
+        253952,
+        254080,
+        254208,
+        254336
+      ],
+      "last_call_length": 93,
+      "countermodels_mismatched_left_words": {
+        "fixed_negative": 127197,
+        "per_sample_flip": 127215,
+        "absolute64_frame_flip": 127232,
+        "absolute128_frame_flip": 0
+      },
+      "own": {
+        "old-arm64": {
+          "sha256": "e2abe8a78af20882927102a22a4d732154c2bc840d46049d23285204537a4d12",
+          "positive_zero_words": 508858
+        },
+        "new-arm64": {
+          "sha256": "e2abe8a78af20882927102a22a4d732154c2bc840d46049d23285204537a4d12",
+          "positive_zero_words": 508858
+        },
+        "new-x86_64": {
+          "sha256": "e2abe8a78af20882927102a22a4d732154c2bc840d46049d23285204537a4d12",
+          "positive_zero_words": 508858
+        },
+        "native208": {
+          "sha256": "8b2ad8a53383baf6e3f352b46cca44dad2702613f96415566544e63d0ed31565",
+          "positive_zero_words": 508858
+        }
+      }
+    },
+    {
+      "rate": 96000,
+      "case": "F317_C0_Gn279",
+      "frames": 254429,
+      "channel_words": 508858,
+      "reference_sha256": "277df2b064dd0106f7c84b422e03af0eeb5561abf6e786ffd5d5edd82c70504a",
+      "raw_audio_sha256": "7c989939b99cd1850dfa234b715993962f05606ad4f9e746b52ab7c53724d159",
+      "public_parameters": {
+        "0": 0.317,
+        "1": 0.0,
+        "2": 0.4612500071525574
+      },
+      "events": [],
+      "L_equals_R_all_words": true,
+      "call_model_all_words_exact": true,
+      "call_count": 1988,
+      "transition_count": 1987,
+      "first_transition_frames": [
+        128,
+        256,
+        384,
+        512,
+        640,
+        768,
+        896,
+        1024,
+        1152,
+        1280,
+        1408,
+        1536
+      ],
+      "last_transition_frames": [
+        253952,
+        254080,
+        254208,
+        254336
+      ],
+      "last_call_length": 93,
+      "countermodels_mismatched_left_words": {
+        "fixed_negative": 127197,
+        "per_sample_flip": 127215,
+        "absolute64_frame_flip": 127232,
+        "absolute128_frame_flip": 0
+      },
+      "own": {
+        "old-arm64": {
+          "sha256": "e2abe8a78af20882927102a22a4d732154c2bc840d46049d23285204537a4d12",
+          "positive_zero_words": 508858
+        },
+        "new-arm64": {
+          "sha256": "e2abe8a78af20882927102a22a4d732154c2bc840d46049d23285204537a4d12",
+          "positive_zero_words": 508858
+        },
+        "new-x86_64": {
+          "sha256": "e2abe8a78af20882927102a22a4d732154c2bc840d46049d23285204537a4d12",
+          "positive_zero_words": 508858
+        },
+        "native208": {
+          "sha256": "8b2ad8a53383baf6e3f352b46cca44dad2702613f96415566544e63d0ed31565",
+          "positive_zero_words": 508858
+        }
+      }
+    },
+    {
+      "rate": 96000,
+      "case": "F863_C0_Gp237",
+      "frames": 254429,
+      "channel_words": 508858,
+      "reference_sha256": "277df2b064dd0106f7c84b422e03af0eeb5561abf6e786ffd5d5edd82c70504a",
+      "raw_audio_sha256": "7c989939b99cd1850dfa234b715993962f05606ad4f9e746b52ab7c53724d159",
+      "public_parameters": {
+        "0": 0.863,
+        "1": 0.0,
+        "2": 0.5329166650772095
+      },
+      "events": [],
+      "L_equals_R_all_words": true,
+      "call_model_all_words_exact": true,
+      "call_count": 1988,
+      "transition_count": 1987,
+      "first_transition_frames": [
+        128,
+        256,
+        384,
+        512,
+        640,
+        768,
+        896,
+        1024,
+        1152,
+        1280,
+        1408,
+        1536
+      ],
+      "last_transition_frames": [
+        253952,
+        254080,
+        254208,
+        254336
+      ],
+      "last_call_length": 93,
+      "countermodels_mismatched_left_words": {
+        "fixed_negative": 127197,
+        "per_sample_flip": 127215,
+        "absolute64_frame_flip": 127232,
+        "absolute128_frame_flip": 0
+      },
+      "own": {
+        "old-arm64": {
+          "sha256": "e2abe8a78af20882927102a22a4d732154c2bc840d46049d23285204537a4d12",
+          "positive_zero_words": 508858
+        },
+        "new-arm64": {
+          "sha256": "e2abe8a78af20882927102a22a4d732154c2bc840d46049d23285204537a4d12",
+          "positive_zero_words": 508858
+        },
+        "new-x86_64": {
+          "sha256": "e2abe8a78af20882927102a22a4d732154c2bc840d46049d23285204537a4d12",
+          "positive_zero_words": 508858
+        },
+        "native208": {
+          "sha256": "8b2ad8a53383baf6e3f352b46cca44dad2702613f96415566544e63d0ed31565",
+          "positive_zero_words": 508858
+        }
+      }
+    },
+    {
+      "rate": 96000,
+      "case": "F271_C083_Gn419",
+      "frames": 254429,
+      "channel_words": 508858,
+      "reference_sha256": "277df2b064dd0106f7c84b422e03af0eeb5561abf6e786ffd5d5edd82c70504a",
+      "raw_audio_sha256": "7c989939b99cd1850dfa234b715993962f05606ad4f9e746b52ab7c53724d159",
+      "public_parameters": {
+        "0": 0.271,
+        "1": 0.083,
+        "2": 0.44180554151535034
+      },
+      "events": [],
+      "L_equals_R_all_words": true,
+      "call_model_all_words_exact": true,
+      "call_count": 1988,
+      "transition_count": 1987,
+      "first_transition_frames": [
+        128,
+        256,
+        384,
+        512,
+        640,
+        768,
+        896,
+        1024,
+        1152,
+        1280,
+        1408,
+        1536
+      ],
+      "last_transition_frames": [
+        253952,
+        254080,
+        254208,
+        254336
+      ],
+      "last_call_length": 93,
+      "countermodels_mismatched_left_words": {
+        "fixed_negative": 127197,
+        "per_sample_flip": 127215,
+        "absolute64_frame_flip": 127232,
+        "absolute128_frame_flip": 0
+      },
+      "own": {
+        "old-arm64": {
+          "sha256": "e2abe8a78af20882927102a22a4d732154c2bc840d46049d23285204537a4d12",
+          "positive_zero_words": 508858
+        },
+        "new-arm64": {
+          "sha256": "e2abe8a78af20882927102a22a4d732154c2bc840d46049d23285204537a4d12",
+          "positive_zero_words": 508858
+        },
+        "new-x86_64": {
+          "sha256": "e2abe8a78af20882927102a22a4d732154c2bc840d46049d23285204537a4d12",
+          "positive_zero_words": 508858
+        },
+        "native208": {
+          "sha256": "8b2ad8a53383baf6e3f352b46cca44dad2702613f96415566544e63d0ed31565",
+          "positive_zero_words": 508858
+        }
+      }
+    },
+    {
+      "rate": 96000,
+      "case": "F613_C59_Gp171",
+      "frames": 254429,
+      "channel_words": 508858,
+      "reference_sha256": "277df2b064dd0106f7c84b422e03af0eeb5561abf6e786ffd5d5edd82c70504a",
+      "raw_audio_sha256": "7c989939b99cd1850dfa234b715993962f05606ad4f9e746b52ab7c53724d159",
+      "public_parameters": {
+        "0": 0.613,
+        "1": 0.59,
+        "2": 0.5237499475479126
+      },
+      "events": [],
+      "L_equals_R_all_words": true,
+      "call_model_all_words_exact": true,
+      "call_count": 1988,
+      "transition_count": 1987,
+      "first_transition_frames": [
+        128,
+        256,
+        384,
+        512,
+        640,
+        768,
+        896,
+        1024,
+        1152,
+        1280,
+        1408,
+        1536
+      ],
+      "last_transition_frames": [
+        253952,
+        254080,
+        254208,
+        254336
+      ],
+      "last_call_length": 93,
+      "countermodels_mismatched_left_words": {
+        "fixed_negative": 127197,
+        "per_sample_flip": 127215,
+        "absolute64_frame_flip": 127232,
+        "absolute128_frame_flip": 0
+      },
+      "own": {
+        "old-arm64": {
+          "sha256": "e2abe8a78af20882927102a22a4d732154c2bc840d46049d23285204537a4d12",
+          "positive_zero_words": 508858
+        },
+        "new-arm64": {
+          "sha256": "e2abe8a78af20882927102a22a4d732154c2bc840d46049d23285204537a4d12",
+          "positive_zero_words": 508858
+        },
+        "new-x86_64": {
+          "sha256": "e2abe8a78af20882927102a22a4d732154c2bc840d46049d23285204537a4d12",
+          "positive_zero_words": 508858
+        },
+        "native208": {
+          "sha256": "8b2ad8a53383baf6e3f352b46cca44dad2702613f96415566544e63d0ed31565",
+          "positive_zero_words": 508858
+        }
+      }
+    },
+    {
+      "rate": 96000,
+      "case": "combined_events",
+      "frames": 254429,
+      "channel_words": 508858,
+      "reference_sha256": "0c27e93cd455f65b8352c82d9d32443d196187f9edb9a539bf14bd0792e05308",
+      "raw_audio_sha256": "d87d3bc3649e8e6e5ebefaa204a9fda53208cc546326158610fe684940587400",
+      "public_parameters": {
+        "0": 0.283,
+        "1": 0.43,
+        "2": 0.4734721779823303
+      },
+      "events": [
+        1,
+        31,
+        63,
+        64,
+        65,
+        45997,
+        161971,
+        166391,
+        215743
+      ],
+      "L_equals_R_all_words": true,
+      "call_model_all_words_exact": true,
+      "call_count": 1995,
+      "transition_count": 1994,
+      "first_transition_frames": [
+        1,
+        31,
+        63,
+        64,
+        65,
+        193,
+        321,
+        449,
+        577,
+        705,
+        833,
+        961
+      ],
+      "last_transition_frames": [
+        254015,
+        254143,
+        254271,
+        254399
+      ],
+      "last_call_length": 30,
+      "countermodels_mismatched_left_words": {
+        "fixed_negative": 127255,
+        "per_sample_flip": 127213,
+        "absolute64_frame_flip": 127222,
+        "absolute128_frame_flip": 122720
+      },
+      "own": {
+        "old-arm64": {
+          "sha256": "e2abe8a78af20882927102a22a4d732154c2bc840d46049d23285204537a4d12",
+          "positive_zero_words": 508858
+        },
+        "new-arm64": {
+          "sha256": "e2abe8a78af20882927102a22a4d732154c2bc840d46049d23285204537a4d12",
+          "positive_zero_words": 508858
+        },
+        "new-x86_64": {
+          "sha256": "e2abe8a78af20882927102a22a4d732154c2bc840d46049d23285204537a4d12",
+          "positive_zero_words": 508858
+        },
+        "native208": {
+          "sha256": "8b2ad8a53383baf6e3f352b46cca44dad2702613f96415566544e63d0ed31565",
+          "positive_zero_words": 508858
+        }
+      }
+    }
+  ],
+  "files": {
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/input-44100/digital_silence.wav": "c03d28adfa3725a2c49cfb06d03a782b9436c26806d2a28f9f3b814c0df52748",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/plan-main-reference-44100.json": "8ce9fb54d0d143276e275391d6f0c34e7c4a6165b1ea58a3a15cd7a60fb1cb17",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/reference/main-44100-b128/F0_C0_G0/digital_silence.wav": "f6374bf02fa4eadefc41991ebb6fce79f44592032119b5587cdf05242503730b",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/reference/main-44100-b128/F0_C0_G0/manifest.json": "16168e678feb2a423c47477443ab128e135b6e9b3e16d3127a946b96d2b55b17",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/old-arm64/main-44100-b128/F0_C0_G0/digital_silence.wav": "d6c60397562d260c2d62f51e2b119f3cde85804ff27f4b6150adea36f0f9c41a",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/new-arm64/main-44100-b128/F0_C0_G0/digital_silence.wav": "d6c60397562d260c2d62f51e2b119f3cde85804ff27f4b6150adea36f0f9c41a",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/new-x86_64/main-44100-b128/F0_C0_G0/digital_silence.wav": "d6c60397562d260c2d62f51e2b119f3cde85804ff27f4b6150adea36f0f9c41a",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/native208/main-44100-b128/F0_C0_G0/digital_silence.wav": "c03d28adfa3725a2c49cfb06d03a782b9436c26806d2a28f9f3b814c0df52748",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/reference/main-44100-b128/F0_C0_Gn1137/digital_silence.wav": "f6374bf02fa4eadefc41991ebb6fce79f44592032119b5587cdf05242503730b",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/reference/main-44100-b128/F0_C0_Gn1137/manifest.json": "ecda9d200c0d7a76f30e4d115094eb58d57dec5b06aefdc07ce3594f6c27ee13",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/old-arm64/main-44100-b128/F0_C0_Gn1137/digital_silence.wav": "d6c60397562d260c2d62f51e2b119f3cde85804ff27f4b6150adea36f0f9c41a",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/new-arm64/main-44100-b128/F0_C0_Gn1137/digital_silence.wav": "d6c60397562d260c2d62f51e2b119f3cde85804ff27f4b6150adea36f0f9c41a",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/new-x86_64/main-44100-b128/F0_C0_Gn1137/digital_silence.wav": "d6c60397562d260c2d62f51e2b119f3cde85804ff27f4b6150adea36f0f9c41a",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/native208/main-44100-b128/F0_C0_Gn1137/digital_silence.wav": "c03d28adfa3725a2c49cfb06d03a782b9436c26806d2a28f9f3b814c0df52748",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/reference/main-44100-b128/F0_C0_Gp583/digital_silence.wav": "f6374bf02fa4eadefc41991ebb6fce79f44592032119b5587cdf05242503730b",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/reference/main-44100-b128/F0_C0_Gp583/manifest.json": "cfb69b01f34506f9b8f0f38e2f8bdd08f6cac7d902baf4bc3703ebd913c24fda",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/old-arm64/main-44100-b128/F0_C0_Gp583/digital_silence.wav": "d6c60397562d260c2d62f51e2b119f3cde85804ff27f4b6150adea36f0f9c41a",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/new-arm64/main-44100-b128/F0_C0_Gp583/digital_silence.wav": "d6c60397562d260c2d62f51e2b119f3cde85804ff27f4b6150adea36f0f9c41a",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/new-x86_64/main-44100-b128/F0_C0_Gp583/digital_silence.wav": "d6c60397562d260c2d62f51e2b119f3cde85804ff27f4b6150adea36f0f9c41a",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/native208/main-44100-b128/F0_C0_Gp583/digital_silence.wav": "c03d28adfa3725a2c49cfb06d03a782b9436c26806d2a28f9f3b814c0df52748",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/reference/main-44100-b128/F317_C0_Gn279/digital_silence.wav": "f6374bf02fa4eadefc41991ebb6fce79f44592032119b5587cdf05242503730b",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/reference/main-44100-b128/F317_C0_Gn279/manifest.json": "5d393cfa22a5cd8487efcb88034dc6e4f352001e77469bf98ece1cbd95976c7a",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/old-arm64/main-44100-b128/F317_C0_Gn279/digital_silence.wav": "d6c60397562d260c2d62f51e2b119f3cde85804ff27f4b6150adea36f0f9c41a",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/new-arm64/main-44100-b128/F317_C0_Gn279/digital_silence.wav": "d6c60397562d260c2d62f51e2b119f3cde85804ff27f4b6150adea36f0f9c41a",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/new-x86_64/main-44100-b128/F317_C0_Gn279/digital_silence.wav": "d6c60397562d260c2d62f51e2b119f3cde85804ff27f4b6150adea36f0f9c41a",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/native208/main-44100-b128/F317_C0_Gn279/digital_silence.wav": "c03d28adfa3725a2c49cfb06d03a782b9436c26806d2a28f9f3b814c0df52748",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/reference/main-44100-b128/F863_C0_Gp237/digital_silence.wav": "f6374bf02fa4eadefc41991ebb6fce79f44592032119b5587cdf05242503730b",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/reference/main-44100-b128/F863_C0_Gp237/manifest.json": "305cd34033a9eed2aef7c5de9d3a93a6e6bc6debf2e4e26d4cd18af7cc501b26",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/old-arm64/main-44100-b128/F863_C0_Gp237/digital_silence.wav": "d6c60397562d260c2d62f51e2b119f3cde85804ff27f4b6150adea36f0f9c41a",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/new-arm64/main-44100-b128/F863_C0_Gp237/digital_silence.wav": "d6c60397562d260c2d62f51e2b119f3cde85804ff27f4b6150adea36f0f9c41a",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/new-x86_64/main-44100-b128/F863_C0_Gp237/digital_silence.wav": "d6c60397562d260c2d62f51e2b119f3cde85804ff27f4b6150adea36f0f9c41a",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/native208/main-44100-b128/F863_C0_Gp237/digital_silence.wav": "c03d28adfa3725a2c49cfb06d03a782b9436c26806d2a28f9f3b814c0df52748",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/reference/main-44100-b128/F271_C083_Gn419/digital_silence.wav": "f6374bf02fa4eadefc41991ebb6fce79f44592032119b5587cdf05242503730b",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/reference/main-44100-b128/F271_C083_Gn419/manifest.json": "7320d80de0b890d63e5dabf1f54da0b1cda8aa95b2bff80dcdb6d24b2a90434e",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/old-arm64/main-44100-b128/F271_C083_Gn419/digital_silence.wav": "d6c60397562d260c2d62f51e2b119f3cde85804ff27f4b6150adea36f0f9c41a",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/new-arm64/main-44100-b128/F271_C083_Gn419/digital_silence.wav": "d6c60397562d260c2d62f51e2b119f3cde85804ff27f4b6150adea36f0f9c41a",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/new-x86_64/main-44100-b128/F271_C083_Gn419/digital_silence.wav": "d6c60397562d260c2d62f51e2b119f3cde85804ff27f4b6150adea36f0f9c41a",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/native208/main-44100-b128/F271_C083_Gn419/digital_silence.wav": "c03d28adfa3725a2c49cfb06d03a782b9436c26806d2a28f9f3b814c0df52748",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/reference/main-44100-b128/F613_C59_Gp171/digital_silence.wav": "f6374bf02fa4eadefc41991ebb6fce79f44592032119b5587cdf05242503730b",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/reference/main-44100-b128/F613_C59_Gp171/manifest.json": "e31cf3c5bd57b7f32ffc8b0e5313818a220d459a40f25c2ac1fb88e0f5281284",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/old-arm64/main-44100-b128/F613_C59_Gp171/digital_silence.wav": "d6c60397562d260c2d62f51e2b119f3cde85804ff27f4b6150adea36f0f9c41a",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/new-arm64/main-44100-b128/F613_C59_Gp171/digital_silence.wav": "d6c60397562d260c2d62f51e2b119f3cde85804ff27f4b6150adea36f0f9c41a",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/new-x86_64/main-44100-b128/F613_C59_Gp171/digital_silence.wav": "d6c60397562d260c2d62f51e2b119f3cde85804ff27f4b6150adea36f0f9c41a",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/native208/main-44100-b128/F613_C59_Gp171/digital_silence.wav": "c03d28adfa3725a2c49cfb06d03a782b9436c26806d2a28f9f3b814c0df52748",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/reference/main-44100-b128/combined_events/digital_silence.wav": "a540667a0c192861762aa78903778f89d8b565e7a7dfb8e34675c4be2b6dfc23",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/reference/main-44100-b128/combined_events/manifest.json": "684592a1e96c4bd04ac6f763f49a906ae261f4be465c1b7ce4f2f179fd01378b",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/old-arm64/main-44100-b128/combined_events/digital_silence.wav": "d6c60397562d260c2d62f51e2b119f3cde85804ff27f4b6150adea36f0f9c41a",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/new-arm64/main-44100-b128/combined_events/digital_silence.wav": "d6c60397562d260c2d62f51e2b119f3cde85804ff27f4b6150adea36f0f9c41a",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/new-x86_64/main-44100-b128/combined_events/digital_silence.wav": "d6c60397562d260c2d62f51e2b119f3cde85804ff27f4b6150adea36f0f9c41a",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/native208/main-44100-b128/combined_events/digital_silence.wav": "c03d28adfa3725a2c49cfb06d03a782b9436c26806d2a28f9f3b814c0df52748",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/input-48000/digital_silence.wav": "5a4dced7482f255a3fb5051a2b93211f6002245856e3219e0529b1c8b4c06095",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/plan-main-reference-48000.json": "8f2959b48d4d6eeca90f0c0c5f2e9adbf69fb01ad18014509eb574a1d74e3d8f",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/reference/main-48000-b128/F0_C0_G0/digital_silence.wav": "0e34bc67a16a51f6637968d472003e1d13ccb695266530c77531db34a794ed0e",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/reference/main-48000-b128/F0_C0_G0/manifest.json": "7538ca1f931c9c56725c03eb86f097dc4588d8fc0fe30a119d1e8bf6f81f929e",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/old-arm64/main-48000-b128/F0_C0_G0/digital_silence.wav": "97ce5de9867a75011a0f37dcdc4e7f1e82e81c09ede59894eb1183742251605e",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/new-arm64/main-48000-b128/F0_C0_G0/digital_silence.wav": "97ce5de9867a75011a0f37dcdc4e7f1e82e81c09ede59894eb1183742251605e",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/new-x86_64/main-48000-b128/F0_C0_G0/digital_silence.wav": "97ce5de9867a75011a0f37dcdc4e7f1e82e81c09ede59894eb1183742251605e",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/native208/main-48000-b128/F0_C0_G0/digital_silence.wav": "5a4dced7482f255a3fb5051a2b93211f6002245856e3219e0529b1c8b4c06095",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/reference/main-48000-b128/F0_C0_Gn1137/digital_silence.wav": "0e34bc67a16a51f6637968d472003e1d13ccb695266530c77531db34a794ed0e",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/reference/main-48000-b128/F0_C0_Gn1137/manifest.json": "3dca5011e8cf452b553ae365b1acdb359d90edfb37784355a37feca89748c943",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/old-arm64/main-48000-b128/F0_C0_Gn1137/digital_silence.wav": "97ce5de9867a75011a0f37dcdc4e7f1e82e81c09ede59894eb1183742251605e",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/new-arm64/main-48000-b128/F0_C0_Gn1137/digital_silence.wav": "97ce5de9867a75011a0f37dcdc4e7f1e82e81c09ede59894eb1183742251605e",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/new-x86_64/main-48000-b128/F0_C0_Gn1137/digital_silence.wav": "97ce5de9867a75011a0f37dcdc4e7f1e82e81c09ede59894eb1183742251605e",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/native208/main-48000-b128/F0_C0_Gn1137/digital_silence.wav": "5a4dced7482f255a3fb5051a2b93211f6002245856e3219e0529b1c8b4c06095",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/reference/main-48000-b128/F0_C0_Gp583/digital_silence.wav": "0e34bc67a16a51f6637968d472003e1d13ccb695266530c77531db34a794ed0e",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/reference/main-48000-b128/F0_C0_Gp583/manifest.json": "dfc4c2f4bc20d4ee3a1c0fdd0053b9600f513cb524872e09a3a0c14e70d16c35",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/old-arm64/main-48000-b128/F0_C0_Gp583/digital_silence.wav": "97ce5de9867a75011a0f37dcdc4e7f1e82e81c09ede59894eb1183742251605e",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/new-arm64/main-48000-b128/F0_C0_Gp583/digital_silence.wav": "97ce5de9867a75011a0f37dcdc4e7f1e82e81c09ede59894eb1183742251605e",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/new-x86_64/main-48000-b128/F0_C0_Gp583/digital_silence.wav": "97ce5de9867a75011a0f37dcdc4e7f1e82e81c09ede59894eb1183742251605e",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/native208/main-48000-b128/F0_C0_Gp583/digital_silence.wav": "5a4dced7482f255a3fb5051a2b93211f6002245856e3219e0529b1c8b4c06095",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/reference/main-48000-b128/F317_C0_Gn279/digital_silence.wav": "0e34bc67a16a51f6637968d472003e1d13ccb695266530c77531db34a794ed0e",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/reference/main-48000-b128/F317_C0_Gn279/manifest.json": "aad22d83d014a310014815c73f8358302975b055a9ba4f878f3d3c5f8fd0bbc0",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/old-arm64/main-48000-b128/F317_C0_Gn279/digital_silence.wav": "97ce5de9867a75011a0f37dcdc4e7f1e82e81c09ede59894eb1183742251605e",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/new-arm64/main-48000-b128/F317_C0_Gn279/digital_silence.wav": "97ce5de9867a75011a0f37dcdc4e7f1e82e81c09ede59894eb1183742251605e",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/new-x86_64/main-48000-b128/F317_C0_Gn279/digital_silence.wav": "97ce5de9867a75011a0f37dcdc4e7f1e82e81c09ede59894eb1183742251605e",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/native208/main-48000-b128/F317_C0_Gn279/digital_silence.wav": "5a4dced7482f255a3fb5051a2b93211f6002245856e3219e0529b1c8b4c06095",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/reference/main-48000-b128/F863_C0_Gp237/digital_silence.wav": "0e34bc67a16a51f6637968d472003e1d13ccb695266530c77531db34a794ed0e",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/reference/main-48000-b128/F863_C0_Gp237/manifest.json": "611085d7ed8d8482e95e05118e8f6e118b4c15c1ab4cf5cb1aa5a3106c3d27c2",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/old-arm64/main-48000-b128/F863_C0_Gp237/digital_silence.wav": "97ce5de9867a75011a0f37dcdc4e7f1e82e81c09ede59894eb1183742251605e",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/new-arm64/main-48000-b128/F863_C0_Gp237/digital_silence.wav": "97ce5de9867a75011a0f37dcdc4e7f1e82e81c09ede59894eb1183742251605e",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/new-x86_64/main-48000-b128/F863_C0_Gp237/digital_silence.wav": "97ce5de9867a75011a0f37dcdc4e7f1e82e81c09ede59894eb1183742251605e",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/native208/main-48000-b128/F863_C0_Gp237/digital_silence.wav": "5a4dced7482f255a3fb5051a2b93211f6002245856e3219e0529b1c8b4c06095",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/reference/main-48000-b128/F271_C083_Gn419/digital_silence.wav": "0e34bc67a16a51f6637968d472003e1d13ccb695266530c77531db34a794ed0e",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/reference/main-48000-b128/F271_C083_Gn419/manifest.json": "8c205f67cc622afd5d1aa25c5b2f0917cfa8184966812ca50df9c18d9843c827",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/old-arm64/main-48000-b128/F271_C083_Gn419/digital_silence.wav": "97ce5de9867a75011a0f37dcdc4e7f1e82e81c09ede59894eb1183742251605e",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/new-arm64/main-48000-b128/F271_C083_Gn419/digital_silence.wav": "97ce5de9867a75011a0f37dcdc4e7f1e82e81c09ede59894eb1183742251605e",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/new-x86_64/main-48000-b128/F271_C083_Gn419/digital_silence.wav": "97ce5de9867a75011a0f37dcdc4e7f1e82e81c09ede59894eb1183742251605e",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/native208/main-48000-b128/F271_C083_Gn419/digital_silence.wav": "5a4dced7482f255a3fb5051a2b93211f6002245856e3219e0529b1c8b4c06095",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/reference/main-48000-b128/F613_C59_Gp171/digital_silence.wav": "0e34bc67a16a51f6637968d472003e1d13ccb695266530c77531db34a794ed0e",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/reference/main-48000-b128/F613_C59_Gp171/manifest.json": "9970fefefd105447736d06f9715db597c3c8e78efb7bbdccc90e010f17e33fe3",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/old-arm64/main-48000-b128/F613_C59_Gp171/digital_silence.wav": "97ce5de9867a75011a0f37dcdc4e7f1e82e81c09ede59894eb1183742251605e",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/new-arm64/main-48000-b128/F613_C59_Gp171/digital_silence.wav": "97ce5de9867a75011a0f37dcdc4e7f1e82e81c09ede59894eb1183742251605e",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/new-x86_64/main-48000-b128/F613_C59_Gp171/digital_silence.wav": "97ce5de9867a75011a0f37dcdc4e7f1e82e81c09ede59894eb1183742251605e",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/native208/main-48000-b128/F613_C59_Gp171/digital_silence.wav": "5a4dced7482f255a3fb5051a2b93211f6002245856e3219e0529b1c8b4c06095",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/reference/main-48000-b128/combined_events/digital_silence.wav": "5b43ae1a268299be175bc477aad5fc10538907216121177c219f685b8954fb2e",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/reference/main-48000-b128/combined_events/manifest.json": "59af896187bdbc50de330de279e93af52ab83fd7147200cfa20741dc3b8e92d0",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/old-arm64/main-48000-b128/combined_events/digital_silence.wav": "97ce5de9867a75011a0f37dcdc4e7f1e82e81c09ede59894eb1183742251605e",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/new-arm64/main-48000-b128/combined_events/digital_silence.wav": "97ce5de9867a75011a0f37dcdc4e7f1e82e81c09ede59894eb1183742251605e",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/new-x86_64/main-48000-b128/combined_events/digital_silence.wav": "97ce5de9867a75011a0f37dcdc4e7f1e82e81c09ede59894eb1183742251605e",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/native208/main-48000-b128/combined_events/digital_silence.wav": "5a4dced7482f255a3fb5051a2b93211f6002245856e3219e0529b1c8b4c06095",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/input-96000/digital_silence.wav": "8b2ad8a53383baf6e3f352b46cca44dad2702613f96415566544e63d0ed31565",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/plan-main-reference-96000.json": "0930af8f6ae025c3ebc0853d1e747212d2e426bdddf5a67abeceb407ada8a8b7",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/reference/main-96000-b128/F0_C0_G0/digital_silence.wav": "277df2b064dd0106f7c84b422e03af0eeb5561abf6e786ffd5d5edd82c70504a",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/reference/main-96000-b128/F0_C0_G0/manifest.json": "b1ea9f475e6877a90fea604e8b6b03ae369b43a3a0baa4e9349306b1ac644dd1",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/old-arm64/main-96000-b128/F0_C0_G0/digital_silence.wav": "e2abe8a78af20882927102a22a4d732154c2bc840d46049d23285204537a4d12",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/new-arm64/main-96000-b128/F0_C0_G0/digital_silence.wav": "e2abe8a78af20882927102a22a4d732154c2bc840d46049d23285204537a4d12",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/new-x86_64/main-96000-b128/F0_C0_G0/digital_silence.wav": "e2abe8a78af20882927102a22a4d732154c2bc840d46049d23285204537a4d12",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/native208/main-96000-b128/F0_C0_G0/digital_silence.wav": "8b2ad8a53383baf6e3f352b46cca44dad2702613f96415566544e63d0ed31565",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/reference/main-96000-b128/F0_C0_Gn1137/digital_silence.wav": "277df2b064dd0106f7c84b422e03af0eeb5561abf6e786ffd5d5edd82c70504a",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/reference/main-96000-b128/F0_C0_Gn1137/manifest.json": "82f991af2edeb21aeb4ad85985ebfad96e94bdb88f4b98d6bcce3e1d51891a52",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/old-arm64/main-96000-b128/F0_C0_Gn1137/digital_silence.wav": "e2abe8a78af20882927102a22a4d732154c2bc840d46049d23285204537a4d12",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/new-arm64/main-96000-b128/F0_C0_Gn1137/digital_silence.wav": "e2abe8a78af20882927102a22a4d732154c2bc840d46049d23285204537a4d12",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/new-x86_64/main-96000-b128/F0_C0_Gn1137/digital_silence.wav": "e2abe8a78af20882927102a22a4d732154c2bc840d46049d23285204537a4d12",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/native208/main-96000-b128/F0_C0_Gn1137/digital_silence.wav": "8b2ad8a53383baf6e3f352b46cca44dad2702613f96415566544e63d0ed31565",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/reference/main-96000-b128/F0_C0_Gp583/digital_silence.wav": "277df2b064dd0106f7c84b422e03af0eeb5561abf6e786ffd5d5edd82c70504a",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/reference/main-96000-b128/F0_C0_Gp583/manifest.json": "581e452f30b1524c1afa83c87aca458ecb7b624e8a8ce6b8b317136e6fcb6b32",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/old-arm64/main-96000-b128/F0_C0_Gp583/digital_silence.wav": "e2abe8a78af20882927102a22a4d732154c2bc840d46049d23285204537a4d12",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/new-arm64/main-96000-b128/F0_C0_Gp583/digital_silence.wav": "e2abe8a78af20882927102a22a4d732154c2bc840d46049d23285204537a4d12",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/new-x86_64/main-96000-b128/F0_C0_Gp583/digital_silence.wav": "e2abe8a78af20882927102a22a4d732154c2bc840d46049d23285204537a4d12",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/native208/main-96000-b128/F0_C0_Gp583/digital_silence.wav": "8b2ad8a53383baf6e3f352b46cca44dad2702613f96415566544e63d0ed31565",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/reference/main-96000-b128/F317_C0_Gn279/digital_silence.wav": "277df2b064dd0106f7c84b422e03af0eeb5561abf6e786ffd5d5edd82c70504a",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/reference/main-96000-b128/F317_C0_Gn279/manifest.json": "0bf9a42501f82790e64531ef8eef2c178b7b8fe53c7b4600f32fb32f0ddd7680",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/old-arm64/main-96000-b128/F317_C0_Gn279/digital_silence.wav": "e2abe8a78af20882927102a22a4d732154c2bc840d46049d23285204537a4d12",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/new-arm64/main-96000-b128/F317_C0_Gn279/digital_silence.wav": "e2abe8a78af20882927102a22a4d732154c2bc840d46049d23285204537a4d12",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/new-x86_64/main-96000-b128/F317_C0_Gn279/digital_silence.wav": "e2abe8a78af20882927102a22a4d732154c2bc840d46049d23285204537a4d12",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/native208/main-96000-b128/F317_C0_Gn279/digital_silence.wav": "8b2ad8a53383baf6e3f352b46cca44dad2702613f96415566544e63d0ed31565",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/reference/main-96000-b128/F863_C0_Gp237/digital_silence.wav": "277df2b064dd0106f7c84b422e03af0eeb5561abf6e786ffd5d5edd82c70504a",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/reference/main-96000-b128/F863_C0_Gp237/manifest.json": "306ed9b25e00e0b7eeafab08308b6a92c995373aab9c4fbbd4be12158660d401",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/old-arm64/main-96000-b128/F863_C0_Gp237/digital_silence.wav": "e2abe8a78af20882927102a22a4d732154c2bc840d46049d23285204537a4d12",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/new-arm64/main-96000-b128/F863_C0_Gp237/digital_silence.wav": "e2abe8a78af20882927102a22a4d732154c2bc840d46049d23285204537a4d12",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/new-x86_64/main-96000-b128/F863_C0_Gp237/digital_silence.wav": "e2abe8a78af20882927102a22a4d732154c2bc840d46049d23285204537a4d12",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/native208/main-96000-b128/F863_C0_Gp237/digital_silence.wav": "8b2ad8a53383baf6e3f352b46cca44dad2702613f96415566544e63d0ed31565",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/reference/main-96000-b128/F271_C083_Gn419/digital_silence.wav": "277df2b064dd0106f7c84b422e03af0eeb5561abf6e786ffd5d5edd82c70504a",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/reference/main-96000-b128/F271_C083_Gn419/manifest.json": "e9b157f0649bb88e6075329655b5288ae6a0f473719965cf17c039af54d8f0ad",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/old-arm64/main-96000-b128/F271_C083_Gn419/digital_silence.wav": "e2abe8a78af20882927102a22a4d732154c2bc840d46049d23285204537a4d12",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/new-arm64/main-96000-b128/F271_C083_Gn419/digital_silence.wav": "e2abe8a78af20882927102a22a4d732154c2bc840d46049d23285204537a4d12",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/new-x86_64/main-96000-b128/F271_C083_Gn419/digital_silence.wav": "e2abe8a78af20882927102a22a4d732154c2bc840d46049d23285204537a4d12",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/native208/main-96000-b128/F271_C083_Gn419/digital_silence.wav": "8b2ad8a53383baf6e3f352b46cca44dad2702613f96415566544e63d0ed31565",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/reference/main-96000-b128/F613_C59_Gp171/digital_silence.wav": "277df2b064dd0106f7c84b422e03af0eeb5561abf6e786ffd5d5edd82c70504a",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/reference/main-96000-b128/F613_C59_Gp171/manifest.json": "37e8bdc8d282cf4bc2f35a9511f47247522d31ad2597344f0d2ec207c76d163c",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/old-arm64/main-96000-b128/F613_C59_Gp171/digital_silence.wav": "e2abe8a78af20882927102a22a4d732154c2bc840d46049d23285204537a4d12",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/new-arm64/main-96000-b128/F613_C59_Gp171/digital_silence.wav": "e2abe8a78af20882927102a22a4d732154c2bc840d46049d23285204537a4d12",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/new-x86_64/main-96000-b128/F613_C59_Gp171/digital_silence.wav": "e2abe8a78af20882927102a22a4d732154c2bc840d46049d23285204537a4d12",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/native208/main-96000-b128/F613_C59_Gp171/digital_silence.wav": "8b2ad8a53383baf6e3f352b46cca44dad2702613f96415566544e63d0ed31565",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/reference/main-96000-b128/combined_events/digital_silence.wav": "0c27e93cd455f65b8352c82d9d32443d196187f9edb9a539bf14bd0792e05308",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/reference/main-96000-b128/combined_events/manifest.json": "db7c19de0f5db2b019b63aa3ecafc193126140343966420f57b6f28a0d3d8979",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/old-arm64/main-96000-b128/combined_events/digital_silence.wav": "e2abe8a78af20882927102a22a4d732154c2bc840d46049d23285204537a4d12",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/new-arm64/main-96000-b128/combined_events/digital_silence.wav": "e2abe8a78af20882927102a22a4d732154c2bc840d46049d23285204537a4d12",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/new-x86_64/main-96000-b128/combined_events/digital_silence.wav": "e2abe8a78af20882927102a22a4d732154c2bc840d46049d23285204537a4d12",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/renders/native208/main-96000-b128/combined_events/digital_silence.wav": "8b2ad8a53383baf6e3f352b46cca44dad2702613f96415566544e63d0ed31565"
+  }
+}

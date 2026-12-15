@@ -28,8 +28,8 @@ limitations. Freeze a general source hypothesis and genuine validation inputs an
 artifacts before validation outputs; new data used for fitting becomes selection
 data rather than an unseen validation set.
 
-The 0.2.7 production baseline remains unchanged until a candidate passes its
-declared checks and actual-plugin validation. Measured signal-word agreement in
+The raw 0.2.8 checkpoint passed its declared checks and fresh actual-plugin
+validation as a partial numerical improvement; see the unity validation report. Measured signal-word agreement in
 one path does not establish whole-plugin sonic identity. The remaining Color and
 dynamics mismatches must continue to be reported honestly.
 

@@ -1,0 +1,71 @@
+{
+  "scope": "Functional safety of one exact identity-subspace hypothesis; no reference recording or fitting.",
+  "sanitizer": "Reuse entire established baseline table/stress/alias/nonfinite harness unchanged except source include; add exact-identity and original-false-predicate state/output word checks, including one-ULP unequal histories.",
+  "identity_subspace": "50001 exact-input/state checks including signed zeros;42000 false-predicate comparisons against original process, covering nonunity coefficient and one-ULP or larger unequal audio histories.",
+  "fallback": {
+    "rates": [
+      8000.0,
+      16000.0,
+      32000.0,
+      44099.4,
+      44100.6,
+      47999.4,
+      48000.6,
+      88200.0,
+      95999.4,
+      96000.6,
+      192000.0,
+      384000.0
+    ],
+    "blocks": [
+      1,
+      63,
+      65,
+      157
+    ],
+    "cases": [
+      {
+        "Output": 0.8,
+        "Fatness": 0.0,
+        "Color": 0.0,
+        "Gain": 0.5
+      },
+      {
+        "Output": 1.0,
+        "Fatness": 1.0,
+        "Color": 1.0,
+        "Gain": 1.0
+      },
+      {
+        "Output": 0.0,
+        "Fatness": 0.173,
+        "Color": 0.117,
+        "Gain": 0.071
+      }
+    ],
+    "input": "32771 stereo frames from PCG64 seed 20261215 uniform(-2,2), then declared finite-extreme/nonfinite/subnormal prefix.",
+    "events": [
+      {
+        "frame": 8192,
+        "parameters": {
+          "Output": 0.317,
+          "Fatness": 0.791,
+          "Color": 0.111,
+          "Gain": 0.911
+        }
+      },
+      {
+        "frame": 16384,
+        "parameters": {
+          "Output": 0.8,
+          "Fatness": 0.0,
+          "Color": 0.0,
+          "Gain": 0.5
+        }
+      }
+    ],
+    "gate": "Every H1 output sample finite and every complete H1 output byte equal to H0; all these rates have identifiedHpPair=0."
+  },
+  "source_sha256": "f1097e6bd044fddc6da77bff05c4562a4b99e90dd7ab70f213fd3588ad242119",
+  "no_source_or_model_change": true
+}

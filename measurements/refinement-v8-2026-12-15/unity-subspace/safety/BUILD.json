@@ -1,0 +1,19 @@
+{
+  "command": [
+    "clang++",
+    "-std=c++17",
+    "-O1",
+    "-g",
+    "-fno-omit-frame-pointer",
+    "-fsanitize=address,undefined,float-cast-overflow",
+    "-fno-sanitize-recover=all",
+    "-isystem",
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+    "-I/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unity-subspace/sdk/broad1056",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unity-subspace/safety/sanitizer.cpp",
+    "-o",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unity-subspace/safety/sanitizer"
+  ],
+  "returncode": 0,
+  "binary_sha256": "897cf996db941d72f60865b205c9538b6edd4601f581bbcb90f7f769a7823d1d"
+}

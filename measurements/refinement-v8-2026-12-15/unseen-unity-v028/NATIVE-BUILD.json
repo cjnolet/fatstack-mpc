@@ -1,0 +1,47 @@
+{
+  "compiler": {
+    "command": [
+      "/usr/bin/clang++",
+      "--version"
+    ],
+    "returncode": 0,
+    "stdout": "Apple clang version 21.0.0 (clang-2100.3.34.2)\nTarget: arm64-apple-darwin25.6.0\nThread model: posix\nInstalledDir: /Library/Developer/CommandLineTools/usr/bin\n",
+    "stderr": ""
+  },
+  "compiler_sha256": "61e77a2d557f8677a9da3b403c054c8b6e2d2ba5f6389bce100b55b65977df2e",
+  "compile": {
+    "command": [
+      "/usr/bin/clang++",
+      "-std=c++17",
+      "-O3",
+      "-ffp-contract=off",
+      "-fno-fast-math",
+      "-DNDEBUG",
+      "-arch",
+      "arm64",
+      "-mmacosx-version-min=11.0",
+      "-fvisibility=hidden",
+      "-shared",
+      "-dynamiclib",
+      "-isysroot",
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+      "-isystem",
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+      "-I/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-unity-v028/native208-build/framework",
+      "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-unity-v028/native208-build/bridge.cpp",
+      "-o",
+      "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-unity-v028/native208-build/render.dylib"
+    ],
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "native_sha256": "b509783af4af610e743fcaec09a0bff2bc991b5742fcf1757f3063668de4e68d",
+  "sdk": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+  "sdk_metadata": {
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/SDKSettings.json": "7b93ad7e534cc4b31c6a4e39d19b5e0288acf2168c2649479a796d1cb51939fb",
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/SDKSettings.plist": "90a738dbf3fd88e7f6d35646e19d3a8a716923b9773ce1b67260466d9ceed370"
+  },
+  "flags_caveat": "Actual universal CMakeflags retain default contraction; native explicitly disables implicit contraction. ExactARM/native gate is required.",
+  "compiled_only_never_loaded": true
+}

@@ -1,0 +1,150 @@
+--- closed-scalar-driver.py
++++ fresh-unity-driver.py
+@@ -20,7 +20,11 @@
+ 
+ OUT = Path(__file__).resolve().parent
+ ROOT = OUT.parents[2]
+-FROZEN_SHA = '8dd4f491a4de0e37b9a422157247e69214ebcc50b1abbd3714e082bff30b9872'
++FROZEN_SHA = (hashlib.sha256((OUT / 'FROZEN-BEFORE.json').read_bytes()).hexdigest()
++              if (OUT / 'FROZEN-BEFORE.json').exists() else None)
++INPUT_PLAN_SHA = '3ac8d387f2bec2a18f81b8034f7b76e5b3386991f41ca5b6d641b491cba0119a'
++PLANREV1_SHA = '0811ff03ba8b436c6c8cfc8924b04a703e8ec6e58f94a2523b325a13a96b467f'
++SELECTOR_SHA = 'de382270ed5b7331a74b62c537a396af42ca3bc67e43dd56b3ba8ae3f5e6fe24'
+ HOST = ROOT / 'measurements/refinement-v6-2026-12-15/unseen-full-plugin/frozen-host/FatstackRender'
+ RATES = [44100, 48000, 96000]
+ ROLES = ['reference', 'old-arm64', 'new-arm64', 'new-x86_64']
+@@ -28,8 +32,8 @@
+ NAMES = ['Output', 'Fatness', 'Color', 'Gain']
+ PROBES = ['digital_silence.wav', 'quiet_periodic_multitone.wav',
+           'stepped_full_band_white.wav', 'bus_chirp_impulses.wav']
+-STATIC_C0 = {'F0_C0_G0', 'F0_C0_Gn1137', 'F0_C0_Gp583',
+-             'F317_C0_Gn279', 'F863_C0_Gp237'}
++STATIC_C0 = {'F0_C0_G0', 'F0_C0_Gn1079', 'F0_C0_Gp617',
++             'F283_C0_Gn311', 'F917_C0_Gp183'}
+ TOLERANCE = 1e-6
+ sys.dont_write_bytecode = True
+ 
+@@ -61,8 +65,12 @@
+ 
+ 
+ def check_base():
++    assert FROZEN_SHA is not None
+     assert sha(OUT / 'FROZEN-BEFORE.json') == FROZEN_SHA
+     frozen = read(OUT / 'FROZEN-BEFORE.json')
++    assert frozen['original_input_plan_sha256'] == INPUT_PLAN_SHA
++    assert frozen['planrev1_sha256'] == PLANREV1_SHA
++    assert frozen['selector_sha256'] == SELECTOR_SHA
+     verify_files(frozen['files'])
+     for name, target in frozen['bus_input_symlinks'].items():
+         assert os.readlink(name) == target
+@@ -79,12 +87,22 @@
+ 
+ 
+ def jobs():
+-    return [{'suite': suite, 'rate': rate, 'block': block,
+-             'name': f'{suite}-{rate}-b{block}',
+-             'input': OUT / (f'input-{rate}' if suite == 'main' else f'input-bus-{rate}'),
+-             'fatstack_plan': OUT / f'plan-{suite}-fatstack-{rate}.json',
+-             'reference_plan': OUT / f'plan-{suite}-reference-{rate}.json'}
+-            for rate in RATES for suite, block in [('main', 128), ('odd', 63), ('odd', 65)]]
++    assert sha(OUT / 'PLAN-SELECTOR-REV1.json') == SELECTOR_SHA
++    selector = read(OUT / 'PLAN-SELECTOR-REV1.json')
++    assert selector['selected_revision'] == 1 and selector['conditions_per_role'] == 102
++    result = []
++    for entry in selector['jobs']:
++        reference_plan = OUT / entry['reference_plan']
++        fatstack_plan = OUT / entry['fatstack_and_native_plan']
++        assert reference_plan.resolve().parent == (OUT / 'planrev1').resolve()
++        assert fatstack_plan.resolve().parent == (OUT / 'planrev1').resolve()
++        result.append({'suite': entry['suite'], 'rate': entry['rate'], 'block': entry['block'],
++                       'name': f"{entry['suite']}-{entry['rate']}-b{entry['block']}",
++                       'input': OUT / entry['input'], 'fatstack_plan': fatstack_plan,
++                       'reference_plan': reference_plan})
++    assert [(j['rate'], j['suite'], j['block']) for j in result] == [
++        (rate, suite, block) for rate in RATES for suite, block in [('main',128),('odd',63),('odd',65)]]
++    return result
+ 
+ 
+ def records():
+@@ -120,7 +138,7 @@
+     actual_rate, audio = wavfile.read(path)
+     assert actual_rate == rate, path
+     assert audio.dtype == np.float32, path
+-    assert audio.shape == (round(2.65 * rate) + 29, 2), path
++    assert audio.shape == (round(2.79 * rate) + 37, 2), path
+     assert np.isfinite(audio).all(), path
+     return audio
+ 
+@@ -130,15 +148,7 @@
+     assert all(bits(actual[name]) == bits(value) for name, value in expected.items()), (actual, expected)
+ 
+ 
+-def expected_public_normalized(normalized, index):
+-    """Public JUCE parameter metadata only; never estimates opaque DSP state."""
+-    ranges = [(-24., 6.), (0., 100.), (0., 100.), (-24., 24.)]
+-    start, end = ranges[index]
+-    system = ctypes.CDLL('/usr/lib/libSystem.B.dylib')
+-    system.fmaf.argtypes = [ctypes.c_float] * 3
+-    system.fmaf.restype = ctypes.c_float
+-    plain = np.float32(system.fmaf(end - start, np.float32(normalized), start))
+-    return np.float32(np.float32(plain - np.float32(start)) / np.float32(end - start))
++
+ 
+ 
+ def validate_public_parameters(metadata, case, role):
+@@ -149,8 +159,7 @@
+         matches = [item for item in actual if item['id'] == name or item['name'] == name]
+         assert len(matches) == 1, (role, name, matches)
+         item = matches[0]
+-        expected = (np.float32(normalized) if role == 'reference' else
+-                    expected_public_normalized(normalized, NAMES.index(name)))
++        expected = np.float32(normalized)
+         assert bits(item['normalized']) == bits(expected), (role, name, item['normalized'], float(expected))
+         matched[name] = {'index': item['index'], 'id': item['id'], 'name': item['name'],
+                          'actual_normalized_bits': bits(item['normalized']),
+@@ -169,9 +178,9 @@
+     expected_plugin = (frozen['reference_bundle'] if role == 'reference' else
+                        frozen['old_bundle'] if role == 'old-arm64' else frozen['new_bundle'])
+     assert Path(metadata['plugin']).resolve() == Path(expected_plugin).resolve()
+-    assert metadata['plugin_name'] == ('SausageFattener' if role == 'reference' else 'FATSTACK')
+-    version = '1.4.1.0' if role == 'reference' else '0.2.7' if role == 'old-arm64' else '0.2.8'
+-    assert metadata['plugin_version'] == version
++    expected_metadata = frozen['actual_expected_metadata'][role]
++    assert metadata['plugin_name'] == expected_metadata['plugin_name']
++    assert metadata['plugin_version'] == expected_metadata['plugin_version']
+     assert metadata['host'] == 'JUCE 8.0.12'
+     assert metadata['sample_rate'] == job['rate'] and metadata['buffer_size'] == job['block']
+     assert metadata['warmup_cycles'] == 0 and metadata['latency_compensation'] is False
+@@ -188,12 +197,12 @@
+     assert {p.name for p in folder.glob('*.wav')} == set(probes)
+     assert not list(folder.glob('*.tmp*'))
+     for row in file_rows:
+-        assert row['frames'] == round(2.65 * job['rate']) + 29 and row['latency_samples'] == 0
++        assert row['frames'] == round(2.79 * job['rate']) + 37 and row['latency_samples'] == 0
+         assert Path(row['input']).resolve() == (job['input'] / row['file']).resolve()
+         audio = load_audio(folder / row['file'], job['rate'])
+         peak = float(np.max(np.abs(audio)))
+         rms = float(np.sqrt(np.mean(audio.astype(np.float64) ** 2)))
+-        assert np.isclose(row['peak'], peak, rtol=1e-12, atol=1e-18)
++        assert bits(row['peak']) == bits(peak), (row['peak'], peak)
+         # Host accumulates serially; numpy may reduce in a different order.
+         assert np.isclose(row['rms'], rms, rtol=1e-10, atol=1e-18), (row['rms'], rms)
+     return {'manifest': str(path.relative_to(OUT)), 'manifest_sha256': sha(path),
+@@ -217,6 +226,8 @@
+         'mandatory_phase_order': ['native208_all102_publish_and_hash'] + ROLES + ['analyze'],
+         'metadata_exactness': 'Parameter and event float32 words and keysets exact; JSON decimal serialization is not treated as a new parameter coordinate.',
+         'C0_gate': 'Five static Color=0 cases only,15main audio conditions/rate; combined_events excluded.',
++        'plan_selector_sha256': SELECTOR_SHA, 'plan_revision_sha256': PLANREV1_SHA,
++        'metadata_corrections_upfront': 'Exact peak float32 word and requested public host-cache normalized float32 words.',
+         'no_audio_yet': True})
+     print(json.dumps({'driver_lock_sha256': sha(OUT / 'DRIVER-FROZEN-BEFORE.json'),
+                       'driver_sha256': sha(Path(__file__)), 'audio_generated': False}), flush=True)
+@@ -513,7 +524,7 @@
+         writer = csv.DictWriter(stream, fieldnames=list(flat[0]))
+         writer.writeheader()
+         writer.writerows(flat)
+-    lines = ['# Fresh scalar v0.2.8 validation', '',
++    lines = ['# Fresh unity v0.2.8 validation', '',
+              'All samples scored raw, with startup, automation, quiet intervals and reentry retained.', '',
+              f'Declared gates: {sum(gates.values())}/{len(gates)} pass.',
+              f'Conditions per role: 96 main (72 audio +24 silence) and6 reused odd audio.',

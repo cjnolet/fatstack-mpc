@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.22)
-project(FatstackDesktop VERSION 0.2.7 LANGUAGES C CXX)
+project(FatstackDesktop VERSION 0.2.8 LANGUAGES C CXX)
 
 set(JUCE_DIR "" CACHE PATH "JUCE source checkout (tested with 8.0.12)")
 set(MPC_SDK_DIR "" CACHE PATH "MPC Plugin SDK source checkout")
@@ -8,12 +8,12 @@ if(NOT EXISTS "${JUCE_DIR}/CMakeLists.txt" OR NOT EXISTS "${MPC_SDK_DIR}/framewo
 endif()
 add_subdirectory("${JUCE_DIR}" "${CMAKE_BINARY_DIR}/JUCE" EXCLUDE_FROM_ALL)
 juce_add_plugin(FATSTACK
-    COMPANY_NAME "Corey Nolet"
+    COMPANY_NAME "FreqHeads"
     BUNDLE_ID "com.coreynolet.fatstack"
     PLUGIN_MANUFACTURER_CODE Cnlt
     PLUGIN_CODE CnFs
     FORMATS VST3
-    PRODUCT_NAME "FATSTACK"
+    PRODUCT_NAME "Fatstack"
     IS_SYNTH FALSE
     NEEDS_MIDI_INPUT FALSE
     NEEDS_MIDI_OUTPUT FALSE

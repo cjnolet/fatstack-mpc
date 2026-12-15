@@ -1,0 +1,50 @@
+{
+  "status": "FIXED_FROM_SILENCE_BEFORE_NONZERO_SCORING",
+  "bias_sign": "Negative in zero-based host call0, positive in call1, alternating every actual call including event splits.",
+  "amplitude": {
+    "observed_float32_word": "0x219392ef",
+    "observed_value": 1.000000045813705e-18,
+    "observed_exact": {
+      "numerator": 9671407,
+      "denominator": 9671406556917033397649408
+    },
+    "positive_rounding_cell": {
+      "lower": {
+        "numerator": 19342813,
+        "denominator": 19342813113834066795298816
+      },
+      "upper": {
+        "numerator": 19342815,
+        "denominator": 19342813113834066795298816
+      },
+      "both_endpoints_open_RNE": true,
+      "reason": "Observed word has odd significand; ties round to adjacent even words."
+    },
+    "identifiability": "Silence identifies the rounded float word and this interval, not a unique unrounded internal bias or injection stage."
+  },
+  "canonical_representative": "Use A=float32word0x219392ef as the directly observed representative; no amplitude search. The complete internal rounding cell remains unidentifiable.",
+  "nonzero_scope": "All three saved main F0_C0_G0 quiet_periodic_multitone inputs and reference/newARM outputs. No new DSP audio, native call or plugin render.",
+  "H0_post_rounded_float_addition": {
+    "prediction": "float32(existing_new_ARM_float + signed_float32_A) at every sample, same sign in both channels per host call.",
+    "assumption": "The reference differs from the existing graph only by a literal late float addition after its current output rounding.",
+    "score": "Complete raw predicted-versus-reference words and RMS/max, including all newly broken baseline matches."
+  },
+  "H1_same_final_unrounded_product_FMA": {
+    "prediction": "A final operation round32(P+b) is monotone relative to round32(P): negative-call reference<=baseline; positive-call reference>=baseline, for any positive amplitude in the silence rounding cell.",
+    "assumption": "Same unrounded final product P as the existing graph, and the silence-derived phase persists during active processing.",
+    "score": "Count every saved quiet reference/baseline word violating the necessary signed inequality. This is a necessary constraint, not a complete numeric FMA prediction or inference of upstream P."
+  },
+  "H2_float_input_addition": {
+    "prediction": "The input boundary becomes float32(saved_input_float + signed_float32_A). If every input word is unchanged, deterministic downstream graph output remains baseline.",
+    "assumption": "Bias is rounded with the original float input before the unchanged graph; no persistent internal bias/state not represented by this addition.",
+    "score": "Count mutated input words; prove unchangedness for the entire silence-derived magnitude cell if its upper magnitude is below every input float rounding half-spacing. Do not rerender any changed input."
+  },
+  "H3_silence_idle_only_emission": {
+    "prediction": "No floor addition while a stereo input exceeds the known idle input boundary; quiet output remains baseline.",
+    "assumption": "Floor emitted only by the input-inactive path, with no bias inside active filter arithmetic. Input activity alone does not identify downstream stage wake/bypass states, which this limited hypothesis does not model.",
+    "score": "Check all saved quiet stereo input joint magnitudes exceed idle threshold; report baseline mismatch count under this input-gate-only hypothesis."
+  },
+  "competing_mechanisms": "A double RBJ unity Color IIR without a zero-gain shortcut can accumulate roundoff near a zero crossing. Parent/startup own that separate trace. Double/internal input bias and more complex stage-specific bias are not numerically identified here.",
+  "interpretation": "These are conditional, general operation hypotheses. Do not choose a sign, amplitude, stage or parameter correction to repair a known sample. Reject incompatible hypotheses without changing the model. Passing a necessary bound is not causal proof.",
+  "priority": "Audible Color/automation residuals remain the main task; this study does not promote a candidate."
+}

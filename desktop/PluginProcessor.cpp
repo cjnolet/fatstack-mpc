@@ -54,7 +54,7 @@ public:
         }
     }
 
-    const juce::String getName() const override { return "FATSTACK"; }
+    const juce::String getName() const override { return "Fatstack"; }
     bool acceptsMidi() const override { return false; }
     bool producesMidi() const override { return false; }
     double getTailLengthSeconds() const override { return 0.5; }

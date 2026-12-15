@@ -1,0 +1,60 @@
+--- frozen native208
++++ read-only intermediate copies
+@@ -362,9 +362,19 @@
+ 
+                 for(int ch=0;ch<2;++ch)for(int n=0;n<count;++n) {
+                     filters[ch][stage].c=stage<2?p[n].hp[stage]:p[n].eq;
++                    if(stage==2) {
++                        saveTrace(offset+n,ch,1,a[ch][n]);
++                        const auto& f=filters[ch][stage];
++                        saveTrace(offset+n,ch,14,f.c.b0);saveTrace(offset+n,ch,15,f.c.b1);saveTrace(offset+n,ch,16,f.c.b2);
++                        saveTrace(offset+n,ch,17,f.c.a1);saveTrace(offset+n,ch,18,f.c.a2);
++                        saveTrace(offset+n,ch,19,f.x1);saveTrace(offset+n,ch,20,f.x2);
++                        saveTrace(offset+n,ch,21,f.y1);saveTrace(offset+n,ch,22,f.y2);saveTrace(offset+n,ch,32,awake);
++                    }
+                     b[ch][n]=!awake?a[ch][n]:(stage<2 && identifiedHpPair)
+                         ?filters[ch][stage].processMeasured(static_cast<float>(a[ch][n]))
+                         :filters[ch][stage].process(a[ch][n]);
++                    if(stage==1)saveTrace(offset+n,ch,0,b[ch][n]);
++                    if(stage==2) {saveTrace(offset+n,ch,2,b[ch][n]);saveTrace(offset+n,ch,3,static_cast<float>(b[ch][n]));}
+                 }
+                 idleGates[stage].end(a[0],a[1],b[0],b[1],count,sampleRate);
+                 for(int ch=0;ch<2;++ch)std::copy(b[ch],b[ch]+count,a[ch]);
+@@ -372,6 +382,7 @@
+             const bool gainAwake=idleGates[3].begin(a[0],a[1],count);
+             for(int ch=0;ch<2;++ch)for(int n=0;n<count;++n)
+                 b[ch][n]=gainAwake?a[ch][n]*p[n].inGain:a[ch][n];
++            for(int ch=0;ch<2;++ch)for(int n=0;n<count;++n){saveTrace(offset+n,ch,4,b[ch][n]);saveTrace(offset+n,ch,31,p[n].inGain);}
+             idleGates[3].end(a[0],a[1],b[0],b[1],count,sampleRate);
+             for(int ch=0;ch<2;++ch)std::copy(b[ch],b[ch]+count,a[ch]);
+             const bool compAwake=idleGates[4].begin(a[0],a[1],count);
+@@ -389,6 +400,10 @@
+                         const float input=measuredAudioFloat(a[ch][n]);
+                         const float reduced=measuredAudioFloat(double(input)*static_cast<float>(reduction));
+                         b[ch][n]=measuredAudioFloat(double(reduced)*static_cast<float>(p[n].rawMakeup));
++                        saveTrace(offset+n,ch,5,input);saveTrace(offset+n,ch,6,reduced);saveTrace(offset+n,ch,7,b[ch][n]);
++                        saveTrace(offset+n,ch,23,reduction);saveTrace(offset+n,ch,24,p[n].rawMakeup);
++                        saveTrace(offset+n,ch,25,linear);saveTrace(offset+n,ch,26,level);saveTrace(offset+n,ch,27,envelope);
++                        saveTrace(offset+n,ch,28,ratio);saveTrace(offset+n,ch,29,p[n].threshold);saveTrace(offset+n,ch,33,compAwake);
+                     } else {
+                         b[ch][n]=compAwake?a[ch][n]*linear*reduction*p[n].fatGain/limiterUnityGain:a[ch][n];
+                     }
+@@ -402,13 +417,18 @@
+                     const float input=measuredAudioFloat(a[ch][n]);
+                     const float driven=measuredAudioFloat(double(input)*static_cast<float>(limiterInputGain));
+                     b[ch][n]=static_cast<float>(tables.limit(double(driven)*ceiling,p[n].knee));
++                    saveTrace(offset+n,ch,8,input);saveTrace(offset+n,ch,9,driven);saveTrace(offset+n,ch,10,double(driven)*ceiling);
++                    saveTrace(offset+n,ch,11,b[ch][n]);saveTrace(offset+n,ch,30,p[n].knee);saveTrace(offset+n,ch,34,limitAwake);
+                 } else {
+                     b[ch][n]=limitAwake?tables.limit(a[ch][n]*limiterUnityGain,p[n].knee):a[ch][n];
+                 }
+             }
+             idleGates[5].end(a[0],a[1],b[0],b[1],count,sampleRate);
+             for(int ch=0;ch<std::min(context.numOutputs,2);++ch)for(int n=0;n<count;++n)
++            {
+                 context.outputs[ch][offset+n]=static_cast<float>(b[ch][n]*p[n].outGain);
++                saveTrace(offset+n,ch,12,p[n].outGain);saveTrace(offset+n,ch,13,context.outputs[ch][offset+n]);
++            }
+         }
+     }
+ 
