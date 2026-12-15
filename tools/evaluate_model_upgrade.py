@@ -81,13 +81,15 @@ def summarize(rows):
 
 
 def render_markdown(report):
+    before_version = report["binaries"]["baseline"].get("version", "baseline")
+    after_version = report["binaries"]["candidate"].get("version", "candidate")
     lines = [
         "# Compiled FATSTACK model upgrade validation", "",
-        "This compares the actual compiled FATSTACK 0.1.0 baseline and rebuilt 0.2.0 candidate against exactly the same Sausage Fattener 1.4.1 reference recordings. It does not substitute Python predictions for the rebuilt plugin.", "",
+        f"This compares the actual compiled FATSTACK {before_version} baseline and rebuilt {after_version} candidate against exactly the same Sausage Fattener 1.4.1 reference recordings. It does not substitute Python predictions for the rebuilt plugin.", "",
         "Raw, complete renders are the primary result. A separate diagnostic excludes the first 0.5 seconds to describe settled behavior; it does not suppress startup differences from the primary result.", "",
         "## Before and after", "",
         "Named silence probes are excluded from the means and medians below and counted separately.", "",
-        "| Cohort | Cases | Raw mean absolute level error, dB (0.1 → 0.2) | Raw median relative waveform error, dB (0.1 → 0.2) | After first 0.5 s: mean level error, dB (0.1 → 0.2) |",
+        "| Cohort | Cases | Raw mean absolute level error, dB (before → after) | Raw median relative waveform error, dB (before → after) | After first 0.5 s: mean level error, dB (before → after) |",
         "|---|---:|---:|---:|---:|",
     ]
     for name in ("all_non_silence", "grid_44100_128_non_silence", "synthetic_music_non_silence"):
@@ -106,7 +108,7 @@ def render_markdown(report):
         f"There are {report['groups']['named_silence']['cases']} named-silence comparisons, reported separately in the JSON. The largest raw non-silence sample error is {group['raw']['candidate']['maximum_absolute_sample_error']:.8g}.",
         f"The largest sample discrepancy occurs at {worst_peak['sample_rate']} Hz, {worst_peak['setting']}, `{worst_peak['probe']}`: {worst_peak['candidate']['raw']['max_abs_sample_error']:.6g} over the complete render, versus {worst_peak['candidate']['after_first_0_5_seconds']['max_abs_sample_error']:.6g} after the first 0.5 seconds. This remaining transient difference is not erased by the small aggregate level error.",
         "", "## Rate breakdown", "",
-        "| Sample rate | Cases | Raw mean absolute level error, dB (0.1 → 0.2) | After first 0.5 s, dB (0.1 → 0.2) |",
+        "| Sample rate | Cases | Raw mean absolute level error, dB (before → after) | After first 0.5 s, dB (before → after) |",
         "|---:|---:|---:|---:|",
     ]
     for rate, group in report["by_rate"].items():
@@ -205,6 +207,7 @@ def main():
     source_root = Path(__file__).resolve().parents[1]
     source_hashes = {str(path.relative_to(source_root)): sha256(path)
                      for path in sorted((source_root / "plugins/Fatstack/src").glob("*")) if path.is_file()}
+    source_hashes = new_index.get("candidate_source_sha256", source_hashes)
     binaries = {}
     for role, path_text in (("baseline", old_index["candidate_plugin"]), ("candidate", new_index["candidate_plugin"]),
                             ("reference", new_index["reference_plugin"])):
@@ -213,8 +216,11 @@ def main():
         binary = bundle / "Contents/MacOS" / info["CFBundleExecutable"]
         binaries[role] = {"bundle": str(bundle), "version": info.get("CFBundleShortVersionString"),
                           "binary_sha256": sha256(binary), "binary_mtime_ns": binary.stat().st_mtime_ns}
+        recorded = (old_index if role == "baseline" else new_index).get("candidate_binary_sha256") if role != "reference" else None
+        if recorded is not None and recorded != binaries[role]["binary_sha256"]:
+            raise ValueError(f"{role} binary changed since its recorded renders")
     report = {
-        "comparison": "Actual compiled FATSTACK0.1.0 baseline versus actual compiled FATSTACK0.2.0 candidate, same reference renders",
+        "comparison": f"Actual compiled FATSTACK {binaries['baseline']['version']} baseline versus actual compiled FATSTACK {binaries['candidate']['version']} candidate, same reference renders",
         "baseline_index": str(args.baseline_index.resolve()), "candidate_index": str(args.candidate_index.resolve()),
         "sample_tolerance": TOLERANCE, "primary_window": "raw complete render",
         "diagnostic_window": "after first0.5seconds", "diagnostic_start_seconds": TRIM_SECONDS,
@@ -222,7 +228,7 @@ def main():
         "development_data_overlap": True,
         "overlap_note": "Controls and probes were available during identification; independent novel probes reported separately",
         "source_sha256": source_hashes, "binaries": binaries,
-        "hash_capture_note": "Source and binary hashes captured at analysis time; keep the rendered candidate build unchanged until analysis completes",
+        "hash_capture_note": "New matrices freeze candidate source/binary hashes at render time and verify the binary at analysis; older index hashes are captured at analysis time",
         "groups": groups,
         "by_rate": {str(rate): summarize([row for row in non_silence if row["sample_rate"] == rate]) for rate in (44100, 48000, 96000)},
         "by_probe": {probe: summarize([row for row in non_silence if row["probe"] == probe]) for probe in sorted({row["probe"] for row in non_silence})},
@@ -239,7 +245,7 @@ def main():
                 flat.update({f"{version}_{window}_{key}": value for key, value in measured.items()})
         flattened.append(flat)
     with (args.output / "cases.csv").open("w", newline="") as stream:
-        writer = csv.DictWriter(stream, fieldnames=list(flattened[0]))
+        writer = csv.DictWriter(stream, fieldnames=list(flattened[0]), lineterminator="\n")
         writer.writeheader()
         writer.writerows(flattened)
     (args.output / "REPORT.md").write_text(render_markdown(report))

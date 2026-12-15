@@ -1,0 +1,2458 @@
+{
+  "scope": "Reference-derived linear startup signal and approximated static Color=50 automation input path. No audio alignment or fitted output gain.",
+  "makeup": "Recovered float absolute-dB decay FMA with stagnation snap and fastapprox conversion.",
+  "header_sha256": "045045860b5fbb610c57577b8781e4450ddf5c80eace18657dce2f45b2df6ed4",
+  "helper_sha256": "7a5f8fb07d251c55e4d342c944f33bfb43fe4e46bd7b00a7c0151824e607efab",
+  "summary": [
+    {
+      "model": "fast_db_minus1_minus34_normalized/float_decay_fma_without_snap",
+      "max_abs_error": 0.013927309999730797,
+      "mean_rmse": 0.0018249145797874773,
+      "median_relative_error_db": -51.70978261514868
+    },
+    {
+      "model": "std_db_minus34/float_decay_fma_without_snap",
+      "max_abs_error": 0.013909193972783007,
+      "mean_rmse": 0.0018253421776063174,
+      "median_relative_error_db": -51.71179615514205
+    },
+    {
+      "model": "fast_db_minus1_minus34_normalized/float_decay_fma_snap",
+      "max_abs_error": 0.013927309999730797,
+      "mean_rmse": 0.0018257481559413315,
+      "median_relative_error_db": -51.70832265422763
+    },
+    {
+      "model": "std_db_minus34/float_decay_fma_snap",
+      "max_abs_error": 0.013909193972783007,
+      "mean_rmse": 0.0018261777887734738,
+      "median_relative_error_db": -51.71037910448368
+    },
+    {
+      "model": "fast_db_minus34/float_decay_fma_without_snap",
+      "max_abs_error": 0.013916956617282539,
+      "mean_rmse": 0.0018271795250671796,
+      "median_relative_error_db": -51.70942307497708
+    },
+    {
+      "model": "fast_db_minus34/float_decay_fma_snap",
+      "max_abs_error": 0.013916956617282539,
+      "mean_rmse": 0.0018280300907825445,
+      "median_relative_error_db": -51.70805050594555
+    },
+    {
+      "model": "fast_db1_times_fast_db_minus1_minus34/float_decay_fma_without_snap",
+      "max_abs_error": 0.013940256855311972,
+      "mean_rmse": 0.0018297173782583706,
+      "median_relative_error_db": -51.69448440730587
+    },
+    {
+      "model": "fast_db1_times_fast_db_minus1_minus34/float_decay_fma_snap",
+      "max_abs_error": 0.013948027703917232,
+      "mean_rmse": 0.0018306193180802263,
+      "median_relative_error_db": -51.69296827944792
+    },
+    {
+      "model": "fast_db_minus1_minus34_normalized/double_alpha10ms",
+      "max_abs_error": 0.016275081689240967,
+      "mean_rmse": 0.0018546152628094632,
+      "median_relative_error_db": -51.734838262998565
+    },
+    {
+      "model": "std_db_minus34/double_alpha10ms",
+      "max_abs_error": 0.016275081689240967,
+      "mean_rmse": 0.001855034374065671,
+      "median_relative_error_db": -51.7368059854154
+    },
+    {
+      "model": "fast_db_minus34/double_alpha10ms",
+      "max_abs_error": 0.016275081689240967,
+      "mean_rmse": 0.0018569839632533835,
+      "median_relative_error_db": -51.73445736976526
+    },
+    {
+      "model": "fast_db1_times_fast_db_minus1_minus34/double_alpha10ms",
+      "max_abs_error": 0.01631114782989207,
+      "mean_rmse": 0.0018599718310975235,
+      "median_relative_error_db": -51.722293658256106
+    }
+  ],
+  "rows": [
+    {
+      "kind": "training",
+      "model": "std_db_minus34/double_alpha10ms",
+      "rate": 96000,
+      "color": 0,
+      "max_abs_error": 0.005743867907128997,
+      "rmse": 0.0006417693287860984,
+      "relative_error_db": -61.73269397463439
+    },
+    {
+      "kind": "training",
+      "model": "std_db_minus34/double_alpha10ms",
+      "rate": 96000,
+      "color": 100,
+      "max_abs_error": 0.025674933242223252,
+      "rmse": 0.0032899819415691625,
+      "relative_error_db": -47.68213197355362
+    },
+    {
+      "kind": "automation",
+      "model": "std_db_minus34/double_alpha10ms",
+      "rate": 44100,
+      "probe": "noise.wav",
+      "event_frame": 33088,
+      "max_abs_error": 0.012163339546471308,
+      "rmse": 0.0021704586550478945,
+      "relative_error_db": -51.14140820363793
+    },
+    {
+      "kind": "automation",
+      "model": "std_db_minus34/double_alpha10ms",
+      "rate": 44100,
+      "probe": "noise.wav",
+      "event_frame": 66176,
+      "max_abs_error": 0.01184380033385557,
+      "rmse": 0.0004699631951718665,
+      "relative_error_db": -52.668303960504105
+    },
+    {
+      "kind": "automation",
+      "model": "std_db_minus34/double_alpha10ms",
+      "rate": 44100,
+      "probe": "noise.wav",
+      "event_frame": 99200,
+      "max_abs_error": 0.01191587995384391,
+      "rmse": 0.0021422337854771173,
+      "relative_error_db": -49.0446957890114
+    },
+    {
+      "kind": "automation",
+      "model": "std_db_minus34/double_alpha10ms",
+      "rate": 44100,
+      "probe": "stereo_tones.wav",
+      "event_frame": 33088,
+      "max_abs_error": 0.011948573990807176,
+      "rmse": 0.0018829350596733917,
+      "relative_error_db": -53.45618714630035
+    },
+    {
+      "kind": "automation",
+      "model": "std_db_minus34/double_alpha10ms",
+      "rate": 44100,
+      "probe": "stereo_tones.wav",
+      "event_frame": 66176,
+      "max_abs_error": 0.011877561303219597,
+      "rmse": 0.0005682825229588132,
+      "relative_error_db": -54.8243742964256
+    },
+    {
+      "kind": "automation",
+      "model": "std_db_minus34/double_alpha10ms",
+      "rate": 44100,
+      "probe": "stereo_tones.wav",
+      "event_frame": 99200,
+      "max_abs_error": 0.01192056759332738,
+      "rmse": 0.0035708045941549526,
+      "relative_error_db": -46.79547946655872
+    },
+    {
+      "kind": "automation",
+      "model": "std_db_minus34/double_alpha10ms",
+      "rate": 44100,
+      "probe": "quiet_noise.wav",
+      "event_frame": 33088,
+      "max_abs_error": 1.4124859612140925e-06,
+      "rmse": 4.3947160447444285e-07,
+      "relative_error_db": -73.81882698751524
+    },
+    {
+      "kind": "automation",
+      "model": "std_db_minus34/double_alpha10ms",
+      "rate": 44100,
+      "probe": "quiet_noise.wav",
+      "event_frame": 66176,
+      "max_abs_error": 6.98117984504476e-07,
+      "rmse": 3.466816859201324e-08,
+      "relative_error_db": -75.19158545476313
+    },
+    {
+      "kind": "automation",
+      "model": "std_db_minus34/double_alpha10ms",
+      "rate": 44100,
+      "probe": "quiet_noise.wav",
+      "event_frame": 99200,
+      "max_abs_error": 1.7463117364495406e-07,
+      "rmse": 4.950679194649557e-08,
+      "relative_error_db": -73.32468849053444
+    },
+    {
+      "kind": "automation",
+      "model": "std_db_minus34/double_alpha10ms",
+      "rate": 96000,
+      "probe": "noise.wav",
+      "event_frame": 72000,
+      "max_abs_error": 0.015855667515651373,
+      "rmse": 0.002482174251065227,
+      "relative_error_db": -49.93399926373215
+    },
+    {
+      "kind": "automation",
+      "model": "std_db_minus34/double_alpha10ms",
+      "rate": 96000,
+      "probe": "noise.wav",
+      "event_frame": 144000,
+      "max_abs_error": 0.012355966909489258,
+      "rmse": 0.00047311240344703,
+      "relative_error_db": -52.33220376719288
+    },
+    {
+      "kind": "automation",
+      "model": "std_db_minus34/double_alpha10ms",
+      "rate": 96000,
+      "probe": "noise.wav",
+      "event_frame": 216000,
+      "max_abs_error": 0.012281315660013448,
+      "rmse": 0.002153668678033548,
+      "relative_error_db": -48.92019908266907
+    },
+    {
+      "kind": "automation",
+      "model": "std_db_minus34/double_alpha10ms",
+      "rate": 96000,
+      "probe": "stereo_tones.wav",
+      "event_frame": 72000,
+      "max_abs_error": 0.016275081689240967,
+      "rmse": 0.00207241382782536,
+      "relative_error_db": -52.62390256100224
+    },
+    {
+      "kind": "automation",
+      "model": "std_db_minus34/double_alpha10ms",
+      "rate": 96000,
+      "probe": "stereo_tones.wav",
+      "event_frame": 144000,
+      "max_abs_error": 0.01205328013560647,
+      "rmse": 0.0006033749926062607,
+      "relative_error_db": -54.31871871481985
+    },
+    {
+      "kind": "automation",
+      "model": "std_db_minus34/double_alpha10ms",
+      "rate": 96000,
+      "probe": "stereo_tones.wav",
+      "event_frame": 216000,
+      "max_abs_error": 0.013205023730022192,
+      "rmse": 0.003670990523326588,
+      "relative_error_db": -46.55526722687637
+    },
+    {
+      "kind": "automation",
+      "model": "std_db_minus34/double_alpha10ms",
+      "rate": 96000,
+      "probe": "quiet_noise.wav",
+      "event_frame": 72000,
+      "max_abs_error": 4.007854098185288e-06,
+      "rmse": 1.4649240458195266e-06,
+      "relative_error_db": -62.56671621054288
+    },
+    {
+      "kind": "automation",
+      "model": "std_db_minus34/double_alpha10ms",
+      "rate": 96000,
+      "probe": "quiet_noise.wav",
+      "event_frame": 144000,
+      "max_abs_error": 3.0939363012592e-06,
+      "rmse": 2.1761389074136384e-07,
+      "relative_error_db": -57.875260035620784
+    },
+    {
+      "kind": "automation",
+      "model": "std_db_minus34/double_alpha10ms",
+      "rate": 96000,
+      "probe": "quiet_noise.wav",
+      "event_frame": 216000,
+      "max_abs_error": 4.0691415797739373e-07,
+      "rmse": 1.3605537062827848e-07,
+      "relative_error_db": -63.826690304553686
+    },
+    {
+      "kind": "training",
+      "model": "std_db_minus34/float_decay_fma_snap",
+      "rate": 96000,
+      "color": 0,
+      "max_abs_error": 8.505536822434046e-05,
+      "rmse": 1.1264283483297989e-05,
+      "relative_error_db": -96.84620169406381
+    },
+    {
+      "kind": "training",
+      "model": "std_db_minus34/float_decay_fma_snap",
+      "rate": 96000,
+      "color": 100,
+      "max_abs_error": 0.025678317196383915,
+      "rmse": 0.0031697277258427702,
+      "relative_error_db": -48.00556308315075
+    },
+    {
+      "kind": "automation",
+      "model": "std_db_minus34/float_decay_fma_snap",
+      "rate": 44100,
+      "probe": "noise.wav",
+      "event_frame": 33088,
+      "max_abs_error": 0.012165978937518362,
+      "rmse": 0.0021782492760386504,
+      "relative_error_db": -51.11028698436918
+    },
+    {
+      "kind": "automation",
+      "model": "std_db_minus34/float_decay_fma_snap",
+      "rate": 44100,
+      "probe": "noise.wav",
+      "event_frame": 66176,
+      "max_abs_error": 0.01184380033385557,
+      "rmse": 0.0004690711231172691,
+      "relative_error_db": -52.68480696065108
+    },
+    {
+      "kind": "automation",
+      "model": "std_db_minus34/float_decay_fma_snap",
+      "rate": 44100,
+      "probe": "noise.wav",
+      "event_frame": 99200,
+      "max_abs_error": 0.01191587995384391,
+      "rmse": 0.002143374286823918,
+      "relative_error_db": -49.040072748874685
+    },
+    {
+      "kind": "automation",
+      "model": "std_db_minus34/float_decay_fma_snap",
+      "rate": 44100,
+      "probe": "stereo_tones.wav",
+      "event_frame": 33088,
+      "max_abs_error": 0.012112309760338502,
+      "rmse": 0.0018883171637912716,
+      "relative_error_db": -53.43139517198712
+    },
+    {
+      "kind": "automation",
+      "model": "std_db_minus34/float_decay_fma_snap",
+      "rate": 44100,
+      "probe": "stereo_tones.wav",
+      "event_frame": 66176,
+      "max_abs_error": 0.011877561303219597,
+      "rmse": 0.0005679041967099173,
+      "relative_error_db": -54.830158733278566
+    },
+    {
+      "kind": "automation",
+      "model": "std_db_minus34/float_decay_fma_snap",
+      "rate": 44100,
+      "probe": "stereo_tones.wav",
+      "event_frame": 99200,
+      "max_abs_error": 0.011923826471681442,
+      "rmse": 0.0035745478061156638,
+      "relative_error_db": -46.786378969582344
+    },
+    {
+      "kind": "automation",
+      "model": "std_db_minus34/float_decay_fma_snap",
+      "rate": 44100,
+      "probe": "quiet_noise.wav",
+      "event_frame": 33088,
+      "max_abs_error": 1.4124859612140925e-06,
+      "rmse": 4.3947160447444285e-07,
+      "relative_error_db": -73.81882698751524
+    },
+    {
+      "kind": "automation",
+      "model": "std_db_minus34/float_decay_fma_snap",
+      "rate": 44100,
+      "probe": "quiet_noise.wav",
+      "event_frame": 66176,
+      "max_abs_error": 6.98117984504476e-07,
+      "rmse": 3.466816859201324e-08,
+      "relative_error_db": -75.19158545476313
+    },
+    {
+      "kind": "automation",
+      "model": "std_db_minus34/float_decay_fma_snap",
+      "rate": 44100,
+      "probe": "quiet_noise.wav",
+      "event_frame": 99200,
+      "max_abs_error": 1.7463117364495406e-07,
+      "rmse": 4.950679194649557e-08,
+      "relative_error_db": -73.32468849053444
+    },
+    {
+      "kind": "automation",
+      "model": "std_db_minus34/float_decay_fma_snap",
+      "rate": 96000,
+      "probe": "noise.wav",
+      "event_frame": 72000,
+      "max_abs_error": 0.013296621892571414,
+      "rmse": 0.00230290727944787,
+      "relative_error_db": -50.585115534711576
+    },
+    {
+      "kind": "automation",
+      "model": "std_db_minus34/float_decay_fma_snap",
+      "rate": 96000,
+      "probe": "noise.wav",
+      "event_frame": 144000,
+      "max_abs_error": 0.012355966909489258,
+      "rmse": 0.00047429763715241713,
+      "relative_error_db": -52.310471224598174
+    },
+    {
+      "kind": "automation",
+      "model": "std_db_minus34/float_decay_fma_snap",
+      "rate": 96000,
+      "probe": "noise.wav",
+      "event_frame": 216000,
+      "max_abs_error": 0.012229050344839343,
+      "rmse": 0.002150274392690701,
+      "relative_error_db": -48.93389926109427
+    },
+    {
+      "kind": "automation",
+      "model": "std_db_minus34/float_decay_fma_snap",
+      "rate": 96000,
+      "probe": "stereo_tones.wav",
+      "event_frame": 72000,
+      "max_abs_error": 0.013909193972783007,
+      "rmse": 0.0019380250349507093,
+      "relative_error_db": -53.20624453130903
+    },
+    {
+      "kind": "automation",
+      "model": "std_db_minus34/float_decay_fma_snap",
+      "rate": 96000,
+      "probe": "stereo_tones.wav",
+      "event_frame": 144000,
+      "max_abs_error": 0.01205328013560647,
+      "rmse": 0.0006037780545529896,
+      "relative_error_db": -54.312918370406315
+    },
+    {
+      "kind": "automation",
+      "model": "std_db_minus34/float_decay_fma_snap",
+      "rate": 96000,
+      "probe": "stereo_tones.wav",
+      "event_frame": 216000,
+      "max_abs_error": 0.012339870209741921,
+      "rmse": 0.003623387213890311,
+      "relative_error_db": -46.66863754497051
+    },
+    {
+      "kind": "automation",
+      "model": "std_db_minus34/float_decay_fma_snap",
+      "rate": 96000,
+      "probe": "quiet_noise.wav",
+      "event_frame": 72000,
+      "max_abs_error": 4.007854098185288e-06,
+      "rmse": 1.4649240458195266e-06,
+      "relative_error_db": -62.56671621054288
+    },
+    {
+      "kind": "automation",
+      "model": "std_db_minus34/float_decay_fma_snap",
+      "rate": 96000,
+      "probe": "quiet_noise.wav",
+      "event_frame": 144000,
+      "max_abs_error": 3.0939363012592e-06,
+      "rmse": 2.1761389074136384e-07,
+      "relative_error_db": -57.875260035620784
+    },
+    {
+      "kind": "automation",
+      "model": "std_db_minus34/float_decay_fma_snap",
+      "rate": 96000,
+      "probe": "quiet_noise.wav",
+      "event_frame": 216000,
+      "max_abs_error": 4.0691415797739373e-07,
+      "rmse": 1.3605537062827848e-07,
+      "relative_error_db": -63.826690304553686
+    },
+    {
+      "kind": "training",
+      "model": "std_db_minus34/float_decay_fma_without_snap",
+      "rate": 96000,
+      "color": 0,
+      "max_abs_error": 8.505536822434046e-05,
+      "rmse": 1.9507408839739215e-05,
+      "relative_error_db": -92.07628140503103
+    },
+    {
+      "kind": "training",
+      "model": "std_db_minus34/float_decay_fma_without_snap",
+      "rate": 96000,
+      "color": 100,
+      "max_abs_error": 0.02566140083026469,
+      "rmse": 0.003167566431326757,
+      "relative_error_db": -48.011487619996814
+    },
+    {
+      "kind": "automation",
+      "model": "std_db_minus34/float_decay_fma_without_snap",
+      "rate": 44100,
+      "probe": "noise.wav",
+      "event_frame": 33088,
+      "max_abs_error": 0.012165978937518362,
+      "rmse": 0.0021777362572946036,
+      "relative_error_db": -51.112332915963556
+    },
+    {
+      "kind": "automation",
+      "model": "std_db_minus34/float_decay_fma_without_snap",
+      "rate": 44100,
+      "probe": "noise.wav",
+      "event_frame": 66176,
+      "max_abs_error": 0.01184380033385557,
+      "rmse": 0.00046903863405374534,
+      "relative_error_db": -52.685408588377825
+    },
+    {
+      "kind": "automation",
+      "model": "std_db_minus34/float_decay_fma_without_snap",
+      "rate": 44100,
+      "probe": "noise.wav",
+      "event_frame": 99200,
+      "max_abs_error": 0.01191587995384391,
+      "rmse": 0.002142628875922147,
+      "relative_error_db": -49.04309400511143
+    },
+    {
+      "kind": "automation",
+      "model": "std_db_minus34/float_decay_fma_without_snap",
+      "rate": 44100,
+      "probe": "stereo_tones.wav",
+      "event_frame": 33088,
+      "max_abs_error": 0.012112309760338502,
+      "rmse": 0.001887900995664496,
+      "relative_error_db": -53.433309674953875
+    },
+    {
+      "kind": "automation",
+      "model": "std_db_minus34/float_decay_fma_without_snap",
+      "rate": 44100,
+      "probe": "stereo_tones.wav",
+      "event_frame": 66176,
+      "max_abs_error": 0.011877561303219597,
+      "rmse": 0.0005678998610426915,
+      "relative_error_db": -54.83022504599645
+    },
+    {
+      "kind": "automation",
+      "model": "std_db_minus34/float_decay_fma_without_snap",
+      "rate": 44100,
+      "probe": "stereo_tones.wav",
+      "event_frame": 99200,
+      "max_abs_error": 0.011923826471681442,
+      "rmse": 0.0035734062644677037,
+      "relative_error_db": -46.78915327528095
+    },
+    {
+      "kind": "automation",
+      "model": "std_db_minus34/float_decay_fma_without_snap",
+      "rate": 44100,
+      "probe": "quiet_noise.wav",
+      "event_frame": 33088,
+      "max_abs_error": 1.4124859612140925e-06,
+      "rmse": 4.3947160447444285e-07,
+      "relative_error_db": -73.81882698751524
+    },
+    {
+      "kind": "automation",
+      "model": "std_db_minus34/float_decay_fma_without_snap",
+      "rate": 44100,
+      "probe": "quiet_noise.wav",
+      "event_frame": 66176,
+      "max_abs_error": 6.98117984504476e-07,
+      "rmse": 3.466816859201324e-08,
+      "relative_error_db": -75.19158545476313
+    },
+    {
+      "kind": "automation",
+      "model": "std_db_minus34/float_decay_fma_without_snap",
+      "rate": 44100,
+      "probe": "quiet_noise.wav",
+      "event_frame": 99200,
+      "max_abs_error": 1.7463117364495406e-07,
+      "rmse": 4.950679194649557e-08,
+      "relative_error_db": -73.32468849053444
+    },
+    {
+      "kind": "automation",
+      "model": "std_db_minus34/float_decay_fma_without_snap",
+      "rate": 96000,
+      "probe": "noise.wav",
+      "event_frame": 72000,
+      "max_abs_error": 0.013296621892571414,
+      "rmse": 0.002301751663022371,
+      "relative_error_db": -50.589475274302266
+    },
+    {
+      "kind": "automation",
+      "model": "std_db_minus34/float_decay_fma_without_snap",
+      "rate": 96000,
+      "probe": "noise.wav",
+      "event_frame": 144000,
+      "max_abs_error": 0.012355966909489258,
+      "rmse": 0.0004742546006769041,
+      "relative_error_db": -52.31125939432055
+    },
+    {
+      "kind": "automation",
+      "model": "std_db_minus34/float_decay_fma_without_snap",
+      "rate": 96000,
+      "probe": "noise.wav",
+      "event_frame": 216000,
+      "max_abs_error": 0.012229050344839343,
+      "rmse": 0.002148491395003358,
+      "relative_error_db": -48.941104548746644
+    },
+    {
+      "kind": "automation",
+      "model": "std_db_minus34/float_decay_fma_without_snap",
+      "rate": 96000,
+      "probe": "stereo_tones.wav",
+      "event_frame": 72000,
+      "max_abs_error": 0.013909193972783007,
+      "rmse": 0.001936858286005982,
+      "relative_error_db": -53.21147527093966
+    },
+    {
+      "kind": "automation",
+      "model": "std_db_minus34/float_decay_fma_without_snap",
+      "rate": 96000,
+      "probe": "stereo_tones.wav",
+      "event_frame": 144000,
+      "max_abs_error": 0.01205328013560647,
+      "rmse": 0.0006037587553328202,
+      "relative_error_db": -54.31319601146062
+    },
+    {
+      "kind": "automation",
+      "model": "std_db_minus34/float_decay_fma_without_snap",
+      "rate": 96000,
+      "probe": "stereo_tones.wav",
+      "event_frame": 216000,
+      "max_abs_error": 0.012317829427068716,
+      "rmse": 0.0036203805427889877,
+      "relative_error_db": -46.675848050812505
+    },
+    {
+      "kind": "automation",
+      "model": "std_db_minus34/float_decay_fma_without_snap",
+      "rate": 96000,
+      "probe": "quiet_noise.wav",
+      "event_frame": 72000,
+      "max_abs_error": 4.007854098185288e-06,
+      "rmse": 1.4649240458195266e-06,
+      "relative_error_db": -62.56671621054288
+    },
+    {
+      "kind": "automation",
+      "model": "std_db_minus34/float_decay_fma_without_snap",
+      "rate": 96000,
+      "probe": "quiet_noise.wav",
+      "event_frame": 144000,
+      "max_abs_error": 3.0939363012592e-06,
+      "rmse": 2.1761389074136384e-07,
+      "relative_error_db": -57.875260035620784
+    },
+    {
+      "kind": "automation",
+      "model": "std_db_minus34/float_decay_fma_without_snap",
+      "rate": 96000,
+      "probe": "quiet_noise.wav",
+      "event_frame": 216000,
+      "max_abs_error": 4.0691415797739373e-07,
+      "rmse": 1.3605537062827848e-07,
+      "relative_error_db": -63.826690304553686
+    },
+    {
+      "kind": "training",
+      "model": "fast_db1_times_fast_db_minus1_minus34/double_alpha10ms",
+      "rate": 96000,
+      "color": 0,
+      "max_abs_error": 0.005768211427504499,
+      "rmse": 0.0006496177087721352,
+      "relative_error_db": -61.62711601893537
+    },
+    {
+      "kind": "training",
+      "model": "fast_db1_times_fast_db_minus1_minus34/double_alpha10ms",
+      "rate": 96000,
+      "color": 100,
+      "max_abs_error": 0.02572233959291037,
+      "rmse": 0.0032993930274684917,
+      "relative_error_db": -47.6573212109363
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db1_times_fast_db_minus1_minus34/double_alpha10ms",
+      "rate": 44100,
+      "probe": "noise.wav",
+      "event_frame": 33088,
+      "max_abs_error": 0.01220031470023153,
+      "rmse": 0.0021778091207673243,
+      "relative_error_db": -51.1120423052465
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db1_times_fast_db_minus1_minus34/double_alpha10ms",
+      "rate": 44100,
+      "probe": "noise.wav",
+      "event_frame": 66176,
+      "max_abs_error": 0.01184380033385557,
+      "rmse": 0.0004703228287086651,
+      "relative_error_db": -52.661659732505896
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db1_times_fast_db_minus1_minus34/double_alpha10ms",
+      "rate": 44100,
+      "probe": "noise.wav",
+      "event_frame": 99200,
+      "max_abs_error": 0.01191587995384391,
+      "rmse": 0.002146755261422806,
+      "relative_error_db": -49.026382356552304
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db1_times_fast_db_minus1_minus34/double_alpha10ms",
+      "rate": 44100,
+      "probe": "stereo_tones.wav",
+      "event_frame": 33088,
+      "max_abs_error": 0.011992935270073835,
+      "rmse": 0.0018888946180136087,
+      "relative_error_db": -53.42873940155377
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db1_times_fast_db_minus1_minus34/double_alpha10ms",
+      "rate": 44100,
+      "probe": "stereo_tones.wav",
+      "event_frame": 66176,
+      "max_abs_error": 0.011877561303219597,
+      "rmse": 0.000568412306580366,
+      "relative_error_db": -54.82239085075622
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db1_times_fast_db_minus1_minus34/double_alpha10ms",
+      "rate": 44100,
+      "probe": "stereo_tones.wav",
+      "event_frame": 99200,
+      "max_abs_error": 0.011943387448984932,
+      "rmse": 0.003578101407994924,
+      "relative_error_db": -46.77774826636832
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db1_times_fast_db_minus1_minus34/double_alpha10ms",
+      "rate": 44100,
+      "probe": "quiet_noise.wav",
+      "event_frame": 33088,
+      "max_abs_error": 1.4124859612140925e-06,
+      "rmse": 4.3947160447444285e-07,
+      "relative_error_db": -73.81882698751524
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db1_times_fast_db_minus1_minus34/double_alpha10ms",
+      "rate": 44100,
+      "probe": "quiet_noise.wav",
+      "event_frame": 66176,
+      "max_abs_error": 6.98117984504476e-07,
+      "rmse": 3.466816859201324e-08,
+      "relative_error_db": -75.19158545476313
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db1_times_fast_db_minus1_minus34/double_alpha10ms",
+      "rate": 44100,
+      "probe": "quiet_noise.wav",
+      "event_frame": 99200,
+      "max_abs_error": 1.7463117364495406e-07,
+      "rmse": 4.950679194649557e-08,
+      "relative_error_db": -73.32468849053444
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db1_times_fast_db_minus1_minus34/double_alpha10ms",
+      "rate": 96000,
+      "probe": "noise.wav",
+      "event_frame": 72000,
+      "max_abs_error": 0.015895841062606997,
+      "rmse": 0.0024930610912810448,
+      "relative_error_db": -49.895986170061605
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db1_times_fast_db_minus1_minus34/double_alpha10ms",
+      "rate": 96000,
+      "probe": "noise.wav",
+      "event_frame": 144000,
+      "max_abs_error": 0.012355966909489258,
+      "rmse": 0.0004730938165619981,
+      "relative_error_db": -52.33254501126571
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db1_times_fast_db_minus1_minus34/double_alpha10ms",
+      "rate": 96000,
+      "probe": "noise.wav",
+      "event_frame": 216000,
+      "max_abs_error": 0.012304950598539754,
+      "rmse": 0.0021578862487843784,
+      "relative_error_db": -48.903205971650515
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db1_times_fast_db_minus1_minus34/double_alpha10ms",
+      "rate": 96000,
+      "probe": "stereo_tones.wav",
+      "event_frame": 72000,
+      "max_abs_error": 0.01631114782989207,
+      "rmse": 0.002082017531911936,
+      "relative_error_db": -52.58374454409028
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db1_times_fast_db_minus1_minus34/double_alpha10ms",
+      "rate": 96000,
+      "probe": "stereo_tones.wav",
+      "event_frame": 144000,
+      "max_abs_error": 0.01205328013560647,
+      "rmse": 0.000603338791961329,
+      "relative_error_db": -54.3192398571335
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db1_times_fast_db_minus1_minus34/double_alpha10ms",
+      "rate": 96000,
+      "probe": "stereo_tones.wav",
+      "event_frame": 216000,
+      "max_abs_error": 0.013232676370276364,
+      "rmse": 0.003679968949181901,
+      "relative_error_db": -46.534049410297655
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db1_times_fast_db_minus1_minus34/double_alpha10ms",
+      "rate": 96000,
+      "probe": "quiet_noise.wav",
+      "event_frame": 72000,
+      "max_abs_error": 4.007854098185288e-06,
+      "rmse": 1.4649240458195266e-06,
+      "relative_error_db": -62.56671621054288
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db1_times_fast_db_minus1_minus34/double_alpha10ms",
+      "rate": 96000,
+      "probe": "quiet_noise.wav",
+      "event_frame": 144000,
+      "max_abs_error": 3.0939363012592e-06,
+      "rmse": 2.1761389074136384e-07,
+      "relative_error_db": -57.875260035620784
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db1_times_fast_db_minus1_minus34/double_alpha10ms",
+      "rate": 96000,
+      "probe": "quiet_noise.wav",
+      "event_frame": 216000,
+      "max_abs_error": 4.0691415797739373e-07,
+      "rmse": 1.3605537062827848e-07,
+      "relative_error_db": -63.826690304553686
+    },
+    {
+      "kind": "training",
+      "model": "fast_db1_times_fast_db_minus1_minus34/float_decay_fma_snap",
+      "rate": 96000,
+      "color": 0,
+      "max_abs_error": 6.958047817029467e-05,
+      "rmse": 2.3394164926728016e-05,
+      "relative_error_db": -90.49812218038471
+    },
+    {
+      "kind": "training",
+      "model": "fast_db1_times_fast_db_minus1_minus34/float_decay_fma_snap",
+      "rate": 96000,
+      "color": 100,
+      "max_abs_error": 0.02572233959291037,
+      "rmse": 0.003177856466129139,
+      "relative_error_db": -47.98331670484842
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db1_times_fast_db_minus1_minus34/float_decay_fma_snap",
+      "rate": 44100,
+      "probe": "noise.wav",
+      "event_frame": 33088,
+      "max_abs_error": 0.012205601029737334,
+      "rmse": 0.0021861007034961275,
+      "relative_error_db": -51.07903527161164
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db1_times_fast_db_minus1_minus34/float_decay_fma_snap",
+      "rate": 44100,
+      "probe": "noise.wav",
+      "event_frame": 66176,
+      "max_abs_error": 0.01184380033385557,
+      "rmse": 0.0004694075180270062,
+      "relative_error_db": -52.678580097176905
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db1_times_fast_db_minus1_minus34/float_decay_fma_snap",
+      "rate": 44100,
+      "probe": "noise.wav",
+      "event_frame": 99200,
+      "max_abs_error": 0.01191587995384391,
+      "rmse": 0.0021479595065638886,
+      "relative_error_db": -49.02151128071522
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db1_times_fast_db_minus1_minus34/float_decay_fma_snap",
+      "rate": 44100,
+      "probe": "stereo_tones.wav",
+      "event_frame": 33088,
+      "max_abs_error": 0.012143873764925428,
+      "rmse": 0.0018946278432817845,
+      "relative_error_db": -53.40241567778886
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db1_times_fast_db_minus1_minus34/float_decay_fma_snap",
+      "rate": 44100,
+      "probe": "stereo_tones.wav",
+      "event_frame": 66176,
+      "max_abs_error": 0.011877561303219597,
+      "rmse": 0.0005680050073804219,
+      "relative_error_db": -54.828617007307
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db1_times_fast_db_minus1_minus34/float_decay_fma_snap",
+      "rate": 44100,
+      "probe": "stereo_tones.wav",
+      "event_frame": 99200,
+      "max_abs_error": 0.011949910711424816,
+      "rmse": 0.0035819183262449624,
+      "relative_error_db": -46.768487584122056
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db1_times_fast_db_minus1_minus34/float_decay_fma_snap",
+      "rate": 44100,
+      "probe": "quiet_noise.wav",
+      "event_frame": 33088,
+      "max_abs_error": 1.4124859612140925e-06,
+      "rmse": 4.3947160447444285e-07,
+      "relative_error_db": -73.81882698751524
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db1_times_fast_db_minus1_minus34/float_decay_fma_snap",
+      "rate": 44100,
+      "probe": "quiet_noise.wav",
+      "event_frame": 66176,
+      "max_abs_error": 6.98117984504476e-07,
+      "rmse": 3.466816859201324e-08,
+      "relative_error_db": -75.19158545476313
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db1_times_fast_db_minus1_minus34/float_decay_fma_snap",
+      "rate": 44100,
+      "probe": "quiet_noise.wav",
+      "event_frame": 99200,
+      "max_abs_error": 1.7463117364495406e-07,
+      "rmse": 4.950679194649557e-08,
+      "relative_error_db": -73.32468849053444
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db1_times_fast_db_minus1_minus34/float_decay_fma_snap",
+      "rate": 96000,
+      "probe": "noise.wav",
+      "event_frame": 72000,
+      "max_abs_error": 0.013296621892571414,
+      "rmse": 0.0023101050638363206,
+      "relative_error_db": -50.55800994429873
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db1_times_fast_db_minus1_minus34/float_decay_fma_snap",
+      "rate": 96000,
+      "probe": "noise.wav",
+      "event_frame": 144000,
+      "max_abs_error": 0.012355966909489258,
+      "rmse": 0.0004744926155495483,
+      "relative_error_db": -52.3069012872842
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db1_times_fast_db_minus1_minus34/float_decay_fma_snap",
+      "rate": 96000,
+      "probe": "noise.wav",
+      "event_frame": 216000,
+      "max_abs_error": 0.012254328113843194,
+      "rmse": 0.0021543378220840958,
+      "relative_error_db": -48.91750079917224
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db1_times_fast_db_minus1_minus34/float_decay_fma_snap",
+      "rate": 96000,
+      "probe": "stereo_tones.wav",
+      "event_frame": 72000,
+      "max_abs_error": 0.013948027703917232,
+      "rmse": 0.001945146650741488,
+      "relative_error_db": -53.17438519406524
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db1_times_fast_db_minus1_minus34/float_decay_fma_snap",
+      "rate": 96000,
+      "probe": "stereo_tones.wav",
+      "event_frame": 144000,
+      "max_abs_error": 0.01205328013560647,
+      "rmse": 0.0006039035501664177,
+      "relative_error_db": -54.31111319088224
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db1_times_fast_db_minus1_minus34/float_decay_fma_snap",
+      "rate": 96000,
+      "probe": "stereo_tones.wav",
+      "event_frame": 216000,
+      "max_abs_error": 0.012361928778361397,
+      "rmse": 0.003631427209590655,
+      "relative_error_db": -46.64938562759346
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db1_times_fast_db_minus1_minus34/float_decay_fma_snap",
+      "rate": 96000,
+      "probe": "quiet_noise.wav",
+      "event_frame": 72000,
+      "max_abs_error": 4.007854098185288e-06,
+      "rmse": 1.4649240458195266e-06,
+      "relative_error_db": -62.56671621054288
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db1_times_fast_db_minus1_minus34/float_decay_fma_snap",
+      "rate": 96000,
+      "probe": "quiet_noise.wav",
+      "event_frame": 144000,
+      "max_abs_error": 3.0939363012592e-06,
+      "rmse": 2.1761389074136384e-07,
+      "relative_error_db": -57.875260035620784
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db1_times_fast_db_minus1_minus34/float_decay_fma_snap",
+      "rate": 96000,
+      "probe": "quiet_noise.wav",
+      "event_frame": 216000,
+      "max_abs_error": 4.0691415797739373e-07,
+      "rmse": 1.3605537062827848e-07,
+      "relative_error_db": -63.826690304553686
+    },
+    {
+      "kind": "training",
+      "model": "fast_db1_times_fast_db_minus1_minus34/float_decay_fma_without_snap",
+      "rate": 96000,
+      "color": 0,
+      "max_abs_error": 6.945229144617038e-05,
+      "rmse": 1.6762567474101787e-05,
+      "relative_error_db": -93.39346234632275
+    },
+    {
+      "kind": "training",
+      "model": "fast_db1_times_fast_db_minus1_minus34/float_decay_fma_without_snap",
+      "rate": 96000,
+      "color": 100,
+      "max_abs_error": 0.02570201441063691,
+      "rmse": 0.003175616622262146,
+      "relative_error_db": -47.98944092609575
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db1_times_fast_db_minus1_minus34/float_decay_fma_without_snap",
+      "rate": 44100,
+      "probe": "noise.wav",
+      "event_frame": 33088,
+      "max_abs_error": 0.012205601029737334,
+      "rmse": 0.002185508311506692,
+      "relative_error_db": -51.08138930256754
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db1_times_fast_db_minus1_minus34/float_decay_fma_without_snap",
+      "rate": 44100,
+      "probe": "noise.wav",
+      "event_frame": 66176,
+      "max_abs_error": 0.01184380033385557,
+      "rmse": 0.000469376720595459,
+      "relative_error_db": -52.67914998976914
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db1_times_fast_db_minus1_minus34/float_decay_fma_without_snap",
+      "rate": 44100,
+      "probe": "noise.wav",
+      "event_frame": 99200,
+      "max_abs_error": 0.01191587995384391,
+      "rmse": 0.0021471631221528834,
+      "relative_error_db": -49.024732286391036
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db1_times_fast_db_minus1_minus34/float_decay_fma_without_snap",
+      "rate": 44100,
+      "probe": "stereo_tones.wav",
+      "event_frame": 33088,
+      "max_abs_error": 0.012141241833183325,
+      "rmse": 0.001894148139428997,
+      "relative_error_db": -53.40461515052916
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db1_times_fast_db_minus1_minus34/float_decay_fma_without_snap",
+      "rate": 44100,
+      "probe": "stereo_tones.wav",
+      "event_frame": 66176,
+      "max_abs_error": 0.011877561303219597,
+      "rmse": 0.0005680022196819175,
+      "relative_error_db": -54.828659636686425
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db1_times_fast_db_minus1_minus34/float_decay_fma_without_snap",
+      "rate": 44100,
+      "probe": "stereo_tones.wav",
+      "event_frame": 99200,
+      "max_abs_error": 0.011949910711424816,
+      "rmse": 0.0035807527520076076,
+      "relative_error_db": -46.771314476260315
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db1_times_fast_db_minus1_minus34/float_decay_fma_without_snap",
+      "rate": 44100,
+      "probe": "quiet_noise.wav",
+      "event_frame": 33088,
+      "max_abs_error": 1.4124859612140925e-06,
+      "rmse": 4.3947160447444285e-07,
+      "relative_error_db": -73.81882698751524
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db1_times_fast_db_minus1_minus34/float_decay_fma_without_snap",
+      "rate": 44100,
+      "probe": "quiet_noise.wav",
+      "event_frame": 66176,
+      "max_abs_error": 6.98117984504476e-07,
+      "rmse": 3.466816859201324e-08,
+      "relative_error_db": -75.19158545476313
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db1_times_fast_db_minus1_minus34/float_decay_fma_without_snap",
+      "rate": 44100,
+      "probe": "quiet_noise.wav",
+      "event_frame": 99200,
+      "max_abs_error": 1.7463117364495406e-07,
+      "rmse": 4.950679194649557e-08,
+      "relative_error_db": -73.32468849053444
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db1_times_fast_db_minus1_minus34/float_decay_fma_without_snap",
+      "rate": 96000,
+      "probe": "noise.wav",
+      "event_frame": 72000,
+      "max_abs_error": 0.013296621892571414,
+      "rmse": 0.002308729633282197,
+      "relative_error_db": -50.56318304060311
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db1_times_fast_db_minus1_minus34/float_decay_fma_without_snap",
+      "rate": 96000,
+      "probe": "noise.wav",
+      "event_frame": 144000,
+      "max_abs_error": 0.012355966909489258,
+      "rmse": 0.0004744555669465943,
+      "relative_error_db": -52.30757951204421
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db1_times_fast_db_minus1_minus34/float_decay_fma_without_snap",
+      "rate": 96000,
+      "probe": "noise.wav",
+      "event_frame": 216000,
+      "max_abs_error": 0.012254328113843194,
+      "rmse": 0.0021524507943444077,
+      "relative_error_db": -48.925112278257714
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db1_times_fast_db_minus1_minus34/float_decay_fma_without_snap",
+      "rate": 96000,
+      "probe": "stereo_tones.wav",
+      "event_frame": 72000,
+      "max_abs_error": 0.013940256855311972,
+      "rmse": 0.0019437733894173612,
+      "relative_error_db": -53.1805195432821
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db1_times_fast_db_minus1_minus34/float_decay_fma_without_snap",
+      "rate": 96000,
+      "probe": "stereo_tones.wav",
+      "event_frame": 144000,
+      "max_abs_error": 0.01205328013560647,
+      "rmse": 0.0006038831602692479,
+      "relative_error_db": -54.311406461863
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db1_times_fast_db_minus1_minus34/float_decay_fma_without_snap",
+      "rate": 96000,
+      "probe": "stereo_tones.wav",
+      "event_frame": 216000,
+      "max_abs_error": 0.012343020344681932,
+      "rmse": 0.003628364729467084,
+      "relative_error_db": -46.65671376211116
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db1_times_fast_db_minus1_minus34/float_decay_fma_without_snap",
+      "rate": 96000,
+      "probe": "quiet_noise.wav",
+      "event_frame": 72000,
+      "max_abs_error": 4.007854098185288e-06,
+      "rmse": 1.4649240458195266e-06,
+      "relative_error_db": -62.56671621054288
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db1_times_fast_db_minus1_minus34/float_decay_fma_without_snap",
+      "rate": 96000,
+      "probe": "quiet_noise.wav",
+      "event_frame": 144000,
+      "max_abs_error": 3.0939363012592e-06,
+      "rmse": 2.1761389074136384e-07,
+      "relative_error_db": -57.875260035620784
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db1_times_fast_db_minus1_minus34/float_decay_fma_without_snap",
+      "rate": 96000,
+      "probe": "quiet_noise.wav",
+      "event_frame": 216000,
+      "max_abs_error": 4.0691415797739373e-07,
+      "rmse": 1.3605537062827848e-07,
+      "relative_error_db": -63.826690304553686
+    },
+    {
+      "kind": "training",
+      "model": "fast_db_minus34/double_alpha10ms",
+      "rate": 96000,
+      "color": 0,
+      "max_abs_error": 0.005743867907128997,
+      "rmse": 0.000642924581127086,
+      "relative_error_db": -61.71707251497736
+    },
+    {
+      "kind": "training",
+      "model": "fast_db_minus34/double_alpha10ms",
+      "rate": 96000,
+      "color": 100,
+      "max_abs_error": 0.0256850861262361,
+      "rmse": 0.003291471639582286,
+      "relative_error_db": -47.67819990821351
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db_minus34/double_alpha10ms",
+      "rate": 44100,
+      "probe": "noise.wav",
+      "event_frame": 33088,
+      "max_abs_error": 0.012171258500059956,
+      "rmse": 0.002171583281448413,
+      "relative_error_db": -51.136908762517706
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db_minus34/double_alpha10ms",
+      "rate": 44100,
+      "probe": "noise.wav",
+      "event_frame": 66176,
+      "max_abs_error": 0.01184380033385557,
+      "rmse": 0.00046999686686253144,
+      "relative_error_db": -52.66768166047035
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db_minus34/double_alpha10ms",
+      "rate": 44100,
+      "probe": "noise.wav",
+      "event_frame": 99200,
+      "max_abs_error": 0.01191587995384391,
+      "rmse": 0.0021457092215625274,
+      "relative_error_db": -49.030615722721905
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db_minus34/double_alpha10ms",
+      "rate": 44100,
+      "probe": "stereo_tones.wav",
+      "event_frame": 33088,
+      "max_abs_error": 0.011955963067955655,
+      "rmse": 0.0018838474325071977,
+      "relative_error_db": -53.45197943326429
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db_minus34/double_alpha10ms",
+      "rate": 44100,
+      "probe": "stereo_tones.wav",
+      "event_frame": 66176,
+      "max_abs_error": 0.011877561303219597,
+      "rmse": 0.0005682903892641059,
+      "relative_error_db": -54.8242540650548
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db_minus34/double_alpha10ms",
+      "rate": 44100,
+      "probe": "stereo_tones.wav",
+      "event_frame": 99200,
+      "max_abs_error": 0.011936865655015283,
+      "rmse": 0.003576281789998642,
+      "relative_error_db": -46.782166537238794
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db_minus34/double_alpha10ms",
+      "rate": 44100,
+      "probe": "quiet_noise.wav",
+      "event_frame": 33088,
+      "max_abs_error": 1.4124859612140925e-06,
+      "rmse": 4.3947160447444285e-07,
+      "relative_error_db": -73.81882698751524
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db_minus34/double_alpha10ms",
+      "rate": 44100,
+      "probe": "quiet_noise.wav",
+      "event_frame": 66176,
+      "max_abs_error": 6.98117984504476e-07,
+      "rmse": 3.466816859201324e-08,
+      "relative_error_db": -75.19158545476313
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db_minus34/double_alpha10ms",
+      "rate": 44100,
+      "probe": "quiet_noise.wav",
+      "event_frame": 99200,
+      "max_abs_error": 1.7463117364495406e-07,
+      "rmse": 4.950679194649557e-08,
+      "relative_error_db": -73.32468849053444
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db_minus34/double_alpha10ms",
+      "rate": 96000,
+      "probe": "noise.wav",
+      "event_frame": 72000,
+      "max_abs_error": 0.015859013765241348,
+      "rmse": 0.0024835578687778027,
+      "relative_error_db": -49.92915890957141
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db_minus34/double_alpha10ms",
+      "rate": 96000,
+      "probe": "noise.wav",
+      "event_frame": 144000,
+      "max_abs_error": 0.012355966909489258,
+      "rmse": 0.0004731231770185143,
+      "relative_error_db": -52.33200597701281
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db_minus34/double_alpha10ms",
+      "rate": 96000,
+      "probe": "noise.wav",
+      "event_frame": 216000,
+      "max_abs_error": 0.012299884331239186,
+      "rmse": 0.0021569080119039625,
+      "relative_error_db": -48.9071444480716
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db_minus34/double_alpha10ms",
+      "rate": 96000,
+      "probe": "stereo_tones.wav",
+      "event_frame": 72000,
+      "max_abs_error": 0.016275081689240967,
+      "rmse": 0.0020736837024883156,
+      "relative_error_db": -52.61858189913123
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db_minus34/double_alpha10ms",
+      "rate": 96000,
+      "probe": "stereo_tones.wav",
+      "event_frame": 144000,
+      "max_abs_error": 0.01205328013560647,
+      "rmse": 0.0006033782461895435,
+      "relative_error_db": -54.3186718779614
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db_minus34/double_alpha10ms",
+      "rate": 96000,
+      "probe": "stereo_tones.wav",
+      "event_frame": 216000,
+      "max_abs_error": 0.013216542620036464,
+      "rmse": 0.003677447571019046,
+      "relative_error_db": -46.540002699269564
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db_minus34/double_alpha10ms",
+      "rate": 96000,
+      "probe": "quiet_noise.wav",
+      "event_frame": 72000,
+      "max_abs_error": 4.007854098185288e-06,
+      "rmse": 1.4649240458195266e-06,
+      "relative_error_db": -62.56671621054288
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db_minus34/double_alpha10ms",
+      "rate": 96000,
+      "probe": "quiet_noise.wav",
+      "event_frame": 144000,
+      "max_abs_error": 3.0939363012592e-06,
+      "rmse": 2.1761389074136384e-07,
+      "relative_error_db": -57.875260035620784
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db_minus34/double_alpha10ms",
+      "rate": 96000,
+      "probe": "quiet_noise.wav",
+      "event_frame": 216000,
+      "max_abs_error": 4.0691415797739373e-07,
+      "rmse": 1.3605537062827848e-07,
+      "relative_error_db": -63.826690304553686
+    },
+    {
+      "kind": "training",
+      "model": "fast_db_minus34/float_decay_fma_snap",
+      "rate": 96000,
+      "color": 0,
+      "max_abs_error": 7.390376857951964e-05,
+      "rmse": 7.4624441415350705e-06,
+      "relative_error_db": -100.42265126006458
+    },
+    {
+      "kind": "training",
+      "model": "fast_db_minus34/float_decay_fma_snap",
+      "rate": 96000,
+      "color": 100,
+      "max_abs_error": 0.025688471101963817,
+      "rmse": 0.0031709796319275255,
+      "relative_error_db": -48.00213320770716
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db_minus34/float_decay_fma_snap",
+      "rate": 44100,
+      "probe": "noise.wav",
+      "event_frame": 33088,
+      "max_abs_error": 0.012171258500059956,
+      "rmse": 0.0021793705846307786,
+      "relative_error_db": -51.10581685470766
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db_minus34/float_decay_fma_snap",
+      "rate": 44100,
+      "probe": "noise.wav",
+      "event_frame": 66176,
+      "max_abs_error": 0.01184380033385557,
+      "rmse": 0.0004690865842047451,
+      "relative_error_db": -52.68452066912789
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db_minus34/float_decay_fma_snap",
+      "rate": 44100,
+      "probe": "noise.wav",
+      "event_frame": 99200,
+      "max_abs_error": 0.01191587995384391,
+      "rmse": 0.00214689532294269,
+      "relative_error_db": -49.02581567843968
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db_minus34/float_decay_fma_snap",
+      "rate": 44100,
+      "probe": "stereo_tones.wav",
+      "event_frame": 33088,
+      "max_abs_error": 0.012112309760338502,
+      "rmse": 0.0018892409842483416,
+      "relative_error_db": -53.42714681768999
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db_minus34/float_decay_fma_snap",
+      "rate": 44100,
+      "probe": "stereo_tones.wav",
+      "event_frame": 66176,
+      "max_abs_error": 0.011877561303219597,
+      "rmse": 0.0005679030621178037,
+      "relative_error_db": -54.830176086472605
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db_minus34/float_decay_fma_snap",
+      "rate": 44100,
+      "probe": "stereo_tones.wav",
+      "event_frame": 99200,
+      "max_abs_error": 0.011943387448984932,
+      "rmse": 0.003580033455232725,
+      "relative_error_db": -46.77305946130632
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db_minus34/float_decay_fma_snap",
+      "rate": 44100,
+      "probe": "quiet_noise.wav",
+      "event_frame": 33088,
+      "max_abs_error": 1.4124859612140925e-06,
+      "rmse": 4.3947160447444285e-07,
+      "relative_error_db": -73.81882698751524
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db_minus34/float_decay_fma_snap",
+      "rate": 44100,
+      "probe": "quiet_noise.wav",
+      "event_frame": 66176,
+      "max_abs_error": 6.98117984504476e-07,
+      "rmse": 3.466816859201324e-08,
+      "relative_error_db": -75.19158545476313
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db_minus34/float_decay_fma_snap",
+      "rate": 44100,
+      "probe": "quiet_noise.wav",
+      "event_frame": 99200,
+      "max_abs_error": 1.7463117364495406e-07,
+      "rmse": 4.950679194649557e-08,
+      "relative_error_db": -73.32468849053444
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db_minus34/float_decay_fma_snap",
+      "rate": 96000,
+      "probe": "noise.wav",
+      "event_frame": 72000,
+      "max_abs_error": 0.013296621892571414,
+      "rmse": 0.0023039362829676367,
+      "relative_error_db": -50.581235302601485
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db_minus34/float_decay_fma_snap",
+      "rate": 96000,
+      "probe": "noise.wav",
+      "event_frame": 144000,
+      "max_abs_error": 0.012355966909489258,
+      "rmse": 0.00047430785217838893,
+      "relative_error_db": -52.310284157183446
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db_minus34/float_decay_fma_snap",
+      "rate": 96000,
+      "probe": "noise.wav",
+      "event_frame": 216000,
+      "max_abs_error": 0.012247585194368749,
+      "rmse": 0.0021534011747146075,
+      "relative_error_db": -48.92127800843
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db_minus34/float_decay_fma_snap",
+      "rate": 96000,
+      "probe": "stereo_tones.wav",
+      "event_frame": 72000,
+      "max_abs_error": 0.013916956617282539,
+      "rmse": 0.0019390556483314923,
+      "relative_error_db": -53.20162672991302
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db_minus34/float_decay_fma_snap",
+      "rate": 96000,
+      "probe": "stereo_tones.wav",
+      "event_frame": 144000,
+      "max_abs_error": 0.01205328013560647,
+      "rmse": 0.0006037848013823846,
+      "relative_error_db": -54.31282131174764
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db_minus34/float_decay_fma_snap",
+      "rate": 96000,
+      "probe": "stereo_tones.wav",
+      "event_frame": 216000,
+      "max_abs_error": 0.012355624514759356,
+      "rmse": 0.003629345336438942,
+      "relative_error_db": -46.6543666184776
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db_minus34/float_decay_fma_snap",
+      "rate": 96000,
+      "probe": "quiet_noise.wav",
+      "event_frame": 72000,
+      "max_abs_error": 4.007854098185288e-06,
+      "rmse": 1.4649240458195266e-06,
+      "relative_error_db": -62.56671621054288
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db_minus34/float_decay_fma_snap",
+      "rate": 96000,
+      "probe": "quiet_noise.wav",
+      "event_frame": 144000,
+      "max_abs_error": 3.0939363012592e-06,
+      "rmse": 2.1761389074136384e-07,
+      "relative_error_db": -57.875260035620784
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db_minus34/float_decay_fma_snap",
+      "rate": 96000,
+      "probe": "quiet_noise.wav",
+      "event_frame": 216000,
+      "max_abs_error": 4.0691415797739373e-07,
+      "rmse": 1.3605537062827848e-07,
+      "relative_error_db": -63.826690304553686
+    },
+    {
+      "kind": "training",
+      "model": "fast_db_minus34/float_decay_fma_without_snap",
+      "rate": 96000,
+      "color": 0,
+      "max_abs_error": 7.390376857951964e-05,
+      "rmse": 1.5049538208421845e-05,
+      "relative_error_db": -94.32980964857873
+    },
+    {
+      "kind": "training",
+      "model": "fast_db_minus34/float_decay_fma_without_snap",
+      "rate": 96000,
+      "color": 100,
+      "max_abs_error": 0.025664783422587822,
+      "rmse": 0.0031688138715884827,
+      "relative_error_db": -48.00806764579533
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db_minus34/float_decay_fma_without_snap",
+      "rate": 44100,
+      "probe": "noise.wav",
+      "event_frame": 33088,
+      "max_abs_error": 0.012171258500059956,
+      "rmse": 0.002178850158446505,
+      "relative_error_db": -51.107891262907394
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db_minus34/float_decay_fma_without_snap",
+      "rate": 44100,
+      "probe": "noise.wav",
+      "event_frame": 66176,
+      "max_abs_error": 0.01184380033385557,
+      "rmse": 0.00046906192871896946,
+      "relative_error_db": -52.68497721694632
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db_minus34/float_decay_fma_without_snap",
+      "rate": 44100,
+      "probe": "noise.wav",
+      "event_frame": 99200,
+      "max_abs_error": 0.01191587995384391,
+      "rmse": 0.002146103119642569,
+      "relative_error_db": -49.02902135885438
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db_minus34/float_decay_fma_without_snap",
+      "rate": 44100,
+      "probe": "stereo_tones.wav",
+      "event_frame": 33088,
+      "max_abs_error": 0.012112309760338502,
+      "rmse": 0.0018888235269724858,
+      "relative_error_db": -53.429066312622204
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db_minus34/float_decay_fma_without_snap",
+      "rate": 44100,
+      "probe": "stereo_tones.wav",
+      "event_frame": 66176,
+      "max_abs_error": 0.011877561303219597,
+      "rmse": 0.0005679057981862405,
+      "relative_error_db": -54.83013423931097
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db_minus34/float_decay_fma_without_snap",
+      "rate": 44100,
+      "probe": "stereo_tones.wav",
+      "event_frame": 99200,
+      "max_abs_error": 0.011943387448984932,
+      "rmse": 0.0035788799983194515,
+      "relative_error_db": -46.77585843341366
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db_minus34/float_decay_fma_without_snap",
+      "rate": 44100,
+      "probe": "quiet_noise.wav",
+      "event_frame": 33088,
+      "max_abs_error": 1.4124859612140925e-06,
+      "rmse": 4.3947160447444285e-07,
+      "relative_error_db": -73.81882698751524
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db_minus34/float_decay_fma_without_snap",
+      "rate": 44100,
+      "probe": "quiet_noise.wav",
+      "event_frame": 66176,
+      "max_abs_error": 6.98117984504476e-07,
+      "rmse": 3.466816859201324e-08,
+      "relative_error_db": -75.19158545476313
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db_minus34/float_decay_fma_without_snap",
+      "rate": 44100,
+      "probe": "quiet_noise.wav",
+      "event_frame": 99200,
+      "max_abs_error": 1.7463117364495406e-07,
+      "rmse": 4.950679194649557e-08,
+      "relative_error_db": -73.32468849053444
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db_minus34/float_decay_fma_without_snap",
+      "rate": 96000,
+      "probe": "noise.wav",
+      "event_frame": 72000,
+      "max_abs_error": 0.013296621892571414,
+      "rmse": 0.0023027674787750615,
+      "relative_error_db": -50.58564283777984
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db_minus34/float_decay_fma_without_snap",
+      "rate": 96000,
+      "probe": "noise.wav",
+      "event_frame": 144000,
+      "max_abs_error": 0.012355966909489258,
+      "rmse": 0.00047427122724171087,
+      "relative_error_db": -52.31095488704676
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db_minus34/float_decay_fma_without_snap",
+      "rate": 96000,
+      "probe": "noise.wav",
+      "event_frame": 216000,
+      "max_abs_error": 0.012247585194368749,
+      "rmse": 0.0021515418289209313,
+      "relative_error_db": -48.928781045452084
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db_minus34/float_decay_fma_without_snap",
+      "rate": 96000,
+      "probe": "stereo_tones.wav",
+      "event_frame": 72000,
+      "max_abs_error": 0.013916956617282539,
+      "rmse": 0.0019378710887730545,
+      "relative_error_db": -53.20693451858801
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db_minus34/float_decay_fma_without_snap",
+      "rate": 96000,
+      "probe": "stereo_tones.wav",
+      "event_frame": 144000,
+      "max_abs_error": 0.01205328013560647,
+      "rmse": 0.0006037661705620601,
+      "relative_error_db": -54.31308933397275
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db_minus34/float_decay_fma_without_snap",
+      "rate": 96000,
+      "probe": "stereo_tones.wav",
+      "event_frame": 216000,
+      "max_abs_error": 0.012339870209741921,
+      "rmse": 0.003626311976247115,
+      "relative_error_db": -46.661629208828344
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db_minus34/float_decay_fma_without_snap",
+      "rate": 96000,
+      "probe": "quiet_noise.wav",
+      "event_frame": 72000,
+      "max_abs_error": 4.007854098185288e-06,
+      "rmse": 1.4649240458195266e-06,
+      "relative_error_db": -62.56671621054288
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db_minus34/float_decay_fma_without_snap",
+      "rate": 96000,
+      "probe": "quiet_noise.wav",
+      "event_frame": 144000,
+      "max_abs_error": 3.0939363012592e-06,
+      "rmse": 2.1761389074136384e-07,
+      "relative_error_db": -57.875260035620784
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db_minus34/float_decay_fma_without_snap",
+      "rate": 96000,
+      "probe": "quiet_noise.wav",
+      "event_frame": 216000,
+      "max_abs_error": 4.0691415797739373e-07,
+      "rmse": 1.3605537062827848e-07,
+      "relative_error_db": -63.826690304553686
+    },
+    {
+      "kind": "training",
+      "model": "fast_db_minus1_minus34_normalized/double_alpha10ms",
+      "rate": 96000,
+      "color": 0,
+      "max_abs_error": 0.005743867907128997,
+      "rmse": 0.0006427493008072271,
+      "relative_error_db": -61.71944086910642
+    },
+    {
+      "kind": "training",
+      "model": "fast_db_minus1_minus34_normalized/double_alpha10ms",
+      "rate": 96000,
+      "color": 100,
+      "max_abs_error": 0.02568170149104887,
+      "rmse": 0.0032912381144270635,
+      "relative_error_db": -47.678816181390545
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db_minus1_minus34_normalized/double_alpha10ms",
+      "rate": 44100,
+      "probe": "noise.wav",
+      "event_frame": 33088,
+      "max_abs_error": 0.01216861858870899,
+      "rmse": 0.0021714181630570067,
+      "relative_error_db": -51.13756922747218
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db_minus1_minus34_normalized/double_alpha10ms",
+      "rate": 44100,
+      "probe": "noise.wav",
+      "event_frame": 66176,
+      "max_abs_error": 0.01184380033385557,
+      "rmse": 0.00046999321793807035,
+      "relative_error_db": -52.667749095554356
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db_minus1_minus34_normalized/double_alpha10ms",
+      "rate": 44100,
+      "probe": "noise.wav",
+      "event_frame": 99200,
+      "max_abs_error": 0.01191587995384391,
+      "rmse": 0.0021405881478445527,
+      "relative_error_db": -49.05137074668496
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db_minus1_minus34_normalized/double_alpha10ms",
+      "rate": 44100,
+      "probe": "stereo_tones.wav",
+      "event_frame": 33088,
+      "max_abs_error": 0.01195349984364924,
+      "rmse": 0.0018836989733244792,
+      "relative_error_db": -53.45266396369265
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db_minus1_minus34_normalized/double_alpha10ms",
+      "rate": 44100,
+      "probe": "stereo_tones.wav",
+      "event_frame": 66176,
+      "max_abs_error": 0.011877561303219597,
+      "rmse": 0.0005682891635802979,
+      "relative_error_db": -54.824272798726824
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db_minus1_minus34_normalized/double_alpha10ms",
+      "rate": 44100,
+      "probe": "stereo_tones.wav",
+      "event_frame": 99200,
+      "max_abs_error": 0.011910793159812694,
+      "rmse": 0.003568151924427866,
+      "relative_error_db": -46.80193441484033
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db_minus1_minus34_normalized/double_alpha10ms",
+      "rate": 44100,
+      "probe": "quiet_noise.wav",
+      "event_frame": 33088,
+      "max_abs_error": 1.4124859612140925e-06,
+      "rmse": 4.3947160447444285e-07,
+      "relative_error_db": -73.81882698751524
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db_minus1_minus34_normalized/double_alpha10ms",
+      "rate": 44100,
+      "probe": "quiet_noise.wav",
+      "event_frame": 66176,
+      "max_abs_error": 6.98117984504476e-07,
+      "rmse": 3.466816859201324e-08,
+      "relative_error_db": -75.19158545476313
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db_minus1_minus34_normalized/double_alpha10ms",
+      "rate": 44100,
+      "probe": "quiet_noise.wav",
+      "event_frame": 99200,
+      "max_abs_error": 1.7463117364495406e-07,
+      "rmse": 4.950679194649557e-08,
+      "relative_error_db": -73.32468849053444
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db_minus1_minus34_normalized/double_alpha10ms",
+      "rate": 96000,
+      "probe": "noise.wav",
+      "event_frame": 72000,
+      "max_abs_error": 0.015859013765241348,
+      "rmse": 0.0024833553181326817,
+      "relative_error_db": -49.92986733046962
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db_minus1_minus34_normalized/double_alpha10ms",
+      "rate": 96000,
+      "probe": "noise.wav",
+      "event_frame": 144000,
+      "max_abs_error": 0.012355966909489258,
+      "rmse": 0.00047311765803564334,
+      "relative_error_db": -52.33210729852496
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db_minus1_minus34_normalized/double_alpha10ms",
+      "rate": 96000,
+      "probe": "noise.wav",
+      "event_frame": 216000,
+      "max_abs_error": 0.01227119235439722,
+      "rmse": 0.0021521051495619926,
+      "relative_error_db": -48.92650718750253
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db_minus1_minus34_normalized/double_alpha10ms",
+      "rate": 96000,
+      "probe": "stereo_tones.wav",
+      "event_frame": 72000,
+      "max_abs_error": 0.016275081689240967,
+      "rmse": 0.0020735032719844384,
+      "relative_error_db": -52.6193376882744
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db_minus1_minus34_normalized/double_alpha10ms",
+      "rate": 96000,
+      "probe": "stereo_tones.wav",
+      "event_frame": 144000,
+      "max_abs_error": 0.01205328013560647,
+      "rmse": 0.0006033769628709893,
+      "relative_error_db": -54.31869035190416
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db_minus1_minus34_normalized/double_alpha10ms",
+      "rate": 96000,
+      "probe": "stereo_tones.wav",
+      "event_frame": 216000,
+      "max_abs_error": 0.013198114482475765,
+      "rmse": 0.0036677852029555363,
+      "relative_error_db": -46.56285461251298
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db_minus1_minus34_normalized/double_alpha10ms",
+      "rate": 96000,
+      "probe": "quiet_noise.wav",
+      "event_frame": 72000,
+      "max_abs_error": 4.007854098185288e-06,
+      "rmse": 1.4649240458195266e-06,
+      "relative_error_db": -62.56671621054288
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db_minus1_minus34_normalized/double_alpha10ms",
+      "rate": 96000,
+      "probe": "quiet_noise.wav",
+      "event_frame": 144000,
+      "max_abs_error": 3.0939363012592e-06,
+      "rmse": 2.1761389074136384e-07,
+      "relative_error_db": -57.875260035620784
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db_minus1_minus34_normalized/double_alpha10ms",
+      "rate": 96000,
+      "probe": "quiet_noise.wav",
+      "event_frame": 216000,
+      "max_abs_error": 4.0691415797739373e-07,
+      "rmse": 1.3605537062827848e-07,
+      "relative_error_db": -63.826690304553686
+    },
+    {
+      "kind": "training",
+      "model": "fast_db_minus1_minus34_normalized/float_decay_fma_snap",
+      "rate": 96000,
+      "color": 0,
+      "max_abs_error": 6.413778858538333e-05,
+      "rmse": 7.627298295244144e-06,
+      "relative_error_db": -100.2328584967587
+    },
+    {
+      "kind": "training",
+      "model": "fast_db_minus1_minus34_normalized/float_decay_fma_snap",
+      "rate": 96000,
+      "color": 100,
+      "max_abs_error": 0.02568170149104887,
+      "rmse": 0.003170836377970607,
+      "relative_error_db": -48.002525615199986
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db_minus1_minus34_normalized/float_decay_fma_snap",
+      "rate": 44100,
+      "probe": "noise.wav",
+      "event_frame": 33088,
+      "max_abs_error": 0.012171258500059956,
+      "rmse": 0.002179234461592986,
+      "relative_error_db": -51.10635939052877
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db_minus1_minus34_normalized/float_decay_fma_snap",
+      "rate": 44100,
+      "probe": "noise.wav",
+      "event_frame": 66176,
+      "max_abs_error": 0.01184380033385557,
+      "rmse": 0.0004690865842047451,
+      "relative_error_db": -52.68452066912789
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db_minus1_minus34_normalized/float_decay_fma_snap",
+      "rate": 44100,
+      "probe": "noise.wav",
+      "event_frame": 99200,
+      "max_abs_error": 0.01191587995384391,
+      "rmse": 0.002141696456991444,
+      "relative_error_db": -49.046874711489714
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db_minus1_minus34_normalized/float_decay_fma_snap",
+      "rate": 44100,
+      "probe": "stereo_tones.wav",
+      "event_frame": 33088,
+      "max_abs_error": 0.012117567522935024,
+      "rmse": 0.0018891569636525318,
+      "relative_error_db": -53.42753311560392
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db_minus1_minus34_normalized/float_decay_fma_snap",
+      "rate": 44100,
+      "probe": "stereo_tones.wav",
+      "event_frame": 66176,
+      "max_abs_error": 0.011877561303219597,
+      "rmse": 0.0005679030618963737,
+      "relative_error_db": -54.83017608985931
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db_minus1_minus34_normalized/float_decay_fma_snap",
+      "rate": 44100,
+      "probe": "stereo_tones.wav",
+      "event_frame": 99200,
+      "max_abs_error": 0.011914050937418152,
+      "rmse": 0.0035718488824492767,
+      "relative_error_db": -46.792939633716706
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db_minus1_minus34_normalized/float_decay_fma_snap",
+      "rate": 44100,
+      "probe": "quiet_noise.wav",
+      "event_frame": 33088,
+      "max_abs_error": 1.4124859612140925e-06,
+      "rmse": 4.3947160447444285e-07,
+      "relative_error_db": -73.81882698751524
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db_minus1_minus34_normalized/float_decay_fma_snap",
+      "rate": 44100,
+      "probe": "quiet_noise.wav",
+      "event_frame": 66176,
+      "max_abs_error": 6.98117984504476e-07,
+      "rmse": 3.466816859201324e-08,
+      "relative_error_db": -75.19158545476313
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db_minus1_minus34_normalized/float_decay_fma_snap",
+      "rate": 44100,
+      "probe": "quiet_noise.wav",
+      "event_frame": 99200,
+      "max_abs_error": 1.7463117364495406e-07,
+      "rmse": 4.950679194649557e-08,
+      "relative_error_db": -73.32468849053444
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db_minus1_minus34_normalized/float_decay_fma_snap",
+      "rate": 96000,
+      "probe": "noise.wav",
+      "event_frame": 72000,
+      "max_abs_error": 0.013296621892571414,
+      "rmse": 0.0023038146285520814,
+      "relative_error_db": -50.581693954489594
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db_minus1_minus34_normalized/float_decay_fma_snap",
+      "rate": 96000,
+      "probe": "noise.wav",
+      "event_frame": 144000,
+      "max_abs_error": 0.012355966909489258,
+      "rmse": 0.00047430775603001543,
+      "relative_error_db": -52.31028591792648
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db_minus1_minus34_normalized/float_decay_fma_snap",
+      "rate": 96000,
+      "probe": "noise.wav",
+      "event_frame": 216000,
+      "max_abs_error": 0.012218945481759724,
+      "rmse": 0.0021487782250657677,
+      "relative_error_db": -48.93994503375645
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db_minus1_minus34_normalized/float_decay_fma_snap",
+      "rate": 96000,
+      "probe": "stereo_tones.wav",
+      "event_frame": 72000,
+      "max_abs_error": 0.013927309999730797,
+      "rmse": 0.0019389510587947299,
+      "relative_error_db": -53.202095245437846
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db_minus1_minus34_normalized/float_decay_fma_snap",
+      "rate": 96000,
+      "probe": "stereo_tones.wav",
+      "event_frame": 144000,
+      "max_abs_error": 0.01205328013560647,
+      "rmse": 0.0006037827965006431,
+      "relative_error_db": -54.3128501534979
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db_minus1_minus34_normalized/float_decay_fma_snap",
+      "rate": 96000,
+      "probe": "stereo_tones.wav",
+      "event_frame": 216000,
+      "max_abs_error": 0.012327273299500674,
+      "rmse": 0.0036204169955653836,
+      "relative_error_db": -46.67576059503402
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db_minus1_minus34_normalized/float_decay_fma_snap",
+      "rate": 96000,
+      "probe": "quiet_noise.wav",
+      "event_frame": 72000,
+      "max_abs_error": 4.007854098185288e-06,
+      "rmse": 1.4649240458195266e-06,
+      "relative_error_db": -62.56671621054288
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db_minus1_minus34_normalized/float_decay_fma_snap",
+      "rate": 96000,
+      "probe": "quiet_noise.wav",
+      "event_frame": 144000,
+      "max_abs_error": 3.0939363012592e-06,
+      "rmse": 2.1761389074136384e-07,
+      "relative_error_db": -57.875260035620784
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db_minus1_minus34_normalized/float_decay_fma_snap",
+      "rate": 96000,
+      "probe": "quiet_noise.wav",
+      "event_frame": 216000,
+      "max_abs_error": 4.0691415797739373e-07,
+      "rmse": 1.3605537062827848e-07,
+      "relative_error_db": -63.826690304553686
+    },
+    {
+      "kind": "training",
+      "model": "fast_db_minus1_minus34_normalized/float_decay_fma_without_snap",
+      "rate": 96000,
+      "color": 0,
+      "max_abs_error": 6.413778858538333e-05,
+      "rmse": 1.550752582851616e-05,
+      "relative_error_db": -94.06942286325125
+    },
+    {
+      "kind": "training",
+      "model": "fast_db_minus1_minus34_normalized/float_decay_fma_without_snap",
+      "rate": 96000,
+      "color": 100,
+      "max_abs_error": 0.025664783422587822,
+      "rmse": 0.0031686814850906647,
+      "relative_error_db": -48.008430531902555
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db_minus1_minus34_normalized/float_decay_fma_without_snap",
+      "rate": 44100,
+      "probe": "noise.wav",
+      "event_frame": 33088,
+      "max_abs_error": 0.012171258500059956,
+      "rmse": 0.002178704699071869,
+      "relative_error_db": -51.10847114961757
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db_minus1_minus34_normalized/float_decay_fma_without_snap",
+      "rate": 44100,
+      "probe": "noise.wav",
+      "event_frame": 66176,
+      "max_abs_error": 0.01184380033385557,
+      "rmse": 0.00046906213543038296,
+      "relative_error_db": -52.68497338915297
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db_minus1_minus34_normalized/float_decay_fma_without_snap",
+      "rate": 44100,
+      "probe": "noise.wav",
+      "event_frame": 99200,
+      "max_abs_error": 0.01191587995384391,
+      "rmse": 0.002140952390448964,
+      "relative_error_db": -49.04989288092952
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db_minus1_minus34_normalized/float_decay_fma_without_snap",
+      "rate": 44100,
+      "probe": "stereo_tones.wav",
+      "event_frame": 33088,
+      "max_abs_error": 0.012117567522935024,
+      "rmse": 0.0018887237538384727,
+      "relative_error_db": -53.4295251386099
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db_minus1_minus34_normalized/float_decay_fma_without_snap",
+      "rate": 44100,
+      "probe": "stereo_tones.wav",
+      "event_frame": 66176,
+      "max_abs_error": 0.011877561303219597,
+      "rmse": 0.0005679057981862405,
+      "relative_error_db": -54.83013423931097
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db_minus1_minus34_normalized/float_decay_fma_without_snap",
+      "rate": 44100,
+      "probe": "stereo_tones.wav",
+      "event_frame": 99200,
+      "max_abs_error": 0.011914050937418152,
+      "rmse": 0.003570705323102199,
+      "relative_error_db": -46.795720944178576
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db_minus1_minus34_normalized/float_decay_fma_without_snap",
+      "rate": 44100,
+      "probe": "quiet_noise.wav",
+      "event_frame": 33088,
+      "max_abs_error": 1.4124859612140925e-06,
+      "rmse": 4.3947160447444285e-07,
+      "relative_error_db": -73.81882698751524
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db_minus1_minus34_normalized/float_decay_fma_without_snap",
+      "rate": 44100,
+      "probe": "quiet_noise.wav",
+      "event_frame": 66176,
+      "max_abs_error": 6.98117984504476e-07,
+      "rmse": 3.466816859201324e-08,
+      "relative_error_db": -75.19158545476313
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db_minus1_minus34_normalized/float_decay_fma_without_snap",
+      "rate": 44100,
+      "probe": "quiet_noise.wav",
+      "event_frame": 99200,
+      "max_abs_error": 1.7463117364495406e-07,
+      "rmse": 4.950679194649557e-08,
+      "relative_error_db": -73.32468849053444
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db_minus1_minus34_normalized/float_decay_fma_without_snap",
+      "rate": 96000,
+      "probe": "noise.wav",
+      "event_frame": 72000,
+      "max_abs_error": 0.013296621892571414,
+      "rmse": 0.002302653869146822,
+      "relative_error_db": -50.586071376503384
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db_minus1_minus34_normalized/float_decay_fma_without_snap",
+      "rate": 96000,
+      "probe": "noise.wav",
+      "event_frame": 144000,
+      "max_abs_error": 0.012355966909489258,
+      "rmse": 0.0004742636269832515,
+      "relative_error_db": -52.31109408067979
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db_minus1_minus34_normalized/float_decay_fma_without_snap",
+      "rate": 96000,
+      "probe": "noise.wav",
+      "event_frame": 216000,
+      "max_abs_error": 0.012218945481759724,
+      "rmse": 0.002147025256974747,
+      "relative_error_db": -48.94703385347852
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db_minus1_minus34_normalized/float_decay_fma_without_snap",
+      "rate": 96000,
+      "probe": "stereo_tones.wav",
+      "event_frame": 72000,
+      "max_abs_error": 0.013927309999730797,
+      "rmse": 0.0019377799508950963,
+      "relative_error_db": -53.20734302469026
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db_minus1_minus34_normalized/float_decay_fma_without_snap",
+      "rate": 96000,
+      "probe": "stereo_tones.wav",
+      "event_frame": 144000,
+      "max_abs_error": 0.01205328013560647,
+      "rmse": 0.0006037656780781388,
+      "relative_error_db": -54.31309641893865
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db_minus1_minus34_normalized/float_decay_fma_without_snap",
+      "rate": 96000,
+      "probe": "stereo_tones.wav",
+      "event_frame": 216000,
+      "max_abs_error": 0.012308388819765148,
+      "rmse": 0.0036174324752935457,
+      "relative_error_db": -46.68292383192569
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db_minus1_minus34_normalized/float_decay_fma_without_snap",
+      "rate": 96000,
+      "probe": "quiet_noise.wav",
+      "event_frame": 72000,
+      "max_abs_error": 4.007854098185288e-06,
+      "rmse": 1.4649240458195266e-06,
+      "relative_error_db": -62.56671621054288
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db_minus1_minus34_normalized/float_decay_fma_without_snap",
+      "rate": 96000,
+      "probe": "quiet_noise.wav",
+      "event_frame": 144000,
+      "max_abs_error": 3.0939363012592e-06,
+      "rmse": 2.1761389074136384e-07,
+      "relative_error_db": -57.875260035620784
+    },
+    {
+      "kind": "automation",
+      "model": "fast_db_minus1_minus34_normalized/float_decay_fma_without_snap",
+      "rate": 96000,
+      "probe": "quiet_noise.wav",
+      "event_frame": 216000,
+      "max_abs_error": 4.0691415797739373e-07,
+      "rmse": 1.3605537062827848e-07,
+      "relative_error_db": -63.826690304553686
+    }
+  ]
+}

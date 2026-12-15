@@ -22,6 +22,13 @@ CPP = r'''
 void require(bool pass, const char* message) { if (!pass) throw std::runtime_error(message); }
 int main() {
  try {
+  // Fixed float outputs catch compiler contraction/order changes in the
+  // adapted math used for the measured makeup curve.
+  const float dbInputs[] = {1.f, 10.75f, 20.5f, 30.25f, 40.f};
+  const float dbOutputs[] = {1.1219635009765625f, 3.447357177734375f,
+                            10.592529296875f, 32.54541015625f, 99.9990234375f};
+  for (int i = 0; i < 5; ++i)
+   require(fatstackMath::decibels(dbInputs[i]) == dbOutputs[i], "Fastapprox float operation order regression");
   const auto& t = Tables::shared();
   double dbError = 0, compError = 0, limitError = 0;
   auto testDb = [&](double d) {
@@ -49,6 +56,7 @@ int main() {
    double v = e / .16609640474436812;
    for (double x : {v,std::nextafter(v,-100.),std::nextafter(v,100.)}) testDb(x);
   }
+  for (double d : {-1e-300, -1e-30, -1e-16, -1e-15, 0., 1e-16}) testDb(d);
   require(dbError < 4e-9, "dB lookup accuracy regression");
   require(compError < 1.5e-8, "Compression lookup accuracy regression");
   require(limitError < 4e-8, "Limiter lookup accuracy regression");
@@ -119,6 +127,21 @@ int main() {
    }
   }
   require(aliasError<=1e-7,"Identical-state in-place and out-of-place processing differ");
+
+  // A negative input-gain state passes through tiny negative dB values while
+  // settling back to zero. Exercise the table endpoint after a real transition.
+  for (double rate : {44100., 48000., 96000.}) {
+   Fatstack dsp; dsp.set(3,-24); dsp.prepare(rate,128);
+   float left[128]={},right[128]={},outLeft[128]={},outRight[128]={};
+   for(int i=0;i<128;++i) {left[i]=.003f;right[i]=-.002f;}
+   const float* inputs[]={left,right};float* outputs[]={outLeft,outRight};
+   mpc::ProcessContext ctx;ctx.inputs=inputs;ctx.outputs=outputs;ctx.numInputs=ctx.numOutputs=2;ctx.numFrames=128;ctx.sampleRate=rate;
+   for(int pass=0;pass<static_cast<int>(rate/128)*2;++pass) {
+    if(pass==static_cast<int>(rate/128)/2)dsp.set(3,0);
+    dsp.process(ctx);
+    for(int i=0;i<128;++i)require(std::isfinite(outLeft[i])&&std::isfinite(outRight[i]),"Nonfinite gain settling output");
+   }
+  }
   std::cout<<std::setprecision(16)<<"{\"db_lookup_max_relative_error\":"<<dbError<<",\"compression_lookup_max_relative_error\":"<<compError<<",\"limiter_lookup_max_absolute_error\":"<<limitError<<",\"stress_frames\":"<<frames<<",\"sample_checks\":"<<checks<<",\"inplace_sample_checks\":"<<aliasChecks<<",\"inplace_maximum_absolute_error\":"<<aliasError<<",\"output_peak\":"<<outputPeak<<",\"sanitizers\":\"address,undefined\",\"status\":\"PASS\"}\n";
   return 0;
  } catch(const std::exception& error) { std::cerr<<"FAIL "<<error.what()<<"\n";return 1; }
@@ -129,6 +152,9 @@ def main():
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('--sdk',type=Path,required=True);p.add_argument('--source',type=Path,default=Path(__file__).resolve().parents[1]/'plugins/Fatstack/src/Fatstack.cpp');p.add_argument('--report',type=Path,required=True);a=p.parse_args()
  with tempfile.TemporaryDirectory(prefix='fatstack-dsp-sanitizer-') as temp:
   root=Path(temp);src=root/'check.cpp';exe=root/'check';snapshot=root/'Fatstack.cpp';source_bytes=a.source.read_bytes();snapshot.write_bytes(source_bytes);src.write_text(CPP.replace('FATSTACK_SOURCE_PATH',str(snapshot)))
+  headers={}
+  for header in a.source.parent.glob('*.h'):
+   content=header.read_bytes();(root/header.name).write_bytes(content);headers[header.name]=hashlib.sha256(content).hexdigest()
   command=['clang++','-std=c++17','-O1','-g','-fno-omit-frame-pointer','-fsanitize=address,undefined','-isystem','/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1','-I',str(a.sdk.resolve()/'framework'),str(src),'-o',str(exe)]
-  subprocess.run(command,check=True);result=subprocess.run([str(exe)],check=True,text=True,capture_output=True);report=json.loads(result.stdout);report["source_sha256"]=hashlib.sha256(source_bytes).hexdigest();report["nonfinite_parameter_reset_regression"]=True;report["nonfinite_sample_rate_regression"]=True;a.report.parent.mkdir(parents=True,exist_ok=True);a.report.write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report,indent=2))
+  subprocess.run(command,check=True);result=subprocess.run([str(exe)],check=True,text=True,capture_output=True);report=json.loads(result.stdout);report["source_sha256"]=hashlib.sha256(source_bytes).hexdigest();report["header_sha256"]=headers;report["fastapprox_float_golden_checks"]=5;report["negative_gain_zero_settle_rates"]=3;report["tiny_negative_db_endpoint_checks"]=6;report["nonfinite_parameter_reset_regression"]=True;report["nonfinite_sample_rate_regression"]=True;a.report.parent.mkdir(parents=True,exist_ok=True);a.report.write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report,indent=2))
 if __name__=='__main__':main()

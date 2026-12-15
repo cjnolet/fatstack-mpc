@@ -1,0 +1,60 @@
+{
+  "status": "PASS",
+  "script_sha256": "71a8bf2602b3fe534ee015653efa46afbc0a9d8304bbd97536e66b98f999d1c8",
+  "checks": [
+    {
+      "check": "all original baseline/reference renders pass stronger metadata validation",
+      "status": "PASS",
+      "audio_cases": 108,
+      "silence_cases": 18
+    },
+    {
+      "check": "candidate event value tampering",
+      "status": "PASS",
+      "rejection": "Output event parameter map differs"
+    },
+    {
+      "check": "reference event value tampering",
+      "status": "PASS",
+      "rejection": "Output event parameter map differs"
+    },
+    {
+      "check": "plan hash mismatch",
+      "status": "PASS",
+      "rejection": "Current render plan differs from captured provenance"
+    },
+    {
+      "check": "declared frame count mismatch",
+      "status": "PASS",
+      "rejection": "Output frame metadata differs from frozen inputs"
+    },
+    {
+      "check": "rehashing modified control plan",
+      "status": "PASS",
+      "rejection": "Render plan differs from frozen control definitions"
+    },
+    {
+      "check": "equal truncated audio with refreshed hashes",
+      "status": "PASS",
+      "rejection": "activity_idle_reentry.wav"
+    }
+  ],
+  "baseline_audio": {
+    "cases": 108,
+    "exact_equal": 0,
+    "within_1e_minus6": 0,
+    "max_sample_error": 0.8985868468880653,
+    "mean_raw_error_rms": 0.005344957392746818,
+    "median_relative_raw_error_db": -50.15217937106994,
+    "mean_absolute_level_error_db": 0.011886169938540322
+  },
+  "historical_provenance_metadata_capture": "post_render_verification_against_saved_output_manifests",
+  "historical_provenance_files_verified": [
+    "provenance-reference-44100.json",
+    "provenance-baseline020-44100.json",
+    "provenance-reference-48000.json",
+    "provenance-baseline020-48000.json",
+    "provenance-reference-96000.json",
+    "provenance-baseline020-96000.json"
+  ]
+}

@@ -1,12 +1,16 @@
 #include "mpc_plugin.h"
+#include "FastApproxMath.h"
 #include <algorithm>
 #include <array>
 #include <cmath>
 #include <cstdint>
 #include <cstring>
+#include <limits>
 
-// Independently written model measured from local reference audio:
-// high-pass/EQ -> drive -> linked peak compression -> makeup -> soft limiter.
+// Independently measured response model; public fastapprox math is adapted
+// under BSD-3-Clause in FastApproxMath.h. Signal flow:
+// high-pass/EQ -> linked peak compression with a smoothed threshold ->
+// measured 39 dB Fatness makeup -> soft limiter.
 // Plugin identity and parameter IDs/order retain v0.1 project compatibility.
 namespace {
 constexpr double pi = 3.14159265358979323846;
@@ -32,7 +36,9 @@ struct Tables {
         int exponent = static_cast<int>(scaled);
         if (scaled < exponent) --exponent;
         const double position = (scaled - exponent) * tableSize;
-        const auto index = static_cast<size_t>(position);
+        // Tiny negative dB values can round the fractional position up to the
+        // table endpoint. Interpolate its last interval, never read past it.
+        const auto index = std::min(static_cast<size_t>(position), static_cast<size_t>(tableSize - 1));
         const double fraction = position - double(index);
         const uint64_t bits = static_cast<uint64_t>(1023 + exponent) << 52;
         double scale = 1;
@@ -85,7 +91,8 @@ Coefficients highpass(double rate, double frequency, double q) {
             (1 + cosine) * .5 * scale, -2 * cosine * scale, (1 - alpha) * scale};
 }
 double colorFrequency(double color) {
-    return 40.0781314 + 6679.16488 * std::pow(color, 3.21940381);
+    if (color <= 0) return 40;
+    return 40.f + 6680.f * fatstackMath::pow(static_cast<float>(color), 3.219f);
 }
 Coefficients colorFilter(double rate, double frequency, double gainDb) {
     // Measured constant-bandwidth peak; formulas follow the RBJ EQ cookbook.
@@ -97,6 +104,10 @@ Coefficients colorFilter(double rate, double frequency, double gainDb) {
             (1 - alpha * amplitude) * scale, -2 * cosine * scale, (1 - alpha / amplitude) * scale};
 }
 double db(double value) { return std::pow(10.0, value / 20); }
+float smoothFloat(float state, float target, float decay) {
+    const float next = std::fma(decay, state - target, target);
+    return next == state ? target : next; // Intentional stagnation detection.
+}
 }
 
 class Fatstack : public mpc::Plugin {
@@ -104,7 +115,7 @@ public:
     static mpc::PluginInfo makeInfo() {
         mpc::PluginInfo info;
         info.name = "FATSTACK"; info.vendor = "Corey Nolet";
-        info.uniqueId = MPC_FOURCC('C', 'n', 'F', 's'); info.version = 200;
+        info.uniqueId = MPC_FOURCC('C', 'n', 'F', 's'); info.version = 201;
         info.isInstrument = false; info.numInputs = 2; info.numOutputs = 2;
         return info;
     }
@@ -126,9 +137,15 @@ public:
         sampleRate = std::isfinite(rate) ? std::clamp(rate, 8000.0, 384000.0) : 44100.0;
         smooth = 1 - std::exp(-1 / (.015 * sampleRate));
         controlSmooth = 1 - std::exp(-1 / (.010 * sampleRate));
+        // Float decay values recovered independently from quiet automation.
+        // Other rates use the nominal 10 ms decay until measured.
+        controlDecay = static_cast<float>(std::exp(-1 / (.010 * sampleRate)));
+        if (std::abs(sampleRate - 44100) < .5) controlDecay = .99773406982421875f;
+        if (std::abs(sampleRate - 48000) < .5) controlDecay = .997920989990234375f;
+        if (std::abs(sampleRate - 96000) < .5) controlDecay = .99896240234375f;
         // The measured envelope uses a fixed 44.1 kHz timing basis at every rate.
-        attack = 1 - std::exp(-1 / (.00268410166739 * 44100));
-        release = 1 - std::exp(-1 / (.0329315389956 * 44100));
+        attack = .00839442;
+        release = .000688977;
         // Per-rate response fits; interpolate physical parameters between anchors.
         constexpr double rates[3] = {44100, 48000, 96000};
         constexpr double anchors[3][5] = {
@@ -149,7 +166,8 @@ public:
         reset();
     }
     void reset() override {
-        envelope = 0; activated = false; frameCount = 0; startupPhase = 0;
+        envelope = 0; thresholdState = 1.f;
+        activated = false; frameCount = 0; startupPhase = 0;
         for (auto& channel : filters) for (auto& filter : channel) filter.reset();
         colorStart = colorEnd = {};
         for (auto& channel : filters) {
@@ -157,7 +175,8 @@ public:
                 channel[section].c = highpassStartup ? highpassInitial : highpassTarget[section];
             channel[2].c = {};
         }
-        fatnessState = colorGainState = inputGainState = 0;
+        makeupDbState = 1;
+        colorGainState = 0; inputGainState = 0;
         colorFrequencyState = 40;
         outputGain = db(value(0));
     }
@@ -167,14 +186,21 @@ public:
         const double color = std::clamp(value(2) * .01, 0.0, 1.0);
         const double targetFrequency = colorFrequency(color), targetColorGain = 8 * color;
         const double targetInputGain = value(3), targetOutput = db(value(0));
-        constexpr double threshold = 1.00194680674;
+        const float targetMakeupDb = 1.f + 39.f * static_cast<float>(fatness);
+        // Smooth the linear threshold computed from the raw requested Fatness.
+        // This is not interchangeable with smoothing sidechain input drive
+        // while the control moves, even though their settled gains agree.
+        const float targetThreshold = static_cast<float>(db(-34 * fatness));
         for (int i = 0; i < context.numFrames; ++i) {
-            fatnessState += controlSmooth * (fatness - fatnessState);
-            colorFrequencyState += controlSmooth * (targetFrequency - colorFrequencyState);
-            colorGainState += controlSmooth * (targetColorGain - colorGainState);
+            makeupDbState = smoothFloat(makeupDbState, targetMakeupDb, controlDecay);
+            colorFrequencyState = smoothFloat(colorFrequencyState, static_cast<float>(targetFrequency), controlDecay);
+            colorGainState = smoothFloat(colorGainState, static_cast<float>(targetColorGain), controlDecay);
             inputGainState += controlSmooth * (targetInputGain - inputGainState);
-            const double preGain = tables.decibels(34 * fatnessState + inputGainState);
-            const double postGain = tables.decibels(5 * fatnessState);
+            const double inputGain = tables.decibels(inputGainState);
+            // The +1 dB offset is normalized out: linearGain already includes it.
+            const double fatnessGain = double(fatstackMath::decibels(makeupDbState))
+                / double(fatstackMath::decibels(1.f));
+            thresholdState = smoothFloat(thresholdState, targetThreshold, controlDecay);
             outputGain += smooth * (targetOutput - outputGain);
             if ((frameCount & 31u) == 0) {
                 colorStart = colorEnd;
@@ -206,15 +232,17 @@ public:
                 if (!std::isfinite(value)) value = 0;
                 if (activated) {
                     for (auto& filter : filters[static_cast<size_t>(channel)]) value = filter.process(value);
-                    value *= linearGain * preGain;
+                    value *= linearGain * inputGain;
                 }
                 values[channel] = value;
             }
             const double level = std::max(std::abs(values[0]), std::abs(values[1]));
             envelope += (level > envelope ? attack : release) * (level - envelope);
-            const double reduction = activated ? tables.compression(envelope / threshold) : 1;
+            const double normalizedEnvelope = envelope / thresholdState;
+            const double reduction = activated && normalizedEnvelope > 1
+                ? fatstackMath::pow(static_cast<float>(std::min(normalizedEnvelope, double(std::numeric_limits<float>::max()))), -.9f) : 1;
             for (int channel = 0; channel < std::min(context.numOutputs, 2); ++channel) {
-                const double value = activated ? tables.limit(values[channel] * reduction * postGain) : values[channel];
+                const double value = activated ? tables.limit(values[channel] * reduction * fatnessGain) : values[channel];
                 context.outputs[channel][i] = static_cast<float>(value * outputGain);
             }
             ++frameCount;
@@ -230,7 +258,9 @@ private:
     std::array<Coefficients, 2> highpassTarget{};
     Coefficients highpassInitial, colorStart, colorEnd;
     double sampleRate = 44100, smooth = .001, controlSmooth = .002, attack = .005, release = .001, envelope = 0;
-    double fatnessState = 0, colorFrequencyState = 40, colorGainState = 0, inputGainState = 0, outputGain = 1, linearGain = 1.1219815517;
+    double inputGainState = 0, outputGain = 1, linearGain = 1.1219815517;
+    float colorFrequencyState = 40, colorGainState = 0, makeupDbState = 1, controlDecay = .99773406982421875f;
+    float thresholdState = 1;
     uint64_t frameCount = 0;
     int startupPhase = 0;
     bool activated = false;

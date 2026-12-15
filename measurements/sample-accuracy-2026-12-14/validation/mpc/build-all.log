@@ -1,0 +1,90 @@
+Building FATSTACK by Corey Nolet  (/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/plugins/Fatstack)
+  MPC Plugin SDK 1.1
+  toolchain: zig   target: all   release
+    $ "/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/.sdk-tools/zigenv/bin/python" -m ziglang version
+Using zig 0.17.1 (from /Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/.sdk-tools/zigenv)
+
+[1/7] Native build (for host_sim and testing on this computer)
+  [native] compiling 1 source file -> build/native/fatstack.dylib
+    $ "/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/.sdk-tools/zigenv/bin/python" -m ziglang c++ -std=c++17 -fPIC -shared -fvisibility=hidden -fvisibility-inlines-hidden -ffunction-sections -fdata-sections -Wall -Wextra -O2 "-I/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/framework" "-I/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/plugins/Fatstack/src" -o "/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/plugins/Fatstack/build/native/fatstack.dylib" "/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/plugins/Fatstack/src/Fatstack.cpp"
+  [native] ok (344 KB, 11.7s)
+
+[2/7] Parameter dump (host_sim) -> build/params.json
+  host_sim dump -> build/params.json
+    $ "/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/.sdk-tools/host_sim" "/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/plugins/Fatstack/build/native/fatstack.dylib" dump
+
+[3/7] arm32 build (MPC Live/X/One (32-bit))
+  [arm32] compiling 1 source file -> build/Corey Nolet - VST - FATSTACK/VST/fatstack-arm32.so
+    $ "/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/.sdk-tools/zigenv/bin/python" -m ziglang c++ -std=c++17 -fPIC -shared -fvisibility=hidden -fvisibility-inlines-hidden -ffunction-sections -fdata-sections -Wall -Wextra -O2 "-I/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/framework" "-I/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/plugins/Fatstack/src" -Wl,--gc-sections -Wl,-s "-Wl,--version-script=/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/tools/exports.map" -target arm-linux-gnueabihf.2.31 -mcpu=cortex_a17 -o "/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/plugins/Fatstack/build/Corey Nolet - VST - FATSTACK/VST/fatstack-arm32.so" "/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/plugins/Fatstack/src/Fatstack.cpp"
+  [arm32] ok (203 KB, 9.9s)
+
+[4/7] arm64 build (MPC Live II/One+/Key 61/X SE/3 (64-bit))
+  [arm64] compiling 1 source file -> build/Corey Nolet - VST - FATSTACK/VST/fatstack-arm64.so
+    $ "/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/.sdk-tools/zigenv/bin/python" -m ziglang c++ -std=c++17 -fPIC -shared -fvisibility=hidden -fvisibility-inlines-hidden -ffunction-sections -fdata-sections -Wall -Wextra -O2 "-I/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/framework" "-I/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/plugins/Fatstack/src" -Wl,--gc-sections -Wl,-s "-Wl,--version-script=/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/tools/exports.map" -target aarch64-linux-gnu.2.31 -mcpu=cortex_a55 -o "/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/plugins/Fatstack/build/Corey Nolet - VST - FATSTACK/VST/fatstack-arm64.so" "/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/plugins/Fatstack/src/Fatstack.cpp"
+  [arm64] ok (244 KB, 10.2s)
+
+[5/7] Assemble output folder: build/Corey Nolet - VST - FATSTACK/
+  copied plugin.json
+  gen_ui.py (ui.json) -> Plugin Skins/
+    $ "/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/.sdk-tools/zigenv/bin/python" "/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/tools/gen_ui.py" --params "/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/plugins/Fatstack/build/params.json" --out "/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/plugins/Fatstack/build/Corey Nolet - VST - FATSTACK/Plugin Skins" --kit-cache "/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/plugins/Fatstack/build" --ui "/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/plugins/Fatstack/ui.json"
+  gen_ui: wrote /Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/plugins/Fatstack/build/Corey Nolet - VST - FATSTACK/Plugin Skins/TUI.json and /Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/plugins/Fatstack/build/Corey Nolet - VST - FATSTACK/Plugin Skins/Q-Links.json (1 page, 4 bound controls, layout from /Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/plugins/Fatstack/ui.json, kit amber accent ffff9b16)
+  copied 1 asset file from assets/ into Plugin Skins/
+  copied 1 file from Content/ into Content/
+
+[6/7] version.xml
+  version 0.2.1.0, uiversion 0.1.0.0
+
+[7/7] Validate
+    $ "/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/.sdk-tools/zigenv/bin/python" "/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/tools/validate.py" "/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/plugins/Fatstack/build/Corey Nolet - VST - FATSTACK" --params "/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/plugins/Fatstack/build/params.json"
+Validating /Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/plugins/Fatstack/build/Corey Nolet - VST - FATSTACK
+OK     plugin.json: FATSTACK by Corey Nolet (effect, uid CnFs)
+OK     folder name "Corey Nolet - VST - FATSTACK"
+OK     file32: fatstack-arm32.so is a 32-bit ARM shared object
+OK     file32: needed libraries: libm.so.6, libc.so.6, ld-linux-armhf.so.3, libdl.so.2
+OK     file32: max GLIBC requirement 2.29
+OK     file32: exports VSTPluginMain
+OK     file64: fatstack-arm64.so is a 64-bit AArch64 shared object
+OK     file64: needed libraries: libm.so.6, libc.so.6, libpthread.so.0, libdl.so.2
+OK     file64: max GLIBC requirement 2.29
+OK     file64: exports VSTPluginMain
+OK     uid matches the binary (CnFs)
+OK     name matches the binary (FATSTACK)
+OK     manufacturer matches the binary (Corey Nolet)
+OK     kind matches the binary (effect)
+OK     numInputs matches the binary (2)
+OK     numOutputs matches the binary (2)
+OK     knob 1 (knobs[0]) -> [1] "Fatness", label "Fatness", value "0"
+OK     knob 2 (knobs[1]) -> [2] "Color", label "Color", value "0"
+OK     knob 3 (knobs[2]) -> [3] "Gain", label "Gain", value "0.0"
+OK     SHIFT knob 1 (shiftKnobs[0]) -> [0] "Output", label "Output", value "0.0"
+OK     TUI.json: Q-Link group rectangles enclose their controls evenly
+OK     TUI.json: all parameter handles are within 0..3
+OK     TUI.json: image fader_h_uni.png present
+OK     TUI.json: image fatstack-background.png present
+OK     TUI.json: image knob_bi.png present
+OK     TUI.json: image knob_uni.png present
+OK     TUI.json: 1 tab
+OK     Q-Links.json: 1 tab map, all values in range
+OK     version.xml uiversion 0.1.0.0
+OK     Content/: 1 file, 0.0 MB (loaded by the plugin at run time, see framework/mpc_resources.h)
+0 errors, 0 warnings
+
+========================================================================
+Build finished: Corey Nolet - VST - FATSTACK
+  Output folder: /Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/plugins/Fatstack/build/Corey Nolet - VST - FATSTACK
+    plugin.json                              631 B
+    version.xml                              152 B
+    Content/THIRD_PARTY_NOTICES.txt          2 KB
+    Plugin Skins/Q-Links.json                1 KB
+    Plugin Skins/TUI.json                    45 KB
+    Plugin Skins/fader_h_uni.png             99 KB
+    Plugin Skins/fatstack-background.png     618 KB
+    Plugin Skins/knob_bi.png                 81 KB
+    Plugin Skins/knob_uni.png                79 KB
+    VST/fatstack-arm32.so                    203 KB
+    VST/fatstack-arm64.so                    244 KB
+  Native test build: /Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/plugins/Fatstack/build/native/fatstack.dylib
+
+Next:
+  * Make a zip for sharing:   python tools/package.py plugins/Fatstack
+  * Or copy the output folder into a folder named "VST2 Plugins" on your MPC's drive (see INSTALL.txt in the zip).

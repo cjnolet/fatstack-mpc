@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.22)
-project(FatstackDesktop VERSION 0.2.0 LANGUAGES C CXX)
+project(FatstackDesktop VERSION 0.2.1 LANGUAGES C CXX)
 
 set(JUCE_DIR "" CACHE PATH "JUCE source checkout (tested with 8.0.12)")
 set(MPC_SDK_DIR "" CACHE PATH "MPC Plugin SDK source checkout")
@@ -20,6 +20,7 @@ juce_add_plugin(FATSTACK
     COPY_PLUGIN_AFTER_BUILD FALSE
     VST3_CATEGORIES Fx Distortion)
 target_sources(FATSTACK PRIVATE PluginProcessor.cpp)
+juce_add_bundle_resources_directory(FATSTACK_VST3 "${CMAKE_CURRENT_SOURCE_DIR}/../plugins/Fatstack/Content")
 target_include_directories(FATSTACK PRIVATE "${MPC_SDK_DIR}/framework")
 target_compile_features(FATSTACK PRIVATE cxx_std_17)
 target_compile_definitions(FATSTACK PUBLIC
