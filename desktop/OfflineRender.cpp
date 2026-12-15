@@ -1,0 +1,297 @@
+#include <juce_audio_utils/juce_audio_utils.h>
+#include <iostream>
+#include <limits>
+#include <stdexcept>
+#include <vector>
+
+namespace
+{
+constexpr double sampleRate = 44100.0;
+constexpr int blockSize = 128;
+
+void require(bool condition, const juce::String& message)
+{
+    if (!condition) throw std::runtime_error(message.toStdString());
+}
+
+juce::var object()
+{
+    return juce::var(new juce::DynamicObject());
+}
+
+void set(juce::var& item, const juce::Identifier& key, const juce::var& value)
+{
+    item.getDynamicObject()->setProperty(key, value);
+}
+
+juce::var readJson(const juce::File& path)
+{
+    require(path.existsAsFile(), "Missing JSON file: " + path.getFullPathName());
+    juce::var parsed;
+    const auto result = juce::JSON::parse(path.loadFileAsString(), parsed);
+    require(result.wasOk(), "Invalid JSON: " + result.getErrorMessage());
+    return parsed;
+}
+
+juce::String parameterId(juce::AudioProcessorParameter* parameter)
+{
+    if (const auto* hosted = dynamic_cast<juce::HostedAudioProcessorParameter*>(parameter))
+        return hosted->getParameterID();
+    return juce::String(parameter->getParameterIndex());
+}
+
+juce::var parameterDescriptions(juce::AudioPluginInstance& plugin)
+{
+    juce::Array<juce::var> result;
+    for (auto* parameter : plugin.getParameters())
+    {
+        auto item = object();
+        set(item, "id", parameterId(parameter));
+        set(item, "index", parameter->getParameterIndex());
+        set(item, "name", parameter->getName(1024));
+        set(item, "normalized", parameter->getValue());
+        set(item, "text", parameter->getText(parameter->getValue(), 1024));
+        set(item, "label", parameter->getLabel());
+        set(item, "default_normalized", parameter->getDefaultValue());
+        set(item, "is_discrete", parameter->isDiscrete());
+        auto mapping = object();
+        for (float value : {0.0f, 0.1f, 0.25f, 0.5f, 0.75f, 0.9f, 1.0f})
+            set(mapping, juce::Identifier(juce::String(value)), parameter->getText(value, 1024));
+        set(item, "text_at_normalized", mapping);
+        result.add(item);
+    }
+    return result;
+}
+
+void applyParameters(juce::AudioPluginInstance& plugin, const juce::var& mapping)
+{
+    auto* entries = mapping.getDynamicObject();
+    require(entries != nullptr, "Parameter mapping must be a JSON object");
+    const auto& properties = entries->getProperties();
+    for (int index = 0; index < properties.size(); ++index)
+    {
+        const auto key = properties.getName(index).toString();
+        const auto value = properties.getValueAt(index);
+        require(value.isInt() || value.isInt64() || value.isDouble(), "Non-numeric parameter value: " + key);
+        const double normalized = static_cast<double>(value);
+        require(std::isfinite(normalized) && normalized >= 0.0 && normalized <= 1.0,
+                "Parameter values must be normalized to [0, 1]: " + key);
+        juce::AudioProcessorParameter* match = nullptr;
+        for (auto* parameter : plugin.getParameters())
+            if (parameterId(parameter) == key)
+            {
+                require(match == nullptr, "Ambiguous parameter ID: " + key);
+                match = parameter;
+            }
+        if (match == nullptr)
+            for (auto* parameter : plugin.getParameters())
+                if (parameter->getName(1024) == key)
+                {
+                    require(match == nullptr, "Ambiguous parameter name: " + key);
+                    match = parameter;
+                }
+        require(match != nullptr, "Unknown parameter: " + key);
+        match->setValueNotifyingHost(static_cast<float>(normalized));
+        require(std::abs(match->getValue() - normalized) < 1e-5,
+                "Parameter did not accept normalized value: " + key);
+    }
+}
+
+struct Case
+{
+    juce::String name;
+    juce::var parameters;
+};
+
+struct Input
+{
+    juce::File path;
+    juce::AudioBuffer<float> samples;
+};
+}
+
+int main(int argc, char** argv)
+{
+    juce::ScopedJuceInitialiser_GUI gui;
+    try
+    {
+        juce::String pluginPath, inputPath, outputPath, parameterPath, planPath;
+        bool list = false, overwrite = false;
+        for (int index = 1; index < argc; ++index)
+        {
+            const juce::String argument(argv[index]);
+            if (argument == "--list") list = true;
+            else if (argument == "--overwrite") overwrite = true;
+            else
+            {
+                require(index + 1 < argc, "Missing value after " + argument);
+                const juce::String value(argv[++index]);
+                if (argument == "--plugin") pluginPath = value;
+                else if (argument == "--input") inputPath = value;
+                else if (argument == "--output") outputPath = value;
+                else if (argument == "--parameters") parameterPath = value;
+                else if (argument == "--plan") planPath = value;
+                else throw std::runtime_error("Unknown argument: " + argument.toStdString());
+            }
+        }
+        require(juce::File::isAbsolutePath(pluginPath) && pluginPath.endsWithIgnoreCase(".vst3"),
+                "Supply --plugin /absolute/path/Plugin.vst3");
+        require(parameterPath.isEmpty() || planPath.isEmpty(), "Use either --parameters or --plan");
+        juce::VST3PluginFormat format;
+        juce::OwnedArray<juce::PluginDescription> descriptions;
+        format.findAllTypesForFile(descriptions, pluginPath);
+        require(descriptions.size() == 1, "Expected exactly one VST3 plugin in bundle");
+        auto create = [&]()
+        {
+            juce::String error;
+            auto plugin = format.createInstanceFromDescription(*descriptions[0], sampleRate, blockSize, error);
+            require(plugin != nullptr, "Cannot instantiate plugin: " + error);
+            return plugin;
+        };
+        if (list)
+        {
+            auto plugin = create();
+            if (parameterPath.isNotEmpty()) applyParameters(*plugin, readJson(juce::File(parameterPath)));
+            auto report = object();
+            set(report, "plugin", pluginPath);
+            set(report, "name", plugin->getName());
+            set(report, "version", descriptions[0]->version);
+            set(report, "parameters", parameterDescriptions(*plugin));
+            std::cout << juce::JSON::toString(report).toStdString() << '\n';
+            return 0;
+        }
+        require(inputPath.isNotEmpty() && outputPath.isNotEmpty(), "Rendering requires --input and --output directories");
+        require(juce::File(inputPath).isDirectory(), "Input directory does not exist");
+        std::vector<Case> cases;
+        if (planPath.isNotEmpty())
+        {
+            const auto plan = readJson(juce::File(planPath));
+            const auto caseList = plan["cases"];
+            require(caseList.isArray(), "Plan must contain a cases array");
+            juce::StringArray names;
+            for (const auto& item : *caseList.getArray())
+            {
+                const auto name = item["name"].toString();
+                require(name.isNotEmpty() && !name.containsAnyOf("/\\") && name != "." && name != "..",
+                        "Unsafe or empty case name");
+                require(!names.contains(name), "Duplicate case name: " + name);
+                names.add(name);
+                require(item["parameters"].isObject(), "Each case needs a parameters object");
+                cases.push_back({name, item["parameters"]});
+            }
+        }
+        else cases.push_back({{}, parameterPath.isNotEmpty() ? readJson(juce::File(parameterPath)) : object()});
+        require(!cases.empty(), "Plan contains no cases");
+        juce::AudioFormatManager formats;
+        formats.registerBasicFormats();
+        auto files = juce::File(inputPath).findChildFiles(juce::File::findFiles, false, "*.wav");
+        std::sort(files.begin(), files.end(), [](const auto& a, const auto& b) { return a.getFileName() < b.getFileName(); });
+        require(!files.isEmpty(), "No WAV files in input directory");
+        std::vector<Input> inputs;
+        for (const auto& file : files)
+        {
+            std::unique_ptr<juce::AudioFormatReader> reader(formats.createReaderFor(file));
+            require(reader != nullptr, "Cannot open input: " + file.getFullPathName());
+            require(reader->sampleRate == sampleRate && reader->numChannels == 2,
+                    "Expected 44.1 kHz stereo input: " + file.getFileName());
+            require(reader->lengthInSamples > 0 && reader->lengthInSamples <= std::numeric_limits<int>::max(),
+                    "Input length is unsupported");
+            Input input{file, juce::AudioBuffer<float>(2, static_cast<int>(reader->lengthInSamples))};
+            require(reader->read(&input.samples, 0, input.samples.getNumSamples(), 0, true, true), "Cannot read input samples");
+            for (int channel = 0; channel < 2; ++channel)
+                for (int frame = 0; frame < input.samples.getNumSamples(); ++frame)
+                    require(std::isfinite(input.samples.getSample(channel, frame)), "Nonfinite input samples");
+            inputs.push_back(std::move(input));
+        }
+        for (const auto& renderCase : cases)
+        {
+            const auto destination = renderCase.name.isEmpty() ? juce::File(outputPath) : juce::File(outputPath).getChildFile(renderCase.name);
+            require(destination.createDirectory().wasOk(), "Cannot create output directory");
+            require(overwrite || !destination.getChildFile("manifest.json").existsAsFile(), "Output manifest exists; choose fresh output or --overwrite");
+            juce::Array<juce::var> records;
+            juce::var actualParameters;
+            for (const auto& input : inputs)
+            {
+                auto plugin = create();
+                auto layout = plugin->getBusesLayout();
+                require(layout.inputBuses.size() == 1 && layout.outputBuses.size() == 1, "Expected a single input/output bus");
+                layout.inputBuses.set(0, juce::AudioChannelSet::stereo());
+                layout.outputBuses.set(0, juce::AudioChannelSet::stereo());
+                require(plugin->setBusesLayout(layout), "Plugin rejected stereo layout");
+                applyParameters(*plugin, renderCase.parameters);
+                plugin->setNonRealtime(true);
+                plugin->setRateAndBufferSizeDetails(sampleRate, blockSize);
+                plugin->prepareToPlay(sampleRate, blockSize);
+                plugin->reset();
+                actualParameters = parameterDescriptions(*plugin);
+                const int latency = plugin->getLatencySamples();
+                const auto outputFile = destination.getChildFile(input.path.getFileName());
+                require(overwrite || !outputFile.existsAsFile(), "Output exists: " + outputFile.getFullPathName());
+                const auto temporaryFile = outputFile.getSiblingFile(outputFile.getFileNameWithoutExtension() + ".tmp.wav");
+                require(!temporaryFile.existsAsFile(), "Stale temporary output: " + temporaryFile.getFullPathName());
+                std::unique_ptr<juce::OutputStream> stream(temporaryFile.createOutputStream());
+                require(stream != nullptr, "Cannot create output file");
+                juce::WavAudioFormat wav;
+                const auto options = juce::AudioFormatWriterOptions()
+                    .withSampleRate(sampleRate).withNumChannels(2).withBitsPerSample(32)
+                    .withSampleFormat(juce::AudioFormatWriterOptions::SampleFormat::floatingPoint);
+                auto writer = wav.createWriterFor(stream, options);
+                require(writer != nullptr, "Cannot create float WAV writer");
+                juce::AudioBuffer<float> block(2, blockSize);
+                juce::MidiBuffer midi;
+                double energy = 0.0, peak = 0.0;
+                for (int offset = 0; offset < input.samples.getNumSamples(); offset += blockSize)
+                {
+                    const int count = std::min(blockSize, input.samples.getNumSamples() - offset);
+                    block.setSize(2, count, false, false, true);
+                    for (int channel = 0; channel < 2; ++channel)
+                        block.copyFrom(channel, 0, input.samples, channel, offset, count);
+                    midi.clear();
+                    {
+                        juce::ScopedNoDenormals noDenormals;
+                        plugin->processBlock(block, midi);
+                    }
+                    for (int channel = 0; channel < 2; ++channel)
+                        for (int frame = 0; frame < count; ++frame)
+                        {
+                            const double value = block.getSample(channel, frame);
+                            require(std::isfinite(value), "Nonfinite plugin output");
+                            peak = std::max(peak, std::abs(value));
+                            energy += value * value;
+                        }
+                    require(writer->writeFromAudioSampleBuffer(block, 0, count), "Cannot write WAV samples");
+                }
+                writer.reset();
+                require(temporaryFile.moveFileTo(outputFile), "Cannot finalize WAV output");
+                plugin->releaseResources();
+                auto record = object();
+                set(record, "file", input.path.getFileName());
+                set(record, "input", input.path.getFullPathName());
+                set(record, "frames", input.samples.getNumSamples());
+                set(record, "latency_samples", latency);
+                set(record, "peak", peak);
+                set(record, "rms", std::sqrt(energy / (2.0 * input.samples.getNumSamples())));
+                records.add(record);
+            }
+            auto manifest = object();
+            set(manifest, "plugin", pluginPath);
+            set(manifest, "plugin_name", descriptions[0]->name);
+            set(manifest, "plugin_version", descriptions[0]->version);
+            set(manifest, "host", "JUCE " JUCE_STRINGIFY(JUCE_MAJOR_VERSION) "." JUCE_STRINGIFY(JUCE_MINOR_VERSION) "." JUCE_STRINGIFY(JUCE_BUILDNUMBER));
+            set(manifest, "sample_rate", sampleRate);
+            set(manifest, "buffer_size", blockSize);
+            set(manifest, "normalized_parameters", renderCase.parameters);
+            set(manifest, "actual_parameters", actualParameters);
+            set(manifest, "latency_compensation", false);
+            set(manifest, "files", records);
+            require(destination.getChildFile("manifest.json").replaceWithText(juce::JSON::toString(manifest)), "Cannot write manifest");
+            std::cout << "Rendered " << destination.getFullPathName() << ": " << records.size() << " probes" << std::endl;
+        }
+        return 0;
+    }
+    catch (const std::exception& error)
+    {
+        std::cerr << "FAIL " << error.what() << '\n';
+        return 1;
+    }
+}

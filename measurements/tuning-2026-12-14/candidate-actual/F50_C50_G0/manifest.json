@@ -1,0 +1,285 @@
+{
+  "plugin": "/Users/cnolet/fatstack-mpc/dist/FATSTACK.vst3",
+  "plugin_name": "FATSTACK",
+  "plugin_version": "0.1.0",
+  "host": "JUCE 8.0.12",
+  "sample_rate": 44100.0,
+  "buffer_size": 128,
+  "normalized_parameters": {
+    "Output": 0.8,
+    "Fatness": 0.5,
+    "Color": 0.5,
+    "Gain": 0.5
+  },
+  "actual_parameters": [
+    {
+      "id": "1141971201",
+      "index": 0,
+      "name": "Output",
+      "normalized": 0.800000011920929,
+      "text": "0.0000004",
+      "label": "dB",
+      "default_normalized": 0.800000011920929,
+      "is_discrete": false,
+      "text_at_normalized": {
+        "0": "-24.0000000",
+        "0.1": "-21.0000000",
+        "0.25": "-16.5000000",
+        "0.5": "-9.0000000",
+        "0.75": "-1.5000000",
+        "0.9": "2.9999993",
+        "1": "6.0000000"
+      }
+    },
+    {
+      "id": "1071112432",
+      "index": 1,
+      "name": "Fatness",
+      "normalized": 0.5,
+      "text": "50.0000000",
+      "label": "%",
+      "default_normalized": 0.0,
+      "is_discrete": false,
+      "text_at_normalized": {
+        "0": "0.0000000",
+        "0.1": "10.0000000",
+        "0.25": "25.0000000",
+        "0.5": "50.0000000",
+        "0.75": "75.0000000",
+        "0.9": "90.0000000",
+        "1": "100.0000000"
+      }
+    },
+    {
+      "id": "94842723",
+      "index": 2,
+      "name": "Color",
+      "normalized": 0.5,
+      "text": "50.0000000",
+      "label": "%",
+      "default_normalized": 0.5,
+      "is_discrete": false,
+      "text_at_normalized": {
+        "0": "0.0000000",
+        "0.1": "10.0000000",
+        "0.25": "25.0000000",
+        "0.5": "50.0000000",
+        "0.75": "75.0000000",
+        "0.9": "90.0000000",
+        "1": "100.0000000"
+      }
+    },
+    {
+      "id": "3165055",
+      "index": 3,
+      "name": "Gain",
+      "normalized": 0.5,
+      "text": "0.0000000",
+      "label": "dB",
+      "default_normalized": 0.5,
+      "is_discrete": false,
+      "text_at_normalized": {
+        "0": "-24.0000000",
+        "0.1": "-19.2000008",
+        "0.25": "-12.0000000",
+        "0.5": "0.0000000",
+        "0.75": "12.0000000",
+        "0.9": "19.1999989",
+        "1": "24.0000000"
+      }
+    },
+    {
+      "id": "1652125811",
+      "index": 4,
+      "name": "Bypass",
+      "normalized": 0.0,
+      "text": "Off",
+      "label": "",
+      "default_normalized": 0.0,
+      "is_discrete": true,
+      "text_at_normalized": {
+        "0": "Off",
+        "0.1": "Off",
+        "0.25": "Off",
+        "0.5": "On",
+        "0.75": "On",
+        "0.9": "On",
+        "1": "On"
+      }
+    },
+    {
+      "id": "1886548852",
+      "index": 5,
+      "name": "Program",
+      "normalized": 0.0,
+      "text": "Init",
+      "label": "",
+      "default_normalized": 0.0,
+      "is_discrete": true,
+      "text_at_normalized": {
+        "0": "Init",
+        "0.1": "House Bass",
+        "0.25": "Drum Bus",
+        "0.5": "Supersaw",
+        "0.75": "Festival Drop",
+        "0.9": "Warm Vocals",
+        "1": "Master Glue"
+      }
+    }
+  ],
+  "latency_compensation": false,
+  "files": [
+    {
+      "file": "noise.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/tuning-2026-12-14/input/noise.wav",
+      "frames": 132300,
+      "latency_samples": 0,
+      "peak": 0.476198077201843,
+      "rms": 0.128839282727892
+    },
+    {
+      "file": "sine_10000_-1.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/tuning-2026-12-14/input/sine_10000_-1.wav",
+      "frames": 132300,
+      "latency_samples": 0,
+      "peak": 0.823265016078949,
+      "rms": 0.558290696580843
+    },
+    {
+      "file": "sine_10000_-18.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/tuning-2026-12-14/input/sine_10000_-18.wav",
+      "frames": 132300,
+      "latency_samples": 0,
+      "peak": 0.207134604454041,
+      "rms": 0.146604086407424
+    },
+    {
+      "file": "sine_10000_-30.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/tuning-2026-12-14/input/sine_10000_-30.wav",
+      "frames": 132300,
+      "latency_samples": 0,
+      "peak": 0.061565987765789,
+      "rms": 0.043428802030505
+    },
+    {
+      "file": "sine_10000_-6.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/tuning-2026-12-14/input/sine_10000_-6.wav",
+      "frames": 132300,
+      "latency_samples": 0,
+      "peak": 0.565658748149872,
+      "rms": 0.401390612159638
+    },
+    {
+      "file": "sine_100_-1.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/tuning-2026-12-14/input/sine_100_-1.wav",
+      "frames": 132300,
+      "latency_samples": 0,
+      "peak": 0.827943027019501,
+      "rms": 0.610009412099854
+    },
+    {
+      "file": "sine_100_-18.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/tuning-2026-12-14/input/sine_100_-18.wav",
+      "frames": 132300,
+      "latency_samples": 0,
+      "peak": 0.230336666107178,
+      "rms": 0.169190185484007
+    },
+    {
+      "file": "sine_100_-30.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/tuning-2026-12-14/input/sine_100_-30.wav",
+      "frames": 132300,
+      "latency_samples": 0,
+      "peak": 0.071934662759304,
+      "rms": 0.051347174952633
+    },
+    {
+      "file": "sine_100_-6.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/tuning-2026-12-14/input/sine_100_-6.wav",
+      "frames": 132300,
+      "latency_samples": 0,
+      "peak": 0.584063529968262,
+      "rms": 0.445606961315346
+    },
+    {
+      "file": "sine_5000_-1.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/tuning-2026-12-14/input/sine_5000_-1.wav",
+      "frames": 132300,
+      "latency_samples": 0,
+      "peak": 0.200831562280655,
+      "rms": 0.100075709340326
+    },
+    {
+      "file": "sine_5000_-18.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/tuning-2026-12-14/input/sine_5000_-18.wav",
+      "frames": 132300,
+      "latency_samples": 0,
+      "peak": 0.106806322932243,
+      "rms": 0.080009184642973
+    },
+    {
+      "file": "sine_5000_-30.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/tuning-2026-12-14/input/sine_5000_-30.wav",
+      "frames": 132300,
+      "latency_samples": 0,
+      "peak": 0.039431560784578,
+      "rms": 0.028310600795337
+    },
+    {
+      "file": "sine_5000_-6.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/tuning-2026-12-14/input/sine_5000_-6.wav",
+      "frames": 132300,
+      "latency_samples": 0,
+      "peak": 0.180257588624954,
+      "rms": 0.111676817268074
+    },
+    {
+      "file": "sine_997_-1.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/tuning-2026-12-14/input/sine_997_-1.wav",
+      "frames": 132300,
+      "latency_samples": 0,
+      "peak": 0.822316944599152,
+      "rms": 0.585862087227826
+    },
+    {
+      "file": "sine_997_-18.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/tuning-2026-12-14/input/sine_997_-18.wav",
+      "frames": 132300,
+      "latency_samples": 0,
+      "peak": 0.223777189850807,
+      "rms": 0.163898293470609
+    },
+    {
+      "file": "sine_997_-30.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/tuning-2026-12-14/input/sine_997_-30.wav",
+      "frames": 132300,
+      "latency_samples": 0,
+      "peak": 0.069963179528713,
+      "rms": 0.049917757218816
+    },
+    {
+      "file": "sine_997_-6.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/tuning-2026-12-14/input/sine_997_-6.wav",
+      "frames": 132300,
+      "latency_samples": 0,
+      "peak": 0.571274280548096,
+      "rms": 0.428691146916542
+    },
+    {
+      "file": "steps.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/tuning-2026-12-14/input/steps.wav",
+      "frames": 132300,
+      "latency_samples": 0,
+      "peak": 0.768240928649902,
+      "rms": 0.33033258345159
+    },
+    {
+      "file": "sweep.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/tuning-2026-12-14/input/sweep.wav",
+      "frames": 132300,
+      "latency_samples": 0,
+      "peak": 0.374995350837708,
+      "rms": 0.24849642342743
+    }
+  ]
+}

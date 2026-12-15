@@ -8,7 +8,7 @@ Render each input WAV through both effects, preserving filenames, into measureme
 ```sh
 python3 tools/compare.py compare measurements/reference/F50_C50_G0 measurements/candidate/F50_C50_G0 measurements/reports/F50_C50_G0.json
 ```
-Reports include peak and RMS levels, lag, waveform residual and harmonic amplitudes. Inspect sine levels for static transfer, steps for compression timing, sweep/noise for tonal and aliasing behavior. These latter probes currently have aggregate metrics only; detailed spectral/attack/release fitting is future work. Alignment uses bounded cross-correlation and may be ambiguous for periodic signals. No gain normalization is performed. A low residual is not proof of perceptual equivalence. Use level-matched blind listening on drums, bass, vocals and synths as a separate test. The script does not automate proprietary plugin rendering or fit DSP parameters yet. No comparison has been run against the original.
+Reports include peak and RMS levels, lag, waveform residual and harmonic amplitudes. Inspect sine levels for static transfer, steps for compression timing, sweep/noise for tonal and aliasing behavior. Alignment uses bounded cross-correlation and may be ambiguous for periodic signals. No gain normalization is performed. A low residual is not proof of perceptual equivalence. Use level-matched blind listening on drums, bass, vocals and synths as a separate test. `tune.py` fits seven coefficients of the existing model using windowed RMS and spectral-band features; it does not change DSP topology or apply the resulting coefficients automatically.
 
 ## Automated hosting (VST3 / macOS AU)
 Install and authorize your own Sausage Fattener copy. Use a Python architecture compatible with the plugin. Pedalboard does not host VST2; if your version only ships VST2, use the manual DAW route above. Inspect parameter names and units first:
@@ -20,4 +20,38 @@ python3 tools/render_reference.py "/path/to/Sausage Fattener.vst3" --list
 python3 tools/render_reference.py "/path/to/Sausage Fattener.vst3" --confirm-gain-db --fatness 25 50 75 --color 25 50 75 --gain 0
 python3 tools/tune.py measurements/input measurements/reference measurements/tuned.json --max-evals 100
 ```
-Use --fatness-param, --color-param, --gain-param for discovered names and --percent-scale 1 if the plugin exposes fractional values. Gain must actually be in dB; otherwise do not use this script until its mapping is adapted. Omit the three grid flags for the full 75-setting sweep. Use --overwrite to repeat a render. Each probe uses a fresh instance and writes a float stereo WAV plus a per-setting manifest. No automatic latency correction is applied to reference renders; use matched render boundaries and inspect latency before fitting. The hosting script has not been tested against the proprietary plugin.
+Use --fatness-param, --color-param, --gain-param for discovered names and --percent-scale 1 if the plugin exposes fractional values. Gain must actually be in dB; otherwise use the normalized JUCE-host route below. Omit the three grid flags for the full 75-setting sweep. Use --overwrite to repeat a render. Each probe uses a fresh instance and writes a float stereo WAV plus a per-setting manifest. No automatic latency correction is applied to reference renders; use matched render boundaries and inspect latency before fitting.
+
+## JUCE host for Sausage Fattener 1.4.1
+
+The local Sausage Fattener VST3 1.4.1.0 aborts in Pedalboard 0.9.26 while loading, but loads and renders with the JUCE 8.0.12 host in `desktop/OfflineRender.cpp`. Build `FatstackRender` using the CMake setup in `desktop/README.md`:
+
+```sh
+cmake --build build-mac --target FatstackRender -j 6
+build-mac/FatstackRender_artefacts/Release/FatstackRender \
+  --plugin /Library/Audio/Plug-Ins/VST3/SausageFattener.vst3 --list
+```
+
+The discovered stable IDs are `0` = `Fattness` (the plugin's spelling), `1` = `Color`, and `2` = `Gain`. The plugin exposes normalized values only, with no gain unit or dB text mapping. Factory Gain is 0.5. Gain characterization showed signal-dependent nonlinear changes; do not treat it as a calibrated output trim or assume a dB mapping.
+
+The renderer accepts a JSON plan, such as:
+
+```json
+{"cases":[{"name":"F25_C50_G0","parameters":{"0":0.25,"1":0.5,"2":0.5}}]}
+```
+
+```sh
+build-mac/FatstackRender_artefacts/Release/FatstackRender \
+  --plugin /Library/Audio/Plug-Ins/VST3/SausageFattener.vst3 \
+  --input /absolute/input --output /absolute/reference --plan /absolute/plan.json
+python3 tools/tune.py measurements/input measurements/reference measurements/tuned.json \
+  --max-evals 100 --seconds 3 --workers 6
+python3 tools/evaluate_tuning.py measurements/input measurements/heldout-reference \
+  measurements/tuned.json measurements/evaluation
+```
+
+`G0` in these case names means candidate input Gain = 0 dB. The reference is held at factory normalized Gain = 0.5; this is a stated comparison convention, not verified dB calibration. Candidate Output is 0 dB.
+
+The December 14, 2026 run uses 19 three-second, 44.1 kHz stereo probes at nine fitting settings (Fatness and Color 25/50/75 percent). Six additional settings, including four intermediate pairs and two boundaries, are fully excluded from fitting. The tuner also retains its deterministic every-fifth-case internal holdout. Results, render plans, per-setting manifests, gain characterization, checksums, coefficient report, and predicted held-out WAVs are in `measurements/tuning-2026-12-14/`. See its `evaluation/REPORT.md` for results and limits.
+
+`--workers` parallelizes finite differences and requires SciPy 1.16 or later. It does not change the objective. The Python baseline was also checked against the actual FATSTACK VST3 at Fatness/Color 50/50 using all 19 probes; see `model-vs-vst3.json`.

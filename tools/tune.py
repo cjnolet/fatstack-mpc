@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Fit the current FATSTACK DSP model to matched reference renders."""
-import argparse, json, re
+import argparse, json, re, time
+from concurrent.futures import ThreadPoolExecutor
+from contextlib import nullcontext
 from pathlib import Path
 import numpy as np
 from scipy.optimize import least_squares
-from scipy.signal import lfilter
 from numba import njit
 from compare import read, SR
 
@@ -15,7 +16,7 @@ HI=np.array([100,500,12000,.99,30,60,4])
 TAPS=.22*np.sinc(.22*np.arange(-16,17))*np.blackman(33)
 TAPS/=TAPS.sum()
 
-@njit(cache=True)
+@njit(cache=True,nogil=True)
 def render(x,f,c,g,p,taps):
     a=1-np.exp(-1/(p[0]*.001*SR))
     r=1-np.exp(-1/(p[1]*.001*SR))
@@ -57,16 +58,20 @@ def main():
     ap.add_argument("inputs",type=Path); ap.add_argument("reference",type=Path)
     ap.add_argument("report",type=Path); ap.add_argument("--max-evals",type=int,default=60)
     ap.add_argument("--seconds",type=float,default=3)
+    ap.add_argument("--workers",type=int,default=1,help="parallel finite-difference evaluations (SciPy >=1.16)")
     args=ap.parse_args()
     if args.seconds<.1: ap.error("--seconds must be >= .1")
+    if args.workers<1: ap.error("--workers must be >= 1")
     cases=[]
+    inputs={}
     for folder in sorted(args.reference.iterdir()):
         m=re.fullmatch(r"F(\d+(?:\.\d+)?)_C(\d+(?:\.\d+)?)_G([+-]?\d+(?:\.\d+)?)",folder.name)
         if not m or not folder.is_dir(): continue
         f,c,g=map(float,m.groups())
         if not (0<=f<=100 and 0<=c<=100): raise ValueError(folder)
         for ref in sorted(folder.glob("*.wav")):
-            x,y=read(args.inputs/ref.name),read(ref)
+            if ref.name not in inputs: inputs[ref.name]=read(args.inputs/ref.name)
+            x,y=inputs[ref.name],read(ref)
             n=min(len(x),len(y),int(args.seconds*SR))
             if n<2048: raise ValueError(ref)
             cases.append((str(ref),x[:n],f/100,c/100,g,features(y[:n])))
@@ -78,8 +83,15 @@ def main():
         return np.concatenate([(features(render(x,f,c,g,p,TAPS))-target)/np.sqrt(target.size) for _,x,f,c,g,target in group])
     def score(p,group):
         return float(np.sqrt(np.mean(residual(p,group)**2)))
-    fit=least_squares(lambda p:residual(p,train),BASE,bounds=(LO,HI),x_scale="jac",diff_step=1e-3,max_nfev=args.max_evals,verbose=1)
+    # Compile once before worker threads enter the shared renderer.
+    render(train[0][1],train[0][2],train[0][3],train[0][4],BASE,TAPS)
+    started=time.perf_counter()
+    print(f"Fitting {len(train)} training / {len(test)} holdout cases with {args.workers} worker(s)",flush=True)
+    with ThreadPoolExecutor(max_workers=args.workers) if args.workers>1 else nullcontext() as executor:
+        kw={"workers":executor.map} if executor is not None else {}
+        fit=least_squares(lambda p:residual(p,train),BASE,bounds=(LO,HI),x_scale="jac",diff_step=1e-3,max_nfev=args.max_evals,verbose=2,**kw)
     report=dict(coefficients=dict(zip(NAMES,map(float,fit.x))),baseline=dict(zip(NAMES,map(float,BASE))),train_before=score(BASE,train),train_after=score(fit.x,train),holdout_before=score(BASE,test),holdout_after=score(fit.x,test),train_cases=len(train),holdout_cases=len(test),converged=bool(fit.success),message=fit.message)
+    report.update(nfev=int(fit.nfev),njev=int(fit.njev),workers=args.workers,elapsed_seconds=time.perf_counter()-started,sample_rate=SR,seconds_per_probe=args.seconds)
     args.report.parent.mkdir(parents=True,exist_ok=True)
     args.report.write_text(json.dumps(report,indent=2))
     print(json.dumps(report,indent=2))

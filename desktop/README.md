@@ -1,0 +1,32 @@
+# FATSTACK macOS VST3
+
+This VST3 wraps `plugins/Fatstack/src/Fatstack.cpp` directly. The MPC DSP, parameter IDs/order, and seven factory presets are shared. The desktop editor provides standard controls; the MPC touch skin remains specific to MPC hardware.
+
+Dependencies: JUCE 8.0.12 (commit `29396c22c93392d6738e021b83196283d6e4d850`), MPC Plugin SDK (commit `c2a720c87dd68cec2d95fe0382099f9b279c3707`), CMake >= 3.22, Ninja, and Apple's command-line tools. JUCE is available under AGPLv3 or a commercial JUCE licence; see JUCE's `LICENSE.md`. The desktop wrapper does not change the MPC build or its dependencies.
+
+From the repository root, with CMake and Ninja on PATH:
+
+```sh
+cmake -S desktop -B build-mac -G Ninja \
+  -DJUCE_DIR=/absolute/path/to/JUCE \
+  -DMPC_SDK_DIR=/absolute/path/to/mpc-plugin-builder-sdk \
+  -DCMAKE_BUILD_TYPE=Release \
+  '-DCMAKE_OSX_ARCHITECTURES=arm64;x86_64' \
+  -DCMAKE_OSX_DEPLOYMENT_TARGET=11.0
+cmake --build build-mac --target FATSTACK_VST3 -j 6
+codesign --force --deep --sign - build-mac/FATSTACK_artefacts/Release/VST3/FATSTACK.vst3
+codesign --verify --deep --strict build-mac/FATSTACK_artefacts/Release/VST3/FATSTACK.vst3
+cmake --build build-mac --target FatstackValidate -j 6
+build-mac/FatstackValidate_artefacts/Release/FatstackValidate \
+  "$PWD/build-mac/FATSTACK_artefacts/Release/VST3/FATSTACK.vst3"
+```
+
+On this Mac, the command-line tools do not locate the SDK's C++ standard headers automatically. Set this before configuring/building if you see `'algorithm' file not found`:
+
+```sh
+export CPLUS_INCLUDE_PATH=/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1
+```
+
+The final signing step follows JUCE's metadata generation so that `moduleinfo.json` is included in the signature. This is a local ad-hoc signature.
+
+To install, copy `FATSTACK.vst3` into `~/Library/Audio/Plug-Ins/VST3/`, then rescan plugins in your DAW. The build does not install automatically.
