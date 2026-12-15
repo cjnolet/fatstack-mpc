@@ -42,6 +42,8 @@ Source evidence: `docs/openmpc/validation-0.2.19`. Native/ARM32/ARM64 builds and
 
 Three unchanged upstream installer tests were attempted on macOS; they stop at the canonical Linux `/proc/mounts` check, absent on macOS. The trace and limitation are recorded. Archive and registry checks pass; Linux CI remains the full upstream test environment.
 
+Linux catalog CI for the updated head **passed**, including the full Tests step, SDK-format ZIP, Knob FX, skin, registry and portable-layout checks: https://github.com/open-mpc/mpc-vst-plugins/actions/runs/49656534377. The actual public-release catalog import also reports one portable entry and zero problems.
+
 ## Checks
 
 - [x] Offline plugin, sanitizer, compatibility, popup and package checks pass; environment-specific installer-test limit documented.
