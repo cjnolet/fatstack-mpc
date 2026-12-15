@@ -1,0 +1,195 @@
+{
+  "all_stages_pass": true,
+  "rows": [
+    {
+      "stage": "sdk-all",
+      "command": [
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/.sdk-tools/zigenv/bin/python",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/tools/build.py",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/project/mpc-skin/plugins/Fatstack",
+        "--target",
+        "all"
+      ],
+      "returncode": 0,
+      "log_sha256": "80cb647ca1adbe9ab1062ab92e2c5032b2cfcece7b7ecf476326fc716bad19f3"
+    },
+    {
+      "stage": "sdk-validator",
+      "command": [
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/.sdk-tools/zigenv/bin/python",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/tools/validate.py",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/project/mpc-skin/plugins/Fatstack"
+      ],
+      "returncode": 0,
+      "log_sha256": "4086d2da09a5befc3f36d6bb3973855678c66738bd420a3617b6810d3afbef6b"
+    },
+    {
+      "stage": "compile-pre-popup-new-core",
+      "command": [
+        "clang++",
+        "-std=c++17",
+        "-O2",
+        "-ffp-contract=off",
+        "-shared",
+        "-dynamiclib",
+        "-isystem",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+        "-I/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/framework",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/project/baselines/pre-popup-new-core/src/Fatstack.cpp",
+        "-o",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/build-baselines/pre-popup-new-core.dylib"
+      ],
+      "returncode": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "stage": "compile-meter-wake-new-core",
+      "command": [
+        "clang++",
+        "-std=c++17",
+        "-O2",
+        "-ffp-contract=off",
+        "-shared",
+        "-dynamiclib",
+        "-isystem",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+        "-I/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/framework",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/project/baselines/meter-wake-new-core/src/Fatstack.cpp",
+        "-o",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/build-baselines/meter-wake-new-core.dylib"
+      ],
+      "returncode": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "stage": "compile-legacy-v0213",
+      "command": [
+        "clang++",
+        "-std=c++17",
+        "-O2",
+        "-ffp-contract=off",
+        "-shared",
+        "-dynamiclib",
+        "-isystem",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+        "-I/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/framework",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/project/baselines/legacy-v0213/src/Fatstack.cpp",
+        "-o",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/build-baselines/legacy-v0213.dylib"
+      ],
+      "returncode": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "stage": "core-checks",
+      "command": [
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/.sdk-tools/zigenv/bin/python",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/project/mpc-skin/tests/run_core_checks.py",
+        "--sdk",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk",
+        "--output",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/core-checks",
+        "--tests",
+        "core_sync",
+        "core_parity",
+        "features",
+        "autogain",
+        "meter_clipping",
+        "skin"
+      ],
+      "returncode": 0,
+      "log_sha256": "54471dad63b6ea0be6701414eda4674ca56929fc535927adb8086c979fd53935"
+    },
+    {
+      "stage": "sdk-native-meter-wake-current-new-core",
+      "command": [
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/.sdk-tools/zigenv/bin/python",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/tools/build.py",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/project/baselines/meter-wake-current-new-core",
+        "--target",
+        "native",
+        "--no-ui",
+        "--no-validate"
+      ],
+      "returncode": 0,
+      "log_sha256": "c0226f38aa814aaaee3db80fda5499a65a68e5f3b99dfc41d66ff9bf2eea2b15"
+    },
+    {
+      "stage": "sdk-native-pre-popup-new-core",
+      "command": [
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/.sdk-tools/zigenv/bin/python",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/tools/build.py",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/project/baselines/pre-popup-new-core",
+        "--target",
+        "native",
+        "--no-ui",
+        "--no-validate"
+      ],
+      "returncode": 0,
+      "log_sha256": "4ff5725ee5423f49125a4bd4c2296bbbd04b4c828c41d431db46a12450966507"
+    },
+    {
+      "stage": "plugin-hosts-retry1",
+      "command": [
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/.sdk-tools/zigenv/bin/python",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/project/mpc-skin/tests/run_plugin_hosts.py",
+        "--sdk",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk",
+        "--python",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/.sdk-tools/zigenv/bin/python",
+        "--old-v023",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/project/baselines/legacy-binaries/fatstack-v0.2.3.dylib",
+        "--old-v024",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/project/baselines/legacy-binaries/fatstack-v0.2.4.dylib",
+        "--old-meter-baseline",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/project/baselines/legacy-binaries/fatstack-v0.2.10.dylib",
+        "--audio-baseline",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/project/baselines/meter-wake-current-new-core/build/native/fatstack.dylib",
+        "--audio-baseline-source",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/project/baselines/meter-wake-current-new-core/src",
+        "--output",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/plugin-hosts-retry1"
+      ],
+      "returncode": 0,
+      "log_sha256": "64714446097dcb905724a9c3924761d74f3b5703510d81d6918db535679bacbc"
+    },
+    {
+      "stage": "menu-checks-retry2",
+      "command": [
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/.sdk-tools/zigenv/bin/python",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/project/mpc-skin/tests/run_menu_checks.py",
+        "--sdk",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk",
+        "--baseline",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/project/baselines/legacy-binaries/fatstack-v0.2.13.dylib",
+        "--baseline-source",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/project/baselines/legacy-v0213/src",
+        "--prior-baseline",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/project/baselines/legacy-binaries/fatstack-v0.2.15.dylib",
+        "--failed-baseline",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/project/baselines/legacy-binaries/fatstack-v0.2.16.dylib",
+        "--audio-baseline",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/project/baselines/pre-popup-new-core/build/native/fatstack.dylib",
+        "--audio-baseline-source",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/project/baselines/pre-popup-new-core/src",
+        "--output",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/menu-checks-retry2"
+      ],
+      "returncode": 0
+    }
+  ],
+  "preserved_failures": [
+    "RUN-FAILURE.json",
+    "plugin-hosts/results.json",
+    "CONTINUATION-FAILURE.json",
+    "menu-checks/results.json",
+    "MENU-VISIBILITY-RUN.json",
+    "menu-checks-retry1/results.json"
+  ],
+  "production_source_assets_unchanged": true,
+  "full_menu_suite_including_legacy_loading": true,
+  "ASan_global_checks_enabled": true,
+  "native_DSO_unload_and_all_effect_teardown_retained": true,
+  "ASan_fixture_DSOs_retained_to_process_exit": true,
+  "no_device_Git_or_publication": true
+}

@@ -1,4 +1,34 @@
-# FreqHeads reference layout, 0.2.13
+# Local 0.2.20 integration
+
+The 0.2.19 TUI, all29 PNG assets,17 IDs and popup worker are copied unchanged, except the wrapper/package version is0.2.20. The generated audio core is refreshed from accepted raw0.2.8. Local integration checks pass; separate hardware testing remains pending. The sections below are historical interface provenance; their older core/version/validation statements describe those releases.
+
+# Fatstack 0.2.19 release
+
+The display name and MPC tab caption use Fatstack. Artwork assets remain identical to the hardware-confirmed 0.2.18 design; the uppercase wordmark is part of that artwork. All 17 parameter IDs and the CnFs UID are preserved.
+
+# Combined 0.2.18 build
+
+The 0.2.17 popup repair below is included with the user-approved FreqHeads manufacturer metadata. UID and all 17 parameter indices remain unchanged. Source and builds are isolated from the concurrent branding task.
+
+# Popup dismissal repair in 0.2.17
+
+The 0.2.16 geometry and artwork below are retained. A 20 ms worker poll publishes queued popup flags and requests one display update per close batch, without requiring `effIdle` or audio rendering. MIX closes about 400 ms after edits settle, measured with `steady_clock` on the worker. Preset/chunk operations pause/join the worker before loading, publish complete controls, clear redundant close notices and restart it; `effClose` joins before SDK destruction. Meter recovery stays on its original host-idle path.
+
+Four transparent 184×44 selected-row Buttons are placed above the four Oversampling choices. Each binds to Parameter 15, buttonId 0/group size 2; `IndexedEnabling/<index>/4/Parameter 4` enables only the current row's close target. Its underlying radio button remains visible. Other rows receive real Oversampling selections normally. This handles a firmware behavior the old setter-driven tests missed: tapping an already-selected radio row sends no value-change event. Neither popup has an X.
+
+The new test host supplies no idle callbacks and can ignore Automate for visibility until UpdateDisplay arrives. The old 0.2.16 binary fails this control; elapsed-time MIX and threaded lifecycle tests cover the repair. All existing PNGs and 17 parameter IDs/order are retained. The sole added PNG is entirely transparent.
+
+# Mix popup and automatic dismissal in 0.2.16
+
+MIX's unchanged value pill now opens a 420×200 popup at (810,322), with a live percentage and a 372×44 horizontal filmstrip slider from dry 0% to wet 100%. It binds to the existing Mix parameter 6. A single non-automatable UI flag is appended at index 16; all 16 existing IDs/indices are preserved. Main artwork and the 15 original non-TUI assets remain byte-identical to approved 0.2.13. The two popup flags exclude each other. Both popups have no close-X control, as requested. Oversampling closes on selection/reselection; The original 0.2.16 implementation closed Mix after its value settled for eight UI idle ticks (superseded by 0.2.17), staying open during continuous edits. Tapping outside cancels; no new gain, mixing or DSP math is introduced. Reset/state/preset loads close both popups. Tests cover continuous drag, unchanged selections, dismissal timing, legacy chunks, mutual exclusion and exact audio equality.
+
+# Menu correction in 0.2.15
+
+The approved main FreqHeads skin below is preserved. Oversampling now opens a drawn popup at (320,262), size 204×260, above its field. Four 184×44 captioned radio Buttons use the real parameter 4; a transparent field button opens non-automatable appended UI flag 15. The conditional full-tab modal is last in z-order and uses `IndexedEnabling/1/2/Parameter 15`. A dim full-tab Button underneath the panel sets that flag to 0. Choice captions are baked into Buttons, avoiding both blank native menus and labels swallowing taps. The selected row highlights yellow. The original 15 parameter indices remain stable; only the popup-state flag is appended.
+
+The plugin clears popup state on choice/reselection, preset or chunk load, and reset, publishing dismissal from UI idle. Closed popup hides all its full-tab touch targets. Tests cover default visibility, exact bindings, all four distinct captions, uncovered row targets, cancellation, host-state lifecycle and unchanged audio. `oversampling-popup-preview.png` shows the drawn popup; the normal preview and approved artwork assets are unchanged.
+
+# Approved FreqHeads layout (0.2.13 baseline)
 
 The latest user request replaces the earlier separate silver-control layout with `artwork-input/freqheads/user-reference.png` (1774×887). The panel is adapted to the MPC's 1280×628 tab. The original top 270 pixels are sliced into the generated clean plate before scaling, preserving the supplied header, mascot and FreqHeads branding. The clean plate retains static labels and pill housings; no moving pointers, fixed numeric values, LED bars or fader thumb remain baked into the runtime artwork.
 

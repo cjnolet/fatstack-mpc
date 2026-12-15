@@ -1,0 +1,11 @@
+--- frozen original menu fixture flags
++++ matched SDK visibility flags for host and all plugin fixture pairs
+@@ -25,7 +25,7 @@
+     records.append({'check':name,'command':[str(s) for s in command],'exit_code':r.returncode,'expected_exit_code':expected,'required_error':error,'status':'PASS' if good else 'FAIL'})
+     print(name,records[-1]['status'],flush=True)
+     if not good:raise RuntimeError(name+' failed')
+-common=['clang++','-std=c++17','-O2','-ffp-contract=off','-fno-omit-frame-pointer','-isystem','/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1','-I'+str(a.sdk.resolve()/'framework')]
++common=['clang++','-std=c++17','-O2','-ffp-contract=off','-fno-omit-frame-pointer','-fvisibility=hidden','-fvisibility-inlines-hidden','-isystem','/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1','-I'+str(a.sdk.resolve()/'framework')]
+ failure=None
+ try:
+     with tempfile.TemporaryDirectory(prefix='fatstack-menu-checks-') as temp:

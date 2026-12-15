@@ -1,0 +1,26 @@
+(lldb) target create "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/asan-persistent/host-sanitized"
+Current executable set to '/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/asan-persistent/host-sanitized' (arm64).
+(lldb) settings set -- target.run-args  "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/asan-persistent/current.dylib" "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/asan-persistent/legacy.dylib" "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/project/baselines/legacy-binaries/fatstack-v0.2.15.dylib" "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/project/baselines/legacy-binaries/fatstack-v0.2.16.dylib" "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/asan-persistent/audio.dylib"
+(lldb) settings set target.env-vars ASAN_OPTIONS=handle_segv=0:detect_leaks=0 UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1
+(lldb) run
+TRACE main entered
+TRACE callback-cache popup suite
+PASS no-idle Automate-cache: 8 choices/reselections, 6 Mix values, continuous edits, reopen, state/presets, multiple instances, joined teardown
+TRACE display-refresh popup suite
+PASS no-idle display-refresh-only: 8 choices/reselections, 6 Mix values, continuous edits, reopen, state/presets, multiple instances, joined teardown
+TRACE popup suites complete
+PASS Fatstack/FreqHeads metadata with unchanged CnFs identity and 17 parameters
+TRACE legacy13 and same-core audio
+PASS approved 0.2.13 legacy state; 24 popup/same-core-audio cases; 379696 bitwise-identical audio samples
+TRACE legacy15
+=================================================================
+Process 54059 launched: '/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/asan-persistent/host-sanitized' (arm64)
+Process 54059 stopped
+* thread #1, queue = 'com.apple.main-thread', stop reason = EXC_BAD_ACCESS (code=1, address=0x107881660)
+       frame #0: 0x000000010064b484 libclang_rt.asan_osx_dynamic.dylib`__asan::GetGlobalsForAddress(unsigned long, __asan_global*, unsigned int*, int) + 384
+libclang_rt.asan_osx_dynamic.dylib`__asan::GetGlobalsForAddress:
+->  0x10064b484 <+384>: ldr    x8, [x26]
+    0x10064b488 <+388>: ldr    x9, [x26, #0x10]
+    0x10064b48c <+392>: sub    x10, x8, #0x40
+    0x10064b490 <+396>: add    x8, x9, x8
+Target 0: (host-sanitized) stopped.

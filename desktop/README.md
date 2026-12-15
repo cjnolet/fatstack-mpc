@@ -1,4 +1,4 @@
-# FATSTACK macOS VST3
+# Fatstack macOS VST3
 
 This VST3 wraps `plugins/Fatstack/src/Fatstack.cpp` directly. The MPC DSP, parameter IDs/order, and seven factory presets are shared. The desktop editor provides standard controls; the MPC touch skin remains specific to MPC hardware.
 
@@ -14,11 +14,11 @@ cmake -S desktop -B build-mac -G Ninja \
   '-DCMAKE_OSX_ARCHITECTURES=arm64;x86_64' \
   -DCMAKE_OSX_DEPLOYMENT_TARGET=11.0
 cmake --build build-mac --target FATSTACK_VST3 -j 6
-codesign --force --deep --sign - build-mac/FATSTACK_artefacts/Release/VST3/FATSTACK.vst3
-codesign --verify --deep --strict build-mac/FATSTACK_artefacts/Release/VST3/FATSTACK.vst3
+codesign --force --deep --sign - build-mac/FATSTACK_artefacts/Release/VST3/Fatstack.vst3
+codesign --verify --deep --strict build-mac/FATSTACK_artefacts/Release/VST3/Fatstack.vst3
 cmake --build build-mac --target FatstackValidate -j 6
 build-mac/FatstackValidate_artefacts/Release/FatstackValidate \
-  "$PWD/build-mac/FATSTACK_artefacts/Release/VST3/FATSTACK.vst3"
+  "$PWD/build-mac/FATSTACK_artefacts/Release/VST3/Fatstack.vst3"
 ```
 
 On this Mac, the command-line tools do not locate the SDK's C++ standard headers automatically. Set this before configuring/building if you see `'algorithm' file not found`:
@@ -29,9 +29,11 @@ export CPLUS_INCLUDE_PATH=/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/us
 
 The final signing step follows JUCE's metadata generation so that `moduleinfo.json` is included in the signature. This is a local ad-hoc signature.
 
-Version 0.2.7 gives the JUCE linear ranges an explicit fused normalized-to-plain conversion and preserves the existing inverse/SDK round trip and factory values. The core also names its fused operations explicitly. This preserves ARM output and removes the measured Intel contraction differences without requiring an FMA-only CPU target or changing state format. A remaining known legacy sample differs by 3.725e-9 FS because of platform double math; the new 93-condition suite matches bitwise. See the [validation report](../measurements/refinement-v7-2026-12-15/README.md) and [static-control contract](../docs/STATIC-CONTROLS.md).
+The earlier 0.2.7 update gives the JUCE linear ranges an explicit fused normalized-to-plain conversion and preserves the existing inverse/SDK round trip and factory values. The core also names its fused operations explicitly. This preserves ARM output and removes the measured Intel contraction differences without requiring an FMA-only CPU target or changing state format. A remaining known legacy sample differs by 3.725e-9 FS because of platform double math; the new 93-condition suite matches bitwise. See the [validation report](../measurements/refinement-v7-2026-12-15/README.md) and [static-control contract](../docs/STATIC-CONTROLS.md).
 
-To install, copy `FATSTACK.vst3` into `~/Library/Audio/Plug-Ins/VST3/`, then rescan plugins in your DAW. The build does not install automatically.
+Raw0.2.8 improves scalar audio rounding and preserves the exact Color identity subspace. Its [fresh actual-plugin validation](../measurements/refinement-v8-2026-12-15/UNITY-PROMOTION.md) passes all nine declared gates, with three bit-exact quiet reference controls and 35,693,880 matching native/Apple Silicon/Intel sample values. Broader Color/automation differences remain. The [current matching policy](../docs/REFERENCE-MATCHING-POLICY.md) supersedes the historical static-control requirement linked above. Product name/vendor are Fatstack/FreqHeads; VST3 class IDs and the FATSTACK XML state tag remain compatible.
+
+To install, copy `Fatstack.vst3` into `~/Library/Audio/Plug-Ins/VST3/`, then rescan plugins in your DAW. The build does not install automatically.
 
 ## Offline comparison host
 

@@ -1,0 +1,209 @@
+{
+  "status": "PASS",
+  "error": null,
+  "source_changed_during_checks": false,
+  "source_files_sha256": {
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/project/mpc-skin/plugins/Fatstack/src/Fatstack.cpp": "6fb2f41b8461341d193b7c55c0fbe0f9d8d62945085085e9a968eded6ff429f2",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/project/mpc-skin/plugins/Fatstack/src/FatstackCore.h": "d041c4c21e38e68b1bad056ba763398826cf517ad2774f13f4931faa3ab617b8",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/project/mpc-skin/plugins/Fatstack/src/FastApproxMath.h": "045045860b5fbb610c57577b8781e4450ddf5c80eace18657dce2f45b2df6ed4",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/project/mpc-skin/tests/oversampling_menu_host.cpp": "f72aa4ff6f147cc2359ee6fca139984261b804882d37d793fc2dcf547e5feaed",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/project/mpc-skin/tests/run_menu_checks.py": "2b37a782d8fcdabd8ea2d66ba1b13408ebd286d5ee5fccbd8463e549c8184f85",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/project/baselines/legacy-v0213/src/FastApproxMath.h": "045045860b5fbb610c57577b8781e4450ddf5c80eace18657dce2f45b2df6ed4",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/project/baselines/legacy-v0213/src/FatstackCore.h": "7f22d850643119147db289adc8eeef4f5602421f89d7e5c564e39fe8907fabc9",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/project/baselines/legacy-v0213/src/Fatstack.cpp": "5c4b5589840012dd738faad6942731880bf215fe25ffc9c0a54200bcdbf50a15",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/project/baselines/pre-popup-new-core/src/Fatstack.cpp": "2b0f8ad394c50b3c72b957c40a8375106b11a89f0ca7b8eaf3539497e1b94666",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/project/baselines/pre-popup-new-core/src/FastApproxMath.h": "045045860b5fbb610c57577b8781e4450ddf5c80eace18657dce2f45b2df6ed4",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/project/baselines/pre-popup-new-core/src/FatstackCore.h": "d041c4c21e38e68b1bad056ba763398826cf517ad2774f13f4931faa3ab617b8"
+  },
+  "native_sha256": "2f57c4e4567a2b57742040cd0c7411d0a209fb89936c58f32847d4f31db5f9e1",
+  "approved_v0213_sha256": "c0636cfe5579229ff0fd04a269846b0aa19a72c5d23e49f7efce52bad2ea4224",
+  "prior_v0215_sha256": "1a444c7329ded4b1987f89f0b1bf54067358bd4433499610d2995f6e8d31907c",
+  "failing_v0216_sha256": "94d3b3212c5ddd71e1a9560de1ef682f45c86d311ef6b9196c2eee48b3cbac8a",
+  "audio_baseline": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/project/baselines/pre-popup-new-core/build/native/fatstack.dylib",
+  "audio_baseline_sha256": "70478a9837d4fa215bfb79cd56445ec08027437b8c7102b2c6efb34e9d542321",
+  "checks": [
+    {
+      "check": "compile-native-host",
+      "command": [
+        "clang++",
+        "-std=c++17",
+        "-O2",
+        "-ffp-contract=off",
+        "-fno-omit-frame-pointer",
+        "-fvisibility=hidden",
+        "-fvisibility-inlines-hidden",
+        "-isystem",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+        "-I/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/framework",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/project/mpc-skin/tests/oversampling_menu_host.cpp",
+        "-o",
+        "/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/fatstack-menu-checks-s1eaombq/host"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "required_error": null,
+      "status": "PASS"
+    },
+    {
+      "check": "negative-control-v0213",
+      "command": [
+        "/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/fatstack-menu-checks-s1eaombq/host",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/project/baselines/legacy-binaries/fatstack-v0.2.13.dylib"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "required_error": "Missing appended popup state parameter",
+      "status": "PASS"
+    },
+    {
+      "check": "negative-control-v0215-mix",
+      "command": [
+        "/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/fatstack-menu-checks-s1eaombq/host",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/project/baselines/legacy-binaries/fatstack-v0.2.15.dylib"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "required_error": "Missing Mix popup state parameter",
+      "status": "PASS"
+    },
+    {
+      "check": "negative-control-v0216-no-idle",
+      "command": [
+        "/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/fatstack-menu-checks-s1eaombq/host",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/project/baselines/legacy-binaries/fatstack-v0.2.16.dylib"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "required_error": "Popup did not visibly close without host idle callbacks",
+      "status": "PASS"
+    },
+    {
+      "check": "native-menu-and-audio",
+      "command": [
+        "/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/fatstack-menu-checks-s1eaombq/host",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/project/mpc-skin/plugins/Fatstack/build/native/fatstack.dylib",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/project/baselines/legacy-binaries/fatstack-v0.2.13.dylib",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/project/baselines/legacy-binaries/fatstack-v0.2.15.dylib",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/project/baselines/legacy-binaries/fatstack-v0.2.16.dylib",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/project/baselines/pre-popup-new-core/build/native/fatstack.dylib"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "required_error": null,
+      "status": "PASS"
+    },
+    {
+      "check": "compile-sanitized-current",
+      "command": [
+        "clang++",
+        "-std=c++17",
+        "-O2",
+        "-ffp-contract=off",
+        "-fno-omit-frame-pointer",
+        "-fvisibility=hidden",
+        "-fvisibility-inlines-hidden",
+        "-isystem",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+        "-I/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/framework",
+        "-fsanitize=address,undefined",
+        "-shared",
+        "-dynamiclib",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/project/mpc-skin/plugins/Fatstack/src/Fatstack.cpp",
+        "-o",
+        "/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/fatstack-menu-checks-s1eaombq/current.dylib"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "required_error": null,
+      "status": "PASS"
+    },
+    {
+      "check": "compile-sanitized-baseline",
+      "command": [
+        "clang++",
+        "-std=c++17",
+        "-O2",
+        "-ffp-contract=off",
+        "-fno-omit-frame-pointer",
+        "-fvisibility=hidden",
+        "-fvisibility-inlines-hidden",
+        "-isystem",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+        "-I/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/framework",
+        "-fsanitize=address,undefined",
+        "-shared",
+        "-dynamiclib",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/project/baselines/legacy-v0213/src/Fatstack.cpp",
+        "-o",
+        "/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/fatstack-menu-checks-s1eaombq/baseline.dylib"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "required_error": null,
+      "status": "PASS"
+    },
+    {
+      "check": "compile-sanitized-host",
+      "command": [
+        "clang++",
+        "-std=c++17",
+        "-O2",
+        "-ffp-contract=off",
+        "-fno-omit-frame-pointer",
+        "-fvisibility=hidden",
+        "-fvisibility-inlines-hidden",
+        "-isystem",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+        "-I/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/framework",
+        "-fsanitize=address,undefined",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/project/mpc-skin/tests/oversampling_menu_host.cpp",
+        "-o",
+        "/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/fatstack-menu-checks-s1eaombq/host-sanitized"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "required_error": null,
+      "status": "PASS"
+    },
+    {
+      "check": "compile-sanitized-audio-control",
+      "command": [
+        "clang++",
+        "-std=c++17",
+        "-O2",
+        "-ffp-contract=off",
+        "-fno-omit-frame-pointer",
+        "-fvisibility=hidden",
+        "-fvisibility-inlines-hidden",
+        "-isystem",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+        "-I/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/framework",
+        "-fsanitize=address,undefined",
+        "-shared",
+        "-dynamiclib",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/project/baselines/pre-popup-new-core/src/Fatstack.cpp",
+        "-o",
+        "/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/fatstack-menu-checks-s1eaombq/audio-control.dylib"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "required_error": null,
+      "status": "PASS"
+    },
+    {
+      "check": "sanitized-menu-and-audio",
+      "command": [
+        "/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/fatstack-menu-checks-s1eaombq/host-sanitized",
+        "/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/fatstack-menu-checks-s1eaombq/current.dylib",
+        "/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/fatstack-menu-checks-s1eaombq/baseline.dylib",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/project/baselines/legacy-binaries/fatstack-v0.2.15.dylib",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/project/baselines/legacy-binaries/fatstack-v0.2.16.dylib",
+        "/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/fatstack-menu-checks-s1eaombq/audio-control.dylib"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "required_error": null,
+      "status": "PASS"
+    }
+  ]
+}

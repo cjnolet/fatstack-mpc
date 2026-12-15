@@ -1,0 +1,99 @@
+(lldb) target create "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/asan-persistent/host-sanitized"
+Current executable set to '/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/asan-persistent/host-sanitized' (arm64).
+(lldb) settings set -- target.run-args  "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/asan-persistent/current.dylib" "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/asan-persistent/legacy.dylib" "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/project/baselines/legacy-binaries/fatstack-v0.2.15.dylib" "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/project/baselines/legacy-binaries/fatstack-v0.2.16.dylib" "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/asan-persistent/audio.dylib"
+(lldb) settings set target.env-vars ASAN_OPTIONS=handle_segv=0:detect_leaks=0 UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1
+(lldb) run
+TRACE main entered
+TRACE callback-cache popup suite
+PASS no-idle Automate-cache: 8 choices/reselections, 6 Mix values, continuous edits, reopen, state/presets, multiple instances, joined teardown
+TRACE display-refresh popup suite
+PASS no-idle display-refresh-only: 8 choices/reselections, 6 Mix values, continuous edits, reopen, state/presets, multiple instances, joined teardown
+TRACE popup suites complete
+PASS Fatstack/FreqHeads metadata with unchanged CnFs identity and 17 parameters
+TRACE legacy13 and same-core audio
+PASS approved 0.2.13 legacy state; 24 popup/same-core-audio cases; 379696 bitwise-identical audio samples
+TRACE legacy15
+=================================================================
+Process 54362 launched: '/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/asan-persistent/host-sanitized' (arm64)
+Process 54362 stopped
+* thread #1, queue = 'com.apple.main-thread', stop reason = EXC_BAD_ACCESS (code=1, address=0x1078d5660)
+       frame #0: 0x000000010064b484 libclang_rt.asan_osx_dynamic.dylib`__asan::GetGlobalsForAddress(unsigned long, __asan_global*, unsigned int*, int) + 384
+libclang_rt.asan_osx_dynamic.dylib`__asan::GetGlobalsForAddress:
+->  0x10064b484 <+384>: ldr    x8, [x26]
+    0x10064b488 <+388>: ldr    x9, [x26, #0x10]
+    0x10064b48c <+392>: sub    x10, x8, #0x40
+    0x10064b490 <+396>: add    x8, x9, x8
+Target 0: (host-sanitized) stopped.
+(lldb) thread backtrace all
+* thread #1, queue = 'com.apple.main-thread', stop reason = EXC_BAD_ACCESS (code=1, address=0x1078d5660)
+   * frame #0: 0x000000010064b484 libclang_rt.asan_osx_dynamic.dylib`__asan::GetGlobalsForAddress(unsigned long, __asan_global*, unsigned int*, int) + 384
+     frame #1: 0x0000000100643424 libclang_rt.asan_osx_dynamic.dylib`__asan::AddressDescription::AddressDescription(unsigned long, unsigned long, bool) + 100
+     frame #2: 0x0000000100645378 libclang_rt.asan_osx_dynamic.dylib`__asan::ErrorGeneric::ErrorGeneric(unsigned int, unsigned long, unsigned long, unsigned long, unsigned long, bool, unsigned long) + 84
+     frame #3: 0x000000010067ff30 libclang_rt.asan_osx_dynamic.dylib`__asan::ReportGenericError(unsigned long, unsigned long, unsigned long, unsigned long, bool, unsigned long, unsigned int, bool) + 1568
+     frame #4: 0x0000000100677534 libclang_rt.asan_osx_dynamic.dylib`wrap___bzero + 632
+     frame #5: 0x00000001079ce854 fatstack-v0.2.15.dylib`(anonymous namespace)::Tables::Tables(this=0x00000001079ff4a0) at FatstackCore.h:31:64 [opt] [inlined]
+     frame #6: 0x00000001079ce83c fatstack-v0.2.15.dylib`(anonymous namespace)::Tables::Tables(this=0x00000001079ff4a0) at FatstackCore.h:33:14 [opt]
+     frame #7: 0x00000001079cc2f8 fatstack-v0.2.15.dylib`(anonymous namespace)::Tables::shared() at FatstackCore.h:42:57 [opt] [inlined]
+     frame #8: 0x00000001079cc2f0 fatstack-v0.2.15.dylib`FatstackCore::FatstackCore(this=<unavailable>) at FatstackCore.h:174:54 [opt]
+     frame #9: 0x00000001079c8cf8 fatstack-v0.2.15.dylib`FatstackCore::FatstackCore(this=<unavailable>) at FatstackCore.h:174:72 [opt] [inlined]
+     frame #10: 0x00000001079c8cf4 fatstack-v0.2.15.dylib`FatstackSkin::Engine::Engine(this=<unavailable>) at Fatstack.cpp:13:12 [opt] [inlined]
+     frame #11: 0x00000001079c8cf4 fatstack-v0.2.15.dylib`FatstackSkin::Engine::Engine(this=<unavailable>) at Fatstack.cpp:13:12 [opt] [inlined]
+     frame #12: 0x00000001079c8cf4 fatstack-v0.2.15.dylib`std::__1::array<FatstackSkin::Engine, 4ul>::array(this=<unavailable>) at array:175:8 [opt] [inlined]
+     frame #13: 0x00000001079c8cf4 fatstack-v0.2.15.dylib`std::__1::array<FatstackSkin::Engine, 4ul>::array(this=<unavailable>) at array:175:8 [opt] [inlined]
+     frame #14: 0x00000001079c8cf4 fatstack-v0.2.15.dylib`FatstackSkin::FatstackSkin(this=0x000000010786c800) at Fatstack.cpp:98:5 [opt]
+     frame #15: 0x00000001079c5890 fatstack-v0.2.15.dylib`FatstackSkin::FatstackSkin(this=0x000000010786c800) at Fatstack.cpp:98:46 [opt] [inlined]
+     frame #16: 0x00000001079c588c fatstack-v0.2.15.dylib`VSTPluginMain(host=(host-sanitized`quiet(AEffect*, int, int, long, void*, float) at host.cpp:50:12)) at Fatstack.cpp:386:18 [opt]
+     frame #17: 0x0000000100001cec host-sanitized`main(argc=<unavailable>, argv=<unavailable>) at host.cpp:251:24 [opt]
+     frame #18: 0x00000001857c94e4 dyld`start + 6992
+(lldb) image list
+[  0] 450DB3C2-D3C6-33F2-A524-ACCC24C2B750 0x0000000100000000 /Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/asan-persistent/host-sanitized 
+      /Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/asan-persistent/host-sanitized.dSYM/Contents/Resources/DWARF/host-sanitized
+[  1] 57F4E7E7-A497-38BB-A3D2-A459C622460B 0x00000001857a9000 /usr/lib/dyld 
+[  2] 04D82867-1CBD-3AC4-B744-B27DCD09692F 0x0000000185aa4000 /usr/lib/libc++.1.dylib 
+[  3] 8A197E38-519D-32D1-9011-49E892FA320D 0x0000000195a01000 /usr/lib/libSystem.B.dylib 
+[  4] 0D82A64B-E748-32AD-AFD8-5B834DC9C055 0x0000000100638000 /Library/Developer/CommandLineTools/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib 
+[  5] C6F39A7B-4194-3C96-B35C-E1007EA16736 0x00000001959e1000 /usr/lib/system/libcompiler_rt.dylib 
+[  6] 1AB30A65-3FE6-3A5A-9078-796D9D590B7C 0x00000001858d7000 /usr/lib/system/libcorecrypto.dylib 
+[  7] 7202DA41-6AF6-3268-9EA3-00013AF42D10 0x00000001859d7000 /usr/lib/system/libdispatch.dylib 
+[  8] C2379107-E507-325E-BADE-A9E32156D38A 0x000000018c356000 /usr/lib/system/libsystem_asl.dylib 
+[  9] 8AB5AFDF-C952-3E66-8BE7-F1B22AE7B1E0 0x00000001959d6000 /usr/lib/system/libcopyfile.dylib 
+[ 10] 974D6EDA-1213-3D11-B95D-267A66BADDCF 0x000000018585d000 /usr/lib/system/libsystem_blocks.dylib 
+[ 11] 40857856-B232-32C2-B91D-7D13B3D889C4 0x00000001959e5000 /usr/lib/system/libsystem_collections.dylib 
+[ 12] 41529082-1172-3CFC-8ADF-A682ABE693F8 0x0000000185773000 /usr/lib/system/libdyld.dylib 
+[ 13] 7DC4E9CC-C237-3F67-846F-2CCCFAB9000C 0x00000001959f1000 /usr/lib/system/libkeymgr.dylib 
+[ 14] D4FAC022-C551-3A65-8EF1-8285532030C7 0x00000001959fb000 /usr/lib/system/libcache.dylib 
+[ 15] DA61E1C2-CAC1-3573-84F7-C90BB204A615 0x0000000194c2c000 /usr/lib/system/libquarantine.dylib 
+[ 16] 45F8930E-87C7-3EE1-9638-31B9F476CF68 0x0000000185b35000 /usr/lib/libc++abi.dylib 
+[ 17] 2E4939D0-6A88-38BC-B0A3-612870FBC436 0x0000000185a1f000 /usr/lib/system/libsystem_featureflags.dylib 
+[ 18] 8CA64BC9-6B11-3685-84AE-F0AF4247B0C8 0x0000000185a22000 /usr/lib/system/libsystem_c.dylib 
+[ 19] 309040CE-F9D3-3BC0-8464-C9F9C96B2F90 0x0000000185ba4000 /usr/lib/system/libsystem_info.dylib 
+[ 20] A482169A-B97C-30E5-8A3A-2E98DFBA74E7 0x0000000195999000 /usr/lib/system/libmacho.dylib 
+[ 21] 8CF02A42-BC33-38BF-B14A-FA9B13B3CA3F 0x0000000185986000 /usr/lib/system/libsystem_malloc.dylib 
+[ 22] FEB99D23-5EDA-3471-9982-D5EABEB0444B 0x00000001921b8000 /usr/lib/system/libsystem_containermanager.dylib 
+[ 23] 76849D08-8FBB-3D8A-A1C5-23FE8D7EDD7D 0x000000018c2b9000 /usr/lib/system/libsystem_networkextension.dylib 
+[ 24] 455CFD7F-6F0F-3F8B-83CC-C0B5172E4A00 0x0000000189fe4000 /usr/lib/system/libsystem_notify.dylib 
+[ 25] 332434B4-C80C-36C1-8C0B-4813EEE16F55 0x00000001959ee000 /usr/lib/system/libremovefile.dylib 
+[ 26] 9BFFB8D5-AB8F-3396-AF0F-98A8A4BFBD42 0x000000019595a000 /usr/lib/system/libsystem_m.dylib 
+[ 27] 2B64BA6F-6B26-3743-A977-D485645E6408 0x00000001935cc000 /usr/lib/system/libsystem_configuration.dylib 
+[ 28] 3F3A9815-0AB5-378D-BDF9-9981EE44AB03 0x00000001959b6000 /usr/lib/system/libcommonCrypto.dylib 
+[ 29] FC9F3012-C4B8-3EE4-A6EC-90E2738A46BB 0x00000001959ea000 /usr/lib/system/libsystem_secinit.dylib 
+[ 30] E0DAC488-6562-3A27-929E-20BEFC6A11E4 0x00000001959f2000 /usr/lib/system/libsystem_dnssd.dylib 
+[ 31] ABE830C7-CBE9-3FEC-8F6D-97E5C691BD54 0x0000000185b50000 /usr/lib/system/libsystem_kernel.dylib 
+[ 32] CFC3D51E-6886-3520-9DCB-C11E276E416D 0x00000001858b6000 /usr/lib/system/libsystem_trace.dylib 
+[ 33] 48D7EC25-49F3-3557-B08C-58CBF6A9495B 0x00000001935d1000 /usr/lib/system/libsystem_sandbox.dylib 
+[ 34] 35C9CE3E-7ABA-3872-AF41-429F4CA3B51D 0x000000028b31e000 /usr/lib/system/libsystem_sanitizers.dylib 
+[ 35] 65440E1E-5462-330D-B538-F16B45F4275C 0x00000001953cb000 /usr/lib/system/libsystem_coreservices.dylib 
+[ 36] 27786CEA-2A9E-38F0-8949-D3CB8CCF1DE1 0x000000028b30f000 /usr/lib/system/libsystem_darwindirectory.dylib 
+[ 37] 275D7230-23C1-32EF-B22B-14F61E30AA89 0x0000000185b8e000 /usr/lib/system/libsystem_pthread.dylib 
+[ 38] 8BC876D3-95BB-3D23-B7CB-0948531E49EB 0x0000000185b9b000 /usr/lib/system/libsystem_platform.dylib 
+[ 39] 4E6ADFFF-C2F0-3404-B820-46F7AE2554FF 0x0000000185861000 /usr/lib/system/libxpc.dylib 
+[ 40] 698A199E-73E6-3D12-AB87-C8E100BEA52E 0x000000028b326000 /usr/lib/system/libsystem_trial.dylib 
+[ 41] B0F822FD-F94D-3C30-BCDE-FDA9C93DB5F1 0x000000028b313000 /usr/lib/system/libsystem_eligibility.dylib 
+[ 42] 23506ADC-641A-348A-BBEF-590787FD73FC 0x000000018df13000 /usr/lib/system/libsystem_symptoms.dylib 
+[ 43] 51EF635C-A89E-336B-8409-4E44C2443F55 0x0000000189b7b000 /usr/lib/system/libsystem_darwin.dylib 
+[ 44] EF950883-F36C-3B59-9960-8FAD4BDD66D5 0x00000001959c4000 /usr/lib/system/libunwind.dylib 
+[ 45] 74772A34-83D8-3B3B-82A0-B5678E177C8D 0x0000000185720000 /usr/lib/libobjc.A.dylib 
+[ 46] 81C8280C-CB3A-3F3D-82C9-38C2C1E176FB 0x00000002896fa000 /usr/lib/libRosetta.dylib 
+[ 47] 7500692B-CED4-323F-AA18-5953538B05B4 0x000000010212c000 /Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/asan-persistent/current.dylib 
+      /Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/asan-persistent/current.dylib.dSYM/Contents/Resources/DWARF/current.dylib
+[ 48] 9DC9487D-7A49-39FA-86E5-10A8AB3FDF7A 0x00000001079c4000 /Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/project/baselines/legacy-binaries/fatstack-v0.2.15.dylib 

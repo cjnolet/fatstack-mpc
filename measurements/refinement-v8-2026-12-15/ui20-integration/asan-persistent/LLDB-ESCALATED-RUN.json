@@ -1,0 +1,21 @@
+{
+  "command": [
+    "/usr/bin/lldb",
+    "--batch",
+    "-o",
+    "settings set target.env-vars ASAN_OPTIONS=handle_segv=0:detect_leaks=0 UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1",
+    "-o",
+    "run",
+    "-o",
+    "thread backtrace all",
+    "--",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/asan-persistent/host-sanitized",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/asan-persistent/current.dylib",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/asan-persistent/legacy.dylib",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/project/baselines/legacy-binaries/fatstack-v0.2.15.dylib",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/project/baselines/legacy-binaries/fatstack-v0.2.16.dylib",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/asan-persistent/audio.dylib"
+  ],
+  "returncode": 0,
+  "log_sha256": "b99019e950a2181fcb65d535130755642be697ae49d6f587fec2e9c164886c6d"
+}

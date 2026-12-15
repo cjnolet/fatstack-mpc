@@ -1,0 +1,37 @@
+{
+  "before_retry_outputs": true,
+  "files": {
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/menu_dso_retry.py": "acbbe12f7e8b598e2eb809ef6b7c89e316ca251bddc9c50bf66a1d99be082503",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/project/mpc-skin/tests/oversampling_menu_host.cpp": "f72aa4ff6f147cc2359ee6fca139984261b804882d37d793fc2dcf547e5feaed",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/project/mpc-skin/tests/run_menu_checks.py": "2b37a782d8fcdabd8ea2d66ba1b13408ebd286d5ee5fccbd8463e549c8184f85",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/oversampling_menu_host-before-dso-retention.cpp": "e773b7179a03d967fd996416ea7e719402003e8275f85d03654ea9ff46cdffa2",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/MENU-ASAN-DSO-LIFETIME.patch": "3e15231a895073fdf7912ed4a3bad09c90dd9891a1a29a0367157d569b0a94e9",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/MENU-VISIBILITY-RUN.json": "1f8f0b3637d09eb9474145555ec89f5ff41bdbad0ecf698ed47b48c0aadeda29",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/asan-persistent/lldb-backtrace.log": "c2d74eb3720cdc5f562f6ea65c5db258965982077dc28b250ab1df407aad1c75",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/asan-persistent/LLDB-BACKTRACE-RUN.json": "644ef42441bbae8cc867aaaa4398b876275f0968689ce3e400893d5214f442b4"
+  },
+  "command": [
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/.sdk-tools/zigenv/bin/python",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/project/mpc-skin/tests/run_menu_checks.py",
+    "--sdk",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk",
+    "--baseline",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/project/baselines/legacy-binaries/fatstack-v0.2.13.dylib",
+    "--baseline-source",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/project/baselines/legacy-v0213/src",
+    "--prior-baseline",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/project/baselines/legacy-binaries/fatstack-v0.2.15.dylib",
+    "--failed-baseline",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/project/baselines/legacy-binaries/fatstack-v0.2.16.dylib",
+    "--audio-baseline",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/project/baselines/pre-popup-new-core/build/native/fatstack.dylib",
+    "--audio-baseline-source",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/project/baselines/pre-popup-new-core/src",
+    "--output",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/menu-checks-retry2"
+  ],
+  "only_new_change": "ASan fixture retains all library mappings until process exit; every effect still closes/joins workers. Native fixture still calls dlclose. Global ASan checks fully enabled; timing/state/audio gates unchanged.",
+  "cause_evidence": "LLDB: ASan GetGlobalsForAddress faults at an unmapped descriptor while wrap___bzero intercepts actual legacy0.2.15 static Tables constructor, after instrumented13/audio DSOs were unloaded. Visibility alone did not fix it.",
+  "production_changed": false,
+  "root_approved_before_retry": true
+}

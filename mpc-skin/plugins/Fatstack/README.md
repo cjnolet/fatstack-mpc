@@ -1,16 +1,9 @@
-# FATSTACK 0.2.14
+# Fatstack 0.2.20
 
-Stereo harmonic fattener with the supplied FreqHeads skin: live Fatness, Color and Gain knobs/rings, stereo meters, Output fader, Oversampling menu, Auto Gain and Mix.
+Fatstack by FreqHeads adds weight, warmth and punch through stereo saturation and peak compression. Use Fatness and Color to shape the sound, Mix to blend it, and Auto Gain, Output and the stereo meters to manage level.
 
-- Output: −24…+12 dB, default 0; unnumbered marks align with the adjacent OUT meter; no extra fader heading. Factory presets preserve Output; saved states restore their saved dB value.
-- Oversampling: tap the value for 1×/2×/4×/8×; default 4×.
-- Auto Gain: Off by default; matches bypass RMS rather than the louder processed level.
-- Mix: drag the numeric pill horizontally or use Q-Link/adjustment overlay; default 100% wet.
-- Meters: −60…+6 dBFS, 30 Hz. Only zero/positive cells turn red when clipping; 750 ms peak hold. Idle/wake recovery is retained.
-- Original identity, 15 parameter IDs/order, factory programs and 32-frame latency remain stable.
+Output ranges from -24 to +12 dB after Auto Gain/Mix and defaults to 0 dB. Factory preset changes preserve your Output trim; saved projects restore their saved value. Positive trim can exceed full scale. Oversampling offers 1x/2x/4x/8x, default 4x. Auto Gain defaults Off, Mix defaults 100%, and latency is 32 frames.
 
-Canonical raw core: 0.2.7. Native and both ARM builds, sanitizer/core/feature/preset/state/meter/skin checks pass. This FreqHeads skin, the idle repair and MPC CPU still need hardware validation. The preview is generated offline. Exact internal FATSTACK core parity is not proof of an exact match with a commercial plugin.
+Tap Oversampling to choose a factor; selecting or reselecting a row closes the popup. Tap Mix to open its slider; it closes about 400 ms after edits stop. Tapping outside cancels. Neither popup has an X. All 17 parameter IDs/order and CnFs UID remain stable.
 
-Requires MPC OS 3.10.1+, Enable Enhancements and External Plugin Support. Copy the complete plugin folder to VST2 Plugins on a drive, save the project, then restart the MPC app. Effect also runs as MPC Sample Knob FX on firmware 1.4.0+, with Dev Enhancements (Beta) and Custom Plug-In Support, installed through microSD SD Card Access. The Sample uses Fatness/Color/Gain; SHIFT Output/AutoGain/Mix and does not display this skin.
-
-MIT licensed. Full original, SDK/tooling MIT and BSD fastapprox notices ship in Content. Source: https://github.com/cjnolet/fatstack-mpc
+This is the local 0.2.20 source integration of raw 0.2.8 and the UI19 interface. Native/ARM builds and local checks pass; it has not been installed or published. Requires MPC OS 3.10.1+, Enable Enhancements and External Plugin Support. The package folder is `FreqHeads - VST - Fatstack`. Original code is MIT licensed and adapted math notices remain in Content/THIRD_PARTY_NOTICES.txt.

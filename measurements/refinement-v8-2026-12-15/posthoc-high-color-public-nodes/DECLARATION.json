@@ -1,0 +1,14 @@
+{
+  "status": "POST_HOC_SOURCE_ONLY_SCALAR_PROBE_FROZEN_BEFORE_THIS_PROBE_EXECUTION",
+  "motivation": "Root already observed related scalar temporaries and inferred amplitude/BW systematics from the closed high-Color fits. This is a reproducibility/graph distinction, not unseen validation.",
+  "nodes": [
+    "Upstream scalar fastlog2(2) and fastlog(2) with implicit contraction off.",
+    "Owned explicit-FMA log2(2), and float.69314718*thatlog2 as natural-log wrapper.",
+    "Upstream strict fastpow(10,float(.2*Color)), adapted-FMA pow with same exponent, old-v3 adaptedpow(10,(8*Color)*.025), adapteddecibels(4*Color), standarddouble amplitude, Colors.5/.75/1."
+  ],
+  "source_semantics": "Upstream fastlog is .69314718f*fastlog2. The separate direct-bit formula in the public header is called fasterlog; it is not substituted here. No scalar/SIMD equivalence assumed.",
+  "old_work": "V3 already tested adaptedpow amplitude in a cold/history arithmetic grid; V6 conditional bounds compared stdpow/publicdb/sqrtpublicdb and hyperbolic alternatives. Neither establishes the new joint strict-public-node interpretation of the high-Color silent-first fits.",
+  "projection": "Only algebraically project existing free-fit theta to A=sqrt(n1/(2*zeta)) and BW=2/log(2)*asinh(zeta*A)*sin(w)/w. Compare scalar-node amplitudes and nominal1.893*publicln2/log(2), without fitting any constants or coefficients.",
+  "limits": "A/BW projections assume RBJ structure and do not identify intended targets, update law, literal coefficients, stage arithmetic or proprietary math. Keep n0/n2 departures and cold/baseline fits visible.",
+  "no_audio_or_candidate": "No WAV read, fitting, waveform generation, DSP/plugin/native predictor load, source candidate or product edit; only standalone scalar public functions."
+}

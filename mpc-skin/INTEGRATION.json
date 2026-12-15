@@ -36,17 +36,24 @@
   "skin_asset_count": 24,
   "local_candidate_package_sha256": "990f18b63321a94e00b661b7cd274fbfa5f785a7d1ce4d477a893ff87e3c0521",
   "local_candidate_device_operations_performed": false,
-  "record_scope": "Historical top-level integration/deployment fields retained. current_local_integration records the latest local build; no device action is implied.",
+  "record_scope": "Top-level legacy deployment fields are historical. current_local_integration records the latest committed local source/build; no installation or release is implied.",
   "current_local_integration": {
-    "version": "0.2.14",
-    "root_dsp_version": "0.2.7",
-    "root_dsp_sha256": "ced2fbc53d2e99fdeddacf2992fad0de21e7e36ca637c7840bc34cf210213857",
-    "generated_core_sha256": "3185f2963684f0766f33304c10800187b3cf838667b2c3bc3b79cce0e3baffe5",
-    "wrapper_source_baseline_git_tip": "0469c9dccfd9d091b3ef253facfac3f8b35b9f6a",
-    "wrapper_change": "info.version213to214 only",
-    "wrapper_parameter_count": 15,
-    "skin_asset_count": 16,
-    "same_UI13_assets_and_tests": true,
+    "version": "0.2.20",
+    "root_dsp_version": "0.2.8",
+    "root_dsp_commit": "4d2bcb28d8d6a8e59811488e58a554bc6bcf1a39",
+    "root_dsp_sha256": "3f53c1836f6db809ad06b54a6d879a044a6ec0235cca815382773bee091ae3e1",
+    "generated_core_sha256": "d041c4c21e38e68b1bad056ba763398826cf517ad2774f13f4931faa3ab617b8",
+    "wrapper_source_baseline_git_tip": "3ae67c084f2f8125f668c0824359324d420dbfbc",
+    "wrapper_change": "info.version219to220 only; generated core separately refreshed from raw208",
+    "wrapper_parameter_count": 17,
+    "skin_png_count": 29,
+    "same_UI19_runtime_artwork_and_layout": true,
+    "defaults": {
+      "oversampling": "4x",
+      "auto_gain": "Off",
+      "mix_percent": 100
+    },
+    "latency_frames": 32,
     "output_range_db": [
       -24,
       12
@@ -55,10 +62,49 @@
       -60,
       6
     ],
-    "local_candidate_evidence": "integration-v0214/RESULTS.json",
-    "package_sha256": "5411b7e9883eb960bb635020bd495c0480fbb9cee7da43d0ac3eccf23268b8b0",
+    "factory_programs_preserve_output": true,
+    "local_candidate_evidence": "../measurements/refinement-v8-2026-12-15/ui20-integration/REPORT.md",
+    "source_evidence_manifest_sha256": "cd2ca2d52da9c244092df363b9f05982f563022a62649788c74e2d181f196e72",
+    "package_filename": "fatstack-0.2.20-mpc.zip",
+    "package_sha256": "e13d4c98c90fbfb8b51f018644f1f6e754524a88022862156f5f15bceae4559d",
+    "package_bytes": 22045528,
+    "native_arm32_arm64_builds": "PASS",
+    "sdk_validator": {
+      "errors": 0,
+      "warnings": 0
+    },
+    "native_and_sanitized_hosts": "PASS; same-core/like-compiler audio controls; ASan retains DSO mappings, every effect closes and worker joins, native unload coverage retained",
+    "canonical_parity_samples": 2293095,
+    "meter_exact_audio_samples_per_build": 11624580,
+    "popup_exact_audio_samples_per_build": 379696,
     "device_operations_performed": false,
-    "hardware_status": "Built locally only; no device installation/restart. User paused device operations for OS update.",
-    "catalog_or_remote_publication_performed": false
-  }
+    "release_or_catalog_publication_performed": false,
+    "hardware_status": "Exact0.2.20 untested on hardware. UI0.2.18 interface confirmation on MPC XL OS3.11.0.12 is historical source evidence."
+  },
+  "historical_local_integrations": [
+    {
+      "version": "0.2.14",
+      "root_dsp_version": "0.2.7",
+      "root_dsp_sha256": "ced2fbc53d2e99fdeddacf2992fad0de21e7e36ca637c7840bc34cf210213857",
+      "generated_core_sha256": "3185f2963684f0766f33304c10800187b3cf838667b2c3bc3b79cce0e3baffe5",
+      "wrapper_source_baseline_git_tip": "0469c9dccfd9d091b3ef253facfac3f8b35b9f6a",
+      "wrapper_change": "info.version213to214 only",
+      "wrapper_parameter_count": 15,
+      "skin_asset_count": 16,
+      "same_UI13_assets_and_tests": true,
+      "output_range_db": [
+        -24,
+        12
+      ],
+      "meter_range_dbfs": [
+        -60,
+        6
+      ],
+      "local_candidate_evidence": "integration-v0214/RESULTS.json",
+      "package_sha256": "5411b7e9883eb960bb635020bd495c0480fbb9cee7da43d0ac3eccf23268b8b0",
+      "device_operations_performed": false,
+      "hardware_status": "Built locally only; no device installation/restart. User paused device operations for OS update.",
+      "catalog_or_remote_publication_performed": false
+    }
+  ]
 }

@@ -3,7 +3,7 @@
 
 The unmodified simulator assumes every parameter is a persistent control. It
 renders audio after loading a state, so live meter values must then change.
-Only our eight named, non-automatable meters/clip flags are exempt; all seven controls
+Only the eight named non-automatable monitors and transient popup states are exempt; all seven controls
 retain the original round-trip check. The original SDK is never modified.
 """
 import argparse
@@ -24,7 +24,7 @@ replacement='''            int meterOutputs = 0;
             for (int i = 0; i < numParams; ++i)
             {
                 const auto& name = p.paramNames[(size_t)i];
-                if (!p.automatable[(size_t)i] && (name == "In L" || name == "In R" || name == "Out L" || name == "Out R" || name == "Clip In L" || name == "Clip In R" || name == "Clip Out L" || name == "Clip Out R"))
+                if (!p.automatable[(size_t)i] && (name == "In L" || name == "In R" || name == "Out L" || name == "Out R" || name == "Clip In L" || name == "Clip In R" || name == "Clip Out L" || name == "Clip Out R" || name == "Oversampling Menu" || name == "Mix Popup"))
                 { ++meterOutputs; continue; }
                 float now = getParam(e, i);'''
 assert source.count(needle)==1
@@ -34,7 +34,7 @@ source=source.replace('else rep.pass("state round-trip: all %d parameters restor
 source=source.replace('''            else
                 rep.warn("state round-trip: re-saved chunk differs from the original (%ld vs %ld bytes) - fine if your state has non-parameter content", (long)n2, (long)n);''',
 '''            else if (meterOutputs)
-                rep.info("re-saved chunk contains updated live meters; persistent controls verified separately");
+                rep.info("re-saved chunk contains updated live meters/transient menu; persistent controls verified separately");
             else
                 rep.warn("state round-trip: re-saved chunk differs from the original (%ld vs %ld bytes) - fine if your state has non-parameter content", (long)n2, (long)n);''')
 copy=root/'host_sim_meter_aware.cpp';copy.write_text(source)

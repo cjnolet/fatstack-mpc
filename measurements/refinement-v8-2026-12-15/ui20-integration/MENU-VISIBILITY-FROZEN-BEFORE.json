@@ -1,0 +1,36 @@
+{
+  "before_retry_output": true,
+  "files": {
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/menu_visibility_retry.py": "90463f4a253fcce2966064bc9548b6b3c75f3210dc6c1651dd0c25578175a87d",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/project/mpc-skin/tests/run_menu_checks.py": "2b37a782d8fcdabd8ea2d66ba1b13408ebd286d5ee5fccbd8463e549c8184f85",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/run_menu_checks-before-visibility.py": "d569ce3d41912ccd60a06019e3b1f0f9db586ff25c4a02b6d440639e706e0966",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/MENU-HARNESS-VISIBILITY.patch": "02c546b7741b6b89e1c703ff357ee80dcf8e084cdfa13433d83b8d1ba80c4316",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/menu-checks/results.json": "e98c9c779a410bf93ad4a61e0271bd1d5a5b93c87b70b991514c4289ab9cdd05",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/menu-checks/sanitized-menu-and-audio.log": "579635145d57eb55a9dca1b4aad31a0d50ec0d99a6a01d14129ac933453c2c31",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/CONTINUATION-FROZEN-BEFORE.json": "4cc1e8073172673ca652326fa95b1710dbd809e7aa2e84579978da60b2549a27",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/project/mpc-skin/tests/oversampling_menu_host.cpp": "e773b7179a03d967fd996416ea7e719402003e8275f85d03654ea9ff46cdffa2"
+  },
+  "command": [
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/.sdk-tools/zigenv/bin/python",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/project/mpc-skin/tests/run_menu_checks.py",
+    "--sdk",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk",
+    "--baseline",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/project/baselines/legacy-binaries/fatstack-v0.2.13.dylib",
+    "--baseline-source",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/project/baselines/legacy-v0213/src",
+    "--prior-baseline",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/project/baselines/legacy-binaries/fatstack-v0.2.15.dylib",
+    "--failed-baseline",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/project/baselines/legacy-binaries/fatstack-v0.2.16.dylib",
+    "--audio-baseline",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/project/baselines/pre-popup-new-core/build/native/fatstack.dylib",
+    "--audio-baseline-source",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/project/baselines/pre-popup-new-core/src",
+    "--output",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/ui20-integration/menu-checks-retry1"
+  ],
+  "only_test_fixture_change": "Add SDK -fvisibility=hidden -fvisibility-inlines-hidden to common compiler flags for host and all sanitizer plugin fixtures. Every test branch, old-library load, timing and bitwise audio gate remains unchanged.",
+  "production_bytes_changed": false,
+  "scope": "Repeat full native+sanitized menu suite including actual legacy13/15/16 and same-new-core audio, not reduced diagnostics."
+}

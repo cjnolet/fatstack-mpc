@@ -1,0 +1,50 @@
+--- frozen full menu host
++++ flushed stage diagnostics only
+@@ -179,10 +179,14 @@
+ }
+ int main(int argc, char** argv) {
+  try {
++    std::cout.setf(std::ios::unitbuf);
++    std::cerr<<"TRACE main entered\n";
+     require(argc>=2 && argc<=6,"Expected plugin, optional 0.2.13/15/16 legacy baselines and same-core audio baseline");
+     void* library=dlopen(argv[1],RTLD_NOW|RTLD_LOCAL); require(library,"Cannot load plugin");
+     auto entry=reinterpret_cast<Entry>(dlsym(library,"VSTPluginMain")); require(entry,"Missing VST entry");
+-    popupChecks(entry,false); popupChecks(entry,true);
++    std::cerr<<"TRACE callback-cache popup suite\n";popupChecks(entry,false);
++    std::cerr<<"TRACE display-refresh popup suite\n";popupChecks(entry,true);
++    std::cerr<<"TRACE popup suites complete\n";
+     AEffect* identity=entry(quiet); require(identity,"Missing identity probe");
+     char product[64]{},vendor[64]{};
+     identity->dispatcher(identity,effGetEffectName,0,0,product,0);
+@@ -193,6 +197,7 @@
+     std::cout<<"PASS Fatstack/FreqHeads metadata with unchanged CnFs identity and 17 parameters\n";
+     AEffect* e=nullptr;
+     size_t audioSamples=0; int audioCases=0;
++    std::cerr<<"TRACE legacy13 and same-core audio\n";
+     if (argc>=3) {
+         void* oldLibrary=dlopen(argv[2],RTLD_NOW|RTLD_LOCAL); require(oldLibrary,"Cannot load approved baseline");
+         auto oldEntry=reinterpret_cast<Entry>(dlsym(oldLibrary,"VSTPluginMain")); require(oldEntry,"Missing baseline entry");
+@@ -239,6 +244,7 @@
+         dlclose(oldLibrary);
+         std::cout<<"PASS approved 0.2.13 legacy state; "<<audioCases<<" popup/same-core-audio cases; "<<audioSamples<<" bitwise-identical audio samples\n";
+     }
++    std::cerr<<"TRACE legacy15\n";
+     if(argc>=4) {
+         void* priorLibrary=dlopen(argv[3],RTLD_NOW|RTLD_LOCAL); require(priorLibrary,"Cannot load 0.2.15 legacy library");
+         auto priorEntry=reinterpret_cast<Entry>(dlsym(priorLibrary,"VSTPluginMain"));require(priorEntry,"Missing 0.2.15 entry");
+@@ -250,6 +256,7 @@
+         close(e);close(prior);dlclose(priorLibrary);
+         std::cout<<"PASS actual 0.2.15 chunk restores Oversampling/Mix and closes both transient popups\n";
+     }
++    std::cerr<<"TRACE legacy16\n";
+     if(argc>=5) {
+         void* priorLibrary=dlopen(argv[4],RTLD_NOW|RTLD_LOCAL); require(priorLibrary,"Cannot load 0.2.16 library");
+         auto priorEntry=reinterpret_cast<Entry>(dlsym(priorLibrary,"VSTPluginMain")); require(priorEntry,"Missing 0.2.16 entry");
+@@ -260,6 +267,7 @@
+         close(e); close(prior); dlclose(priorLibrary);
+         std::cout<<"PASS actual 0.2.16 state closes transient popups and preserves Mix\n";
+     }
++    std::cerr<<"TRACE final dlclose\n";
+     dlclose(library);return 0;
+  } catch(const std::exception& error) {std::cerr<<"FAIL "<<error.what()<<'\n';return 1;}
+ }

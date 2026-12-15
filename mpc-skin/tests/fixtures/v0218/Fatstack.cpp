@@ -1,0 +1,465 @@
+#include "FatstackCore.h"
+#include <chrono>
+#include <cstdio>
+#include <memory>
+#include <thread>
+#include <vector>
+
+// Skin-feature snapshot. The first four parameter IDs retain compatibility.
+// Polyphase FIR oversampling, aligned dry/wet mixing, loudness compensation,
+// and four non-automatable peak-meter parameters are added around the core.
+class FatstackSkin final : public mpc::Plugin {
+    static constexpr int maximumFactor = 8;
+    static constexpr int latency = 32;
+    static constexpr int transitionLength = 512;
+    struct Engine {
+        FatstackCore core;
+        std::array<std::array<float, 64>, 2> inputHistory{}, directDelay{};
+        std::array<std::array<float, 512>, 2> filteredHistory{};
+        std::array<std::vector<float>, 2> upsampled;
+        std::vector<double> taps;
+        size_t inputCursor = 0, highCursor = 0;
+        int factor = 1;
+        void prepare(double rate, int frames, int selectedFactor) {
+            factor = selectedFactor;
+            for (auto& values : upsampled) values.resize(static_cast<size_t>(frames * maximumFactor));
+            taps.resize(static_cast<size_t>(32 * factor + 1));
+            const double cutoff = .46 / factor;
+            double total = 0;
+            for (size_t i = 0; i < taps.size(); ++i) {
+                const double t = double(i) - double(taps.size() - 1) / 2;
+                const double sinc = t == 0 ? 2 * cutoff : std::sin(2 * pi * cutoff * t) / (pi * t);
+                const double window = .42 - .5 * std::cos(2 * pi * double(i) / double(taps.size() - 1))
+                    + .08 * std::cos(4 * pi * double(i) / double(taps.size() - 1));
+                taps[i] = sinc * window; total += taps[i];
+            }
+            for (auto& tap : taps) tap /= total;
+            core.prepare(rate * factor, frames * factor);
+            reset();
+        }
+        void reset() {
+            core.reset(); inputCursor = highCursor = 0;
+            for (auto& v : inputHistory) v.fill(0);
+            for (auto& v : directDelay) v.fill(0);
+            for (auto& v : filteredHistory) v.fill(0);
+        }
+        void parameters(float fatness, float color, float gain) {
+            core.set(0, 0); core.set(1, fatness); core.set(2, color); core.set(3, gain);
+        }
+        void render(const float* const* inputs, int channels, int offset, int count, float* const* output) {
+            for (int n = 0; n < count; ++n) {
+                for (int channel = 0; channel < 2; ++channel) {
+                    float sample = inputs[channel < channels ? channel : 0][offset + n];
+                    if (!std::isfinite(sample)) sample = 0;
+                    inputHistory[static_cast<size_t>(channel)][inputCursor & 63u] = sample;
+                    for (int phase = 0; phase < factor; ++phase) {
+                        double value = sample;
+                        if (factor != 1) {
+                            value = 0;
+                            for (size_t k = 0, tap = static_cast<size_t>(phase); tap < taps.size(); ++k, tap += static_cast<size_t>(factor))
+                                value += inputHistory[static_cast<size_t>(channel)][(inputCursor - k) & 63u] * taps[tap] * factor;
+                        }
+                        upsampled[static_cast<size_t>(channel)][static_cast<size_t>(n * factor + phase)] = static_cast<float>(value);
+                    }
+                }
+                ++inputCursor;
+            }
+            const float* in[2] = {upsampled[0].data(), upsampled[1].data()};
+            float* out[2] = {upsampled[0].data(), upsampled[1].data()};
+            mpc::ProcessContext context;
+            context.inputs = in; context.outputs = out; context.numInputs = context.numOutputs = 2;
+            context.numFrames = count * factor;
+            core.process(context);
+            for (int n = 0; n < count; ++n) {
+                for (int phase = 0; phase < factor; ++phase) {
+                    for (int channel = 0; channel < 2; ++channel) {
+                        const float sample = upsampled[static_cast<size_t>(channel)][static_cast<size_t>(n * factor + phase)];
+                        filteredHistory[static_cast<size_t>(channel)][highCursor & 511u] = sample;
+                        if (phase == 0) {
+                            double value = 0;
+                            if (factor == 1) {
+                                directDelay[static_cast<size_t>(channel)][highCursor & 63u] = sample;
+                                value = directDelay[static_cast<size_t>(channel)][(highCursor - latency) & 63u];
+                            } else {
+                                for (size_t tap = 0; tap < taps.size(); ++tap)
+                                    value += filteredHistory[static_cast<size_t>(channel)][(highCursor - tap) & 511u] * taps[tap];
+                            }
+                            output[channel][n] = static_cast<float>(value);
+                        }
+                    }
+                    ++highCursor;
+                }
+            }
+        }
+    };
+public:
+    static mpc::PluginInfo makeInfo() {
+        auto info = FatstackCore::makeInfo(); info.version = 218; info.latencySamples = latency;
+        return info;
+    }
+    FatstackSkin() : mpc::Plugin(makeInfo()) {
+        using namespace mpc;
+        addParam(floatParam("output", "Output", -24, 12, 0, "dB", 1));
+        addParam(floatParam("fatness", "Fatness", 0, 100, 0, "%", 0));
+        addParam(floatParam("color", "Color", 0, 100, 0, "%", 0));
+        addParam(floatParam("gain", "Gain", -24, 24, 0, "dB", 1));
+        // Editable like the knobs and Mix: all engines are prepared in advance
+        // and mode changes are crossfaded without allocation.
+        addParam(choiceParam("oversampling", "Oversampling", {"1x", "2x", "4x", "8x"}, 2));
+        addParam(boolParam("auto_gain", "Auto Gain", false));
+        addParam(floatParam("mix", "Mix", 0, 100, 100, "%", 0));
+        const char* ids[] = {"meter_in_l", "meter_in_r", "meter_out_l", "meter_out_r"};
+        const char* names[] = {"In L", "In R", "Out L", "Out R"};
+        for (int i = 0; i < 4; ++i) {
+            auto meter = floatParam(ids[i], names[i], -60, 6, -60, "dBFS", 1);
+            meter.automatable = false; addParam(meter);
+        }
+        const char* clipIds[] = {"clip_in_l", "clip_in_r", "clip_out_l", "clip_out_r"};
+        const char* clipNames[] = {"Clip In L", "Clip In R", "Clip Out L", "Clip Out R"};
+        for (int i = 0; i < 4; ++i) {
+            auto clip = boolParam(clipIds[i], clipNames[i], false);
+            clip.automatable = false; addParam(clip);
+        }
+        // UI-only popup state is appended so all existing parameter IDs/indices
+        // remain stable. The native MPC MenuOverlay is blank for external VSTs.
+        auto menu = choiceParam("ui_oversampling_menu", "Oversampling Menu", {"Closed", "Open"}, 0);
+        menu.automatable = false; addParam(menu);
+        auto mixMenu = choiceParam("ui_mix_popup", "Mix Popup", {"Closed", "Open"}, 0);
+        mixMenu.automatable = false; addParam(mixMenu);
+        // Output is neutral in the bank, but factory selection leaves the live
+        // trim untouched. Saved chunks still restore every saved parameter.
+        // Output, Fatness, Color, Gain, Oversampling, Auto Gain, Mix, meters, clip flags.
+        addProgram("Init", {0, 0, 0, 0, 2, 0, 100, -60, -60, -60, -60, 0, 0, 0, 0});
+        addProgram("House Bass", {0, 55, 35, 0, 2, 0, 100, -60, -60, -60, -60, 0, 0, 0, 0});
+        addProgram("Drum Bus", {0, 35, 55, 0, 2, 0, 100, -60, -60, -60, -60, 0, 0, 0, 0});
+        addProgram("Supersaw", {0, 50, 65, 0, 2, 0, 100, -60, -60, -60, -60, 0, 0, 0, 0});
+        addProgram("Festival Drop", {0, 80, 65, 0, 2, 0, 100, -60, -60, -60, -60, 0, 0, 0, 0});
+        addProgram("Warm Vocals", {0, 20, 35, 0, 2, 0, 100, -60, -60, -60, -60, 0, 0, 0, 0});
+        addProgram("Master Glue", {0, 12, 50, 0, 2, 0, 100, -60, -60, -60, -60, 0, 0, 0, 0});
+    }
+    ~FatstackSkin() override { stopPopupWorker(); }
+    void startPopupWorker() {
+        if (popupWorker.joinable() || !host_ || !effect_) return;
+        popupWorkerRunning.store(true, std::memory_order_release);
+        popupWorker = std::thread([this] {
+            auto lastEdit = std::chrono::steady_clock::now();
+            auto lastGeneration = mixEditGeneration.load(std::memory_order_acquire);
+            while (popupWorkerRunning.load(std::memory_order_acquire)) {
+                const auto now = std::chrono::steady_clock::now();
+                const auto generation = mixEditGeneration.load(std::memory_order_acquire);
+                if (!getBool(16) || !mixSelectionPending.load(std::memory_order_acquire)
+                    || generation != lastGeneration) {
+                    lastEdit = now;
+                    lastGeneration = generation;
+                } else if (now - lastEdit >= std::chrono::milliseconds(400)
+                           && mixEditGeneration.load(std::memory_order_acquire) == generation) {
+                    closeMixPopup();
+                }
+                bool closed = false;
+                if (mixClosePending.exchange(false, std::memory_order_acq_rel)) {
+                    notifyHostParameterChanged(16); closed = true;
+                }
+                if (menuClosePending.exchange(false, std::memory_order_acq_rel)) {
+                    notifyHostParameterChanged(15); closed = true;
+                }
+                // Some MPC skins cache IndexedEnabling despite Automate. One
+                // refresh per close batch rebinds it, even with no audio/idle.
+                if (closed) requestDisplayUpdate();
+                std::this_thread::sleep_for(std::chrono::milliseconds(20));
+            }
+        });
+    }
+    bool stopPopupWorker() {
+        const bool started = popupWorker.joinable();
+        popupWorkerRunning.store(false, std::memory_order_release);
+        if (started) popupWorker.join();
+        return started;
+    }
+    void clearPopupNotifications() {
+        // Only called with the worker stopped, after a complete state refresh.
+        menuClosePending.store(false, std::memory_order_release);
+        mixClosePending.store(false, std::memory_order_release);
+    }
+    void selectFactoryProgram(int program) {
+        if (program < 0 || program >= static_cast<int>(programs_.size())) return;
+        currentProgram_ = program;
+        const auto& values = programs_[static_cast<size_t>(program)].plainValues;
+        // Follow the SDK's program loader starting at parameter 1: never
+        // write Output, even temporarily while the audio thread is running.
+        for (int parameter = 1; parameter < numParams() && parameter < static_cast<int>(values.size()); ++parameter)
+            set(parameter, values[static_cast<size_t>(parameter)]);
+        stateLoadPending_.store(true, std::memory_order_release);
+    }
+    void closeOversamplingMenu() {
+        if (!getBool(15)) return;
+        set(15, 0);
+        menuClosePending.store(true, std::memory_order_release);
+    }
+    void closeMixPopup() {
+        if (!getBool(16)) return;
+        set(16, 0);
+        mixClosePending.store(true, std::memory_order_release);
+    }
+    void closeUiPopups() { closeOversamplingMenu(); closeMixPopup(); }
+    void parameterChanged(int index, float value) override {
+        // Parameter setters can run on the audio thread: only queue work here.
+        // MPC may reject NeedIdle; popup delivery must not depend on effIdle.
+        if (index == 4) closeOversamplingMenu();
+        if (index == 15) {
+            if (value >= .5f) closeMixPopup();
+            else menuClosePending.store(true, std::memory_order_release);
+        }
+        if (index == 16) {
+            mixSelectionPending.store(false, std::memory_order_release);
+            mixEditGeneration.fetch_add(1, std::memory_order_release);
+            if (value >= .5f) closeOversamplingMenu();
+            else mixClosePending.store(true, std::memory_order_release);
+        }
+        if (index == 6 && getBool(16)) {
+            mixEditGeneration.fetch_add(1, std::memory_order_release);
+            mixSelectionPending.store(true, std::memory_order_release);
+        }
+    }
+    void startMeterIdle() {
+        if (meterIdleRequested || !host_ || !effect_) return;
+        meterIdleRequested = true;
+        // The skin has no native editor, so effEditIdle is not available.
+        // Ask the host for its UI-thread effIdle timer instead. The timer
+        // stays alive through silence and suspended audio processing.
+        host_(effect_, audioMasterNeedIdle_Deprecated, 0, 0, nullptr, 0);
+    }
+    void armMetersOnResume() {
+        if (meterGeneration.load(std::memory_order_acquire) != 0) meterWakeArmed = true;
+    }
+    VstIntPtr serviceMeterIdle() {
+        const auto generation = meterGeneration.load(std::memory_order_acquire);
+        const bool processed = generation != lastMeterGeneration;
+        lastMeterGeneration = generation;
+        bool quiet = true;
+        for (int parameter = 7; parameter < 11; ++parameter)
+            quiet = quiet && getNormalised(parameter) == 0;
+        // The host's idle timer normally runs every 50 ms. Saturating counts
+        // also handle a host that stops process() entirely while silent.
+        quietMeterPolls = quiet ? std::min(quietMeterPolls + 1, 60) : 0;
+        stoppedMeterPolls = processed ? 0 : std::min(stoppedMeterPolls + 1, 60);
+        if (stoppedMeterPolls == 20) {
+            clearClipHold.store(true, std::memory_order_release);
+            for (int parameter = 7; parameter < 15; ++parameter) if (getNormalised(parameter) != 0) {
+                set(parameter, param(parameter).min);
+                notifyHostParameterChanged(parameter);
+            }
+        }
+        if (quietMeterPolls == 60 || stoppedMeterPolls == 60) meterWakeArmed = true;
+        if (meterWakeArmed && processed && !quiet) {
+            meterWakeArmed = false;
+            quietMeterPolls = stoppedMeterPolls = 0;
+            // Rebind a stale skin once, on the host's idle/UI thread. Never
+            // rebuild the page from process() or on every meter tick.
+            requestDisplayUpdate();
+            for (int parameter = 7; parameter < 15; ++parameter)
+                notifyHostParameterChanged(parameter);
+        }
+        return 1; // Returning zero tells the host to stop the idle timer.
+    }
+    void prepare(double rate, int maxFrames) override {
+        sampleRate = std::isfinite(rate) ? std::clamp(rate, 8000.0, 384000.0) : 44100;
+        capacity = std::max(512, maxFrames);
+        for (size_t i = 0; i < engines.size(); ++i) engines[i].prepare(sampleRate, capacity, 1 << i);
+        for (auto& v : wet) v.resize(static_cast<size_t>(capacity));
+        for (auto& v : oldWet) v.resize(static_cast<size_t>(capacity));
+        smooth = 1 - std::exp(-1 / (.02 * sampleRate));
+        // Match average programme level without riding individual drum hits.
+        energySmooth = 1 - std::exp(-1 / (1.0 * sampleRate));
+        meterRelease = std::exp(-1 / (.3 * sampleRate));
+        meterUpdateInterval = std::max(1, static_cast<int>(std::lround(sampleRate / 30)));
+        clipHoldSamples = std::max(1, static_cast<int>(std::lround(.75 * sampleRate)));
+        reset();
+    }
+    void reset() override {
+        closeUiPopups();
+        for (auto& engine : engines) {
+            engine.parameters(safe(1), safe(2), safe(3)); engine.reset();
+        }
+        activeMode = previousMode = std::clamp(static_cast<int>(safe(4)), 0, 3);
+        transition = 0; dryCursor = 0;
+        for (auto& v : dry) v.fill(0);
+        meterPeaks.fill(0); inputEnergy = wetEnergy = 0;
+        clipFrames.fill(0);
+        clipPeakFrames.fill(0); clipPeaks.fill(0);
+        clearClipHold.store(false, std::memory_order_relaxed);
+        for (int parameter = 11; parameter < 15; ++parameter) set(parameter, 0);
+        meterUpdateFrames = meterUpdateInterval;
+        autoLevel = 1; autoBlend = safe(5); mix = safe(6) * .01; outputLevel = db(safe(0));
+    }
+    void process(mpc::ProcessContext& context) override {
+        if (context.numInputs < 1 || context.numOutputs < 1 || capacity <= 0) return;
+        if (clearClipHold.exchange(false, std::memory_order_acq_rel)) {
+            clipFrames.fill(0); clipPeakFrames.fill(0); clipPeaks.fill(0); meterPeaks.fill(0);
+        }
+        const int desired = std::clamp(static_cast<int>(safe(4)), 0, 3);
+        const float fatness = safe(1), color = safe(2), gain = safe(3);
+        for (auto& engine : engines) engine.parameters(fatness, color, gain);
+        if (desired != activeMode) {
+            previousMode = activeMode; activeMode = desired;
+            engines[static_cast<size_t>(activeMode)].reset(); transition = transitionLength;
+        }
+        const double targetMix = safe(6) * .01, targetAuto = safe(5), targetOutput = db(safe(0));
+        float* mainOutput[2] = {wet[0].data(), wet[1].data()};
+        float* priorOutput[2] = {oldWet[0].data(), oldWet[1].data()};
+        for (int offset = 0; offset < context.numFrames; offset += capacity) {
+            const int count = std::min(capacity, context.numFrames - offset);
+            engines[static_cast<size_t>(activeMode)].render(context.inputs, context.numInputs, offset, count, mainOutput);
+            if (transition > 0) engines[static_cast<size_t>(previousMode)].render(context.inputs, context.numInputs, offset, count, priorOutput);
+            for (int n = 0; n < count; ++n) {
+                double input[2], delayed[2], effected[2];
+                const double fade = transition > 0 ? 1 - double(transition) / transitionLength : 1;
+                for (int channel = 0; channel < 2; ++channel) {
+                    input[channel] = context.inputs[channel < context.numInputs ? channel : 0][offset + n];
+                    if (!std::isfinite(input[channel])) input[channel] = 0;
+                    updateClip(channel, std::abs(input[channel]));
+                    dry[static_cast<size_t>(channel)][dryCursor & 63u] = static_cast<float>(input[channel]);
+                    delayed[channel] = dry[static_cast<size_t>(channel)][(dryCursor - latency) & 63u];
+                    effected[channel] = mainOutput[channel][n];
+                    if (transition > 0) effected[channel] = priorOutput[channel][n] * (1 - fade) + effected[channel] * fade;
+                    meterPeaks[static_cast<size_t>(channel)] = std::max(std::abs(input[channel]), meterPeaks[static_cast<size_t>(channel)] * meterRelease);
+                }
+                ++dryCursor; if (transition > 0) --transition;
+                const double inputPower = .5 * (delayed[0] * delayed[0] + delayed[1] * delayed[1]);
+                const double wetPower = .5 * (effected[0] * effected[0] + effected[1] * effected[1]);
+                inputEnergy += energySmooth * (inputPower - inputEnergy);
+                wetEnergy += energySmooth * (wetPower - wetEnergy);
+                const double desiredAuto = inputEnergy > 1e-12 && wetEnergy > 1e-14
+                    ? std::clamp(std::sqrt(inputEnergy / wetEnergy), .0158489319, 3.98107171) : 1;
+                autoLevel += smooth * (desiredAuto - autoLevel);
+                autoBlend += smooth * (targetAuto - autoBlend);
+                mix += smooth * (targetMix - mix);
+                outputLevel += smooth * (targetOutput - outputLevel);
+                for (int channel = 0; channel < std::min(context.numOutputs, 2); ++channel) {
+                    const double compensated = effected[channel] * (1 + autoBlend * (autoLevel - 1));
+                    const double value = (delayed[channel] * (1 - mix) + compensated * mix) * outputLevel;
+                    context.outputs[channel][offset + n] = static_cast<float>(value);
+                    updateClip(channel + 2, std::abs(context.outputs[channel][offset + n]));
+                    meterPeaks[static_cast<size_t>(channel + 2)] = std::max(std::abs(value), meterPeaks[static_cast<size_t>(channel + 2)] * meterRelease);
+                }
+            }
+        }
+        for (int i = 0; i < 4; ++i) {
+            const auto channel = static_cast<size_t>(i);
+            const double peak = std::max(meterPeaks[channel], clipPeakFrames[channel] > 0 ? clipPeaks[channel] : 0);
+            set(i + 7, static_cast<float>(20 * std::log10(std::max(peak, 1e-3))));
+        }
+        for (int i = 0; i < 4; ++i) set(i + 11, clipFrames[static_cast<size_t>(i)] > 0 ? 1.f : 0.f);
+        meterGeneration.fetch_add(1, std::memory_order_release);
+        // The MPC caches parameter values for its skin. Atomic writes alone
+        // become visible only on an incidental host refresh. Publish the four
+        // volatile outputs at 30 Hz, independently of the audio block size.
+        // Eight bounded host callbacks per tick; meters/clip flags are excluded
+        // from automation lanes. No allocation, locks, or I/O here.
+        meterUpdateFrames += context.numFrames;
+        if (meterUpdateFrames >= meterUpdateInterval) {
+            meterUpdateFrames %= meterUpdateInterval;
+            for (int i = 7; i < 15; ++i) notifyHostParameterChanged(i);
+        }
+    }
+    bool formatValue(int index, float plain, std::string& result) override {
+        char text[48];
+        if (index == 0 || index == 3) std::snprintf(text, sizeof text, "%.1f dB", double(plain));
+        else if (index == 1 || index == 2 || index == 6) std::snprintf(text, sizeof text, "%.0f %%", double(plain));
+        else return false;
+        result = text; return true;
+    }
+private:
+    void updateClip(int channel, double magnitude) {
+        const auto i = static_cast<size_t>(channel);
+        auto& hold = clipFrames[i];
+        if (clipPeakFrames[i] > 0) --clipPeakFrames[i];
+        if (magnitude >= 1) {
+            hold = clipHoldSamples;
+            if (clipPeakFrames[i] == 0 || magnitude >= clipPeaks[i]) {
+                clipPeaks[i] = magnitude;
+                clipPeakFrames[i] = clipHoldSamples;
+            }
+        }
+        else if (hold > 0) --hold;
+    }
+    float safe(int index) const { const float v = get(index); return std::isfinite(v) ? v : param(index).def; }
+    std::array<Engine, 4> engines;
+    std::array<std::vector<float>, 2> wet, oldWet;
+    std::array<std::array<float, 64>, 2> dry{};
+    std::array<double, 4> meterPeaks{};
+    std::array<int, 4> clipFrames{};
+    std::array<int, 4> clipPeakFrames{};
+    std::array<double, 4> clipPeaks{};
+    int clipHoldSamples = 33075;
+    std::atomic<bool> clearClipHold{false};
+    std::atomic<bool> menuClosePending{false};
+    std::atomic<bool> mixClosePending{false}, mixSelectionPending{false};
+    std::atomic<uint64_t> mixEditGeneration{0};
+    std::atomic<bool> popupWorkerRunning{false};
+    std::thread popupWorker;
+    size_t dryCursor = 0;
+    int capacity = 0, activeMode = 2, previousMode = 2, transition = 0;
+    int meterUpdateFrames = 0, meterUpdateInterval = 1470;
+    static_assert(std::atomic<uint32_t>::is_always_lock_free, "Meter generation must be real-time safe");
+    std::atomic<uint32_t> meterGeneration{0};
+    // Only service/dispatcher callbacks on the host UI thread touch these.
+    uint32_t lastMeterGeneration = 0;
+    int quietMeterPolls = 0, stoppedMeterPolls = 0;
+    bool meterIdleRequested = false, meterWakeArmed = false;
+    double sampleRate = 44100, smooth = .001, energySmooth = .0001, meterRelease = .999;
+    double inputEnergy = 0, wetEnergy = 0, autoLevel = 1, autoBlend = 1, mix = 1, outputLevel = 1;
+};
+
+namespace {
+VstIntPtr fatstackSkinDispatcher(AEffect* effect, VstInt32 opcode, VstInt32 index,
+                                VstIntPtr value, void* data, float option) {
+    auto* plugin = mpc::detail::self(effect);
+    auto* skin = static_cast<FatstackSkin*>(plugin);
+    if (skin && opcode == effClose) {
+        skin->stopPopupWorker(); // Join before the SDK destroys effect/params.
+        return mpc::detail::dispatcher(effect, opcode, index, value, data, option);
+    }
+    if (opcode == effIdle_Deprecated && plugin)
+        return skin->serviceMeterIdle();
+    const bool validProgram = plugin && value >= 0 && value < plugin->numPrograms();
+    // Prevent background refreshes from exposing partially restored controls.
+    const bool restoring = skin && (opcode == effSetChunk || (opcode == effSetProgram && validProgram));
+    const bool restartWorker = restoring && skin->stopPopupWorker();
+    VstIntPtr result = 0;
+    if (opcode == effSetProgram) {
+        if (validProgram) static_cast<FatstackSkin*>(plugin)->selectFactoryProgram(static_cast<int>(value));
+    } else {
+        result = mpc::detail::dispatcher(effect, opcode, index, value, data, option);
+    }
+    if (skin && opcode == effOpen) { skin->startMeterIdle(); skin->startPopupWorker(); }
+    if (plugin && ((opcode == effMainsChanged && value != 0) || opcode == effStartProcess))
+        static_cast<FatstackSkin*>(plugin)->armMetersOnResume();
+    // The SDK loads programs/chunks internally without refreshing cached host
+    // controls. Publish all seven values only after the whole state has loaded.
+    // These lifecycle calls run on the host/UI thread, outside audio process().
+    if (opcode == effSetProgram || (opcode == effSetChunk && result != 0)) {
+        if (plugin && (opcode != effSetProgram || validProgram)) {
+            // Popup visibility is transient; never reopen a saved menu on load.
+            static_cast<FatstackSkin*>(plugin)->closeUiPopups();
+            for (int parameter = 0; parameter < 7; ++parameter)
+                plugin->notifyHostParameterChanged(parameter);
+            plugin->requestDisplayUpdate();
+            skin->clearPopupNotifications();
+        }
+    }
+    if (restartWorker) skin->startPopupWorker();
+    return result;
+}
+}
+
+// Keep the SDK's ABI and exported entry names; customize only this plugin's
+// dispatcher so the shared SDK and the independently evolving core stay intact.
+#undef MPC_PLUGIN_ENTRY_BODY
+#define MPC_PLUGIN_ENTRY_BODY(PluginClass) \
+    { \
+        if (host && host(nullptr, audioMasterVersion, 0, 0, nullptr, 0) == 0) return nullptr; \
+        auto* effect = mpc::detail::createEffect(new PluginClass(), host); \
+        if (effect) effect->dispatcher = &fatstackSkinDispatcher; \
+        return effect; \
+    }
+MPC_PLUGIN_ENTRY(FatstackSkin)

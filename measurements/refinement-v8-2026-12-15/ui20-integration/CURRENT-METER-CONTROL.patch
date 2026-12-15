@@ -1,0 +1,38 @@
+--- frozen production UI20
++++ current-wrapper idle-recovery negative control
+@@ -232,34 +232,7 @@
+         if (meterGeneration.load(std::memory_order_acquire) != 0) meterWakeArmed = true;
+     }
+     VstIntPtr serviceMeterIdle() {
+-        const auto generation = meterGeneration.load(std::memory_order_acquire);
+-        const bool processed = generation != lastMeterGeneration;
+-        lastMeterGeneration = generation;
+-        bool quiet = true;
+-        for (int parameter = 7; parameter < 11; ++parameter)
+-            quiet = quiet && getNormalised(parameter) == 0;
+-        // The host's idle timer normally runs every 50 ms. Saturating counts
+-        // also handle a host that stops process() entirely while silent.
+-        quietMeterPolls = quiet ? std::min(quietMeterPolls + 1, 60) : 0;
+-        stoppedMeterPolls = processed ? 0 : std::min(stoppedMeterPolls + 1, 60);
+-        if (stoppedMeterPolls == 20) {
+-            clearClipHold.store(true, std::memory_order_release);
+-            for (int parameter = 7; parameter < 15; ++parameter) if (getNormalised(parameter) != 0) {
+-                set(parameter, param(parameter).min);
+-                notifyHostParameterChanged(parameter);
+-            }
+-        }
+-        if (quietMeterPolls == 60 || stoppedMeterPolls == 60) meterWakeArmed = true;
+-        if (meterWakeArmed && processed && !quiet) {
+-            meterWakeArmed = false;
+-            quietMeterPolls = stoppedMeterPolls = 0;
+-            // Rebind a stale skin once, on the host's idle/UI thread. Never
+-            // rebuild the page from process() or on every meter tick.
+-            requestDisplayUpdate();
+-            for (int parameter = 7; parameter < 15; ++parameter)
+-                notifyHostParameterChanged(parameter);
+-        }
+-        return 1; // Returning zero tells the host to stop the idle timer.
++        return 1; // Diagnostic negative control: no idle-time meter recovery.
+     }
+     void prepare(double rate, int maxFrames) override {
+         sampleRate = std::isfinite(rate) ? std::clamp(rate, 8000.0, 384000.0) : 44100;

@@ -1,6 +1,8 @@
 #include "FatstackCore.h"
+#include <chrono>
 #include <cstdio>
 #include <memory>
+#include <thread>
 #include <vector>
 
 // Skin-feature snapshot. The first four parameter IDs retain compatibility.
@@ -92,7 +94,7 @@ class FatstackSkin final : public mpc::Plugin {
     };
 public:
     static mpc::PluginInfo makeInfo() {
-        auto info = FatstackCore::makeInfo(); info.version = 214; info.latencySamples = latency;
+        auto info = FatstackCore::makeInfo(); info.version = 220; info.latencySamples = latency;
         return info;
     }
     FatstackSkin() : mpc::Plugin(makeInfo()) {
@@ -118,6 +120,12 @@ public:
             auto clip = boolParam(clipIds[i], clipNames[i], false);
             clip.automatable = false; addParam(clip);
         }
+        // UI-only popup state is appended so all existing parameter IDs/indices
+        // remain stable. The native MPC MenuOverlay is blank for external VSTs.
+        auto menu = choiceParam("ui_oversampling_menu", "Oversampling Menu", {"Closed", "Open"}, 0);
+        menu.automatable = false; addParam(menu);
+        auto mixMenu = choiceParam("ui_mix_popup", "Mix Popup", {"Closed", "Open"}, 0);
+        mixMenu.automatable = false; addParam(mixMenu);
         // Output is neutral in the bank, but factory selection leaves the live
         // trim untouched. Saved chunks still restore every saved parameter.
         // Output, Fatness, Color, Gain, Oversampling, Auto Gain, Mix, meters, clip flags.
@@ -129,6 +137,49 @@ public:
         addProgram("Warm Vocals", {0, 20, 35, 0, 2, 0, 100, -60, -60, -60, -60, 0, 0, 0, 0});
         addProgram("Master Glue", {0, 12, 50, 0, 2, 0, 100, -60, -60, -60, -60, 0, 0, 0, 0});
     }
+    ~FatstackSkin() override { stopPopupWorker(); }
+    void startPopupWorker() {
+        if (popupWorker.joinable() || !host_ || !effect_) return;
+        popupWorkerRunning.store(true, std::memory_order_release);
+        popupWorker = std::thread([this] {
+            auto lastEdit = std::chrono::steady_clock::now();
+            auto lastGeneration = mixEditGeneration.load(std::memory_order_acquire);
+            while (popupWorkerRunning.load(std::memory_order_acquire)) {
+                const auto now = std::chrono::steady_clock::now();
+                const auto generation = mixEditGeneration.load(std::memory_order_acquire);
+                if (!getBool(16) || !mixSelectionPending.load(std::memory_order_acquire)
+                    || generation != lastGeneration) {
+                    lastEdit = now;
+                    lastGeneration = generation;
+                } else if (now - lastEdit >= std::chrono::milliseconds(400)
+                           && mixEditGeneration.load(std::memory_order_acquire) == generation) {
+                    closeMixPopup();
+                }
+                bool closed = false;
+                if (mixClosePending.exchange(false, std::memory_order_acq_rel)) {
+                    notifyHostParameterChanged(16); closed = true;
+                }
+                if (menuClosePending.exchange(false, std::memory_order_acq_rel)) {
+                    notifyHostParameterChanged(15); closed = true;
+                }
+                // Some MPC skins cache IndexedEnabling despite Automate. One
+                // refresh per close batch rebinds it, even with no audio/idle.
+                if (closed) requestDisplayUpdate();
+                std::this_thread::sleep_for(std::chrono::milliseconds(20));
+            }
+        });
+    }
+    bool stopPopupWorker() {
+        const bool started = popupWorker.joinable();
+        popupWorkerRunning.store(false, std::memory_order_release);
+        if (started) popupWorker.join();
+        return started;
+    }
+    void clearPopupNotifications() {
+        // Only called with the worker stopped, after a complete state refresh.
+        menuClosePending.store(false, std::memory_order_release);
+        mixClosePending.store(false, std::memory_order_release);
+    }
     void selectFactoryProgram(int program) {
         if (program < 0 || program >= static_cast<int>(programs_.size())) return;
         currentProgram_ = program;
@@ -138,6 +189,36 @@ public:
         for (int parameter = 1; parameter < numParams() && parameter < static_cast<int>(values.size()); ++parameter)
             set(parameter, values[static_cast<size_t>(parameter)]);
         stateLoadPending_.store(true, std::memory_order_release);
+    }
+    void closeOversamplingMenu() {
+        if (!getBool(15)) return;
+        set(15, 0);
+        menuClosePending.store(true, std::memory_order_release);
+    }
+    void closeMixPopup() {
+        if (!getBool(16)) return;
+        set(16, 0);
+        mixClosePending.store(true, std::memory_order_release);
+    }
+    void closeUiPopups() { closeOversamplingMenu(); closeMixPopup(); }
+    void parameterChanged(int index, float value) override {
+        // Parameter setters can run on the audio thread: only queue work here.
+        // MPC may reject NeedIdle; popup delivery must not depend on effIdle.
+        if (index == 4) closeOversamplingMenu();
+        if (index == 15) {
+            if (value >= .5f) closeMixPopup();
+            else menuClosePending.store(true, std::memory_order_release);
+        }
+        if (index == 16) {
+            mixSelectionPending.store(false, std::memory_order_release);
+            mixEditGeneration.fetch_add(1, std::memory_order_release);
+            if (value >= .5f) closeOversamplingMenu();
+            else mixClosePending.store(true, std::memory_order_release);
+        }
+        if (index == 6 && getBool(16)) {
+            mixEditGeneration.fetch_add(1, std::memory_order_release);
+            mixSelectionPending.store(true, std::memory_order_release);
+        }
     }
     void startMeterIdle() {
         if (meterIdleRequested || !host_ || !effect_) return;
@@ -195,6 +276,7 @@ public:
         reset();
     }
     void reset() override {
+        closeUiPopups();
         for (auto& engine : engines) {
             engine.parameters(safe(1), safe(2), safe(3)); engine.reset();
         }
@@ -310,6 +392,11 @@ private:
     std::array<double, 4> clipPeaks{};
     int clipHoldSamples = 33075;
     std::atomic<bool> clearClipHold{false};
+    std::atomic<bool> menuClosePending{false};
+    std::atomic<bool> mixClosePending{false}, mixSelectionPending{false};
+    std::atomic<uint64_t> mixEditGeneration{0};
+    std::atomic<bool> popupWorkerRunning{false};
+    std::thread popupWorker;
     size_t dryCursor = 0;
     int capacity = 0, activeMode = 2, previousMode = 2, transition = 0;
     int meterUpdateFrames = 0, meterUpdateInterval = 1470;
@@ -327,16 +414,24 @@ namespace {
 VstIntPtr fatstackSkinDispatcher(AEffect* effect, VstInt32 opcode, VstInt32 index,
                                 VstIntPtr value, void* data, float option) {
     auto* plugin = mpc::detail::self(effect);
+    auto* skin = static_cast<FatstackSkin*>(plugin);
+    if (skin && opcode == effClose) {
+        skin->stopPopupWorker(); // Join before the SDK destroys effect/params.
+        return mpc::detail::dispatcher(effect, opcode, index, value, data, option);
+    }
     if (opcode == effIdle_Deprecated && plugin)
-        return static_cast<FatstackSkin*>(plugin)->serviceMeterIdle();
+        return skin->serviceMeterIdle();
     const bool validProgram = plugin && value >= 0 && value < plugin->numPrograms();
+    // Prevent background refreshes from exposing partially restored controls.
+    const bool restoring = skin && (opcode == effSetChunk || (opcode == effSetProgram && validProgram));
+    const bool restartWorker = restoring && skin->stopPopupWorker();
     VstIntPtr result = 0;
     if (opcode == effSetProgram) {
         if (validProgram) static_cast<FatstackSkin*>(plugin)->selectFactoryProgram(static_cast<int>(value));
     } else {
         result = mpc::detail::dispatcher(effect, opcode, index, value, data, option);
     }
-    if (plugin && opcode == effOpen) static_cast<FatstackSkin*>(plugin)->startMeterIdle();
+    if (skin && opcode == effOpen) { skin->startMeterIdle(); skin->startPopupWorker(); }
     if (plugin && ((opcode == effMainsChanged && value != 0) || opcode == effStartProcess))
         static_cast<FatstackSkin*>(plugin)->armMetersOnResume();
     // The SDK loads programs/chunks internally without refreshing cached host
@@ -344,11 +439,15 @@ VstIntPtr fatstackSkinDispatcher(AEffect* effect, VstInt32 opcode, VstInt32 inde
     // These lifecycle calls run on the host/UI thread, outside audio process().
     if (opcode == effSetProgram || (opcode == effSetChunk && result != 0)) {
         if (plugin && (opcode != effSetProgram || validProgram)) {
+            // Popup visibility is transient; never reopen a saved menu on load.
+            static_cast<FatstackSkin*>(plugin)->closeUiPopups();
             for (int parameter = 0; parameter < 7; ++parameter)
                 plugin->notifyHostParameterChanged(parameter);
             plugin->requestDisplayUpdate();
+            skin->clearPopupNotifications();
         }
     }
+    if (restartWorker) skin->startPopupWorker();
     return result;
 }
 }
