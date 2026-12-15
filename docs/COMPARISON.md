@@ -55,3 +55,7 @@ python3 tools/evaluate_tuning.py measurements/input measurements/heldout-referen
 The December 14, 2026 run uses 19 three-second, 44.1 kHz stereo probes at nine fitting settings (Fatness and Color 25/50/75 percent). Six additional settings, including four intermediate pairs and two boundaries, are fully excluded from fitting. The tuner also retains its deterministic every-fifth-case internal holdout. Results, render plans, per-setting manifests, gain characterization, checksums, coefficient report, and predicted held-out WAVs are in `measurements/tuning-2026-12-14/`. See its `evaluation/REPORT.md` for results and limits.
 
 `--workers` parallelizes finite differences and requires SciPy 1.16 or later. It does not change the objective. The Python baseline was also checked against the actual FATSTACK VST3 at Fatness/Color 50/50 using all 19 probes; see `model-vs-vst3.json`.
+
+## Additional actual-plugin checks
+
+`measurements/equivalence-2026-12-14/README.md` records a 25-setting actual-VST3 grid, sample-rate/block-size matrix, ten additional generated probe scenarios, and repeatability controls. All 441 non-silence comparisons failed numerical agreement; the mean absolute RMS level error was 8.66 dB. The 310 host/plugin repeat and block-consistency controls passed tolerance. The current plugins do not match exactly. The saved coefficients also improve, but do not eliminate, error on the additional probes; the fitted model is reported separately from the unchanged built/deployed plugin.

@@ -1,0 +1,147 @@
+Compared matrix-44100-b32: 30 cross-plugin cases
+Compared grid-44100-b128: 250 cross-plugin cases
+Compared matrix-44100-b512: 30 cross-plugin cases
+Compared matrix-48000-b32: 30 cross-plugin cases
+Compared matrix-48000-b128: 30 cross-plugin cases
+Compared matrix-48000-b512: 30 cross-plugin cases
+Compared matrix-96000-b32: 30 cross-plugin cases
+Compared matrix-96000-b128: 30 cross-plugin cases
+Compared matrix-96000-b512: 30 cross-plugin cases
+Compared reference-fresh-instance-repeat: 10 control cases
+Compared reference-44100-block32-vs512: 30 control cases
+Compared candidate-44100-block32-vs512: 30 control cases
+Compared reference-48000-block32-vs512: 30 control cases
+Compared reference-48000-block128-vs32: 30 control cases
+Compared candidate-48000-block32-vs512: 30 control cases
+Compared candidate-48000-block128-vs32: 30 control cases
+Compared reference-96000-block32-vs512: 30 control cases
+Compared reference-96000-block128-vs32: 30 control cases
+Compared candidate-96000-block32-vs512: 30 control cases
+Compared candidate-96000-block128-vs32: 30 control cases
+{
+  "cross_plugin": {
+    "cases": 490,
+    "exact_equal_cases": 0,
+    "numerical_agreement_cases": 49,
+    "numerical_disagreement_cases": 441,
+    "maximum_absolute_sample_error": 4.008203983306885,
+    "rms_level_abs_error_db": {
+      "mean": 7.793862333322129,
+      "median": 6.7408369801961525,
+      "minimum": 0.0,
+      "maximum": 27.57566137412249
+    },
+    "raw_relative_residual_db": {
+      "mean": -1.8611826553276205,
+      "median": -0.5798054218139732,
+      "minimum": -19.953403816849896,
+      "maximum": 16.612408697974587
+    },
+    "diagnostic_aligned_relative_residual_db": {
+      "mean": -2.4005731003839523,
+      "median": -1.6798700377022586,
+      "minimum": -19.953403816849896,
+      "maximum": 16.67198710975133
+    },
+    "diagnostic_gain_aligned_relative_residual_db": {
+      "mean": -4.866474156088972,
+      "median": -3.5710663193339047,
+      "minimum": -32.94196259756343,
+      "maximum": 0.0
+    }
+  },
+  "cross_plugin_non_silence": {
+    "cases": 441,
+    "exact_equal_cases": 0,
+    "numerical_agreement_cases": 0,
+    "numerical_disagreement_cases": 441,
+    "maximum_absolute_sample_error": 4.008203983306885,
+    "rms_level_abs_error_db": {
+      "mean": 8.659847037024587,
+      "median": 7.506844275255659,
+      "minimum": 0.5037142724150563,
+      "maximum": 27.57566137412249
+    },
+    "raw_relative_residual_db": {
+      "mean": -2.0679807281418006,
+      "median": -0.7699048099871777,
+      "minimum": -19.953403816849896,
+      "maximum": 16.612408697974587
+    },
+    "diagnostic_aligned_relative_residual_db": {
+      "mean": -2.6673034448710573,
+      "median": -1.9778814824896465,
+      "minimum": -19.953403816849896,
+      "maximum": 16.67198710975133
+    },
+    "diagnostic_gain_aligned_relative_residual_db": {
+      "mean": -5.407193506765524,
+      "median": -4.211550623597493,
+      "minimum": -32.94196259756343,
+      "maximum": -0.01287261022119025
+    }
+  },
+  "cross_plugin_silence": {
+    "cases": 49,
+    "exact_equal_cases": 0,
+    "numerical_agreement_cases": 49,
+    "numerical_disagreement_cases": 0,
+    "maximum_absolute_sample_error": 1.000000045813705e-18,
+    "rms_level_abs_error_db": {
+      "mean": 0.0,
+      "median": 0.0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "raw_relative_residual_db": {
+      "mean": 0.0,
+      "median": 0.0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "diagnostic_aligned_relative_residual_db": {
+      "mean": 0.0,
+      "median": 0.0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "diagnostic_gain_aligned_relative_residual_db": {
+      "mean": 0.0,
+      "median": 0.0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    }
+  },
+  "controls": {
+    "cases": 310,
+    "exact_equal_cases": 250,
+    "numerical_agreement_cases": 310,
+    "numerical_disagreement_cases": 0,
+    "maximum_absolute_sample_error": 6.074856173654553e-10,
+    "rms_level_abs_error_db": {
+      "mean": 0.0,
+      "median": 0.0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "raw_relative_residual_db": {
+      "mean": -224.49109219864476,
+      "median": -240.0,
+      "minimum": -240.0,
+      "maximum": 0.0
+    },
+    "diagnostic_aligned_relative_residual_db": {
+      "mean": -224.49109219864476,
+      "median": -240.0,
+      "minimum": -240.0,
+      "maximum": 0.0
+    },
+    "diagnostic_gain_aligned_relative_residual_db": {
+      "mean": -224.49109219864476,
+      "median": -240.0,
+      "minimum": -240.0,
+      "maximum": 0.0
+    }
+  },
+  "output": "measurements/equivalence-2026-12-14/analysis"
+}

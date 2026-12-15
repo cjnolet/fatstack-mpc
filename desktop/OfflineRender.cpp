@@ -6,12 +6,34 @@
 
 namespace
 {
-constexpr double sampleRate = 44100.0;
-constexpr int blockSize = 128;
-
 void require(bool condition, const juce::String& message)
 {
     if (!condition) throw std::runtime_error(message.toStdString());
+}
+
+double parseSampleRate(const juce::String& text)
+{
+    const auto source = text.toStdString();
+    size_t consumed = 0;
+    double value = 0.0;
+    try { value = std::stod(source, &consumed); }
+    catch (const std::exception&) { throw std::runtime_error("--sample-rate must be an integer from 8000 to 192000"); }
+    require(consumed == source.size() && std::isfinite(value)
+                && value >= 8000.0 && value <= 192000.0 && std::floor(value) == value,
+            "--sample-rate must be an integer from 8000 to 192000");
+    return value;
+}
+
+int parseBlockSize(const juce::String& text)
+{
+    const auto source = text.toStdString();
+    size_t consumed = 0;
+    long long value = 0;
+    try { value = std::stoll(source, &consumed); }
+    catch (const std::exception&) { throw std::runtime_error("--block-size must be an integer from 1 to 8192"); }
+    require(consumed == source.size() && value >= 1 && value <= 8192,
+            "--block-size must be an integer from 1 to 8192");
+    return static_cast<int>(value);
 }
 
 juce::var object()
@@ -116,6 +138,8 @@ int main(int argc, char** argv)
     try
     {
         juce::String pluginPath, inputPath, outputPath, parameterPath, planPath;
+        double sampleRate = 44100.0;
+        int blockSize = 128;
         bool list = false, overwrite = false;
         for (int index = 1; index < argc; ++index)
         {
@@ -131,6 +155,8 @@ int main(int argc, char** argv)
                 else if (argument == "--output") outputPath = value;
                 else if (argument == "--parameters") parameterPath = value;
                 else if (argument == "--plan") planPath = value;
+                else if (argument == "--sample-rate") sampleRate = parseSampleRate(value);
+                else if (argument == "--block-size") blockSize = parseBlockSize(value);
                 else throw std::runtime_error("Unknown argument: " + argument.toStdString());
             }
         }
@@ -156,6 +182,8 @@ int main(int argc, char** argv)
             set(report, "plugin", pluginPath);
             set(report, "name", plugin->getName());
             set(report, "version", descriptions[0]->version);
+            set(report, "sample_rate", sampleRate);
+            set(report, "buffer_size", blockSize);
             set(report, "parameters", parameterDescriptions(*plugin));
             std::cout << juce::JSON::toString(report).toStdString() << '\n';
             return 0;
@@ -193,7 +221,7 @@ int main(int argc, char** argv)
             std::unique_ptr<juce::AudioFormatReader> reader(formats.createReaderFor(file));
             require(reader != nullptr, "Cannot open input: " + file.getFullPathName());
             require(reader->sampleRate == sampleRate && reader->numChannels == 2,
-                    "Expected 44.1 kHz stereo input: " + file.getFileName());
+                    "Expected " + juce::String(sampleRate, 0) + " Hz stereo input: " + file.getFileName());
             require(reader->lengthInSamples > 0 && reader->lengthInSamples <= std::numeric_limits<int>::max(),
                     "Input length is unsupported");
             Input input{file, juce::AudioBuffer<float>(2, static_cast<int>(reader->lengthInSamples))};

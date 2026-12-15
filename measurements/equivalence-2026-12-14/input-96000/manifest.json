@@ -1,0 +1,184 @@
+{
+  "generator": "tools/extended_probes.py",
+  "schema_version": 1,
+  "sample_rate": 96000,
+  "channels": 2,
+  "sample_format": "IEEE float32",
+  "frames": 288017,
+  "frames_mod_128": 17,
+  "nominal_seconds": 3.0,
+  "actual_seconds": 3.0001770833333334,
+  "seed": 20261214,
+  "canonical_noise_rate": 96000,
+  "level_normalization": "none; analytic coefficients only",
+  "music_scope": "Procedural synthetic stimuli; no copyrighted/external media or blind-listening evidence.",
+  "files": [
+    {
+      "file": "silence.wav",
+      "description": "Digital silence: detects DC, self-noise, and finite-output issues.",
+      "peak": 0.0,
+      "channel_peaks": [
+        0.0,
+        0.0
+      ],
+      "rms": 0.0,
+      "sha256": "552723fb63e51042155cef41d637a9363f51a627071016fed03b6bcf21aa5b14"
+    },
+    {
+      "file": "signed_impulses.wav",
+      "description": "Separated signed, single-target-sample impulses in alternating channels.",
+      "amplitudes": [
+        0.25,
+        -0.25,
+        0.9,
+        -0.9
+      ],
+      "impulse_width_samples": 1,
+      "peak": 0.8999999761581421,
+      "channel_peaks": [
+        0.8999999761581421,
+        0.8999999761581421
+      ],
+      "rms": 0.0024614365419277067,
+      "sha256": "bea5fce933d1ad455ed10502fcde455687d9fd7f03e647d5ee848e8399eab587"
+    },
+    {
+      "file": "quiet_multitone.wav",
+      "description": "Quiet inharmonic multitone tests low-level transfer and harmonic generation.",
+      "frequencies_hz": [
+        37,
+        137,
+        431,
+        997,
+        3109,
+        8209,
+        14003
+      ],
+      "analytic_scale": 0.0316227766,
+      "peak": 0.029864374548196793,
+      "channel_peaks": [
+        0.029864374548196793,
+        0.029297463595867157
+      ],
+      "rms": 0.00842340604967952,
+      "sha256": "e6aaf5ed817558228c907398ad7bd3ba8ae105f743bf80adea1e71bec515dc79"
+    },
+    {
+      "file": "loud_multitone_imd.wav",
+      "description": "Loud 19/20 kHz pair plus 997/55 Hz tests intermodulation and aliasing.",
+      "frequencies_hz": [
+        55,
+        997,
+        19000,
+        20000
+      ],
+      "peak": 0.7907196283340454,
+      "channel_peaks": [
+        0.779597818851471,
+        0.7907196283340454
+      ],
+      "rms": 0.292098579097832,
+      "sha256": "b0cf6b38346e2d555dc137531f72657eb9500c40ade67b48783838b64bf2f020"
+    },
+    {
+      "file": "independent_broadband_noise.wav",
+      "description": "Independent stereo seeded noise, low-pass filtered at 18 kHz before resampling.",
+      "peak": 0.5104171633720398,
+      "channel_peaks": [
+        0.5045337080955505,
+        0.5104171633720398
+      ],
+      "rms": 0.10984878537701898,
+      "sha256": "a0c86e3acadc7454860e282c92ec4e499c26fb80b11d4574f8c789a8dc153200"
+    },
+    {
+      "file": "left_only_excitation.wav",
+      "description": "Left-only noise/tone excitation followed by silence; right input is exactly zero.",
+      "excitation_end_seconds": 2.16,
+      "peak": 0.5458794236183167,
+      "channel_peaks": [
+        0.5458794236183167,
+        0.0
+      ],
+      "rms": 0.09389581279747,
+      "sha256": "b3ee52f4d93e19295460aed6a8b07bddadd6d9adaec4a43b2916b0c411fb5e47"
+    },
+    {
+      "file": "unequal_stereo_transients.wav",
+      "description": "Unequal, staggered channel level changes test stereo dynamics linking.",
+      "left_levels": [
+        0.035,
+        0.85
+      ],
+      "right_levels": [
+        0.025,
+        0.12
+      ],
+      "peak": 0.8500000238418579,
+      "channel_peaks": [
+        0.8500000238418579,
+        0.11999999731779099
+      ],
+      "rms": 0.27156978480865307,
+      "sha256": "252692ebd4acd90563fe3c834175ed4060d6cf8ca9e026ba32d0af080aeca715"
+    },
+    {
+      "file": "synthetic_drum_bass_loop.wav",
+      "description": "Procedural kick/snare/hi-hat and harmonic bass loop; synthetic test material, not a blind music listening test.",
+      "tempo_bpm": 120,
+      "synthetic_music": true,
+      "bass_frequencies_hz": [
+        55.0,
+        55.0,
+        65.406391,
+        73.416192,
+        48.999429,
+        55.0
+      ],
+      "peak": 0.8942822217941284,
+      "channel_peaks": [
+        0.8449178338050842,
+        0.8942822217941284
+      ],
+      "rms": 0.09127385845827929,
+      "sha256": "274c20d72a2e95dc7ec7ff8b41afda9a4b741948ead7b28e9c0daff68e5faa5d"
+    },
+    {
+      "file": "synthetic_harmonic_pluck.wav",
+      "description": "Deterministic harmonic pluck/synth sequence with slight stereo detuning; synthetic test material.",
+      "tempo_bpm": 120,
+      "synthetic_music": true,
+      "note_frequencies_hz": [
+        220.0,
+        261.625565,
+        329.627557,
+        293.664768,
+        391.995436,
+        329.627557
+      ],
+      "peak": 0.2613374590873718,
+      "channel_peaks": [
+        0.2554754912853241,
+        0.2613374590873718
+      ],
+      "rms": 0.07195567486378611,
+      "sha256": "4a2e66d094530c1a8702a641aa19d0cde86da6841ef8400f580930a613c97687"
+    },
+    {
+      "file": "overload_recovery.wav",
+      "description": "Above-full-scale signed transient overloads, quiet carrier recovery, then digital silence.",
+      "overload_left_amplitudes": [
+        2.5,
+        -3.0
+      ],
+      "silence_start_seconds": 2.0100000000000002,
+      "peak": 3.0250000953674316,
+      "channel_peaks": [
+        3.0250000953674316,
+        1.6749999523162842
+      ],
+      "rms": 0.5563516886271631,
+      "sha256": "291c13d32aa074d2cfcd8f2d8ab321c74640ee26d4e68f16edb6edbf0b37fcc1"
+    }
+  ]
+}

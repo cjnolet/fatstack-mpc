@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Evaluate baseline/fitted FATSTACK models on independently held-out settings."""
+"""Evaluate baseline/fitted FATSTACK models against reference probes."""
 import argparse
 import csv
 import json
@@ -77,13 +77,15 @@ def format_value(value):
 
 
 def markdown(report):
+    independent_settings = report.get("settings_fully_held_out", True)
+    setting_scope = "fully held-out control settings" if independent_settings else "control settings (including fitting settings, using new probes)"
     lines = [
         "# FATSTACK tuning evaluation",
         "",
-        f"Evaluated {report['cases']} reference renders from {len(report['by_setting'])} fully held-out control settings at 44.1 kHz.",
+        f"Evaluated {report['cases']} reference renders from {len(report['by_setting'])} {setting_scope} at 44.1 kHz.",
         "Reference: locally installed Sausage Fattener, factory normalized Gain = 0.5. Candidate: input Gain = 0 dB and Output = 0 dB. The reference does not expose a gain unit or calibrated dB mapping; these settings are a stated comparison convention, not a demonstrated gain calibration.",
         "",
-        "## Held-out results",
+        "## Held-out results" if independent_settings else "## Additional probe results",
         "",
         "Values below are means of per-probe errors; lower is better. Intermediate settings and boundary stress tests are reported separately.",
         "",
@@ -110,7 +112,9 @@ def markdown(report):
         "",
         "## Method and limits",
         "",
-        "- All settings in this evaluation were excluded from coefficient fitting. The intermediate settings test interpolation/extrapolation; Fatness 0/100 are boundary stress tests.",
+        ("- All settings in this evaluation were excluded from coefficient fitting. The intermediate settings test interpolation/extrapolation; Fatness 0/100 are boundary stress tests."
+         if independent_settings else
+         "- This evaluation includes control settings used during fitting, but uses separately generated probes. It is not a holdout of every control setting. Fatness 0/100 are boundary stress tests."),
         "- RMS level error is the absolute whole-render RMS difference in dB. Envelope error uses 1024-sample windows and 512-sample hops. Spectral error uses the same nine frequency bands as the fitting objective.",
         "- Log-feature amplitude floor: 1e-5 (−100 dB relative amplitude). No reference-energy gate is applied; quiet spectral bands also contribute. Window RMS and spectral errors are computed per probe, then averaged equally across probes.",
         "- The weighted feature score reproduces the tuner's mixed log-RMS / half-weighted log-band objective. Its numeric scale is not dB and does not measure a percentage of sonic similarity. Reduction percentages describe only the measured error reduction.",
@@ -132,6 +136,7 @@ def main():
     parser.add_argument("report_fit", type=Path)
     parser.add_argument("outputdir", type=Path)
     parser.add_argument("--overwrite", action="store_true")
+    parser.add_argument("--mixed-settings", action="store_true", help="label evaluations that reuse fitting control settings")
     args = parser.parse_args()
     fit = json.loads(args.report_fit.read_text())
     coefficients = np.asarray([fit["coefficients"][name] for name in NAMES], dtype=float)
@@ -207,6 +212,7 @@ def main():
         "inputs": str(args.inputs.resolve()), "reference": str(args.reference.resolve()),
         "fit_report": str(args.report_fit.resolve()), "sample_rate": SR,
         "cases": len(rows), "feature_amplitude_floor": 1e-5,
+        "settings_fully_held_out": not args.mixed_settings,
         "gain_normalization": False, "time_alignment": False, "energy_gate": None,
         "reference_reported_latencies_samples": sorted(latencies),
         "group_definition": "boundary: Fatness 0 or 100; intermediate: other supplied held-out settings",

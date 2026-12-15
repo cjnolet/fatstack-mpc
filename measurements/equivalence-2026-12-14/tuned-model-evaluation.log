@@ -1,0 +1,135 @@
+Evaluated F0_C0_G0: 10 probes
+Evaluated F0_C100_G0: 10 probes
+Evaluated F0_C25_G0: 10 probes
+Evaluated F0_C50_G0: 10 probes
+Evaluated F0_C75_G0: 10 probes
+Evaluated F100_C0_G0: 10 probes
+Evaluated F100_C100_G0: 10 probes
+Evaluated F100_C25_G0: 10 probes
+Evaluated F100_C50_G0: 10 probes
+Evaluated F100_C75_G0: 10 probes
+Evaluated F25_C0_G0: 10 probes
+Evaluated F25_C100_G0: 10 probes
+Evaluated F25_C25_G0: 10 probes
+Evaluated F25_C50_G0: 10 probes
+Evaluated F25_C75_G0: 10 probes
+Evaluated F50_C0_G0: 10 probes
+Evaluated F50_C100_G0: 10 probes
+Evaluated F50_C25_G0: 10 probes
+Evaluated F50_C50_G0: 10 probes
+Evaluated F50_C75_G0: 10 probes
+Evaluated F75_C0_G0: 10 probes
+Evaluated F75_C100_G0: 10 probes
+Evaluated F75_C25_G0: 10 probes
+Evaluated F75_C50_G0: 10 probes
+Evaluated F75_C75_G0: 10 probes
+{
+  "cases": 250,
+  "groups": {
+    "intermediate": {
+      "cases": 150,
+      "rms_level_abs_error_db": {
+        "baseline": {
+          "mean": 10.40804925742323,
+          "median": 9.067363689236226
+        },
+        "tuned": {
+          "mean": 7.437021630230142,
+          "median": 6.270762582702481
+        },
+        "mean_reduction_percent": 28.545480077105612
+      },
+      "local_envelope_rmse_db": {
+        "baseline": {
+          "mean": 10.237726966032644,
+          "median": 11.055566376089228
+        },
+        "tuned": {
+          "mean": 6.500824688196226,
+          "median": 6.231263237396567
+        },
+        "mean_reduction_percent": 36.50128871608845
+      },
+      "band_spectral_rmse_db": {
+        "baseline": {
+          "mean": 11.091535791580817,
+          "median": 11.223741866926986
+        },
+        "tuned": {
+          "mean": 9.604614837855673,
+          "median": 8.735459521478866
+        },
+        "mean_reduction_percent": 13.405906825399349
+      },
+      "weighted_feature_score": {
+        "baseline": {
+          "mean": 0.004361282270894467,
+          "median": 0.0043976897334128545
+        },
+        "tuned": {
+          "mean": 0.0035836161585507636,
+          "median": 0.003434528454649633
+        },
+        "mean_reduction_percent": 17.831134607671462
+      },
+      "pooled_weighted_feature_score": {
+        "baseline": 0.004763662827869142,
+        "tuned": 0.004130925485862356,
+        "reduction_percent": 13.282580335137173
+      }
+    },
+    "boundary": {
+      "cases": 100,
+      "rms_level_abs_error_db": {
+        "baseline": {
+          "mean": 7.108311427625932,
+          "median": 5.968568770979376
+        },
+        "tuned": {
+          "mean": 5.050248601239904,
+          "median": 2.0186848711262892
+        },
+        "mean_reduction_percent": 28.952907414657115
+      },
+      "local_envelope_rmse_db": {
+        "baseline": {
+          "mean": 6.416182621573881,
+          "median": 5.316428168642705
+        },
+        "tuned": {
+          "mean": 4.347141695849989,
+          "median": 2.7281116539744596
+        },
+        "mean_reduction_percent": 32.24722623646831
+      },
+      "band_spectral_rmse_db": {
+        "baseline": {
+          "mean": 8.486376899933234,
+          "median": 5.391765333543118
+        },
+        "tuned": {
+          "mean": 6.17684837062264,
+          "median": 4.370759855619804
+        },
+        "mean_reduction_percent": 27.214541099733193
+      },
+      "weighted_feature_score": {
+        "baseline": {
+          "mean": 0.0032316104505924538,
+          "median": 0.0028432838351628666
+        },
+        "tuned": {
+          "mean": 0.002352616503073492,
+          "median": 0.0015158023857061449
+        },
+        "mean_reduction_percent": 27.19987328168887
+      },
+      "pooled_weighted_feature_score": {
+        "baseline": 0.004174009241935759,
+        "tuned": 0.0030105078095000347,
+        "reduction_percent": 27.874912703742194
+      }
+    }
+  },
+  "output": "measurements/equivalence-2026-12-14/tuned-model-evaluation"
+}
