@@ -6,9 +6,9 @@ Version 0.2.0 replaces the initial approximation with a response model identifie
 
 The four parameter IDs, order, ranges, plugin UID, and seven preset names remain compatible. Color 0 is now the neutral EQ setting; the Init preset and default Color have changed from 50 to 0. Saved projects retain their explicit parameter values and will use the revised DSP.
 
-## MPC skin build 0.2.2
+## MPC skin build 0.2.3
 
-The [self-contained MPC skin variant](mpc-skin/README.md) includes the approved artwork, 30 Hz meter notifications, labelled oversampling buttons, corrected Mix graphics, and smoother Auto Gain. Its source, regression tests, and measured results are checked in under `mpc-skin/`. Build that directory to reproduce the 0.2.2 MPC package. The root project continues to document the 0.2.0 measured core and desktop VST3.
+The [self-contained MPC skin variant](mpc-skin/README.md) includes the approved artwork, a visible Output fader beside the OUT meters, directly bound oversampling buttons, 30 Hz meter notifications, corrected Mix graphics, and smoother Auto Gain. Its source, regression tests, and measured results are checked in under `mpc-skin/`. Build that directory to reproduce the 0.2.3 MPC package. The root project continues to document the 0.2.0 measured core and desktop VST3.
 
 ## Build and use
 

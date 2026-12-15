@@ -92,7 +92,7 @@ class FatstackSkin final : public mpc::Plugin {
     };
 public:
     static mpc::PluginInfo makeInfo() {
-        auto info = FatstackCore::makeInfo(); info.version = 202; info.latencySamples = latency;
+        auto info = FatstackCore::makeInfo(); info.version = 203; info.latencySamples = latency;
         return info;
     }
     FatstackSkin() : mpc::Plugin(makeInfo()) {
@@ -101,8 +101,9 @@ public:
         addParam(floatParam("fatness", "Fatness", 0, 100, 0, "%", 0));
         addParam(floatParam("color", "Color", 0, 100, 0, "%", 0));
         addParam(floatParam("gain", "Gain", -24, 24, 0, "dB", 1));
-        auto oversampling = choiceParam("oversampling", "Oversampling", {"1x", "2x", "4x", "8x"}, 2);
-        oversampling.automatable = false; addParam(oversampling);
+        // Editable like the knobs and Mix: all engines are prepared in advance
+        // and mode changes are crossfaded without allocation.
+        addParam(choiceParam("oversampling", "Oversampling", {"1x", "2x", "4x", "8x"}, 2));
         addParam(boolParam("auto_gain", "Auto Gain", true));
         addParam(floatParam("mix", "Mix", 0, 100, 100, "%", 0));
         const char* ids[] = {"meter_in_l", "meter_in_r", "meter_out_l", "meter_out_r"};

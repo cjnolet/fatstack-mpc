@@ -138,16 +138,16 @@
                             "version": 1,
                             "focussed": {
                                 "version": 1,
-                                "colour": "ff0d0b10",
+                                "colour": "ff030305",
                                 "image": ""
                             },
                             "unfocussed": {
                                 "version": 1,
-                                "colour": "ff0d0b10",
+                                "colour": "ff030305",
                                 "image": ""
                             }
                         },
-                        "ignoreMousePresses": false,
+                        "ignoreMousePresses": true,
                         "disableCoarseDataWheel": false,
                         "componentsData": []
                     }
@@ -622,313 +622,6 @@
                     }
                 },
                 {
-                    "key": "os selector",
-                    "value": {
-                        "version": 2,
-                        "actions": [
-                            {
-                                "version": 1,
-                                "onAction": "Mouse Down",
-                                "handler": "Q-Link",
-                                "handleName": "Data",
-                                "additionalData": ""
-                            },
-                            {
-                                "version": 1,
-                                "onAction": "Enter Pressed",
-                                "handler": "Show Overlay",
-                                "handleName": "Data",
-                                "additionalData": "knob overlay"
-                            }
-                        ],
-                        "backgroundData": {
-                            "version": 1,
-                            "focussed": {
-                                "version": 1,
-                                "colour": "ff030305",
-                                "image": ""
-                            },
-                            "unfocussed": {
-                                "version": 1,
-                                "colour": "ff030305",
-                                "image": ""
-                            }
-                        },
-                        "ignoreMousePresses": false,
-                        "disableCoarseDataWheel": false,
-                        "componentsData": [
-                            {
-                                "version": 2,
-                                "componentData": {
-                                    "version": 1,
-                                    "name": "Oversampling 1x",
-                                    "type": "Button",
-                                    "data": {
-                                        "version": 2,
-                                        "onImage": "os-on.png",
-                                        "offImage": "os-off.png",
-                                        "buttonId": 0,
-                                        "numButtonsInGroup": 4,
-                                        "handleName": "Data",
-                                        "gestureBehaviour": "Instant"
-                                    }
-                                },
-                                "handle remapping": {
-                                    "version": 1,
-                                    "map": []
-                                },
-                                "bounds": {
-                                    "version": 1,
-                                    "acceptsHWFocus": "No",
-                                    "showWhenDataModelInvalid": "Show",
-                                    "whenVisible": "Always",
-                                    "boundsType": "Absolute",
-                                    "bounds": "0 0 50 42"
-                                }
-                            },
-                            {
-                                "version": 2,
-                                "componentData": {
-                                    "version": 1,
-                                    "name": "label",
-                                    "type": "Label",
-                                    "data": {
-                                        "version": 1,
-                                        "textStyle": {
-                                            "version": 1,
-                                            "font": {
-                                                "version": 1,
-                                                "name": "Titillium Web",
-                                                "style": "Regular",
-                                                "height": 22.0
-                                            },
-                                            "colour": "ffffffff",
-                                            "justification": "horizontallyCentred verticallyCentred",
-                                            "case": "Original"
-                                        },
-                                        "type": "Text",
-                                        "handleName": "Data",
-                                        "text": "1x"
-                                    }
-                                },
-                                "handle remapping": {
-                                    "version": 1,
-                                    "map": []
-                                },
-                                "bounds": {
-                                    "version": 1,
-                                    "acceptsHWFocus": "No",
-                                    "showWhenDataModelInvalid": "Show",
-                                    "whenVisible": "Always",
-                                    "boundsType": "Absolute",
-                                    "bounds": "0 0 50 42"
-                                }
-                            },
-                            {
-                                "version": 2,
-                                "componentData": {
-                                    "version": 1,
-                                    "name": "Oversampling 2x",
-                                    "type": "Button",
-                                    "data": {
-                                        "version": 2,
-                                        "onImage": "os-on.png",
-                                        "offImage": "os-off.png",
-                                        "buttonId": 1,
-                                        "numButtonsInGroup": 4,
-                                        "handleName": "Data",
-                                        "gestureBehaviour": "Instant"
-                                    }
-                                },
-                                "handle remapping": {
-                                    "version": 1,
-                                    "map": []
-                                },
-                                "bounds": {
-                                    "version": 1,
-                                    "acceptsHWFocus": "No",
-                                    "showWhenDataModelInvalid": "Show",
-                                    "whenVisible": "Always",
-                                    "boundsType": "Absolute",
-                                    "bounds": "52 0 50 42"
-                                }
-                            },
-                            {
-                                "version": 2,
-                                "componentData": {
-                                    "version": 1,
-                                    "name": "label",
-                                    "type": "Label",
-                                    "data": {
-                                        "version": 1,
-                                        "textStyle": {
-                                            "version": 1,
-                                            "font": {
-                                                "version": 1,
-                                                "name": "Titillium Web",
-                                                "style": "Regular",
-                                                "height": 22.0
-                                            },
-                                            "colour": "ffffffff",
-                                            "justification": "horizontallyCentred verticallyCentred",
-                                            "case": "Original"
-                                        },
-                                        "type": "Text",
-                                        "handleName": "Data",
-                                        "text": "2x"
-                                    }
-                                },
-                                "handle remapping": {
-                                    "version": 1,
-                                    "map": []
-                                },
-                                "bounds": {
-                                    "version": 1,
-                                    "acceptsHWFocus": "No",
-                                    "showWhenDataModelInvalid": "Show",
-                                    "whenVisible": "Always",
-                                    "boundsType": "Absolute",
-                                    "bounds": "52 0 50 42"
-                                }
-                            },
-                            {
-                                "version": 2,
-                                "componentData": {
-                                    "version": 1,
-                                    "name": "Oversampling 4x",
-                                    "type": "Button",
-                                    "data": {
-                                        "version": 2,
-                                        "onImage": "os-on.png",
-                                        "offImage": "os-off.png",
-                                        "buttonId": 2,
-                                        "numButtonsInGroup": 4,
-                                        "handleName": "Data",
-                                        "gestureBehaviour": "Instant"
-                                    }
-                                },
-                                "handle remapping": {
-                                    "version": 1,
-                                    "map": []
-                                },
-                                "bounds": {
-                                    "version": 1,
-                                    "acceptsHWFocus": "No",
-                                    "showWhenDataModelInvalid": "Show",
-                                    "whenVisible": "Always",
-                                    "boundsType": "Absolute",
-                                    "bounds": "104 0 50 42"
-                                }
-                            },
-                            {
-                                "version": 2,
-                                "componentData": {
-                                    "version": 1,
-                                    "name": "label",
-                                    "type": "Label",
-                                    "data": {
-                                        "version": 1,
-                                        "textStyle": {
-                                            "version": 1,
-                                            "font": {
-                                                "version": 1,
-                                                "name": "Titillium Web",
-                                                "style": "Regular",
-                                                "height": 22.0
-                                            },
-                                            "colour": "ffffffff",
-                                            "justification": "horizontallyCentred verticallyCentred",
-                                            "case": "Original"
-                                        },
-                                        "type": "Text",
-                                        "handleName": "Data",
-                                        "text": "4x"
-                                    }
-                                },
-                                "handle remapping": {
-                                    "version": 1,
-                                    "map": []
-                                },
-                                "bounds": {
-                                    "version": 1,
-                                    "acceptsHWFocus": "No",
-                                    "showWhenDataModelInvalid": "Show",
-                                    "whenVisible": "Always",
-                                    "boundsType": "Absolute",
-                                    "bounds": "104 0 50 42"
-                                }
-                            },
-                            {
-                                "version": 2,
-                                "componentData": {
-                                    "version": 1,
-                                    "name": "Oversampling 8x",
-                                    "type": "Button",
-                                    "data": {
-                                        "version": 2,
-                                        "onImage": "os-on.png",
-                                        "offImage": "os-off.png",
-                                        "buttonId": 3,
-                                        "numButtonsInGroup": 4,
-                                        "handleName": "Data",
-                                        "gestureBehaviour": "Instant"
-                                    }
-                                },
-                                "handle remapping": {
-                                    "version": 1,
-                                    "map": []
-                                },
-                                "bounds": {
-                                    "version": 1,
-                                    "acceptsHWFocus": "No",
-                                    "showWhenDataModelInvalid": "Show",
-                                    "whenVisible": "Always",
-                                    "boundsType": "Absolute",
-                                    "bounds": "156 0 50 42"
-                                }
-                            },
-                            {
-                                "version": 2,
-                                "componentData": {
-                                    "version": 1,
-                                    "name": "label",
-                                    "type": "Label",
-                                    "data": {
-                                        "version": 1,
-                                        "textStyle": {
-                                            "version": 1,
-                                            "font": {
-                                                "version": 1,
-                                                "name": "Titillium Web",
-                                                "style": "Regular",
-                                                "height": 22.0
-                                            },
-                                            "colour": "ffffffff",
-                                            "justification": "horizontallyCentred verticallyCentred",
-                                            "case": "Original"
-                                        },
-                                        "type": "Text",
-                                        "handleName": "Data",
-                                        "text": "8x"
-                                    }
-                                },
-                                "handle remapping": {
-                                    "version": 1,
-                                    "map": []
-                                },
-                                "bounds": {
-                                    "version": 1,
-                                    "acceptsHWFocus": "No",
-                                    "showWhenDataModelInvalid": "Show",
-                                    "whenVisible": "Always",
-                                    "boundsType": "Absolute",
-                                    "bounds": "156 0 50 42"
-                                }
-                            }
-                        ]
-                    }
-                },
-                {
                     "key": "auto toggle",
                     "value": {
                         "version": 2,
@@ -1126,43 +819,21 @@
                     }
                 },
                 {
-                    "key": "output trim",
+                    "key": "output value",
                     "value": {
                         "version": 2,
-                        "actions": [
-                            {
-                                "version": 1,
-                                "onAction": "Mouse Down",
-                                "handler": "Q-Link",
-                                "handleName": "Data",
-                                "additionalData": ""
-                            },
-                            {
-                                "version": 1,
-                                "onAction": "Double Click",
-                                "handler": "Show Overlay",
-                                "handleName": "Data",
-                                "additionalData": "knob overlay bipolar"
-                            },
-                            {
-                                "version": 1,
-                                "onAction": "Enter Pressed",
-                                "handler": "Show Overlay",
-                                "handleName": "Data",
-                                "additionalData": "knob overlay bipolar"
-                            }
-                        ],
+                        "actions": [],
                         "backgroundData": {
                             "version": 1,
                             "focussed": {
                                 "version": 1,
-                                "colour": "ff0d0b10",
-                                "image": ""
+                                "colour": "ff030305",
+                                "image": "output-value.png"
                             },
                             "unfocussed": {
                                 "version": 1,
-                                "colour": "ff0d0b10",
-                                "image": ""
+                                "colour": "ff030305",
+                                "image": "output-value.png"
                             }
                         },
                         "ignoreMousePresses": false,
@@ -1172,24 +843,23 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "trim",
-                                    "type": "Knob",
+                                    "name": "label",
+                                    "type": "Label",
                                     "data": {
-                                        "version": 4,
-                                        "knobType": "ValueSlider",
+                                        "version": 1,
                                         "textStyle": {
                                             "version": 1,
                                             "font": {
                                                 "version": 1,
                                                 "name": "Titillium Web",
                                                 "style": "Regular",
-                                                "height": 17.0
+                                                "height": 20.0
                                             },
-                                            "colour": "ffb6ac9d",
-                                            "justification": "left verticallyCentred",
+                                            "colour": "ffffffff",
+                                            "justification": "horizontallyCentred verticallyCentred",
                                             "case": "Original"
                                         },
-                                        "dragOrientation": "Vertical",
+                                        "type": "Value",
                                         "handleName": "Data"
                                     }
                                 },
@@ -1203,7 +873,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "0 0 120 22"
+                                    "bounds": "0 0 90 36"
                                 }
                             }
                         ]
@@ -1481,11 +1151,39 @@
                             "version": 2,
                             "componentData": {
                                 "version": 1,
-                                "name": "Oversampling",
-                                "type": "os selector",
+                                "name": "opaque plate",
+                                "type": "plate",
                                 "data": {
-                                    "version": 1,
-                                    "handleName": "Data"
+                                    "version": 1
+                                }
+                            },
+                            "handle remapping": {
+                                "version": 1,
+                                "map": []
+                            },
+                            "bounds": {
+                                "version": 1,
+                                "acceptsHWFocus": "No",
+                                "showWhenDataModelInvalid": "Show",
+                                "whenVisible": "Always",
+                                "boundsType": "Absolute",
+                                "bounds": "126 545 206 42"
+                            }
+                        },
+                        {
+                            "version": 2,
+                            "componentData": {
+                                "version": 1,
+                                "name": "Oversampling 1x",
+                                "type": "Button",
+                                "data": {
+                                    "version": 2,
+                                    "onImage": "os-1x-on.png",
+                                    "offImage": "os-1x-off.png",
+                                    "buttonId": 0,
+                                    "numButtonsInGroup": 4,
+                                    "handleName": "Data",
+                                    "gestureBehaviour": "Instant"
                                 }
                             },
                             "handle remapping": {
@@ -1503,7 +1201,109 @@
                                 "showWhenDataModelInvalid": "Show",
                                 "whenVisible": "Always",
                                 "boundsType": "Absolute",
-                                "bounds": "126 545 206 42"
+                                "bounds": "126 545 50 42"
+                            }
+                        },
+                        {
+                            "version": 2,
+                            "componentData": {
+                                "version": 1,
+                                "name": "Oversampling 2x",
+                                "type": "Button",
+                                "data": {
+                                    "version": 2,
+                                    "onImage": "os-2x-on.png",
+                                    "offImage": "os-2x-off.png",
+                                    "buttonId": 1,
+                                    "numButtonsInGroup": 4,
+                                    "handleName": "Data",
+                                    "gestureBehaviour": "Instant"
+                                }
+                            },
+                            "handle remapping": {
+                                "version": 1,
+                                "map": [
+                                    {
+                                        "key": "Data",
+                                        "value": "Parameter 4"
+                                    }
+                                ]
+                            },
+                            "bounds": {
+                                "version": 1,
+                                "acceptsHWFocus": "Yes",
+                                "showWhenDataModelInvalid": "Show",
+                                "whenVisible": "Always",
+                                "boundsType": "Absolute",
+                                "bounds": "178 545 50 42"
+                            }
+                        },
+                        {
+                            "version": 2,
+                            "componentData": {
+                                "version": 1,
+                                "name": "Oversampling 4x",
+                                "type": "Button",
+                                "data": {
+                                    "version": 2,
+                                    "onImage": "os-4x-on.png",
+                                    "offImage": "os-4x-off.png",
+                                    "buttonId": 2,
+                                    "numButtonsInGroup": 4,
+                                    "handleName": "Data",
+                                    "gestureBehaviour": "Instant"
+                                }
+                            },
+                            "handle remapping": {
+                                "version": 1,
+                                "map": [
+                                    {
+                                        "key": "Data",
+                                        "value": "Parameter 4"
+                                    }
+                                ]
+                            },
+                            "bounds": {
+                                "version": 1,
+                                "acceptsHWFocus": "Yes",
+                                "showWhenDataModelInvalid": "Show",
+                                "whenVisible": "Always",
+                                "boundsType": "Absolute",
+                                "bounds": "230 545 50 42"
+                            }
+                        },
+                        {
+                            "version": 2,
+                            "componentData": {
+                                "version": 1,
+                                "name": "Oversampling 8x",
+                                "type": "Button",
+                                "data": {
+                                    "version": 2,
+                                    "onImage": "os-8x-on.png",
+                                    "offImage": "os-8x-off.png",
+                                    "buttonId": 3,
+                                    "numButtonsInGroup": 4,
+                                    "handleName": "Data",
+                                    "gestureBehaviour": "Instant"
+                                }
+                            },
+                            "handle remapping": {
+                                "version": 1,
+                                "map": [
+                                    {
+                                        "key": "Data",
+                                        "value": "Parameter 4"
+                                    }
+                                ]
+                            },
+                            "bounds": {
+                                "version": 1,
+                                "acceptsHWFocus": "Yes",
+                                "showWhenDataModelInvalid": "Show",
+                                "whenVisible": "Always",
+                                "boundsType": "Absolute",
+                                "bounds": "282 545 50 42"
                             }
                         },
                         {
@@ -1609,13 +1409,13 @@
                                             "style": "Regular",
                                             "height": 17.0
                                         },
-                                        "colour": "ffb6ac9d",
+                                        "colour": "ffffffff",
                                         "justification": "horizontallyCentred verticallyCentred",
                                         "case": "Original"
                                     },
                                     "type": "Text",
                                     "handleName": "Data",
-                                    "text": "OUTPUT"
+                                    "text": "LEVEL"
                                 }
                             },
                             "handle remapping": {
@@ -1628,7 +1428,33 @@
                                 "showWhenDataModelInvalid": "Show",
                                 "whenVisible": "Always",
                                 "boundsType": "Absolute",
-                                "bounds": "25 603 90 22"
+                                "bounds": "1059 151 90 25"
+                            }
+                        },
+                        {
+                            "version": 2,
+                            "componentData": {
+                                "version": 1,
+                                "name": "Output track",
+                                "type": "Image",
+                                "data": {
+                                    "version": 2,
+                                    "imageType": "Regular",
+                                    "colour": "0",
+                                    "image": "output-track.png"
+                                }
+                            },
+                            "handle remapping": {
+                                "version": 1,
+                                "map": []
+                            },
+                            "bounds": {
+                                "version": 1,
+                                "acceptsHWFocus": "No",
+                                "showWhenDataModelInvalid": "Show",
+                                "whenVisible": "Always",
+                                "boundsType": "Absolute",
+                                "bounds": "1080 181 48 267"
                             }
                         },
                         {
@@ -1636,9 +1462,15 @@
                             "componentData": {
                                 "version": 1,
                                 "name": "Output",
-                                "type": "output trim",
+                                "type": "Slider",
                                 "data": {
-                                    "version": 1,
+                                    "version": 4,
+                                    "sliderType": "TrackAndThumb",
+                                    "direction": "Vertical",
+                                    "thumbImage": "output-thumb.png",
+                                    "thumbTrackVisible": false,
+                                    "revealedImage": "",
+                                    "revealType": "Normal",
                                     "handleName": "Data"
                                 }
                             },
@@ -1657,7 +1489,36 @@
                                 "showWhenDataModelInvalid": "Show",
                                 "whenVisible": "Always",
                                 "boundsType": "Absolute",
-                                "bounds": "117 603 120 22"
+                                "bounds": "1080 181 48 267"
+                            }
+                        },
+                        {
+                            "version": 2,
+                            "componentData": {
+                                "version": 1,
+                                "name": "Output value",
+                                "type": "output value",
+                                "data": {
+                                    "version": 1,
+                                    "handleName": "Data"
+                                }
+                            },
+                            "handle remapping": {
+                                "version": 1,
+                                "map": [
+                                    {
+                                        "key": "Data",
+                                        "value": "Parameter 0"
+                                    }
+                                ]
+                            },
+                            "bounds": {
+                                "version": 1,
+                                "acceptsHWFocus": "No",
+                                "showWhenDataModelInvalid": "Show",
+                                "whenVisible": "Always",
+                                "boundsType": "Absolute",
+                                "bounds": "1059 454 90 36"
                             }
                         }
                     ]

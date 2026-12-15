@@ -46,6 +46,17 @@ int main(int argc, char** argv) {
             effect->dispatcher(effect, effSetSampleRate, 0, 0, nullptr, float(rate));
             effect->dispatcher(effect, effSetBlockSize, 0, block, nullptr, 0);
             effect->dispatcher(effect, effMainsChanged, 0, 1, nullptr, 0);
+            for (int i = 0; i < 7; ++i)
+                require(effect->dispatcher(effect, effCanBeAutomated, i, 0, nullptr, 0) == 1,
+                        "User control is not advertised as editable/automatable");
+            for (int mode = 0; mode < 4; ++mode) {
+                effect->setParameter(effect, 4, float(mode) / 3);
+                char display[64]{};
+                effect->dispatcher(effect, effGetParamDisplay, 4, 0, display, 0);
+                const std::string expected = std::to_string(1 << mode) + "x";
+                require(display == expected, "Oversampling button value selects the wrong mode");
+            }
+            effect->setParameter(effect, 4, 2.f / 3);
             for (int i = 7; i < 11; ++i)
                 require(effect->dispatcher(effect, effCanBeAutomated, i, 0, nullptr, 0) == 0,
                         "Live meter became automatable");

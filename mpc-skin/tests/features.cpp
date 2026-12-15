@@ -45,8 +45,54 @@ double magnitude(const std::vector<float>& x,double hz,int rate) {
     }
     return std::abs(value);
 }
+void outputTrimTests() {
+    int cases=0;
+    for(int mode:{0,1,2,3}) for(float mix:{0.f,50.f,100.f}) for(float trim:{-24.f,-12.f,-6.f,0.f,6.f}) {
+        FatstackSkin base, adjusted;
+        for(auto* p:{&base,&adjusted}) {
+            p->set(1,55);p->set(2,35);p->set(4,float(mode));p->set(5,1);p->set(6,mix);
+        }
+        adjusted.set(0,trim);
+        base.prepare(48000,128);adjusted.prepare(48000,128);
+        std::array<float,128> left{},right{},a{},ar{},b{},br{};
+        const float* inputs[]={left.data(),right.data()};
+        float* outBase[]={a.data(),ar.data()};float* outAdjusted[]={b.data(),br.data()};
+        const double factor=std::pow(10.0,double(trim)/20);
+        for(int block=0;block<32;++block) {
+            for(int n=0;n<128;++n) {
+                left[size_t(n)]=float(.125*std::sin(2*pi*997*(block*128+n)/48000));
+                right[size_t(n)]=left[size_t(n)]*.5f;
+            }
+            mpc::ProcessContext c;c.inputs=inputs;c.numInputs=c.numOutputs=2;c.numFrames=128;
+            c.outputs=outBase;base.process(c);c.outputs=outAdjusted;adjusted.process(c);
+            for(int n=0;n<128;++n) {
+                require(std::abs(b[size_t(n)]-a[size_t(n)]*factor)<2e-6,"Output trim is not applied after Auto Gain/Mix (left)");
+                require(std::abs(br[size_t(n)]-ar[size_t(n)]*factor)<2e-6,"Output trim is not applied after Auto Gain/Mix (right)");
+            }
+        }
+        ++cases;
+    }
+    FatstackSkin base, adjusted;base.prepare(48000,128);adjusted.prepare(48000,128);
+    std::array<float,128> in{},a{},ar{},b{},br{};
+    const float* inputs[]={in.data(),in.data()};float* outBase[]={a.data(),ar.data()};float* outAdjusted[]={b.data(),br.data()};
+    double previous=1, maximumStep=0,last=1;
+    for(int block=0;block<200;++block) {
+        if(block==10)adjusted.set(0,6);
+        for(int n=0;n<128;++n)in[size_t(n)]=float(.1*std::sin(.13*(block*128+n)));
+        mpc::ProcessContext c;c.inputs=inputs;c.numInputs=c.numOutputs=2;c.numFrames=128;
+        c.outputs=outBase;base.process(c);c.outputs=outAdjusted;adjusted.process(c);
+        for(int n=0;n<128;++n)if(std::abs(a[size_t(n)])>1e-4) {
+            last=double(b[size_t(n)])/a[size_t(n)];
+            maximumStep=std::max(maximumStep,std::abs(last-previous));previous=last;
+            require(last>=.99999&&last<2.00001,"Output fader overshoots on a live change");
+        }
+    }
+    require(maximumStep<.002&&std::abs(last-std::pow(10.0,6.0/20))<1e-5,"Live Output fader does not smoothly settle at +6 dB");
+    std::cout<<"PASS "<<cases<<" stereo Output trim cases (-24..+6 dB), all modes/Mix positions with Auto Gain; smooth live fader changes\n";
+}
 int main() {
  try {
+    outputTrimTests();
     int dryCases=0;
     for(int rate:{44100,48000,96000})for(int block:{32,128,512})for(int mode:{0,1,2,3}) {
         const auto y=render(mode,0,true,70,rate,block,997,false,4097);
@@ -79,6 +125,7 @@ int main() {
     require(state.internalLoadState(bytes.data(),bytes.size()),"Saved state rejected");
     for(int i=0;i<7;++i)require(std::abs(state.getNormalised(i)-saved[static_cast<size_t>(i)])<1e-6,"Persistent control did not restore");
     for(int i=7;i<11;++i)require(!state.param(i).automatable,"Meter must not be automatable");
+    for(int i=0;i<7;++i)require(state.param(i).automatable,"Every user control, including Oversampling, must be editable/automatable");
     require(state.info().latencySamples==32,"Host latency report is wrong");
     std::cout<<"PASS all seven persistent controls restore; meters are non-automatable; latency reported\n";
     Audio buffers;for(auto& c:buffers)c.resize(128);

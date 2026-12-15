@@ -1,3 +1,15 @@
+# FATSTACK 0.2.3 validation
+
+- build-0.2.3.log: native/ARM32/ARM64, validator 0 errors and 0 warnings.
+- host-sim-0.2.3.log: 19 passed, 0 warnings, 0 failures (same four volatile-meter state exclusions).
+- feature-tests-0.2.3.log: ASan/UBSan; 60 Output trim combinations plus a smooth live adjustment, 36 dry-path/rate/block/mode cases, state, aliasing, meters and in-place processing pass.
+- control-host-0.2.3.log: built-plugin load; all seven user controls automatable, four Oversampling selections correct, nine rate/block cases at 30 Hz, four meter signals and silence release pass.
+- skin-tests-0.2.3.log: four direct/focusable/uncovered button targets, correct Output fader/readout binding, no covered OUT meters, 127 clean Mix frames.
+
+The frozen core and audio process() are unchanged from 0.2.2; changes to C++ are version 203 and editable/automatable Oversampling metadata. Actual 0.2.3 MPC touch behavior, display rendering, and hardware CPU remain pending.
+
+## Previous 0.2.2 measurements retained for provenance
+
 # FATSTACK 0.2.2 validation
 
 - fix-build.log: native + ARM32 + ARM64; validator 0 errors, 0 warnings.
