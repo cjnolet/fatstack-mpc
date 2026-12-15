@@ -61,10 +61,74 @@ def compare(ref,candidate,out):
     if not rows: raise ValueError("No reference WAVs found")
     out.parent.mkdir(parents=True,exist_ok=True); out.write_text(json.dumps(rows,indent=2))
     print(f"Compared {len(rows)} renders; report: {out}")
+def compare_plugins(a):
+    # Lazy import keeps the WAV-only commands usable without Pedalboard.
+    from pedalboard import load_plugin
+    import itertools
+    def load(path,name):
+        if str(path).lower().endswith((".dll",".so",".vst")):
+            raise ValueError("Pedalboard requires VST3 or macOS AU, not VST2. Use compare on external WAV renders.")
+        return load_plugin(path,**({"plugin_name":name} if name else {}))
+    specs=[(a.reference_plugin,a.reference_name,a.reference_params,a.reference_scale),
+           (a.candidate_plugin,a.candidate_name,a.candidate_params,a.candidate_scale)]
+    for path,name,params,scale in specs:
+        fx=load(path,name)
+        print(path,[(n,str(p),str(getattr(fx,n))) for n,p in fx.parameters.items()])
+        if not a.list and (len(set(params))!=3 or any(n not in fx.parameters for n in params)):
+            raise ValueError(f"Invalid parameter mapping for {path}; use --list")
+    if a.list: return
+    if not a.confirm_gain_db: raise ValueError("Inspect --list and confirm both gain controls are in dB")
+    if any(not 0<=v<=100 for v in a.fatness+a.color): raise ValueError("Percentages must be 0..100")
+    inputs=sorted(a.inputs.glob("*.wav"))
+    if not inputs: raise ValueError("Generate input WAVs first")
+    for f,c,g in itertools.product(a.fatness,a.color,a.gain):
+        setting=f"F{f:g}_C{c:g}_G{g:g}"
+        dirs=[a.out/"reference"/setting,a.out/"candidate"/setting]
+        for idx,(path,name,params,scale) in enumerate(specs):
+            folder=dirs[idx]; folder.mkdir(parents=True,exist_ok=True)
+            values=[f*scale/100,c*scale/100,g]
+            for probe in inputs:
+                dest=folder/probe.name
+                if dest.exists() and not a.overwrite: raise FileExistsError(dest)
+                fx=load(path,name)
+                mapping=dict(zip(params,values))
+                if idx==1 and a.candidate_output_param:
+                    if a.candidate_output_param in mapping: raise ValueError("Output parameter overlaps input mapping")
+                    mapping[a.candidate_output_param]=0.
+                for key,value in mapping.items():
+                    if key not in fx.parameters: raise ValueError(f"Unknown parameter {key}")
+                    setattr(fx,key,value)
+                    if not np.isclose(float(getattr(fx,key)),value,atol=.11,rtol=0):
+                        raise ValueError(f"Parameter {key} did not accept {value}")
+                x=read(probe).T.astype(np.float32)
+                y=np.asarray(fx.process(x,SR,buffer_size=128,reset=True))
+                if y.shape!=x.shape or not np.isfinite(y).all(): raise ValueError(f"Invalid render: {probe}")
+                tmp=dest.with_suffix(".tmp.wav")
+                wavfile.write(tmp,SR,y.T.astype(np.float32)); tmp.replace(dest)
+            (folder/"manifest.json").write_text(json.dumps(dict(plugin=path,plugin_name=name,parameters=mapping,sample_rate=SR,buffer_size=128),indent=2))
+        compare(*dirs,a.out/"reports"/(setting+".json"))
+
 if __name__=="__main__":
     p=argparse.ArgumentParser(); sub=p.add_subparsers(dest="cmd",required=True)
     g=sub.add_parser("generate"); g.add_argument("out",type=Path)
     c=sub.add_parser("compare"); c.add_argument("reference",type=Path); c.add_argument("candidate",type=Path); c.add_argument("report",type=Path)
+    h=sub.add_parser("plugins",help="Host two VST3/AU effects with Pedalboard")
+    h.add_argument("reference_plugin"); h.add_argument("candidate_plugin")
+    h.add_argument("--reference-name"); h.add_argument("--candidate-name")
+    h.add_argument("--reference-params",nargs=3,default=["fatness","color","gain"])
+    h.add_argument("--candidate-params",nargs=3,default=["fatness","color","gain"])
+    h.add_argument("--reference-scale",type=float,choices=[1,100],default=100)
+    h.add_argument("--candidate-scale",type=float,choices=[1,100],default=100)
+    h.add_argument("--candidate-output-param",default="output")
+    h.add_argument("--fatness",nargs="+",type=float,default=[25,50,75])
+    h.add_argument("--color",nargs="+",type=float,default=[25,50,75])
+    h.add_argument("--gain",nargs="+",type=float,default=[0])
+    h.add_argument("--inputs",type=Path,default=Path("measurements/input"))
+    h.add_argument("--out",type=Path,default=Path("measurements/dual"))
+    h.add_argument("--list",action="store_true")
+    h.add_argument("--confirm-gain-db",action="store_true")
+    h.add_argument("--overwrite",action="store_true")
     a=p.parse_args()
     if a.cmd=="generate": generate(a.out)
-    else: compare(a.reference,a.candidate,a.report)
+    elif a.cmd=="compare": compare(a.reference,a.candidate,a.report)
+    else: compare_plugins(a)
