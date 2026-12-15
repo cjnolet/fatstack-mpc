@@ -59,3 +59,20 @@ The desktop VST3 does not use MPC skin assets. For the native plugin, see [MPC b
 
 ## Control validation
 On MPC verify touch drag, Q-Link and double-tap for Fatness, Color and Gain at minimum/midpoint/maximum; check Mix at 0/50/100, Auto Gain off/on, and Oversampling 1x/2x/4x. Feed silence and independent left/right tones at -60/-30/-12/0 dBFS; verify meter channel identity, peak decay and hold, and output response to gain. Check preset/state restoration and CPU. The SDK Meter widget is less tested; host refresh and actual visual behavior are unverified. Oversampling changes reset filter history and may produce a transient; change while stopped until tested. For reference matching use 4x, Mix 100%, Auto Gain off and Output 0 dB. The Python tuning model represents those defaults only. No hardware test has been performed for these changes.
+
+## Oversampling and alias fingerprint comparison
+
+Use the compiled desktop FATSTACK VST3 and your licensed reference. First discover exact exposed parameter names, values and units:
+```sh
+python tools/compare_oversampling.py "$REF" "$CAND" --list
+```
+Example only: if discovery confirms the oversampling values are strings "1x", "2x", "4x", and fixed controls accept these units, run:
+```sh
+python tools/compare_oversampling.py "$REF" "$CAND" \
+  --oversampling-values '{"1x":"1x","2x":"2x","4x":"4x"}' \
+  --candidate-fixed '{"mix":100,"auto_gain":false,"output":0}' \
+  --rates 44100 --frequencies 10007 --levels -6 --fatness 75 --color 75
+```
+Adjust mappings to actual discovered values; gain must be in dB and mix must be fully wet. Remove the rate/frequency/level/fatness/color overrides for the full grid (216 reference probes and 648 candidate renders with three factors). Optional --reference-params and --candidate-params map Fatness, Color, Gain in that order; --reference-scale and --candidate-scale select percentage units. --reference-fixed supports additional reference controls. Use --out to retain separate reports.
+
+The script measures steady-state coherent FFT amplitudes at integer-Hz fundamentals, harmonics and folded harmonic frequencies through order 20, excluding collisions with in-band harmonics. Alias and harmonic errors are in dB relative to the fundamental with a -140 dBc floor; fundamental error is separately reported. Ranking uses RMS alias-bin error, not minimum alias energy. Inspect harmonic and fundamental errors before choosing a factor. Quiet bins and the noise floor can dominate this metric; inspect individual rows and listen to real material. A matching alias fingerprint does not prove the reference's internal oversampling factor. The existing numerical tuning model remains fixed at its documented 4x configuration; this sweep does not modify DSP defaults or fit coefficients. No 8x candidate mode is implemented. Actual plugin execution and hardware CPU measurements remain unverified.
