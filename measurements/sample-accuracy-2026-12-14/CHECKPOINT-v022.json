@@ -1,0 +1,73 @@
+{
+  "version": "0.2.2",
+  "prior_checkpoint_commit": "b33e6d4bb1b1f5cade9df10d4881d8dc58b4b38e",
+  "source_sha256": {
+    "plugins/Fatstack/src/FastApproxMath.h": "045045860b5fbb610c57577b8781e4450ddf5c80eace18657dce2f45b2df6ed4",
+    "plugins/Fatstack/src/Fatstack.cpp": "795c185d41af9f66c4aabde1c47de4fdd014d6773dc5b0839f92f0e6c8e439ad"
+  },
+  "binaries": {
+    "baseline": {
+      "bundle": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/dist/0.2.1/FATSTACK.vst3",
+      "version": "0.2.1",
+      "binary_sha256": "924c67dfed1691c65cacaa6d2ee5f3840c17947d6e0793fbdcac64270e8fe011",
+      "binary_mtime_ns": 1797313230977314173
+    },
+    "candidate": {
+      "bundle": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/dist/0.2.2/FATSTACK.vst3",
+      "version": "0.2.2",
+      "binary_sha256": "53dc3834055cd7cb87dd77e2ede95fb330c871013f3b3718cdee5da7b5479904",
+      "binary_mtime_ns": 1797314236533021033
+    },
+    "reference": {
+      "bundle": "/Library/Audio/Plug-Ins/VST3/SausageFattener.vst3",
+      "version": "1.4.1",
+      "binary_sha256": "0d71d09dc70f47df0932d73c9d23a4ca288f9b08789ffede5262801e6dadc93f",
+      "binary_mtime_ns": 1669029192000000000
+    }
+  },
+  "static_regression": {
+    "paired_wave_files": 490,
+    "bit_identical_wave_files": 490,
+    "different_files": [],
+    "scope": "All tested static parameters have Gain0dB; new Gain law preserves their rendered output. This does not assert reference equality."
+  },
+  "against_reference": {
+    "numerical_agreement_cases": 0,
+    "sample_identical_cases": 0,
+    "maximum_absolute_sample_error": 0.06325167417526245,
+    "level_abs_error_db": {
+      "mean": 0.007626507433465314,
+      "median": 0.006343063880468236,
+      "minimum": 1.7907039762121713e-06,
+      "maximum": 0.06407460902170747
+    },
+    "level_signed_error_db": {
+      "mean": -0.004320392299685988,
+      "median": -0.005181721066763956,
+      "minimum": -0.06407460902170747,
+      "maximum": 0.056897890130450435
+    },
+    "relative_waveform_error_db": {
+      "mean": -55.11592166290385,
+      "median": -51.85688738659547,
+      "minimum": -77.5015803645688,
+      "maximum": -38.78507622212656
+    },
+    "max_abs_sample_error": {
+      "mean": 0.014162920784511944,
+      "median": 0.011993169784545898,
+      "minimum": 4.1366147343069315e-06,
+      "maximum": 0.06325167417526245
+    }
+  },
+  "reused_independent_suite": {
+    "cases": 108,
+    "exact_equal": 0,
+    "within_1e_minus6": 0,
+    "max_sample_error": 0.2561395764350891,
+    "mean_raw_error_rms": 0.0009789643428700662,
+    "median_relative_raw_error_db": -52.18967803744775,
+    "mean_absolute_level_error_db": 0.00793378881665524
+  },
+  "scope": "Independent files were first evaluated for0.2.1, then inspected for0.2.2 follow-up hypotheses. Gain law fitted/validated only with prior separate Gain probes; this reused suite is no longer pristine holdout evidence. No alignment or gain fitting."
+}

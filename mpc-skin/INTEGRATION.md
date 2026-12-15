@@ -24,3 +24,11 @@ After restart the user reported a completely blank editor. This is a confirmed h
 Version 0.2.4 removes the malformed background component, uses a film-strip Output fader, and adds the requested +10 dB maximum with labelled ticks. It retains the frozen core. The local build, old-state compatibility, host, sanitizer and structural tests pass; hardware validation remains pending. Reconciliation merge: `52d67c9`.
 
 Version 0.2.4 was then installed on Samsung USB, all 26 file sizes verified, and the MPC app restarted with the user's approval. The installed ZIP SHA-256 is `2813431cffa47ca42a526660b61fdf3ddf2c5393332265f418bf3ccae8b90bbf`. User confirmation of rendering and touch behavior is pending.
+
+## Latest reconciliation and hardware confirmation
+
+Root DSP checkpoint `f40021a` (version 0.2.2) is merged into the isolated skin branch after the initial `52d67c9` reconciliation. Its root DSP, desktop, tools and evidence are preserved exactly. Skin repair commit: `006ff5e`.
+
+On December 15 the user confirmed: “The skin is visible and both controls work” for installed 0.2.4, including LEVEL and Oversampling. Its artifact SHA remains `2813431cffa47ca42a526660b61fdf3ddf2c5393332265f418bf3ccae8b90bbf`.
+
+The tuning conversation owns a separate follow-up to synchronize the frozen wrapper core and test wrapper/core parity, including helper headers and licenses. That work does not authorize a device deployment. The skin conversation continues to own UI, hardware feedback and the newly reported factory-preset refresh issue. This merge reconciles history while keeping the currently tested 0.2.4 core intact.

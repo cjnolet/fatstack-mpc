@@ -1,4 +1,6 @@
-# FATSTACK sample-accuracy checkpoint: 0.2.1
+# FATSTACK sample-accuracy checkpoints
+
+Latest source/build checkpoint: **0.2.2**, described in [Gain refinement](GAIN-REFINEMENT.md) and [current metrics](CHECKPOINT-v022.json). It preserves all 490 static 0 dB Gain renders and improves separately measured Gain automation; sample accuracy remains unachieved. The 0.2.1 checkpoint below is preserved for comparison.
 
 This work began December 14 and continued December 15, 2026 (America/New_York). The directory name is preserved. The target is raw-sample agreement with the user's locally installed Sausage Fattener 1.4.1. **That target is not met.**
 

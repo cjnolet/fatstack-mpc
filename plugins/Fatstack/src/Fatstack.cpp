@@ -115,7 +115,7 @@ public:
     static mpc::PluginInfo makeInfo() {
         mpc::PluginInfo info;
         info.name = "FATSTACK"; info.vendor = "Corey Nolet";
-        info.uniqueId = MPC_FOURCC('C', 'n', 'F', 's'); info.version = 201;
+        info.uniqueId = MPC_FOURCC('C', 'n', 'F', 's'); info.version = 202;
         info.isInstrument = false; info.numInputs = 2; info.numOutputs = 2;
         return info;
     }
@@ -195,8 +195,8 @@ public:
             makeupDbState = smoothFloat(makeupDbState, targetMakeupDb, controlDecay);
             colorFrequencyState = smoothFloat(colorFrequencyState, static_cast<float>(targetFrequency), controlDecay);
             colorGainState = smoothFloat(colorGainState, static_cast<float>(targetColorGain), controlDecay);
-            inputGainState += controlSmooth * (targetInputGain - inputGainState);
-            const double inputGain = tables.decibels(inputGainState);
+            inputGainState = smoothFloat(inputGainState, static_cast<float>(targetInputGain), controlDecay);
+            const double inputGain = fatstackMath::decibels(inputGainState);
             // The +1 dB offset is normalized out: linearGain already includes it.
             const double fatnessGain = double(fatstackMath::decibels(makeupDbState))
                 / double(fatstackMath::decibels(1.f));
@@ -258,8 +258,8 @@ private:
     std::array<Coefficients, 2> highpassTarget{};
     Coefficients highpassInitial, colorStart, colorEnd;
     double sampleRate = 44100, smooth = .001, controlSmooth = .002, attack = .005, release = .001, envelope = 0;
-    double inputGainState = 0, outputGain = 1, linearGain = 1.1219815517;
-    float colorFrequencyState = 40, colorGainState = 0, makeupDbState = 1, controlDecay = .99773406982421875f;
+    double outputGain = 1, linearGain = 1.1219815517;
+    float inputGainState = 0, colorFrequencyState = 40, colorGainState = 0, makeupDbState = 1, controlDecay = .99773406982421875f;
     float thresholdState = 1;
     uint64_t frameCount = 0;
     int startupPhase = 0;
