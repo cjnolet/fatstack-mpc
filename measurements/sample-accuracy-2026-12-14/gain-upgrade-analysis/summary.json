@@ -1,0 +1,4040 @@
+{
+  "comparison": "Actual compiled FATSTACK 0.2.1 baseline versus actual compiled FATSTACK 0.2.2 candidate, same reference renders",
+  "baseline_index": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/sample-accuracy-2026-12-14/release-0.2.1/run-index.json",
+  "candidate_index": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/sample-accuracy-2026-12-14/release-0.2.2/run-index.json",
+  "sample_tolerance": 1e-06,
+  "primary_window": "raw complete render",
+  "alignment": false,
+  "gain_normalization": false,
+  "source_sha256": {
+    "plugins/Fatstack/src/FastApproxMath.h": "045045860b5fbb610c57577b8781e4450ddf5c80eace18657dce2f45b2df6ed4",
+    "plugins/Fatstack/src/Fatstack.cpp": "795c185d41af9f66c4aabde1c47de4fdd014d6773dc5b0839f92f0e6c8e439ad"
+  },
+  "binaries": {
+    "baseline": {
+      "bundle": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/dist/0.2.1/FATSTACK.vst3",
+      "version": "0.2.1",
+      "binary_sha256": "924c67dfed1691c65cacaa6d2ee5f3840c17947d6e0793fbdcac64270e8fe011",
+      "binary_mtime_ns": 1797313230977314173
+    },
+    "candidate": {
+      "bundle": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/dist/0.2.2/FATSTACK.vst3",
+      "version": "0.2.2",
+      "binary_sha256": "53dc3834055cd7cb87dd77e2ede95fb330c871013f3b3718cdee5da7b5479904",
+      "binary_mtime_ns": 1797314236533021033
+    },
+    "reference": {
+      "bundle": "/Library/Audio/Plug-Ins/VST3/SausageFattener.vst3",
+      "version": "1.4.1",
+      "binary_sha256": "0d71d09dc70f47df0932d73c9d23a4ca288f9b08789ffede5262801e6dadc93f",
+      "binary_mtime_ns": 1669029192000000000
+    }
+  },
+  "hash_capture_note": "New matrices freeze candidate source/binary hashes at render time and verify the binary at analysis; older index hashes are captured at analysis time",
+  "groups": {
+    "all_non_silence": {
+      "cases": 441,
+      "raw": {
+        "baseline": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.06325167417526245,
+          "level_abs_error_db": {
+            "mean": 0.007626507433465314,
+            "median": 0.006343063880468236,
+            "minimum": 1.7907039762121713e-06,
+            "maximum": 0.06407460902170747
+          },
+          "level_signed_error_db": {
+            "mean": -0.004320392299685988,
+            "median": -0.005181721066763956,
+            "minimum": -0.06407460902170747,
+            "maximum": 0.056897890130450435
+          },
+          "relative_waveform_error_db": {
+            "mean": -55.11592166290385,
+            "median": -51.85688738659547,
+            "minimum": -77.5015803645688,
+            "maximum": -38.78507622212656
+          },
+          "max_abs_sample_error": {
+            "mean": 0.014162920784511944,
+            "median": 0.011993169784545898,
+            "minimum": 4.1366147343069315e-06,
+            "maximum": 0.06325167417526245
+          }
+        },
+        "candidate": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.06325167417526245,
+          "level_abs_error_db": {
+            "mean": 0.007626507433465314,
+            "median": 0.006343063880468236,
+            "minimum": 1.7907039762121713e-06,
+            "maximum": 0.06407460902170747
+          },
+          "level_signed_error_db": {
+            "mean": -0.004320392299685988,
+            "median": -0.005181721066763956,
+            "minimum": -0.06407460902170747,
+            "maximum": 0.056897890130450435
+          },
+          "relative_waveform_error_db": {
+            "mean": -55.11592166290385,
+            "median": -51.85688738659547,
+            "minimum": -77.5015803645688,
+            "maximum": -38.78507622212656
+          },
+          "max_abs_sample_error": {
+            "mean": 0.014162920784511944,
+            "median": 0.011993169784545898,
+            "minimum": 4.1366147343069315e-06,
+            "maximum": 0.06325167417526245
+          }
+        },
+        "mean_absolute_level_error_reduction_percent": 0.0
+      },
+      "after_first_0_5_seconds": {
+        "baseline": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.037176430225372314,
+          "level_abs_error_db": {
+            "mean": 0.006597974241297947,
+            "median": 0.006061756758124481,
+            "minimum": 4.397636750752554e-06,
+            "maximum": 0.06414036504371268
+          },
+          "level_signed_error_db": {
+            "mean": -0.006432761329219741,
+            "median": -0.006061756758124481,
+            "minimum": -0.06414036504371268,
+            "maximum": 0.003186137798394384
+          },
+          "relative_waveform_error_db": {
+            "mean": -58.65296711086057,
+            "median": -53.98022670235579,
+            "minimum": -89.00585954403434,
+            "maximum": -38.780671095126834
+          },
+          "max_abs_sample_error": {
+            "mean": 0.010066502049204718,
+            "median": 0.011831283569335938,
+            "minimum": 4.1366147343069315e-06,
+            "maximum": 0.037176430225372314
+          }
+        },
+        "candidate": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.037176430225372314,
+          "level_abs_error_db": {
+            "mean": 0.006597974241297947,
+            "median": 0.006061756758124481,
+            "minimum": 4.397636750752554e-06,
+            "maximum": 0.06414036504371268
+          },
+          "level_signed_error_db": {
+            "mean": -0.006432761329219741,
+            "median": -0.006061756758124481,
+            "minimum": -0.06414036504371268,
+            "maximum": 0.003186137798394384
+          },
+          "relative_waveform_error_db": {
+            "mean": -58.65296711086057,
+            "median": -53.98022670235579,
+            "minimum": -89.00585954403434,
+            "maximum": -38.780671095126834
+          },
+          "max_abs_sample_error": {
+            "mean": 0.010066502049204718,
+            "median": 0.011831283569335938,
+            "minimum": 4.1366147343069315e-06,
+            "maximum": 0.037176430225372314
+          }
+        },
+        "mean_absolute_level_error_reduction_percent": 0.0
+      }
+    },
+    "grid_44100_128_non_silence": {
+      "cases": 225,
+      "raw": {
+        "baseline": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.06325167417526245,
+          "level_abs_error_db": {
+            "mean": 0.008599742869220724,
+            "median": 0.006178219139447716,
+            "minimum": 1.7907039762121713e-06,
+            "maximum": 0.06407460902170747
+          },
+          "level_signed_error_db": {
+            "mean": -0.0036076294825153057,
+            "median": -0.003959201969930604,
+            "minimum": -0.06407460902170747,
+            "maximum": 0.056897890130450435
+          },
+          "relative_waveform_error_db": {
+            "mean": -53.97216404370556,
+            "median": -52.15751455680241,
+            "minimum": -77.36257129126857,
+            "maximum": -38.78507622212656
+          },
+          "max_abs_sample_error": {
+            "mean": 0.016040860422783427,
+            "median": 0.013041198253631592,
+            "minimum": 9.594857692718506e-05,
+            "maximum": 0.06325167417526245
+          }
+        },
+        "candidate": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.06325167417526245,
+          "level_abs_error_db": {
+            "mean": 0.008599742869220724,
+            "median": 0.006178219139447716,
+            "minimum": 1.7907039762121713e-06,
+            "maximum": 0.06407460902170747
+          },
+          "level_signed_error_db": {
+            "mean": -0.0036076294825153057,
+            "median": -0.003959201969930604,
+            "minimum": -0.06407460902170747,
+            "maximum": 0.056897890130450435
+          },
+          "relative_waveform_error_db": {
+            "mean": -53.97216404370556,
+            "median": -52.15751455680241,
+            "minimum": -77.36257129126857,
+            "maximum": -38.78507622212656
+          },
+          "max_abs_sample_error": {
+            "mean": 0.016040860422783427,
+            "median": 0.013041198253631592,
+            "minimum": 9.594857692718506e-05,
+            "maximum": 0.06325167417526245
+          }
+        },
+        "mean_absolute_level_error_reduction_percent": 0.0
+      },
+      "after_first_0_5_seconds": {
+        "baseline": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.02427011728286743,
+          "level_abs_error_db": {
+            "mean": 0.0071416619616898195,
+            "median": 0.005244722268127777,
+            "minimum": 5.949130830185112e-06,
+            "maximum": 0.06414036504371268
+          },
+          "level_signed_error_db": {
+            "mean": -0.007046797830219769,
+            "median": -0.005244722268127777,
+            "minimum": -0.06414036504371268,
+            "maximum": 0.00044552537132247494
+          },
+          "relative_waveform_error_db": {
+            "mean": -59.34535431869867,
+            "median": -55.043010370338266,
+            "minimum": -89.00585954389584,
+            "maximum": -38.780671095126834
+          },
+          "max_abs_sample_error": {
+            "mean": 0.009514915135999521,
+            "median": 0.006329894065856934,
+            "minimum": 7.375143468379974e-06,
+            "maximum": 0.02427011728286743
+          }
+        },
+        "candidate": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.02427011728286743,
+          "level_abs_error_db": {
+            "mean": 0.0071416619616898195,
+            "median": 0.005244722268127777,
+            "minimum": 5.949130830185112e-06,
+            "maximum": 0.06414036504371268
+          },
+          "level_signed_error_db": {
+            "mean": -0.007046797830219769,
+            "median": -0.005244722268127777,
+            "minimum": -0.06414036504371268,
+            "maximum": 0.00044552537132247494
+          },
+          "relative_waveform_error_db": {
+            "mean": -59.34535431869867,
+            "median": -55.043010370338266,
+            "minimum": -89.00585954389584,
+            "maximum": -38.780671095126834
+          },
+          "max_abs_sample_error": {
+            "mean": 0.009514915135999521,
+            "median": 0.006329894065856934,
+            "minimum": 7.375143468379974e-06,
+            "maximum": 0.02427011728286743
+          }
+        },
+        "mean_absolute_level_error_reduction_percent": 0.0
+      }
+    },
+    "synthetic_music_non_silence": {
+      "cases": 98,
+      "raw": {
+        "baseline": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.04679524898529053,
+          "level_abs_error_db": {
+            "mean": 0.007512887402201533,
+            "median": 0.009654496053755901,
+            "minimum": 1.7907039762121713e-06,
+            "maximum": 0.01785209810490862
+          },
+          "level_signed_error_db": {
+            "mean": -0.0074433938526330835,
+            "median": -0.009654496053755901,
+            "minimum": -0.01785209810490862,
+            "maximum": 0.0005733610598426253
+          },
+          "relative_waveform_error_db": {
+            "mean": -55.814263821790576,
+            "median": -49.137901014859764,
+            "minimum": -76.1567004704913,
+            "maximum": -45.6614116486784
+          },
+          "max_abs_sample_error": {
+            "mean": 0.014303386850491623,
+            "median": 0.012293100357055664,
+            "minimum": 9.594857692718506e-05,
+            "maximum": 0.04679524898529053
+          }
+        },
+        "candidate": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.04679524898529053,
+          "level_abs_error_db": {
+            "mean": 0.007512887402201533,
+            "median": 0.009654496053755901,
+            "minimum": 1.7907039762121713e-06,
+            "maximum": 0.01785209810490862
+          },
+          "level_signed_error_db": {
+            "mean": -0.0074433938526330835,
+            "median": -0.009654496053755901,
+            "minimum": -0.01785209810490862,
+            "maximum": 0.0005733610598426253
+          },
+          "relative_waveform_error_db": {
+            "mean": -55.814263821790576,
+            "median": -49.137901014859764,
+            "minimum": -76.1567004704913,
+            "maximum": -45.6614116486784
+          },
+          "max_abs_sample_error": {
+            "mean": 0.014303386850491623,
+            "median": 0.012293100357055664,
+            "minimum": 9.594857692718506e-05,
+            "maximum": 0.04679524898529053
+          }
+        },
+        "mean_absolute_level_error_reduction_percent": 0.0
+      },
+      "after_first_0_5_seconds": {
+        "baseline": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.024416625499725342,
+          "level_abs_error_db": {
+            "mean": 0.007554246582771126,
+            "median": 0.009772416195586997,
+            "minimum": 5.949130830185112e-06,
+            "maximum": 0.017928984574127504
+          },
+          "level_signed_error_db": {
+            "mean": -0.007525677993518721,
+            "median": -0.009772416195586997,
+            "minimum": -0.017928984574127504,
+            "maximum": 0.000430443240045264
+          },
+          "relative_waveform_error_db": {
+            "mean": -57.372386040745916,
+            "median": -49.29150875661833,
+            "minimum": -76.53088117063213,
+            "maximum": -45.621980639100514
+          },
+          "max_abs_sample_error": {
+            "mean": 0.011158695969521543,
+            "median": 0.011964559555053711,
+            "minimum": 7.91698694229126e-05,
+            "maximum": 0.024416625499725342
+          }
+        },
+        "candidate": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.024416625499725342,
+          "level_abs_error_db": {
+            "mean": 0.007554246582771126,
+            "median": 0.009772416195586997,
+            "minimum": 5.949130830185112e-06,
+            "maximum": 0.017928984574127504
+          },
+          "level_signed_error_db": {
+            "mean": -0.007525677993518721,
+            "median": -0.009772416195586997,
+            "minimum": -0.017928984574127504,
+            "maximum": 0.000430443240045264
+          },
+          "relative_waveform_error_db": {
+            "mean": -57.372386040745916,
+            "median": -49.29150875661833,
+            "minimum": -76.53088117063213,
+            "maximum": -45.621980639100514
+          },
+          "max_abs_sample_error": {
+            "mean": 0.011158695969521543,
+            "median": 0.011964559555053711,
+            "minimum": 7.91698694229126e-05,
+            "maximum": 0.024416625499725342
+          }
+        },
+        "mean_absolute_level_error_reduction_percent": 0.0
+      }
+    },
+    "named_silence": {
+      "cases": 49,
+      "raw": {
+        "baseline": {
+          "numerical_agreement_cases": 49,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 1.000000045813705e-18,
+          "level_abs_error_db": {
+            "mean": 0.0,
+            "median": 0.0,
+            "minimum": 0.0,
+            "maximum": 0.0
+          },
+          "level_signed_error_db": {
+            "mean": 0.0,
+            "median": 0.0,
+            "minimum": 0.0,
+            "maximum": 0.0
+          },
+          "relative_waveform_error_db": {
+            "mean": -119.9999996020672,
+            "median": -119.99999960206722,
+            "minimum": -119.99999960206722,
+            "maximum": -119.99999960206722
+          },
+          "max_abs_sample_error": {
+            "mean": 1.000000045813705e-18,
+            "median": 1.000000045813705e-18,
+            "minimum": 1.000000045813705e-18,
+            "maximum": 1.000000045813705e-18
+          }
+        },
+        "candidate": {
+          "numerical_agreement_cases": 49,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 1.000000045813705e-18,
+          "level_abs_error_db": {
+            "mean": 0.0,
+            "median": 0.0,
+            "minimum": 0.0,
+            "maximum": 0.0
+          },
+          "level_signed_error_db": {
+            "mean": 0.0,
+            "median": 0.0,
+            "minimum": 0.0,
+            "maximum": 0.0
+          },
+          "relative_waveform_error_db": {
+            "mean": -119.9999996020672,
+            "median": -119.99999960206722,
+            "minimum": -119.99999960206722,
+            "maximum": -119.99999960206722
+          },
+          "max_abs_sample_error": {
+            "mean": 1.000000045813705e-18,
+            "median": 1.000000045813705e-18,
+            "minimum": 1.000000045813705e-18,
+            "maximum": 1.000000045813705e-18
+          }
+        },
+        "mean_absolute_level_error_reduction_percent": null
+      },
+      "after_first_0_5_seconds": {
+        "baseline": {
+          "numerical_agreement_cases": 49,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 1.000000045813705e-18,
+          "level_abs_error_db": {
+            "mean": 0.0,
+            "median": 0.0,
+            "minimum": 0.0,
+            "maximum": 0.0
+          },
+          "level_signed_error_db": {
+            "mean": 0.0,
+            "median": 0.0,
+            "minimum": 0.0,
+            "maximum": 0.0
+          },
+          "relative_waveform_error_db": {
+            "mean": -119.9999996020672,
+            "median": -119.99999960206722,
+            "minimum": -119.99999960206722,
+            "maximum": -119.99999960206722
+          },
+          "max_abs_sample_error": {
+            "mean": 1.000000045813705e-18,
+            "median": 1.000000045813705e-18,
+            "minimum": 1.000000045813705e-18,
+            "maximum": 1.000000045813705e-18
+          }
+        },
+        "candidate": {
+          "numerical_agreement_cases": 49,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 1.000000045813705e-18,
+          "level_abs_error_db": {
+            "mean": 0.0,
+            "median": 0.0,
+            "minimum": 0.0,
+            "maximum": 0.0
+          },
+          "level_signed_error_db": {
+            "mean": 0.0,
+            "median": 0.0,
+            "minimum": 0.0,
+            "maximum": 0.0
+          },
+          "relative_waveform_error_db": {
+            "mean": -119.9999996020672,
+            "median": -119.99999960206722,
+            "minimum": -119.99999960206722,
+            "maximum": -119.99999960206722
+          },
+          "max_abs_sample_error": {
+            "mean": 1.000000045813705e-18,
+            "median": 1.000000045813705e-18,
+            "minimum": 1.000000045813705e-18,
+            "maximum": 1.000000045813705e-18
+          }
+        },
+        "mean_absolute_level_error_reduction_percent": null
+      }
+    }
+  },
+  "by_rate": {
+    "44100": {
+      "cases": 279,
+      "raw": {
+        "baseline": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.06325167417526245,
+          "level_abs_error_db": {
+            "mean": 0.00857420476842691,
+            "median": 0.006343063880468236,
+            "minimum": 1.7907039762121713e-06,
+            "maximum": 0.06407460902170747
+          },
+          "level_signed_error_db": {
+            "mean": -0.0035032616908431437,
+            "median": -0.004003745924554991,
+            "minimum": -0.06407460902170747,
+            "maximum": 0.056897890130450435
+          },
+          "relative_waveform_error_db": {
+            "mean": -53.90828385305236,
+            "median": -51.85688738659547,
+            "minimum": -77.36257129126857,
+            "maximum": -38.78507622212656
+          },
+          "max_abs_sample_error": {
+            "mean": 0.016126262251034005,
+            "median": 0.012474119663238525,
+            "minimum": 9.594857692718506e-05,
+            "maximum": 0.06325167417526245
+          }
+        },
+        "candidate": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.06325167417526245,
+          "level_abs_error_db": {
+            "mean": 0.00857420476842691,
+            "median": 0.006343063880468236,
+            "minimum": 1.7907039762121713e-06,
+            "maximum": 0.06407460902170747
+          },
+          "level_signed_error_db": {
+            "mean": -0.0035032616908431437,
+            "median": -0.004003745924554991,
+            "minimum": -0.06407460902170747,
+            "maximum": 0.056897890130450435
+          },
+          "relative_waveform_error_db": {
+            "mean": -53.90828385305236,
+            "median": -51.85688738659547,
+            "minimum": -77.36257129126857,
+            "maximum": -38.78507622212656
+          },
+          "max_abs_sample_error": {
+            "mean": 0.016126262251034005,
+            "median": 0.012474119663238525,
+            "minimum": 9.594857692718506e-05,
+            "maximum": 0.06325167417526245
+          }
+        },
+        "mean_absolute_level_error_reduction_percent": 0.0
+      },
+      "after_first_0_5_seconds": {
+        "baseline": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.02427011728286743,
+          "level_abs_error_db": {
+            "mean": 0.006903539139996501,
+            "median": 0.005287802408275866,
+            "minimum": 5.949130830185112e-06,
+            "maximum": 0.06414036504371268
+          },
+          "level_signed_error_db": {
+            "mean": -0.006805748103985339,
+            "median": -0.005287802408275866,
+            "minimum": -0.06414036504371268,
+            "maximum": 0.00044552537132247494
+          },
+          "relative_waveform_error_db": {
+            "mean": -59.54956227523459,
+            "median": -54.958477130017236,
+            "minimum": -89.00585954403434,
+            "maximum": -38.780671095126834
+          },
+          "max_abs_sample_error": {
+            "mean": 0.00965590308684068,
+            "median": 0.006533622741699219,
+            "minimum": 7.375143468379974e-06,
+            "maximum": 0.02427011728286743
+          }
+        },
+        "candidate": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.02427011728286743,
+          "level_abs_error_db": {
+            "mean": 0.006903539139996501,
+            "median": 0.005287802408275866,
+            "minimum": 5.949130830185112e-06,
+            "maximum": 0.06414036504371268
+          },
+          "level_signed_error_db": {
+            "mean": -0.006805748103985339,
+            "median": -0.005287802408275866,
+            "minimum": -0.06414036504371268,
+            "maximum": 0.00044552537132247494
+          },
+          "relative_waveform_error_db": {
+            "mean": -59.54956227523459,
+            "median": -54.958477130017236,
+            "minimum": -89.00585954403434,
+            "maximum": -38.780671095126834
+          },
+          "max_abs_sample_error": {
+            "mean": 0.00965590308684068,
+            "median": 0.006533622741699219,
+            "minimum": 7.375143468379974e-06,
+            "maximum": 0.02427011728286743
+          }
+        },
+        "mean_absolute_level_error_reduction_percent": 0.0
+      }
+    },
+    "48000": {
+      "cases": 81,
+      "raw": {
+        "baseline": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.025089502334594727,
+          "level_abs_error_db": {
+            "mean": 0.0058459133253481255,
+            "median": 0.005799391214534211,
+            "minimum": 7.627934088816346e-06,
+            "maximum": 0.014575742923043755
+          },
+          "level_signed_error_db": {
+            "mean": -0.005346743806165917,
+            "median": -0.005799391214534211,
+            "minimum": -0.014575742923043755,
+            "maximum": 0.0031605347242091852
+          },
+          "relative_waveform_error_db": {
+            "mean": -58.68384641708175,
+            "median": -52.657969758508344,
+            "minimum": -77.04206115855419,
+            "maximum": -46.525797511270824
+          },
+          "max_abs_sample_error": {
+            "mean": 0.010309060860890895,
+            "median": 0.011941671371459961,
+            "minimum": 6.416812539100647e-06,
+            "maximum": 0.025089502334594727
+          }
+        },
+        "candidate": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.025089502334594727,
+          "level_abs_error_db": {
+            "mean": 0.0058459133253481255,
+            "median": 0.005799391214534211,
+            "minimum": 7.627934088816346e-06,
+            "maximum": 0.014575742923043755
+          },
+          "level_signed_error_db": {
+            "mean": -0.005346743806165917,
+            "median": -0.005799391214534211,
+            "minimum": -0.014575742923043755,
+            "maximum": 0.0031605347242091852
+          },
+          "relative_waveform_error_db": {
+            "mean": -58.68384641708175,
+            "median": -52.657969758508344,
+            "minimum": -77.04206115855419,
+            "maximum": -46.525797511270824
+          },
+          "max_abs_sample_error": {
+            "mean": 0.010309060860890895,
+            "median": 0.011941671371459961,
+            "minimum": 6.416812539100647e-06,
+            "maximum": 0.025089502334594727
+          }
+        },
+        "mean_absolute_level_error_reduction_percent": 0.0
+      },
+      "after_first_0_5_seconds": {
+        "baseline": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.025089502334594727,
+          "level_abs_error_db": {
+            "mean": 0.005896460328794323,
+            "median": 0.006209235648126921,
+            "minimum": 9.265444852246674e-06,
+            "maximum": 0.01461178835225807
+          },
+          "level_signed_error_db": {
+            "mean": -0.005371789742448105,
+            "median": -0.006209235648126921,
+            "minimum": -0.01461178835225807,
+            "maximum": 0.003186137798394384
+          },
+          "relative_waveform_error_db": {
+            "mean": -58.60399318785035,
+            "median": -52.36741882541233,
+            "minimum": -76.96656566238724,
+            "maximum": -46.511553802297286
+          },
+          "max_abs_sample_error": {
+            "mean": 0.01030495586692942,
+            "median": 0.011941671371459961,
+            "minimum": 6.416812539100647e-06,
+            "maximum": 0.025089502334594727
+          }
+        },
+        "candidate": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.025089502334594727,
+          "level_abs_error_db": {
+            "mean": 0.005896460328794323,
+            "median": 0.006209235648126921,
+            "minimum": 9.265444852246674e-06,
+            "maximum": 0.01461178835225807
+          },
+          "level_signed_error_db": {
+            "mean": -0.005371789742448105,
+            "median": -0.006209235648126921,
+            "minimum": -0.01461178835225807,
+            "maximum": 0.003186137798394384
+          },
+          "relative_waveform_error_db": {
+            "mean": -58.60399318785035,
+            "median": -52.36741882541233,
+            "minimum": -76.96656566238724,
+            "maximum": -46.511553802297286
+          },
+          "max_abs_sample_error": {
+            "mean": 0.01030495586692942,
+            "median": 0.011941671371459961,
+            "minimum": 6.416812539100647e-06,
+            "maximum": 0.025089502334594727
+          }
+        },
+        "mean_absolute_level_error_reduction_percent": 0.0
+      }
+    },
+    "96000": {
+      "cases": 81,
+      "raw": {
+        "baseline": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.037176430225372314,
+          "level_abs_error_db": {
+            "mean": 0.006142810721159227,
+            "median": 0.006599208185742,
+            "minimum": 4.4031208155104196e-06,
+            "maximum": 0.01452433515369167
+          },
+          "level_signed_error_db": {
+            "mean": -0.006108601779220301,
+            "median": -0.006599208185742,
+            "minimum": -0.01452433515369167,
+            "maximum": 0.00045388858161032886
+          },
+          "relative_waveform_error_db": {
+            "mean": -55.70763825376996,
+            "median": -49.54864494945272,
+            "minimum": -77.5015803645688,
+            "maximum": -46.50033981419887
+          },
+          "max_abs_sample_error": {
+            "mean": 0.011254160101223668,
+            "median": 0.012289166450500488,
+            "minimum": 4.1366147343069315e-06,
+            "maximum": 0.037176430225372314
+          }
+        },
+        "candidate": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.037176430225372314,
+          "level_abs_error_db": {
+            "mean": 0.006142810721159227,
+            "median": 0.006599208185742,
+            "minimum": 4.4031208155104196e-06,
+            "maximum": 0.01452433515369167
+          },
+          "level_signed_error_db": {
+            "mean": -0.006108601779220301,
+            "median": -0.006599208185742,
+            "minimum": -0.01452433515369167,
+            "maximum": 0.00045388858161032886
+          },
+          "relative_waveform_error_db": {
+            "mean": -55.70763825376996,
+            "median": -49.54864494945272,
+            "minimum": -77.5015803645688,
+            "maximum": -46.50033981419887
+          },
+          "max_abs_sample_error": {
+            "mean": 0.011254160101223668,
+            "median": 0.012289166450500488,
+            "minimum": 4.1366147343069315e-06,
+            "maximum": 0.037176430225372314
+          }
+        },
+        "mean_absolute_level_error_reduction_percent": 0.0
+      },
+      "after_first_0_5_seconds": {
+        "baseline": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.037176430225372314,
+          "level_abs_error_db": {
+            "mean": 0.006246986836062108,
+            "median": 0.007217075138018281,
+            "minimum": 4.397636750752554e-06,
+            "maximum": 0.014551589194901293
+          },
+          "level_signed_error_db": {
+            "mean": -0.006209000691798766,
+            "median": -0.007217075138018281,
+            "minimum": -0.014551589194901293,
+            "maximum": 0.0005042904709995355
+          },
+          "relative_waveform_error_db": {
+            "mean": -55.613668801027025,
+            "median": -49.59538624930532,
+            "minimum": -77.44943206064752,
+            "maximum": -46.0543043998107
+          },
+          "max_abs_sample_error": {
+            "mean": 0.011242333546289484,
+            "median": 0.012220382690429688,
+            "minimum": 4.1366147343069315e-06,
+            "maximum": 0.037176430225372314
+          }
+        },
+        "candidate": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.037176430225372314,
+          "level_abs_error_db": {
+            "mean": 0.006246986836062108,
+            "median": 0.007217075138018281,
+            "minimum": 4.397636750752554e-06,
+            "maximum": 0.014551589194901293
+          },
+          "level_signed_error_db": {
+            "mean": -0.006209000691798766,
+            "median": -0.007217075138018281,
+            "minimum": -0.014551589194901293,
+            "maximum": 0.0005042904709995355
+          },
+          "relative_waveform_error_db": {
+            "mean": -55.613668801027025,
+            "median": -49.59538624930532,
+            "minimum": -77.44943206064752,
+            "maximum": -46.0543043998107
+          },
+          "max_abs_sample_error": {
+            "mean": 0.011242333546289484,
+            "median": 0.012220382690429688,
+            "minimum": 4.1366147343069315e-06,
+            "maximum": 0.037176430225372314
+          }
+        },
+        "mean_absolute_level_error_reduction_percent": 0.0
+      }
+    }
+  },
+  "by_setting": {
+    "F0_C0_G0": {
+      "cases": 81,
+      "raw": {
+        "baseline": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.007741093635559082,
+          "level_abs_error_db": {
+            "mean": 0.002785644970148232,
+            "median": 9.105539540499308e-05,
+            "minimum": 4.4031208155104196e-06,
+            "maximum": 0.04962779423783559
+          },
+          "level_signed_error_db": {
+            "mean": 0.002263296458747751,
+            "median": -1.4214015486402332e-05,
+            "minimum": -0.003790125717156201,
+            "maximum": 0.04962779423783559
+          },
+          "relative_waveform_error_db": {
+            "mean": -66.6133991095078,
+            "median": -66.08738791135818,
+            "minimum": -77.5015803645688,
+            "maximum": -42.56651591370616
+          },
+          "max_abs_sample_error": {
+            "mean": 0.001162575483451494,
+            "median": 0.00031813583336770535,
+            "minimum": 4.1366147343069315e-06,
+            "maximum": 0.007741093635559082
+          }
+        },
+        "candidate": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.007741093635559082,
+          "level_abs_error_db": {
+            "mean": 0.002785644970148232,
+            "median": 9.105539540499308e-05,
+            "minimum": 4.4031208155104196e-06,
+            "maximum": 0.04962779423783559
+          },
+          "level_signed_error_db": {
+            "mean": 0.002263296458747751,
+            "median": -1.4214015486402332e-05,
+            "minimum": -0.003790125717156201,
+            "maximum": 0.04962779423783559
+          },
+          "relative_waveform_error_db": {
+            "mean": -66.6133991095078,
+            "median": -66.08738791135818,
+            "minimum": -77.5015803645688,
+            "maximum": -42.56651591370616
+          },
+          "max_abs_sample_error": {
+            "mean": 0.001162575483451494,
+            "median": 0.00031813583336770535,
+            "minimum": 4.1366147343069315e-06,
+            "maximum": 0.007741093635559082
+          }
+        },
+        "mean_absolute_level_error_reduction_percent": 0.0
+      },
+      "after_first_0_5_seconds": {
+        "baseline": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.0016765296459197998,
+          "level_abs_error_db": {
+            "mean": 0.0004598629258292735,
+            "median": 8.997974316393709e-05,
+            "minimum": 4.397636750752554e-06,
+            "maximum": 0.003825641356854703
+          },
+          "level_signed_error_db": {
+            "mean": -0.00013309209533416165,
+            "median": -1.674357845260488e-05,
+            "minimum": -0.003825641356854703,
+            "maximum": 0.003186137798394384
+          },
+          "relative_waveform_error_db": {
+            "mean": -70.8666399018615,
+            "median": -73.07238146754257,
+            "minimum": -89.00585954403434,
+            "maximum": -53.98022670235579
+          },
+          "max_abs_sample_error": {
+            "mean": 0.00030694801373303763,
+            "median": 0.00018064677715301514,
+            "minimum": 4.1366147343069315e-06,
+            "maximum": 0.0016765296459197998
+          }
+        },
+        "candidate": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.0016765296459197998,
+          "level_abs_error_db": {
+            "mean": 0.0004598629258292735,
+            "median": 8.997974316393709e-05,
+            "minimum": 4.397636750752554e-06,
+            "maximum": 0.003825641356854703
+          },
+          "level_signed_error_db": {
+            "mean": -0.00013309209533416165,
+            "median": -1.674357845260488e-05,
+            "minimum": -0.003825641356854703,
+            "maximum": 0.003186137798394384
+          },
+          "relative_waveform_error_db": {
+            "mean": -70.8666399018615,
+            "median": -73.07238146754257,
+            "minimum": -89.00585954403434,
+            "maximum": -53.98022670235579
+          },
+          "max_abs_sample_error": {
+            "mean": 0.00030694801373303763,
+            "median": 0.00018064677715301514,
+            "minimum": 4.1366147343069315e-06,
+            "maximum": 0.0016765296459197998
+          }
+        },
+        "mean_absolute_level_error_reduction_percent": 0.0
+      }
+    },
+    "F0_C100_G0": {
+      "cases": 9,
+      "raw": {
+        "baseline": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.023589015007019043,
+          "level_abs_error_db": {
+            "mean": 0.014243470861198778,
+            "median": 0.0009542561111963721,
+            "minimum": 5.487940654091972e-05,
+            "maximum": 0.06407460902170747
+          },
+          "level_signed_error_db": {
+            "mean": -0.004286063067225577,
+            "median": 8.118233950682452e-05,
+            "minimum": -0.06407460902170747,
+            "maximum": 0.04267785613404129
+          },
+          "relative_waveform_error_db": {
+            "mean": -54.49611036730554,
+            "median": -56.06420085628672,
+            "minimum": -75.22130285732797,
+            "maximum": -38.78507622212656
+          },
+          "max_abs_sample_error": {
+            "mean": 0.016203196512328252,
+            "median": 0.02099984884262085,
+            "minimum": 9.708106517791748e-05,
+            "maximum": 0.023589015007019043
+          }
+        },
+        "candidate": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.023589015007019043,
+          "level_abs_error_db": {
+            "mean": 0.014243470861198778,
+            "median": 0.0009542561111963721,
+            "minimum": 5.487940654091972e-05,
+            "maximum": 0.06407460902170747
+          },
+          "level_signed_error_db": {
+            "mean": -0.004286063067225577,
+            "median": 8.118233950682452e-05,
+            "minimum": -0.06407460902170747,
+            "maximum": 0.04267785613404129
+          },
+          "relative_waveform_error_db": {
+            "mean": -54.49611036730554,
+            "median": -56.06420085628672,
+            "minimum": -75.22130285732797,
+            "maximum": -38.78507622212656
+          },
+          "max_abs_sample_error": {
+            "mean": 0.016203196512328252,
+            "median": 0.02099984884262085,
+            "minimum": 9.708106517791748e-05,
+            "maximum": 0.023589015007019043
+          }
+        },
+        "mean_absolute_level_error_reduction_percent": 0.0
+      },
+      "after_first_0_5_seconds": {
+        "baseline": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.023589015007019043,
+          "level_abs_error_db": {
+            "mean": 0.009455558558605285,
+            "median": 0.00025252896500305155,
+            "minimum": 9.922174584531263e-05,
+            "maximum": 0.06414036504371268
+          },
+          "level_signed_error_db": {
+            "mean": -0.009188614368792258,
+            "median": 0.00013949869926221936,
+            "minimum": -0.06414036504371268,
+            "maximum": 0.00029428515769147623
+          },
+          "relative_waveform_error_db": {
+            "mean": -66.79159765779019,
+            "median": -70.95616645917323,
+            "minimum": -88.29594827164279,
+            "maximum": -38.780671095126834
+          },
+          "max_abs_sample_error": {
+            "mean": 0.01140248796178235,
+            "median": 0.015311717987060547,
+            "minimum": 7.884576916694641e-06,
+            "maximum": 0.023589015007019043
+          }
+        },
+        "candidate": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.023589015007019043,
+          "level_abs_error_db": {
+            "mean": 0.009455558558605285,
+            "median": 0.00025252896500305155,
+            "minimum": 9.922174584531263e-05,
+            "maximum": 0.06414036504371268
+          },
+          "level_signed_error_db": {
+            "mean": -0.009188614368792258,
+            "median": 0.00013949869926221936,
+            "minimum": -0.06414036504371268,
+            "maximum": 0.00029428515769147623
+          },
+          "relative_waveform_error_db": {
+            "mean": -66.79159765779019,
+            "median": -70.95616645917323,
+            "minimum": -88.29594827164279,
+            "maximum": -38.780671095126834
+          },
+          "max_abs_sample_error": {
+            "mean": 0.01140248796178235,
+            "median": 0.015311717987060547,
+            "minimum": 7.884576916694641e-06,
+            "maximum": 0.023589015007019043
+          }
+        },
+        "mean_absolute_level_error_reduction_percent": 0.0
+      }
+    },
+    "F0_C25_G0": {
+      "cases": 9,
+      "raw": {
+        "baseline": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.00889819860458374,
+          "level_abs_error_db": {
+            "mean": 0.01000866974881514,
+            "median": 0.004265599690402411,
+            "minimum": 0.00031432588173174736,
+            "maximum": 0.056897890130450435
+          },
+          "level_signed_error_db": {
+            "mean": 0.005058745506971916,
+            "median": 0.0005733610598426253,
+            "minimum": -0.011449240300455799,
+            "maximum": 0.056897890130450435
+          },
+          "relative_waveform_error_db": {
+            "mean": -55.69532146723271,
+            "median": -52.686612421511825,
+            "minimum": -68.58945261057076,
+            "maximum": -41.8802828257071
+          },
+          "max_abs_sample_error": {
+            "mean": 0.004862416949537065,
+            "median": 0.00546032190322876,
+            "minimum": 0.0007134974002838135,
+            "maximum": 0.00889819860458374
+          }
+        },
+        "candidate": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.00889819860458374,
+          "level_abs_error_db": {
+            "mean": 0.01000866974881514,
+            "median": 0.004265599690402411,
+            "minimum": 0.00031432588173174736,
+            "maximum": 0.056897890130450435
+          },
+          "level_signed_error_db": {
+            "mean": 0.005058745506971916,
+            "median": 0.0005733610598426253,
+            "minimum": -0.011449240300455799,
+            "maximum": 0.056897890130450435
+          },
+          "relative_waveform_error_db": {
+            "mean": -55.69532146723271,
+            "median": -52.686612421511825,
+            "minimum": -68.58945261057076,
+            "maximum": -41.8802828257071
+          },
+          "max_abs_sample_error": {
+            "mean": 0.004862416949537065,
+            "median": 0.00546032190322876,
+            "minimum": 0.0007134974002838135,
+            "maximum": 0.00889819860458374
+          }
+        },
+        "mean_absolute_level_error_reduction_percent": 0.0
+      },
+      "after_first_0_5_seconds": {
+        "baseline": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.006161689758300781,
+          "level_abs_error_db": {
+            "mean": 0.007939441394693405,
+            "median": 0.00043913910252513233,
+            "minimum": 9.412964836563731e-05,
+            "maximum": 0.046291868093696564
+          },
+          "level_signed_error_db": {
+            "mean": -0.007602330842406444,
+            "median": 9.412964836563731e-05,
+            "minimum": -0.046291868093696564,
+            "maximum": 0.00043913910252513233
+          },
+          "relative_waveform_error_db": {
+            "mean": -65.15224193953748,
+            "median": -70.38975187466194,
+            "minimum": -74.48387961292374,
+            "maximum": -45.18870832813525
+          },
+          "max_abs_sample_error": {
+            "mean": 0.002567008137702942,
+            "median": 0.0003598928451538086,
+            "minimum": 8.717179298400879e-06,
+            "maximum": 0.006161689758300781
+          }
+        },
+        "candidate": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.006161689758300781,
+          "level_abs_error_db": {
+            "mean": 0.007939441394693405,
+            "median": 0.00043913910252513233,
+            "minimum": 9.412964836563731e-05,
+            "maximum": 0.046291868093696564
+          },
+          "level_signed_error_db": {
+            "mean": -0.007602330842406444,
+            "median": 9.412964836563731e-05,
+            "minimum": -0.046291868093696564,
+            "maximum": 0.00043913910252513233
+          },
+          "relative_waveform_error_db": {
+            "mean": -65.15224193953748,
+            "median": -70.38975187466194,
+            "minimum": -74.48387961292374,
+            "maximum": -45.18870832813525
+          },
+          "max_abs_sample_error": {
+            "mean": 0.002567008137702942,
+            "median": 0.0003598928451538086,
+            "minimum": 8.717179298400879e-06,
+            "maximum": 0.006161689758300781
+          }
+        },
+        "mean_absolute_level_error_reduction_percent": 0.0
+      }
+    },
+    "F0_C50_G0": {
+      "cases": 9,
+      "raw": {
+        "baseline": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.011831283569335938,
+          "level_abs_error_db": {
+            "mean": 0.009821268826979571,
+            "median": 0.001225250968985847,
+            "minimum": 0.00011790878991391196,
+            "maximum": 0.046714287734651805
+          },
+          "level_signed_error_db": {
+            "mean": 0.0017808701536036074,
+            "median": 0.00033162214715076743,
+            "minimum": -0.02475864864370081,
+            "maximum": 0.046714287734651805
+          },
+          "relative_waveform_error_db": {
+            "mean": -56.82534121673086,
+            "median": -52.9835672205106,
+            "minimum": -76.1567004704913,
+            "maximum": -42.768109859056274
+          },
+          "max_abs_sample_error": {
+            "mean": 0.006701360353165203,
+            "median": 0.008109748363494873,
+            "minimum": 0.00013034045696258545,
+            "maximum": 0.011831283569335938
+          }
+        },
+        "candidate": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.011831283569335938,
+          "level_abs_error_db": {
+            "mean": 0.009821268826979571,
+            "median": 0.001225250968985847,
+            "minimum": 0.00011790878991391196,
+            "maximum": 0.046714287734651805
+          },
+          "level_signed_error_db": {
+            "mean": 0.0017808701536036074,
+            "median": 0.00033162214715076743,
+            "minimum": -0.02475864864370081,
+            "maximum": 0.046714287734651805
+          },
+          "relative_waveform_error_db": {
+            "mean": -56.82534121673086,
+            "median": -52.9835672205106,
+            "minimum": -76.1567004704913,
+            "maximum": -42.768109859056274
+          },
+          "max_abs_sample_error": {
+            "mean": 0.006701360353165203,
+            "median": 0.008109748363494873,
+            "minimum": 0.00013034045696258545,
+            "maximum": 0.011831283569335938
+          }
+        },
+        "mean_absolute_level_error_reduction_percent": 0.0
+      },
+      "after_first_0_5_seconds": {
+        "baseline": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.011831283569335938,
+          "level_abs_error_db": {
+            "mean": 0.011119559039329176,
+            "median": 0.00044552537132247494,
+            "minimum": 0.00011797571374572158,
+            "maximum": 0.06135861274891852
+          },
+          "level_signed_error_db": {
+            "mean": -0.010888284911459914,
+            "median": -0.0003021922335832983,
+            "minimum": -0.06135861274891852,
+            "maximum": 0.00044552537132247494
+          },
+          "relative_waveform_error_db": {
+            "mean": -64.19741150497813,
+            "median": -73.09904773029031,
+            "minimum": -76.90889766270439,
+            "maximum": -42.651427141647744
+          },
+          "max_abs_sample_error": {
+            "mean": 0.004889998791946305,
+            "median": 0.0010887384414672852,
+            "minimum": 7.84359872341156e-06,
+            "maximum": 0.011831283569335938
+          }
+        },
+        "candidate": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.011831283569335938,
+          "level_abs_error_db": {
+            "mean": 0.011119559039329176,
+            "median": 0.00044552537132247494,
+            "minimum": 0.00011797571374572158,
+            "maximum": 0.06135861274891852
+          },
+          "level_signed_error_db": {
+            "mean": -0.010888284911459914,
+            "median": -0.0003021922335832983,
+            "minimum": -0.06135861274891852,
+            "maximum": 0.00044552537132247494
+          },
+          "relative_waveform_error_db": {
+            "mean": -64.19741150497813,
+            "median": -73.09904773029031,
+            "minimum": -76.90889766270439,
+            "maximum": -42.651427141647744
+          },
+          "max_abs_sample_error": {
+            "mean": 0.004889998791946305,
+            "median": 0.0010887384414672852,
+            "minimum": 7.84359872341156e-06,
+            "maximum": 0.011831283569335938
+          }
+        },
+        "mean_absolute_level_error_reduction_percent": 0.0
+      }
+    },
+    "F0_C75_G0": {
+      "cases": 9,
+      "raw": {
+        "baseline": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.017775654792785645,
+          "level_abs_error_db": {
+            "mean": 0.01110557622349183,
+            "median": 0.0007622452642870314,
+            "minimum": 6.534789649847994e-05,
+            "maximum": 0.0455959664363732
+          },
+          "level_signed_error_db": {
+            "mean": -0.0002538516826705954,
+            "median": 0.00023561270284133684,
+            "minimum": -0.034602136836644704,
+            "maximum": 0.0455959664363732
+          },
+          "relative_waveform_error_db": {
+            "mean": -56.11251202561064,
+            "median": -54.035823498205644,
+            "minimum": -75.50582302997499,
+            "maximum": -42.93949020999712
+          },
+          "max_abs_sample_error": {
+            "mean": 0.008771578470865885,
+            "median": 0.009033918380737305,
+            "minimum": 9.59634780883789e-05,
+            "maximum": 0.017775654792785645
+          }
+        },
+        "candidate": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.017775654792785645,
+          "level_abs_error_db": {
+            "mean": 0.01110557622349183,
+            "median": 0.0007622452642870314,
+            "minimum": 6.534789649847994e-05,
+            "maximum": 0.0455959664363732
+          },
+          "level_signed_error_db": {
+            "mean": -0.0002538516826705954,
+            "median": 0.00023561270284133684,
+            "minimum": -0.034602136836644704,
+            "maximum": 0.0455959664363732
+          },
+          "relative_waveform_error_db": {
+            "mean": -56.11251202561064,
+            "median": -54.035823498205644,
+            "minimum": -75.50582302997499,
+            "maximum": -42.93949020999712
+          },
+          "max_abs_sample_error": {
+            "mean": 0.008771578470865885,
+            "median": 0.009033918380737305,
+            "minimum": 9.59634780883789e-05,
+            "maximum": 0.017775654792785645
+          }
+        },
+        "mean_absolute_level_error_reduction_percent": 0.0
+      },
+      "after_first_0_5_seconds": {
+        "baseline": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.017775654792785645,
+          "level_abs_error_db": {
+            "mean": 0.006463695452085361,
+            "median": 0.00021705248095926777,
+            "minimum": 7.97807157510988e-05,
+            "maximum": 0.0346407606570871
+          },
+          "level_signed_error_db": {
+            "mean": -0.006286247232060739,
+            "median": 7.97807157510988e-05,
+            "minimum": -0.0346407606570871,
+            "maximum": 0.00021705248095926777
+          },
+          "relative_waveform_error_db": {
+            "mean": -66.76601421383016,
+            "median": -72.54661977398301,
+            "minimum": -76.5894129855841,
+            "maximum": -43.73146443566702
+          },
+          "max_abs_sample_error": {
+            "mean": 0.004514611636598905,
+            "median": 0.0007497668266296387,
+            "minimum": 7.422640919685364e-06,
+            "maximum": 0.017775654792785645
+          }
+        },
+        "candidate": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.017775654792785645,
+          "level_abs_error_db": {
+            "mean": 0.006463695452085361,
+            "median": 0.00021705248095926777,
+            "minimum": 7.97807157510988e-05,
+            "maximum": 0.0346407606570871
+          },
+          "level_signed_error_db": {
+            "mean": -0.006286247232060739,
+            "median": 7.97807157510988e-05,
+            "minimum": -0.0346407606570871,
+            "maximum": 0.00021705248095926777
+          },
+          "relative_waveform_error_db": {
+            "mean": -66.76601421383016,
+            "median": -72.54661977398301,
+            "minimum": -76.5894129855841,
+            "maximum": -43.73146443566702
+          },
+          "max_abs_sample_error": {
+            "mean": 0.004514611636598905,
+            "median": 0.0007497668266296387,
+            "minimum": 7.422640919685364e-06,
+            "maximum": 0.017775654792785645
+          }
+        },
+        "mean_absolute_level_error_reduction_percent": 0.0
+      }
+    },
+    "F100_C0_G0": {
+      "cases": 9,
+      "raw": {
+        "baseline": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.06187021732330322,
+          "level_abs_error_db": {
+            "mean": 0.00039120672927982366,
+            "median": 7.546188298102052e-05,
+            "minimum": 4.256783988321189e-05,
+            "maximum": 0.002631454988311077
+          },
+          "level_signed_error_db": {
+            "mean": 0.00024578055931765184,
+            "median": 4.256783988321189e-05,
+            "minimum": -0.0002326916399715273,
+            "maximum": 0.002631454988311077
+          },
+          "relative_waveform_error_db": {
+            "mean": -64.35878834061623,
+            "median": -62.048610984736484,
+            "minimum": -75.55391635418573,
+            "maximum": -54.659892049879716
+          },
+          "max_abs_sample_error": {
+            "mean": 0.0219530098968082,
+            "median": 0.0054669976234436035,
+            "minimum": 0.0017847418785095215,
+            "maximum": 0.06187021732330322
+          }
+        },
+        "candidate": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.06187021732330322,
+          "level_abs_error_db": {
+            "mean": 0.00039120672927982366,
+            "median": 7.546188298102052e-05,
+            "minimum": 4.256783988321189e-05,
+            "maximum": 0.002631454988311077
+          },
+          "level_signed_error_db": {
+            "mean": 0.00024578055931765184,
+            "median": 4.256783988321189e-05,
+            "minimum": -0.0002326916399715273,
+            "maximum": 0.002631454988311077
+          },
+          "relative_waveform_error_db": {
+            "mean": -64.35878834061623,
+            "median": -62.048610984736484,
+            "minimum": -75.55391635418573,
+            "maximum": -54.659892049879716
+          },
+          "max_abs_sample_error": {
+            "mean": 0.0219530098968082,
+            "median": 0.0054669976234436035,
+            "minimum": 0.0017847418785095215,
+            "maximum": 0.06187021732330322
+          }
+        },
+        "mean_absolute_level_error_reduction_percent": 0.0
+      },
+      "after_first_0_5_seconds": {
+        "baseline": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.0046958327293396,
+          "level_abs_error_db": {
+            "mean": 0.00015779548733322693,
+            "median": 7.198172700650929e-05,
+            "minimum": 4.549503873274574e-05,
+            "maximum": 0.0007892774224060872
+          },
+          "level_signed_error_db": {
+            "mean": -7.870178614430599e-05,
+            "median": 4.9721824708193196e-05,
+            "minimum": -0.0007892774224060872,
+            "maximum": 7.848322864489887e-05
+          },
+          "relative_waveform_error_db": {
+            "mean": -71.31556148148304,
+            "median": -71.76960057492363,
+            "minimum": -75.56609672369426,
+            "maximum": -63.941757185917716
+          },
+          "max_abs_sample_error": {
+            "mean": 0.0014068086942036946,
+            "median": 0.0010797977447509766,
+            "minimum": 0.00015088915824890137,
+            "maximum": 0.0046958327293396
+          }
+        },
+        "candidate": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.0046958327293396,
+          "level_abs_error_db": {
+            "mean": 0.00015779548733322693,
+            "median": 7.198172700650929e-05,
+            "minimum": 4.549503873274574e-05,
+            "maximum": 0.0007892774224060872
+          },
+          "level_signed_error_db": {
+            "mean": -7.870178614430599e-05,
+            "median": 4.9721824708193196e-05,
+            "minimum": -0.0007892774224060872,
+            "maximum": 7.848322864489887e-05
+          },
+          "relative_waveform_error_db": {
+            "mean": -71.31556148148304,
+            "median": -71.76960057492363,
+            "minimum": -75.56609672369426,
+            "maximum": -63.941757185917716
+          },
+          "max_abs_sample_error": {
+            "mean": 0.0014068086942036946,
+            "median": 0.0010797977447509766,
+            "minimum": 0.00015088915824890137,
+            "maximum": 0.0046958327293396
+          }
+        },
+        "mean_absolute_level_error_reduction_percent": 0.0
+      }
+    },
+    "F100_C100_G0": {
+      "cases": 81,
+      "raw": {
+        "baseline": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.06197172403335571,
+          "level_abs_error_db": {
+            "mean": 0.009425353668082516,
+            "median": 0.00929481063207982,
+            "minimum": 4.169775843720913e-05,
+            "maximum": 0.014794881501627888
+          },
+          "level_signed_error_db": {
+            "mean": -0.009244943807600737,
+            "median": -0.00929481063207982,
+            "minimum": -0.014794881501627888,
+            "maximum": 0.0024355331165040184
+          },
+          "relative_waveform_error_db": {
+            "mean": -48.6311224480814,
+            "median": -48.27781226853075,
+            "minimum": -56.43734616145715,
+            "maximum": -46.31245933343655
+          },
+          "max_abs_sample_error": {
+            "mean": 0.026407769432774297,
+            "median": 0.023959457874298096,
+            "minimum": 0.000637352466583252,
+            "maximum": 0.06197172403335571
+          }
+        },
+        "candidate": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.06197172403335571,
+          "level_abs_error_db": {
+            "mean": 0.009425353668082516,
+            "median": 0.00929481063207982,
+            "minimum": 4.169775843720913e-05,
+            "maximum": 0.014794881501627888
+          },
+          "level_signed_error_db": {
+            "mean": -0.009244943807600737,
+            "median": -0.00929481063207982,
+            "minimum": -0.014794881501627888,
+            "maximum": 0.0024355331165040184
+          },
+          "relative_waveform_error_db": {
+            "mean": -48.6311224480814,
+            "median": -48.27781226853075,
+            "minimum": -56.43734616145715,
+            "maximum": -46.31245933343655
+          },
+          "max_abs_sample_error": {
+            "mean": 0.026407769432774297,
+            "median": 0.023959457874298096,
+            "minimum": 0.000637352466583252,
+            "maximum": 0.06197172403335571
+          }
+        },
+        "mean_absolute_level_error_reduction_percent": 0.0
+      },
+      "after_first_0_5_seconds": {
+        "baseline": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.037176430225372314,
+          "level_abs_error_db": {
+            "mean": 0.009493072155653834,
+            "median": 0.009769185535084546,
+            "minimum": 0.0010015366719748897,
+            "maximum": 0.014619675153539902
+          },
+          "level_signed_error_db": {
+            "mean": -0.009296922055261664,
+            "median": -0.009769185535084546,
+            "minimum": -0.014619675153539902,
+            "maximum": 0.0026480263552954852
+          },
+          "relative_waveform_error_db": {
+            "mean": -49.247330137132984,
+            "median": -48.212155717811065,
+            "minimum": -68.75503290569668,
+            "maximum": -46.0543043998107
+          },
+          "max_abs_sample_error": {
+            "mean": 0.022064206776795565,
+            "median": 0.02378082275390625,
+            "minimum": 0.00014525651931762695,
+            "maximum": 0.037176430225372314
+          }
+        },
+        "candidate": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.037176430225372314,
+          "level_abs_error_db": {
+            "mean": 0.009493072155653834,
+            "median": 0.009769185535084546,
+            "minimum": 0.0010015366719748897,
+            "maximum": 0.014619675153539902
+          },
+          "level_signed_error_db": {
+            "mean": -0.009296922055261664,
+            "median": -0.009769185535084546,
+            "minimum": -0.014619675153539902,
+            "maximum": 0.0026480263552954852
+          },
+          "relative_waveform_error_db": {
+            "mean": -49.247330137132984,
+            "median": -48.212155717811065,
+            "minimum": -68.75503290569668,
+            "maximum": -46.0543043998107
+          },
+          "max_abs_sample_error": {
+            "mean": 0.022064206776795565,
+            "median": 0.02378082275390625,
+            "minimum": 0.00014525651931762695,
+            "maximum": 0.037176430225372314
+          }
+        },
+        "mean_absolute_level_error_reduction_percent": 0.0
+      }
+    },
+    "F100_C25_G0": {
+      "cases": 9,
+      "raw": {
+        "baseline": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.06325167417526245,
+          "level_abs_error_db": {
+            "mean": 0.004219418418111391,
+            "median": 0.004003745924554991,
+            "minimum": 0.0010941604130891847,
+            "maximum": 0.00723543216420941
+          },
+          "level_signed_error_db": {
+            "mean": -0.003976271659647128,
+            "median": -0.004003745924554991,
+            "minimum": -0.00723543216420941,
+            "maximum": 0.0010941604130891847
+          },
+          "relative_waveform_error_db": {
+            "mean": -55.424051757221065,
+            "median": -55.03673528436214,
+            "minimum": -57.80736293949744,
+            "maximum": -52.70850623624479
+          },
+          "max_abs_sample_error": {
+            "mean": 0.029641795489523146,
+            "median": 0.02705436944961548,
+            "minimum": 0.0052373409271240234,
+            "maximum": 0.06325167417526245
+          }
+        },
+        "candidate": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.06325167417526245,
+          "level_abs_error_db": {
+            "mean": 0.004219418418111391,
+            "median": 0.004003745924554991,
+            "minimum": 0.0010941604130891847,
+            "maximum": 0.00723543216420941
+          },
+          "level_signed_error_db": {
+            "mean": -0.003976271659647128,
+            "median": -0.004003745924554991,
+            "minimum": -0.00723543216420941,
+            "maximum": 0.0010941604130891847
+          },
+          "relative_waveform_error_db": {
+            "mean": -55.424051757221065,
+            "median": -55.03673528436214,
+            "minimum": -57.80736293949744,
+            "maximum": -52.70850623624479
+          },
+          "max_abs_sample_error": {
+            "mean": 0.029641795489523146,
+            "median": 0.02705436944961548,
+            "minimum": 0.0052373409271240234,
+            "maximum": 0.06325167417526245
+          }
+        },
+        "mean_absolute_level_error_reduction_percent": 0.0
+      },
+      "after_first_0_5_seconds": {
+        "baseline": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.006660044193267822,
+          "level_abs_error_db": {
+            "mean": 0.0043651152367038355,
+            "median": 0.004074929601803001,
+            "minimum": 0.002591918304972296,
+            "maximum": 0.007019667187325496
+          },
+          "level_signed_error_db": {
+            "mean": -0.0043651152367038355,
+            "median": -0.004074929601803001,
+            "minimum": -0.007019667187325496,
+            "maximum": -0.002591918304972296
+          },
+          "relative_waveform_error_db": {
+            "mean": -57.503503317479826,
+            "median": -56.79036511851085,
+            "minimum": -65.74246692573782,
+            "maximum": -54.501028761019
+          },
+          "max_abs_sample_error": {
+            "mean": 0.00567967693010966,
+            "median": 0.006327033042907715,
+            "minimum": 0.0002866089344024658,
+            "maximum": 0.006660044193267822
+          }
+        },
+        "candidate": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.006660044193267822,
+          "level_abs_error_db": {
+            "mean": 0.0043651152367038355,
+            "median": 0.004074929601803001,
+            "minimum": 0.002591918304972296,
+            "maximum": 0.007019667187325496
+          },
+          "level_signed_error_db": {
+            "mean": -0.0043651152367038355,
+            "median": -0.004074929601803001,
+            "minimum": -0.007019667187325496,
+            "maximum": -0.002591918304972296
+          },
+          "relative_waveform_error_db": {
+            "mean": -57.503503317479826,
+            "median": -56.79036511851085,
+            "minimum": -65.74246692573782,
+            "maximum": -54.501028761019
+          },
+          "max_abs_sample_error": {
+            "mean": 0.00567967693010966,
+            "median": 0.006327033042907715,
+            "minimum": 0.0002866089344024658,
+            "maximum": 0.006660044193267822
+          }
+        },
+        "mean_absolute_level_error_reduction_percent": 0.0
+      }
+    },
+    "F100_C50_G0": {
+      "cases": 9,
+      "raw": {
+        "baseline": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.062450021505355835,
+          "level_abs_error_db": {
+            "mean": 0.007239907523852063,
+            "median": 0.0069752812658352426,
+            "minimum": 1.7521443840706752e-05,
+            "maximum": 0.01186766100271619
+          },
+          "level_signed_error_db": {
+            "mean": -0.007236013869665239,
+            "median": -0.0069752812658352426,
+            "minimum": -0.01186766100271619,
+            "maximum": 1.7521443840706752e-05
+          },
+          "relative_waveform_error_db": {
+            "mean": -51.27347856289933,
+            "median": -50.99070986351247,
+            "minimum": -53.18211164865918,
+            "maximum": -48.97751636549671
+          },
+          "max_abs_sample_error": {
+            "mean": 0.02619403600692749,
+            "median": 0.013332843780517578,
+            "minimum": 0.009755313396453857,
+            "maximum": 0.062450021505355835
+          }
+        },
+        "candidate": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.062450021505355835,
+          "level_abs_error_db": {
+            "mean": 0.007239907523852063,
+            "median": 0.0069752812658352426,
+            "minimum": 1.7521443840706752e-05,
+            "maximum": 0.01186766100271619
+          },
+          "level_signed_error_db": {
+            "mean": -0.007236013869665239,
+            "median": -0.0069752812658352426,
+            "minimum": -0.01186766100271619,
+            "maximum": 1.7521443840706752e-05
+          },
+          "relative_waveform_error_db": {
+            "mean": -51.27347856289933,
+            "median": -50.99070986351247,
+            "minimum": -53.18211164865918,
+            "maximum": -48.97751636549671
+          },
+          "max_abs_sample_error": {
+            "mean": 0.02619403600692749,
+            "median": 0.013332843780517578,
+            "minimum": 0.009755313396453857,
+            "maximum": 0.062450021505355835
+          }
+        },
+        "mean_absolute_level_error_reduction_percent": 0.0
+      },
+      "after_first_0_5_seconds": {
+        "baseline": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.013332843780517578,
+          "level_abs_error_db": {
+            "mean": 0.007581461847219886,
+            "median": 0.007376340072331011,
+            "minimum": 0.003338497356178749,
+            "maximum": 0.011712825146173778
+          },
+          "level_signed_error_db": {
+            "mean": -0.007581461847219886,
+            "median": -0.007376340072331011,
+            "minimum": -0.011712825146173778,
+            "maximum": -0.003338497356178749
+          },
+          "relative_waveform_error_db": {
+            "mean": -51.862644606438494,
+            "median": -51.46351381026016,
+            "minimum": -56.601493057361125,
+            "maximum": -49.504308129871646
+          },
+          "max_abs_sample_error": {
+            "mean": 0.011976242065429688,
+            "median": 0.01203685998916626,
+            "minimum": 0.009755313396453857,
+            "maximum": 0.013332843780517578
+          }
+        },
+        "candidate": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.013332843780517578,
+          "level_abs_error_db": {
+            "mean": 0.007581461847219886,
+            "median": 0.007376340072331011,
+            "minimum": 0.003338497356178749,
+            "maximum": 0.011712825146173778
+          },
+          "level_signed_error_db": {
+            "mean": -0.007581461847219886,
+            "median": -0.007376340072331011,
+            "minimum": -0.011712825146173778,
+            "maximum": -0.003338497356178749
+          },
+          "relative_waveform_error_db": {
+            "mean": -51.862644606438494,
+            "median": -51.46351381026016,
+            "minimum": -56.601493057361125,
+            "maximum": -49.504308129871646
+          },
+          "max_abs_sample_error": {
+            "mean": 0.011976242065429688,
+            "median": 0.01203685998916626,
+            "minimum": 0.009755313396453857,
+            "maximum": 0.013332843780517578
+          }
+        },
+        "mean_absolute_level_error_reduction_percent": 0.0
+      }
+    },
+    "F100_C75_G0": {
+      "cases": 9,
+      "raw": {
+        "baseline": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.06211364269256592,
+          "level_abs_error_db": {
+            "mean": 0.009170684449759067,
+            "median": 0.009089861604248739,
+            "minimum": 0.0012601753702945473,
+            "maximum": 0.013871541147813637
+          },
+          "level_signed_error_db": {
+            "mean": -0.009170684449759067,
+            "median": -0.009089861604248739,
+            "minimum": -0.013871541147813637,
+            "maximum": -0.0012601753702945473
+          },
+          "relative_waveform_error_db": {
+            "mean": -48.95813418367626,
+            "median": -48.85388266608263,
+            "minimum": -51.341733018322635,
+            "maximum": -47.124530378176544
+          },
+          "max_abs_sample_error": {
+            "mean": 0.030292858680089314,
+            "median": 0.01848781108856201,
+            "minimum": 0.016216516494750977,
+            "maximum": 0.06211364269256592
+          }
+        },
+        "candidate": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.06211364269256592,
+          "level_abs_error_db": {
+            "mean": 0.009170684449759067,
+            "median": 0.009089861604248739,
+            "minimum": 0.0012601753702945473,
+            "maximum": 0.013871541147813637
+          },
+          "level_signed_error_db": {
+            "mean": -0.009170684449759067,
+            "median": -0.009089861604248739,
+            "minimum": -0.013871541147813637,
+            "maximum": -0.0012601753702945473
+          },
+          "relative_waveform_error_db": {
+            "mean": -48.95813418367626,
+            "median": -48.85388266608263,
+            "minimum": -51.341733018322635,
+            "maximum": -47.124530378176544
+          },
+          "max_abs_sample_error": {
+            "mean": 0.030292858680089314,
+            "median": 0.01848781108856201,
+            "minimum": 0.016216516494750977,
+            "maximum": 0.06211364269256592
+          }
+        },
+        "mean_absolute_level_error_reduction_percent": 0.0
+      },
+      "after_first_0_5_seconds": {
+        "baseline": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.01848781108856201,
+          "level_abs_error_db": {
+            "mean": 0.009779919370875832,
+            "median": 0.009529151416734827,
+            "minimum": 0.007064472846529668,
+            "maximum": 0.013732757137603802
+          },
+          "level_signed_error_db": {
+            "mean": -0.009779919370875832,
+            "median": -0.009529151416734827,
+            "minimum": -0.013732757137603802,
+            "maximum": -0.007064472846529668
+          },
+          "relative_waveform_error_db": {
+            "mean": -49.03839107543877,
+            "median": -48.94297871069078,
+            "minimum": -50.9049025998058,
+            "maximum": -47.42589906388302
+          },
+          "max_abs_sample_error": {
+            "mean": 0.01784209410349528,
+            "median": 0.017908334732055664,
+            "minimum": 0.016216516494750977,
+            "maximum": 0.01848781108856201
+          }
+        },
+        "candidate": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.01848781108856201,
+          "level_abs_error_db": {
+            "mean": 0.009779919370875832,
+            "median": 0.009529151416734827,
+            "minimum": 0.007064472846529668,
+            "maximum": 0.013732757137603802
+          },
+          "level_signed_error_db": {
+            "mean": -0.009779919370875832,
+            "median": -0.009529151416734827,
+            "minimum": -0.013732757137603802,
+            "maximum": -0.007064472846529668
+          },
+          "relative_waveform_error_db": {
+            "mean": -49.03839107543877,
+            "median": -48.94297871069078,
+            "minimum": -50.9049025998058,
+            "maximum": -47.42589906388302
+          },
+          "max_abs_sample_error": {
+            "mean": 0.01784209410349528,
+            "median": 0.017908334732055664,
+            "minimum": 0.016216516494750977,
+            "maximum": 0.01848781108856201
+          }
+        },
+        "mean_absolute_level_error_reduction_percent": 0.0
+      }
+    },
+    "F25_C0_G0": {
+      "cases": 9,
+      "raw": {
+        "baseline": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.010397553443908691,
+          "level_abs_error_db": {
+            "mean": 0.006287149670573249,
+            "median": 0.00021670497893566676,
+            "minimum": 6.092551357284037e-05,
+            "maximum": 0.04661982612698523
+          },
+          "level_signed_error_db": {
+            "mean": 0.005783925588286948,
+            "median": 0.0001631525996312888,
+            "minimum": -0.0016491285880491091,
+            "maximum": 0.04661982612698523
+          },
+          "relative_waveform_error_db": {
+            "mean": -63.34367622760011,
+            "median": -62.09185787905952,
+            "minimum": -77.36257129126857,
+            "maximum": -42.14753795136397
+          },
+          "max_abs_sample_error": {
+            "mean": 0.004268325037426419,
+            "median": 0.004439651966094971,
+            "minimum": 0.00029468536376953125,
+            "maximum": 0.010397553443908691
+          }
+        },
+        "candidate": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.010397553443908691,
+          "level_abs_error_db": {
+            "mean": 0.006287149670573249,
+            "median": 0.00021670497893566676,
+            "minimum": 6.092551357284037e-05,
+            "maximum": 0.04661982612698523
+          },
+          "level_signed_error_db": {
+            "mean": 0.005783925588286948,
+            "median": 0.0001631525996312888,
+            "minimum": -0.0016491285880491091,
+            "maximum": 0.04661982612698523
+          },
+          "relative_waveform_error_db": {
+            "mean": -63.34367622760011,
+            "median": -62.09185787905952,
+            "minimum": -77.36257129126857,
+            "maximum": -42.14753795136397
+          },
+          "max_abs_sample_error": {
+            "mean": 0.004268325037426419,
+            "median": 0.004439651966094971,
+            "minimum": 0.00029468536376953125,
+            "maximum": 0.010397553443908691
+          }
+        },
+        "mean_absolute_level_error_reduction_percent": 0.0
+      },
+      "after_first_0_5_seconds": {
+        "baseline": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.0013111531734466553,
+          "level_abs_error_db": {
+            "mean": 0.00035390027723858353,
+            "median": 0.00016794149860777097,
+            "minimum": 4.6220518854056536e-05,
+            "maximum": 0.0017262147888637003
+          },
+          "level_signed_error_db": {
+            "mean": -0.00014363014048527725,
+            "median": 0.00010271816419393787,
+            "minimum": -0.0017262147888637003,
+            "maximum": 0.0002372015813865147
+          },
+          "relative_waveform_error_db": {
+            "mean": -73.42054178585785,
+            "median": -74.6458479150389,
+            "minimum": -81.62991367248715,
+            "maximum": -60.26356658717856
+          },
+          "max_abs_sample_error": {
+            "mean": 0.000471510820918613,
+            "median": 0.00032955408096313477,
+            "minimum": 2.2664666175842285e-05,
+            "maximum": 0.0013111531734466553
+          }
+        },
+        "candidate": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.0013111531734466553,
+          "level_abs_error_db": {
+            "mean": 0.00035390027723858353,
+            "median": 0.00016794149860777097,
+            "minimum": 4.6220518854056536e-05,
+            "maximum": 0.0017262147888637003
+          },
+          "level_signed_error_db": {
+            "mean": -0.00014363014048527725,
+            "median": 0.00010271816419393787,
+            "minimum": -0.0017262147888637003,
+            "maximum": 0.0002372015813865147
+          },
+          "relative_waveform_error_db": {
+            "mean": -73.42054178585785,
+            "median": -74.6458479150389,
+            "minimum": -81.62991367248715,
+            "maximum": -60.26356658717856
+          },
+          "max_abs_sample_error": {
+            "mean": 0.000471510820918613,
+            "median": 0.00032955408096313477,
+            "minimum": 2.2664666175842285e-05,
+            "maximum": 0.0013111531734466553
+          }
+        },
+        "mean_absolute_level_error_reduction_percent": 0.0
+      }
+    },
+    "F25_C100_G0": {
+      "cases": 9,
+      "raw": {
+        "baseline": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.02456367015838623,
+          "level_abs_error_db": {
+            "mean": 0.013971829909941736,
+            "median": 0.01492978258136013,
+            "minimum": 9.824270495784049e-06,
+            "maximum": 0.03460193467724082
+          },
+          "level_signed_error_db": {
+            "mean": -0.00628251109277711,
+            "median": -0.014025220890118817,
+            "minimum": -0.01839391953998515,
+            "maximum": 0.03460193467724082
+          },
+          "relative_waveform_error_db": {
+            "mean": -48.099112958708,
+            "median": -46.478044849303956,
+            "minimum": -60.06582071729716,
+            "maximum": -43.45744728363413
+          },
+          "max_abs_sample_error": {
+            "mean": 0.021608187092675105,
+            "median": 0.023568451404571533,
+            "minimum": 0.007688641548156738,
+            "maximum": 0.02456367015838623
+          }
+        },
+        "candidate": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.02456367015838623,
+          "level_abs_error_db": {
+            "mean": 0.013971829909941736,
+            "median": 0.01492978258136013,
+            "minimum": 9.824270495784049e-06,
+            "maximum": 0.03460193467724082
+          },
+          "level_signed_error_db": {
+            "mean": -0.00628251109277711,
+            "median": -0.014025220890118817,
+            "minimum": -0.01839391953998515,
+            "maximum": 0.03460193467724082
+          },
+          "relative_waveform_error_db": {
+            "mean": -48.099112958708,
+            "median": -46.478044849303956,
+            "minimum": -60.06582071729716,
+            "maximum": -43.45744728363413
+          },
+          "max_abs_sample_error": {
+            "mean": 0.021608187092675105,
+            "median": 0.023568451404571533,
+            "minimum": 0.007688641548156738,
+            "maximum": 0.02456367015838623
+          }
+        },
+        "mean_absolute_level_error_reduction_percent": 0.0
+      },
+      "after_first_0_5_seconds": {
+        "baseline": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.023761451244354248,
+          "level_abs_error_db": {
+            "mean": 0.010991142927793204,
+            "median": 0.013552505502913093,
+            "minimum": 0.00022959855598969625,
+            "maximum": 0.01857151897361753
+          },
+          "level_signed_error_db": {
+            "mean": -0.01094012102646216,
+            "median": -0.013552505502913093,
+            "minimum": -0.01857151897361753,
+            "maximum": 0.00022959855598969625
+          },
+          "relative_waveform_error_db": {
+            "mean": -52.5593793413358,
+            "median": -47.07807272448307,
+            "minimum": -77.4824803936216,
+            "maximum": -45.374714574282855
+          },
+          "max_abs_sample_error": {
+            "mean": 0.01859983719057507,
+            "median": 0.023568451404571533,
+            "minimum": 2.4221837520599365e-05,
+            "maximum": 0.023761451244354248
+          }
+        },
+        "candidate": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.023761451244354248,
+          "level_abs_error_db": {
+            "mean": 0.010991142927793204,
+            "median": 0.013552505502913093,
+            "minimum": 0.00022959855598969625,
+            "maximum": 0.01857151897361753
+          },
+          "level_signed_error_db": {
+            "mean": -0.01094012102646216,
+            "median": -0.013552505502913093,
+            "minimum": -0.01857151897361753,
+            "maximum": 0.00022959855598969625
+          },
+          "relative_waveform_error_db": {
+            "mean": -52.5593793413358,
+            "median": -47.07807272448307,
+            "minimum": -77.4824803936216,
+            "maximum": -45.374714574282855
+          },
+          "max_abs_sample_error": {
+            "mean": 0.01859983719057507,
+            "median": 0.023568451404571533,
+            "minimum": 2.4221837520599365e-05,
+            "maximum": 0.023761451244354248
+          }
+        },
+        "mean_absolute_level_error_reduction_percent": 0.0
+      }
+    },
+    "F25_C25_G0": {
+      "cases": 9,
+      "raw": {
+        "baseline": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.011480450630187988,
+          "level_abs_error_db": {
+            "mean": 0.00999439263744654,
+            "median": 0.006197232521156337,
+            "minimum": 0.00024680517857866846,
+            "maximum": 0.04926716502557582
+          },
+          "level_signed_error_db": {
+            "mean": 0.0019320694740053589,
+            "median": -0.004845111463360752,
+            "minimum": -0.008413201684165372,
+            "maximum": 0.04926716502557582
+          },
+          "relative_waveform_error_db": {
+            "mean": -54.24724477755404,
+            "median": -54.473258601171686,
+            "minimum": -64.20728275306983,
+            "maximum": -41.9288495064222
+          },
+          "max_abs_sample_error": {
+            "mean": 0.00746077299118042,
+            "median": 0.006219208240509033,
+            "minimum": 0.005093812942504883,
+            "maximum": 0.011480450630187988
+          }
+        },
+        "candidate": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.011480450630187988,
+          "level_abs_error_db": {
+            "mean": 0.00999439263744654,
+            "median": 0.006197232521156337,
+            "minimum": 0.00024680517857866846,
+            "maximum": 0.04926716502557582
+          },
+          "level_signed_error_db": {
+            "mean": 0.0019320694740053589,
+            "median": -0.004845111463360752,
+            "minimum": -0.008413201684165372,
+            "maximum": 0.04926716502557582
+          },
+          "relative_waveform_error_db": {
+            "mean": -54.24724477755404,
+            "median": -54.473258601171686,
+            "minimum": -64.20728275306983,
+            "maximum": -41.9288495064222
+          },
+          "max_abs_sample_error": {
+            "mean": 0.00746077299118042,
+            "median": 0.006219208240509033,
+            "minimum": 0.005093812942504883,
+            "maximum": 0.011480450630187988
+          }
+        },
+        "mean_absolute_level_error_reduction_percent": 0.0
+      },
+      "after_first_0_5_seconds": {
+        "baseline": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.006215989589691162,
+          "level_abs_error_db": {
+            "mean": 0.004049977823141216,
+            "median": 0.005076773629411946,
+            "minimum": 5.883002847184571e-05,
+            "maximum": 0.0077540879515396455
+          },
+          "level_signed_error_db": {
+            "mean": -0.003899890668835473,
+            "median": -0.005076773629411946,
+            "minimum": -0.0077540879515396455,
+            "maximum": 0.000439141251892039
+          },
+          "relative_waveform_error_db": {
+            "mean": -61.467478662326,
+            "median": -56.13347142721081,
+            "minimum": -78.03255131264922,
+            "maximum": -54.15413263846431
+          },
+          "max_abs_sample_error": {
+            "mean": 0.004703578021791246,
+            "median": 0.006002962589263916,
+            "minimum": 2.6285648345947266e-05,
+            "maximum": 0.006215989589691162
+          }
+        },
+        "candidate": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.006215989589691162,
+          "level_abs_error_db": {
+            "mean": 0.004049977823141216,
+            "median": 0.005076773629411946,
+            "minimum": 5.883002847184571e-05,
+            "maximum": 0.0077540879515396455
+          },
+          "level_signed_error_db": {
+            "mean": -0.003899890668835473,
+            "median": -0.005076773629411946,
+            "minimum": -0.0077540879515396455,
+            "maximum": 0.000439141251892039
+          },
+          "relative_waveform_error_db": {
+            "mean": -61.467478662326,
+            "median": -56.13347142721081,
+            "minimum": -78.03255131264922,
+            "maximum": -54.15413263846431
+          },
+          "max_abs_sample_error": {
+            "mean": 0.004703578021791246,
+            "median": 0.006002962589263916,
+            "minimum": 2.6285648345947266e-05,
+            "maximum": 0.006215989589691162
+          }
+        },
+        "mean_absolute_level_error_reduction_percent": 0.0
+      }
+    },
+    "F25_C50_G0": {
+      "cases": 9,
+      "raw": {
+        "baseline": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.014549314975738525,
+          "level_abs_error_db": {
+            "mean": 0.012684611755053619,
+            "median": 0.009197919660921983,
+            "minimum": 0.0018568209234643973,
+            "maximum": 0.04170103162186223
+          },
+          "level_signed_error_db": {
+            "mean": -0.003005088967203257,
+            "median": -0.007384862507832324,
+            "minimum": -0.016056127108249996,
+            "maximum": 0.04170103162186223
+          },
+          "relative_waveform_error_db": {
+            "mean": -49.59140414059525,
+            "median": -50.72108475021545,
+            "minimum": -52.281367700020674,
+            "maximum": -42.59892561965807
+          },
+          "max_abs_sample_error": {
+            "mean": 0.011819097730848525,
+            "median": 0.01188594102859497,
+            "minimum": 0.007825911045074463,
+            "maximum": 0.014549314975738525
+          }
+        },
+        "candidate": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.014549314975738525,
+          "level_abs_error_db": {
+            "mean": 0.012684611755053619,
+            "median": 0.009197919660921983,
+            "minimum": 0.0018568209234643973,
+            "maximum": 0.04170103162186223
+          },
+          "level_signed_error_db": {
+            "mean": -0.003005088967203257,
+            "median": -0.007384862507832324,
+            "minimum": -0.016056127108249996,
+            "maximum": 0.04170103162186223
+          },
+          "relative_waveform_error_db": {
+            "mean": -49.59140414059525,
+            "median": -50.72108475021545,
+            "minimum": -52.281367700020674,
+            "maximum": -42.59892561965807
+          },
+          "max_abs_sample_error": {
+            "mean": 0.011819097730848525,
+            "median": 0.01188594102859497,
+            "minimum": 0.007825911045074463,
+            "maximum": 0.014549314975738525
+          }
+        },
+        "mean_absolute_level_error_reduction_percent": 0.0
+      },
+      "after_first_0_5_seconds": {
+        "baseline": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.012047410011291504,
+          "level_abs_error_db": {
+            "mean": 0.007849616128922519,
+            "median": 0.007575158408247518,
+            "minimum": 0.00011300417701676224,
+            "maximum": 0.01600019637117711
+          },
+          "level_signed_error_db": {
+            "mean": -0.007780558466792363,
+            "median": -0.007575158408247518,
+            "minimum": -0.01600019637117711,
+            "maximum": 0.00019775530256893603
+          },
+          "relative_waveform_error_db": {
+            "mean": -56.721760103812905,
+            "median": -51.40328241504696,
+            "minimum": -81.81489962622172,
+            "maximum": -48.040799526537945
+          },
+          "max_abs_sample_error": {
+            "mean": 0.009287837478849623,
+            "median": 0.011872529983520508,
+            "minimum": 2.4110078811645508e-05,
+            "maximum": 0.012047410011291504
+          }
+        },
+        "candidate": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.012047410011291504,
+          "level_abs_error_db": {
+            "mean": 0.007849616128922519,
+            "median": 0.007575158408247518,
+            "minimum": 0.00011300417701676224,
+            "maximum": 0.01600019637117711
+          },
+          "level_signed_error_db": {
+            "mean": -0.007780558466792363,
+            "median": -0.007575158408247518,
+            "minimum": -0.01600019637117711,
+            "maximum": 0.00019775530256893603
+          },
+          "relative_waveform_error_db": {
+            "mean": -56.721760103812905,
+            "median": -51.40328241504696,
+            "minimum": -81.81489962622172,
+            "maximum": -48.040799526537945
+          },
+          "max_abs_sample_error": {
+            "mean": 0.009287837478849623,
+            "median": 0.011872529983520508,
+            "minimum": 2.4110078811645508e-05,
+            "maximum": 0.012047410011291504
+          }
+        },
+        "mean_absolute_level_error_reduction_percent": 0.0
+      }
+    },
+    "F25_C75_G0": {
+      "cases": 9,
+      "raw": {
+        "baseline": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.01943451166152954,
+          "level_abs_error_db": {
+            "mean": 0.013876418307748514,
+            "median": 0.01264438572292903,
+            "minimum": 0.00011743575890577063,
+            "maximum": 0.0390520475335876
+          },
+          "level_signed_error_db": {
+            "mean": -0.005198185522506825,
+            "median": -0.012454717168943752,
+            "minimum": -0.018237830121023535,
+            "maximum": 0.0390520475335876
+          },
+          "relative_waveform_error_db": {
+            "mean": -47.874138152224035,
+            "median": -47.53123709584023,
+            "minimum": -52.91110072367769,
+            "maximum": -42.922062607450755
+          },
+          "max_abs_sample_error": {
+            "mean": 0.016944256093766954,
+            "median": 0.01777881383895874,
+            "minimum": 0.007677674293518066,
+            "maximum": 0.01943451166152954
+          }
+        },
+        "candidate": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.01943451166152954,
+          "level_abs_error_db": {
+            "mean": 0.013876418307748514,
+            "median": 0.01264438572292903,
+            "minimum": 0.00011743575890577063,
+            "maximum": 0.0390520475335876
+          },
+          "level_signed_error_db": {
+            "mean": -0.005198185522506825,
+            "median": -0.012454717168943752,
+            "minimum": -0.018237830121023535,
+            "maximum": 0.0390520475335876
+          },
+          "relative_waveform_error_db": {
+            "mean": -47.874138152224035,
+            "median": -47.53123709584023,
+            "minimum": -52.91110072367769,
+            "maximum": -42.922062607450755
+          },
+          "max_abs_sample_error": {
+            "mean": 0.016944256093766954,
+            "median": 0.01777881383895874,
+            "minimum": 0.007677674293518066,
+            "maximum": 0.01943451166152954
+          }
+        },
+        "mean_absolute_level_error_reduction_percent": 0.0
+      },
+      "after_first_0_5_seconds": {
+        "baseline": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.017943501472473145,
+          "level_abs_error_db": {
+            "mean": 0.01338232733754093,
+            "median": 0.01274885004683668,
+            "minimum": 0.0001245471182258484,
+            "maximum": 0.03476245188910809
+          },
+          "level_signed_error_db": {
+            "mean": -0.013354650200157407,
+            "median": -0.01274885004683668,
+            "minimum": -0.03476245188910809,
+            "maximum": 0.0001245471182258484
+          },
+          "relative_waveform_error_db": {
+            "mean": -50.73325081997785,
+            "median": -47.60891239005139,
+            "minimum": -76.55962446947458,
+            "maximum": -41.48765768847041
+          },
+          "max_abs_sample_error": {
+            "mean": 0.015779082145955827,
+            "median": 0.017765700817108154,
+            "minimum": 2.2806227207183838e-05,
+            "maximum": 0.017943501472473145
+          }
+        },
+        "candidate": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.017943501472473145,
+          "level_abs_error_db": {
+            "mean": 0.01338232733754093,
+            "median": 0.01274885004683668,
+            "minimum": 0.0001245471182258484,
+            "maximum": 0.03476245188910809
+          },
+          "level_signed_error_db": {
+            "mean": -0.013354650200157407,
+            "median": -0.01274885004683668,
+            "minimum": -0.03476245188910809,
+            "maximum": 0.0001245471182258484
+          },
+          "relative_waveform_error_db": {
+            "mean": -50.73325081997785,
+            "median": -47.60891239005139,
+            "minimum": -76.55962446947458,
+            "maximum": -41.48765768847041
+          },
+          "max_abs_sample_error": {
+            "mean": 0.015779082145955827,
+            "median": 0.017765700817108154,
+            "minimum": 2.2806227207183838e-05,
+            "maximum": 0.017943501472473145
+          }
+        },
+        "mean_absolute_level_error_reduction_percent": 0.0
+      }
+    },
+    "F50_C0_G0": {
+      "cases": 9,
+      "raw": {
+        "baseline": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.01650780439376831,
+          "level_abs_error_db": {
+            "mean": 0.0018727886897932243,
+            "median": 0.0001888834202987688,
+            "minimum": 3.506450716095344e-05,
+            "maximum": 0.009026890751012928
+          },
+          "level_signed_error_db": {
+            "mean": 0.0014679306300274437,
+            "median": 7.697341319712336e-05,
+            "minimum": -0.0010717495634242624,
+            "maximum": 0.009026890751012928
+          },
+          "relative_waveform_error_db": {
+            "mean": -64.04153770527697,
+            "median": -63.07016073133698,
+            "minimum": -76.71457667498314,
+            "maximum": -48.62850795771351
+          },
+          "max_abs_sample_error": {
+            "mean": 0.006557462943924798,
+            "median": 0.004789412021636963,
+            "minimum": 0.000649571418762207,
+            "maximum": 0.01650780439376831
+          }
+        },
+        "candidate": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.01650780439376831,
+          "level_abs_error_db": {
+            "mean": 0.0018727886897932243,
+            "median": 0.0001888834202987688,
+            "minimum": 3.506450716095344e-05,
+            "maximum": 0.009026890751012928
+          },
+          "level_signed_error_db": {
+            "mean": 0.0014679306300274437,
+            "median": 7.697341319712336e-05,
+            "minimum": -0.0010717495634242624,
+            "maximum": 0.009026890751012928
+          },
+          "relative_waveform_error_db": {
+            "mean": -64.04153770527697,
+            "median": -63.07016073133698,
+            "minimum": -76.71457667498314,
+            "maximum": -48.62850795771351
+          },
+          "max_abs_sample_error": {
+            "mean": 0.006557462943924798,
+            "median": 0.004789412021636963,
+            "minimum": 0.000649571418762207,
+            "maximum": 0.01650780439376831
+          }
+        },
+        "mean_absolute_level_error_reduction_percent": 0.0
+      },
+      "after_first_0_5_seconds": {
+        "baseline": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.0027149170637130737,
+          "level_abs_error_db": {
+            "mean": 0.00025347422216103073,
+            "median": 0.00011101922502732009,
+            "minimum": 4.413786930612673e-05,
+            "maximum": 0.0013012963102756459
+          },
+          "level_signed_error_db": {
+            "mean": -0.00012768019692632748,
+            "median": 7.171669546934822e-05,
+            "minimum": -0.0013012963102756459,
+            "maximum": 0.0001340345403506582
+          },
+          "relative_waveform_error_db": {
+            "mean": -72.23748279174775,
+            "median": -74.01638253145038,
+            "minimum": -76.81815806969367,
+            "maximum": -59.347690455706314
+          },
+          "max_abs_sample_error": {
+            "mean": 0.0008129883143636915,
+            "median": 0.0006942152976989746,
+            "minimum": 1.598149538040161e-05,
+            "maximum": 0.0027149170637130737
+          }
+        },
+        "candidate": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.0027149170637130737,
+          "level_abs_error_db": {
+            "mean": 0.00025347422216103073,
+            "median": 0.00011101922502732009,
+            "minimum": 4.413786930612673e-05,
+            "maximum": 0.0013012963102756459
+          },
+          "level_signed_error_db": {
+            "mean": -0.00012768019692632748,
+            "median": 7.171669546934822e-05,
+            "minimum": -0.0013012963102756459,
+            "maximum": 0.0001340345403506582
+          },
+          "relative_waveform_error_db": {
+            "mean": -72.23748279174775,
+            "median": -74.01638253145038,
+            "minimum": -76.81815806969367,
+            "maximum": -59.347690455706314
+          },
+          "max_abs_sample_error": {
+            "mean": 0.0008129883143636915,
+            "median": 0.0006942152976989746,
+            "minimum": 1.598149538040161e-05,
+            "maximum": 0.0027149170637130737
+          }
+        },
+        "mean_absolute_level_error_reduction_percent": 0.0
+      }
+    },
+    "F50_C100_G0": {
+      "cases": 9,
+      "raw": {
+        "baseline": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.02546525001525879,
+          "level_abs_error_db": {
+            "mean": 0.01110072790989516,
+            "median": 0.014546495832486794,
+            "minimum": 0.00011140789321828493,
+            "maximum": 0.01785209810490862
+          },
+          "level_signed_error_db": {
+            "mean": -0.010195445248976408,
+            "median": -0.014546495832486794,
+            "minimum": -0.01785209810490862,
+            "maximum": 0.003962364080916103
+          },
+          "relative_waveform_error_db": {
+            "mean": -47.98592742529966,
+            "median": -46.50027597662073,
+            "minimum": -53.16381500353985,
+            "maximum": -45.6614116486784
+          },
+          "max_abs_sample_error": {
+            "mean": 0.02273050281736586,
+            "median": 0.02365434169769287,
+            "minimum": 0.015657007694244385,
+            "maximum": 0.02546525001525879
+          }
+        },
+        "candidate": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.02546525001525879,
+          "level_abs_error_db": {
+            "mean": 0.01110072790989516,
+            "median": 0.014546495832486794,
+            "minimum": 0.00011140789321828493,
+            "maximum": 0.01785209810490862
+          },
+          "level_signed_error_db": {
+            "mean": -0.010195445248976408,
+            "median": -0.014546495832486794,
+            "minimum": -0.01785209810490862,
+            "maximum": 0.003962364080916103
+          },
+          "relative_waveform_error_db": {
+            "mean": -47.98592742529966,
+            "median": -46.50027597662073,
+            "minimum": -53.16381500353985,
+            "maximum": -45.6614116486784
+          },
+          "max_abs_sample_error": {
+            "mean": 0.02273050281736586,
+            "median": 0.02365434169769287,
+            "minimum": 0.015657007694244385,
+            "maximum": 0.02546525001525879
+          }
+        },
+        "mean_absolute_level_error_reduction_percent": 0.0
+      },
+      "after_first_0_5_seconds": {
+        "baseline": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.023746907711029053,
+          "level_abs_error_db": {
+            "mean": 0.011638370780393635,
+            "median": 0.014601612381068385,
+            "minimum": 0.00022959764380914294,
+            "maximum": 0.017928984574127504
+          },
+          "level_signed_error_db": {
+            "mean": -0.011587349081769381,
+            "median": -0.014601612381068385,
+            "minimum": -0.017928984574127504,
+            "maximum": 0.00022959764380914294
+          },
+          "relative_waveform_error_db": {
+            "mean": -51.07515936102837,
+            "median": -46.55417636464872,
+            "minimum": -77.48248805242356,
+            "maximum": -45.621980639100514
+          },
+          "max_abs_sample_error": {
+            "mean": 0.019432048002878826,
+            "median": 0.023644745349884033,
+            "minimum": 7.444620132446289e-05,
+            "maximum": 0.023746907711029053
+          }
+        },
+        "candidate": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.023746907711029053,
+          "level_abs_error_db": {
+            "mean": 0.011638370780393635,
+            "median": 0.014601612381068385,
+            "minimum": 0.00022959764380914294,
+            "maximum": 0.017928984574127504
+          },
+          "level_signed_error_db": {
+            "mean": -0.011587349081769381,
+            "median": -0.014601612381068385,
+            "minimum": -0.017928984574127504,
+            "maximum": 0.00022959764380914294
+          },
+          "relative_waveform_error_db": {
+            "mean": -51.07515936102837,
+            "median": -46.55417636464872,
+            "minimum": -77.48248805242356,
+            "maximum": -45.621980639100514
+          },
+          "max_abs_sample_error": {
+            "mean": 0.019432048002878826,
+            "median": 0.023644745349884033,
+            "minimum": 7.444620132446289e-05,
+            "maximum": 0.023746907711029053
+          }
+        },
+        "mean_absolute_level_error_reduction_percent": 0.0
+      }
+    },
+    "F50_C25_G0": {
+      "cases": 9,
+      "raw": {
+        "baseline": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.018461227416992188,
+          "level_abs_error_db": {
+            "mean": 0.00611672070531672,
+            "median": 0.006883102872086155,
+            "minimum": 0.002478016184701559,
+            "maximum": 0.008341018566628833
+          },
+          "level_signed_error_db": {
+            "mean": -0.0034875524256358956,
+            "median": -0.006343063880468236,
+            "minimum": -0.007833105861841716,
+            "maximum": 0.008341018566628833
+          },
+          "relative_waveform_error_db": {
+            "mean": -54.02383449931692,
+            "median": -54.03331573158616,
+            "minimum": -57.54599511671635,
+            "maximum": -48.922606464534184
+          },
+          "max_abs_sample_error": {
+            "mean": 0.009580956565009223,
+            "median": 0.007509112358093262,
+            "minimum": 0.00577855110168457,
+            "maximum": 0.018461227416992188
+          }
+        },
+        "candidate": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.018461227416992188,
+          "level_abs_error_db": {
+            "mean": 0.00611672070531672,
+            "median": 0.006883102872086155,
+            "minimum": 0.002478016184701559,
+            "maximum": 0.008341018566628833
+          },
+          "level_signed_error_db": {
+            "mean": -0.0034875524256358956,
+            "median": -0.006343063880468236,
+            "minimum": -0.007833105861841716,
+            "maximum": 0.008341018566628833
+          },
+          "relative_waveform_error_db": {
+            "mean": -54.02383449931692,
+            "median": -54.03331573158616,
+            "minimum": -57.54599511671635,
+            "maximum": -48.922606464534184
+          },
+          "max_abs_sample_error": {
+            "mean": 0.009580956565009223,
+            "median": 0.007509112358093262,
+            "minimum": 0.00577855110168457,
+            "maximum": 0.018461227416992188
+          }
+        },
+        "mean_absolute_level_error_reduction_percent": 0.0
+      },
+      "after_first_0_5_seconds": {
+        "baseline": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.006258904933929443,
+          "level_abs_error_db": {
+            "mean": 0.0049638361696807565,
+            "median": 0.006366103993442174,
+            "minimum": 0.0004391383441486596,
+            "maximum": 0.007669578317088366
+          },
+          "level_signed_error_db": {
+            "mean": -0.004866249870981054,
+            "median": -0.006366103993442174,
+            "minimum": -0.007669578317088366,
+            "maximum": 0.0004391383441486596
+          },
+          "relative_waveform_error_db": {
+            "mean": -58.88745523643658,
+            "median": -54.89630101753548,
+            "minimum": -73.61296044596061,
+            "maximum": -54.1609553500041
+          },
+          "max_abs_sample_error": {
+            "mean": 0.004765625215238995,
+            "median": 0.0060942769050598145,
+            "minimum": 3.0357390642166138e-05,
+            "maximum": 0.006258904933929443
+          }
+        },
+        "candidate": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.006258904933929443,
+          "level_abs_error_db": {
+            "mean": 0.0049638361696807565,
+            "median": 0.006366103993442174,
+            "minimum": 0.0004391383441486596,
+            "maximum": 0.007669578317088366
+          },
+          "level_signed_error_db": {
+            "mean": -0.004866249870981054,
+            "median": -0.006366103993442174,
+            "minimum": -0.007669578317088366,
+            "maximum": 0.0004391383441486596
+          },
+          "relative_waveform_error_db": {
+            "mean": -58.88745523643658,
+            "median": -54.89630101753548,
+            "minimum": -73.61296044596061,
+            "maximum": -54.1609553500041
+          },
+          "max_abs_sample_error": {
+            "mean": 0.004765625215238995,
+            "median": 0.0060942769050598145,
+            "minimum": 3.0357390642166138e-05,
+            "maximum": 0.006258904933929443
+          }
+        },
+        "mean_absolute_level_error_reduction_percent": 0.0
+      }
+    },
+    "F50_C50_G0": {
+      "cases": 81,
+      "raw": {
+        "baseline": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.01658397912979126,
+          "level_abs_error_db": {
+            "mean": 0.00824552142339596,
+            "median": 0.01135643923438412,
+            "minimum": 4.582472472591803e-05,
+            "maximum": 0.013803469762070364
+          },
+          "level_signed_error_db": {
+            "mean": -0.0075420941287423675,
+            "median": -0.01135643923438412,
+            "minimum": -0.013803469762070364,
+            "maximum": 0.00612206216031197
+          },
+          "relative_waveform_error_db": {
+            "mean": -52.789079505259885,
+            "median": -49.43928307306676,
+            "minimum": -74.22984250932154,
+            "maximum": -48.72260505295163
+          },
+          "max_abs_sample_error": {
+            "mean": 0.01047497924796685,
+            "median": 0.011978447437286377,
+            "minimum": 3.921729512512684e-05,
+            "maximum": 0.01658397912979126
+          }
+        },
+        "candidate": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.01658397912979126,
+          "level_abs_error_db": {
+            "mean": 0.00824552142339596,
+            "median": 0.01135643923438412,
+            "minimum": 4.582472472591803e-05,
+            "maximum": 0.013803469762070364
+          },
+          "level_signed_error_db": {
+            "mean": -0.0075420941287423675,
+            "median": -0.01135643923438412,
+            "minimum": -0.013803469762070364,
+            "maximum": 0.00612206216031197
+          },
+          "relative_waveform_error_db": {
+            "mean": -52.789079505259885,
+            "median": -49.43928307306676,
+            "minimum": -74.22984250932154,
+            "maximum": -48.72260505295163
+          },
+          "max_abs_sample_error": {
+            "mean": 0.01047497924796685,
+            "median": 0.011978447437286377,
+            "minimum": 3.921729512512684e-05,
+            "maximum": 0.01658397912979126
+          }
+        },
+        "mean_absolute_level_error_reduction_percent": 0.0
+      },
+      "after_first_0_5_seconds": {
+        "baseline": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.012450575828552246,
+          "level_abs_error_db": {
+            "mean": 0.008101872799647662,
+            "median": 0.011379546452820577,
+            "minimum": 4.0371528015725744e-05,
+            "maximum": 0.01405977542025294
+          },
+          "level_signed_error_db": {
+            "mean": -0.007952150528326256,
+            "median": -0.011379546452820577,
+            "minimum": -0.01405977542025294,
+            "maximum": 0.0008981528055471699
+          },
+          "relative_waveform_error_db": {
+            "mean": -54.50412071068099,
+            "median": -49.52876311095452,
+            "minimum": -76.00065800222457,
+            "maximum": -48.13953619417377
+          },
+          "max_abs_sample_error": {
+            "mean": 0.009419487504702475,
+            "median": 0.011978447437286377,
+            "minimum": 3.039836883544922e-05,
+            "maximum": 0.012450575828552246
+          }
+        },
+        "candidate": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.012450575828552246,
+          "level_abs_error_db": {
+            "mean": 0.008101872799647662,
+            "median": 0.011379546452820577,
+            "minimum": 4.0371528015725744e-05,
+            "maximum": 0.01405977542025294
+          },
+          "level_signed_error_db": {
+            "mean": -0.007952150528326256,
+            "median": -0.011379546452820577,
+            "minimum": -0.01405977542025294,
+            "maximum": 0.0008981528055471699
+          },
+          "relative_waveform_error_db": {
+            "mean": -54.50412071068099,
+            "median": -49.52876311095452,
+            "minimum": -76.00065800222457,
+            "maximum": -48.13953619417377
+          },
+          "max_abs_sample_error": {
+            "mean": 0.009419487504702475,
+            "median": 0.011978447437286377,
+            "minimum": 3.039836883544922e-05,
+            "maximum": 0.012450575828552246
+          }
+        },
+        "mean_absolute_level_error_reduction_percent": 0.0
+      }
+    },
+    "F50_C75_G0": {
+      "cases": 9,
+      "raw": {
+        "baseline": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.021759033203125,
+          "level_abs_error_db": {
+            "mean": 0.010749415647420305,
+            "median": 0.013910697597564692,
+            "minimum": 0.0006250606208375586,
+            "maximum": 0.017121986587377513
+          },
+          "level_signed_error_db": {
+            "mean": -0.009628321776615965,
+            "median": -0.013910697597564692,
+            "minimum": -0.017121986587377513,
+            "maximum": 0.005044922418619535
+          },
+          "relative_waveform_error_db": {
+            "mean": -48.51415273025182,
+            "median": -47.21155648009207,
+            "minimum": -54.203406968133194,
+            "maximum": -46.38014459173824
+          },
+          "max_abs_sample_error": {
+            "mean": 0.017881592114766438,
+            "median": 0.017854154109954834,
+            "minimum": 0.010986506938934326,
+            "maximum": 0.021759033203125
+          }
+        },
+        "candidate": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.021759033203125,
+          "level_abs_error_db": {
+            "mean": 0.010749415647420305,
+            "median": 0.013910697597564692,
+            "minimum": 0.0006250606208375586,
+            "maximum": 0.017121986587377513
+          },
+          "level_signed_error_db": {
+            "mean": -0.009628321776615965,
+            "median": -0.013910697597564692,
+            "minimum": -0.017121986587377513,
+            "maximum": 0.005044922418619535
+          },
+          "relative_waveform_error_db": {
+            "mean": -48.51415273025182,
+            "median": -47.21155648009207,
+            "minimum": -54.203406968133194,
+            "maximum": -46.38014459173824
+          },
+          "max_abs_sample_error": {
+            "mean": 0.017881592114766438,
+            "median": 0.017854154109954834,
+            "minimum": 0.010986506938934326,
+            "maximum": 0.021759033203125
+          }
+        },
+        "mean_absolute_level_error_reduction_percent": 0.0
+      },
+      "after_first_0_5_seconds": {
+        "baseline": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.01798909902572632,
+          "level_abs_error_db": {
+            "mean": 0.013511518353914632,
+            "median": 0.014944497701473658,
+            "minimum": 0.00012454931069783015,
+            "maximum": 0.02967353488705271
+          },
+          "level_signed_error_db": {
+            "mean": -0.013483840729315114,
+            "median": -0.014944497701473658,
+            "minimum": -0.02967353488705271,
+            "maximum": 0.00012454931069783015
+          },
+          "relative_waveform_error_db": {
+            "mean": -50.69254047946158,
+            "median": -46.983668830405875,
+            "minimum": -76.55961714484397,
+            "maximum": -43.25711300233631
+          },
+          "max_abs_sample_error": {
+            "mean": 0.015875099433792964,
+            "median": 0.017854154109954834,
+            "minimum": 7.008016109466553e-05,
+            "maximum": 0.01798909902572632
+          }
+        },
+        "candidate": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.01798909902572632,
+          "level_abs_error_db": {
+            "mean": 0.013511518353914632,
+            "median": 0.014944497701473658,
+            "minimum": 0.00012454931069783015,
+            "maximum": 0.02967353488705271
+          },
+          "level_signed_error_db": {
+            "mean": -0.013483840729315114,
+            "median": -0.014944497701473658,
+            "minimum": -0.02967353488705271,
+            "maximum": 0.00012454931069783015
+          },
+          "relative_waveform_error_db": {
+            "mean": -50.69254047946158,
+            "median": -46.983668830405875,
+            "minimum": -76.55961714484397,
+            "maximum": -43.25711300233631
+          },
+          "max_abs_sample_error": {
+            "mean": 0.015875099433792964,
+            "median": 0.017854154109954834,
+            "minimum": 7.008016109466553e-05,
+            "maximum": 0.01798909902572632
+          }
+        },
+        "mean_absolute_level_error_reduction_percent": 0.0
+      }
+    },
+    "F75_C0_G0": {
+      "cases": 9,
+      "raw": {
+        "baseline": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.03152865171432495,
+          "level_abs_error_db": {
+            "mean": 0.0006671074398501256,
+            "median": 7.513615673282459e-05,
+            "minimum": 1.7907039762121713e-06,
+            "maximum": 0.004418933693788318
+          },
+          "level_signed_error_db": {
+            "mean": 0.0005209367412702331,
+            "median": 1.9592749477492788e-05,
+            "minimum": -0.0003262851198737593,
+            "maximum": 0.004418933693788318
+          },
+          "relative_waveform_error_db": {
+            "mean": -64.61309673429834,
+            "median": -62.600115929633574,
+            "minimum": -75.95850094492826,
+            "maximum": -53.901358547013
+          },
+          "max_abs_sample_error": {
+            "mean": 0.011304905017217001,
+            "median": 0.005011796951293945,
+            "minimum": 0.0008603930473327637,
+            "maximum": 0.03152865171432495
+          }
+        },
+        "candidate": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.03152865171432495,
+          "level_abs_error_db": {
+            "mean": 0.0006671074398501256,
+            "median": 7.513615673282459e-05,
+            "minimum": 1.7907039762121713e-06,
+            "maximum": 0.004418933693788318
+          },
+          "level_signed_error_db": {
+            "mean": 0.0005209367412702331,
+            "median": 1.9592749477492788e-05,
+            "minimum": -0.0003262851198737593,
+            "maximum": 0.004418933693788318
+          },
+          "relative_waveform_error_db": {
+            "mean": -64.61309673429834,
+            "median": -62.600115929633574,
+            "minimum": -75.95850094492826,
+            "maximum": -53.901358547013
+          },
+          "max_abs_sample_error": {
+            "mean": 0.011304905017217001,
+            "median": 0.005011796951293945,
+            "minimum": 0.0008603930473327637,
+            "maximum": 0.03152865171432495
+          }
+        },
+        "mean_absolute_level_error_reduction_percent": 0.0
+      },
+      "after_first_0_5_seconds": {
+        "baseline": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.0036760568618774414,
+          "level_abs_error_db": {
+            "mean": 0.00014060784764340854,
+            "median": 5.922651390699585e-05,
+            "minimum": 5.949130830185112e-06,
+            "maximum": 0.0006443986473954055
+          },
+          "level_signed_error_db": {
+            "mean": -8.359745700565252e-05,
+            "median": 2.526805913927177e-05,
+            "minimum": -0.0006443986473954055,
+            "maximum": 0.00011101295232052166
+          },
+          "relative_waveform_error_db": {
+            "mean": -71.77375412212814,
+            "median": -72.37864265551713,
+            "minimum": -76.02999386057901,
+            "maximum": -62.73840497633547
+          },
+          "max_abs_sample_error": {
+            "mean": 0.001061779757340749,
+            "median": 0.0008462071418762207,
+            "minimum": 4.910677671432495e-05,
+            "maximum": 0.0036760568618774414
+          }
+        },
+        "candidate": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.0036760568618774414,
+          "level_abs_error_db": {
+            "mean": 0.00014060784764340854,
+            "median": 5.922651390699585e-05,
+            "minimum": 5.949130830185112e-06,
+            "maximum": 0.0006443986473954055
+          },
+          "level_signed_error_db": {
+            "mean": -8.359745700565252e-05,
+            "median": 2.526805913927177e-05,
+            "minimum": -0.0006443986473954055,
+            "maximum": 0.00011101295232052166
+          },
+          "relative_waveform_error_db": {
+            "mean": -71.77375412212814,
+            "median": -72.37864265551713,
+            "minimum": -76.02999386057901,
+            "maximum": -62.73840497633547
+          },
+          "max_abs_sample_error": {
+            "mean": 0.001061779757340749,
+            "median": 0.0008462071418762207,
+            "minimum": 4.910677671432495e-05,
+            "maximum": 0.0036760568618774414
+          }
+        },
+        "mean_absolute_level_error_reduction_percent": 0.0
+      }
+    },
+    "F75_C100_G0": {
+      "cases": 9,
+      "raw": {
+        "baseline": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.03308480978012085,
+          "level_abs_error_db": {
+            "mean": 0.009765619785861053,
+            "median": 0.012174063246146005,
+            "minimum": 0.0003552801811004258,
+            "maximum": 0.01608658297287846
+          },
+          "level_signed_error_db": {
+            "mean": -0.009686668634505402,
+            "median": -0.012174063246146005,
+            "minimum": -0.01608658297287846,
+            "maximum": 0.0003552801811004258
+          },
+          "relative_waveform_error_db": {
+            "mean": -48.917902585645805,
+            "median": -47.360407028555215,
+            "minimum": -58.10935283740839,
+            "maximum": -46.18656956541451
+          },
+          "max_abs_sample_error": {
+            "mean": 0.025200764338175457,
+            "median": 0.02368539571762085,
+            "minimum": 0.0207940936088562,
+            "maximum": 0.03308480978012085
+          }
+        },
+        "candidate": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.03308480978012085,
+          "level_abs_error_db": {
+            "mean": 0.009765619785861053,
+            "median": 0.012174063246146005,
+            "minimum": 0.0003552801811004258,
+            "maximum": 0.01608658297287846
+          },
+          "level_signed_error_db": {
+            "mean": -0.009686668634505402,
+            "median": -0.012174063246146005,
+            "minimum": -0.01608658297287846,
+            "maximum": 0.0003552801811004258
+          },
+          "relative_waveform_error_db": {
+            "mean": -48.917902585645805,
+            "median": -47.360407028555215,
+            "minimum": -58.10935283740839,
+            "maximum": -46.18656956541451
+          },
+          "max_abs_sample_error": {
+            "mean": 0.025200764338175457,
+            "median": 0.02368539571762085,
+            "minimum": 0.0207940936088562,
+            "maximum": 0.03308480978012085
+          }
+        },
+        "mean_absolute_level_error_reduction_percent": 0.0
+      },
+      "after_first_0_5_seconds": {
+        "baseline": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.023812055587768555,
+          "level_abs_error_db": {
+            "mean": 0.009727136799108058,
+            "median": 0.012329256339554728,
+            "minimum": 0.00032074690939509765,
+            "maximum": 0.01616859318142616
+          },
+          "level_signed_error_db": {
+            "mean": -0.009727136799108058,
+            "median": -0.012329256339554728,
+            "minimum": -0.01616859318142616,
+            "maximum": -0.00032074690939509765
+          },
+          "relative_waveform_error_db": {
+            "mean": -51.386842719933796,
+            "median": -47.261839068359265,
+            "minimum": -72.97066087098592,
+            "maximum": -46.15462861661706
+          },
+          "max_abs_sample_error": {
+            "mean": 0.02103400230407715,
+            "median": 0.023666977882385254,
+            "minimum": 7.385015487670898e-05,
+            "maximum": 0.023812055587768555
+          }
+        },
+        "candidate": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.023812055587768555,
+          "level_abs_error_db": {
+            "mean": 0.009727136799108058,
+            "median": 0.012329256339554728,
+            "minimum": 0.00032074690939509765,
+            "maximum": 0.01616859318142616
+          },
+          "level_signed_error_db": {
+            "mean": -0.009727136799108058,
+            "median": -0.012329256339554728,
+            "minimum": -0.01616859318142616,
+            "maximum": -0.00032074690939509765
+          },
+          "relative_waveform_error_db": {
+            "mean": -51.386842719933796,
+            "median": -47.261839068359265,
+            "minimum": -72.97066087098592,
+            "maximum": -46.15462861661706
+          },
+          "max_abs_sample_error": {
+            "mean": 0.02103400230407715,
+            "median": 0.023666977882385254,
+            "minimum": 7.385015487670898e-05,
+            "maximum": 0.023812055587768555
+          }
+        },
+        "mean_absolute_level_error_reduction_percent": 0.0
+      }
+    },
+    "F75_C25_G0": {
+      "cases": 9,
+      "raw": {
+        "baseline": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.03126782178878784,
+          "level_abs_error_db": {
+            "mean": 0.004416610623451185,
+            "median": 0.005426343708707648,
+            "minimum": 0.00030670375069519196,
+            "maximum": 0.006840053143943869
+          },
+          "level_signed_error_db": {
+            "mean": -0.0037005705860221954,
+            "median": -0.005426343708707648,
+            "minimum": -0.006840053143943869,
+            "maximum": 0.00266890791551333
+          },
+          "relative_waveform_error_db": {
+            "mean": -55.548970898811476,
+            "median": -54.946094473916474,
+            "minimum": -62.151314789361216,
+            "maximum": -53.355349390568556
+          },
+          "max_abs_sample_error": {
+            "mean": 0.014514466126759848,
+            "median": 0.011521577835083008,
+            "minimum": 0.005040645599365234,
+            "maximum": 0.03126782178878784
+          }
+        },
+        "candidate": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.03126782178878784,
+          "level_abs_error_db": {
+            "mean": 0.004416610623451185,
+            "median": 0.005426343708707648,
+            "minimum": 0.00030670375069519196,
+            "maximum": 0.006840053143943869
+          },
+          "level_signed_error_db": {
+            "mean": -0.0037005705860221954,
+            "median": -0.005426343708707648,
+            "minimum": -0.006840053143943869,
+            "maximum": 0.00266890791551333
+          },
+          "relative_waveform_error_db": {
+            "mean": -55.548970898811476,
+            "median": -54.946094473916474,
+            "minimum": -62.151314789361216,
+            "maximum": -53.355349390568556
+          },
+          "max_abs_sample_error": {
+            "mean": 0.014514466126759848,
+            "median": 0.011521577835083008,
+            "minimum": 0.005040645599365234,
+            "maximum": 0.03126782178878784
+          }
+        },
+        "mean_absolute_level_error_reduction_percent": 0.0
+      },
+      "after_first_0_5_seconds": {
+        "baseline": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.006394445896148682,
+          "level_abs_error_db": {
+            "mean": 0.004265618809004421,
+            "median": 0.005214097751744529,
+            "minimum": 0.00037156072982114097,
+            "maximum": 0.006746069144144329
+          },
+          "level_signed_error_db": {
+            "mean": -0.004183049757933056,
+            "median": -0.005214097751744529,
+            "minimum": -0.006746069144144329,
+            "maximum": 0.00037156072982114097
+          },
+          "relative_waveform_error_db": {
+            "mean": -59.09594788915225,
+            "median": -55.77779380426871,
+            "minimum": -71.49766837718008,
+            "maximum": -54.94130351598002
+          },
+          "max_abs_sample_error": {
+            "mean": 0.005432882242732578,
+            "median": 0.006170988082885742,
+            "minimum": 9.326636791229248e-05,
+            "maximum": 0.006394445896148682
+          }
+        },
+        "candidate": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.006394445896148682,
+          "level_abs_error_db": {
+            "mean": 0.004265618809004421,
+            "median": 0.005214097751744529,
+            "minimum": 0.00037156072982114097,
+            "maximum": 0.006746069144144329
+          },
+          "level_signed_error_db": {
+            "mean": -0.004183049757933056,
+            "median": -0.005214097751744529,
+            "minimum": -0.006746069144144329,
+            "maximum": 0.00037156072982114097
+          },
+          "relative_waveform_error_db": {
+            "mean": -59.09594788915225,
+            "median": -55.77779380426871,
+            "minimum": -71.49766837718008,
+            "maximum": -54.94130351598002
+          },
+          "max_abs_sample_error": {
+            "mean": 0.005432882242732578,
+            "median": 0.006170988082885742,
+            "minimum": 9.326636791229248e-05,
+            "maximum": 0.006394445896148682
+          }
+        },
+        "mean_absolute_level_error_reduction_percent": 0.0
+      }
+    },
+    "F75_C50_G0": {
+      "cases": 9,
+      "raw": {
+        "baseline": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.030161850154399872,
+          "level_abs_error_db": {
+            "mean": 0.010555926618594934,
+            "median": 0.01148953400030317,
+            "minimum": 0.0001151567233641515,
+            "maximum": 0.026837689657570607
+          },
+          "level_signed_error_db": {
+            "mean": -0.010337917853801719,
+            "median": -0.01148953400030317,
+            "minimum": -0.026837689657570607,
+            "maximum": 0.0009810394415694645
+          },
+          "relative_waveform_error_db": {
+            "mean": -50.13733547981389,
+            "median": -49.49399946518743,
+            "minimum": -54.74067956713142,
+            "maximum": -45.897039513686984
+          },
+          "max_abs_sample_error": {
+            "mean": 0.016342188749048445,
+            "median": 0.012379109859466553,
+            "minimum": 0.011320888996124268,
+            "maximum": 0.030161850154399872
+          }
+        },
+        "candidate": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.030161850154399872,
+          "level_abs_error_db": {
+            "mean": 0.010555926618594934,
+            "median": 0.01148953400030317,
+            "minimum": 0.0001151567233641515,
+            "maximum": 0.026837689657570607
+          },
+          "level_signed_error_db": {
+            "mean": -0.010337917853801719,
+            "median": -0.01148953400030317,
+            "minimum": -0.026837689657570607,
+            "maximum": 0.0009810394415694645
+          },
+          "relative_waveform_error_db": {
+            "mean": -50.13733547981389,
+            "median": -49.49399946518743,
+            "minimum": -54.74067956713142,
+            "maximum": -45.897039513686984
+          },
+          "max_abs_sample_error": {
+            "mean": 0.016342188749048445,
+            "median": 0.012379109859466553,
+            "minimum": 0.011320888996124268,
+            "maximum": 0.030161850154399872
+          }
+        },
+        "mean_absolute_level_error_reduction_percent": 0.0
+      },
+      "after_first_0_5_seconds": {
+        "baseline": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.012379109859466553,
+          "level_abs_error_db": {
+            "mean": 0.01058553141475708,
+            "median": 0.011053533392240134,
+            "minimum": 0.0003070815484704781,
+            "maximum": 0.02605240465887171
+          },
+          "level_signed_error_db": {
+            "mean": -0.01058553141475708,
+            "median": -0.011053533392240134,
+            "minimum": -0.02605240465887171,
+            "maximum": -0.0003070815484704781
+          },
+          "relative_waveform_error_db": {
+            "mean": -51.233761585349846,
+            "median": -49.707945866748474,
+            "minimum": -62.71409123332287,
+            "maximum": -46.02591117714661
+          },
+          "max_abs_sample_error": {
+            "mean": 0.011956089072757296,
+            "median": 0.011980235576629639,
+            "minimum": 0.011320888996124268,
+            "maximum": 0.012379109859466553
+          }
+        },
+        "candidate": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.012379109859466553,
+          "level_abs_error_db": {
+            "mean": 0.01058553141475708,
+            "median": 0.011053533392240134,
+            "minimum": 0.0003070815484704781,
+            "maximum": 0.02605240465887171
+          },
+          "level_signed_error_db": {
+            "mean": -0.01058553141475708,
+            "median": -0.011053533392240134,
+            "minimum": -0.02605240465887171,
+            "maximum": -0.0003070815484704781
+          },
+          "relative_waveform_error_db": {
+            "mean": -51.233761585349846,
+            "median": -49.707945866748474,
+            "minimum": -62.71409123332287,
+            "maximum": -46.02591117714661
+          },
+          "max_abs_sample_error": {
+            "mean": 0.011956089072757296,
+            "median": 0.011980235576629639,
+            "minimum": 0.011320888996124268,
+            "maximum": 0.012379109859466553
+          }
+        },
+        "mean_absolute_level_error_reduction_percent": 0.0
+      }
+    },
+    "F75_C75_G0": {
+      "cases": 9,
+      "raw": {
+        "baseline": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.03177320957183838,
+          "level_abs_error_db": {
+            "mean": 0.011330661202726015,
+            "median": 0.011368759216583424,
+            "minimum": 0.00021085639900775277,
+            "maximum": 0.025005432183823117
+          },
+          "level_signed_error_db": {
+            "mean": -0.011330661202726015,
+            "median": -0.011368759216583424,
+            "minimum": -0.025005432183823117,
+            "maximum": -0.00021085639900775277
+          },
+          "relative_waveform_error_db": {
+            "mean": -48.295679679958,
+            "median": -48.017431355945604,
+            "minimum": -53.131002906044685,
+            "maximum": -43.632448000868116
+          },
+          "max_abs_sample_error": {
+            "mean": 0.020741470985942416,
+            "median": 0.017906785011291504,
+            "minimum": 0.015891969203948975,
+            "maximum": 0.03177320957183838
+          }
+        },
+        "candidate": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.03177320957183838,
+          "level_abs_error_db": {
+            "mean": 0.011330661202726015,
+            "median": 0.011368759216583424,
+            "minimum": 0.00021085639900775277,
+            "maximum": 0.025005432183823117
+          },
+          "level_signed_error_db": {
+            "mean": -0.011330661202726015,
+            "median": -0.011368759216583424,
+            "minimum": -0.025005432183823117,
+            "maximum": -0.00021085639900775277
+          },
+          "relative_waveform_error_db": {
+            "mean": -48.295679679958,
+            "median": -48.017431355945604,
+            "minimum": -53.131002906044685,
+            "maximum": -43.632448000868116
+          },
+          "max_abs_sample_error": {
+            "mean": 0.020741470985942416,
+            "median": 0.017906785011291504,
+            "minimum": 0.015891969203948975,
+            "maximum": 0.03177320957183838
+          }
+        },
+        "mean_absolute_level_error_reduction_percent": 0.0
+      },
+      "after_first_0_5_seconds": {
+        "baseline": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.018096446990966797,
+          "level_abs_error_db": {
+            "mean": 0.012231861615276982,
+            "median": 0.011426680714680781,
+            "minimum": 0.0014420212568868607,
+            "maximum": 0.024378547163362185
+          },
+          "level_signed_error_db": {
+            "mean": -0.012231861615276982,
+            "median": -0.011426680714680781,
+            "minimum": -0.024378547163362185,
+            "maximum": -0.0014420212568868607
+          },
+          "relative_waveform_error_db": {
+            "mean": -48.51985098956445,
+            "median": -48.16566654264662,
+            "minimum": -56.22176022961642,
+            "maximum": -43.76293434814991
+          },
+          "max_abs_sample_error": {
+            "mean": 0.017651531431410048,
+            "median": 0.017851293087005615,
+            "minimum": 0.015891969203948975,
+            "maximum": 0.018096446990966797
+          }
+        },
+        "candidate": {
+          "numerical_agreement_cases": 0,
+          "sample_identical_cases": 0,
+          "maximum_absolute_sample_error": 0.018096446990966797,
+          "level_abs_error_db": {
+            "mean": 0.012231861615276982,
+            "median": 0.011426680714680781,
+            "minimum": 0.0014420212568868607,
+            "maximum": 0.024378547163362185
+          },
+          "level_signed_error_db": {
+            "mean": -0.012231861615276982,
+            "median": -0.011426680714680781,
+            "minimum": -0.024378547163362185,
+            "maximum": -0.0014420212568868607
+          },
+          "relative_waveform_error_db": {
+            "mean": -48.51985098956445,
+            "median": -48.16566654264662,
+            "minimum": -56.22176022961642,
+            "maximum": -43.76293434814991
+          },
+          "max_abs_sample_error": {
+            "mean": 0.017651531431410048,
+            "median": 0.017851293087005615,
+            "minimum": 0.015891969203948975,
+            "maximum": 0.018096446990966797
+          }
+        },
+        "mean_absolute_level_error_reduction_percent": 0.0
+      }
+    }
+  }
+}
