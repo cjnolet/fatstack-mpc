@@ -1,0 +1,93 @@
+{
+  "scope": "Read-only dependency, count and aggregate-gate closure. Does not rerender audio or independently recompute every metric from audio.",
+  "all_frozen_dependencies_unchanged": true,
+  "dependency_checks": [
+    {
+      "lock": "EXISTING-TRANSFER.json dependencies",
+      "files_checked": 18,
+      "mismatches": []
+    },
+    {
+      "lock": "COEFFICIENT-UNCERTAINTY.json dependencies",
+      "files_checked": 5,
+      "mismatches": []
+    },
+    {
+      "lock": "arithmetic-comparison/FROZEN-BEFORE.json",
+      "files_checked": 142,
+      "mismatches": []
+    },
+    {
+      "lock": "arithmetic-comparison/broad1056/FROZEN-BEFORE.json",
+      "files_checked": 2193,
+      "mismatches": []
+    },
+    {
+      "lock": "broad1056 build H0",
+      "files_checked": 5,
+      "mismatches": []
+    },
+    {
+      "lock": "broad1056 build H1",
+      "files_checked": 5,
+      "mismatches": []
+    }
+  ],
+  "narrow_cases": 50,
+  "broad_cases": 1056,
+  "broad_reference_cases": 943,
+  "all_H0_actual_ARM_goldens_exact": true,
+  "all_H1_finite": true,
+  "static_guards_pass": true,
+  "broad_static_worst_max": 5.960464477539063e-08,
+  "gate_recomputed_from_all_nine_groups": true,
+  "failed_groups": [
+    {
+      "corpus": "legacy616",
+      "rate": 44100,
+      "failed": [
+        "gate_worst_max"
+      ]
+    },
+    {
+      "corpus": "legacy616",
+      "rate": 48000,
+      "failed": [
+        "gate_mean_strictly_improves",
+        "gate_worst_max"
+      ]
+    },
+    {
+      "corpus": "legacy616",
+      "rate": 96000,
+      "failed": [
+        "gate_mean_strictly_improves",
+        "gate_worst_max"
+      ]
+    },
+    {
+      "corpus": "v7ref84",
+      "rate": 48000,
+      "failed": [
+        "gate_mean_strictly_improves",
+        "gate_worst_max"
+      ]
+    },
+    {
+      "corpus": "v7ref84",
+      "rate": 96000,
+      "failed": [
+        "gate_mean_strictly_improves",
+        "gate_worst_max"
+      ]
+    }
+  ],
+  "decision": "REJECT_ENGINEERING_GATE_NO_PROMOTION",
+  "new_reference_recordings": 0,
+  "production_Git_or_device_changes_by_study": false,
+  "independent_read_only_review": {
+    "agent": "exact_startup",
+    "conclusion": "Reject H1 under frozen broader gate.",
+    "scope": "All nine aggregate gate dictionaries, 1056 rows, H0 exact flags, unchanged H1 source; no native-audio metric recomputation, writes, or renders."
+  }
+}

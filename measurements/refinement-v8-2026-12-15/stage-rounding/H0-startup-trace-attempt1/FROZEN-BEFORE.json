@@ -1,0 +1,54 @@
+{
+  "before_trace_outputs": true,
+  "purpose": "Two own-H0 neutral startup checkpoints only; no alternate algorithm/new reference/parameter grid.",
+  "command": [
+    "clang++",
+    "-std=c++17",
+    "-O3",
+    "-fvisibility=hidden",
+    "-shared",
+    "-dynamiclib",
+    "-isystem",
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+    "-I/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/stage-rounding/sdk",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/stage-rounding/H0-startup-trace/bridge.cpp",
+    "-o",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/stage-rounding/H0-startup-trace/render.dylib"
+  ],
+  "files": {
+    "H0-startup-trace/FastApproxMath.h": "045045860b5fbb610c57577b8781e4450ddf5c80eace18657dce2f45b2df6ed4",
+    "H0-startup-trace/render.dylib": "9e8c8d5e98604b856b79302519024257c03f7e33d667373d5e2a01fbe67ed445",
+    "H0-startup-trace/compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "H0-startup-trace/bridge.cpp": "e90d0e3f94689ce775cb8e300f704dc9cf0e82e684576b4bae8e905a57c47040",
+    "H0-startup-trace/model.cpp": "58ca87f53b72575c6282c44e1efac9b1b55c4326750c3db4c68836d123f1bfb0"
+  },
+  "existing_source_lock_sha256": "8f587a5f93853dab7af203407c7f666fdd5dd11771fd128ad8bd6770ee241a56",
+  "cases": [
+    "v6fresh243/0617",
+    "v6fresh243/0624"
+  ],
+  "tags": {
+    "0": "raw_input",
+    "10": "HP1_output",
+    "11": "HP2_output",
+    "12": "Color_output",
+    "20": "inputGain_input",
+    "21": "inputGain_output",
+    "22": "inputGain_factor",
+    "30": "compressor_level",
+    "31": "envelope_previous",
+    "32": "envelope_updated",
+    "33": "detector_ratio",
+    "34": "reduction",
+    "35": "threshold",
+    "36": "linearGain",
+    "37": "fatGain",
+    "38": "rawMakeup",
+    "40": "compressor_output",
+    "50": "limiter_input",
+    "51": "limiter_output",
+    "52": "limiter_knee_start",
+    "53": "Output_gain"
+  },
+  "precision": "Buffers/control calculations are original H0 types; values exported as exact double. HP processMeasured returns promoted float; InputGain/threshold/makeup/reduction controls originate float, envelope/ratio/Color signal state are double."
+}

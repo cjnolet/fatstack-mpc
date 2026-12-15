@@ -1,0 +1,39 @@
+{
+  "cases": [
+    {
+      "name": "F0",
+      "parameters": {
+        "Output": 0.8,
+        "Fatness": 0.0,
+        "Color": 0.0,
+        "Gain": 0.5
+      }
+    },
+    {
+      "name": "F100",
+      "parameters": {
+        "Output": 0.8,
+        "Fatness": 1.0,
+        "Color": 0.0,
+        "Gain": 0.5
+      }
+    },
+    {
+      "name": "F0_to100",
+      "parameters": {
+        "Output": 0.8,
+        "Fatness": 0.0,
+        "Color": 0.0,
+        "Gain": 0.5
+      },
+      "events": [
+        {
+          "frame": 192000,
+          "parameters": {
+            "Fatness": 1.0
+          }
+        }
+      ]
+    }
+  ]
+}

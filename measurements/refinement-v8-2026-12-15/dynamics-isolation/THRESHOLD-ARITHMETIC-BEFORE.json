@@ -1,0 +1,51 @@
+{
+  "scope": "Exploratory algebra/precision comparison prompted by frozen v8 residual; not new validation or candidate selection.",
+  "models": [
+    [
+      "standard_db_float_target",
+      "float_delta_fma_current"
+    ],
+    [
+      "standard_db_float_target",
+      "float_delta_unfused"
+    ],
+    [
+      "standard_db_float_target",
+      "float_weighted_sum_unfused"
+    ],
+    [
+      "standard_db_float_target",
+      "double_delta_fma"
+    ],
+    [
+      "public_fast_db_float_target",
+      "float_delta_fma_current"
+    ],
+    [
+      "public_fast_db_float_target",
+      "float_delta_unfused"
+    ],
+    [
+      "public_fast_db_float_target",
+      "float_weighted_sum_unfused"
+    ],
+    [
+      "public_fast_db_float_target",
+      "double_delta_fma"
+    ]
+  ],
+  "coefficient_fit": false,
+  "attack_release_unchanged": true,
+  "control_decay_unchanged": true,
+  "makeup_taken_from_actual_weak_reference": true,
+  "input": "Frozen actual F0 strong reference, no limiter inversion; 7 unique block1 cases. Other blocks are duplicates, not independent evidence.",
+  "inverse_samples": "Each nonzero-F case: event+1024/+2048/+4096 and the prior fixed-envelope worst frame, if observed reduction<.999. F100 uses event0.",
+  "inverse": "Enumerate public pow on positive float ratio words within\u00b132768words of ordinary inverse; retain min/max compatible words under conditional scalar output-quantization bounds. State/envelope coordinates remain assumptions.",
+  "files": {
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/dynamics-isolation/FROZEN-BEFORE.json": "9ce4fdc0957894bd9dc77b0ffbd4a6c458a149dedaf8d635e65973766b580ecf",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/dynamics-isolation/RESULTS.json": "d23cbf7331017dc8c628ac973c044262b0bd75cdc171aea8e3aa059f5661872c",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/dynamics-isolation/public-math/thresholds.cpp": "29a1054988cdeb9889dac2de45648199df395a088869e8c0fa1031b728d09fa1",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/dynamics-isolation/threshold_arithmetic.py": "93dda138a854dd82f42c7ac33096914b44546e66668c7711b38dc9daeadce76b",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/dynamics-isolation/public-math/FastApproxMath.h": "045045860b5fbb610c57577b8781e4450ddf5c80eace18657dce2f45b2df6ed4"
+  }
+}

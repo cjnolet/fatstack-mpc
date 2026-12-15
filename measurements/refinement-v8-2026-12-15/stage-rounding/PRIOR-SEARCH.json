@@ -1,0 +1,23 @@
+{
+  "exact_variant_found": false,
+  "scope": "Search of earlier source/scripts/reports including v4/v5/v6/v7 HP arithmetic, Color state/ramp and dynamics models.",
+  "distinct_prior_tests": [
+    {
+      "path": "tools/trial_color_precision_v6.py",
+      "scope": "Float Color internal state and chained-FMA kernel; not this boundary-only cast."
+    },
+    {
+      "path": "tools/trial_color_ramp_v6.py",
+      "scope": "Color coefficient/state/ramp arithmetic change; not boundary-only cast."
+    },
+    {
+      "path": "tools/research_sample_color_schedule.py",
+      "scope": "Isolated Color arithmetic predictor returns float output, not joint exact-HP/Gain/comp/limiter full graph."
+    },
+    {
+      "path": "tools/research_hp_arithmetic_v5.py",
+      "scope": "Earlier isolated HP/C0/order/gain arithmetic grid before identified HPs; no final207 whole-module-boundary-only cast."
+    }
+  ],
+  "peer_constraints": "Linear knows no exact prior boundary-only cast; dynamics prior float envelope test is distinct. Exact measured HP outputs already use float state/output."
+}

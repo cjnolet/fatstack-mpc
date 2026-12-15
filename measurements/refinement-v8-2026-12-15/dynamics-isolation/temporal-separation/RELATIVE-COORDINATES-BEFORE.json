@@ -1,0 +1,22 @@
+{
+  "scope": "Derived-coordinate analysis of existing frozen18recordings only; no extra audio/parameter fit.",
+  "threshold_identity": "T_step/T_static = ratio_static/ratio_step under a shared Fatness-independent feed-forward envelope and common fixed measured coordinates.",
+  "envelope_identity": "E(t)/E(before key) = ratio(t)/ratio(before key) under settled constant threshold and same fixed coordinates.",
+  "quantization": "Use strict strong/weak final-float output rounding bounds and exact frozen publicpow inverse word enumeration. Expand outer ratio words by their half-ULP rounding cells before forming real-coordinate ratios. Keep all incompatible and near-unity points; do not widen output intervals.",
+  "points": "Reuse all threshold/key offsets declared before these audio outputs. For envelope normalization use exactly the frame immediately before each key event.",
+  "assumptions": [
+    "Feed-forward detector/envelope is independent of Fatness for the same input atC0/G0.",
+    "The scalar strong/weak inference is adequate within the strict final-output intervals; known failures are reported, not removed.",
+    "StaticF100 threshold is settled; equality of lateF-step/static outputs is already checked.",
+    "P\u00b2 and any constant detector gain cancel; inferred relative coordinates are not proprietary internal state observations."
+  ],
+  "no_fit_no_selection": true,
+  "files": {
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/dynamics-isolation/temporal-separation/relative_coordinates.py": "8d18693de2964bad6a3c9747ef0d96094639cd8ea06f3d483a09c2ab751f8579",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/dynamics-isolation/temporal-separation/FROZEN-BEFORE.json": "553397448df4f961da4aff80f407a59725e0068e91d84ecfa85d775dc6029cbf",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/dynamics-isolation/temporal-separation/RESULTS.json": "9702a84d5b0b323ce015d4d228ca4745ac066e7bc0eaa533334fea8e5ef262ae",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/dynamics-isolation/temporal-separation/RENDER-PROVENANCE.json": "ece099597081b1e5fb0838df0236d0dd480057e7efdf78768f90f73b6aefd55a",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/dynamics-isolation/temporal-separation/public-math/thresholds.cpp": "29a1054988cdeb9889dac2de45648199df395a088869e8c0fa1031b728d09fa1",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/dynamics-isolation/temporal-separation/public-math/thresholds.dylib": "f9a60118dea5c3630eb52e0f6bd0c0d1d143bcd7ce7cf9361cc5cf58ef9b8cc2"
+  }
+}

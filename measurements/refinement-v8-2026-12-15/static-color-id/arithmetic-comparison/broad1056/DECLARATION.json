@@ -1,0 +1,17 @@
+{
+  "scope": "Existing-selection expansion of exact frozen H1; no source, constant, coefficient, fit or history-policy changes.",
+  "H0_sha256": "ced2fbc53d2e99fdeddacf2992fad0de21e7e36ca637c7840bc34cf210213857",
+  "H1_sha256": "ad01c15618d6b9e4c3142a6d3b74fe681646e0d106d6fb1c81b4a4a242f2adee",
+  "cases": 1056,
+  "reference_cases": 943,
+  "other_guards": "Nine Output mapping plus104 static-history recordings; no reference claim for these guards.",
+  "gate": [
+    "All1056 H0 outputs reproduce existing ARM goldens exactly; all H1 finite.",
+    "Audio-only mean full raw RMS strictly improves separately in each of legacy616/v6fresh243/v7ref84 at each of44100/48000/96000.",
+    "No corpus/rate full raw worst maximum increases by more than1e-6FS.",
+    "No corpus/rate static C0 control1e-6 pass count decreases.",
+    "All162 nonstatic four-knob and72 nonstatic Color windows remain within1e-6FS of own static output."
+  ],
+  "decision": "Any failure rejects promotion. A passing existing-data selection still requires independent new reference/plugin validation; no LUT, endpoint patch or old-ramp promotion.",
+  "implementation": "Reuse immutable evaluator/summarizer from stage-rounding with a different evidence root and the exact previously compiled H0/H1 libraries. No shared source edit."
+}

@@ -1,0 +1,27 @@
+{
+  "audit_status": "PASS",
+  "preparation_gate_status": "FAIL_RETAINED",
+  "source_and_preparation_pins_unchanged": true,
+  "array_statistics_independently_reproduced": [
+    {
+      "name": "keyA",
+      "maximum_target_ULP": 10906,
+      "first_frame_over1ULP": 8192,
+      "first_frame_over_declared_peak_bound": 13830
+    },
+    {
+      "name": "witness",
+      "maximum_target_ULP": 5456,
+      "first_frame_over1ULP": 8192,
+      "first_frame_over_declared_peak_bound": 61444
+    }
+  ],
+  "modeled_array_sha256": {
+    "keyA-input.npy": "70852d3f65647a603fb991087423e59ebd0a856db4d8c0a82c986a3322d532fd",
+    "keyA-model-output.npy": "294ab1622bcd55710899d6fa850e5ef18937f20cb90211e7e3ecb487f0705f40",
+    "witness-input.npy": "85e08a9b84f39845745cf96f66b73e1d216e758c5f9c54ae97453917e448d8ac",
+    "witness-model-output.npy": "4a09f2b251e12b866aa631a650d95578cd0b97e279095484bc41f1cf80374008"
+  },
+  "no_plugin_plan_or_reference_output_created": true,
+  "bounds_not_relaxed": true
+}

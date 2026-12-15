@@ -1,0 +1,15 @@
+{
+  "scope": "ONE private target-function diagnostic; no new reference/input, fitting, LUT, endpoint patch or production change.",
+  "H0": "Frozen207 ced. Must reproduce all50 existing actual ARM goldens exactly.",
+  "H1": "Replace only colorFilter with the exact existing float calculate body from rejected v6 ramp, explicitly converting its scalar inputs to float. Keep double signal state, current-setting targets, absolute double coefficient interpolation and first snap. Fixed BW1.893, sqrt(public dB) and zero-gain identity branch are inherited target-math assumptions, not newly selected.",
+  "OLD-RAMP": "Unchanged rejected v6 whole-graph source, traced only from canonical cold/default state on actual v7 static full-level input at C0/.04/.11. Diagnostic only; never a candidate or previous-knob mapping.",
+  "prior_audit": "v4 float target tests used float coefficient accumulation and inaccurate HPs. v6 float-state-only retained double target math; v6 floatRAMP also accumulated float endpoints and used float signal state. No prior exact joint-HP float target/double-state/absolute-interpolation combination found.",
+  "predeclared_selection": "Diagnostic only. Report every full raw and after500ms error. Any production follow-up would require lower mean full raw RMS for F0/C.11 at each of3rates, no group worst-max increase>1e-6FS, no C0 pass-count loss, and all72 nonstatic Color history windows<=1e-6FS relative to own static output. No source/constant changes after this lock.",
+  "static_scope": "All32 existing v7 Color histories/scales;18 v6 C0/C.11 white/chirp conditions. No independent generalization claim; existing13tone fits are descriptive effective LTI fits, not intended coefficient targets.",
+  "trace": "Public-access-only instrumented copy; arithmetic/source payload unchanged. trace_static audio must match normal render_schedule before held coefficient inspection. Snapshots at identical original block boundaries6/14/24s and recording end24.25s.",
+  "source_hashes": {
+    "H0": "ced2fbc53d2e99fdeddacf2992fad0de21e7e36ca637c7840bc34cf210213857",
+    "H1": "ad01c15618d6b9e4c3142a6d3b74fe681646e0d106d6fb1c81b4a4a242f2adee",
+    "OLD-RAMP": "3d5e852e5994944d3307d44ba8de03ee5f21d170c8abce1b2c75ed9d810f9fcc"
+  }
+}

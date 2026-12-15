@@ -1,0 +1,87 @@
+{
+  "before_any_new_plugin_output": true,
+  "source_sha256": "ced2fbc53d2e99fdeddacf2992fad0de21e7e36ca637c7840bc34cf210213857",
+  "files": {
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/dynamics-isolation/run.py": "a21fd9d376d8bf160151a24a92ddbbcbcf238e4dea1b44b5676c080cb7a24a38",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v7-2026-12-15/candidate/Fatstack-v027.cpp": "ced2fbc53d2e99fdeddacf2992fad0de21e7e36ca637c7840bc34cf210213857",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/plugins/Fatstack/src/FastApproxMath.h": "045045860b5fbb610c57577b8781e4450ddf5c80eace18657dce2f45b2df6ed4",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v6-2026-12-15/unseen-full-plugin/frozen-host/FatstackRender": "245ccd388752bd79bbe64f10119592878f562d112175e264897fb1668b3ab341",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/dist/0.2.7/FATSTACK.vst3/Contents/MacOS/FATSTACK": "56b19f3d84766a15e8809a541e651f0acbbf3c98674226fd660adcd4adb6ad12",
+    "/Library/Audio/Plug-Ins/VST3/SausageFattener.vst3/Contents/MacOS/SausageFattener": "0d71d09dc70f47df0932d73c9d23a4ca288f9b08789ffede5262801e6dadc93f",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/dynamics-isolation/EXISTING-DATA.json": "8b9c001263f98f2ed4b3901bb1128ea12fda85c8ff053c3a6d973bdb91fc843b",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/dynamics-isolation/input-96000/strong_right_key.wav": "4c09de45f5724f29efbfffc601d62775ba22ba8bf60f57cc27e4654a640ceb39",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/dynamics-isolation/input-96000/weak_uncompressed.wav": "01bc4cf37ea80c477505e21f771f7a0e0e5fb522ddee88fe82fee66f49cd1802",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/dynamics-isolation/plan-fatstack.json": "f026a867c3f442a182362e1b3a4207433e4ab4a9295bac06e83af7e69cc32870",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/dynamics-isolation/plan-reference.json": "02327e07ebf375b8f158c160b106fc66bfbd83b703521d600dd67fe71953422d",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/dynamics-isolation/public-math/FastApproxMath.h": "045045860b5fbb610c57577b8781e4450ddf5c80eace18657dce2f45b2df6ed4",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/dynamics-isolation/public-math/trace.cpp": "2efd0e76e94b4b974cad0545d8984727a84139e4d3006dd541872d34a9ffb2ca"
+  },
+  "rate": 96000,
+  "frames": 32785,
+  "blocks": [
+    1,
+    31,
+    63,
+    64,
+    65
+  ],
+  "cases": [
+    {
+      "name": "F0",
+      "initial_fatness": 0.0,
+      "event": -1
+    },
+    {
+      "name": "F100",
+      "initial_fatness": 1.0,
+      "event": -1
+    },
+    {
+      "name": "F0_to100_at8193",
+      "initial_fatness": 0.0,
+      "event": 8193
+    },
+    {
+      "name": "F0_to100_at8223",
+      "initial_fatness": 0.0,
+      "event": 8223
+    },
+    {
+      "name": "F0_to100_at8255",
+      "initial_fatness": 0.0,
+      "event": 8255
+    },
+    {
+      "name": "F0_to100_at8256",
+      "initial_fatness": 0.0,
+      "event": 8256
+    },
+    {
+      "name": "F0_to100_at8257",
+      "initial_fatness": 0.0,
+      "event": 8257
+    }
+  ],
+  "renderings_per_role": 70,
+  "roles": [
+    "reference",
+    "fatstack"
+  ],
+  "hypothesis": "AtC0/G0, guarded weak input removes compression/limiter confounds and tests exact public makeup recurrence/application clock; paired strong key isolates linked reduction without refitting attack.",
+  "clocks": [
+    "sample update then apply(current)",
+    "one-sample delayed application",
+    "global32-frame hold",
+    "global64-frame hold",
+    "host-block hold(event splits reset block start)"
+  ],
+  "fixed_math": "Existing float-FMA10ms control decay.99896240234375; makeup target1+39F; publicfast_db; accepted peakattack.00839442/release.0006889700889587402; current floatthreshold\u221234F andP\u00b2 normalization. No fitted constants.",
+  "causal_checks_before_attribution": [
+    "All F0 controls belowlimiter, strong andweak leftwitness agree to1e-7FS.",
+    "Weak complete stereo peak<.2FS and strong complete leftwitness peak<.2FS.",
+    "All witness denominators remain>1e-6FS.",
+    "Report F0 andFatness-dependent block invariance separately."
+  ],
+  "analysis": "Complete raw channel/stereo metrics, literalfloatbits, first errors, allclock predictions, pairedstrong/weak reduction and fixedaccepted-envelope prediction. No alignment, gainfit, samplemask, attackfit, sourcecandidate or post-output plan changes.",
+  "limits": "One96k sample-domain public experiment; no universal/reference-match or unique physical-stage claim. Output quantization intervals are conditional scalar-coordinate constraints."
+}

@@ -1,0 +1,53 @@
+{
+  "before_broad_native_outputs": true,
+  "builds": {
+    "H0": {
+      "files": {
+        "native-build/H0/FastApproxMath.h": "045045860b5fbb610c57577b8781e4450ddf5c80eace18657dce2f45b2df6ed4",
+        "native-build/H0/render.dylib": "a0f6a3002a071d3689bb1ef99fd9cf7e326c80be607176c20e1095c52a8401f2",
+        "native-build/H0/compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "native-build/H0/bridge.cpp": "a4e094ed3500ec025351c3f56bd2db886f539a9a4f025a671cd33f3835367c33",
+        "native-build/H0/model.cpp": "61db0f7ddf2660ef0c7e5455dc7c40620c9aec043799362d8b5141828e38c294"
+      },
+      "command": [
+        "clang++",
+        "-std=c++17",
+        "-O3",
+        "-shared",
+        "-dynamiclib",
+        "-fvisibility=hidden",
+        "-isystem",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+        "-I/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/static-color-id/arithmetic-comparison/sdk",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/static-color-id/arithmetic-comparison/native-build/H0/bridge.cpp",
+        "-o",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/static-color-id/arithmetic-comparison/native-build/H0/render.dylib"
+      ],
+      "same_previously_frozen_binary": true
+    },
+    "H1": {
+      "files": {
+        "native-build/H1/FastApproxMath.h": "045045860b5fbb610c57577b8781e4450ddf5c80eace18657dce2f45b2df6ed4",
+        "native-build/H1/render.dylib": "6f67e9ee0aec2909ecb0a2ef053563281b379f9abf8a1e561f04510637ca9414",
+        "native-build/H1/compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "native-build/H1/bridge.cpp": "a4e094ed3500ec025351c3f56bd2db886f539a9a4f025a671cd33f3835367c33",
+        "native-build/H1/model.cpp": "4356f8a6c2c5a8c4f8b96da26233d30be651def48bbae94e1927a209502769f3"
+      },
+      "command": [
+        "clang++",
+        "-std=c++17",
+        "-O3",
+        "-shared",
+        "-dynamiclib",
+        "-fvisibility=hidden",
+        "-isystem",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+        "-I/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/static-color-id/arithmetic-comparison/sdk",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/static-color-id/arithmetic-comparison/native-build/H1/bridge.cpp",
+        "-o",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/static-color-id/arithmetic-comparison/native-build/H1/render.dylib"
+      ],
+      "same_previously_frozen_binary": true
+    }
+  }
+}

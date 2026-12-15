@@ -1,0 +1,605 @@
+{
+  "scope": "Selective completed v8 dynamics source/text checkpoint. Initial140 plus temporal18 complete actual recordings retained locally; inverse and ordinary-carrier failures retained without extra reference audio. No product/Git/device changes or promoted model.",
+  "initial_manifest_sha256": "4a508849f23ec4e4ae8c289ae488f4d9ab811095bff584d060e7a623b72fd27a",
+  "followup_manifests": {
+    "temporal-separation": {
+      "sha256": "daaac7abfeb83707b1b7894c2e01ab239c684f34f4f6bc148a7626fd844b340e",
+      "files": 23
+    },
+    "inverse-hp-instrument": {
+      "sha256": "cf1ffd739ef14c501f7b779007f28b85ed3c7318bbfd9c3859a3024dc769a153",
+      "files": 6
+    },
+    "natural-carrier-check": {
+      "sha256": "ae0ba0bfedb23ddd9b0e4362a5bf76e197e62db6a73dec7c8f824fbe77a768c6",
+      "files": 7
+    }
+  },
+  "selected_files": 145,
+  "files": {
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/CHECKPOINT-README.md": {
+      "sha256": "c564f1774f78c8e4c5433570d4b89b16ceb35d68f1f2255e53aa32737ef343bd",
+      "bytes": 2611
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/EXISTING-DATA.json": {
+      "sha256": "8b9c001263f98f2ed4b3901bb1128ea12fda85c8ff053c3a6d973bdb91fc843b",
+      "bytes": 232751
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/FINAL-AUDIT.json": {
+      "sha256": "3ed7156788e21fa8352252e1515bc13b95ecb6782721e44deb3f7dc5177e3396",
+      "bytes": 689
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/FOLLOWUPS-FINAL-AUDIT.json": {
+      "sha256": "5f90d2932262c99ed56970a7e72ce5d26151e78c95b8915d0c424e4042eb1dc3",
+      "bytes": 922
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/FROZEN-BEFORE.json": {
+      "sha256": "9ce4fdc0957894bd9dc77b0ffbd4a6c458a149dedaf8d635e65973766b580ecf",
+      "bytes": 5147
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/INDEPENDENT-AUDIT.json": {
+      "sha256": "4c9f28cef8ffeaf75d8511618f473fa974e32c4747efaa5c5cbdb429fa532502",
+      "bytes": 49886
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/MANIFEST.json": {
+      "sha256": "4a508849f23ec4e4ae8c289ae488f4d9ab811095bff584d060e7a623b72fd27a",
+      "bytes": 22436
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/README.md": {
+      "sha256": "d8e3cc4d9cd6cd40b2441918d67f60a1274c344aeaff766be7edd08331acc4b9",
+      "bytes": 9980
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/RENDER-PROVENANCE.json": {
+      "sha256": "102e27e69580861bfe5b5562d5d89d3de2771ceb0a2b03b37121572e9ad5f6d8",
+      "bytes": 29269
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/RESULTS.json": {
+      "sha256": "d23cbf7331017dc8c628ac973c044262b0bd75cdc171aea8e3aa059f5661872c",
+      "bytes": 234396
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/THRESHOLD-ARITHMETIC-BEFORE.json": {
+      "sha256": "8aedcdacb6cb35f2908112586578ff4260b3958134d3568c76aa2a5e51598d61",
+      "bytes": 2596
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/THRESHOLD-ARITHMETIC-RESULTS.json": {
+      "sha256": "f0cdabd1a0f38af86f4666f0baaba663834ff382c3eda679ce0f7849578a1200",
+      "bytes": 33493
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/audit.py": {
+      "sha256": "d25adcfa4fb0a88c736bb77a6c0a4a90c5e2dea269d9a1d4673908447d2b4054",
+      "bytes": 6710
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/audit_followups.py": {
+      "sha256": "3a1a8b1a3effdb094cbfad373b60ff10e573a9c1a11915403f91d97f6acd7328",
+      "bytes": 7081
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/frozen-source/Fatstack-v027.cpp": {
+      "sha256": "ced2fbc53d2e99fdeddacf2992fad0de21e7e36ca637c7840bc34cf210213857",
+      "bytes": 22957
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/frozen-source/PROVENANCE.json": {
+      "sha256": "3bb204e501ee47badf9278d68976c64c9d4d7e642f8dcdf4593f441e20dd2927",
+      "bytes": 364
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/inverse-hp-instrument/FINAL-AUDIT.json": {
+      "sha256": "5f1f28daf0ba12117ea066d95f66747e8fe8ffac78c6518e99d469bee43b8e23",
+      "bytes": 991
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/inverse-hp-instrument/MANIFEST.json": {
+      "sha256": "cf1ffd739ef14c501f7b779007f28b85ed3c7318bbfd9c3859a3024dc769a153",
+      "bytes": 1456
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/inverse-hp-instrument/PREPARATION-BEFORE.json": {
+      "sha256": "6d01a13e1950411b480cfb601c6342c7f6f6c8cb4812e2460819959cd79bf927",
+      "bytes": 636
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/inverse-hp-instrument/PREPARATION-RESULTS.json": {
+      "sha256": "fa5c2ac9daf38a88835d822d012f252fa6ae2654f102ff2b9ab810c877a1f0ee",
+      "bytes": 954
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/inverse-hp-instrument/README.md": {
+      "sha256": "6c5215c450400a1f8667a3f224440ba253e30a86bf03ea3f09a006ce08054652",
+      "bytes": 1999
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/inverse-hp-instrument/generate-compile.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/inverse-hp-instrument/generate.cpp": {
+      "sha256": "85c3e2e18c85c70bd3cf36cae39c2f442ceedbb3ec5b2883157c5f376836f256",
+      "bytes": 2614
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/natural-carrier-check/FINAL-AUDIT.json": {
+      "sha256": "0bc4427e4201a34b26d137dca0892d336a32ae6eb951c29be9b3d52091d59e19",
+      "bytes": 688
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/natural-carrier-check/FROZEN-BEFORE.json": {
+      "sha256": "1a06d6adaee92faec010e0d0885b622a75f9fc179acd26365248a90d1760b1d5",
+      "bytes": 1878
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/natural-carrier-check/MANIFEST.json": {
+      "sha256": "ae0ba0bfedb23ddd9b0e4362a5bf76e197e62db6a73dec7c8f824fbe77a768c6",
+      "bytes": 1636
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/natural-carrier-check/README.md": {
+      "sha256": "36536302833deaabd2f1d9d5fc55ab81c53eafb9388da83d25b56f16451c2da2",
+      "bytes": 1634
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/natural-carrier-check/RESULTS.json": {
+      "sha256": "366345bd39de8cf05379e7ecc5a2fb3d7601087dc9736bbde695c3590e14e7b7",
+      "bytes": 9828
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/natural-carrier-check/compile.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/natural-carrier-check/natural.cpp": {
+      "sha256": "40b6e6bce0211409f42077825f53f5630b7c9b2134b6812cdeb201a16bc31d72",
+      "bytes": 430
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/natural-carrier-check/run.py": {
+      "sha256": "911239452c5a272952c13ce54a9867f588643e8870bc833eb9a8d0569120733d",
+      "bytes": 5038
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/plan-fatstack.json": {
+      "sha256": "f026a867c3f442a182362e1b3a4207433e4ab4a9295bac06e83af7e69cc32870",
+      "bytes": 1836
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/plan-reference.json": {
+      "sha256": "02327e07ebf375b8f158c160b106fc66bfbd83b703521d600dd67fe71953422d",
+      "bytes": 1554
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/public-math/BUILD.json": {
+      "sha256": "057da5c541cf0d7755af151806f6fbfba894444ef43b51deeab942bb1d1f2785",
+      "bytes": 576
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/public-math/FastApproxMath.h": {
+      "sha256": "045045860b5fbb610c57577b8781e4450ddf5c80eace18657dce2f45b2df6ed4",
+      "bytes": 3173
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/public-math/compile.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/public-math/thresholds-compile.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/public-math/thresholds.cpp": {
+      "sha256": "29a1054988cdeb9889dac2de45648199df395a088869e8c0fa1031b728d09fa1",
+      "bytes": 2248
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/public-math/trace.cpp": {
+      "sha256": "2efd0e76e94b4b974cad0545d8984727a84139e4d3006dd541872d34a9ffb2ca",
+      "bytes": 1620
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/render-fatstack-b1.log": {
+      "sha256": "5604414a461fd7e87b7f2c603e4069c50dcb6ef4fa10ee9c2d3c5589379ca694",
+      "bytes": 1222
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/render-fatstack-b31.log": {
+      "sha256": "dd1bc01079212277130708b2c2dcd1682d1f8b794768bdba7bf214d36f809bae",
+      "bytes": 1229
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/render-fatstack-b63.log": {
+      "sha256": "319b73c8a1af9254f9cedde2232d9b70f16356bb29793895b0551a355b102dad",
+      "bytes": 1229
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/render-fatstack-b64.log": {
+      "sha256": "ee5eeb3295bc8383e52f2002e1d6c5ab49f9678d05734f14f2fc577cb18cb514",
+      "bytes": 1229
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/render-fatstack-b65.log": {
+      "sha256": "010beb6c11f4139c0bfee2a3ce8a1e0f3ca4c26ad20dbbb1fe41c42e062c3756",
+      "bytes": 1229
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/render-reference-b1.log": {
+      "sha256": "98346ddc475f5225832640d2d8670dd61d668d99eaeb6c29802ec65d935731fe",
+      "bytes": 1229
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/render-reference-b31.log": {
+      "sha256": "272e49929233ccc4b311ea3c3d190b8460aecf6fe8650fe75bdae494a32f9eac",
+      "bytes": 1236
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/render-reference-b63.log": {
+      "sha256": "f52a95fc12a1388aceacd2e2ead917fbef738598ef449a5d6eb3968d90648402",
+      "bytes": 1236
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/render-reference-b64.log": {
+      "sha256": "b09bbc65e702fbc271e3548af1f43dbb121e391b02cec2649eb1d01e3feddf29",
+      "bytes": 1236
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/render-reference-b65.log": {
+      "sha256": "ec1cddb7f0a84ce4dac0a4eb0efd8208e798c9a6f1f58a58e21279b4ef876819",
+      "bytes": 1236
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/renders/fatstack/b1/F0/manifest.json": {
+      "sha256": "286351b35de0dec22262202bd7c826a70199e95e5657b481631ed31452f2bcdf",
+      "bytes": 3969
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/renders/fatstack/b1/F0_to100_at8193/manifest.json": {
+      "sha256": "9cf5181a207097564e4fd93449f5c06a8ed66203b55f26332cbc7c594f463051",
+      "bytes": 4066
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/renders/fatstack/b1/F0_to100_at8223/manifest.json": {
+      "sha256": "03c712e2737387806abf39bc37c1f0e62ba527ca3aa2eeb96d0e79bd5d56ae06",
+      "bytes": 4066
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/renders/fatstack/b1/F0_to100_at8255/manifest.json": {
+      "sha256": "0b4baed5d5c5ed37d0fbf8f8546a123092318354200600f44b093ce39545f2a7",
+      "bytes": 4066
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/renders/fatstack/b1/F0_to100_at8256/manifest.json": {
+      "sha256": "b71b05cd4fe7cf8427f49558b2320d6a2a2357fb1af4e0c034344cfbdcc91761",
+      "bytes": 4066
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/renders/fatstack/b1/F0_to100_at8257/manifest.json": {
+      "sha256": "b6d75f3591e5cf560eaa2bde298d6ad6b8aabf869a4db63a2f6629a861e873ca",
+      "bytes": 4066
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/renders/fatstack/b1/F100/manifest.json": {
+      "sha256": "c1ac2e197f9870ef45d111eb583cc5f33f82e1cdeb0ffa202ae4127baef83b86",
+      "bytes": 3971
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/renders/fatstack/b31/F0/manifest.json": {
+      "sha256": "51f3a28f9dd26e3c8088f7da2a07b8f26b2d39bdb381afb65458839390e10717",
+      "bytes": 3970
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/renders/fatstack/b31/F0_to100_at8193/manifest.json": {
+      "sha256": "9587371c88bb3d5469cc6e659e687b36c562814615b00cb82e9f4f2d8e3e6b5e",
+      "bytes": 4067
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/renders/fatstack/b31/F0_to100_at8223/manifest.json": {
+      "sha256": "1cd7f1fd6f7c0a62b08068817fbb9e34dabf50420c829e682d924515d3226df4",
+      "bytes": 4067
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/renders/fatstack/b31/F0_to100_at8255/manifest.json": {
+      "sha256": "5c83eddbaa54e096b64e2cfa09198b9c93636ec7552116860ca520be58134369",
+      "bytes": 4067
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/renders/fatstack/b31/F0_to100_at8256/manifest.json": {
+      "sha256": "2474cb3905c0f98e16a80e3eeab3ffb64f94855689d8972fc43b4d91193d2511",
+      "bytes": 4067
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/renders/fatstack/b31/F0_to100_at8257/manifest.json": {
+      "sha256": "0db8a8cdd880834c5ceff9ea6131a5d555017fbe3dd60aa798dc7c511d4cac31",
+      "bytes": 4067
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/renders/fatstack/b31/F100/manifest.json": {
+      "sha256": "a228e8cff6fce0e62c1c260fc8731c4cebc102d3a568bbae309a17609afab70f",
+      "bytes": 3972
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/renders/fatstack/b63/F0/manifest.json": {
+      "sha256": "167c3af0115f7a6b9f8a23dc7688afa82753f5fc6e0269472fbfd11a42ee5813",
+      "bytes": 3970
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/renders/fatstack/b63/F0_to100_at8193/manifest.json": {
+      "sha256": "9965278989c50aa0f5def22b1f4ebc4608a9700ac3a3ac92eaac5a5c20f23f8b",
+      "bytes": 4067
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/renders/fatstack/b63/F0_to100_at8223/manifest.json": {
+      "sha256": "74268805c15edc7b7762d4d62b7c2826bae52c96436a5530436bec311d6e3562",
+      "bytes": 4067
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/renders/fatstack/b63/F0_to100_at8255/manifest.json": {
+      "sha256": "714e63215e5fc1479ef640aa6949be711e90e3b940674b822a30365e287a7897",
+      "bytes": 4067
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/renders/fatstack/b63/F0_to100_at8256/manifest.json": {
+      "sha256": "9337b3fd010d8fa53dfd9914b9342b3e09165d328d970af81a5f0c422d43d17b",
+      "bytes": 4067
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/renders/fatstack/b63/F0_to100_at8257/manifest.json": {
+      "sha256": "4f86c5ff3eb08e26045eefa21581a5e56b0c73ab09fbd91130e45b50061695f3",
+      "bytes": 4067
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/renders/fatstack/b63/F100/manifest.json": {
+      "sha256": "a3cba75da46c93f0b4a398a2ff50ccccf1598b8224dbea6acbaf777ac37056fc",
+      "bytes": 3972
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/renders/fatstack/b64/F0/manifest.json": {
+      "sha256": "11abc49c05932855744809d2e640275cdd630600e76e03b8a0fd037f0b5ba4ff",
+      "bytes": 3970
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/renders/fatstack/b64/F0_to100_at8193/manifest.json": {
+      "sha256": "d332c9f81ce2e72b94460b79c81d86a2798715d59dfb2bd0699e79553b0c3841",
+      "bytes": 4067
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/renders/fatstack/b64/F0_to100_at8223/manifest.json": {
+      "sha256": "3e5037c8a018964b02ac7ea4d472f1e670196d348bc88e7b7c46aec5542da450",
+      "bytes": 4067
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/renders/fatstack/b64/F0_to100_at8255/manifest.json": {
+      "sha256": "3ca9b9f2fe0ff218392bf8a676c2939c2ac7d459ad08a3500bb6666cb684647a",
+      "bytes": 4067
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/renders/fatstack/b64/F0_to100_at8256/manifest.json": {
+      "sha256": "4162fe72d8aa65bbb4fe29c16e9409105b58bdc2c8d6d81558a76160a2be2a1a",
+      "bytes": 4067
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/renders/fatstack/b64/F0_to100_at8257/manifest.json": {
+      "sha256": "6afdbbd075e757bcc07df8e7b3651ef6618a702293b673c7535fee932cbce9f9",
+      "bytes": 4067
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/renders/fatstack/b64/F100/manifest.json": {
+      "sha256": "5e0e586d6daafb2fc6d9f971a4d2021fdcd88b411c48cd1f7269b442bdf4de9f",
+      "bytes": 3973
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/renders/fatstack/b65/F0/manifest.json": {
+      "sha256": "484526dbb47d836b0b976ddd6cc36cde03d3f00777d3fc003c6d6a1d40773f22",
+      "bytes": 3970
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/renders/fatstack/b65/F0_to100_at8193/manifest.json": {
+      "sha256": "8fb5c38e67d0ddc153895aa4472f9646f04695e30e40b93d11aed10252bc3979",
+      "bytes": 4067
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/renders/fatstack/b65/F0_to100_at8223/manifest.json": {
+      "sha256": "d10fc2595ce05a298982b466360e528dcbd62c795a0cbe320fda3dcd8507c9bd",
+      "bytes": 4067
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/renders/fatstack/b65/F0_to100_at8255/manifest.json": {
+      "sha256": "32bfe13656a365eaca98d989ea7c6b345d7bfc6db6286f4a7ed4d945b8ad922d",
+      "bytes": 4067
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/renders/fatstack/b65/F0_to100_at8256/manifest.json": {
+      "sha256": "dec1bbc49f4267372c5eec0623a38549c289a1540a0e96de5ffd3301e5aaa375",
+      "bytes": 4067
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/renders/fatstack/b65/F0_to100_at8257/manifest.json": {
+      "sha256": "832341d65cf76f5f7e3c8dfb32ee3d3ede71125c52d6c70e9ca42db0c112a15f",
+      "bytes": 4067
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/renders/fatstack/b65/F100/manifest.json": {
+      "sha256": "01b7fd1351859c198274693f5fd347937aef681449c0747ef63d982f2ac3d0f0",
+      "bytes": 3973
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/renders/reference/b1/F0/manifest.json": {
+      "sha256": "8a25a7106c5e51908f520f96540ca030ec71719f7f6e8c964ddaa302aba9fffc",
+      "bytes": 2416
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/renders/reference/b1/F0_to100_at8193/manifest.json": {
+      "sha256": "892099dc028face09ea306887ac4b89e4797921f0ad783e7e071e72d34ca0dbc",
+      "bytes": 2507
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/renders/reference/b1/F0_to100_at8223/manifest.json": {
+      "sha256": "b1e93f27d29b835cb23b45288285c13a03f59328c301b0c371d3448ba171acf1",
+      "bytes": 2505
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/renders/reference/b1/F0_to100_at8255/manifest.json": {
+      "sha256": "1eb6e72e0086c80d22ba467c76307ee7523c6df8f65c1b1e5798661cfd1c1c59",
+      "bytes": 2507
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/renders/reference/b1/F0_to100_at8256/manifest.json": {
+      "sha256": "7e19d0e8884340411e1366578b80e843c527d0056bddb8c3fcf5c1030c0c36ae",
+      "bytes": 2507
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/renders/reference/b1/F0_to100_at8257/manifest.json": {
+      "sha256": "51cec6b4a17c93e65ea31f8cdc8c283f6fe572e3fb1c7785e8b46719dfdab12d",
+      "bytes": 2507
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/renders/reference/b1/F100/manifest.json": {
+      "sha256": "cfc8e1ef16b59a7a87225ac53bdd06f2e0c235dba4c64ecd343dfea56e248f8c",
+      "bytes": 2417
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/renders/reference/b31/F0/manifest.json": {
+      "sha256": "c4d18da87fc6ebd1d14b84ac4eca4d446b44f9fa2261e8763e2cd25605d1e857",
+      "bytes": 2417
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/renders/reference/b31/F0_to100_at8193/manifest.json": {
+      "sha256": "749ba94de6349f440e6985d6225d14a08e8bf2cca61e799ff2dc430e6139077b",
+      "bytes": 2508
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/renders/reference/b31/F0_to100_at8223/manifest.json": {
+      "sha256": "598226d06406a728ff61b95c0c89e36d13772a362ac00c8032d27d95a728d14c",
+      "bytes": 2506
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/renders/reference/b31/F0_to100_at8255/manifest.json": {
+      "sha256": "ff39786a1a80aa3392c038bdadd42003479c6cdf5d58d4718b48b65a1795c412",
+      "bytes": 2508
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/renders/reference/b31/F0_to100_at8256/manifest.json": {
+      "sha256": "314ef595ac19532aabd519810c9bdfa5a85b9a952bb5135e3f0d8f371810801f",
+      "bytes": 2508
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/renders/reference/b31/F0_to100_at8257/manifest.json": {
+      "sha256": "c00cd218560208453c05b8dd63bdd6af549e004a0111093c2aa8e2b5e5c7734e",
+      "bytes": 2508
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/renders/reference/b31/F100/manifest.json": {
+      "sha256": "57c4d854f0512be8cbffc3592d90ab205ab433c67da5865af16b6fad7637abac",
+      "bytes": 2418
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/renders/reference/b63/F0/manifest.json": {
+      "sha256": "4732f013863735896e83b682267bf6a0010dc7777a3cba926b76f9cb0489682e",
+      "bytes": 2417
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/renders/reference/b63/F0_to100_at8193/manifest.json": {
+      "sha256": "aec0f98829332dad5a5be35240deec582ac8f24dce798b948b8c3034efb1b058",
+      "bytes": 2508
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/renders/reference/b63/F0_to100_at8223/manifest.json": {
+      "sha256": "b4b11bb13fe1e16abf78c3db0722a52821d1e5f06660a84b0e01c16a0695db09",
+      "bytes": 2506
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/renders/reference/b63/F0_to100_at8255/manifest.json": {
+      "sha256": "f58dfc607049fb0b117b15a119ca7588f567305182e70c7220a051f4c29da7ab",
+      "bytes": 2508
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/renders/reference/b63/F0_to100_at8256/manifest.json": {
+      "sha256": "52b9ca52f24494a779656f5bd0fd3ba3b09bc32e236230a30374518eed4413b4",
+      "bytes": 2508
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/renders/reference/b63/F0_to100_at8257/manifest.json": {
+      "sha256": "595cfe7ecd41022b081f2dc936f412e62d190c29423078934e3493e9bdafadda",
+      "bytes": 2508
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/renders/reference/b63/F100/manifest.json": {
+      "sha256": "bef4e3b4c882e21d571a551376bddbf57ff722be47fc3bf6e79059ddd54bd21d",
+      "bytes": 2418
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/renders/reference/b64/F0/manifest.json": {
+      "sha256": "4cfb72ca472eb5febeffa2cb1dd44edda5d1c27b7823eb33cb14d19092d90b86",
+      "bytes": 2417
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/renders/reference/b64/F0_to100_at8193/manifest.json": {
+      "sha256": "a1393a801a7064be911f311061b2a3f1459fa81fb59288c9e75de722c4f2ade2",
+      "bytes": 2508
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/renders/reference/b64/F0_to100_at8223/manifest.json": {
+      "sha256": "337fabd6bc1cbb1c37bed4f749373d73e17fd61baad53ed75efc2e8d3b581e85",
+      "bytes": 2506
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/renders/reference/b64/F0_to100_at8255/manifest.json": {
+      "sha256": "a81cb57387c9ed0452f4e0f65d14a2860650547631a7a346e49133e036d4b483",
+      "bytes": 2508
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/renders/reference/b64/F0_to100_at8256/manifest.json": {
+      "sha256": "b15aa952c0c5838dd1287298d8b6ff2230df2f58642981456c5ec2c4516a37ea",
+      "bytes": 2508
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/renders/reference/b64/F0_to100_at8257/manifest.json": {
+      "sha256": "15547eef448a69fef2766d4ff68bf3cca7f249307875e5d855d434207162554e",
+      "bytes": 2508
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/renders/reference/b64/F100/manifest.json": {
+      "sha256": "bf413bbc37c0acde4bfe2dafe5659af0eb9e9aef5903fe89a9aef5e658ad2333",
+      "bytes": 2418
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/renders/reference/b65/F0/manifest.json": {
+      "sha256": "0d0fd6a972a38c99c5ea6b0c64f4f5c8ee58ae6a8aed06a71bcb13a8723bc589",
+      "bytes": 2417
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/renders/reference/b65/F0_to100_at8193/manifest.json": {
+      "sha256": "d0fb3329701b193527b613a9411d0bb8be27cb9f2f4c4b583543bdfa931b16ab",
+      "bytes": 2508
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/renders/reference/b65/F0_to100_at8223/manifest.json": {
+      "sha256": "5dbd411310d9d8884856cd0bc47bdd9fb999d940e80ed08aeb0eb952bcf769d9",
+      "bytes": 2506
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/renders/reference/b65/F0_to100_at8255/manifest.json": {
+      "sha256": "0d8e75a54b237eb904586bcb778a4e9c92e7a7604f6b64fcfb95530d50b04f91",
+      "bytes": 2508
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/renders/reference/b65/F0_to100_at8256/manifest.json": {
+      "sha256": "e405eb938787f21ec791eef57437fe6d8d71f7fb5685d51e925022f800c64e8e",
+      "bytes": 2508
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/renders/reference/b65/F0_to100_at8257/manifest.json": {
+      "sha256": "b36eb7d1ea84dd6fbf373565b4d248a1289d1ca88ca6e99914b8aa2e9c320691",
+      "bytes": 2508
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/renders/reference/b65/F100/manifest.json": {
+      "sha256": "aaf70815c5130e0ba8c97374730c4b4b5719fbcf20bad3028f93c83edfc8883c",
+      "bytes": 2418
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/run.py": {
+      "sha256": "a21fd9d376d8bf160151a24a92ddbbcbcf238e4dea1b44b5676c080cb7a24a38",
+      "bytes": 20694
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/temporal-separation/FINAL-AUDIT.json": {
+      "sha256": "b7592ca30d0e3303fd442157c3ef7c6f74116a7a678aa931b82c87813f0b5714",
+      "bytes": 1385
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/temporal-separation/FROZEN-BEFORE.json": {
+      "sha256": "553397448df4f961da4aff80f407a59725e0068e91d84ecfa85d775dc6029cbf",
+      "bytes": 6453
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/temporal-separation/MANIFEST.json": {
+      "sha256": "daaac7abfeb83707b1b7894c2e01ab239c684f34f4f6bc148a7626fd844b340e",
+      "bytes": 5260
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/temporal-separation/README.md": {
+      "sha256": "7a123758ea3810d4c4e7ecc83fabcd94c02fa1cf1aaa9546491d189d241376eb",
+      "bytes": 6178
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/temporal-separation/RELATIVE-COORDINATES-BEFORE.json": {
+      "sha256": "7e71d3e7d3bdd49fe50e9d6b2c20f933952cf213cdefc6d7dbc77996f8060a93",
+      "bytes": 2858
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/temporal-separation/RELATIVE-COORDINATES-RESULTS.json": {
+      "sha256": "e24890f30c0f725a165fe9e3928e4b19e5a1d73ae20d65878910f474e422050c",
+      "bytes": 107684
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/temporal-separation/RENDER-PROVENANCE.json": {
+      "sha256": "ece099597081b1e5fb0838df0236d0dd480057e7efdf78768f90f73b6aefd55a",
+      "bytes": 4258
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/temporal-separation/RESULTS.json": {
+      "sha256": "9702a84d5b0b323ce015d4d228ca4745ac066e7bc0eaa533334fea8e5ef262ae",
+      "bytes": 115043
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/temporal-separation/audit.py": {
+      "sha256": "1b8b70c33388c09811c08dcd6a4fab94e362dd15985ec84be188c7ce0fec6f62",
+      "bytes": 4877
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/temporal-separation/plan-fatstack.json": {
+      "sha256": "1480dfa7506e2cf0f7c352974edb1ea8547699ed50bd4f8c285ee8c6e5fd3c6e",
+      "bytes": 623
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/temporal-separation/plan-reference.json": {
+      "sha256": "94129e6e487fbc7dde86708bbd9a9dd90ff33b7aa4c8432ea434c7e6745d3ccc",
+      "bytes": 509
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/temporal-separation/public-math/FastApproxMath.h": {
+      "sha256": "045045860b5fbb610c57577b8781e4450ddf5c80eace18657dce2f45b2df6ed4",
+      "bytes": 3173
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/temporal-separation/public-math/compile.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/temporal-separation/public-math/thresholds.cpp": {
+      "sha256": "29a1054988cdeb9889dac2de45648199df395a088869e8c0fa1031b728d09fa1",
+      "bytes": 2248
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/temporal-separation/relative_coordinates.py": {
+      "sha256": "8d18693de2964bad6a3c9747ef0d96094639cd8ea06f3d483a09c2ab751f8579",
+      "bytes": 10379
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/temporal-separation/render-fatstack.log": {
+      "sha256": "1882dec53ecf0b4992d0f9a1e635afbec86f23b700c81c06838640103161210c",
+      "bytes": 554
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/temporal-separation/render-reference.log": {
+      "sha256": "9ad5a5b34c1c4a3c7512fd4a67d959a2500161939b3fb739d477303d15514781",
+      "bytes": 557
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/temporal-separation/renders/fatstack/F0/manifest.json": {
+      "sha256": "4fa60bc8f0fa68f16ca8505af34b2c743bb50d4ddb3cb0621b8dbcd0f999675c",
+      "bytes": 4307
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/temporal-separation/renders/fatstack/F0_to100/manifest.json": {
+      "sha256": "bd66d5b1bb31f5c2dfd817408845c819e4a9819038c1aa3756048de1b9c0699e",
+      "bytes": 4406
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/temporal-separation/renders/fatstack/F100/manifest.json": {
+      "sha256": "407a7685d4f19d050e3aa2b552c1945ad03c3c3ba11ede368578c863b3db129d",
+      "bytes": 4308
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/temporal-separation/renders/reference/F0/manifest.json": {
+      "sha256": "c4f6995ae5aa959f4d9c2799d15bb419702776ef4be98acea7b06be63c781c2f",
+      "bytes": 2754
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/temporal-separation/renders/reference/F0_to100/manifest.json": {
+      "sha256": "3f92736354f41ea15b1fc99a3eb58a50e3dd8d6a5e54bac160501556df13f43a",
+      "bytes": 2847
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/temporal-separation/renders/reference/F100/manifest.json": {
+      "sha256": "aced73fae220a911f910ecfd3e5625b2c7bab51b7498b9bc4dfb782e5cf751e7",
+      "bytes": 2755
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/temporal-separation/run.py": {
+      "sha256": "6db90cfc890bbb85d28f89e6e76cc984d7193daf56ec580af21cdf1bc147441e",
+      "bytes": 19505
+    },
+    "measurements/refinement-v8-2026-12-15/dynamics-isolation/threshold_arithmetic.py": {
+      "sha256": "93dda138a854dd82f42c7ac33096914b44546e66668c7711b38dc9daeadce76b",
+      "bytes": 9689
+    }
+  },
+  "local_actual_recordings": 158,
+  "new_reference_recordings": 79,
+  "root_source_sha256": "ced2fbc53d2e99fdeddacf2992fad0de21e7e36ca637c7840bc34cf210213857",
+  "skin_wrapper_sha256": "2b0f8ad394c50b3c72b957c40a8375106b11a89f0ca7b8eaf3539497e1b94666"
+}

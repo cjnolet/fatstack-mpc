@@ -1,0 +1,110 @@
+{
+  "before_any_new_audio": true,
+  "files": {
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/dynamics-isolation/temporal-separation/run.py": "6db90cfc890bbb85d28f89e6e76cc984d7193daf56ec580af21cdf1bc147441e",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/dynamics-isolation/MANIFEST.json": "4a508849f23ec4e4ae8c289ae488f4d9ab811095bff584d060e7a623b72fd27a",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/dynamics-isolation/threshold_arithmetic.py": "93dda138a854dd82f42c7ac33096914b44546e66668c7711b38dc9daeadce76b",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/plugins/Fatstack/src/Fatstack.cpp": "ced2fbc53d2e99fdeddacf2992fad0de21e7e36ca637c7840bc34cf210213857",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/mpc-skin/plugins/Fatstack/src/Fatstack.cpp": "2b0f8ad394c50b3c72b957c40a8375106b11a89f0ca7b8eaf3539497e1b94666",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/dist/0.2.7/FATSTACK.vst3/Contents/MacOS/FATSTACK": "56b19f3d84766a15e8809a541e651f0acbbf3c98674226fd660adcd4adb6ad12",
+    "/Library/Audio/Plug-Ins/VST3/SausageFattener.vst3/Contents/MacOS/SausageFattener": "0d71d09dc70f47df0932d73c9d23a4ca288f9b08789ffede5262801e6dadc93f",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v6-2026-12-15/unseen-full-plugin/frozen-host/FatstackRender": "245ccd388752bd79bbe64f10119592878f562d112175e264897fb1668b3ab341",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/dynamics-isolation/temporal-separation/input-96000/keyA.wav": "0882fbdd606339c8ae3480d5b0e6cedb823eb44f1ca4999b74ca6c38ae837b0d",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/dynamics-isolation/temporal-separation/input-96000/keyB.wav": "4ef5d1c1793e6caec33f6ffb9fa453f8aa6478c9688673c744c5638eb680868a",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/dynamics-isolation/temporal-separation/input-96000/weak.wav": "5ab758aa390e5f2e825ab9ebbd46d5f2258d88d4414ed5309f4646a11fea785d",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/dynamics-isolation/temporal-separation/plan-fatstack.json": "1480dfa7506e2cf0f7c352974edb1ea8547699ed50bd4f8c285ee8c6e5fd3c6e",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/dynamics-isolation/temporal-separation/plan-reference.json": "94129e6e487fbc7dde86708bbd9a9dd90ff33b7aa4c8432ea434c7e6745d3ccc",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/dynamics-isolation/temporal-separation/public-math/FastApproxMath.h": "045045860b5fbb610c57577b8781e4450ddf5c80eace18657dce2f45b2df6ed4",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/dynamics-isolation/temporal-separation/public-math/thresholds.cpp": "29a1054988cdeb9889dac2de45648199df395a088869e8c0fa1031b728d09fa1"
+  },
+  "source_sha256": "ced2fbc53d2e99fdeddacf2992fad0de21e7e36ca637c7840bc34cf210213857",
+  "rate": 96000,
+  "frames": 288017,
+  "block": 64,
+  "cases": [
+    {
+      "name": "F0",
+      "initial_fatness": 0.0,
+      "event": -1
+    },
+    {
+      "name": "F100",
+      "initial_fatness": 1.0,
+      "event": -1
+    },
+    {
+      "name": "F0_to100",
+      "initial_fatness": 0.0,
+      "event": 192000
+    }
+  ],
+  "renderings_per_role": 9,
+  "roles": [
+    "reference",
+    "fatstack"
+  ],
+  "temporal_interventions": {
+    "constant_key_precondition_seconds": 2.0,
+    "Fatness_only_event_frame": 192000,
+    "key_only_double_frame": 240000,
+    "key_only_quarter_frame": 264000
+  },
+  "input": "Left\u00b12^-12 every frame in all3files; right weak\u00b12^-11; keyA\u00b12^-4\u21922^-3\u21922^-5; keyB right is exact2\u00d7keyA throughout. No zeros/idle transitions.",
+  "hypothesis": "Fatness-only transition with settled constant detector input separates threshold trajectory from envelope timing; later key-only interventions with settled threshold/makeup separate envelope coordinates.",
+  "conditioning": [
+    "F0complete strong peak<.4FS; weakcomplete stereo andstrongleftpeak<.2FS; allwitnessdenominators>1e-6FS.",
+    "F0keyB right must equal float32(2\u00d7F0keyA right) literally; allF0leftwitnesses equal.",
+    "Report F0_to100 versus F100 at2.35\u20132.5s and2.9s\u2013end; do not assume a common settled endpoint if they differ materially."
+  ],
+  "steady_detector_bound": {
+    "F0_level_window_frames": [
+      19200,
+      240000
+    ],
+    "broad_minimum_envelope_coefficient": 0.0001,
+    "memory_bound_at_fat_event": "max_complete_F0level*(1-.0001)^(192000-19200)",
+    "scope": "Conditional convex peak follower in measuredF0/P\u00b2 coordinates. No fitted attack; input extrema plus finalfloatquantization and conservative prewindow-memory allowance."
+  },
+  "threshold_points_after_Fatness_event": [
+    0,
+    31,
+    63,
+    127,
+    255,
+    511,
+    1023,
+    2047,
+    4095,
+    8191,
+    12287,
+    16383,
+    24575,
+    32767,
+    40959,
+    47999
+  ],
+  "static_F100_threshold_points_before_key_up": [
+    239999,
+    238975,
+    235903,
+    231807
+  ],
+  "envelope_points_after_each_key_event": [
+    0,
+    1,
+    7,
+    31,
+    63,
+    127,
+    255,
+    511,
+    1023,
+    2047,
+    4095,
+    8191
+  ],
+  "quantization": "Propagate complete quiet strong/weak float-output rounding intervals; enumerate exact publicpow ratio words with frozen prior helper. Keep incompatible/nearunity points. Effective threshold/P\u00b2 coordinates, not proprietary state observations.",
+  "models": "Current accepted envelope and8prior no-fit threshold algebra/precision formulas only. Coefficients/constants unchanged; no attack/release/threshold/gain fit.",
+  "scoring": "Complete raw stereo andleftwitness actualFAT/reference metrics; phase metrics additionally reported. No alignment,gainfit,normalization,mask,modelselection orpromotion.",
+  "limits": "One96k publicsynthetic experiment; conditional intervals depend on scalar coordinates/rounding/peak topology and do not prove universal equivalence."
+}

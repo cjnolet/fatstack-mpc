@@ -1,0 +1,29 @@
+{
+  "scope": "ONE general private buffer-rounding hypothesis; existing data selection only. No new reference/input/control plan or coefficient/constant fit.",
+  "H0": "Exact frozen207 ced source. Its native output must reproduce every corresponding existing ARM golden byte before H1 interpretation.",
+  "H1": "Round b[ch][n] through float at every module output before existing idle end detection/next module: HP1,HP2,Color,InputGain,comp/makeup,limiter. At adopted rates HP outputs are already float. Keep Color/envelope/internal states, coefficients, targets, clocks, smoothing, gates/thresholds and operation order otherwise unchanged.",
+  "not_prior_float_Color_model": "Color process() remains the same double-state filter. Only its returned graph-buffer samples are rounded; processMeasured is not extended to Color.",
+  "selection_corpora": "Legacy616 plus V6fresh243 and V7reference84. V7arbitraryOutput9 and prior104static histories are separate functional/static guards; no reference claim for them.",
+  "engineering_gate": [
+    "All outputs finite; all1056 H0 complete native outputs exactly match frozen ARM goldens.",
+    "In EACH reference corpus legacy616,v6fresh243,v7ref84 at EACH rate44100,48000,96000, audio-only mean complete RMSE must strictly decrease. Silence is retained separately.",
+    "No corpus/rate worst complete raw maximum may increase by >1e-6FS.",
+    "Among static initial C0/no-event reference controls at every corpus/rate, number passing full raw1e-6 must not decrease.",
+    "All162 meaningful four-control history windows and72 nonstatic Color history windows must remain within1e-6FS of the candidate cold/static history at matching absolute input positions."
+  ],
+  "reporting": "Every case/rate/corpus maximum/RMS regression, complete raw1e-6 pass/fail and changed word is retained. No averaging across rates to hide a regression. A passing engineering gate is not acceptance or proof of reference equality; independent new validation would still be required.",
+  "baseline_residual_diagnostics": "Existing complete raw records, chronological0\u20135/5\u201320/20\u2013100/100\u2013500ms/after500ms, later-event20ms windows, and unwindowed complete-record FFT Parseval energy partitions0\u2013200/200\u20135000/5000\u201320000/>20000Hz. Diagnostic bands are not an isolated-stage identification or acceptance score.",
+  "static_targets": "No path-dependent target/endpoint table, state-conditioned target law or steady coefficient retune. Existing absolute current-setting targets are textually retained.",
+  "source_hashes": {
+    "H0.cpp": "ced2fbc53d2e99fdeddacf2992fad0de21e7e36ca637c7840bc34cf210213857",
+    "H1.cpp": "14b6d661f78854844995c743105439084b47dfc68455579e6054d1b54657b03d"
+  },
+  "counts": {
+    "color32": 32,
+    "legacy616": 616,
+    "static72": 72,
+    "v6fresh243": 243,
+    "v7mapping9": 9,
+    "v7ref84": 84
+  }
+}

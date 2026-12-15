@@ -1,0 +1,63 @@
+{
+  "recorded_utc": "2026-12-15T20:47:30.723000+00:00",
+  "status": "REJECTED_SELECTION_BUILD_NOT_FOR_RELEASE",
+  "selection_failed": "Broad existing data at48/96kHz regress; no fresh validation audio rendered.",
+  "private_source_version": 207,
+  "source_sha256": "ad01c15618d6b9e4c3142a6d3b74fe681646e0d106d6fb1c81b4a4a242f2adee",
+  "commands": [
+    {
+      "command": [
+        "codesign",
+        "--force",
+        "--deep",
+        "--sign",
+        "-",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/candidate/project/build-mac/FATSTACK_artefacts/Release/VST3/FATSTACK.vst3"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/candidate/project/build-mac/FATSTACK_artefacts/Release/VST3/FATSTACK.vst3: replacing existing signature\n"
+    },
+    {
+      "command": [
+        "codesign",
+        "--verify",
+        "--deep",
+        "--strict",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/candidate/project/build-mac/FATSTACK_artefacts/Release/VST3/FATSTACK.vst3"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "lipo",
+        "-archs",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/candidate/project/build-mac/FATSTACK_artefacts/Release/VST3/FATSTACK.vst3/Contents/MacOS/FATSTACK"
+      ],
+      "returncode": 0,
+      "stdout": "x86_64 arm64\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "clang++",
+        "--version"
+      ],
+      "returncode": 0,
+      "stdout": "Apple clang version 21.0.0 (clang-2100.3.34.2)\nTarget: arm64-apple-darwin25.6.0\nThread model: posix\nInstalledDir: /Library/Developer/CommandLineTools/usr/bin\n",
+      "stderr": ""
+    }
+  ],
+  "artifact_files_sha256": {
+    "project/build-mac/FATSTACK_artefacts/Release/VST3/FATSTACK.vst3/Contents/Info.plist": "8315f103939f8dde7553a50419ca29db9331e26d108c472cbcf97d0261905157",
+    "project/build-mac/FATSTACK_artefacts/Release/VST3/FATSTACK.vst3/Contents/PkgInfo": "d06a80ba92de0833d0ed03de1b02b7c8913f126d9e8c8931b190765dd5d83b11",
+    "project/build-mac/FATSTACK_artefacts/Release/VST3/FATSTACK.vst3/Contents/_CodeSignature/CodeResources": "8f6788f9ff42fe053c9cc585b14c0d2ba78d2cd04e35fa5b3e29cd496c7c3131",
+    "project/build-mac/FATSTACK_artefacts/Release/VST3/FATSTACK.vst3/Contents/MacOS/FATSTACK": "13937c0bc9b23366240c2510f4498e37b7c78df368f4042c111372172d9f584c",
+    "project/build-mac/FATSTACK_artefacts/Release/VST3/FATSTACK.vst3/Contents/Resources/moduleinfo.json": "e94f12e7d3cd3f32c3268bbeb0289c90ff5f835004182f64ac6839c870660419",
+    "project/build-mac/FATSTACK_artefacts/Release/VST3/FATSTACK.vst3/Contents/Resources/Content/THIRD_PARTY_NOTICES.txt": "cc96faa40cc54a694603c171edc3b19fa973acc4de3c2f012aec41227c037592",
+    "project/build-mac/FATSTACK_artefacts/Release/VST3/FATSTACK.vst3/Contents/Resources/Content/LICENSE.txt": "c0b6de314037f114f69e8ab36d80e78ab50eb6c0a5f77e60ce028a2f6f188349"
+  },
+  "not_installed_or_packaged": true
+}

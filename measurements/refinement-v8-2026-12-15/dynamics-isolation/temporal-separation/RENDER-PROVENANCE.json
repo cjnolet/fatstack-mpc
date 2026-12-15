@@ -1,0 +1,69 @@
+{
+  "frozen_before_sha256": "553397448df4f961da4aff80f407a59725e0068e91d84ecfa85d775dc6029cbf",
+  "runs": [
+    {
+      "role": "reference",
+      "command": [
+        "/usr/bin/arch",
+        "-arm64",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v6-2026-12-15/unseen-full-plugin/frozen-host/FatstackRender",
+        "--plugin",
+        "/Library/Audio/Plug-Ins/VST3/SausageFattener.vst3",
+        "--input",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/dynamics-isolation/temporal-separation/input-96000",
+        "--output",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/dynamics-isolation/temporal-separation/renders/reference",
+        "--plan",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/dynamics-isolation/temporal-separation/plan-reference.json",
+        "--sample-rate",
+        "96000",
+        "--block-size",
+        "64"
+      ],
+      "returncode": 0,
+      "wav_sha256": {
+        "renders/reference/F0/keyA.wav": "50d9eef8994eda8d654c7e96e21017c3129bdb46726c9fe63979bc7e5d6712de",
+        "renders/reference/F0/keyB.wav": "e409b5fea419858c85c22c30eceba03040246db19e4eb279a354a8f65a6fccc6",
+        "renders/reference/F0/weak.wav": "e0cefdf778138c1f97bb40370f6af0fac28a57ad035bd4b56acb2a395608c1e8",
+        "renders/reference/F0_to100/keyA.wav": "f618ed544961e5395202fce233c9e652d631f561cf1002546c1fa9ae50132d29",
+        "renders/reference/F0_to100/keyB.wav": "afaa05960daa31bf3484d325bed7257d1f82a8fc133b196a6f13fb8c350d645f",
+        "renders/reference/F0_to100/weak.wav": "88ad4b51899d8929169488c36e68ff676acd42e82fbc51ed924b01124f4fd5a1",
+        "renders/reference/F100/keyA.wav": "56201ba77ebba40bd2d9f168c286ffdc6a83eb6e4f8e8219b57b1cad45208339",
+        "renders/reference/F100/keyB.wav": "84f6e0f2d5695e2c8e6622bcb6c727bf9f4791fac09d2cba72bc2d704952fbca",
+        "renders/reference/F100/weak.wav": "cff171ffe90057c9d4d77f33d966051ea4918c93bb856f85bcbaacfab6c73ac8"
+      }
+    },
+    {
+      "role": "fatstack",
+      "command": [
+        "/usr/bin/arch",
+        "-arm64",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v6-2026-12-15/unseen-full-plugin/frozen-host/FatstackRender",
+        "--plugin",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/dist/0.2.7/FATSTACK.vst3",
+        "--input",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/dynamics-isolation/temporal-separation/input-96000",
+        "--output",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/dynamics-isolation/temporal-separation/renders/fatstack",
+        "--plan",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/dynamics-isolation/temporal-separation/plan-fatstack.json",
+        "--sample-rate",
+        "96000",
+        "--block-size",
+        "64"
+      ],
+      "returncode": 0,
+      "wav_sha256": {
+        "renders/fatstack/F0/keyA.wav": "96b9944e305133919454f450dc954ded71255107c4a210d62c99e2d461c94281",
+        "renders/fatstack/F0/keyB.wav": "594fa25383b939b7ef6de928ef7e4b26875edee2a998b75f07e9b1fc92088626",
+        "renders/fatstack/F0/weak.wav": "0432db8b517abd6213a1de2f207d1228a6fda0b682d446408aa23becef8a3613",
+        "renders/fatstack/F0_to100/keyA.wav": "55a0c65122330cd950ebd7cfad7f2f0fa804336d3d577891bd1f5907cb3cdd35",
+        "renders/fatstack/F0_to100/keyB.wav": "4d557e16ce9a8d255379d318db25bea3462df42ce3268b95fff05c6b68fa6db2",
+        "renders/fatstack/F0_to100/weak.wav": "b71c30668099e32e24377b0a7373b5dcd30159badc2fde85c9be11cfd29d0df9",
+        "renders/fatstack/F100/keyA.wav": "00f10ded8e656f68982641a8bacacb10e9684bd070ca51308ca7e3ed10fb7824",
+        "renders/fatstack/F100/keyB.wav": "7447d5106b110e8482f166a48e6d65412a8fbe472b15804489836f9ccd4c0d29",
+        "renders/fatstack/F100/weak.wav": "96ad1567e42a87176dc0400c173b05acbcf932801f701899dbfd52e783b5d9f4"
+      }
+    }
+  ]
+}

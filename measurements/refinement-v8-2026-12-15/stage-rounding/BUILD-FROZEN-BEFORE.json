@@ -1,0 +1,52 @@
+{
+  "before_any_new_native_audio": true,
+  "source_lock_sha256": "8f587a5f93853dab7af203407c7f666fdd5dd11771fd128ad8bd6770ee241a56",
+  "builds": {
+    "H0": {
+      "command": [
+        "clang++",
+        "-std=c++17",
+        "-O3",
+        "-fvisibility=hidden",
+        "-shared",
+        "-dynamiclib",
+        "-isystem",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+        "-I/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/stage-rounding/sdk",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/stage-rounding/native-build/H0/bridge.cpp",
+        "-o",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/stage-rounding/native-build/H0/render.dylib"
+      ],
+      "files": {
+        "native-build/H0/FastApproxMath.h": "045045860b5fbb610c57577b8781e4450ddf5c80eace18657dce2f45b2df6ed4",
+        "native-build/H0/render.dylib": "d14734a26fea6b5169af1a7d1732c8992e136cd6db8b5d13e10441040eddb12d",
+        "native-build/H0/compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "native-build/H0/bridge.cpp": "86214018523e9ad651fe5c338f4869562f7fc71e1da0f76af1361775288f79f0",
+        "native-build/H0/model.cpp": "ced2fbc53d2e99fdeddacf2992fad0de21e7e36ca637c7840bc34cf210213857"
+      }
+    },
+    "H1": {
+      "command": [
+        "clang++",
+        "-std=c++17",
+        "-O3",
+        "-fvisibility=hidden",
+        "-shared",
+        "-dynamiclib",
+        "-isystem",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+        "-I/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/stage-rounding/sdk",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/stage-rounding/native-build/H1/bridge.cpp",
+        "-o",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/stage-rounding/native-build/H1/render.dylib"
+      ],
+      "files": {
+        "native-build/H1/FastApproxMath.h": "045045860b5fbb610c57577b8781e4450ddf5c80eace18657dce2f45b2df6ed4",
+        "native-build/H1/render.dylib": "c09b3b8e3813c84044f6d39d0a8d3a22a0879530f06c5cea1ac44d68aa481b15",
+        "native-build/H1/compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "native-build/H1/bridge.cpp": "86214018523e9ad651fe5c338f4869562f7fc71e1da0f76af1361775288f79f0",
+        "native-build/H1/model.cpp": "14b6d661f78854844995c743105439084b47dfc68455579e6054d1b54657b03d"
+      }
+    }
+  }
+}
