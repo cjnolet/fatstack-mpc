@@ -4,6 +4,9 @@ Experimental original stereo saturation effect for MPC XL and Live III, targetin
 
 Use the automated native build below; see the build guide for prerequisites and installation.
 
+## User documentation
+- [User guide: controls, sound, oversampling and CPU usage](docs/USER_GUIDE.md)
+
 ## Developer documentation
 - [Build, installation and on-device limitations](docs/BUILD.md)
 - [Sausage Fattener reference comparison](docs/COMPARISON.md)
