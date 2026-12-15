@@ -25,6 +25,6 @@ BUILD-REPORT.md, BUILD-SNAPSHOT.json and integration-v028/ record this build's v
 
 Package: dist/fatstack-0.2.8-mpc.zip, containing both ARM architectures, the complete skin and notices. Requires MPC OS 3.10.1+, Enable Enhancements and External Plugin Support. Copy the complete plugin folder to VST2 Plugins on the chosen drive, save the project, then restart the MPC app to rescan. Open External Plugins → FATSTACK.
 
-The currently installed 0.2.5 build was user-confirmed working. This combined build is prepared locally; installation/restart and its new layout's hardware check remain pending. Native tests do not measure MPC CPU or confirm touch-screen rendering.
+The previous 0.2.5 build was user-confirmed working. Following explicit approval, 0.2.8 was installed on Samsung USB, all 28 copied file sizes verified, its installed version checked, and the MPC app restarted successfully. The new layout's hardware feedback remains pending; see integration-v028/deployment.json. Native tests do not measure MPC CPU or confirm touch-screen rendering.
 
 MPC Sample: effect/Knob FX on firmware 1.4.0+ with Dev Enhancements (Beta) and Custom Plug-In Support, installed through microSD SD Card Access. Knobs: Fatness/Color/Gain; SHIFT: Output/AutoGain/Mix. The Sample does not display this skin.
