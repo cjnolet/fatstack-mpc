@@ -11,3 +11,7 @@ The shared measured processor is synchronized with canonical DSP 0.2.5, includin
 Requires MPC OS 3.10.1+, Enable Enhancements and External Plugin Support. Install the complete folder under VST2 Plugins on the selected drive. Save and restart the MPC app to rescan; choose External Plugins → FATSTACK. The new skin/core combination still needs hardware confirmation; native tests do not measure MPC CPU.
 
 MPC Sample: Knob FX on firmware 1.4.0+, via microSD SD Card Access with Dev Enhancements (Beta)/Custom Plug-In Support. Knobs: Fatness/Color/Gain; SHIFT: Output/AutoGain/Mix. MPC Sample does not display skins.
+
+## License
+
+Original FATSTACK code is licensed under MIT (see the repository LICENSE and packaged Content/LICENSE.txt). The BSD-3-Clause math-helper attribution and license remain in Content/THIRD_PARTY_NOTICES.txt.

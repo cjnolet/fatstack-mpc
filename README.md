@@ -1,5 +1,7 @@
 # FATSTACK
 
+The MPC standalone release is built from [mpc-skin/plugins/Fatstack](mpc-skin/plugins/Fatstack), with the approved skin, oversampling, Mix, Auto Gain and Output trim. See [the MPC README](mpc-skin/README.md) for controls, validation and limitations. Original FATSTACK code is [MIT-licensed](LICENSE); bundled third-party notices remain in [Content/THIRD_PARTY_NOTICES.txt](mpc-skin/plugins/Fatstack/Content/THIRD_PARTY_NOTICES.txt).
+
 Stereo saturation, compression, and tone shaping for MPC hardware and macOS VST3. Manufacturer: Corey Nolet. FATSTACK is an independently developed response model and is not affiliated with Dada Life. Its adapted public fastapprox routines use the BSD-3-Clause license; see [third-party notices](plugins/Fatstack/Content/THIRD_PARTY_NOTICES.txt).
 
 Version 0.2.5 refines the response model identified from locally rendered reference audio, including linear-threshold dynamics, measured float gain math, separate Fatness/Gain smoothing, a Color-dependent limiter knee, refined high-pass startup behavior, measured detector normalization/release precision, separate stage activity timers, and an exact nominal Output-unity anchor. It includes measured high-pass and Color EQ responses, drive, linked peak compression, makeup gain, soft limiting, and control/startup behavior. **It is not an exact or certified perceptual match to Sausage Fattener.** The [latest validation](measurements/refinement-v5-2026-12-15/README.md) reports lower complete-render error alongside remaining waveform differences and regressions.

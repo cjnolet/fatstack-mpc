@@ -34,3 +34,7 @@ The previous 0.2.5 build was user-confirmed working. Following explicit approval
 Version 0.2.11 has been built and verified locally only. No installation or MPC restart was performed for this core update.
 
 MPC Sample: effect/Knob FX on firmware 1.4.0+ with Dev Enhancements (Beta) and Custom Plug-In Support, installed through microSD SD Card Access. Knobs: Fatness/Color/Gain; SHIFT: Output/AutoGain/Mix. The Sample does not display this skin.
+
+## License
+
+Original FATSTACK code is licensed under MIT (see the repository LICENSE and packaged Content/LICENSE.txt). The BSD-3-Clause math-helper attribution and license remain in Content/THIRD_PARTY_NOTICES.txt.
