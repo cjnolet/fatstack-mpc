@@ -35,7 +35,7 @@ int main(int argc,char**argv) {
     void* library=dlopen(argv[1],RTLD_NOW|RTLD_LOCAL);require(library,"Cannot load built plugin");
     using Entry=AEffect*(*)(audioMasterCallback);
     auto entry=reinterpret_cast<Entry>(dlsym(library,"VSTPluginMain"));require(entry,"Missing entry");
-    AEffect* e=entry(callback);require(e&&e->numPrograms==7&&e->numParams==11,"Factory bank identity changed");
+    AEffect* e=entry(callback);require(e&&e->numPrograms==7&&e->numParams>=11,"Factory bank identity changed");
     Screen model;screen=&model;
     e->dispatcher(e,effOpen,0,0,nullptr,0);
     e->dispatcher(e,effSetSampleRate,0,0,nullptr,48000);

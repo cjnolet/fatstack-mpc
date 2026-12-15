@@ -124,7 +124,7 @@ int main() {
     for(int i=0;i<7;++i)state.setNormalised(i,0);
     require(state.internalLoadState(bytes.data(),bytes.size()),"Saved state rejected");
     for(int i=0;i<7;++i)require(std::abs(state.getNormalised(i)-saved[static_cast<size_t>(i)])<1e-6,"Persistent control did not restore");
-    for(int i=7;i<11;++i)require(!state.param(i).automatable,"Meter must not be automatable");
+    for(int i=7;i<15;++i)require(!state.param(i).automatable,"Meter must not be automatable");
     for(int i=0;i<7;++i)require(state.param(i).automatable,"Every user control, including Oversampling, must be editable/automatable");
     require(state.info().latencySamples==32,"Host latency report is wrong");
     std::cout<<"PASS all seven persistent controls restore; meters are non-automatable; latency reported\n";

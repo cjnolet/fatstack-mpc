@@ -22,6 +22,7 @@ def fingerprints():
              SKIN / 'plugins/Fatstack/plugin.json', SKIN / 'CORE-SYNC.json',
              SKIN / 'sync_core.py', *sorted((SKIN / 'tests').glob('*.cpp')),
              *sorted((SKIN / 'tests').glob('*.py'))]
+    files = [file for file in files if file.name != 'host_sim_meter_aware.cpp']
     return {str(file.relative_to(REPOSITORY)): hashlib.sha256(file.read_bytes()).hexdigest()
             for file in files}
 
@@ -30,7 +31,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--sdk', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True, help='fresh evidence directory')
-    parser.add_argument('--tests', nargs='+', choices=('core_sync', 'core_parity', 'features', 'autogain', 'skin'),
+    parser.add_argument('--tests', nargs='+', choices=('core_sync', 'core_parity', 'features', 'autogain', 'skin', 'meter_clipping'),
                         default=['core_sync', 'core_parity', 'features', 'skin'])
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=False)

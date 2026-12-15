@@ -119,6 +119,19 @@ for i in range(7, 11):
     e = children[f'live meter {i}']
     assert binding(e) == {'Data': f'Parameter {i}'}
     assert e['bounds']['acceptsHWFocus'] == 'No'
+    red=children[f'clip meter {i}']
+    assert binding(red)==binding(e) and bounds(red)==bounds(e)
+    assert red['bounds']['version']==2 and red['bounds']['showWhenDataModelInvalid']=='Hide'
+    assert red['bounds']['additionalInvalidatingHandles']==[f'IndexedEnabling/1/2/Parameter {i+4}']
+    assert red['bounds']['acceptsHWFocus']=='No'
+    assert root_entries.index(red)>root_entries.index(e)
+    red_sheet=Image.open(skins/'meter-clip.png').convert('RGBA')
+    normal_sheet=Image.open(skins/'meter-live.png').convert('RGBA')
+    assert red_sheet.size==normal_sheet.size==(20,267*127)
+    normal=np.asarray(normal_sheet);clipped=np.asarray(red_sheet)
+    changed=np.any(normal!=clipped,axis=2)
+    assert np.all(clipped[changed]==(255,35,25,255)), 'Clip overlay changes more than lit bar colors'
+    assert np.count_nonzero(changed)>100, 'No red clipping bars'
 
 sheet = Image.open(skins / 'mix-live.png').convert('RGBA')
 knob = defs['mix control']['componentsData'][0]

@@ -1,5 +1,9 @@
 # FATSTACK cross-chat integration
 
+## Meter/clip update 0.2.11
+
+This isolated branch fast-forwards the complete b043ecc reconciliation before adding host-idle meter recovery and per-channel red clipping bars. Canonical DSP 0.2.5, generated core/helper/notices and sync generator remain unchanged. The first eleven parameter IDs/order are retained; four non-automatable bool clip flags are appended at indices 11–14. All 22 existing non-TUI assets, including the normal meter filmstrip, are unchanged; TUI adds conditional red overlays and a new red filmstrip. Output-preserving presets, Auto Gain Off, +10 dB Output, Mix and 32-frame latency remain intact. The prior frozen 0.2.8 ZIP remains the installed device baseline. Version 0.2.11 is local pending approval and a real-device long-idle check; integration-v0211 records tests and package provenance. The other chat continues independent raw-DSP research without wrapper/device changes.
+
 ## Local common-core update 0.2.10
 
 The approved 0.2.9 wrapper/UI now uses canonical root DSP 0.2.5 (`6fd286c1f4768fdfc87805a5164559564360b8c59b7d6a594540f39715e1b1ee`), including measured per-stage idle behavior. The generated adapter retains the same class/entry-point/internal-rate transformations. Production wrapper code changes only version 209 to 210. All 23 approved assets, eleven parameter IDs/order, Output-preserving factory loads, preset/state display refresh, Auto Gain Off default and 32-frame latency are retained. `integration-v0210/` records full synchronization, parity, feature, AGC, native sanitizer, preset, meter, legacy-state, SDK build and package checks. The frozen 0.2.9 and 0.2.8 ZIPs remain unchanged. Version 0.2.10 is a local package only; no device installation, app restart or original-checkout Git operation was performed.

@@ -22,6 +22,7 @@ def main():
     parser.add_argument('--python', type=Path, required=True)
     parser.add_argument('--old-v023', type=Path, required=True)
     parser.add_argument('--old-v024', type=Path, required=True)
+    parser.add_argument('--old-meter-baseline', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=False)
@@ -47,6 +48,7 @@ def main():
     source_files = [SKIN / 'plugins/Fatstack/src/Fatstack.cpp', SKIN / 'plugins/Fatstack/src/FatstackCore.h',
                     SKIN / 'plugins/Fatstack/src/FastApproxMath.h', SKIN / 'CORE-SYNC.json',
                     SKIN / 'tests/preset_host.cpp', SKIN / 'tests/meter_notifications.cpp',
+                    SKIN / 'tests/meter_idle.cpp',
                     SKIN / 'tests/meter_aware_host.py', Path(__file__)]
     hashes = {str(file.relative_to(SKIN)): digest(file) for file in source_files}
     native_sha = digest(plugin)
@@ -67,6 +69,11 @@ def main():
             meter = temporary / 'meter_host'
             run('compile-meter-host', [*common, SKIN / 'tests/meter_notifications.cpp', '-o', meter])
             run('meter-host-native-and-legacy-state', [meter, plugin, args.old_v023.resolve()])
+            idle = temporary / 'meter_idle'
+            run('compile-meter-idle-host', [*common, SKIN / 'tests/meter_idle.cpp', '-o', idle])
+            run('negative-control-v0210-meter-wake', [idle, args.old_meter_baseline.resolve()], expected=1,
+                error_contains='Meters did not recover after idle without reopening the editor')
+            run('meter-idle-host-and-exact-audio', [idle, plugin, args.old_meter_baseline.resolve()])
             sanitized_plugin = temporary / 'fatstack-sanitized.dylib'
             run('compile-sanitized-plugin', [*common, '-fsanitize=address,undefined', '-shared', '-dynamiclib',
                                             SKIN / 'plugins/Fatstack/src/Fatstack.cpp', '-o', sanitized_plugin])
@@ -74,13 +81,29 @@ def main():
             run('compile-sanitized-preset-host', [*common, '-fsanitize=address,undefined',
                                                 SKIN / 'tests/preset_host.cpp', '-o', preset_asan])
             run('preset-host-sanitized', [preset_asan, sanitized_plugin])
+            idle_asan = temporary / 'meter_idle_sanitized'
+            run('compile-sanitized-meter-idle-host', [*common, '-fsanitize=address,undefined',
+                                                    SKIN / 'tests/meter_idle.cpp', '-o', idle_asan])
+            # Compare instrumented builds with identical FP/compiler options.
+            # SDK native binaries may use FMA, unlike these -ffp-contract=off builds.
+            baseline_sources = temporary / 'baseline-v0210'
+            baseline_sources.mkdir()
+            for name in ('Fatstack.cpp', 'FatstackCore.h', 'FastApproxMath.h'):
+                content = subprocess.check_output(['git', 'show', 'b043ecc:mpc-skin/plugins/Fatstack/src/' + name],
+                                                  cwd=SKIN.parent)
+                (baseline_sources / name).write_bytes(content)
+            baseline_asan = temporary / 'fatstack-baseline-sanitized.dylib'
+            run('compile-sanitized-v0210-baseline', [*common, '-fsanitize=address,undefined', '-shared', '-dynamiclib',
+                                                  baseline_sources / 'Fatstack.cpp', '-o', baseline_asan])
+            run('meter-idle-host-sanitized', [idle_asan, sanitized_plugin, baseline_asan])
         except RuntimeError as error:
             failure = str(error)
     unchanged = all(digest(SKIN / name) == value for name, value in hashes.items()) and digest(plugin) == native_sha
     report = {'status': 'PASS' if failure is None and unchanged else 'FAIL', 'error': failure,
               'source_changed_during_checks': not unchanged, 'source_files_sha256': hashes,
               'built_native_sha256': native_sha,
-              'legacy_binary_sha256': {'v023': digest(args.old_v023), 'v024': digest(args.old_v024)},
+              'legacy_binary_sha256': {'v023': digest(args.old_v023), 'v024': digest(args.old_v024),
+                                       'meter_baseline': digest(args.old_meter_baseline)},
               'checks': records}
     (args.output / 'results.json').write_text(json.dumps(report, indent=2) + '\n')
     raise SystemExit(0 if report['status'] == 'PASS' else 1)

@@ -92,7 +92,7 @@ class FatstackSkin final : public mpc::Plugin {
     };
 public:
     static mpc::PluginInfo makeInfo() {
-        auto info = FatstackCore::makeInfo(); info.version = 210; info.latencySamples = latency;
+        auto info = FatstackCore::makeInfo(); info.version = 211; info.latencySamples = latency;
         return info;
     }
     FatstackSkin() : mpc::Plugin(makeInfo()) {
@@ -112,16 +112,22 @@ public:
             auto meter = floatParam(ids[i], names[i], -60, 0, -60, "dBFS", 1);
             meter.automatable = false; addParam(meter);
         }
+        const char* clipIds[] = {"clip_in_l", "clip_in_r", "clip_out_l", "clip_out_r"};
+        const char* clipNames[] = {"Clip In L", "Clip In R", "Clip Out L", "Clip Out R"};
+        for (int i = 0; i < 4; ++i) {
+            auto clip = boolParam(clipIds[i], clipNames[i], false);
+            clip.automatable = false; addParam(clip);
+        }
         // Output is neutral in the bank, but factory selection leaves the live
         // trim untouched. Saved chunks still restore every saved parameter.
-        // Output, Fatness, Color, Gain, Oversampling, Auto Gain, Mix, meters.
-        addProgram("Init", {0, 0, 0, 0, 2, 0, 100, -60, -60, -60, -60});
-        addProgram("House Bass", {0, 55, 35, 0, 2, 0, 100, -60, -60, -60, -60});
-        addProgram("Drum Bus", {0, 35, 55, 0, 2, 0, 100, -60, -60, -60, -60});
-        addProgram("Supersaw", {0, 50, 65, 0, 2, 0, 100, -60, -60, -60, -60});
-        addProgram("Festival Drop", {0, 80, 65, 0, 2, 0, 100, -60, -60, -60, -60});
-        addProgram("Warm Vocals", {0, 20, 35, 0, 2, 0, 100, -60, -60, -60, -60});
-        addProgram("Master Glue", {0, 12, 50, 0, 2, 0, 100, -60, -60, -60, -60});
+        // Output, Fatness, Color, Gain, Oversampling, Auto Gain, Mix, meters, clip flags.
+        addProgram("Init", {0, 0, 0, 0, 2, 0, 100, -60, -60, -60, -60, 0, 0, 0, 0});
+        addProgram("House Bass", {0, 55, 35, 0, 2, 0, 100, -60, -60, -60, -60, 0, 0, 0, 0});
+        addProgram("Drum Bus", {0, 35, 55, 0, 2, 0, 100, -60, -60, -60, -60, 0, 0, 0, 0});
+        addProgram("Supersaw", {0, 50, 65, 0, 2, 0, 100, -60, -60, -60, -60, 0, 0, 0, 0});
+        addProgram("Festival Drop", {0, 80, 65, 0, 2, 0, 100, -60, -60, -60, -60, 0, 0, 0, 0});
+        addProgram("Warm Vocals", {0, 20, 35, 0, 2, 0, 100, -60, -60, -60, -60, 0, 0, 0, 0});
+        addProgram("Master Glue", {0, 12, 50, 0, 2, 0, 100, -60, -60, -60, -60, 0, 0, 0, 0});
     }
     void selectFactoryProgram(int program) {
         if (program < 0 || program >= static_cast<int>(programs_.size())) return;
@@ -132,6 +138,47 @@ public:
         for (int parameter = 1; parameter < numParams() && parameter < static_cast<int>(values.size()); ++parameter)
             set(parameter, values[static_cast<size_t>(parameter)]);
         stateLoadPending_.store(true, std::memory_order_release);
+    }
+    void startMeterIdle() {
+        if (meterIdleRequested || !host_ || !effect_) return;
+        meterIdleRequested = true;
+        // The skin has no native editor, so effEditIdle is not available.
+        // Ask the host for its UI-thread effIdle timer instead. The timer
+        // stays alive through silence and suspended audio processing.
+        host_(effect_, audioMasterNeedIdle_Deprecated, 0, 0, nullptr, 0);
+    }
+    void armMetersOnResume() {
+        if (meterGeneration.load(std::memory_order_acquire) != 0) meterWakeArmed = true;
+    }
+    VstIntPtr serviceMeterIdle() {
+        const auto generation = meterGeneration.load(std::memory_order_acquire);
+        const bool processed = generation != lastMeterGeneration;
+        lastMeterGeneration = generation;
+        bool quiet = true;
+        for (int parameter = 7; parameter < 11; ++parameter)
+            quiet = quiet && getNormalised(parameter) == 0;
+        // The host's idle timer normally runs every 50 ms. Saturating counts
+        // also handle a host that stops process() entirely while silent.
+        quietMeterPolls = quiet ? std::min(quietMeterPolls + 1, 60) : 0;
+        stoppedMeterPolls = processed ? 0 : std::min(stoppedMeterPolls + 1, 60);
+        if (stoppedMeterPolls == 20) {
+            clearClipHold.store(true, std::memory_order_release);
+            for (int parameter = 11; parameter < 15; ++parameter) if (getBool(parameter)) {
+                set(parameter, 0);
+                notifyHostParameterChanged(parameter);
+            }
+        }
+        if (quietMeterPolls == 60 || stoppedMeterPolls == 60) meterWakeArmed = true;
+        if (meterWakeArmed && processed && !quiet) {
+            meterWakeArmed = false;
+            quietMeterPolls = stoppedMeterPolls = 0;
+            // Rebind a stale skin once, on the host's idle/UI thread. Never
+            // rebuild the page from process() or on every meter tick.
+            requestDisplayUpdate();
+            for (int parameter = 7; parameter < 15; ++parameter)
+                notifyHostParameterChanged(parameter);
+        }
+        return 1; // Returning zero tells the host to stop the idle timer.
     }
     void prepare(double rate, int maxFrames) override {
         sampleRate = std::isfinite(rate) ? std::clamp(rate, 8000.0, 384000.0) : 44100;
@@ -144,6 +191,7 @@ public:
         energySmooth = 1 - std::exp(-1 / (1.0 * sampleRate));
         meterRelease = std::exp(-1 / (.3 * sampleRate));
         meterUpdateInterval = std::max(1, static_cast<int>(std::lround(sampleRate / 30)));
+        clipHoldSamples = std::max(1, static_cast<int>(std::lround(.75 * sampleRate)));
         reset();
     }
     void reset() override {
@@ -154,11 +202,15 @@ public:
         transition = 0; dryCursor = 0;
         for (auto& v : dry) v.fill(0);
         meterPeaks.fill(0); inputEnergy = wetEnergy = 0;
+        clipFrames.fill(0);
+        clearClipHold.store(false, std::memory_order_relaxed);
+        for (int parameter = 11; parameter < 15; ++parameter) set(parameter, 0);
         meterUpdateFrames = meterUpdateInterval;
         autoLevel = 1; autoBlend = safe(5); mix = safe(6) * .01; outputLevel = db(safe(0));
     }
     void process(mpc::ProcessContext& context) override {
         if (context.numInputs < 1 || context.numOutputs < 1 || capacity <= 0) return;
+        if (clearClipHold.exchange(false, std::memory_order_acq_rel)) clipFrames.fill(0);
         const int desired = std::clamp(static_cast<int>(safe(4)), 0, 3);
         const float fatness = safe(1), color = safe(2), gain = safe(3);
         for (auto& engine : engines) engine.parameters(fatness, color, gain);
@@ -179,6 +231,7 @@ public:
                 for (int channel = 0; channel < 2; ++channel) {
                     input[channel] = context.inputs[channel < context.numInputs ? channel : 0][offset + n];
                     if (!std::isfinite(input[channel])) input[channel] = 0;
+                    updateClip(channel, std::abs(input[channel]) >= 1);
                     dry[static_cast<size_t>(channel)][dryCursor & 63u] = static_cast<float>(input[channel]);
                     delayed[channel] = dry[static_cast<size_t>(channel)][(dryCursor - latency) & 63u];
                     effected[channel] = mainOutput[channel][n];
@@ -200,20 +253,23 @@ public:
                     const double compensated = effected[channel] * (1 + autoBlend * (autoLevel - 1));
                     const double value = (delayed[channel] * (1 - mix) + compensated * mix) * outputLevel;
                     context.outputs[channel][offset + n] = static_cast<float>(value);
+                    updateClip(channel + 2, std::abs(context.outputs[channel][offset + n]) >= 1);
                     meterPeaks[static_cast<size_t>(channel + 2)] = std::max(std::abs(value), meterPeaks[static_cast<size_t>(channel + 2)] * meterRelease);
                 }
             }
         }
         for (int i = 0; i < 4; ++i) set(i + 7, static_cast<float>(20 * std::log10(std::max(meterPeaks[static_cast<size_t>(i)], 1e-3))));
+        for (int i = 0; i < 4; ++i) set(i + 11, clipFrames[static_cast<size_t>(i)] > 0 ? 1.f : 0.f);
+        meterGeneration.fetch_add(1, std::memory_order_release);
         // The MPC caches parameter values for its skin. Atomic writes alone
         // become visible only on an incidental host refresh. Publish the four
         // volatile outputs at 30 Hz, independently of the audio block size.
-        // Four bounded host callbacks per tick; the meters remain excluded
+        // Eight bounded host callbacks per tick; meters/clip flags are excluded
         // from automation lanes. No allocation, locks, or I/O here.
         meterUpdateFrames += context.numFrames;
         if (meterUpdateFrames >= meterUpdateInterval) {
             meterUpdateFrames %= meterUpdateInterval;
-            for (int i = 7; i < 11; ++i) notifyHostParameterChanged(i);
+            for (int i = 7; i < 15; ++i) notifyHostParameterChanged(i);
         }
     }
     bool formatValue(int index, float plain, std::string& result) override {
@@ -224,14 +280,28 @@ public:
         result = text; return true;
     }
 private:
+    void updateClip(int channel, bool clipped) {
+        auto& hold = clipFrames[static_cast<size_t>(channel)];
+        if (clipped) hold = clipHoldSamples;
+        else if (hold > 0) --hold;
+    }
     float safe(int index) const { const float v = get(index); return std::isfinite(v) ? v : param(index).def; }
     std::array<Engine, 4> engines;
     std::array<std::vector<float>, 2> wet, oldWet;
     std::array<std::array<float, 64>, 2> dry{};
     std::array<double, 4> meterPeaks{};
+    std::array<int, 4> clipFrames{};
+    int clipHoldSamples = 33075;
+    std::atomic<bool> clearClipHold{false};
     size_t dryCursor = 0;
     int capacity = 0, activeMode = 2, previousMode = 2, transition = 0;
     int meterUpdateFrames = 0, meterUpdateInterval = 1470;
+    static_assert(std::atomic<uint32_t>::is_always_lock_free, "Meter generation must be real-time safe");
+    std::atomic<uint32_t> meterGeneration{0};
+    // Only service/dispatcher callbacks on the host UI thread touch these.
+    uint32_t lastMeterGeneration = 0;
+    int quietMeterPolls = 0, stoppedMeterPolls = 0;
+    bool meterIdleRequested = false, meterWakeArmed = false;
     double sampleRate = 44100, smooth = .001, energySmooth = .0001, meterRelease = .999;
     double inputEnergy = 0, wetEnergy = 0, autoLevel = 1, autoBlend = 1, mix = 1, outputLevel = 1;
 };
@@ -240,6 +310,8 @@ namespace {
 VstIntPtr fatstackSkinDispatcher(AEffect* effect, VstInt32 opcode, VstInt32 index,
                                 VstIntPtr value, void* data, float option) {
     auto* plugin = mpc::detail::self(effect);
+    if (opcode == effIdle_Deprecated && plugin)
+        return static_cast<FatstackSkin*>(plugin)->serviceMeterIdle();
     const bool validProgram = plugin && value >= 0 && value < plugin->numPrograms();
     VstIntPtr result = 0;
     if (opcode == effSetProgram) {
@@ -247,6 +319,9 @@ VstIntPtr fatstackSkinDispatcher(AEffect* effect, VstInt32 opcode, VstInt32 inde
     } else {
         result = mpc::detail::dispatcher(effect, opcode, index, value, data, option);
     }
+    if (plugin && opcode == effOpen) static_cast<FatstackSkin*>(plugin)->startMeterIdle();
+    if (plugin && ((opcode == effMainsChanged && value != 0) || opcode == effStartProcess))
+        static_cast<FatstackSkin*>(plugin)->armMetersOnResume();
     // The SDK loads programs/chunks internally without refreshing cached host
     // controls. Publish all seven values only after the whole state has loaded.
     // These lifecycle calls run on the host/UI thread, outside audio process().

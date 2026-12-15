@@ -1,3 +1,19 @@
+# FATSTACK 0.2.11 validation
+
+Meter wake-recovery candidate plus per-channel clipping colors, based on reconciled b043ecc/raw DSP 0.2.5. Core/helper/notices/generator unchanged. Installed hardware baseline is still 0.2.8; no new install or restart has occurred.
+
+- build-0.2.11.log: native/ARM32/ARM64 and SDK validator, zero errors/warnings; compiled version 211, 15 parameters (original eleven retained, four non-automatable clip flags appended).
+- core-checks/results.json: sanitizer core drift/parity/features/clip/AGC/skin pass. Canonical parity retains 2,293,095 samples/max error zero at 1×, Auto Gain Off and Mix 100 after 32 frames. This compares FATSTACK implementations, not the commercial reference.
+- final-monitor-checks/results.json: current monitor tests, including stopped-processing clip cleanup, pass with ASan/UBSan. Thirty signed/adjacent-float/stereo/rate cases verify exact 0 dBFS threshold, 750 ms hold/expiry/reset and post-Output-trim detection. All current TUI bindings, 42px Output marks, native filmstrip sizes and transparent control artwork pass.
+- final-plugin-hosts/results.json: native and instrumented host/plugin pass 54 simulated long-silence/stopped-processing/resume recoveries across nine rate/block settings. Exactly one UI-thread display refresh per wake; no refresh on the audio thread or during uninterrupted playback. Both SDK-native and identically instrumented old/new builds compare 11,624,580 audio samples exactly against frozen 0.2.10.
+- The frozen 0.2.10 binary fails the new recovery assertion as expected. The host test models a stale subscription; actual MPC firmware behavior has not been traced. See METER-RECOVERY.md for this limitation.
+- Existing meter-aware SDK simulator: 19 passed, zero warnings/failures, only eight explicitly named non-automatable monitor outputs excluded from persistent-state equality. All seven user controls remain checked.
+- Existing factory/state suite: seven distinct program states/audio, cached UI refresh, 70 Output-preserving selections/reselections, saved Output restoration and invalid-load handling. Actual 0.2.3 chunks retain Output and saved Auto Gain On. Nine 30 Hz meter cases retain existing behavior.
+- skin-and-parameter-compatibility.json: 22 existing non-TUI assets unchanged. Only TUI.json changes; meter-clip.png adds the conditional red bars. clipping-preview.png illustrates two independently clipping channels; it is not a device capture.
+- The first sanitizer audio comparison used mismatched release/instrumented FP build options and failed exact equality. Its log/report are retained under plugin-hosts/. The corrected like-for-like build passes under final-plugin-hosts/. Production sources are identical in both runs.
+
+Auto Gain's 54-case sweep remains valid from core-checks/: no production source changes followed it. Later changes add test assertions/compiler-matched sanitizer baselines only. All successful suite reports carry the same production-wrapper source hash. Real-device extended-idle recovery and clipping colors remain pending.
+
 # FATSTACK 0.2.10 common-core update
 
 The approved 0.2.9 wrapper and all 23 approved skin files are retained. Production wrapper code changes only version 209 to 210. The common core is regenerated from raw DSP 0.2.5, source `6fd286c1f4768fdfc87805a5164559564360b8c59b7d6a594540f39715e1b1ee`, including measured per-stage idle behavior. The helper and complete BSD notice remain unchanged.

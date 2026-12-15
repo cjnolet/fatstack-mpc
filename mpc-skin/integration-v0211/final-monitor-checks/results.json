@@ -1,0 +1,86 @@
+{
+  "status": "PASS",
+  "source_changed_during_checks": false,
+  "source_files_sha256": {
+    "plugins/Fatstack/src/Fatstack.cpp": "6fd286c1f4768fdfc87805a5164559564360b8c59b7d6a594540f39715e1b1ee",
+    "plugins/Fatstack/src/FastApproxMath.h": "045045860b5fbb610c57577b8781e4450ddf5c80eace18657dce2f45b2df6ed4",
+    "mpc-skin/plugins/Fatstack/src/Fatstack.cpp": "a7357a361c489e7cce2428b4986d7435f3661d3f4bb943fb30c4c3e7af7b55f6",
+    "mpc-skin/plugins/Fatstack/src/FatstackCore.h": "73f9b417ff697be1398c160474c95e62fdcb4886921edf23d7a10799ae1d74be",
+    "mpc-skin/plugins/Fatstack/src/FastApproxMath.h": "045045860b5fbb610c57577b8781e4450ddf5c80eace18657dce2f45b2df6ed4",
+    "mpc-skin/plugins/Fatstack/plugin.json": "4265299b4b50483388b5eea06e8afe69447b67fd87e197307ba43030c5b82f4e",
+    "mpc-skin/CORE-SYNC.json": "9771007578d2dc01ae205c9e44e0e4be22059dc7da0577034e2bd2556228d902",
+    "mpc-skin/sync_core.py": "5774793409bfafae924ada8d493cdf5e91b931b6a805f6424298d8d6d890dc98",
+    "mpc-skin/tests/autogain.cpp": "905e38a33911f98780f2b0c836fd58b13db96e548b62182206b3e28b5678c815",
+    "mpc-skin/tests/canonical_bridge.cpp": "220d200f9a83753298a99aa624f93a31cf00206dcb45172deb1ce36a6f4bb530",
+    "mpc-skin/tests/core_parity.cpp": "85e2bdd03e25b1295f56860d5855df7652c9c80e64ad5fa3ca8287cf860d1ebc",
+    "mpc-skin/tests/features.cpp": "58f1df5b83c3939acbc2d2b500ad7068e43b0aefc0d956a103afca8c91844fcb",
+    "mpc-skin/tests/meter_clipping.cpp": "7f5d888dd6e9274f18711e88861864a5ea8387f0aa37f5ed1570257a4648e34f",
+    "mpc-skin/tests/meter_idle.cpp": "e28444dff6341c94467a9e79bc7687f84d0e8cfe94ebca8e486e51e311a3168c",
+    "mpc-skin/tests/meter_notifications.cpp": "b0c3f4f029ef5bcd3230e98f0706dc0661fbdbe9a15bd2f5fb0d234c541695de",
+    "mpc-skin/tests/preset_host.cpp": "a3bf65cb2b0661aa79a7253f8f3274f6b1dcf5a684e56809548a29aab5ada5e6",
+    "mpc-skin/tests/core_sync.py": "17dc464b4db50c245dcf99c6d488f424c1a120fae4932fd5bdbfca2cf8ce6075",
+    "mpc-skin/tests/meter_aware_host.py": "1b08f744cad3b7909eb27ac25a1f6ed1cd6cb46be7045b8508de7f900a0a0e8f",
+    "mpc-skin/tests/run_core_checks.py": "f8f69f1cc9b1c37e6f1384b09a2decc50b8f02dccf26333fc6a4774b03286d3f",
+    "mpc-skin/tests/run_plugin_hosts.py": "1d890e95971dfe8e961f12685860aadf6dc3e072226e2c44fa54220e8b69e8fd",
+    "mpc-skin/tests/skin_regressions.py": "a8c04de8ee887cf38fec68e4b3c02457aa2716979725e603f74bcc23b8c2ff76"
+  },
+  "wrapper_package_version": "0.2.11",
+  "checks": [
+    {
+      "test": "core_sync",
+      "commands": [
+        [
+          "/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/.sdk-tools/zigenv/bin/python",
+          "/Users/cnolet/Documents/New project 2/FATSTACK-skin-commit-20261215/mpc-skin/tests/core_sync.py"
+        ]
+      ],
+      "exit_codes": [
+        0
+      ],
+      "elapsed_seconds": 0.08910858399758581,
+      "status": "PASS"
+    },
+    {
+      "test": "meter_clipping",
+      "commands": [
+        [
+          "clang++",
+          "-std=c++17",
+          "-O2",
+          "-ffp-contract=off",
+          "-fsanitize=address,undefined",
+          "-fno-omit-frame-pointer",
+          "-isystem",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+          "-I/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/framework",
+          "/Users/cnolet/Documents/New project 2/FATSTACK-skin-commit-20261215/mpc-skin/tests/meter_clipping.cpp",
+          "-o",
+          "/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/fatstack-core-checks-mqlc5p86/meter_clipping"
+        ],
+        [
+          "/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/fatstack-core-checks-mqlc5p86/meter_clipping"
+        ]
+      ],
+      "exit_codes": [
+        0,
+        0
+      ],
+      "elapsed_seconds": 2.541554666997399,
+      "status": "PASS"
+    },
+    {
+      "test": "skin",
+      "commands": [
+        [
+          "/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/.sdk-tools/zigenv/bin/python",
+          "/Users/cnolet/Documents/New project 2/FATSTACK-skin-commit-20261215/mpc-skin/tests/skin_regressions.py"
+        ]
+      ],
+      "exit_codes": [
+        0
+      ],
+      "elapsed_seconds": 0.5426194579995354,
+      "status": "PASS"
+    }
+  ]
+}

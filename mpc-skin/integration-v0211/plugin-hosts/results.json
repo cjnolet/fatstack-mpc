@@ -1,0 +1,246 @@
+{
+  "status": "FAIL",
+  "error": "meter-idle-host-sanitized failed; see its saved log",
+  "source_changed_during_checks": false,
+  "source_files_sha256": {
+    "plugins/Fatstack/src/Fatstack.cpp": "a7357a361c489e7cce2428b4986d7435f3661d3f4bb943fb30c4c3e7af7b55f6",
+    "plugins/Fatstack/src/FatstackCore.h": "73f9b417ff697be1398c160474c95e62fdcb4886921edf23d7a10799ae1d74be",
+    "plugins/Fatstack/src/FastApproxMath.h": "045045860b5fbb610c57577b8781e4450ddf5c80eace18657dce2f45b2df6ed4",
+    "CORE-SYNC.json": "9771007578d2dc01ae205c9e44e0e4be22059dc7da0577034e2bd2556228d902",
+    "tests/preset_host.cpp": "a3bf65cb2b0661aa79a7253f8f3274f6b1dcf5a684e56809548a29aab5ada5e6",
+    "tests/meter_notifications.cpp": "b0c3f4f029ef5bcd3230e98f0706dc0661fbdbe9a15bd2f5fb0d234c541695de",
+    "tests/meter_idle.cpp": "2e88196897b00bb1ffd9a48bee39dbf38b8c817c6c3ae281fb6f74f035dbc00c",
+    "tests/meter_aware_host.py": "1b08f744cad3b7909eb27ac25a1f6ed1cd6cb46be7045b8508de7f900a0a0e8f",
+    "tests/run_plugin_hosts.py": "e000dca81ba166938749b738632bbf3aeb893a4612951892f8b45c45451d4064"
+  },
+  "built_native_sha256": "e366cbddc8569a933e69fae1a7cecb248b1a1cf623ad89d24d9a425f2f223dbd",
+  "legacy_binary_sha256": {
+    "v023": "a4554bcbc1de0b8d11f99c7043696a2aa7e343a5192392d03bfb1c773521f389",
+    "v024": "ff4552e528beac22a51826b492e3cb850d315afcb5cf5b9b9dbc222343eda58d",
+    "meter_baseline": "1ed9f661eda645599a1402d09b31a029b245a01ef64b33ebed6e6120c68b163e"
+  },
+  "checks": [
+    {
+      "check": "meter-aware-host",
+      "command": [
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/.sdk-tools/zigenv/bin/python",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-skin-commit-20261215/mpc-skin/tests/meter_aware_host.py",
+        "--sdk",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk",
+        "--python",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/.sdk-tools/zigenv/bin/python",
+        "--plugin",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-skin-commit-20261215/mpc-skin/plugins/Fatstack/build/native/fatstack.dylib"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "expected_error_contains": null,
+      "status": "PASS"
+    },
+    {
+      "check": "compile-preset-host",
+      "command": [
+        "clang++",
+        "-std=c++17",
+        "-O2",
+        "-ffp-contract=off",
+        "-fno-omit-frame-pointer",
+        "-isystem",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+        "-I/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/framework",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-skin-commit-20261215/mpc-skin/tests/preset_host.cpp",
+        "-o",
+        "/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/fatstack-built-hosts-79zz3ojg/preset_host"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "expected_error_contains": null,
+      "status": "PASS"
+    },
+    {
+      "check": "negative-control-v024-preset-refresh",
+      "command": [
+        "/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/fatstack-built-hosts-79zz3ojg/preset_host",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-skin-commit-20261215/mpc-skin/plugins/Fatstack/build/native/fatstack-v0.2.4.dylib"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "expected_error_contains": "Preset selection did not publish all seven screen controls",
+      "status": "PASS"
+    },
+    {
+      "check": "preset-host-native",
+      "command": [
+        "/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/fatstack-built-hosts-79zz3ojg/preset_host",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-skin-commit-20261215/mpc-skin/plugins/Fatstack/build/native/fatstack.dylib"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "expected_error_contains": null,
+      "status": "PASS"
+    },
+    {
+      "check": "compile-meter-host",
+      "command": [
+        "clang++",
+        "-std=c++17",
+        "-O2",
+        "-ffp-contract=off",
+        "-fno-omit-frame-pointer",
+        "-isystem",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+        "-I/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/framework",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-skin-commit-20261215/mpc-skin/tests/meter_notifications.cpp",
+        "-o",
+        "/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/fatstack-built-hosts-79zz3ojg/meter_host"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "expected_error_contains": null,
+      "status": "PASS"
+    },
+    {
+      "check": "meter-host-native-and-legacy-state",
+      "command": [
+        "/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/fatstack-built-hosts-79zz3ojg/meter_host",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-skin-commit-20261215/mpc-skin/plugins/Fatstack/build/native/fatstack.dylib",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-skin-commit-20261215/mpc-skin/plugins/Fatstack/build/native/fatstack-v0.2.3.dylib"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "expected_error_contains": null,
+      "status": "PASS"
+    },
+    {
+      "check": "compile-meter-idle-host",
+      "command": [
+        "clang++",
+        "-std=c++17",
+        "-O2",
+        "-ffp-contract=off",
+        "-fno-omit-frame-pointer",
+        "-isystem",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+        "-I/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/framework",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-skin-commit-20261215/mpc-skin/tests/meter_idle.cpp",
+        "-o",
+        "/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/fatstack-built-hosts-79zz3ojg/meter_idle"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "expected_error_contains": null,
+      "status": "PASS"
+    },
+    {
+      "check": "negative-control-v0210-meter-wake",
+      "command": [
+        "/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/fatstack-built-hosts-79zz3ojg/meter_idle",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-skin-commit-20261215/mpc-skin/plugins/Fatstack/build/native/fatstack-v0.2.10.dylib"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "expected_error_contains": "Meters did not recover after idle without reopening the editor",
+      "status": "PASS"
+    },
+    {
+      "check": "meter-idle-host-and-exact-audio",
+      "command": [
+        "/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/fatstack-built-hosts-79zz3ojg/meter_idle",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-skin-commit-20261215/mpc-skin/plugins/Fatstack/build/native/fatstack.dylib",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-skin-commit-20261215/mpc-skin/plugins/Fatstack/build/native/fatstack-v0.2.10.dylib"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "expected_error_contains": null,
+      "status": "PASS"
+    },
+    {
+      "check": "compile-sanitized-plugin",
+      "command": [
+        "clang++",
+        "-std=c++17",
+        "-O2",
+        "-ffp-contract=off",
+        "-fno-omit-frame-pointer",
+        "-isystem",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+        "-I/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/framework",
+        "-fsanitize=address,undefined",
+        "-shared",
+        "-dynamiclib",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-skin-commit-20261215/mpc-skin/plugins/Fatstack/src/Fatstack.cpp",
+        "-o",
+        "/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/fatstack-built-hosts-79zz3ojg/fatstack-sanitized.dylib"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "expected_error_contains": null,
+      "status": "PASS"
+    },
+    {
+      "check": "compile-sanitized-preset-host",
+      "command": [
+        "clang++",
+        "-std=c++17",
+        "-O2",
+        "-ffp-contract=off",
+        "-fno-omit-frame-pointer",
+        "-isystem",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+        "-I/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/framework",
+        "-fsanitize=address,undefined",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-skin-commit-20261215/mpc-skin/tests/preset_host.cpp",
+        "-o",
+        "/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/fatstack-built-hosts-79zz3ojg/preset_host_sanitized"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "expected_error_contains": null,
+      "status": "PASS"
+    },
+    {
+      "check": "preset-host-sanitized",
+      "command": [
+        "/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/fatstack-built-hosts-79zz3ojg/preset_host_sanitized",
+        "/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/fatstack-built-hosts-79zz3ojg/fatstack-sanitized.dylib"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "expected_error_contains": null,
+      "status": "PASS"
+    },
+    {
+      "check": "compile-sanitized-meter-idle-host",
+      "command": [
+        "clang++",
+        "-std=c++17",
+        "-O2",
+        "-ffp-contract=off",
+        "-fno-omit-frame-pointer",
+        "-isystem",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+        "-I/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/framework",
+        "-fsanitize=address,undefined",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-skin-commit-20261215/mpc-skin/tests/meter_idle.cpp",
+        "-o",
+        "/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/fatstack-built-hosts-79zz3ojg/meter_idle_sanitized"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "expected_error_contains": null,
+      "status": "PASS"
+    },
+    {
+      "check": "meter-idle-host-sanitized",
+      "command": [
+        "/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/fatstack-built-hosts-79zz3ojg/meter_idle_sanitized",
+        "/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/fatstack-built-hosts-79zz3ojg/fatstack-sanitized.dylib",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-skin-commit-20261215/mpc-skin/plugins/Fatstack/build/native/fatstack-v0.2.10.dylib"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 0,
+      "expected_error_contains": null,
+      "status": "FAIL"
+    }
+  ]
+}
