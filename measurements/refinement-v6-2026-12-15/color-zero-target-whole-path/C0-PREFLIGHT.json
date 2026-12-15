@@ -1,0 +1,112 @@
+{
+  "scope": "Coefficient-only preflight; no audio validation/output. Three fixed C0 targets, no fit/grid. Global stability across every possible control history is not established.",
+  "compile_command": [
+    "clang++",
+    "-std=c++17",
+    "-O3",
+    "-shared",
+    "-dynamiclib",
+    "-isystem",
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+    "-I/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/framework",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v6-2026-12-15/color-zero-target-whole-path/generated-preflight/bridge.cpp",
+    "-o",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v6-2026-12-15/color-zero-target-whole-path/generated-preflight/coefficients.dylib"
+  ],
+  "preflight_library_sha256": "597b79c78c7ee86f8c4adb291300cca75bf316a67745e49c281008e8c79a49fe",
+  "rates": [
+    {
+      "rate": 44100,
+      "C0_target": [
+        1.0,
+        -1.991973876953125,
+        0.9920061230659485,
+        -1.991973876953125,
+        0.9920061230659485
+      ],
+      "C0_target_float_bits": [
+        "0x3f800000",
+        "0xbffef900",
+        "0x3f7df41d",
+        "0xbffef900",
+        "0x3f7df41d"
+      ],
+      "non_identity_coefficient_vector": true,
+      "numerator_equals_denominator_coefficients": true,
+      "target_stability": {
+        "maximum_pole_radius": 0.9959950416874314,
+        "jury_conditions": [
+          3.224611282348633e-05,
+          3.9839800000190735,
+          0.007993876934051514
+        ],
+        "strictly_stable": true
+      },
+      "literal_first32_addition_path_stable": true,
+      "minimum_jury_margin_over33_records": 3.236532211303711e-05,
+      "maximum_pole_radius_over33_records": 0.9959951015317484
+    },
+    {
+      "rate": 48000,
+      "C0_target": [
+        1.0,
+        -1.9926259517669678,
+        0.9926532506942749,
+        -1.9926259517669678,
+        0.9926532506942749
+      ],
+      "C0_target_float_bits": [
+        "0x3f800000",
+        "0xbfff0e5e",
+        "0x3f7e1e86",
+        "0xbfff0e5e",
+        "0x3f7e1e86"
+      ],
+      "non_identity_coefficient_vector": true,
+      "numerator_equals_denominator_coefficients": true,
+      "target_stability": {
+        "maximum_pole_radius": 0.9963198536084055,
+        "jury_conditions": [
+          2.7298927307128906e-05,
+          3.9852792024612427,
+          0.007346749305725098
+        ],
+        "strictly_stable": true
+      },
+      "literal_first32_addition_path_stable": true,
+      "minimum_jury_margin_over33_records": 2.6941299438476562e-05,
+      "maximum_pole_radius_over33_records": 0.996319733958781
+    },
+    {
+      "rate": 96000,
+      "C0_target": [
+        1.0,
+        -1.9963130950927734,
+        0.9963198900222778,
+        -1.9963130950927734,
+        0.9963198900222778
+      ],
+      "C0_target_float_bits": [
+        "0x3f800000",
+        "0xbfff8730",
+        "0x3f7f0ed2",
+        "0xbfff8730",
+        "0x3f7f0ed2"
+      ],
+      "non_identity_coefficient_vector": true,
+      "numerator_equals_denominator_coefficients": true,
+      "target_stability": {
+        "maximum_pole_radius": 0.9981582489877433,
+        "jury_conditions": [
+          6.794929504394531e-06,
+          3.9926329851150513,
+          0.003680109977722168
+        ],
+        "strictly_stable": true
+      },
+      "literal_first32_addition_path_stable": true,
+      "minimum_jury_margin_over33_records": 6.198883056640625e-06,
+      "maximum_pole_radius_over33_records": 0.9981584281316002
+    }
+  ]
+}

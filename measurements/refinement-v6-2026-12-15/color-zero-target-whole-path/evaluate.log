@@ -1,0 +1,485 @@
+Evaluated baseline_hp_pair 616 complete recordings
+Evaluated old_identity_ramp 616 complete recordings
+Evaluated zero_gain_rbj_ramp 616 complete recordings
+{
+  "overall": {
+    "baseline_hp_pair": {
+      "cohort": null,
+      "rate": null,
+      "cases": 549,
+      "raw": {
+        "mean_rmse": 0.00011192154477508133,
+        "max_abs_error": 0.25592947006225586,
+        "passes_1e_6": 73
+      },
+      "settled": {
+        "mean_rmse": 9.667539861458466e-05,
+        "max_abs_error": 0.25592947006225586,
+        "passes_1e_6": 92
+      }
+    },
+    "old_identity_ramp": {
+      "cohort": null,
+      "rate": null,
+      "cases": 549,
+      "raw": {
+        "mean_rmse": 0.000205581847777731,
+        "max_abs_error": 0.266140878200531,
+        "passes_1e_6": 73
+      },
+      "settled": {
+        "mean_rmse": 0.00020607233811721905,
+        "max_abs_error": 0.266140878200531,
+        "passes_1e_6": 92
+      }
+    },
+    "zero_gain_rbj_ramp": {
+      "cohort": null,
+      "rate": null,
+      "cases": 549,
+      "raw": {
+        "mean_rmse": 0.00021522486484841537,
+        "max_abs_error": 0.266140878200531,
+        "passes_1e_6": 1
+      },
+      "settled": {
+        "mean_rmse": 0.00021574672328511892,
+        "max_abs_error": 0.266140878200531,
+        "passes_1e_6": 9
+      }
+    }
+  },
+  "new_strict_gate": {
+    "versus_hp_pair": {
+      "pass": false,
+      "checks": [
+        {
+          "cohort": "matrix",
+          "rate": 44100,
+          "pass": false,
+          "baseline": {
+            "cohort": "matrix",
+            "rate": 44100,
+            "cases": 279,
+            "raw": {
+              "mean_rmse": 2.7828896413221814e-05,
+              "max_abs_error": 0.029779434204101562,
+              "passes_1e_6": 24
+            },
+            "settled": {
+              "mean_rmse": 7.4410819113938135e-06,
+              "max_abs_error": 0.0008097290992736816,
+              "passes_1e_6": 40
+            }
+          },
+          "candidate": {
+            "cohort": "matrix",
+            "rate": 44100,
+            "cases": 279,
+            "raw": {
+              "mean_rmse": 0.00015010226946929816,
+              "max_abs_error": 0.029610708355903625,
+              "passes_1e_6": 0
+            },
+            "settled": {
+              "mean_rmse": 0.00014862976656019773,
+              "max_abs_error": 0.02603265643119812,
+              "passes_1e_6": 6
+            }
+          }
+        },
+        {
+          "cohort": "matrix",
+          "rate": 48000,
+          "pass": false,
+          "baseline": {
+            "cohort": "matrix",
+            "rate": 48000,
+            "cases": 81,
+            "raw": {
+              "mean_rmse": 5.019553595639096e-06,
+              "max_abs_error": 0.00045222043991088867,
+              "passes_1e_6": 24
+            },
+            "settled": {
+              "mean_rmse": 4.0611867430274964e-06,
+              "max_abs_error": 0.0002195611596107483,
+              "passes_1e_6": 24
+            }
+          },
+          "candidate": {
+            "cohort": "matrix",
+            "rate": 48000,
+            "cases": 81,
+            "raw": {
+              "mean_rmse": 1.030429588914382e-05,
+              "max_abs_error": 0.0005798935890197754,
+              "passes_1e_6": 0
+            },
+            "settled": {
+              "mean_rmse": 9.083959113909842e-06,
+              "max_abs_error": 0.00022602081298828125,
+              "passes_1e_6": 0
+            }
+          }
+        },
+        {
+          "cohort": "matrix",
+          "rate": 96000,
+          "pass": false,
+          "baseline": {
+            "cohort": "matrix",
+            "rate": 96000,
+            "cases": 81,
+            "raw": {
+              "mean_rmse": 2.4352697874509934e-05,
+              "max_abs_error": 0.0014109015464782715,
+              "passes_1e_6": 24
+            },
+            "settled": {
+              "mean_rmse": 2.2975912037146932e-05,
+              "max_abs_error": 0.0006946921348571777,
+              "passes_1e_6": 24
+            }
+          },
+          "candidate": {
+            "cohort": "matrix",
+            "rate": 96000,
+            "cases": 81,
+            "raw": {
+              "mean_rmse": 6.859956331596415e-05,
+              "max_abs_error": 0.0023660659790039062,
+              "passes_1e_6": 0
+            },
+            "settled": {
+              "mean_rmse": 6.88931812559218e-05,
+              "max_abs_error": 0.002188444137573242,
+              "passes_1e_6": 0
+            }
+          }
+        },
+        {
+          "cohort": "reused108",
+          "rate": 44100,
+          "pass": false,
+          "baseline": {
+            "cohort": "reused108",
+            "rate": 44100,
+            "cases": 36,
+            "raw": {
+              "mean_rmse": 0.0003641528204578349,
+              "max_abs_error": 0.0494917631149292,
+              "passes_1e_6": 0
+            },
+            "settled": {
+              "mean_rmse": 0.0003587563935719586,
+              "max_abs_error": 0.0494917631149292,
+              "passes_1e_6": 2
+            }
+          },
+          "candidate": {
+            "cohort": "reused108",
+            "rate": 44100,
+            "cases": 36,
+            "raw": {
+              "mean_rmse": 0.00040225674518173097,
+              "max_abs_error": 0.10058510303497314,
+              "passes_1e_6": 1
+            },
+            "settled": {
+              "mean_rmse": 0.00041088009943295316,
+              "max_abs_error": 0.10058510303497314,
+              "passes_1e_6": 2
+            }
+          }
+        },
+        {
+          "cohort": "reused108",
+          "rate": 48000,
+          "pass": false,
+          "baseline": {
+            "cohort": "reused108",
+            "rate": 48000,
+            "cases": 36,
+            "raw": {
+              "mean_rmse": 0.00022266535451504653,
+              "max_abs_error": 0.053340017795562744,
+              "passes_1e_6": 1
+            },
+            "settled": {
+              "mean_rmse": 0.0001956773580954478,
+              "max_abs_error": 0.053340017795562744,
+              "passes_1e_6": 2
+            }
+          },
+          "candidate": {
+            "cohort": "reused108",
+            "rate": 48000,
+            "cases": 36,
+            "raw": {
+              "mean_rmse": 0.0005250476263387288,
+              "max_abs_error": 0.06866586208343506,
+              "passes_1e_6": 0
+            },
+            "settled": {
+              "mean_rmse": 0.0005414782018390075,
+              "max_abs_error": 0.06866586208343506,
+              "passes_1e_6": 1
+            }
+          }
+        },
+        {
+          "cohort": "reused108",
+          "rate": 96000,
+          "pass": false,
+          "baseline": {
+            "cohort": "reused108",
+            "rate": 96000,
+            "cases": 36,
+            "raw": {
+              "mean_rmse": 0.0008382238698368045,
+              "max_abs_error": 0.25592947006225586,
+              "passes_1e_6": 0
+            },
+            "settled": {
+              "mean_rmse": 0.0008013642201363149,
+              "max_abs_error": 0.25592947006225586,
+              "passes_1e_6": 0
+            }
+          },
+          "candidate": {
+            "cohort": "reused108",
+            "rate": 96000,
+            "cases": 36,
+            "raw": {
+              "mean_rmse": 0.001014048545819321,
+              "max_abs_error": 0.266140878200531,
+              "passes_1e_6": 0
+            },
+            "settled": {
+              "mean_rmse": 0.0010104499721524495,
+              "max_abs_error": 0.266140878200531,
+              "passes_1e_6": 0
+            }
+          }
+        }
+      ]
+    },
+    "versus_original_v025": {
+      "pass": false,
+      "checks": [
+        {
+          "cohort": "matrix",
+          "rate": 44100,
+          "pass": false,
+          "baseline": {
+            "cohort": "matrix",
+            "rate": 44100,
+            "cases": 279,
+            "raw": {
+              "mean_rmse": 0.00022110788520508117,
+              "max_abs_error": 0.0491604208946228,
+              "passes_1e_6": 0
+            },
+            "settled": {
+              "mean_rmse": 9.790795293512181e-05,
+              "max_abs_error": 0.0046675801277160645,
+              "passes_1e_6": 0
+            }
+          },
+          "candidate": {
+            "cohort": "matrix",
+            "rate": 44100,
+            "cases": 279,
+            "raw": {
+              "mean_rmse": 0.00015010226946929816,
+              "max_abs_error": 0.029610708355903625,
+              "passes_1e_6": 0
+            },
+            "settled": {
+              "mean_rmse": 0.00014862976656019773,
+              "max_abs_error": 0.02603265643119812,
+              "passes_1e_6": 6
+            }
+          }
+        },
+        {
+          "cohort": "matrix",
+          "rate": 48000,
+          "pass": true,
+          "baseline": {
+            "cohort": "matrix",
+            "rate": 48000,
+            "cases": 81,
+            "raw": {
+              "mean_rmse": 0.00011093081237945167,
+              "max_abs_error": 0.006192803382873535,
+              "passes_1e_6": 0
+            },
+            "settled": {
+              "mean_rmse": 0.00011396287059005642,
+              "max_abs_error": 0.006192803382873535,
+              "passes_1e_6": 0
+            }
+          },
+          "candidate": {
+            "cohort": "matrix",
+            "rate": 48000,
+            "cases": 81,
+            "raw": {
+              "mean_rmse": 1.030429588914382e-05,
+              "max_abs_error": 0.0005798935890197754,
+              "passes_1e_6": 0
+            },
+            "settled": {
+              "mean_rmse": 9.083959113909842e-06,
+              "max_abs_error": 0.00022602081298828125,
+              "passes_1e_6": 0
+            }
+          }
+        },
+        {
+          "cohort": "matrix",
+          "rate": 96000,
+          "pass": true,
+          "baseline": {
+            "cohort": "matrix",
+            "rate": 96000,
+            "cases": 81,
+            "raw": {
+              "mean_rmse": 0.0002941721768148884,
+              "max_abs_error": 0.033750712871551514,
+              "passes_1e_6": 0
+            },
+            "settled": {
+              "mean_rmse": 0.0003023743991575548,
+              "max_abs_error": 0.033750712871551514,
+              "passes_1e_6": 0
+            }
+          },
+          "candidate": {
+            "cohort": "matrix",
+            "rate": 96000,
+            "cases": 81,
+            "raw": {
+              "mean_rmse": 6.859956331596415e-05,
+              "max_abs_error": 0.0023660659790039062,
+              "passes_1e_6": 0
+            },
+            "settled": {
+              "mean_rmse": 6.88931812559218e-05,
+              "max_abs_error": 0.002188444137573242,
+              "passes_1e_6": 0
+            }
+          }
+        },
+        {
+          "cohort": "reused108",
+          "rate": 44100,
+          "pass": false,
+          "baseline": {
+            "cohort": "reused108",
+            "rate": 44100,
+            "cases": 36,
+            "raw": {
+              "mean_rmse": 0.00044640119982081086,
+              "max_abs_error": 0.04962003231048584,
+              "passes_1e_6": 0
+            },
+            "settled": {
+              "mean_rmse": 0.0004076909669859349,
+              "max_abs_error": 0.04962003231048584,
+              "passes_1e_6": 0
+            }
+          },
+          "candidate": {
+            "cohort": "reused108",
+            "rate": 44100,
+            "cases": 36,
+            "raw": {
+              "mean_rmse": 0.00040225674518173097,
+              "max_abs_error": 0.10058510303497314,
+              "passes_1e_6": 1
+            },
+            "settled": {
+              "mean_rmse": 0.00041088009943295316,
+              "max_abs_error": 0.10058510303497314,
+              "passes_1e_6": 2
+            }
+          }
+        },
+        {
+          "cohort": "reused108",
+          "rate": 48000,
+          "pass": false,
+          "baseline": {
+            "cohort": "reused108",
+            "rate": 48000,
+            "cases": 36,
+            "raw": {
+              "mean_rmse": 0.00028626539045368806,
+              "max_abs_error": 0.05266869068145752,
+              "passes_1e_6": 0
+            },
+            "settled": {
+              "mean_rmse": 0.00025965974656741724,
+              "max_abs_error": 0.05266869068145752,
+              "passes_1e_6": 0
+            }
+          },
+          "candidate": {
+            "cohort": "reused108",
+            "rate": 48000,
+            "cases": 36,
+            "raw": {
+              "mean_rmse": 0.0005250476263387288,
+              "max_abs_error": 0.06866586208343506,
+              "passes_1e_6": 0
+            },
+            "settled": {
+              "mean_rmse": 0.0005414782018390075,
+              "max_abs_error": 0.06866586208343506,
+              "passes_1e_6": 1
+            }
+          }
+        },
+        {
+          "cohort": "reused108",
+          "rate": 96000,
+          "pass": false,
+          "baseline": {
+            "cohort": "reused108",
+            "rate": 96000,
+            "cases": 36,
+            "raw": {
+              "mean_rmse": 0.00102661215219036,
+              "max_abs_error": 0.25615453720092773,
+              "passes_1e_6": 0
+            },
+            "settled": {
+              "mean_rmse": 0.00099017994116304,
+              "max_abs_error": 0.25615453720092773,
+              "passes_1e_6": 0
+            }
+          },
+          "candidate": {
+            "cohort": "reused108",
+            "rate": 96000,
+            "cases": 36,
+            "raw": {
+              "mean_rmse": 0.001014048545819321,
+              "max_abs_error": 0.266140878200531,
+              "passes_1e_6": 0
+            },
+            "settled": {
+              "mean_rmse": 0.0010104499721524495,
+              "max_abs_error": 0.266140878200531,
+              "passes_1e_6": 0
+            }
+          }
+        }
+      ]
+    }
+  },
+  "changed_recordings_vs_old": 135
+}

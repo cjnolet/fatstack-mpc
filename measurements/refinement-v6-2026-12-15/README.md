@@ -39,6 +39,8 @@ The subsequent [closed-loop study](color-closed-loop/README.md) freezes 40 new r
 
 A further [coefficient-boundary study](color-b0-boundaries/README.md) retains 140 preregistered recordings. The upward transition fails its isolation checks and cannot support a coefficient-law conclusion. The isolated C100-to-C11 downward transition passes the signed, amplitude, scalar and channel controls; increment changes at offsets 33/65/97 support the declared phase-one diagnostic for this history. This does not select a complete general Color law or alter the production candidate.
 
+The final [zero-target trial](color-zero-target-whole-path/README.md) removes only the exact-zero-gain identity shortcut from the already rejected float Color-ramp prototype. All 135 affected audio recordings regress in RMS; its mean audio RMS worsens 4.69% and tolerance passes fall from 73 to 1. The original HP-pair/old-ramp hashes are revalidated on all 616 existing recordings. The trial is rejected without new reference audio or production changes. A tiny positive smoothed gain and an exactly zero state remain distinct; this failure does not establish the reference's internal implementation.
+
 [Residual localization](residual-localization/README.md) finds all 556 main-suite samples above .05 FS error within the first 20 ms, around rapid combined controls. However, 84.7% of candidate squared error is after 100 ms, and a static low-Color setting contributes substantial sustained residual. Idle/reentry windows contribute little error in this particular suite. Joint controls prevent unique stage attribution; startup repair alone will not resolve the remaining RMS.
 
 ## Actual artifacts and runtime validation
