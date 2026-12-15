@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build live MPC skin widgets over the approved artwork, without changing it."""
+"""Generate live MPC controls over the cleaned FATSTACK artwork."""
 import argparse
 import importlib.util
 import json
@@ -15,11 +15,17 @@ ROOT = Path(__file__).resolve().parent
 PROJECT = ROOT / "plugins/Fatstack"
 SKINS = PROJECT / "skins"
 FRAMES = 127
-BACKGROUND = "approved-content.png"
+BACKGROUND = "artwork-background.png"
 PANEL = (13, 11, 16, 255)
 OUTPUT_MIN_DB, OUTPUT_MAX_DB = -24, 10
 OUTPUT_UNITY = -OUTPUT_MIN_DB / (OUTPUT_MAX_DB - OUTPUT_MIN_DB)
 OUTPUT_TICKS_DB = (10, 6, 0, -6, -12, -18, -24)
+KNOB_SIZE = 236
+MAIN_KNOBS = ((197,"FATNESS",1,False),(437,"COLOR",2,False),(682,"GAIN",3,True))
+MAIN_Y, MAIN_WIDTH, MAIN_HEIGHT = 196, 236, 301
+OUTPUT_BOUNDS = (966,172,182,284)
+OUTPUT_THUMB_HEIGHT = 32
+OUTPUT_TICK_STEP = 42
 
 
 def font(size):
@@ -36,29 +42,23 @@ def knob_frame(value, bipolar=False):
     yy, xx = np.mgrid[:size, :size]
     radius = np.sqrt((xx-center)**2 + (yy-center)**2)
     angle = np.arctan2(yy-center, xx-center)
-    shade = np.clip(29 + 32*(.5+.5*np.cos(4*angle+.6)) + 4*np.cos(radius*2.2) - .07*radius, 12, 86)
+    shade = np.clip(145 + 65*(.5+.5*np.cos(4*angle+.6)) + 4*np.cos(radius*2.2) - .15*radius, 80, 230)
     pixels = np.asarray(image).copy()
-    pixels[radius <= 132] = PANEL
     mask = radius <= 90
-    for channel in range(3): pixels[..., channel][mask] = shade[mask]
+    for channel,tint in enumerate((1.04,.99,1.02)):
+        pixels[...,channel][mask] = np.clip(shade[mask]*tint,0,255)
+    pixels[...,3][mask] = 255
     image = Image.fromarray(pixels)
     draw = ImageDraw.Draw(image)
-    draw.ellipse((40, 40, 224, 224), outline=(172, 108, 35, 255), width=3)
-    draw.ellipse((42, 42, 222, 222), outline=(53, 38, 28, 255), width=2)
-    for segment in range(24):
-        start = 135 + segment * 270/24
-        middle = (segment+.5)/24
-        lit = min(.5, value) <= middle <= max(.5, value) if bipolar else middle <= value
-        draw.arc((14, 14, 250, 250), start=start, end=start+270/24-2,
-                 fill=(255, 218, 0, 255) if lit else (63, 34, 6, 255), width=14)
-    draw.arc((9, 9, 255, 255), 135, 405, fill=(255, 149, 18, 255), width=2)
+    draw.ellipse((42, 42, 222, 222), outline=(172, 108, 35, 255), width=3)
+    draw.ellipse((44, 44, 220, 220), outline=(53, 38, 28, 255), width=2)
     theta = math.radians(135 + 270*value)
     start = (center+26*math.cos(theta), center+26*math.sin(theta))
     end = (center+80*math.cos(theta), center+80*math.sin(theta))
-    draw.line((start, end), fill=(185, 77, 0, 255), width=10)
-    draw.line((start, end), fill=(255, 172, 5, 255), width=6)
+    draw.line((start, end), fill=(185, 77, 0, 255), width=12)
+    draw.line((start, end), fill=(255, 218, 0, 255), width=8)
     draw.line((start, end), fill=(255, 255, 210, 255), width=2)
-    return image
+    return image.resize((KNOB_SIZE,KNOB_SIZE),Image.Resampling.LANCZOS)
 
 
 def fader_frame(value):
@@ -104,7 +104,7 @@ def main():
     import gen_ui as ui
     obj = ui.obj
     SKINS.mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(ROOT/"artwork-input/reference-content.png", SKINS/BACKGROUND)
+    shutil.copyfile(ROOT/"artwork-input/background-controls-cleared-v2.png", SKINS/BACKGROUND)
     strip("main-uni.png", knob_frame)
     strip("main-bi.png", lambda v: knob_frame(v, True))
     strip("mix-live.png", fader_frame)
@@ -117,8 +117,8 @@ def main():
         image.save(SKINS/("auto-on.png" if on else "auto-off.png"))
     for name,size in (("value-box.png",(157,41)),("mix-value.png",(132,54))):
         image=Image.new("RGBA",size,(3,3,5,255) if name=="mix-value.png" else (0,0,0,0));draw=ImageDraw.Draw(image)
-        inset=7 if name=="mix-value.png" else 1
-        draw.rounded_rectangle((inset,inset,size[0]-inset-1,size[1]-inset-1),12,fill=(9,7,9,255),outline=(229,119,9,255),width=2)
+        if name=="mix-value.png":
+            draw.rounded_rectangle((7,7,size[0]-8,size[1]-8),12,fill=(9,7,9,255),outline=(229,119,9,255),width=2)
         image.save(SKINS/name)
     for choice in ("1x","2x","4x","8x"):
         for on in (False,True):
@@ -127,28 +127,32 @@ def main():
             draw.text((25,21),choice,font=font(21),anchor="mm",fill="white")
             image.save(SKINS/(f"os-{choice}-"+("on.png" if on else "off.png")))
     # Use the same film-strip Knob parser as the working main knobs and Mix.
-    track=Image.new("RGBA",(68,267),(3,3,5,255));draw=ImageDraw.Draw(track)
-    draw.rounded_rectangle((1,1,66,265),10,fill=(10,8,9),outline=(128,72,14),width=2)
-    draw.rounded_rectangle((44,12,50,254),3,fill=(45,28,13),outline=(190,107,18))
-    for tick in OUTPUT_TICKS_DB:
-        value=(tick-OUTPUT_MIN_DB)/(OUTPUT_MAX_DB-OUTPUT_MIN_DB)
-        y=round(12+(1-value)*(267-24))
+    track=Image.new("RGBA",OUTPUT_BOUNDS[2:],(0,0,0,0));draw=ImageDraw.Draw(track)
+    travel=OUTPUT_TICK_STEP*(len(OUTPUT_TICKS_DB)-1)
+    assert OUTPUT_BOUNDS[3]==travel+OUTPUT_THUMB_HEIGHT
+    draw.rounded_rectangle((54,16,62,16+travel),4,fill=(12,8,10,240),outline=(229,119,9,255),width=2)
+    for index,tick in enumerate(OUTPUT_TICKS_DB):
+        y=16+index*OUTPUT_TICK_STEP
         colour=(255,211,0) if tick==0 else (218,204,184)
-        draw.text((27,y),f"+{tick}" if tick>0 else str(tick),font=font(12),anchor="rm",fill=colour)
-        draw.line((31,y,40,y),fill=colour,width=2 if tick==0 else 1)
-    thumb=Image.new("RGBA",(34,24),(0,0,0,0));draw=ImageDraw.Draw(thumb)
-    draw.rounded_rectangle((1,1,32,22),5,fill=(153,139,142),outline=(255,223,193),width=2)
-    draw.line((5,12,28,12),fill=(255,215,0),width=2)
+        draw.text((112,y),f"+{tick}" if tick>0 else str(tick),font=font(22),anchor="lm",fill=colour)
+        draw.line((62,y,107,y),fill=colour,width=2)
+    thumb=Image.new("RGBA",(90,OUTPUT_THUMB_HEIGHT),(0,0,0,0));draw=ImageDraw.Draw(thumb)
+    draw.rounded_rectangle((1,1,88,30),6,fill=(153,139,142),outline=(255,223,193),width=2)
+    draw.line((12,16,77,16),fill=(255,215,0),width=2)
     def output_frame(value):
         frame=track.copy()
-        frame.alpha_composite(thumb,(30,round((1-value)*(267-24))))
+        db_value=OUTPUT_MIN_DB+value*(OUTPUT_MAX_DB-OUTPUT_MIN_DB)
+        visual=float(np.interp(db_value,list(reversed(OUTPUT_TICKS_DB)),np.linspace(0,1,len(OUTPUT_TICKS_DB))))
+        frame.alpha_composite(thumb,(13,round((1-visual)*travel)))
         return frame
     strip("output-live.png",output_frame)
     Image.new("RGBA",(206,42),(3,3,5,255)).save(SKINS/"os-panel.png")
-    output_value=Image.new("RGBA",(90,36),(3,3,5,255));draw=ImageDraw.Draw(output_value)
-    draw.rounded_rectangle((1,1,88,34),7,fill=(9,7,9),outline=(229,119,9),width=2)
+    output_value=Image.new("RGBA",(182,28),(0,0,0,0))
     output_value.save(SKINS/"output-value.png")
-    for obsolete in ("selector-bg.png","down-arrow.png","os-on.png","os-off.png","output-track.png","output-thumb.png"):
+    output_header=Image.new("RGBA",(182,39),(0,0,0,0));draw=ImageDraw.Draw(output_header)
+    draw.text((125,20),"OUTPUT",font=font(21),anchor="mm",fill="white")
+    output_header.save(SKINS/"output-header.png")
+    for obsolete in ("selector-bg.png","down-arrow.png","os-on.png","os-off.png","output-track.png","output-thumb.png","control-bed.png","approved-content.png"):
         (SKINS/obsolete).unlink(missing_ok=True)
     defs = []
     style = {"background":"ff0d0b10", "text":"ffffed00", "muted":"ffffffff", "accent":"ffff9b16"}
@@ -161,13 +165,13 @@ def main():
         return entry("label","Label",ui.label_data(kind,colour,height,"horizontallyCentred verticallyCentred",text),bounds,parameter)
     defs.append(obj(("key","value box"),("value",ui.component_definition([], [label("Value",(0,0,157,41),height=29)], "00000000",bg_image="value-box.png"))))
     children=[]
-    for x,name,index,bipolar in ((203,"FATNESS",1,False),(503,"COLOR",2,False),(803,"GAIN",3,True)):
-        members=[entry("live knob","Knob",ui.knob_filmstrip_data("main-bi.png" if bipolar else "main-uni.png",FRAMES),(9,6,264,264)),
-                 label("Text",(0,229,282,31),text=name,height=27,colour="ffffffff"),
-                 entry("value","value box",obj(("version",1),("handleName","Data")),(61,260,157,41))]
+    for x,name,index,bipolar in MAIN_KNOBS:
+        members=[entry("live knob","Knob",ui.knob_filmstrip_data("main-bi.png" if bipolar else "main-uni.png",FRAMES),(0,6,KNOB_SIZE,KNOB_SIZE)),
+                 label("Text",(0,232,MAIN_WIDTH,31),text=name,height=27,colour="ffffffff"),
+                 entry("value","value box",obj(("version",1),("handleName","Data")),(40,260,157,41))]
         definition="main "+name
         defs.append(obj(("key",definition),("value",ui.component_definition(ui.control_actions("knob overlay bipolar" if bipolar else "knob overlay"),members,"00000000"))))
-        children.append(entry(name,definition,obj(("version",1), ("handleName","Data")),(x,205,282,301),index,"Yes"))
+        children.append(entry(name,definition,obj(("version",1), ("handleName","Data")),(x,MAIN_Y,MAIN_WIDTH,MAIN_HEIGHT),index,"Yes"))
     for x,index in ((39,7),(64,8),(1170,9),(1195,10)):
         meter=obj(("version",2),("imageType","FilmStrip"),("colour","0"),("image","meter-live.png"),("numFrames",FRAMES),("handleName","Data"))
         children.append(entry(f"live meter {index}","Image",meter,(x,181,20,267),index))
@@ -187,10 +191,11 @@ def main():
     defs.append(obj(("key","mix value"),("value",mix_value)))
     children.append(entry("Mix value","mix value",obj(("version",1),("handleName","Data")),(1096,530,132,54),6))
     output_fader=ui.knob_filmstrip_data("output-live.png",FRAMES)
-    children.append(label("Text",(1080,151,68,25),text="LEVEL",height=17,colour="ffffffff"))
-    children.append(entry("Output","Knob",output_fader,(1080,181,68,267),0,"Yes"))
-    defs.append(obj(("key","output value"),("value",ui.component_definition([], [label("Value",(0,0,90,36),height=20,colour="ffffffff")],"ff030305",bg_image="output-value.png"))))
-    children.append(entry("Output value","output value",obj(("version",1),("handleName","Data")),(1059,454,90,36),0))
+    header_data=obj(("version",2),("imageType","Regular"),("colour","0"),("image","output-header.png"))
+    children.append(entry("Output header","Image",header_data,(966,133,182,39)))
+    children.append(entry("Output","Knob",output_fader,OUTPUT_BOUNDS,0,"Yes"))
+    defs.append(obj(("key","output value"),("value",ui.component_definition([], [label("Value",(0,0,116,28),height=24,colour="ffffffff")],"00000000",bg_image="output-value.png"))))
+    children.append(entry("Output value","output value",obj(("version",1),("handleName","Data")),(966,456,182,28),0))
     root=ui.component_definition([],children,"ff0d0b10",bg_image=BACKGROUND)
     page=obj(("version",1),("componentDefinitions",obj(("version",2),("importFiles",[]),("localComponentDefinitions",defs))),
              ("replacementStrings",[obj(("key","Parameter 4"),("value",["1x","2x","4x","8x"])),obj(("key","Parameter 5"),("value",["Off","On"]))]),
@@ -206,12 +211,14 @@ def main():
     # Render the same layers at example settings as a build-time layout preview.
     preview=Image.open(SKINS/BACKGROUND).convert("RGBA")
     draw=ImageDraw.Draw(preview)
-    for x,name,value,bipolar,text in ((203,"FATNESS",.8,False,"80 %"),(503,"COLOR",.65,False,"65 %"),(803,"GAIN",19/48,True,"-5.0 dB")):
-        preview.alpha_composite(knob_frame(value,bipolar),(x+9,211))
+    example_values={"FATNESS":(.8,"80 %"),"COLOR":(.65,"65 %"),"GAIN":(19/48,"-5.0 dB")}
+    for x,name,index,bipolar in MAIN_KNOBS:
+        value,text=example_values[name]
+        preview.alpha_composite(knob_frame(value,bipolar),(x,MAIN_Y+6))
         draw=ImageDraw.Draw(preview)
-        draw.text((x+141,449),name,font=font(26),anchor="mm",fill="white")
-        preview.alpha_composite(Image.open(SKINS/"value-box.png"),(x+61,465));draw=ImageDraw.Draw(preview)
-        draw.text((x+139,483),text,font=font(28),anchor="mm",fill="#ffed00")
+        draw.text((x+MAIN_WIDTH/2,443.5),name,font=font(26),anchor="mm",fill="white")
+        preview.alpha_composite(Image.open(SKINS/"value-box.png"),(x+40,456));draw=ImageDraw.Draw(preview)
+        draw.text((x+118.5,476.5),text,font=font(28),anchor="mm",fill="#ffed00")
     for x,level in ((39,.78),(64,.7),(1170,.73),(1195,.68)):preview.alpha_composite(meter_frame(level),(x,181))
     preview.alpha_composite(Image.open(SKINS/"auto-off.png"),(562,531));preview.alpha_composite(fader_frame(1),(800,530))
     draw=ImageDraw.Draw(preview);draw.rectangle((126,545,331,586),fill=(3,3,5,255))
@@ -219,12 +226,12 @@ def main():
         x=126+index*52
         preview.alpha_composite(Image.open(SKINS/(f"os-{text}-"+("on.png" if index==2 else "off.png"))),(x,545))
     preview.alpha_composite(Image.open(SKINS/"mix-value.png"),(1096,530));draw=ImageDraw.Draw(preview);draw.text((1162,557),"100 %",font=font(25),anchor="mm",fill="white")
-    draw.text((1114,164),"LEVEL",font=font(16),anchor="mm",fill="white")
-    preview.alpha_composite(output_frame(OUTPUT_UNITY),(1080,181))
-    preview.alpha_composite(output_value,(1059,454))
-    draw=ImageDraw.Draw(preview);draw.text((1104,472),"0.0 dB",font=font(19),anchor="mm",fill="white")
+    preview.alpha_composite(output_header,(966,133))
+    preview.alpha_composite(output_frame(OUTPUT_UNITY),OUTPUT_BOUNDS[:2])
+    preview.alpha_composite(output_value,(966,456))
+    draw=ImageDraw.Draw(preview);draw.text((1024,470),"0.0 dB",font=font(23),anchor="mm",fill="white")
     preview.save(ROOT/"skin-preview.png")
-    print("Generated live skin assets and TUI; background image is unchanged")
+    print("Generated live skin assets and TUI over the cleaned artwork copy")
 
 
 if __name__ == "__main__": main()

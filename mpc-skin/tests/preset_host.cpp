@@ -47,6 +47,8 @@ int main(int argc,char**argv) {
     std::array<float,128> left{},right{},outL{},outR{};
     float* in[]={left.data(),right.data()};float* out[]={outL.data(),outR.data()};
     std::vector<float> init;
+    const float outputTrim=(24.f-9.5f)/34.f;
+    e->setParameter(e,0,outputTrim);model.values[0]=e->getParameter(e,0);
     for(int program=0;program<e->numPrograms;++program) {
         // A user edit followed by selecting the already-current preset must
         // reset the host's values too, rather than leaving stale controls.
@@ -61,6 +63,7 @@ int main(int argc,char**argv) {
             require(std::abs(actual[size_t(i)]-model.values[size_t(i)])<1e-6,"Screen values do not match the loaded preset");
         }
         require(e->dispatcher(e,effGetProgram,0,0,nullptr,0)==program,"Current program index is wrong");
+        require(actual[0]==outputTrim,"Factory preset changed the user's Output trim");
         require(actual[5]==0,"Factory preset unexpectedly enables Auto Gain");
         char name[64]{};e->dispatcher(e,effGetProgramName,0,0,name,0);
         require(names.insert(name).second&&states.insert(actual).second,"Factory presets have duplicate names/states");
@@ -83,6 +86,17 @@ int main(int argc,char**argv) {
         if(program)require(std::sqrt(difference/reference)>.05,"Factory preset is not meaningfully different from Init on the probe");
         std::cout<<"PASS preset "<<program<<" "<<name<<": cached controls refreshed; relative audio difference="<<std::sqrt(difference/reference)<<'\n';
     }
+    for(float db:{-24.f,-9.5f,0.f,3.25f,10.f}) {
+        const float norm=(db+24.f)/34.f;
+        e->setParameter(e,0,norm);model.values[0]=e->getParameter(e,0);
+        for(int program=0;program<e->numPrograms;++program)for(int repeat=0;repeat<2;++repeat) {
+            e->dispatcher(e,effSetProgram,0,program,nullptr,0);
+            require(e->getParameter(e,0)==norm&&model.values[0]==norm,"Factory or same-program selection changed Output trim");
+            require(!model.incomplete,"Factory selection published an incomplete screen state");
+        }
+    }
+    std::cout<<"PASS 70 factory/reselection changes preserve Output at five levels (-24..+10 dB)\n";
+    e->setParameter(e,0,(24.f+3.25f)/34.f);model.values[0]=e->getParameter(e,0);
     void* data=nullptr;const auto size=e->dispatcher(e,effGetChunk,0,0,&data,0);
     require(size>0&&data,"Chunk not saved");
     const auto* begin=static_cast<const uint8_t*>(data);std::vector<uint8_t> saved(begin,begin+size);
@@ -92,6 +106,7 @@ int main(int argc,char**argv) {
     require(e->dispatcher(e,effSetChunk,0,size,saved.data(),0)!=0,"Chunk not restored");
     require(model.controls==before+7,"State load does not refresh screen values");
     for(int i=0;i<7;++i)require(std::abs(model.values[size_t(i)]-expected[size_t(i)])<1e-6,"Loaded chunk differs from cached UI");
+    require(e->getParameter(e,0)==expected[0],"Saved chunk failed to restore its own Output trim");
     const int invalidBefore=model.controls;
     e->dispatcher(e,effSetProgram,0,99,nullptr,0);
     char invalid[]={1,2,3};e->dispatcher(e,effSetChunk,0,3,invalid,0);

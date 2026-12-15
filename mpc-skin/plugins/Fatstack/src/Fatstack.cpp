@@ -92,7 +92,7 @@ class FatstackSkin final : public mpc::Plugin {
     };
 public:
     static mpc::PluginInfo makeInfo() {
-        auto info = FatstackCore::makeInfo(); info.version = 205; info.latencySamples = latency;
+        auto info = FatstackCore::makeInfo(); info.version = 207; info.latencySamples = latency;
         return info;
     }
     FatstackSkin() : mpc::Plugin(makeInfo()) {
@@ -112,14 +112,26 @@ public:
             auto meter = floatParam(ids[i], names[i], -60, 0, -60, "dBFS", 1);
             meter.automatable = false; addParam(meter);
         }
+        // Output is neutral in the bank, but factory selection leaves the live
+        // trim untouched. Saved chunks still restore every saved parameter.
         // Output, Fatness, Color, Gain, Oversampling, Auto Gain, Mix, meters.
         addProgram("Init", {0, 0, 0, 0, 2, 0, 100, -60, -60, -60, -60});
-        addProgram("House Bass", {-3, 55, 35, 0, 2, 0, 100, -60, -60, -60, -60});
-        addProgram("Drum Bus", {-3, 35, 55, 0, 2, 0, 100, -60, -60, -60, -60});
-        addProgram("Supersaw", {-4, 50, 65, 0, 2, 0, 100, -60, -60, -60, -60});
-        addProgram("Festival Drop", {-5, 80, 65, 0, 2, 0, 100, -60, -60, -60, -60});
-        addProgram("Warm Vocals", {-2, 20, 35, 0, 2, 0, 100, -60, -60, -60, -60});
-        addProgram("Master Glue", {-1, 12, 50, 0, 2, 0, 100, -60, -60, -60, -60});
+        addProgram("House Bass", {0, 55, 35, 0, 2, 0, 100, -60, -60, -60, -60});
+        addProgram("Drum Bus", {0, 35, 55, 0, 2, 0, 100, -60, -60, -60, -60});
+        addProgram("Supersaw", {0, 50, 65, 0, 2, 0, 100, -60, -60, -60, -60});
+        addProgram("Festival Drop", {0, 80, 65, 0, 2, 0, 100, -60, -60, -60, -60});
+        addProgram("Warm Vocals", {0, 20, 35, 0, 2, 0, 100, -60, -60, -60, -60});
+        addProgram("Master Glue", {0, 12, 50, 0, 2, 0, 100, -60, -60, -60, -60});
+    }
+    void selectFactoryProgram(int program) {
+        if (program < 0 || program >= static_cast<int>(programs_.size())) return;
+        currentProgram_ = program;
+        const auto& values = programs_[static_cast<size_t>(program)].plainValues;
+        // Follow the SDK's program loader starting at parameter 1: never
+        // write Output, even temporarily while the audio thread is running.
+        for (int parameter = 1; parameter < numParams() && parameter < static_cast<int>(values.size()); ++parameter)
+            set(parameter, values[static_cast<size_t>(parameter)]);
+        stateLoadPending_.store(true, std::memory_order_release);
     }
     void prepare(double rate, int maxFrames) override {
         sampleRate = std::isfinite(rate) ? std::clamp(rate, 8000.0, 384000.0) : 44100;
@@ -227,13 +239,19 @@ private:
 namespace {
 VstIntPtr fatstackSkinDispatcher(AEffect* effect, VstInt32 opcode, VstInt32 index,
                                 VstIntPtr value, void* data, float option) {
-    const auto result = mpc::detail::dispatcher(effect, opcode, index, value, data, option);
+    auto* plugin = mpc::detail::self(effect);
+    const bool validProgram = plugin && value >= 0 && value < plugin->numPrograms();
+    VstIntPtr result = 0;
+    if (opcode == effSetProgram) {
+        if (validProgram) static_cast<FatstackSkin*>(plugin)->selectFactoryProgram(static_cast<int>(value));
+    } else {
+        result = mpc::detail::dispatcher(effect, opcode, index, value, data, option);
+    }
     // The SDK loads programs/chunks internally without refreshing cached host
     // controls. Publish all seven values only after the whole state has loaded.
     // These lifecycle calls run on the host/UI thread, outside audio process().
     if (opcode == effSetProgram || (opcode == effSetChunk && result != 0)) {
-        auto* plugin = mpc::detail::self(effect);
-        if (plugin && (opcode != effSetProgram || (value >= 0 && value < plugin->numPrograms()))) {
+        if (plugin && (opcode != effSetProgram || validProgram)) {
             for (int parameter = 0; parameter < 7; ++parameter)
                 plugin->notifyHostParameterChanged(parameter);
             plugin->requestDisplayUpdate();
