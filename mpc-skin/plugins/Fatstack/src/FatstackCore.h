@@ -169,7 +169,7 @@ class FatstackCore : public mpc::Plugin {
 public:
     static mpc::PluginInfo makeInfo() {
         mpc::PluginInfo info;
-        info.name = "FATSTACK"; info.vendor = "Corey Nolet";
+        info.name = "FATSTACK"; info.vendor = "FreqHeads";
         info.uniqueId = MPC_FOURCC('C', 'n', 'F', 's'); info.version = 207;
         info.isInstrument = false; info.numInputs = 2; info.numOutputs = 2;
         return info;

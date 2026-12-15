@@ -27,7 +27,7 @@ From this directory, using the MPC SDK Python environment:
 
 ## Installation and hardware status
 
-Package: `dist/fatstack-0.2.14-mpc.zip`, with both ARM architectures, complete skin and notices. Requires MPC OS 3.10.1 or later, Enable Enhancements and External Plugin Support. Copy the complete `Corey Nolet - VST - FATSTACK` folder into `VST2 Plugins` on the selected drive, save the project, and restart the MPC app to rescan. Load External Plugins → FATSTACK.
+Package: `dist/fatstack-0.2.14-mpc.zip`, with both ARM architectures, complete skin and notices. Requires MPC OS 3.10.1 or later, Enable Enhancements and External Plugin Support. Copy the complete `FreqHeads - VST - FATSTACK` folder into `VST2 Plugins` on the selected drive, save the project, and restart the MPC app to rescan. Load External Plugins → FATSTACK.
 
 Version 0.2.11 was installed with approval and the app restarted. The user then paused device operations for an OS update. This 0.2.14 integration has not been installed or tested on hardware. Local checks do not establish MPC touch rendering or CPU. OpenMPC registration uses an initial prerelease with no Verified claim.
 

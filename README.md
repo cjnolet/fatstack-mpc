@@ -2,7 +2,7 @@
 
 The MPC standalone release is built from [mpc-skin/plugins/Fatstack](mpc-skin/plugins/Fatstack), with the approved skin, oversampling, Mix, Auto Gain and Output trim. See [the MPC README](mpc-skin/README.md) for controls, validation and limitations. Original FATSTACK code is [MIT-licensed](LICENSE); bundled third-party notices remain in [Content/THIRD_PARTY_NOTICES.txt](mpc-skin/plugins/Fatstack/Content/THIRD_PARTY_NOTICES.txt).
 
-Stereo saturation, compression, and tone shaping for MPC hardware and macOS VST3. Manufacturer: Corey Nolet. FATSTACK is an independently developed response model and is not affiliated with Dada Life. Its adapted public fastapprox routines use the BSD-3-Clause license; see [third-party notices](plugins/Fatstack/Content/THIRD_PARTY_NOTICES.txt).
+Stereo saturation, compression, and tone shaping for MPC hardware and macOS VST3. Manufacturer: FreqHeads. FATSTACK is an independently developed response model and is not affiliated with Dada Life. Its adapted public fastapprox routines use the BSD-3-Clause license; see [third-party notices](plugins/Fatstack/Content/THIRD_PARTY_NOTICES.txt).
 
 Version 0.2.7 makes parameter conversion and fused arithmetic explicit across CPUs while preserving the established Apple Silicon response. It retains the measured high-pass kernels/startup clocks, activity timers, control/gain math, linked compression, Color EQ and limiter. **It is not sample accurate or a certified perceptual match to Sausage Fattener.** The [latest validation](measurements/refinement-v7-2026-12-15/README.md) verifies static knob targets, exact preservation of 428 prior ARM recordings and exact ARM/Intel agreement on 93 fresh conditions. Remaining reference errors and platform limits are retained. The [previous HP update](measurements/refinement-v6-2026-12-15/README.md) provides the unchanged ARM accuracy baseline. Primary comparisons retain complete raw output without alignment or gain fitting.
 
@@ -27,7 +27,7 @@ The image is a generated build-time preview; live readout font metrics can diffe
 
 Local versioned raw builds are saved under `dist/0.2.7/`; earlier frozen checkpoints are retained. Generated audio and binaries remain local; source, probe definitions, metrics, and reports can be versioned.
 
-MPC hardware requires MPC OS **3.10.1 or later**, with **Enable Enhancements** and **External Plugin Support** enabled under Preferences > Enhancements (Beta). Copy the complete `Corey Nolet - VST - FATSTACK` package folder into `VST2 Plugins` on the selected drive, save your project, and restart the MPC app to rescan. Effects also support MPC Sample Knob FX on firmware **1.4.0+**, installed through its microSD card in SD Card Access mode with MIDI Config > Dev Enhancements (Beta) > Custom Plug-In Support enabled.
+MPC hardware requires MPC OS **3.10.1 or later**, with **Enable Enhancements** and **External Plugin Support** enabled under Preferences > Enhancements (Beta). Copy the complete `FreqHeads - VST - FATSTACK` package folder into `VST2 Plugins` on the selected drive, save your project, and restart the MPC app to rescan. Effects also support MPC Sample Knob FX on firmware **1.4.0+**, installed through its microSD card in SD Card Access mode with MIDI Config > Dev Enhancements (Beta) > Custom Plug-In Support enabled.
 
 No firmware modification is needed. The new version has been cross-compiled and tested in local hosts; installation and real-device audio checks are separate from those tests.
 
