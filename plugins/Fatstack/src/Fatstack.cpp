@@ -14,6 +14,13 @@ public:
   addParam(floatParam("fatness","Fatness",0.f,100.f,0.f,"%",0));
   addParam(floatParam("color","Color",0.f,100.f,50.f,"%",0));
   addParam(floatParam("gain","Gain",-24.f,24.f,0.f,"dB",1));
+  addProgram("Init",{0,0,50,0});
+  addProgram("House Bass",{-3,55,35,0});
+  addProgram("Drum Bus",{-3,35,55,0});
+  addProgram("Supersaw",{-4,50,65,0});
+  addProgram("Festival Drop",{-5,80,65,0});
+  addProgram("Warm Vocals",{-2,20,35,0});
+  addProgram("Master Glue",{-1,12,50,0});
  }
  void prepare(double sr,int) override {
   sr=std::max(8000.0,sr);
