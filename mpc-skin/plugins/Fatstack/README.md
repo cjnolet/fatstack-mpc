@@ -1,15 +1,13 @@
-# FATSTACK 0.2.5
+# FATSTACK 0.2.8
 
-Stereo saturation and peak compression for MPC hardware.
+Stereo saturation and peak compression for MPC hardware, with separate silver controls over the completed sausage artwork. The larger Output fader has equally spaced marks and no surrounding panel. Mix remains in the footer.
 
-Factory presets: Init, House Bass, Drum Bus, Supersaw, Festival Drop, Warm Vocals and Master Glue. Selecting a preset now publishes all seven parameter values and refreshes the cached host controls. Saved-state loading does the same. Every non-Init program produces different audio on the test probe; hardware preset refresh still requires confirmation.
+Output: −24 to +10 dB after Auto Gain/Mix, default 0 dB. Factory preset changes preserve your Output trim; saved projects restore their saved trim. Positive trim can exceed full scale. Fatness controls saturation/compression, Color changes tone, and Gain changes the level into the processor. Oversampling: 1×/2×/4×/8×, default 4×. Mix: 0–100%, default fully wet. Auto Gain defaults Off; switch it on to compare average RMS against bypass. Saved projects retain their saved Auto Gain setting. Four meters update at 30 Hz.
 
-Auto Gain defaults to Off for new instances and factory presets. Existing saved projects retain their setting. Turn it on to compare processed audio against bypass at matched average RMS.
+Factory programs: Init, House Bass, Drum Bus, Supersaw, Festival Drop, Warm Vocals and Master Glue. All seven controls refresh after selecting a program or loading saved state. The eleven parameter IDs/order, UID, factory order, Q-Link mapping and 32-frame latency are retained.
 
-LEVEL spans -24 to +10 dB, after Auto Gain/Mix, with labelled ticks and 0 dB highlighted. Drag vertically; default 0 dB. Hot signals can clip with positive trim. Oversampling: 1x/2x/4x/8x, default 4x. Mix defaults to 100% wet. Four meters notify at 30 Hz.
+The shared measured processor is synchronized with canonical DSP 0.2.3. The wrapper adds oversampling, RMS Auto Gain, aligned Mix and Output trim. Its math helper's BSD-3-Clause notice is included in Content/THIRD_PARTY_NOTICES.txt. These models are approximations and do not promise exact reference-plugin identity.
 
-The skin files are unchanged from working 0.2.4, which the user confirmed on hardware. UID, parameter IDs/order, factory program order and 32-sample latency remain stable. Local build, host, state, audio and ASan/UBSan checks pass.
+Requires MPC OS 3.10.1+, Enable Enhancements and External Plugin Support. Install the complete folder under VST2 Plugins on the selected drive. Save and restart the MPC app to rescan; choose External Plugins → FATSTACK. The new skin/core combination still needs hardware confirmation; native tests do not measure MPC CPU.
 
-Requires MPC OS 3.10.1+, Enable Enhancements and External Plugin Support. Put the complete folder in VST2 Plugins on the selected drive. Save and restart the MPC app to rescan; open External Plugins → FATSTACK.
-
-MPC Sample: Knob FX on firmware 1.4.0+, via microSD SD Card Access with Dev Enhancements (Beta)/Custom Plug-In Support. Knobs: Fatness/Color/Gain; SHIFT: Output/AutoGain/Mix.
+MPC Sample: Knob FX on firmware 1.4.0+, via microSD SD Card Access with Dev Enhancements (Beta)/Custom Plug-In Support. Knobs: Fatness/Color/Gain; SHIFT: Output/AutoGain/Mix. MPC Sample does not display skins.

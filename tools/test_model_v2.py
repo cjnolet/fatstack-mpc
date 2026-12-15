@@ -30,7 +30,7 @@ int main() {
   for (int i = 0; i < 5; ++i)
    require(fatstackMath::decibels(dbInputs[i]) == dbOutputs[i], "Fastapprox float operation order regression");
   const auto& t = Tables::shared();
-  double dbError = 0, compError = 0, limitError = 0;
+  double dbError = 0, compError = 0, limitError = 0, colorLimitError = 0;
   auto testDb = [&](double d) {
    double expected = std::pow(10., d / 20), actual = t.decibels(d);
    require(std::isfinite(actual), "Nonfinite dB lookup");
@@ -57,6 +57,16 @@ int main() {
    for (double x : {v,std::nextafter(v,-100.),std::nextafter(v,100.)}) testDb(x);
   }
   for (double d : {-1e-300, -1e-30, -1e-16, -1e-15, 0., 1e-16}) testDb(d);
+  for (double color : {0., .25, .5, .75, 1.}) for (int i=0; i<=20000; ++i) {
+   const double x=-2+4.*i/20000, magnitude=std::abs(x);
+   const double knee=double(float(.9f+.1f*float(color)));
+   const double start=ceiling*knee, span=ceiling-start;
+   const double expected=span==0 ? std::clamp(x,-ceiling,ceiling) : (magnitude<=start ? x : std::copysign(start+span*std::tanh((magnitude-start)/span),x));
+   const double actual=t.limit(x,knee);
+   require(std::isfinite(actual), "Nonfinite Color limiter output");
+   colorLimitError=std::max(colorLimitError,std::abs(actual-expected));
+  }
+  require(colorLimitError<4e-8,"Color-dependent limiter lookup regression");
   require(dbError < 4e-9, "dB lookup accuracy regression");
   require(compError < 1.5e-8, "Compression lookup accuracy regression");
   require(limitError < 4e-8, "Limiter lookup accuracy regression");
@@ -156,5 +166,5 @@ def main():
   for header in a.source.parent.glob('*.h'):
    content=header.read_bytes();(root/header.name).write_bytes(content);headers[header.name]=hashlib.sha256(content).hexdigest()
   command=['clang++','-std=c++17','-O1','-g','-fno-omit-frame-pointer','-fsanitize=address,undefined','-isystem','/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1','-I',str(a.sdk.resolve()/'framework'),str(src),'-o',str(exe)]
-  subprocess.run(command,check=True);result=subprocess.run([str(exe)],check=True,text=True,capture_output=True);report=json.loads(result.stdout);report["source_sha256"]=hashlib.sha256(source_bytes).hexdigest();report["header_sha256"]=headers;report["fastapprox_float_golden_checks"]=5;report["negative_gain_zero_settle_rates"]=3;report["tiny_negative_db_endpoint_checks"]=6;report["nonfinite_parameter_reset_regression"]=True;report["nonfinite_sample_rate_regression"]=True;a.report.parent.mkdir(parents=True,exist_ok=True);a.report.write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report,indent=2))
+  subprocess.run(command,check=True);result=subprocess.run([str(exe)],check=True,text=True,capture_output=True);report=json.loads(result.stdout);report["source_sha256"]=hashlib.sha256(source_bytes).hexdigest();report["header_sha256"]=headers;report["fastapprox_float_golden_checks"]=5;report["color_limiter_cases"]=100005;report["negative_gain_zero_settle_rates"]=3;report["tiny_negative_db_endpoint_checks"]=6;report["nonfinite_parameter_reset_regression"]=True;report["nonfinite_sample_rate_regression"]=True;a.report.parent.mkdir(parents=True,exist_ok=True);a.report.write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report,indent=2))
 if __name__=='__main__':main()

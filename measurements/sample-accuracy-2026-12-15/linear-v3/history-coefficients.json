@@ -1,0 +1,443 @@
+{
+  "scope": "Noise-trained effective final Color04 coefficient fits, with b1=a1. No general control law claimed. Quiet noise shares training waveform; stereo tones were excluded from this fit. All scoring uses raw final1s with no normalization/alignment.",
+  "rows": [
+    {
+      "sample_rate": 44100,
+      "history": "static_low",
+      "parameters": [
+        7.608298569001822,
+        31.124171840472066,
+        0.14966990395231594,
+        1.9192766867258866
+      ],
+      "parameter_units": [
+        "damping_x1000",
+        "DC_denominator_x1e6",
+        "b0_minus1_x1000",
+        "DC_numerator_residue_x1e6"
+      ],
+      "coefficients": [
+        1.0001496699039523,
+        -1.9923605772591577,
+        0.9922439508037326,
+        -1.9923605772591577,
+        0.9923917014309982
+      ],
+      "nominal_coefficients": [
+        1.0001480465430985,
+        -1.9920774695856653,
+        0.9919621163896353,
+        -1.9920774695856653,
+        0.9921101629327337
+      ],
+      "delta_float_units": [
+        13.617737844586372,
+        -2374.879294719547,
+        4728.396841544658,
+        -2374.879294719547,
+        4723.432197699323
+      ],
+      "optimizer_evaluations": 20,
+      "training_noise": {
+        "maximum_absolute_sample_error": 4.123532175527578e-05,
+        "rms_error": 1.2618879879847056e-05,
+        "relative_rms_error_db": -76.80152711052347
+      },
+      "validation": [
+        {
+          "probe": "quiet_noise.wav",
+          "model": "nominal",
+          "maximum_absolute_sample_error": 1.401364271708252e-07,
+          "rms_error": 3.698373204916497e-08,
+          "relative_rms_error_db": -56.58037143906735
+        },
+        {
+          "probe": "quiet_noise.wav",
+          "model": "noise_fitted",
+          "maximum_absolute_sample_error": 1.528533813569685e-08,
+          "rms_error": 3.5854170294023682e-09,
+          "relative_rms_error_db": -76.8497925799686
+        },
+        {
+          "probe": "stereo_tones.wav",
+          "model": "nominal",
+          "maximum_absolute_sample_error": 0.000126379800550247,
+          "rms_error": 4.8424196896343084e-05,
+          "relative_rms_error_db": -69.23205619913276
+        },
+        {
+          "probe": "stereo_tones.wav",
+          "model": "noise_fitted",
+          "maximum_absolute_sample_error": 3.726649030535989e-05,
+          "rms_error": 1.2917581147717236e-05,
+          "relative_rms_error_db": -80.70968076583068
+        }
+      ]
+    },
+    {
+      "sample_rate": 44100,
+      "history": "up_from_zero",
+      "parameters": [
+        7.7408504983311035,
+        31.597015410595105,
+        0.1497372393545612,
+        1.9654494166170169
+      ],
+      "parameter_units": [
+        "damping_x1000",
+        "DC_denominator_x1e6",
+        "b0_minus1_x1000",
+        "DC_numerator_residue_x1e6"
+      ],
+      "coefficients": [
+        1.0001497372393546,
+        -1.9922275524862583,
+        0.9921113777117311,
+        -1.9922275524862583,
+        0.9922591495016689
+      ],
+      "nominal_coefficients": [
+        1.0001480465430985,
+        -1.9920774695856653,
+        0.9919621163896353,
+        -1.9920774695856653,
+        0.9921101629327337
+      ],
+      "delta_float_units": [
+        14.182588139548898,
+        -1258.9866205770522,
+        2504.189441246912,
+        -1258.9866205770522,
+        2499.579848125577
+      ],
+      "optimizer_evaluations": 19,
+      "training_noise": {
+        "maximum_absolute_sample_error": 4.289089499318055e-05,
+        "rms_error": 1.232635096043664e-05,
+        "relative_rms_error_db": -77.00525375538348
+      },
+      "validation": [
+        {
+          "probe": "quiet_noise.wav",
+          "model": "nominal",
+          "maximum_absolute_sample_error": 1.4105228833551054e-07,
+          "rms_error": 3.701355068214189e-08,
+          "relative_rms_error_db": -56.573370841799225
+        },
+        {
+          "probe": "quiet_noise.wav",
+          "model": "noise_fitted",
+          "maximum_absolute_sample_error": 1.4177137181129713e-08,
+          "rms_error": 3.566660478769332e-09,
+          "relative_rms_error_db": -76.89535042460945
+        },
+        {
+          "probe": "stereo_tones.wav",
+          "model": "nominal",
+          "maximum_absolute_sample_error": 0.00012370362167940518,
+          "rms_error": 4.82770006267085e-05,
+          "relative_rms_error_db": -69.25849895983862
+        },
+        {
+          "probe": "stereo_tones.wav",
+          "model": "noise_fitted",
+          "maximum_absolute_sample_error": 3.6177916106563957e-05,
+          "rms_error": 1.2327467037166123e-05,
+          "relative_rms_error_db": -81.11582756599597
+        }
+      ]
+    },
+    {
+      "sample_rate": 44100,
+      "history": "down_from_high",
+      "parameters": [
+        7.92991602517282,
+        31.707665306032325,
+        0.14632303837513283,
+        -1.9190634033885388
+      ],
+      "parameter_units": [
+        "damping_x1000",
+        "DC_denominator_x1e6",
+        "b0_minus1_x1000",
+        "DC_numerator_residue_x1e6"
+      ],
+      "coefficients": [
+        1.0001463230383751,
+        -1.992038376309521,
+        0.9919218418730487,
+        -1.992038376309521,
+        0.9920700839748272
+      ],
+      "nominal_coefficients": [
+        1.0001480465430985,
+        -1.9920774695856653,
+        0.9919621163896353,
+        -1.9920774695856653,
+        0.9921101629327337
+      ],
+      "delta_float_units": [
+        -14.457805510610342,
+        327.93816900998354,
+        -675.6942640691996,
+        327.93816900998354,
+        -672.4133338518441
+      ],
+      "optimizer_evaluations": 22,
+      "training_noise": {
+        "maximum_absolute_sample_error": 5.117249417792985e-05,
+        "rms_error": 1.2179016222975013e-05,
+        "relative_rms_error_db": -77.11071549114685
+      },
+      "validation": [
+        {
+          "probe": "quiet_noise.wav",
+          "model": "nominal",
+          "maximum_absolute_sample_error": 1.3113082682202103e-07,
+          "rms_error": 3.432163786067098e-08,
+          "relative_rms_error_db": -57.23024478431812
+        },
+        {
+          "probe": "quiet_noise.wav",
+          "model": "noise_fitted",
+          "maximum_absolute_sample_error": 1.2019340593521398e-08,
+          "rms_error": 3.4236855474069323e-09,
+          "relative_rms_error_db": -77.25172748596013
+        },
+        {
+          "probe": "stereo_tones.wav",
+          "model": "nominal",
+          "maximum_absolute_sample_error": 0.0001328174643172586,
+          "rms_error": 4.631601866290875e-05,
+          "relative_rms_error_db": -69.62297372827518
+        },
+        {
+          "probe": "stereo_tones.wav",
+          "model": "noise_fitted",
+          "maximum_absolute_sample_error": 5.079503352720116e-05,
+          "rms_error": 1.4499577656136613e-05,
+          "relative_rms_error_db": -79.71049108771247
+        }
+      ]
+    },
+    {
+      "sample_rate": 96000,
+      "history": "static_low",
+      "parameters": [
+        2.5364764570515024,
+        0.2873563219142132,
+        0.07010985128222366,
+        -0.06935145653433186
+      ],
+      "parameter_units": [
+        "damping_x1000",
+        "DC_denominator_x1e6",
+        "b0_minus1_x1000",
+        "DC_numerator_residue_x1e6"
+      ],
+      "coefficients": [
+        1.0000701098512823,
+        -1.9974632361866267,
+        0.9973933443402098,
+        -1.9974632361866267,
+        0.9974635235429485
+      ],
+      "nominal_coefficients": [
+        1.0000681541937768,
+        -1.9963609480499163,
+        0.9962997077427664,
+        -1.9963609480499163,
+        0.9963678619365435
+      ],
+      "delta_float_units": [
+        16.405244195833802,
+        -9246.663081914186,
+        18348.177420811728,
+        -9246.663081914186,
+        18382.151433564723
+      ],
+      "optimizer_evaluations": 44,
+      "training_noise": {
+        "maximum_absolute_sample_error": 0.00014166699056953475,
+        "rms_error": 4.0165580101782764e-05,
+        "relative_rms_error_db": -66.13304624375749
+      },
+      "validation": [
+        {
+          "probe": "quiet_noise.wav",
+          "model": "nominal",
+          "maximum_absolute_sample_error": 4.197370833395852e-08,
+          "rms_error": 1.53449483916855e-08,
+          "relative_rms_error_db": -63.60944887892317
+        },
+        {
+          "probe": "quiet_noise.wav",
+          "model": "noise_fitted",
+          "maximum_absolute_sample_error": 4.134642759157786e-08,
+          "rms_error": 1.1692038737074313e-08,
+          "relative_rms_error_db": -65.97095261073
+        },
+        {
+          "probe": "stereo_tones.wav",
+          "model": "nominal",
+          "maximum_absolute_sample_error": 0.00019922029309202283,
+          "rms_error": 5.3143684033761514e-05,
+          "relative_rms_error_db": -68.42720945441896
+        },
+        {
+          "probe": "stereo_tones.wav",
+          "model": "noise_fitted",
+          "maximum_absolute_sample_error": 0.0002016968576622341,
+          "rms_error": 5.252075411089327e-05,
+          "relative_rms_error_db": -68.5296235370006
+        }
+      ]
+    },
+    {
+      "sample_rate": 96000,
+      "history": "up_from_zero",
+      "parameters": [
+        3.444517444301311,
+        4.107670659972221,
+        0.06946400937705449,
+        0.09893302327648082
+      ],
+      "parameter_units": [
+        "damping_x1000",
+        "DC_denominator_x1e6",
+        "b0_minus1_x1000",
+        "DC_numerator_residue_x1e6"
+      ],
+      "coefficients": [
+        1.000069464009377,
+        -1.9965513748850385,
+        0.996486117479345,
+        -1.9965513748850385,
+        0.9965554825556987
+      ],
+      "nominal_coefficients": [
+        1.0000681541937768,
+        -1.9963609480499163,
+        0.9962997077427664,
+        -1.9963609480499163,
+        0.9963678619365435
+      ],
+      "delta_float_units": [
+        10.987529622390866,
+        -1597.4160725213587,
+        3127.4364150818437,
+        -1597.4160725213587,
+        3147.7516536209732
+      ],
+      "optimizer_evaluations": 31,
+      "training_noise": {
+        "maximum_absolute_sample_error": 0.00011809622288722066,
+        "rms_error": 3.9955745417801594e-05,
+        "relative_rms_error_db": -66.17854164298917
+      },
+      "validation": [
+        {
+          "probe": "quiet_noise.wav",
+          "model": "nominal",
+          "maximum_absolute_sample_error": 4.371641935743144e-08,
+          "rms_error": 1.5478413323729673e-08,
+          "relative_rms_error_db": -63.534227106533834
+        },
+        {
+          "probe": "quiet_noise.wav",
+          "model": "noise_fitted",
+          "maximum_absolute_sample_error": 3.614062220991873e-08,
+          "rms_error": 1.1714503999571663e-08,
+          "relative_rms_error_db": -65.95427779776617
+        },
+        {
+          "probe": "stereo_tones.wav",
+          "model": "nominal",
+          "maximum_absolute_sample_error": 0.00017051894297068215,
+          "rms_error": 5.547734488303577e-05,
+          "relative_rms_error_db": -68.0539300525636
+        },
+        {
+          "probe": "stereo_tones.wav",
+          "model": "noise_fitted",
+          "maximum_absolute_sample_error": 0.00015600779047496294,
+          "rms_error": 5.4031457162099285e-05,
+          "relative_rms_error_db": -68.28330980663293
+        }
+      ]
+    },
+    {
+      "sample_rate": 96000,
+      "history": "down_from_high",
+      "parameters": [
+        3.53344191969004,
+        6.319959076152973,
+        0.06620182014679703,
+        -0.12711270400562644
+      ],
+      "parameter_units": [
+        "damping_x1000",
+        "DC_denominator_x1e6",
+        "b0_minus1_x1000",
+        "DC_numerator_residue_x1e6"
+      ],
+      "coefficients": [
+        1.0000662018201467,
+        -1.996460238121234,
+        0.9964002291474591,
+        -1.996460238121234,
+        0.9964665580803099
+      ],
+      "nominal_coefficients": [
+        1.0000681541937768,
+        -1.9963609480499163,
+        0.9962997077427664,
+        -1.9963609480499163,
+        0.9963678619365435
+      ],
+      "delta_float_units": [
+        -16.377697052434087,
+        -832.9054865762591,
+        1686.4693191517144,
+        -832.9054865762591,
+        1655.8465223368257
+      ],
+      "optimizer_evaluations": 21,
+      "training_noise": {
+        "maximum_absolute_sample_error": 9.815400913583405e-05,
+        "rms_error": 3.6288815625541216e-05,
+        "relative_rms_error_db": -67.01482164024145
+      },
+      "validation": [
+        {
+          "probe": "quiet_noise.wav",
+          "model": "nominal",
+          "maximum_absolute_sample_error": 4.049997541052414e-08,
+          "rms_error": 1.2453398918598085e-08,
+          "relative_rms_error_db": -65.42313813728518
+        },
+        {
+          "probe": "quiet_noise.wav",
+          "model": "noise_fitted",
+          "maximum_absolute_sample_error": 3.1016653311310394e-08,
+          "rms_error": 1.0724591264155295e-08,
+          "relative_rms_error_db": -66.72128115138297
+        },
+        {
+          "probe": "stereo_tones.wav",
+          "model": "nominal",
+          "maximum_absolute_sample_error": 0.00017857355666389685,
+          "rms_error": 4.663881198642269e-05,
+          "relative_rms_error_db": -69.56245204906685
+        },
+        {
+          "probe": "stereo_tones.wav",
+          "model": "noise_fitted",
+          "maximum_absolute_sample_error": 0.00016990160733077603,
+          "rms_error": 4.3303496331136674e-05,
+          "relative_rms_error_db": -70.20694237889859
+        }
+      ]
+    }
+  ]
+}

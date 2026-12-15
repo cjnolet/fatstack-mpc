@@ -1,0 +1,108 @@
+{
+  "plugin": "/Library/Audio/Plug-Ins/VST3/SausageFattener.vst3",
+  "plugin_name": "SausageFattener",
+  "plugin_version": "1.4.1.0",
+  "host": "JUCE 8.0.12",
+  "sample_rate": 96000.0,
+  "buffer_size": 128,
+  "warmup_cycles": 0,
+  "normalized_parameters": {
+    "0": 0.0,
+    "1": 0.0,
+    "2": 0.5
+  },
+  "automation_events": [
+    {
+      "frame": 72000,
+      "parameters": {
+        "1": 0.04
+      }
+    }
+  ],
+  "actual_parameters": [
+    {
+      "id": "0",
+      "index": 0,
+      "name": "Fattness",
+      "normalized": 0.0,
+      "text": "0.0000",
+      "label": " ",
+      "default_normalized": 0.0,
+      "is_discrete": false,
+      "text_at_normalized": {
+        "0": "0.0000",
+        "0.1": "0.1000",
+        "0.25": "0.2500",
+        "0.5": "0.5000",
+        "0.75": "0.7500",
+        "0.9": "0.9000",
+        "1": "1.0000"
+      }
+    },
+    {
+      "id": "1",
+      "index": 1,
+      "name": "Color",
+      "normalized": 0.0,
+      "text": "0.0000",
+      "label": " ",
+      "default_normalized": 0.0,
+      "is_discrete": false,
+      "text_at_normalized": {
+        "0": "0.0000",
+        "0.1": "0.1000",
+        "0.25": "0.2500",
+        "0.5": "0.5000",
+        "0.75": "0.7500",
+        "0.9": "0.9000",
+        "1": "1.0000"
+      }
+    },
+    {
+      "id": "2",
+      "index": 2,
+      "name": "Gain",
+      "normalized": 0.5,
+      "text": "0.5000",
+      "label": " ",
+      "default_normalized": 0.5,
+      "is_discrete": false,
+      "text_at_normalized": {
+        "0": "0.0000",
+        "0.1": "0.1000",
+        "0.25": "0.2500",
+        "0.5": "0.5000",
+        "0.75": "0.7500",
+        "0.9": "0.9000",
+        "1": "1.0000"
+      }
+    }
+  ],
+  "latency_compensation": false,
+  "files": [
+    {
+      "file": "noise.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/sample-accuracy-2026-12-14/automation/suite/input-96000/noise.wav",
+      "frames": 288017,
+      "latency_samples": 0,
+      "peak": 0.3949314057827,
+      "rms": 0.081405789570659
+    },
+    {
+      "file": "quiet_noise.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/sample-accuracy-2026-12-14/automation/suite/input-96000/quiet_noise.wav",
+      "frames": 288017,
+      "latency_samples": 0,
+      "peak": 0.00011286562949,
+      "rms": 0.0000232587968
+    },
+    {
+      "file": "stereo_tones.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/sample-accuracy-2026-12-14/automation/suite/input-96000/stereo_tones.wav",
+      "frames": 288017,
+      "latency_samples": 0,
+      "peak": 0.23821696639061,
+      "rms": 0.140209292045708
+    }
+  ]
+}

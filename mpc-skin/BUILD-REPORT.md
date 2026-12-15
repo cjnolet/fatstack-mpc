@@ -1,3 +1,30 @@
+# FATSTACK 0.2.8 validation
+
+Combined local build of approved UI checkpoint 93a7b1b and common-core update 0d08173. Version-only merge conflicts resolve to 0.2.8/208. The canonical root DSP and generated core/helper/notices/sync generator remain unchanged from 0d08173.
+
+- build-0.2.8.log: native + ARM32 + ARM64 build; SDK validator 0 errors, 0 warnings.
+- integration-v028/core-checks/results.json: core synchronization/drift rejection; 2,293,095 wrapper/canonical parity samples with max error 0 after the known 32-frame delay; 8× high internal-rate finite-output cases; ASan/UBSan.
+- Same core checks: 72 stereo Output cases from −24 through +10 dB, smooth live Output adjustment, 36 aligned dry-path cases, state/aliasing/meters/stereo/in-place/live-control regressions.
+- Auto Gain: 54 bypass RMS comparisons; worst tone/noise/drum error 0.00156306 / 0.0504822 / 0.447578 dB. Off remains the default.
+- integration-v028/plugin-hosts/results.json: native and sanitizer-instrumented built-plugin/preset-host tests pass. All seven programs refresh cached controls, produce distinct audio, preserve Output during 70 selections/reselections at five levels, and saved chunks restore saved Output.
+- Actual 0.2.4 binary remains the negative control for missing preset notifications. output-preservation-negative-control.json rebuilds committed 0.2.5 and confirms it fails the new Output-preservation assertion as expected.
+- Meter-aware SDK host: 19 passed, 0 warnings, 0 failures; only four volatile meters excluded from persistent-state equality. Nine cached-host cases retain 30 Hz notifications (maximum gap 42.6667 ms), responsive meters, silence release and editable controls. Actual 0.2.3 chunks preserve Output and saved Auto Gain On.
+- UI regression: every native knob frame is transparent outside the silver face, and captions/readouts/OUTPUT have no backing. The larger Output target and all four Oversampling buttons remain uncovered. All seven Output marks are exactly 42px apart; thumb alignment is verified at each labelled dB level. Mix's 127 endpoint-safe frames and footer placement are retained.
+
+The native-layer skin-preview.png implements the approved layout; see UI-LAYOUT.md and ARTWORK-PROMPTS.md. The latest hardware-confirmed version remains 0.2.5. No 0.2.8 installation/restart has occurred. New rendering/touch behavior and hardware CPU remain pending. Core parity is against the canonical FATSTACK processor, not proof of exact identity with the reference commercial plugin.
+
+# FATSTACK 0.2.6 local combined-core validation
+
+- Canonical root DSP 0.2.3 source SHA-256: `c9f234b0e621c664c11dc7223240d03d2006b8fa0e8242e31ed413c0544c5201`. Wrapper/preset source: `52eb658`, with only its package version changed to 206.
+- `integration-v026/final-checks/`: core drift rejection; 2,293,095 sample parity checks with maximum error zero after the declared 32-frame delay; 72 Output trim cases through +10 dB; 36 dry/rate/block/mode cases; state, meters, stereo isolation, aliasing, mode changes and in-place processing. ASan/UBSan passed. High-rate 8x checks reach 3.072 MHz internally.
+- The existing 54-case Auto Gain comparison explicitly enables its `on` instance now that factory defaults are Off. Worst tone/noise/drum RMS error: 0.00156306 / 0.0504822 / 0.447578 dB. The tested 4x third-harmonic alias reduction is 102.567 dB; that result applies to the named 19 kHz probe, not every signal.
+- `integration-v026/built-host-checks-final/`: 19 meter-aware host checks with no warnings/failures; seven presets with cached-screen refresh, distinct audio, same-program reset, chunk refresh, and rejected-state handling; nine cached-meter host cases and four real old-state chunks preserving Output dB and a saved Auto Gain On setting. The expected preset-refresh failure is reproduced against the preserved 0.2.4 binary. The current plugin and preset host also pass ASan/UBSan together.
+- `integration-v026/sdk-build/`: native, ARM32 and ARM64 builds; package validator 0 errors/0 warnings; package/ZIP versions and complete BSD notice verified. `BUILD-SNAPSHOT.json` and `CORE-SYNC.json` hold final hashes. All 22 approved skin files match `52eb658`.
+
+This package was built locally and was not installed or restarted on the MPC. Exact canonical/wrapper parity in the documented neutral wrapper mode does not establish identity with Sausage Fattener or with enhanced modes. Physical MPC audio/CPU and the combined build's preset behavior remain separate hardware checks.
+
+The sections below preserve earlier build records.
+
 # FATSTACK 0.2.5 validation
 
 - preset-baseline-0.2.4.log: reproduced missing screen notifications using the actual compiled previous build.

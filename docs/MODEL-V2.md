@@ -9,7 +9,7 @@ The response model is independently developed from black-box audio measurements.
 3. Input Gain, included in both audio and the linked detector.
 4. Stereo-linked peak envelope and approximately 10:1 compression. The linear threshold target is `10^(-34 * rawFatness / 20)`, then smoothed. The detector runs on the unboosted filtered signal. Attack/release increments are approximately 0.00839442 / 0.000688977 at every sample rate: the measured compressor clock does not scale with host rate. Gain reduction uses adapted float fastapprox power.
 5. Makeup relative to the measured +1 dB linear path is `fast_db(makeupDbState) / fast_db(1)`, where the dB target is `1 + 39 * rawFatness`. Threshold and makeup have independent states. The algebraically equivalent settled input-drive/makeup split from 0.2.0 fails during control changes, so 0.2.1 models them explicitly.
-6. Soft limiter, followed by the independent Output control. With ceiling `C = 0.9885520935058594`, knee start `T = 0.9*C`, and span `S = 0.1*C`, the limiter passes `x` unchanged below T; above it, output magnitude is `T + S*tanh((abs(x)-T)/S)`.
+6. Soft limiter, followed by the independent Output control. With ceiling `C = 0.9885520935058594`, normalized knee `k` is a separate float FMA/snap state targeting `0.9f + 0.1f*Color`. Knee start is `T=C*k` and span `S=C-T`. Below T the signal is unchanged; above it the output magnitude is `T + S*tanh((abs(x)-T)/S)`. At `k=1`, the result is hard clipped at C. Version 0.2.3 corrects the old fixed-width limiter.
 
 The total uncompressed drive is approximately 39 dB across Fatness's range. Gain remains an input control with the existing -24..+24 dB range. Independent measurements support the reference's normalized Gain mapping of approximately -36..+36 dB; the overlapping range is used for comparisons.
 
@@ -29,6 +29,6 @@ All host parameters and input samples are checked for nonfinite values. Invalid 
 
 ## What the tests establish
 
-The [upgrade report](../measurements/model-v2-2026-12-14/upgrade-analysis/REPORT.md) compares actual rebuilt VST3 output with the original baseline using the same reference WAVs. The [spectrum report](../measurements/model-v2-2026-12-14/spectrum/README.md) covers the audible band and extends to 0.49 times the sample rate. Reports include raw errors, silence-separated aggregates, per-case data, and remaining outliers.
+The [latest upgrade report](../measurements/sample-accuracy-2026-12-15/upgrade-analysis/REPORT.md) compares actual rebuilt VST3 output with the original baseline using the same reference WAVs. The [spectrum report](../measurements/model-v2-2026-12-14/spectrum/README.md) covers the audible band and extends to 0.49 times the sample rate. Reports include raw errors, silence-separated aggregates, per-case data, and remaining outliers.
 
 Small average level or spectral errors do not establish exact waveform equality. The model is still an approximation: initialization/control scheduling, very low-level idle behavior, finite-precision filters, and residual dynamics differences remain. No non-silence case in the broad suite currently meets the 1e-6 raw maximum-sample-error criterion. No blind-listening or universal perceptual-equivalence claim is made. Cold-start observations describe the offline host's reset sequence; other DAWs and MPC hardware require their own tests.

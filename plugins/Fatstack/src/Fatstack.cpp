@@ -57,16 +57,20 @@ struct Tables {
         return exponentValues[std::min(exponent, exponentValues.size() - 1)]
             * (powerValues[index] + fraction * (powerValues[index + 1] - powerValues[index]));
     }
-    double limit(double value) const {
+    double limit(double value, double normalizedKnee = .9) const {
+        // Color narrows the soft knee continuously; at 100% it is a hard clip.
+        const double start = ceiling * std::clamp(normalizedKnee, 0.0, 1.0);
+        const double span = ceiling - start;
+        if (span <= 0) return std::clamp(value, -ceiling, ceiling);
         const double magnitude = std::abs(value);
-        if (magnitude <= kneeStart) return value;
-        const double argument = (magnitude - kneeStart) / kneeSpan;
+        if (magnitude <= start) return value;
+        const double argument = (magnitude - start) / span;
         if (argument >= 8) return std::copysign(ceiling, value);
         const double position = argument * (tableSize / 8.0);
         const auto index = static_cast<size_t>(position);
         const double fraction = position - double(index);
         const double shaped = tanhValues[index] + fraction * (tanhValues[index + 1] - tanhValues[index]);
-        return std::copysign(kneeStart + kneeSpan * shaped, value);
+        return std::copysign(start + span * shaped, value);
     }
 };
 struct Coefficients { double b0 = 1, b1 = 0, b2 = 0, a1 = 0, a2 = 0; };
@@ -115,7 +119,7 @@ public:
     static mpc::PluginInfo makeInfo() {
         mpc::PluginInfo info;
         info.name = "FATSTACK"; info.vendor = "Corey Nolet";
-        info.uniqueId = MPC_FOURCC('C', 'n', 'F', 's'); info.version = 202;
+        info.uniqueId = MPC_FOURCC('C', 'n', 'F', 's'); info.version = 203;
         info.isInstrument = false; info.numInputs = 2; info.numOutputs = 2;
         return info;
     }
@@ -176,6 +180,7 @@ public:
             channel[2].c = {};
         }
         makeupDbState = 1;
+        kneeState = .9f;
         colorGainState = 0; inputGainState = 0;
         colorFrequencyState = 40;
         outputGain = db(value(0));
@@ -187,12 +192,14 @@ public:
         const double targetFrequency = colorFrequency(color), targetColorGain = 8 * color;
         const double targetInputGain = value(3), targetOutput = db(value(0));
         const float targetMakeupDb = 1.f + 39.f * static_cast<float>(fatness);
+        const float targetKnee = .9f + .1f * static_cast<float>(color);
         // Smooth the linear threshold computed from the raw requested Fatness.
         // This is not interchangeable with smoothing sidechain input drive
         // while the control moves, even though their settled gains agree.
         const float targetThreshold = static_cast<float>(db(-34 * fatness));
         for (int i = 0; i < context.numFrames; ++i) {
             makeupDbState = smoothFloat(makeupDbState, targetMakeupDb, controlDecay);
+            kneeState = smoothFloat(kneeState, targetKnee, controlDecay);
             colorFrequencyState = smoothFloat(colorFrequencyState, static_cast<float>(targetFrequency), controlDecay);
             colorGainState = smoothFloat(colorGainState, static_cast<float>(targetColorGain), controlDecay);
             inputGainState = smoothFloat(inputGainState, static_cast<float>(targetInputGain), controlDecay);
@@ -242,7 +249,8 @@ public:
             const double reduction = activated && normalizedEnvelope > 1
                 ? fatstackMath::pow(static_cast<float>(std::min(normalizedEnvelope, double(std::numeric_limits<float>::max()))), -.9f) : 1;
             for (int channel = 0; channel < std::min(context.numOutputs, 2); ++channel) {
-                const double value = activated ? tables.limit(values[channel] * reduction * fatnessGain) : values[channel];
+                const double value = activated ? tables.limit(values[channel] * reduction * fatnessGain,
+                                                               kneeState) : values[channel];
                 context.outputs[channel][i] = static_cast<float>(value * outputGain);
             }
             ++frameCount;
@@ -260,6 +268,7 @@ private:
     double sampleRate = 44100, smooth = .001, controlSmooth = .002, attack = .005, release = .001, envelope = 0;
     double outputGain = 1, linearGain = 1.1219815517;
     float inputGainState = 0, colorFrequencyState = 40, colorGainState = 0, makeupDbState = 1, controlDecay = .99773406982421875f;
+    float kneeState = .9f;
     float thresholdState = 1;
     uint64_t frameCount = 0;
     int startupPhase = 0;

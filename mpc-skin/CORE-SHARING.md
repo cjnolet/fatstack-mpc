@@ -1,0 +1,24 @@
+# Canonical core synchronization
+
+The skin's `FatstackCore.h` is generated from the root measured processor by `sync_core.py`. The generator changes only the class/constructor name, suppresses its entry point, and raises the internal processing-rate cap from 384 kHz to 3.072 MHz for the wrapper's 8x engine. Its measured DSP equations and operation order remain intact. The helper header and complete BSD-3-Clause notice are copied verbatim.
+
+From the repository root, using the SDK's Python environment:
+
+```sh
+python mpc-skin/sync_core.py
+python mpc-skin/sync_core.py --check
+python mpc-skin/tests/run_core_checks.py --sdk /absolute/path/to/mpc-plugin-builder-sdk \
+  --output /fresh/evidence/directory --tests core_sync core_parity features autogain skin
+```
+
+`--check` writes nothing and rejects stale generated code, helper/license changes, or a changed canonical-source fingerprint. `CORE-SYNC.json` records source and generated-file hashes. Future changes belong in the canonical root processor; regenerate the self-contained skin sources and rerun checks before building either package. Generating/checking needs the complete repository; the resulting skin plugin project itself needs no root source at compile or runtime.
+
+`core_parity.cpp` links the unmodified canonical processor through a separate translation unit. At 1x, Auto Gain off, 100% Mix, and plain Output 0 dB, it compares the wrapper sample by sample with the canonical output after the wrapper's declared 32-frame latency. It covers mono/stereo, five sample rates, variable block sizes, off-grid Fatness/Color/Gain changes, reset, and in-place/out-of-place use. High-rate 8x finite-output checks also exercise the expanded internal-rate range. The existing feature suite separately verifies the skin's +10 dB Output trim after Auto Gain/Mix; normalized Output positions are deliberately not shared with the four-control adapter's different range.
+
+This integration preserves the skin's eleven parameter IDs/order, oversampling engines, Auto Gain, Mix, outer Output range, 32-frame latency, approved assets, and meter notifications. The wrapper/preset/UI owner maintains those files independently. New source sharing does not establish a sample-accurate reference match in enhanced modes: oversampling, Auto Gain, and dry/wet mixing intentionally alter the signal path. The internal-rate adaptation does not retime the detector or otherwise change the wrapper's existing physical-time policy.
+
+The initial verification snapshot uses committed skin repair `006ff5e` (package 0.2.4) and canonical raw DSP 0.2.2. Later wrapper/preset updates must rerun these checks with their own source fingerprints before an integrated package is released. No device installation or restart is part of this workflow.
+
+The final local 0.2.6 integration uses the wrapper/preset fixes from `52eb658` and canonical root DSP 0.2.3, SHA-256 `c9f234b0e621c664c11dc7223240d03d2006b8fa0e8242e31ed413c0544c5201`. The wrapper's custom program/state dispatcher remains intact, Auto Gain defaults Off, and the approved skin files remain unchanged. `integration-v026/final-checks/results.json` records the rerun source fingerprints. The legacy Auto Gain test now explicitly enables its `on` instance so its comparison remains meaningful with the new Off default.
+
+The combined 0.2.8 UI integration merges 0d08173 with UI checkpoint 93a7b1b, retaining its generated core/helper/notices and generator unchanged. integration-v028/core-checks/ and plugin-hosts/ record full reruns against the Output-preserving factory loader and approved separate-control assets. Canonical DSP remains the c9f234b0 source. The installed hardware version remains 0.2.5 pending separate installation approval.

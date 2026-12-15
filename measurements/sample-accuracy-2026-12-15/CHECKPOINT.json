@@ -1,0 +1,178 @@
+{
+  "version": "0.2.3",
+  "canonical_source_sha256": {
+    "plugins/Fatstack/src/FastApproxMath.h": "045045860b5fbb610c57577b8781e4450ddf5c80eace18657dce2f45b2df6ed4",
+    "plugins/Fatstack/src/Fatstack.cpp": "c9f234b0e621c664c11dc7223240d03d2006b8fa0e8242e31ed413c0544c5201"
+  },
+  "binaries": {
+    "baseline": {
+      "bundle": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/dist/0.2.2/FATSTACK.vst3",
+      "version": "0.2.2",
+      "binary_sha256": "53dc3834055cd7cb87dd77e2ede95fb330c871013f3b3718cdee5da7b5479904",
+      "binary_mtime_ns": 1797314236533021033
+    },
+    "candidate": {
+      "bundle": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/dist/0.2.3/FATSTACK.vst3",
+      "version": "0.2.3",
+      "binary_sha256": "0544187d81e888758e110b6116c2a806ef1f2fd66ad30f655cebd88a4ca47adc",
+      "binary_mtime_ns": 1797315524333485369
+    },
+    "reference": {
+      "bundle": "/Library/Audio/Plug-Ins/VST3/SausageFattener.vst3",
+      "version": "1.4.1",
+      "binary_sha256": "0d71d09dc70f47df0932d73c9d23a4ca288f9b08789ffede5262801e6dadc93f",
+      "binary_mtime_ns": 1669029192000000000
+    }
+  },
+  "static_regression": {
+    "cases": 441,
+    "raw": {
+      "baseline": {
+        "numerical_agreement_cases": 0,
+        "sample_identical_cases": 0,
+        "maximum_absolute_sample_error": 0.06325167417526245,
+        "level_abs_error_db": {
+          "mean": 0.007626507433465314,
+          "median": 0.006343063880468236,
+          "minimum": 1.7907039762121713e-06,
+          "maximum": 0.06407460902170747
+        },
+        "level_signed_error_db": {
+          "mean": -0.004320392299685988,
+          "median": -0.005181721066763956,
+          "minimum": -0.06407460902170747,
+          "maximum": 0.056897890130450435
+        },
+        "relative_waveform_error_db": {
+          "mean": -55.11592166290385,
+          "median": -51.85688738659547,
+          "minimum": -77.5015803645688,
+          "maximum": -38.78507622212656
+        },
+        "max_abs_sample_error": {
+          "mean": 0.014162920784511944,
+          "median": 0.011993169784545898,
+          "minimum": 4.1366147343069315e-06,
+          "maximum": 0.06325167417526245
+        }
+      },
+      "candidate": {
+        "numerical_agreement_cases": 0,
+        "sample_identical_cases": 0,
+        "maximum_absolute_sample_error": 0.06325167417526245,
+        "level_abs_error_db": {
+          "mean": 0.002150729204028501,
+          "median": 0.0001463781584867263,
+          "minimum": 1.783356634366129e-06,
+          "maximum": 0.056897890130450435
+        },
+        "level_signed_error_db": {
+          "mean": 0.0017947406362546063,
+          "median": 5.672138938228599e-05,
+          "minimum": -0.005195267883276955,
+          "maximum": 0.056897890130450435
+        },
+        "relative_waveform_error_db": {
+          "mean": -65.11902358289436,
+          "median": -64.62991879803454,
+          "minimum": -80.19370253654272,
+          "maximum": -41.8802828257071
+        },
+        "max_abs_sample_error": {
+          "mean": 0.00720040545733635,
+          "median": 0.002429395914077759,
+          "minimum": 4.1366147343069315e-06,
+          "maximum": 0.06325167417526245
+        }
+      },
+      "mean_absolute_level_error_reduction_percent": 71.79929052988207
+    },
+    "after_first_0_5_seconds": {
+      "baseline": {
+        "numerical_agreement_cases": 0,
+        "sample_identical_cases": 0,
+        "maximum_absolute_sample_error": 0.037176430225372314,
+        "level_abs_error_db": {
+          "mean": 0.006597974241297947,
+          "median": 0.006061756758124481,
+          "minimum": 4.397636750752554e-06,
+          "maximum": 0.06414036504371268
+        },
+        "level_signed_error_db": {
+          "mean": -0.006432761329219741,
+          "median": -0.006061756758124481,
+          "minimum": -0.06414036504371268,
+          "maximum": 0.003186137798394384
+        },
+        "relative_waveform_error_db": {
+          "mean": -58.65296711086057,
+          "median": -53.98022670235579,
+          "minimum": -89.00585954403434,
+          "maximum": -38.780671095126834
+        },
+        "max_abs_sample_error": {
+          "mean": 0.010066502049204718,
+          "median": 0.011831283569335938,
+          "minimum": 4.1366147343069315e-06,
+          "maximum": 0.037176430225372314
+        }
+      },
+      "candidate": {
+        "numerical_agreement_cases": 0,
+        "sample_identical_cases": 0,
+        "maximum_absolute_sample_error": 0.03378540277481079,
+        "level_abs_error_db": {
+          "mean": 0.00036219897563451024,
+          "median": 0.00010707221142336465,
+          "minimum": 2.1291519738397824e-06,
+          "maximum": 0.0063653922862805246
+        },
+        "level_signed_error_db": {
+          "mean": -6.910114220258453e-05,
+          "median": 5.1072894614812014e-05,
+          "minimum": -0.0063653922862805246,
+          "maximum": 0.0031861296865010047
+        },
+        "relative_waveform_error_db": {
+          "mean": -71.20653428213005,
+          "median": -73.0918023950519,
+          "minimum": -90.0303730670903,
+          "maximum": -48.5334352245295
+        },
+        "max_abs_sample_error": {
+          "mean": 0.0011386718330276568,
+          "median": 0.0005929470062255859,
+          "minimum": 4.1366147343069315e-06,
+          "maximum": 0.03378540277481079
+        }
+      },
+      "mean_absolute_level_error_reduction_percent": 94.51045180856512
+    }
+  },
+  "reused_holdout": {
+    "before": {
+      "cases": 108,
+      "exact_equal": 0,
+      "within_1e_minus6": 0,
+      "max_sample_error": 0.2561395764350891,
+      "mean_raw_error_rms": 0.0009789643428700662,
+      "median_relative_raw_error_db": -52.18967803744775,
+      "mean_absolute_level_error_db": 0.00793378881665524
+    },
+    "after": {
+      "cases": 108,
+      "exact_equal": 0,
+      "within_1e_minus6": 0,
+      "max_sample_error": 0.2561395764350891,
+      "mean_raw_error_rms": 0.0005921183086240385,
+      "median_relative_raw_error_db": -64.54298827801941,
+      "mean_absolute_level_error_db": 0.004954656617158038
+    }
+  },
+  "new_unseen_report": "unseen-v023/report.json",
+  "root_mpc_package": "../../dist/0.2.3/fatstack-0.2.3-mpc.zip",
+  "joint_skin_package": "../../mpc-skin/dist/fatstack-0.2.6-mpc.zip",
+  "joint_core_sync": "../../mpc-skin/CORE-SYNC.json",
+  "sample_tolerance": 1e-06,
+  "universal_exactness_claim": false
+}

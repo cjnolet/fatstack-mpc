@@ -1,5 +1,13 @@
 # FATSTACK cross-chat integration
 
+## Local synchronized candidate 0.2.6
+
+The 0.2.5 wrapper and preset refresh from `52eb658` now uses the canonical root 0.2.3 measured core, SHA-256 `c9f234b0e621c664c11dc7223240d03d2006b8fa0e8242e31ed413c0544c5201`. `sync_core.py` generates the renamed self-contained header, suppresses its entry point, and raises only the internal rate cap for 8x processing. Its helper and BSD notice are copied verbatim. `--check` and source-hash manifests reject drift.
+
+The 11-parameter wrapper, +10 dB Output, 32-frame latency, oversampling, Auto Gain/Mix, seven-control preset/state display refresh, and approved assets are retained. Auto Gain defaults Off. New core parity and refreshed feature/Auto Gain/skin evidence are recorded under `integration-v026/`. The previous frozen core is no longer the live audio implementation in this local candidate. Root 0.2.3 remains a separate four-control comparison build. No 0.2.6 installation or restart was performed by this integration.
+
+The sections below preserve the historical reconciliation and device record.
+
 The user requested reconciliation between the DSP-tuning conversation and the MPC-skin conversation on December 15, 2026.
 
 - DSP checkpoint: `b33e6d4` (root project version 0.2.1), preserving the other chat's measured dynamics, float math, source, licenses, and evidence.
@@ -36,3 +44,9 @@ The tuning conversation owns a separate follow-up to synchronize the frozen wrap
 ## Preset follow-up
 
 Version 0.2.5 adds host value/display notifications after factory program or saved-state loading and defaults Auto Gain to Off for new instances/factory programs. Its skin files match working 0.2.4 exactly. Local tests, including sanitizer-instrumented host/plugin lifecycle and actual old-state compatibility, pass; MPC preset confirmation is pending. The tuning chat reserved 0.2.6 or later for a separate core sync and has agreed not to modify this wrapper/UI follow-up while it is prepared.
+
+## Combined 0.2.8 source integration
+
+The user confirmed installed 0.2.5 works. UI checkpoint 93a7b1b (0.2.7) adds the approved isolated silver knobs/transparent backgrounds, enlarged Output target with equal-spaced marks, and factory-program Output preservation. It is merged with the other chat's completed 0d08173 common-core/DSP integration. The only code conflicts were package version 0.2.7 versus 0.2.6 and wrapper version 207 versus 206; both resolve to combined 0.2.8/208.
+
+The canonical root sources and generated core/helper/notices/sync generator from 0d08173 are retained unchanged. Canonical DSP is 0.2.3, source SHA-256 c9f234b0e621c664c11dc7223240d03d2006b8fa0e8242e31ed413c0544c5201. The local Output-preserving factory dispatcher, UI, original parameter IDs/order, +10 dB maximum, Auto Gain Off default, Mix and 30 Hz meters remain intact. Full validation is recorded under integration-v028/; this version is built locally pending installation approval and hardware confirmation. No root checkout/index or device files were changed by this integration.

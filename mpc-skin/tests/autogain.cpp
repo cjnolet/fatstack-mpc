@@ -8,6 +8,7 @@
 struct Result { double on = 0, off = 0, dry = 0; };
 Result measure(int kind, double frequency, double amplitude, int rate, int mode) {
     FatstackSkin on, off;
+    on.set(5, 1); // Exercise compensation explicitly; factory defaults are Off.
     for (auto* p : {&on, &off}) {
         p->set(1, 70); p->set(2, 50); p->set(4, float(mode));
         p->prepare(rate, 128);
