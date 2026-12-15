@@ -1,0 +1,123 @@
+{
+  "cases": [
+    {
+      "name": "fatness",
+      "parameters": {
+        "Output": 0.8,
+        "Fatness": 0,
+        "Color": 0.5,
+        "Gain": 0.5
+      },
+      "events": [
+        {
+          "frame": 72000,
+          "parameters": {
+            "Fatness": 1
+          }
+        },
+        {
+          "frame": 144000,
+          "parameters": {
+            "Fatness": 0
+          }
+        },
+        {
+          "frame": 216000,
+          "parameters": {
+            "Fatness": 0.5
+          }
+        }
+      ]
+    },
+    {
+      "name": "color",
+      "parameters": {
+        "Output": 0.8,
+        "Fatness": 0.5,
+        "Color": 0,
+        "Gain": 0.5
+      },
+      "events": [
+        {
+          "frame": 72000,
+          "parameters": {
+            "Color": 1
+          }
+        },
+        {
+          "frame": 144000,
+          "parameters": {
+            "Color": 0.25
+          }
+        },
+        {
+          "frame": 216000,
+          "parameters": {
+            "Color": 0.75
+          }
+        }
+      ]
+    },
+    {
+      "name": "gain",
+      "parameters": {
+        "Output": 0.8,
+        "Fatness": 0.5,
+        "Color": 0.5,
+        "Gain": 0.5
+      },
+      "events": [
+        {
+          "frame": 72000,
+          "parameters": {
+            "Gain": 0.125
+          }
+        },
+        {
+          "frame": 144000,
+          "parameters": {
+            "Gain": 0.875
+          }
+        },
+        {
+          "frame": 216000,
+          "parameters": {
+            "Gain": 0.5
+          }
+        }
+      ]
+    },
+    {
+      "name": "combined",
+      "parameters": {
+        "Output": 0.8,
+        "Fatness": 0,
+        "Color": 0,
+        "Gain": 0.5
+      },
+      "events": [
+        {
+          "frame": 72000,
+          "parameters": {
+            "Fatness": 0.75,
+            "Color": 1
+          }
+        },
+        {
+          "frame": 144000,
+          "parameters": {
+            "Fatness": 0.25,
+            "Color": 0.25
+          }
+        },
+        {
+          "frame": 216000,
+          "parameters": {
+            "Fatness": 1,
+            "Color": 0.5
+          }
+        }
+      ]
+    }
+  ]
+}

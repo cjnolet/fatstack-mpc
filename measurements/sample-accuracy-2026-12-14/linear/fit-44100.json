@@ -1,0 +1,93 @@
+{
+  "sample_rate": 44100,
+  "parameters": [
+    4.206507548255711,
+    7.630162568098671,
+    6.395871597112659,
+    17.507416415872832,
+    1.1219258220330923
+  ],
+  "cost": 1.5518569756076407e-05,
+  "maximum_complex_transfer_error": 0.0003242135607359749,
+  "sections": [
+    {
+      "b": [
+        0.9978948386852301,
+        -1.9957896773704602,
+        0.9978948386852301
+      ],
+      "a": [
+        1.0,
+        -1.9957858622891762,
+        0.9957934924517443
+      ]
+    },
+    {
+      "b": [
+        0.9967976873473398,
+        -1.9935953746946795,
+        0.9967976873473398
+      ],
+      "a": [
+        1.0,
+        -1.9935866209864714,
+        0.9936041284028874
+      ]
+    }
+  ],
+  "gain": 1.1219258220330923,
+  "amplitude_linearity_complex_max": 0.0004059529565194573,
+  "validation": [
+    {
+      "probe": "quiet_fullband_noise.wav",
+      "implementation": "double_LTI_periodic",
+      "maximum_absolute_sample_error": 2.117481640562767e-07,
+      "rms_error": 5.650706150962631e-08,
+      "relative_rms_error_db": -72.18306439165428
+    },
+    {
+      "probe": "quiet_logchirp.wav",
+      "implementation": "double_LTI_periodic",
+      "maximum_absolute_sample_error": 6.481911451355384e-07,
+      "rms_error": 1.511723543699096e-07,
+      "relative_rms_error_db": -73.9602026774456
+    },
+    {
+      "probe": "moderate_logchirp.wav",
+      "implementation": "double_LTI_periodic",
+      "maximum_absolute_sample_error": 0.0001630785081379038,
+      "rms_error": 3.097658289804849e-05,
+      "relative_rms_error_db": -73.74957097399233
+    }
+  ],
+  "color": [
+    {
+      "color": 25,
+      "frequency_hz": 116.979724746649,
+      "q": 0.7096294677555686,
+      "gain_db": 1.99871959601506,
+      "maximum_complex_error": 0.0006176979011947768
+    },
+    {
+      "color": 50,
+      "frequency_hz": 757.3553561727673,
+      "q": 0.7084831730998189,
+      "gain_db": 3.9997702314227297,
+      "maximum_complex_error": 1.3115482464321775e-05
+    },
+    {
+      "color": 75,
+      "frequency_hz": 2685.945754258912,
+      "q": 0.6904425051807683,
+      "gain_db": 6.000076675765828,
+      "maximum_complex_error": 2.7956021294851914e-06
+    },
+    {
+      "color": 100,
+      "frequency_hz": 6720.057501735811,
+      "q": 0.5910349454212724,
+      "gain_db": 7.999905575366961,
+      "maximum_complex_error": 2.5622280130967435e-06
+    }
+  ]
+}

@@ -119,10 +119,16 @@ void applyParameters(juce::AudioPluginInstance& plugin, const juce::var& mapping
     }
 }
 
+struct Event
+{
+    int frame = 0;
+    juce::var parameters;
+};
 struct Case
 {
     juce::String name;
     juce::var parameters;
+    std::vector<Event> events;
 };
 
 struct Input
@@ -211,10 +217,29 @@ int main(int argc, char** argv)
                 require(!names.contains(name), "Duplicate case name: " + name);
                 names.add(name);
                 require(item["parameters"].isObject(), "Each case needs a parameters object");
-                cases.push_back({name, item["parameters"]});
+                Case renderCase{name, item["parameters"], {}};
+                const auto events = item["events"];
+                if (!events.isVoid())
+                {
+                    require(events.isArray(), "Case events must be an array");
+                    int previousFrame = -1;
+                    for (const auto& event : *events.getArray())
+                    {
+                        const auto frameValue = event["frame"];
+                        require(frameValue.isInt() || frameValue.isInt64() || frameValue.isDouble(), "Event frame must be numeric");
+                        const double frame = static_cast<double>(frameValue);
+                        require(std::isfinite(frame) && frame >= 0 && frame <= std::numeric_limits<int>::max()
+                                    && std::floor(frame) == frame && frame >= previousFrame,
+                                "Events must have ordered, nonnegative integer frame positions");
+                        require(event["parameters"].isObject(), "Event parameters must be an object");
+                        previousFrame = static_cast<int>(frame);
+                        renderCase.events.push_back({previousFrame, event["parameters"]});
+                    }
+                }
+                cases.push_back(std::move(renderCase));
             }
         }
-        else cases.push_back({{}, parameterPath.isNotEmpty() ? readJson(juce::File(parameterPath)) : object()});
+        else cases.push_back({{}, parameterPath.isNotEmpty() ? readJson(juce::File(parameterPath)) : object(), {}});
         require(!cases.empty(), "Plan contains no cases");
         juce::AudioFormatManager formats;
         formats.registerBasicFormats();
@@ -246,6 +271,8 @@ int main(int argc, char** argv)
             juce::var actualParameters;
             for (const auto& input : inputs)
             {
+                require(renderCase.events.empty() || renderCase.events.back().frame < input.samples.getNumSamples(),
+                        "Automation event is beyond the input render boundary");
                 auto plugin = create();
                 auto layout = plugin->getBusesLayout();
                 require(layout.inputBuses.size() == 1 && layout.outputBuses.size() == 1, "Expected a single input/output bus");
@@ -287,9 +314,15 @@ int main(int argc, char** argv)
                         plugin->processBlock(block, midi);
                     }
                 double energy = 0.0, peak = 0.0;
-                for (int offset = 0; offset < input.samples.getNumSamples(); offset += blockSize)
+                size_t eventIndex = 0;
+                for (int offset = 0; offset < input.samples.getNumSamples();)
                 {
-                    const int count = std::min(blockSize, input.samples.getNumSamples() - offset);
+                    while (eventIndex < renderCase.events.size() && renderCase.events[eventIndex].frame == offset)
+                        applyParameters(*plugin, renderCase.events[eventIndex++].parameters);
+                    int end = offset + std::min(blockSize, input.samples.getNumSamples() - offset);
+                    if (eventIndex < renderCase.events.size()) end = std::min(end, renderCase.events[eventIndex].frame);
+                    const int count = end - offset;
+                    require(count > 0, "Automation scheduling did not advance the render");
                     block.setSize(2, count, false, false, true);
                     for (int channel = 0; channel < 2; ++channel)
                         block.copyFrom(channel, 0, input.samples, channel, offset, count);
@@ -307,6 +340,7 @@ int main(int argc, char** argv)
                             energy += value * value;
                         }
                     require(writer->writeFromAudioSampleBuffer(block, 0, count), "Cannot write WAV samples");
+                    offset += count;
                 }
                 writer.reset();
                 require(temporaryFile.moveFileTo(outputFile), "Cannot finalize WAV output");
@@ -329,6 +363,15 @@ int main(int argc, char** argv)
             set(manifest, "buffer_size", blockSize);
             set(manifest, "warmup_cycles", warmupCycles);
             set(manifest, "normalized_parameters", renderCase.parameters);
+            juce::Array<juce::var> eventRecords;
+            for (const auto& event : renderCase.events)
+            {
+                auto record = object();
+                set(record, "frame", event.frame);
+                set(record, "parameters", event.parameters);
+                eventRecords.add(record);
+            }
+            set(manifest, "automation_events", eventRecords);
             set(manifest, "actual_parameters", actualParameters);
             set(manifest, "latency_compensation", false);
             set(manifest, "files", records);

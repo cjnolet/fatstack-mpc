@@ -1,0 +1,20 @@
+# FATSTACK cross-chat integration
+
+The user requested reconciliation between the DSP-tuning conversation and the MPC-skin conversation on December 15, 2026.
+
+- DSP checkpoint: `b33e6d4` (root project version 0.2.1), preserving the other chat's measured dynamics, float math, source, licenses, and evidence.
+- Skin base: `7112a2a` (self-contained `mpc-skin/` 0.2.2), based on root checkpoint `d9a5050` / core version 0.2.0.
+- Output/touch update: `2e26cf1` (`mpc-skin/` version 0.2.3).
+- Both histories are merged on the isolated skin branch; the other chat's active checkout/index has not been modified by this reconciliation.
+
+## Source boundaries
+
+The root `plugins/Fatstack/` and `desktop/` are the newer raw reference-comparison model. The `mpc-skin/` build wraps its frozen `FatstackCore.h` in real oversampling, stereo RMS Auto Gain, latency-aligned Mix, output trim, and four meters. Those features change the response and latency. The separate `0.2.3` skin package number does not mean it contains the newer root 0.2.1 DSP checkpoint.
+
+Do not overwrite the root DSP with the skin's frozen header, and do not apply the root comparison reports to the feature wrapper. A future core refresh must carry the updated implementation, helper headers and license notices together, then rebuild and rerun the wrapper's feature/latency/state tests before deployment.
+
+## Device state at reconciliation
+
+The user authorized installation of skin package 0.2.3 on Samsung USB at 192.168.1.20, verified 26 copied files, and approved an app restart. The package SHA-256 is `42dde85e045bd050644f74093853f2f84d2e42f93719d6dbfadb4ff02bd6079c`.
+
+After restart the user reported a completely blank editor. This is a confirmed hardware regression; local validation did not detect it. A repair is in progress in the skin conversation. The tuning conversation has been notified and asked not to overwrite the device with its separately numbered package.

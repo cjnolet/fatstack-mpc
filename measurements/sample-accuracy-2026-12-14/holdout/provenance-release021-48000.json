@@ -1,0 +1,279 @@
+{
+  "plugin": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/dist/0.2.1/FATSTACK.vst3",
+  "binary_sha256": "924c67dfed1691c65cacaa6d2ee5f3840c17947d6e0793fbdcac64270e8fe011",
+  "sample_rate": 48000,
+  "block_size": 128,
+  "warmup_cycles": 0,
+  "input_files": [
+    {
+      "file": "digital_silence.wav",
+      "description": "Exact digital silence; excluded from audio aggregates.",
+      "frames": 204053,
+      "peak": 0.0,
+      "silent": true,
+      "sha256": "d620fd1220847a6dbab76c01468bf1626099979bc7366ca41c90644357306a99"
+    },
+    {
+      "file": "phase_and_level_impulses.wav",
+      "description": "Sparse signed impulse ladder at non-block-aligned onsets, alternate channels, including overload.",
+      "frames": 204053,
+      "peak": 2.200000047683716,
+      "silent": false,
+      "sha256": "5cfe802d6beb4e60816a300302b3c84523d8018daae1406e44ec4d99418d4e7a"
+    },
+    {
+      "file": "cross_channel_keyed_release.wav",
+      "description": "Quiet independent carriers and alternating-channel strong signed keys test stereo detector linking/release.",
+      "frames": 204053,
+      "peak": 1.7582999467849731,
+      "silent": false,
+      "sha256": "246e3de79216fab8bc459e9ddbb2f605aba82078cba112b9b98ec8921b29af53"
+    },
+    {
+      "file": "nyquist_am_and_low_carrier.wav",
+      "description": "Near-Nyquist FM/AM on left and independently modulated low carrier on right.",
+      "frames": 204053,
+      "peak": 0.3929983675479889,
+      "silent": false,
+      "sha256": "15934ee4bdc41e4b26c2dc5d22c65f9c4d2912a35c78ca2ec48920cc5cefe712"
+    },
+    {
+      "file": "polarity_and_stereo_balance.wav",
+      "description": "Opposite-polarity channels with abrupt unequal balance segment; no summing before analysis.",
+      "frames": 204053,
+      "peak": 0.22558803856372833,
+      "silent": false,
+      "sha256": "be42333fb1d68bd3e22cbc5eba322e4380f558c087e3f725e68e5c7746c57f51"
+    },
+    {
+      "file": "activity_idle_reentry.wav",
+      "description": "Active bursts, >1.4s subthreshold carriers, silent gaps, and re-entry test idle-stage behavior.",
+      "frames": 204053,
+      "peak": 0.17000000178813934,
+      "silent": false,
+      "sha256": "f426e8998c98ca0570887b625b63027930f7a1c450bd8ae3986ca661c01a001f"
+    },
+    {
+      "file": "new_sparse_program.wav",
+      "description": "New seeded sparse multiband/percussive/tonal sequence; procedural, not recorded music.",
+      "frames": 204053,
+      "peak": 0.5338267683982849,
+      "silent": false,
+      "sha256": "711f53b49c479565e337acb3d67030d8e5bbd1bc8ff3edeeb891bec0e137cd2f"
+    }
+  ],
+  "metadata_capture": "render_time",
+  "plan_sha256": "f360d47c3cd78db1b34c78f1ead2b516152be49c0f1ccebe02c61a2da89a746d",
+  "files": [
+    {
+      "file": "release021-48000/automated/activity_idle_reentry.wav",
+      "bytes": 1632528,
+      "sha256": "87b9b1062b9bbfb553f3188d5b508609ba9bdfa2dcc1c01d5524a99839023b17"
+    },
+    {
+      "file": "release021-48000/automated/cross_channel_keyed_release.wav",
+      "bytes": 1632528,
+      "sha256": "4ea71c975ed83ab33878775bd85f18e511ea50f56258128caf97e927a5c27bc1"
+    },
+    {
+      "file": "release021-48000/automated/digital_silence.wav",
+      "bytes": 1632528,
+      "sha256": "b34cde92570b0c2f706d97fdbf0b8151b0d04f54a308114f653ada1181a93c28"
+    },
+    {
+      "file": "release021-48000/automated/new_sparse_program.wav",
+      "bytes": 1632528,
+      "sha256": "1abb391b3ad28112b8ca65722bb76a1a62792951cdb01f8097746ee5747c21ce"
+    },
+    {
+      "file": "release021-48000/automated/nyquist_am_and_low_carrier.wav",
+      "bytes": 1632528,
+      "sha256": "1a6f7c689d1d54f084a19b3ffd97312549c622f8443966dfb68fdd2bad9be2b1"
+    },
+    {
+      "file": "release021-48000/automated/phase_and_level_impulses.wav",
+      "bytes": 1632528,
+      "sha256": "5a68a1b4af7fe289c2b416df518185a5cda8862f73f4c162447dce04dc434086"
+    },
+    {
+      "file": "release021-48000/automated/polarity_and_stereo_balance.wav",
+      "bytes": 1632528,
+      "sha256": "f62b2b7dedf3e0ba3b73bcb7d5a037c3660e5355f535be964b24b1b6908ce281"
+    },
+    {
+      "file": "release021-48000/flat_drive_max_color/activity_idle_reentry.wav",
+      "bytes": 1632528,
+      "sha256": "bff77a528bdd32f4611b25f8705f9caca7dd50447fb131741d3457d9a7166bdc"
+    },
+    {
+      "file": "release021-48000/flat_drive_max_color/cross_channel_keyed_release.wav",
+      "bytes": 1632528,
+      "sha256": "9cd077e5e65f67b924bd8ca86ab5e8dc8bad28a4b4532a648989a8314e9fb7c8"
+    },
+    {
+      "file": "release021-48000/flat_drive_max_color/digital_silence.wav",
+      "bytes": 1632528,
+      "sha256": "b34cde92570b0c2f706d97fdbf0b8151b0d04f54a308114f653ada1181a93c28"
+    },
+    {
+      "file": "release021-48000/flat_drive_max_color/new_sparse_program.wav",
+      "bytes": 1632528,
+      "sha256": "e8f6686f6688c7c7b4b374ba17a4b10220d745cbb2c66ee80b670b0422e17aba"
+    },
+    {
+      "file": "release021-48000/flat_drive_max_color/nyquist_am_and_low_carrier.wav",
+      "bytes": 1632528,
+      "sha256": "7732ce9b57ca82cd803226730a8aa5454be2fca640ce40ad0359bbd41bc14e80"
+    },
+    {
+      "file": "release021-48000/flat_drive_max_color/phase_and_level_impulses.wav",
+      "bytes": 1632528,
+      "sha256": "1ab3260a03fb419c338ec37a6c93d2d4c43273cbd88798a1037b9b77cddd9492"
+    },
+    {
+      "file": "release021-48000/flat_drive_max_color/polarity_and_stereo_balance.wav",
+      "bytes": 1632528,
+      "sha256": "78566523a5baab6e7bfc043a9bb5963870c205659fb46f854240e6c89061d755"
+    },
+    {
+      "file": "release021-48000/max_drive_flat/activity_idle_reentry.wav",
+      "bytes": 1632528,
+      "sha256": "3f7e54a00bb638d11010d05dc9cbd354a04db98403e744432fbdfda2a1e5e698"
+    },
+    {
+      "file": "release021-48000/max_drive_flat/cross_channel_keyed_release.wav",
+      "bytes": 1632528,
+      "sha256": "b5639dabcd771c1cb15bd1857ceebd65dc9eb731deb7a10a17829cb9e8d6d43e"
+    },
+    {
+      "file": "release021-48000/max_drive_flat/digital_silence.wav",
+      "bytes": 1632528,
+      "sha256": "b34cde92570b0c2f706d97fdbf0b8151b0d04f54a308114f653ada1181a93c28"
+    },
+    {
+      "file": "release021-48000/max_drive_flat/new_sparse_program.wav",
+      "bytes": 1632528,
+      "sha256": "a86d53892b01d77ba2c9753e6398bee9c58dce0858fccc94cbf75012325e43b0"
+    },
+    {
+      "file": "release021-48000/max_drive_flat/nyquist_am_and_low_carrier.wav",
+      "bytes": 1632528,
+      "sha256": "dbb64afe19c16cc9ca71782d9ff90e7b5f39d711510abf5968177b4416001409"
+    },
+    {
+      "file": "release021-48000/max_drive_flat/phase_and_level_impulses.wav",
+      "bytes": 1632528,
+      "sha256": "0b4a533a9de34ec9068589f00d0b576a3ee54307e6e0d8f3d8bd97ae9d446a6d"
+    },
+    {
+      "file": "release021-48000/max_drive_flat/polarity_and_stereo_balance.wav",
+      "bytes": 1632528,
+      "sha256": "b56683c6f1f72fc4212b3ca28e2a507849b56a326d6cf76a198ab1e64c844fc6"
+    },
+    {
+      "file": "release021-48000/offgrid_hot/activity_idle_reentry.wav",
+      "bytes": 1632528,
+      "sha256": "f964c6c43f1659125fcf12cfeb9f28851e57a39e8de20962df2af63536c59203"
+    },
+    {
+      "file": "release021-48000/offgrid_hot/cross_channel_keyed_release.wav",
+      "bytes": 1632528,
+      "sha256": "470412d18d363330b6268ee469940a1c803219361a4e8251a22b4091db788bca"
+    },
+    {
+      "file": "release021-48000/offgrid_hot/digital_silence.wav",
+      "bytes": 1632528,
+      "sha256": "b34cde92570b0c2f706d97fdbf0b8151b0d04f54a308114f653ada1181a93c28"
+    },
+    {
+      "file": "release021-48000/offgrid_hot/new_sparse_program.wav",
+      "bytes": 1632528,
+      "sha256": "4d2129af5966e778552ae96238f2e1c169e5dd04740360a607606082248f50bf"
+    },
+    {
+      "file": "release021-48000/offgrid_hot/nyquist_am_and_low_carrier.wav",
+      "bytes": 1632528,
+      "sha256": "c1472cc0e6fd779931ea831e455ca60369d2ae284cc099fee3a080de4e3b8618"
+    },
+    {
+      "file": "release021-48000/offgrid_hot/phase_and_level_impulses.wav",
+      "bytes": 1632528,
+      "sha256": "2b7f0651e0ce0b7a33dcd06336a552893e7a84c8703dadd244d08f5819eaf271"
+    },
+    {
+      "file": "release021-48000/offgrid_hot/polarity_and_stereo_balance.wav",
+      "bytes": 1632528,
+      "sha256": "fff00695c94ffcf37ae0f40d30d169ec0a7e1bc3e2b9f3240719f965ed34ae11"
+    },
+    {
+      "file": "release021-48000/offgrid_low/activity_idle_reentry.wav",
+      "bytes": 1632528,
+      "sha256": "546d1df7c86d4f8c2be21b7204a78d363df871e742e0a3861257fb95ceee1e82"
+    },
+    {
+      "file": "release021-48000/offgrid_low/cross_channel_keyed_release.wav",
+      "bytes": 1632528,
+      "sha256": "a8c85947d08faffc4478da75f0a7e0428a000ff0162b1934bbf61be73ae60a40"
+    },
+    {
+      "file": "release021-48000/offgrid_low/digital_silence.wav",
+      "bytes": 1632528,
+      "sha256": "b34cde92570b0c2f706d97fdbf0b8151b0d04f54a308114f653ada1181a93c28"
+    },
+    {
+      "file": "release021-48000/offgrid_low/new_sparse_program.wav",
+      "bytes": 1632528,
+      "sha256": "a270441393568aea810a82142ee7eee4f814e4e40d6ee19fe9bd3f0f52b661a4"
+    },
+    {
+      "file": "release021-48000/offgrid_low/nyquist_am_and_low_carrier.wav",
+      "bytes": 1632528,
+      "sha256": "1136fecb3710cc7141ee43de49ba6e11340d13fbf5cf9f122289e8c96759fe8d"
+    },
+    {
+      "file": "release021-48000/offgrid_low/phase_and_level_impulses.wav",
+      "bytes": 1632528,
+      "sha256": "d7779b8b454da315b3fe2392345222064bc201d1af43951767a4b96afa6c9b53"
+    },
+    {
+      "file": "release021-48000/offgrid_low/polarity_and_stereo_balance.wav",
+      "bytes": 1632528,
+      "sha256": "a77ed9cbee75f4d71b5f268511b5ccb48d2ab355563cb01439898cb3177e5365"
+    },
+    {
+      "file": "release021-48000/offgrid_mid/activity_idle_reentry.wav",
+      "bytes": 1632528,
+      "sha256": "eaa125ff158a1e72f46160ad9d8e1a1c318aa51c2253d13ab12e028a17718b8f"
+    },
+    {
+      "file": "release021-48000/offgrid_mid/cross_channel_keyed_release.wav",
+      "bytes": 1632528,
+      "sha256": "236106b2c85d73cf085b0502bb05c16b70053175b948118e1ce0b7a819fc0301"
+    },
+    {
+      "file": "release021-48000/offgrid_mid/digital_silence.wav",
+      "bytes": 1632528,
+      "sha256": "b34cde92570b0c2f706d97fdbf0b8151b0d04f54a308114f653ada1181a93c28"
+    },
+    {
+      "file": "release021-48000/offgrid_mid/new_sparse_program.wav",
+      "bytes": 1632528,
+      "sha256": "8e3be125b5151a9590e0ca52efe793586910c83d596e450f6a7a596a9daa4329"
+    },
+    {
+      "file": "release021-48000/offgrid_mid/nyquist_am_and_low_carrier.wav",
+      "bytes": 1632528,
+      "sha256": "a228787c0a33210dd898064159663fd1d15e197afaec82fb638d47ce0e96e660"
+    },
+    {
+      "file": "release021-48000/offgrid_mid/phase_and_level_impulses.wav",
+      "bytes": 1632528,
+      "sha256": "bfbe99e93e2c39c2ed5cee7cd5cb82ceffe9ac7a0e4507936e5c1a7a7e8a95a5"
+    },
+    {
+      "file": "release021-48000/offgrid_mid/polarity_and_stereo_balance.wav",
+      "bytes": 1632528,
+      "sha256": "2fa7725c769aacb2d953f5b1fe0c824bc8f81844e74fa1473341b0028dcb6f9c"
+    }
+  ]
+}
