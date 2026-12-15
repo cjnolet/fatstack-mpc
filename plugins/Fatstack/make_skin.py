@@ -5,6 +5,7 @@ root=Path(__file__).resolve().parent
 assets=root/'assets'; assets.mkdir(exist_ok=True)
 im=Image.open(sys.argv[1]).convert('RGB')
 w,h=im.size
+# Crop only branding and mascot, excluding the mockup's host chrome and controls.
 art=im.crop((int(w*.105),int(h*.10),int(w*.855),int(h*.425)))
 art.thumbnail((1216,300),Image.Resampling.LANCZOS)
 bg=Image.new('RGB',(1280,628),(19,15,24)); d=ImageDraw.Draw(bg)
