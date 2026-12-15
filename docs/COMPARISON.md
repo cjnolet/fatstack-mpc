@@ -53,3 +53,6 @@ Use identical 44.1 kHz stereo sessions, unity faders, no normalization/dither/ot
 python tools/compare.py compare measurements/reference/F50_C50_G0 measurements/candidate/F50_C50_G0 measurements/reports/F50_C50_G0.json
 ```
 This also works if your reference plugin only supports VST2. Reports include RMS, peak, lag, waveform residual and harmonic amplitudes. Cross-correlation alignment can be ambiguous on periodic signals; the tuning script does not correct latency automatically. Detailed aliasing and attack/release measurements remain future work. Check latency, listen to level-matched drums, bass, vocals and synths, and test unseen material before claiming sonic equivalence. All scripts remain runtime-unverified against the licensed reference.
+
+## Native MPC build
+The desktop VST3 does not use MPC skin assets. For the native plugin, see [MPC build guide](BUILD.md) and run `python3 tools/build_mpc.py --sdk ../mpc-plugin-builder-sdk` from the repository root after supplying the final artwork and installing Pillow.
