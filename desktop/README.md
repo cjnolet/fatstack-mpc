@@ -16,3 +16,6 @@ For the complete parameter discovery, smoke test, full sweep, reference-only ren
 
 ## Native MPC build
 The desktop VST3 does not use MPC skin assets. For the native plugin, see [MPC build guide](../docs/BUILD.md) and run `python3 tools/build_mpc.py --sdk ../mpc-plugin-builder-sdk` from the repository root after supplying the final artwork and installing Pillow.
+
+## Control validation
+On MPC verify touch drag, Q-Link and double-tap for Fatness, Color and Gain at minimum/midpoint/maximum; check Mix at 0/50/100, Auto Gain off/on, and Oversampling 1x/2x/4x. Feed silence and independent left/right tones at -60/-30/-12/0 dBFS; verify meter channel identity, peak decay and hold, and output response to gain. Check preset/state restoration and CPU. The SDK Meter widget is less tested; host refresh and actual visual behavior are unverified. Oversampling changes reset filter history and may produce a transient; change while stopped until tested. For reference matching use 4x, Mix 100%, Auto Gain off and Output 0 dB. The Python tuning model represents those defaults only. No hardware test has been performed for these changes.
