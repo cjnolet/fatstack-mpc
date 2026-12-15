@@ -10,7 +10,9 @@ a=p.parse_args()
 sys.path.insert(0,str(a.sdk.resolve()/"tools"))
 import gen_ui as u
 out=Path(__file__).resolve().parent/"skins"; out.mkdir(exist_ok=True)
-im=Image.open(a.mockup).convert("RGB").resize((1568,981),Image.Resampling.LANCZOS)
+im=Image.open(a.mockup).convert("RGB")
+if abs(im.width/im.height-1568/981)>.02: raise ValueError("Expected full final approved mockup including host chrome")
+im=im.resize((1568,981),Image.Resampling.LANCZOS)
 # Reference coordinates, excluding host chrome.
 art=im.crop((0,112,1568,907))
 d=ImageDraw.Draw(art)
@@ -84,7 +86,7 @@ for i,(cx,name) in enumerate([(414,"Fatness"),(783,"Color"),(1152,"Gain")]):
 # Meter widgets use filmstrip with no focus. Host must poll parameter values.
 for x,idx in [(48,6),(78,7),(1432,8),(1463,9)]:
     children.append(entry(f"meter{idx}","Knob",u.knob_filmstrip_data("meter.png",61),xy(x,341,20,340),idx))
-children.append(label("Oversampling",xy(191,811,174,35),text="4x"))
+children.append(label("Oversampling (fixed)",xy(191,811,174,35),text="4x"))
 children.append(entry("Auto Gain","Button",u.button_data("auto_on.png","auto_off.png",1,1),xy(691,788,52,52),5,"Yes"))
 children.append(entry("Mix","Knob",u.knob_filmstrip_data("mix.png",N,"Horizontal"),xy(990,791,337,48),4,"Yes"))
 children.append(label("Mix value",xy(1360,795,114,37),4))
