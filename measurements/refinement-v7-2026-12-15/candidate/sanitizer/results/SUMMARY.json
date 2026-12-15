@@ -1,0 +1,68 @@
+{
+  "status": "PASS",
+  "source_sha256": "ced2fbc53d2e99fdeddacf2992fad0de21e7e36ca637c7840bc34cf210213857",
+  "header_sha256": "045045860b5fbb610c57577b8781e4450ddf5c80eace18657dce2f45b2df6ed4",
+  "all_pinned_originals_and_fixtures_unchanged": true,
+  "reports": {
+    "baseline": {
+      "db_lookup_max_relative_error": 3.57965457276066e-09,
+      "compression_lookup_max_relative_error": 1.273717509242545e-08,
+      "limiter_lookup_max_absolute_error": 3.628647060605061e-08,
+      "stress_frames": 1863400,
+      "sample_checks": 3726800,
+      "inplace_sample_checks": 304920,
+      "inplace_maximum_absolute_error": 0,
+      "output_peak": 1.972420692443848,
+      "sanitizers": "address,undefined",
+      "status": "PASS",
+      "source_sha256": "ced2fbc53d2e99fdeddacf2992fad0de21e7e36ca637c7840bc34cf210213857",
+      "header_sha256": "045045860b5fbb610c57577b8781e4450ddf5c80eace18657dce2f45b2df6ed4",
+      "harness_sha256": "64de4177d7379959c7160e6aec8837ca69936114c1ea585d69426155fa06b9d6",
+      "binary_sha256": "a9dfeb62d71eb7823a7d9edee0ce402e0fdd39efee6f54a4ea19113ae1230051",
+      "optimization": "-O1"
+    },
+    "edge-and-own-wake": {
+      "db_lookup_max_relative_error": 3.57965457276066e-09,
+      "compression_lookup_max_relative_error": 1.273717509242545e-08,
+      "limiter_lookup_max_absolute_error": 3.628647060605061e-08,
+      "stress_frames": 1863400,
+      "sample_checks": 3726800,
+      "inplace_sample_checks": 304920,
+      "inplace_maximum_absolute_error": 0,
+      "output_peak": 1.972420692443848,
+      "sanitizers": "address,undefined",
+      "status": "PASS",
+      "source_sha256": "ced2fbc53d2e99fdeddacf2992fad0de21e7e36ca637c7840bc34cf210213857",
+      "header_sha256": "045045860b5fbb610c57577b8781e4450ddf5c80eace18657dce2f45b2df6ed4",
+      "harness_sha256": "57bb84d9ba390ee65ae2cf26fa517338018c61258efb2ec1ea249c7521220298",
+      "binary_sha256": "e70e05e9466c08c3515e92c12c6e06eb4163a4f4ad3fdd4244af9dad2ebe8e73",
+      "optimization": "-O3",
+      "edge": {
+        "edge_frames": 5050660,
+        "edge_process_calls": 58460,
+        "edge_sample_comparisons": 7575990,
+        "edge_guard_checks": 2829312,
+        "zero_frame_null_buffer_calls": 484,
+        "mono_to_stereo_sample_checks": 1262665,
+        "rate_io_cases": 44,
+        "edge_inplace_maximum_absolute_error": 0,
+        "status": "PASS"
+      },
+      "own_wake_and_fixtures": {
+        "own_wake_cases": 9,
+        "first_wake_sample_checks": 18,
+        "first_wake_max_error": 0,
+        "own_wake_reset_alias_sample_checks": 1920,
+        "idle_contract_checks": 35,
+        "frozen_public_fixture_cases": 32,
+        "fixture_sample_checks": 734476,
+        "fixture_exact_samples": 728064,
+        "fixture_max_raw_error": 1.000000045813705e-18,
+        "fixture_alias_checks": 367238,
+        "fixture_alias_max_error": 0,
+        "status": "PASS"
+      }
+    }
+  },
+  "limitation": "macOS ASan leak detection disabled; address/undefined checks active with recovery disabled."
+}

@@ -1,0 +1,38 @@
+{
+  "command": [
+    "/usr/bin/clang++",
+    "-std=c++17",
+    "-O3",
+    "-DNDEBUG",
+    "-mmacosx-version-min=11.0",
+    "-isystem",
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+    "-arch",
+    "arm64",
+    "-I/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v7-2026-12-15/architecture/build/d-limiter-arm64",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v7-2026-12-15/architecture/build/d-limiter-arm64/harness.cpp",
+    "-o",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v7-2026-12-15/architecture/build/d-limiter-arm64/render"
+  ],
+  "returncode": 0,
+  "replacements": [
+    [
+      "tanhValues[index] + fraction * (tanhValues[index + 1] - tanhValues[index])",
+      "std::fma(fraction, tanhValues[index + 1] - tanhValues[index], tanhValues[index])"
+    ],
+    [
+      "start + span * shaped",
+      "std::fma(span, shaped, start)"
+    ]
+  ],
+  "sources_before_render": {
+    "mpc_resources.h": "335f07fadc43bce2210a18b7c77cc841d89ad072c3efb18f7ee1702cecaecd6c",
+    "Fatstack.cpp": "0bb6d5099e6fa2ff9b34f483ed379c122651f1ebefab1a24f868e2043c8d4dd0",
+    "FastApproxMath.h": "045045860b5fbb610c57577b8781e4450ddf5c80eace18657dce2f45b2df6ed4",
+    "render": "af30fb62c478ac367a35a81b0cb66cbfcf3ec3f4543c737c99813bb6b7625971",
+    "harness.cpp": "ef10b88360539c0b3061e686c2d9265efa1dd17c0a98c53fde04076e93c1d9ef",
+    "mpc_vst2_abi.h": "470da1cf9b615b26d6752876e2097c14106fa1a6f665c0fb11a5035f24a1ac07",
+    "mpc_plugin.h": "ae0ae69550ba358348c43030b6d6f4c4c4c7a5f3b219cf9ffb44b57b6b4750fa",
+    "build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

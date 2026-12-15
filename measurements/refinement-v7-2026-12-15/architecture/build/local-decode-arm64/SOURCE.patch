@@ -1,0 +1,129 @@
+--- c6f206
++++ local-decode
+@@ -48,7 +48,7 @@
+         const uint64_t bits = static_cast<uint64_t>(1023 + exponent) << 52;
+         double scale = 1;
+         std::memcpy(&scale, &bits, sizeof scale);
+-        return scale * (exp2Values[index] + fraction * (exp2Values[index + 1] - exp2Values[index]));
++        return scale * (std::fma(fraction, exp2Values[index + 1] - exp2Values[index], exp2Values[index]));
+     }
+     double compression(double normalizedPower) const {
+         if (normalizedPower <= 1) return 1;
+@@ -60,7 +60,7 @@
+         const auto index = static_cast<size_t>(position);
+         const double fraction = position - double(index);
+         return exponentValues[std::min(exponent, exponentValues.size() - 1)]
+-            * (powerValues[index] + fraction * (powerValues[index + 1] - powerValues[index]));
++            * (std::fma(fraction, powerValues[index + 1] - powerValues[index], powerValues[index]));
+     }
+     double limit(double value, double normalizedKnee = .9) const {
+         // Color narrows the soft knee continuously; at 100% it is a hard clip.
+@@ -74,14 +74,14 @@
+         const double position = argument * (tableSize / 8.0);
+         const auto index = static_cast<size_t>(position);
+         const double fraction = position - double(index);
+-        const double shaped = tanhValues[index] + fraction * (tanhValues[index + 1] - tanhValues[index]);
+-        return std::copysign(start + span * shaped, value);
++        const double shaped = std::fma(fraction, tanhValues[index + 1] - tanhValues[index], tanhValues[index]);
++        return std::copysign(std::fma(span, shaped, start), value);
+     }
+ };
+ struct Coefficients { double b0 = 1, b1 = 0, b2 = 0, a1 = 0, a2 = 0; };
+ Coefficients interpolate(const Coefficients& a, const Coefficients& b, double t) {
+-    return {a.b0 + t * (b.b0 - a.b0), a.b1 + t * (b.b1 - a.b1), a.b2 + t * (b.b2 - a.b2),
+-            a.a1 + t * (b.a1 - a.a1), a.a2 + t * (b.a2 - a.a2)};
++    return {std::fma(t, b.b0 - a.b0, a.b0), std::fma(t, b.b1 - a.b1, a.b1), std::fma(t, b.b2 - a.b2, a.b2),
++            std::fma(t, b.a1 - a.a1, a.a1), std::fma(t, b.a2 - a.a2, a.a2)};
+ }
+ struct Biquad {
+     Coefficients c;
+@@ -101,7 +101,10 @@
+     }
+ 
+     double process(double x) {
+-        const double y = c.b0 * x + c.b1 * x1 + c.b2 * x2 - c.a1 * y1 - c.a2 * y2;
++        double y = std::fma(c.b0, x, c.b1 * x1);
++        y = std::fma(c.b2, x2, y);
++        y = std::fma(-c.a1, y1, y);
++        y = std::fma(-c.a2, y2, y);
+         x2 = x1; x1 = x; y2 = y1; y1 = y;
+         return y;
+     }
+@@ -114,7 +117,7 @@
+ }
+ double colorFrequency(double color) {
+     if (color <= 0) return 40;
+-    return 40.f + 6680.f * fatstackMath::pow(static_cast<float>(color), 3.219f);
++    return std::fma(6680.f, fatstackMath::pow(static_cast<float>(color), 3.219f), 40.f);
+ }
+ Coefficients colorFilter(double rate, double frequency, double gainDb) {
+     // Measured constant-bandwidth peak; formulas follow the RBJ EQ cookbook.
+@@ -122,8 +125,8 @@
+     const double amplitude = std::pow(10.0, gainDb / 40);
+     const double alpha = sine * std::sinh((std::log(2.0) / 2) * 1.893 * w / sine);
+     const double scale = 1 / (1 + alpha / amplitude);
+-    return {(1 + alpha * amplitude) * scale, -2 * cosine * scale,
+-            (1 - alpha * amplitude) * scale, -2 * cosine * scale, (1 - alpha / amplitude) * scale};
++    return {std::fma(alpha, amplitude, 1.0) * scale, -2 * cosine * scale,
++            std::fma(-alpha, amplitude, 1.0) * scale, -2 * cosine * scale, (1 - alpha / amplitude) * scale};
+ }
+ double db(double value) { return std::pow(10.0, value / 20); }
+ float smoothFloat(float state, float target, float decay) {
+@@ -205,13 +208,13 @@
+         const double fraction = std::clamp((sampleRate - rates[lower]) / (rates[lower + 1] - rates[lower]), 0.0, 1.0);
+         double parameters[5] = {};
+         for (int i = 0; i < 5; ++i)
+-            parameters[i] = anchors[lower][i] + fraction * (anchors[lower + 1][i] - anchors[lower][i]);
++            parameters[i] = std::fma(fraction, anchors[lower + 1][i] - anchors[lower][i], anchors[lower][i]);
+         highpassTarget[0] = highpass(sampleRate, parameters[0], parameters[1]);
+         highpassTarget[1] = highpass(sampleRate, parameters[2], parameters[3]);
+         linearGain = db(parameters[4]);
+         if(std::abs(sampleRate-44100.)<.5 || std::abs(sampleRate-48000.)<.5 || std::abs(sampleRate-96000.)<.5)
+             linearGain=double(fatstackMath::decibels(1.f))*limiterUnityGain;
+-        highpassInitial = highpass(sampleRate, sampleRate * .5 - 100.23505172518392, .67159662959165878);
++        highpassInitial = highpass(sampleRate, std::fma(sampleRate, .5, -100.23505172518392), .67159662959165878);
+         highpassStartup = std::abs(sampleRate - 44100.0) < .5;
+         reset();
+     }
+@@ -271,8 +274,8 @@
+         const double color=std::clamp(value(2)*.01,0.0,1.0);
+         const double targetFrequency=colorFrequency(color), targetColorGain=8*color;
+         const double targetInputGain=value(3), targetOutput=db(value(0));
+-        const float targetMakeupDb=1.f+39.f*static_cast<float>(fatness);
+-        const float targetKnee=.9f+.1f*static_cast<float>(color);
++        const float targetMakeupDb=std::fma(39.f,static_cast<float>(fatness),1.f);
++        const float targetKnee=std::fma(.1f,static_cast<float>(color),.9f);
+         const float targetThreshold=static_cast<float>(db(-34*fatness));
+         struct Controls {
+             double inGain, fatGain, rawMakeup, outGain;
+@@ -295,7 +298,7 @@
+                 colorGainState=smoothFloat(colorGainState,static_cast<float>(targetColorGain),controlDecay);
+                 inputGainState=smoothFloat(inputGainState,static_cast<float>(targetInputGain),controlDecay);
+                 thresholdState=smoothFloat(thresholdState,targetThreshold,controlDecay);
+-                outputGain+=smooth*(targetOutput-outputGain);
++                outputGain=std::fma(smooth,targetOutput-outputGain,outputGain);
+                 if((frameCount&31u)==0) {
+                     colorStart=colorEnd;
+                     colorEnd=colorFilter(sampleRate,colorFrequencyState,colorGainState);
+@@ -366,7 +369,7 @@
+                 // expose the separately measured makeup/limiter normalization.
+                 const double linear=hpAwake?linearGain:double(fatstackMath::decibels(1.f))*limiterUnityGain;
+                 const double level=std::max(std::abs(a[0][n]),std::abs(a[1][n]))*linear;
+-                envelope+=(level>envelope?attack:release)*(level-envelope);
++                envelope=std::fma(level>envelope?attack:release,level-envelope,envelope);
+                 const double ratio=envelope/(p[n].threshold*detectorNormalization);
+                 const double reduction=activated && ratio>1
+                     ?fatstackMath::pow(static_cast<float>(std::min(ratio,double(std::numeric_limits<float>::max()))),-.9f):1;
+@@ -387,7 +390,11 @@
+ private:
+     double value(int index) const {
+         const float normalized = getNormalised(index);
+-        const double result = param(index).toPlain(normalized);
++        const auto& p = param(index);
++        // Name the ARM linear Float decoding operation explicitly on every CPU.
++        const double result = p.kind == mpc::Param::Kind::Float && !p.logarithmic && p.skew == 1.f
++            ? std::fma(p.max - p.min, std::clamp(normalized, 0.f, 1.f), p.min)
++            : p.toPlain(normalized);
+         if (!std::isfinite(result)) return double(param(index).def);
+         // Decode the exact nominal 0 dB anchor without a float FMA residue.
+         // Adjacent automation values keep their ordinary continuous mapping.

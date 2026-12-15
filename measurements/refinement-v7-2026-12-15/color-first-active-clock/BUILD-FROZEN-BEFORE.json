@@ -1,0 +1,54 @@
+{
+  "before_any_new_native_audio": true,
+  "source_lock_sha256": "51fb247e33dcb44486719bda2722ee86318d5b4edc22348a9e363ef0fe0c88f6",
+  "builds": {
+    "H0": {
+      "command": [
+        "clang++",
+        "-std=c++17",
+        "-O3",
+        "-fvisibility=hidden",
+        "-shared",
+        "-dynamiclib",
+        "-isystem",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+        "-I/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v7-2026-12-15/color-first-active-clock/sdk",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v7-2026-12-15/color-first-active-clock/native-build/H0/bridge.cpp",
+        "-o",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v7-2026-12-15/color-first-active-clock/native-build/H0/render.dylib"
+      ],
+      "returncode": 0,
+      "files": {
+        "native-build/H0/FastApproxMath.h": "045045860b5fbb610c57577b8781e4450ddf5c80eace18657dce2f45b2df6ed4",
+        "native-build/H0/render.dylib": "0daa3e13959a651ed7e645489e2aa25bd48a402c193e8f4141c4d0ef601d09e2",
+        "native-build/H0/compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "native-build/H0/bridge.cpp": "86214018523e9ad651fe5c338f4869562f7fc71e1da0f76af1361775288f79f0",
+        "native-build/H0/model.cpp": "ced2fbc53d2e99fdeddacf2992fad0de21e7e36ca637c7840bc34cf210213857"
+      }
+    },
+    "H1": {
+      "command": [
+        "clang++",
+        "-std=c++17",
+        "-O3",
+        "-fvisibility=hidden",
+        "-shared",
+        "-dynamiclib",
+        "-isystem",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+        "-I/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v7-2026-12-15/color-first-active-clock/sdk",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v7-2026-12-15/color-first-active-clock/native-build/H1/bridge.cpp",
+        "-o",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v7-2026-12-15/color-first-active-clock/native-build/H1/render.dylib"
+      ],
+      "returncode": 0,
+      "files": {
+        "native-build/H1/FastApproxMath.h": "045045860b5fbb610c57577b8781e4450ddf5c80eace18657dce2f45b2df6ed4",
+        "native-build/H1/render.dylib": "1bedd73dd91954bda8ce760f2cdf548c6deebb1f4461ea65fdce32e3b5a85128",
+        "native-build/H1/compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "native-build/H1/bridge.cpp": "86214018523e9ad651fe5c338f4869562f7fc71e1da0f76af1361775288f79f0",
+        "native-build/H1/model.cpp": "51add3028658f2fb78304771930fc876e01c73eda6942fe54744cfb0766c5d80"
+      }
+    }
+  }
+}

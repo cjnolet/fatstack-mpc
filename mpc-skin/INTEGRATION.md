@@ -1,5 +1,9 @@
 # FATSTACK cross-chat integration
 
+## Local 0.2.14 common-core integration
+
+The approved immutable UI13 wrapper from `0469c9d` changes only version213→214. Frozen canonical raw207 source `ced2fbc53d2e99fdeddacf2992fad0de21e7e36ca637c7840bc34cf210213857` generates core `3185f2963684f0766f33304c10800187b3cf838667b2c3bc3b79cce0e3baffe5`; every UI13 asset/test and all15IDs/defaults/Output+12/meter+6/27pxguide behavior remain unchanged. Full six-core, seventeen-host, nineteen-simulator, ARM/native build and CRC/legal/package evidence is in `integration-v0214/`. No original Git, other-chat, catalog or device writes are part of this staging-only integration. Previous reconciliation/deployment records below remain historical.
+
 ## 0.2.13 release reconciliation
 
 The MIT branch ed7335a merges completed raw/core reconciliation e7dd745 (including 750dd1c), retaining canonical raw 0.2.6 and its generated core/helper/notices. The wrapper extends meter display to −60…+6 dBFS and Output to −24…+12 dB, tracks the actual overload height with a 750 ms hold, and clears stopped monitor values. All 15 IDs/order, defaults, idle recovery, latency and Output-preserving presets remain intact. Saved chunks retain their plain Output dB across the range expansion.

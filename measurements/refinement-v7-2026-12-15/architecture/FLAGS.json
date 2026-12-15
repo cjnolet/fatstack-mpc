@@ -1,0 +1,27 @@
+{
+  "compiler": "/usr/bin/clang++",
+  "common": [
+    "-std=c++17",
+    "-O3",
+    "-DNDEBUG",
+    "-mmacosx-version-min=11.0",
+    "-isystem",
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1"
+  ],
+  "architectures": [
+    "arm64",
+    "x86_64"
+  ],
+  "default_fp_contract": "compiler default; production release has no explicit FP-contract override",
+  "variants": {
+    "baseline": [],
+    "sdk-fma": [],
+    "contract-off": [
+      "-ffp-contract=off"
+    ],
+    "fma-isa": [
+      "-mfma"
+    ]
+  },
+  "sdk_fma_change": "Only linear Float toPlain final expression becomes std::fma(max-min,norm,min), in a private header copy. No SDK/product edits."
+}

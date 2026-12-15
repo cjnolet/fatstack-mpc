@@ -29,6 +29,8 @@ export CPLUS_INCLUDE_PATH=/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/us
 
 The final signing step follows JUCE's metadata generation so that `moduleinfo.json` is included in the signature. This is a local ad-hoc signature.
 
+Version 0.2.7 gives the JUCE linear ranges an explicit fused normalized-to-plain conversion and preserves the existing inverse/SDK round trip and factory values. The core also names its fused operations explicitly. This preserves ARM output and removes the measured Intel contraction differences without requiring an FMA-only CPU target or changing state format. A remaining known legacy sample differs by 3.725e-9 FS because of platform double math; the new 93-condition suite matches bitwise. See the [validation report](../measurements/refinement-v7-2026-12-15/README.md) and [static-control contract](../docs/STATIC-CONTROLS.md).
+
 To install, copy `FATSTACK.vst3` into `~/Library/Audio/Plug-Ins/VST3/`, then rescan plugins in your DAW. The build does not install automatically.
 
 ## Offline comparison host

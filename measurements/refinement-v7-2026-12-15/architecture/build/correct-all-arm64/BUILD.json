@@ -1,0 +1,107 @@
+{
+  "command": [
+    "/usr/bin/clang++",
+    "-std=c++17",
+    "-O3",
+    "-DNDEBUG",
+    "-mmacosx-version-min=11.0",
+    "-isystem",
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+    "-arch",
+    "arm64",
+    "-I/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v7-2026-12-15/architecture/build/correct-all-arm64",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v7-2026-12-15/architecture/build/correct-all-arm64/harness.cpp",
+    "-o",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v7-2026-12-15/architecture/build/correct-all-arm64/render"
+  ],
+  "returncode": 0,
+  "replacements": [
+    [
+      "return 40.f + 6680.f * fatstackMath::pow(static_cast<float>(color), 3.219f);",
+      "return std::fma(6680.f, fatstackMath::pow(static_cast<float>(color), 3.219f), 40.f);"
+    ],
+    [
+      "const float targetMakeupDb=1.f+39.f*static_cast<float>(fatness);",
+      "const float targetMakeupDb=std::fma(39.f,static_cast<float>(fatness),1.f);"
+    ],
+    [
+      "const float targetKnee=.9f+.1f*static_cast<float>(color);",
+      "const float targetKnee=std::fma(.1f,static_cast<float>(color),.9f);"
+    ],
+    [
+      "a.b0 + t * (b.b0 - a.b0)",
+      "std::fma(t, b.b0 - a.b0, a.b0)"
+    ],
+    [
+      "a.b1 + t * (b.b1 - a.b1)",
+      "std::fma(t, b.b1 - a.b1, a.b1)"
+    ],
+    [
+      "a.b2 + t * (b.b2 - a.b2)",
+      "std::fma(t, b.b2 - a.b2, a.b2)"
+    ],
+    [
+      "a.a1 + t * (b.a1 - a.a1)",
+      "std::fma(t, b.a1 - a.a1, a.a1)"
+    ],
+    [
+      "a.a2 + t * (b.a2 - a.a2)",
+      "std::fma(t, b.a2 - a.a2, a.a2)"
+    ],
+    [
+      "const double y = c.b0 * x + c.b1 * x1 + c.b2 * x2 - c.a1 * y1 - c.a2 * y2;",
+      "double y = std::fma(c.b0, x, c.b1 * x1);\n        y = std::fma(c.b2, x2, y);\n        y = std::fma(-c.a1, y1, y);\n        y = std::fma(-c.a2, y2, y);"
+    ],
+    [
+      "(1 + alpha * amplitude) * scale",
+      "std::fma(alpha, amplitude, 1.0) * scale"
+    ],
+    [
+      "(1 - alpha * amplitude) * scale",
+      "std::fma(-alpha, amplitude, 1.0) * scale"
+    ],
+    [
+      "anchors[lower][i] + fraction * (anchors[lower + 1][i] - anchors[lower][i])",
+      "std::fma(fraction, anchors[lower + 1][i] - anchors[lower][i], anchors[lower][i])"
+    ],
+    [
+      "sampleRate * .5 - 100.23505172518392",
+      "std::fma(sampleRate, .5, -100.23505172518392)"
+    ],
+    [
+      "outputGain+=smooth*(targetOutput-outputGain);",
+      "outputGain=std::fma(smooth,targetOutput-outputGain,outputGain);"
+    ],
+    [
+      "envelope+=(level>envelope?attack:release)*(level-envelope);",
+      "envelope=std::fma(level>envelope?attack:release,level-envelope,envelope);"
+    ],
+    [
+      "tanhValues[index] + fraction * (tanhValues[index + 1] - tanhValues[index])",
+      "std::fma(fraction, tanhValues[index + 1] - tanhValues[index], tanhValues[index])"
+    ],
+    [
+      "start + span * shaped",
+      "std::fma(span, shaped, start)"
+    ],
+    [
+      "exp2Values[index] + fraction * (exp2Values[index + 1] - exp2Values[index])",
+      "std::fma(fraction, exp2Values[index + 1] - exp2Values[index], exp2Values[index])"
+    ],
+    [
+      "powerValues[index] + fraction * (powerValues[index + 1] - powerValues[index])",
+      "std::fma(fraction, powerValues[index + 1] - powerValues[index], powerValues[index])"
+    ]
+  ],
+  "sources_before_render": {
+    "mpc_resources.h": "335f07fadc43bce2210a18b7c77cc841d89ad072c3efb18f7ee1702cecaecd6c",
+    "SOURCE.patch": "3c99ee78d14da6e3eb59d179aeefe919e79c322f6447a340479326a5e9242a32",
+    "Fatstack.cpp": "58b1ada4f9810e84a48daafaee8f30d79a5c0948a387dd3646d8c14e7881e6e4",
+    "FastApproxMath.h": "045045860b5fbb610c57577b8781e4450ddf5c80eace18657dce2f45b2df6ed4",
+    "render": "f3169bf9ed1254216e2a55c408fb688b5f1a4339375bd12e1dfa0ae852c57e76",
+    "harness.cpp": "ef10b88360539c0b3061e686c2d9265efa1dd17c0a98c53fde04076e93c1d9ef",
+    "mpc_vst2_abi.h": "470da1cf9b615b26d6752876e2097c14106fa1a6f665c0fb11a5035f24a1ac07",
+    "mpc_plugin.h": "ae0ae69550ba358348c43030b6d6f4c4c4c7a5f3b219cf9ffb44b57b6b4750fa",
+    "build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

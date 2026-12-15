@@ -1,0 +1,32 @@
+{
+  "status": "PASS",
+  "reviewer": "exact_startup",
+  "review": "Read-only independent source/plan/window arithmetic and raw maximum/RMS recomputation. No reference-plugin load or new audio.",
+  "findings": [
+    "All 16 cases per product have identical 0.5-second setter positions through final4-second event; product mappings correspond to F0/G0/Color normalized controls.",
+    "2/10/20-second waits use windows at6/14/24 seconds, all same phase of exact4800-frame input period; each24000-frame window spans5periods and every named tone has an integer FFT bin.",
+    "Window end equals file end at24.25 seconds in final case; no clipping/truncation or mismatched start offsets found.",
+    "All192 product/history/input/wait maximum,RMS and byte-equality results independently reproduce reports.",
+    "Reference finite20-second differences are observable in public audio; this does not establish infinite-time behavior, implementation intent or audibility. FATSTACK difference is at float-word scale."
+  ],
+  "results": {
+    "reference": {
+      "independently_recomputed_history_windows": 96,
+      "maximum_20s_full_difference": {
+        "color": 0.04,
+        "history": "fromhigh",
+        "max_abs": 0.0008847936987876892,
+        "rmse": 0.00041276590367765955
+      }
+    },
+    "fatstack": {
+      "independently_recomputed_history_windows": 96,
+      "maximum_20s_full_difference": {
+        "color": 0.11,
+        "history": "fromhigh",
+        "max_abs": 9.313225746154785e-10,
+        "rmse": 4.251405522498049e-12
+      }
+    }
+  }
+}

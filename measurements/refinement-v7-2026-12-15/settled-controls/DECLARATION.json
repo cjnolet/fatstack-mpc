@@ -1,0 +1,128 @@
+{
+  "scope": "Static settled-control history convergence under continuous periodic audio. No implication of audible/static target dependence is assumed. No candidate/source/LUT/target/BW fitting or device change.",
+  "rate": 96000,
+  "block": 128,
+  "warmup_cycles": 0,
+  "seed": 2026121581,
+  "period_frames": 4800,
+  "frames": 2328000,
+  "seconds": 24.25,
+  "frequencies_hz": [
+    20,
+    40,
+    80,
+    160,
+    320,
+    640,
+    1280,
+    2560,
+    5120,
+    6720,
+    10240,
+    15360,
+    20000
+  ],
+  "phases_radians": [
+    [
+      -2.948195594182355,
+      0.33789446923075817,
+      1.4724618942319694,
+      -1.7719766084778843,
+      0.08027860013663791,
+      -0.03432150881697467,
+      1.3016119836436624,
+      -0.9851021620559426,
+      2.915101884070912,
+      -0.48300025390745055,
+      -2.201335164543793,
+      3.022765581080222,
+      1.2329445750457921
+    ],
+    [
+      1.8528257171503006,
+      -2.6810116797491848,
+      -0.3017095100211647,
+      -2.367283706726513,
+      2.685724988829147,
+      -0.9041850231851699,
+      -2.8571126548329158,
+      -0.12937871937814838,
+      -2.6853789443189067,
+      3.0044195330893673,
+      -2.9965024552225046,
+      0.9143760638160577,
+      -2.132329746485063
+    ]
+  ],
+  "input_peak_fs": 0.04,
+  "input_control": "Exact float32 half amplitude; same periodic words and phase. Independent new plugin instance for every case/input.",
+  "fixed_parameters": {
+    "Fatness": 0.0,
+    "Gain_normalized": 0.5
+  },
+  "final_colors": [
+    0.0,
+    0.04,
+    0.11,
+    1.0
+  ],
+  "histories": [
+    "cold final requested before first audio; held throughout",
+    "up from0",
+    "down from1",
+    "four alternating0/1 events pairs ending in same final request at4s; initial final value"
+  ],
+  "events": "All cases receive explicit Color setter at every .5s from.5 through4s, including unchanged values, with identical event/host splits. See exact product-specific plans.",
+  "final_event_frame": 384000,
+  "windows": [
+    {
+      "wait_seconds": 2,
+      "start": 576000,
+      "end": 600000,
+      "length_frames": 24000,
+      "input_phase": 0
+    },
+    {
+      "wait_seconds": 10,
+      "start": 1344000,
+      "end": 1368000,
+      "length_frames": 24000,
+      "input_phase": 0
+    },
+    {
+      "wait_seconds": 20,
+      "start": 2304000,
+      "end": 2328000,
+      "length_frames": 24000,
+      "input_phase": 0
+    }
+  ],
+  "primary": "Complete unaligned/unscaled raw stereo final windows at2/10/20s after final request; compare every history to cold at same time and compare each history across waits. Full recordings retained separately. No gain fit, delay, latency correction, or startup exclusion to claim whole-plugin equality.",
+  "diagnostics": "Per-tone amplitude and complex response differences are descriptive only. Report exact byte equality, maximum/RMS absolute difference and relative RMS, including both amplitude controls. No numeric tolerance establishes audibility or perceptual identity.",
+  "gates": [
+    "Verify every manifest parameters, events, sample rate, buffer size and zero warmup. Verify all final requested Color float bits match.",
+    "After initial .25s, every64-frame input/output stereo chunk peak remains above established activity boundary9.999959729611874e-6, for full and half input; retain minimum per channel and stereo. These are inferred activity conditions, not direct hidden-state observation.",
+    "Every output sample after initial .25s has absolute value below.2FS. F0 and low peaks avoid expected compression/limiting; complete raw full/half exactpower2 residuals test linearity rather than assuming it.",
+    "Report full-versus2*half complete postinitial and per-window raw differences. If exact scaling fails, preserve failures and do not assume a purely linear isolated interpretation. No retuned waveform or scope expansion under this lock."
+  ],
+  "finite_scope": "Only96kHz, these4final controls and4defined histories, this periodic signal and20s settling. Persistent numerical differences over these windows do not prove infinite-time target dependence or audibility; equality does not prove all possible settings/music/sample rates.",
+  "recordings_per_product": 32,
+  "products": [
+    "SausageFattener1.4.1 publicVST3",
+    "FATSTACK0.2.6 actualARMVST3"
+  ],
+  "endpoint_duplicates": "Final0 fromlow equals static; final1 fromhigh equals static. Intentional negativecontrols, not distinct transition cases.",
+  "parameter_mapping": {
+    "reference": {
+      "Fatness_ID0": 0.0,
+      "Color_ID1": "normalized0..1",
+      "Gain_ID2": 0.5
+    },
+    "fatstack": {
+      "Fatness": "0normalized=0percent",
+      "Color": "normalizedc maps viaSDKfloat to0..100percent; normalizedrequestedbits pinned",
+      "Gain": ".5normalized=exact0dB",
+      "Output": ".8floatnormalized is nominal0dB. GenericJUCErange manifest text reports+3.5762786865234375e-7dB; own c6f value(index0) explicitly anchors this normalized representation of plain0 to exact0dB, so DSP output gain is unity. No output fitting."
+    }
+  }
+}

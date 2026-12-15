@@ -1,0 +1,11 @@
+--- 207 H0
++++ private first-active Color clock H1
+@@ -290,7 +290,7 @@
+                 a[ch][n]=std::isfinite(x)?x:0;
+             }
+             const bool newActivation=!activated && IdleGate::hot(a[0],a[1],count);
+-            if(newActivation) { activated=true;startupPhase=highpassStartup?0:33; }
++            if(newActivation) { activated=true;startupPhase=highpassStartup?0:33; frameCount=0; }
+             for(int n=0;n<count;++n) {
+                 makeupDbState=smoothFloat(makeupDbState,targetMakeupDb,controlDecay);
+                 kneeState=smoothFloat(kneeState,targetKnee,controlDecay);

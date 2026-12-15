@@ -1,0 +1,56 @@
+{
+  "status": "ENGINEERING_CANDIDATE_ONLY",
+  "version_in_snapshot": 206,
+  "parent_may_bump_version_separately": true,
+  "source_sha256": "ae54820ce984419292a53b43d5b89a2530bd998f7f102c3bcd8791f0983f831a",
+  "desktop_source_sha256": "9dfd6ca5538d1c3bfdd1eb94b2cdb39c750ffb99ab66ad951955ffafdc12fcc7",
+  "desktop_patch_sha256": "72dfbedb0c011c95ca4d5db94aca867e0a697bf6722a960275df3366fba32502",
+  "helper_sha256": "045045860b5fbb610c57577b8781e4450ddf5c80eace18657dce2f45b2df6ed4",
+  "changes": "Explicit own operation order plus source-local linear control decoding. Desktop custom JUCE from0to1 FMA/inverse division and factory-value FMA preserve old ARM mapping; no direct-normalized bridge rewrite.",
+  "not_changed": [
+    "shared SDK",
+    "control targets",
+    "measured coefficients",
+    "first-Color-wake snap",
+    "state serialization/parameter IDs/ranges",
+    "UI/assets/device"
+  ],
+  "existing_ARM_audio_preserved": {
+    "fresh_recordings": 243,
+    "fresh_raw_samples": 46689048,
+    "legacy_recordings": 616,
+    "legacy_raw_samples": 226967716,
+    "maximum_error": 0
+  },
+  "existing_x64_audio_vs_ARM": {
+    "fresh_exact": 243,
+    "fresh_total": 243,
+    "legacy_exact": 615,
+    "legacy_total": 616,
+    "remaining_difference": "Exactly one float word, 3.725290298461914e-9FS; own Color coefficient std::cos/sin/pow low-double-bit divergence traced with identical arguments. No correction fitted."
+  },
+  "random_mapping": {
+    "normalized_words_per_parameter": 65565,
+    "parameter_cases": 262260,
+    "custom_JUCE_mapping_vs_old_ARM_changed_words": 0,
+    "custom_JUCE_mapping_crossarch_different_words": 0
+  },
+  "requires_before_promotion": [
+    "Build actual desktop universal bundle from this source and custom range patch",
+    "Fresh random/off-grid actual-plugin tests and static settled-control validation",
+    "Root-owned normal release/build/package/check-in procedures"
+  ],
+  "SDK_test_declaration": {
+    "source": "../snapshot/mpc_plugin.h",
+    "sha256": "d77aaf02e97d1e25ca852e4577c22f1a3edbae06d7c597fcb3c69ea296e27492",
+    "source_local_native_bridge_test_uses": "Unmodified SDK toPlain->set roundtrip. Actual desktop proposal makes prior JUCE mapping explicit rather than bypassing it."
+  },
+  "factory_mapping": {
+    "programs": 7,
+    "parameters": 4,
+    "new_plain_vs_old_ARM_changed_words": 0,
+    "new_plain_crossarch_different_words": 0,
+    "old_plain_crossarch_different_words": 6,
+    "evidence": "../FACTORY-RESULTS.json"
+  }
+}

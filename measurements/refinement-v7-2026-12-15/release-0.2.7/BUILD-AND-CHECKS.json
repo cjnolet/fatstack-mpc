@@ -1,0 +1,91 @@
+{
+  "configuration_and_mpc_build": [
+    {
+      "status": "fulfilled",
+      "value": {
+        "chunk_id": "f25325",
+        "wall_time_seconds": 15.673350833,
+        "exit_code": 0,
+        "original_token_count": 226,
+        "output": "CMakeconfigureexit 0\n-- The C compiler identification is AppleClang 21.0.0.21000334\n-- The CXX compiler identification is AppleClang 21.0.0.21000334\n-- Detecting C compiler ABI info\n-- Detecting C compiler ABI info - done\n-- Check for working C compiler: /usr/bin/cc - skipped\n-- Detecting C compile features\n-- Detecting C compile features - done\n-- Detecting CXX compiler ABI info\n-- Detecting CXX compiler ABI info - done\n-- Check for working CXX compiler: /usr/bin/c++ - skipped\n-- Detecting CXX compile features\n-- Detecting CXX compile features - done\n-- Configuring juceaide\n-- Building juceaide\n-- Exporting juceaide\n-- Testing juceaide\n-- Finished setting up juceaide\n-- Configuring done (15.4s)\n-- Generating done (0.0s)\n-- Build files have been written to: /Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v7-2026-12-15/candidate/project/build-mac\n\n"
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "chunk_id": "52ab97",
+        "wall_time_seconds": 9.299362834,
+        "exit_code": 0,
+        "original_token_count": 580,
+        "output": "SDKallbuildexit 0\n)\nOK     numOutputs matches the binary (2)\nOK     knob 1 (knobs[0]) -> [1] \"Fatness\", label \"Fatness\", value \"0\"\nOK     knob 2 (knobs[1]) -> [2] \"Color\", label \"Color\", value \"0\"\nOK     knob 3 (knobs[2]) -> [3] \"Gain\", label \"Gain\", value \"0.0\"\nOK     SHIFT knob 1 (shiftKnobs[0]) -> [0] \"Output\", label \"Output\", value \"0.0\"\nOK     TUI.json: Q-Link group rectangles enclose their controls evenly\nOK     TUI.json: all parameter handles are within 0..3\nOK     TUI.json: image fader_h_uni.png present\nOK     TUI.json: image fatstack-background.png present\nOK     TUI.json: image knob_bi.png present\nOK     TUI.json: image knob_uni.png present\nOK     TUI.json: 1 tab\nOK     Q-Links.json: 1 tab map, all values in range\nOK     version.xml uiversion 0.1.0.0\nOK     Content/: 2 files, 0.0 MB (loaded by the plugin at run time, see framework/mpc_resources.h)\n0 errors, 0 warnings\n\n========================================================================\nBuild finished: Corey Nolet - VST - FATSTACK\n  Output folder: /Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v7-2026-12-15/candidate/project/plugins/Fatstack/build/Corey Nolet - VST - FATSTACK\n    plugin.json                              730 B\n    version.xml                              152 B\n    Content/LICENSE.txt                      1 KB\n    Content/THIRD_PARTY_NOTICES.txt          2 KB\n    Plugin Skins/Q-Links.json                1 KB\n    Plugin Skins/TUI.json                    45 KB\n    Plugin Skins/fader_h_uni.png             99 KB\n    Plugin Skins/fatstack-background.png     618 KB\n    Plugin Skins/knob_bi.png                 81 KB\n    Plugin Skins/knob_uni.png                79 KB\n    VST/fatstack-arm32.so                    208 KB\n    VST/fatstack-arm64.so                    256 KB\n  Native test build: /Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v7-2026-12-15/candidate/project/plugins/Fatstack/build/native/fatstack.dylib\n\nNext:\n  * Make a zip for sharing:   python tools/package.py \"/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v7-2026-12-15/candidate/project/plugins/Fatstack\"\n  * Or copy the output folder into a folder named \"VST2 Plugins\" on your MPC's drive (see INSTALL.txt in the zip).\n\n"
+      }
+    }
+  ],
+  "mac_build": {
+    "chunk_id": "fcf8e8",
+    "wall_time_seconds": 55.741824583,
+    "exit_code": 0,
+    "original_token_count": 0,
+    "output": ""
+  },
+  "codesign": [
+    {
+      "cmd": "codesign --force --deep --sign - build-mac/FATSTACK_artefacts/Release/VST3/FATSTACK.vst3",
+      "chunk_id": "419014",
+      "wall_time_seconds": 0.000012791,
+      "exit_code": 0,
+      "original_token_count": 22,
+      "output": "build-mac/FATSTACK_artefacts/Release/VST3/FATSTACK.vst3: replacing existing signature\n"
+    },
+    {
+      "cmd": "codesign --verify --deep --strict build-mac/FATSTACK_artefacts/Release/VST3/FATSTACK.vst3",
+      "chunk_id": "9d16a3",
+      "wall_time_seconds": 0.000012625,
+      "exit_code": 0,
+      "original_token_count": 0,
+      "output": ""
+    }
+  ],
+  "functional_checks": [
+    {
+      "status": "fulfilled",
+      "value": {
+        "chunk_id": "0dbf50",
+        "wall_time_seconds": 0.001242792,
+        "exit_code": 0,
+        "original_token_count": 45,
+        "output": "PASS VST3 scan, load, four controls, seven presets\nPASS all presets: mono/stereo, 44.1/48/96 kHz, 32/128/512 frames\nPASS state round trip and invalid state handling\nPASS unload\n"
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "chunk_id": "97d0f5",
+        "wall_time_seconds": 0.085854417,
+        "exit_code": 0,
+        "original_token_count": 45,
+        "output": "PASS VST3 scan, load, four controls, seven presets\nPASS all presets: mono/stereo, 44.1/48/96 kHz, 32/128/512 frames\nPASS state round trip and invalid state handling\nPASS unload\n"
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "chunk_id": "3cdcb9",
+        "wall_time_seconds": 0.000011791,
+        "exit_code": 0,
+        "original_token_count": 655,
+        "output": "host_sim: testing ../fatstack-mpc/measurements/refinement-v7-2026-12-15/candidate/project/plugins/Fatstack/build/native/fatstack.dylib\n          3.00 s at 44100 Hz, process block 128 frames, notes 60, transport stopped\n\n== Load (MPC sequence) ==\nPASS  load: library opened and VSTPluginMain found\nPASS  AEffect: magic 'VstP', resvd2 == 0, object != NULL\nINFO  uid 'CnFs' (1131300467)  version 207  flags 0x30  effect  2 in / 2 out  4 params  7 programs  chunks\nPASS  MPC load sequence: \"FATSTACK\" by \"Corey Nolet\", effect, 7 program(s), first program \"Init\"\n\n== Prepare ==\nPASS  prepare: speaker arrangement, sample rate 44100, block size 128, resume, parameter-0 toggle quirk, start\n\n== Render ==\nINFO  main pass: 1034 blocks, peak -3.08 dBFS, rms -13.94 dBFS\nPASS  effect produced output from the test signal\nPASS  main pass: no NaN/Inf in the output\n\n== Check 1: block sizes 32 and 512 (re-prepare like the MPC) ==\nPASS  block size 32 (told 128): 690 blocks ok, peak -3.08 dBFS\nPASS  block size 512 (told 512): 44 blocks ok, peak -3.08 dBFS\n\n== Check 2: random parameter sweep (200 setParameter calls between blocks) ==\nINFO  parameter sweep: 5690 samples above 0 dBFS (peak 4.00 dBFS) - expected with random parameter values\nPASS  parameter sweep: 200 random setParameter calls round-trip through getParameter\nPASS  parameter sweep: audio stayed finite while parameters changed\n\n== Check 3: state round-trip (effGetChunk -> randomise -> effSetChunk) ==\nINFO  state chunk is 74 bytes\nPASS  state round-trip: all 4 parameters restored from the chunk\nPASS  state round-trip: re-saved chunk is byte-identical\nPASS  effSetChunk tolerated invalid data without crashing (returned 0)\n\n== Check: in-place processing (input and output share memory) ==\nINFO  in-place output level differs from out-of-place by 2.3 dB (fine if your plugin has randomness or carries state)\n\n== Check 4: all-notes-off and 0.5 s of silence ==\nPASS  effect passes silence (peak -200.0 dBFS in the last 100 ms)\n\n== Check 5: output sanity (all passes) ==\nPASS  no NaN/Inf anywhere in the main pass\nPASS  no clipping in the main pass (peak -3.08 dBFS)\nPASS  no denormals in the main pass\n\n== Check 6: timing ==\nINFO  block of 128 frames = 2.90 ms; processReplacing took on average 0.32% of that, worst block 0.71% (desktop CPU, for orientation only)\nPASS  timing: average 0.32% CPU per block\n\n== Host callbacks seen ==\nINFO  audioMasterGetTime 2168, Automate 0, UpdateDisplay 0, IOChanged 0, ProcessEvents 0 calls (0 MIDI events out)\n\n== Teardown ==\nPASS  effStopProcess, effMainsChanged(0), effClose\n\nResult: PASS  (19 passed, 0 warnings, 0 failures)\n"
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "chunk_id": "9443f2",
+        "wall_time_seconds": 0.016456541,
+        "exit_code": 0,
+        "original_token_count": 93,
+        "output": "Packaged 13 files into:\n  /Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v7-2026-12-15/candidate/project/plugins/Fatstack/dist/fatstack-0.2.7-mpc.zip\nShare that zip. Users unzip it and copy the \"Corey Nolet - VST - FATSTACK\" folder into \"VST2 Plugins\" on their MPC drive\n(full instructions are in INSTALL.txt inside the zip).\n"
+      }
+    }
+  ]
+}

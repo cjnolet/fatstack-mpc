@@ -1,0 +1,22 @@
+--- c6f206
++++ explicit-float
+@@ -114,7 +114,7 @@
+ }
+ double colorFrequency(double color) {
+     if (color <= 0) return 40;
+-    return 40.f + 6680.f * fatstackMath::pow(static_cast<float>(color), 3.219f);
++    return std::fma(6680.f, fatstackMath::pow(static_cast<float>(color), 3.219f), 40.f);
+ }
+ Coefficients colorFilter(double rate, double frequency, double gainDb) {
+     // Measured constant-bandwidth peak; formulas follow the RBJ EQ cookbook.
+@@ -271,8 +271,8 @@
+         const double color=std::clamp(value(2)*.01,0.0,1.0);
+         const double targetFrequency=colorFrequency(color), targetColorGain=8*color;
+         const double targetInputGain=value(3), targetOutput=db(value(0));
+-        const float targetMakeupDb=1.f+39.f*static_cast<float>(fatness);
+-        const float targetKnee=.9f+.1f*static_cast<float>(color);
++        const float targetMakeupDb=std::fma(39.f,static_cast<float>(fatness),1.f);
++        const float targetKnee=std::fma(.1f,static_cast<float>(color),.9f);
+         const float targetThreshold=static_cast<float>(db(-34*fatness));
+         struct Controls {
+             double inGain, fatGain, rawMakeup, outGain;

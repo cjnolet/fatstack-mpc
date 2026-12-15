@@ -1,0 +1,54 @@
+{
+  "purpose": "Replay unchanged established/v6 native runtime assertions against frozen metadata207 actual source.",
+  "pinned_files_before_compile": {
+    "candidate": {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v7-2026-12-15/candidate/Fatstack-v027.cpp",
+      "sha256": "ced2fbc53d2e99fdeddacf2992fad0de21e7e36ca637c7840bc34cf210213857"
+    },
+    "header": {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/plugins/Fatstack/src/FastApproxMath.h",
+      "sha256": "045045860b5fbb610c57577b8781e4450ddf5c80eace18657dce2f45b2df6ed4"
+    },
+    "model_lock": {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v7-2026-12-15/candidate/MODEL-LOCK.json",
+      "sha256": "b7d724cb146c59673e2a8060b16786e82349245fa112c202ac20d1696de44575"
+    },
+    "established_harness": {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/tools/test_model_v2.py",
+      "sha256": "9a187988a446c225913f3d7c204cfd9260c3e192647fb215716d93ed59aafdc6"
+    },
+    "prior_edge_harness": {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v5-2026-12-15/native-candidate/run_checks.py",
+      "sha256": "19665279132f1deb706f99186eba1f565d5effc37c878e728153ca16045267fa"
+    },
+    "v6_wake_fixture_harness": {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v6-2026-12-15/candidate/sanitizer/run_checks.py",
+      "sha256": "06da69e2ea197018dadc35591f9b2618f54973e9596fc1012c297f6f83914a71"
+    },
+    "driver": {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v7-2026-12-15/candidate/sanitizer/run_checks.py",
+      "sha256": "72213f7cdbda032e0591945a7f738041c751119f10e40457c774f3d7664289cd"
+    }
+  },
+  "compile_common": [
+    "clang++",
+    "-std=c++17",
+    "-g",
+    "-ffp-contract=off",
+    "-fno-fast-math",
+    "-fno-omit-frame-pointer",
+    "-fsanitize=address,undefined",
+    "-fno-sanitize-recover=all",
+    "-isystem",
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+    "-I",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/framework"
+  ],
+  "established_coverage": "3,726,800 stress sample checks and304,920 alias comparisons atO1 andO3; complete unchanged table, nonfinite, reset, gain-settling assertions.",
+  "extended_coverage": "Unchanged44rate/I-O edge matrix, canaries, null zero-frame calls, own-wake/idle contracts and32 frozen public-audio fixtures from v6.",
+  "body_reuse": {
+    "baseline": "established.CPP unchanged",
+    "extension": "prior.EDGE_CPP plusv6.HELPERS/v6.WAKE_CPP unchanged, onlyfixture path literals substituted"
+  },
+  "scope": "Actual source snapshot only. No candidate/root product, SDK, UI, Git, device or reference-plugin writes."
+}

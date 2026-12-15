@@ -1,0 +1,19 @@
+{
+  "source_sha256": "ced2fbc53d2e99fdeddacf2992fad0de21e7e36ca637c7840bc34cf210213857",
+  "desktop_sha256": "9dfd6ca5538d1c3bfdd1eb94b2cdb39c750ffb99ab66ad951955ffafdc12fcc7",
+  "parent_core_sha256": "ae54820ce984419292a53b43d5b89a2530bd998f7f102c3bcd8791f0983f831a",
+  "parent_desktop_sha256": "9dfd6ca5538d1c3bfdd1eb94b2cdb39c750ffb99ab66ad951955ffafdc12fcc7",
+  "changes_from_reviewed_parent": [
+    "info206to207",
+    "two explanatory comment lines only"
+  ],
+  "scope": "Candidate for actual universal-plugin validation. Deterministic current-setting targets preserved; no history lookup or new Color/first-wake model. ARM output preservation required, Intel architecture differences reduced; no universal or reference-identity claim.",
+  "acceptance": [
+    "Actual ARM must preserve all frozen prior candidate ARM bytes on selected legacy/fresh/spectrum/static suites.",
+    "Fresh locked controls: exact old/new ARM output; Intel within1e-6FS of ARM with all discrepancies retained.",
+    "All4knob settled-path comparisons must pass1e-6FS at matched input times.",
+    "Functional preset/state/invalidstate/mono/stereo checks, actual-source sanitizer and package validation required."
+  ],
+  "known_limit": "One existing Intel legacy word differs3.725290298e-9FS due platformdoublelibm after explicitoperation fix; retained. Color/reference approximation remains.",
+  "frozen_baseline": "c6f67baa4009195b02f52ef749c23173df394e5e8076b35b53e7954ca5ac9167"
+}

@@ -1,0 +1,11 @@
+{
+  "builds": {
+    "correct-biquad-arm64": "7a2751f494a9d6031fa3003f4bd48c67268a68160fcca832d33e737b6d188f2e",
+    "correct-biquad-x86_64": "68e4509e05db9f5e4526962a6f853a329d6148d737f4e95e3069df8188c733cf",
+    "correct-all-arm64": "8c9b9eb6d82ff2496f5e61842f98e1be03218c7f03ccd62a1a45bd6c1c4b89dc",
+    "correct-all-x86_64": "8f23acee27598342d3a7b157e6809adc173bb550ba40c914c50dfd635b014605"
+  },
+  "script_sha256": "dbac6645f41cb9f76bcb22989d9b3096e88fd3082a0f40ad1aebe098e4babeab",
+  "constraint": "Own baseline ARM assembly rounds b1*x1 first then FMADD b0*x, opposite the naive explicit conversion. No proprietary inspection.",
+  "base_lock_sha256": "0c03dc6cb3b691496d43e75a54d6238fbed9bc23711699e21795dc91b37389c8"
+}

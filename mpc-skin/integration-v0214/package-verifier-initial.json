@@ -1,0 +1,6 @@
+{
+  "status": "VERIFIER_ASSUMPTION_FAILURE",
+  "assertion": "All archive plugin.json UID strings must equal CnFs.",
+  "observation": "Standard OpenMPC converter serializes the same UID as0x436e4673 and duplicates matching release manifests at top-level and portable folder. No product/archive defect.",
+  "resolution": "Require exact expected UID spelling for each standard layout and encoded identity0x436e4673; require both duplicated release manifests to agree and verify version/repo/MIT/requires."
+}

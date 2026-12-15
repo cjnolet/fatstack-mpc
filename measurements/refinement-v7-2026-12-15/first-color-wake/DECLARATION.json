@@ -1,0 +1,66 @@
+{
+  "scope": "Two fixed whole-plugin firstwake hypotheses only. No target/BW fit, static/history lookup, production/Git/device changes or postaudio model adjustment.",
+  "rates": [
+    48000,
+    96000
+  ],
+  "block": 128,
+  "warmup_cycles": 0,
+  "frames": 4113,
+  "colors": [
+    0.0,
+    0.04,
+    0.11,
+    0.5,
+    1.0
+  ],
+  "fatness": 0.0,
+  "gain_db": 0.0,
+  "output_db": 0.0,
+  "reference_recordings": 70,
+  "actual_H0_recordings": 70,
+  "input": "Left zero or signed binary impulse atframe0; right continuous .003*sin(2pi997n/rate)+.001, positive.001atframe0; each case/input uses new instance.",
+  "probes": [
+    {
+      "name": "zero",
+      "amplitude": 0.0
+    },
+    {
+      "name": "positive_2m10",
+      "amplitude": 0.0009765625
+    },
+    {
+      "name": "negative_2m10",
+      "amplitude": -0.0009765625
+    },
+    {
+      "name": "positive_2m6",
+      "amplitude": 0.015625
+    },
+    {
+      "name": "negative_2m6",
+      "amplitude": -0.015625
+    },
+    {
+      "name": "positive_2m3",
+      "amplitude": 0.125
+    },
+    {
+      "name": "negative_2m3",
+      "amplitude": -0.125
+    }
+  ],
+  "H0": "Unchanged canonical c6f, double Color targets/interpolation/sample kernel and active-stage own-clock floatFMA HPs, existing frame0 Color snap.",
+  "H1": "Delete exactly the two-line firstaudio newActivation/n0 Color coefficient snap; all other bytes unchanged. Current-control targets, global32phase and double interpolation retained; no lasting history-dependent target rule.",
+  "publication_order": "Freeze sources, compiled models, scripts, plans, inputs, host and artifact/reference hashes before any audio. Publish both native predictions, then actualH0 parity proof and prediction lock before reference rendering.",
+  "predictions": "H1 starts Color at reset identity on globalframe0; H0 uses the first smoothed Color target. Native percase firstframe/stereo and complete predictions are published before reference. No assumption which matches reference.",
+  "primary": "Unaligned/unscaled complete stereo raw firstframe, first64 and all4113frames errors againstreference. No latency shift, gain fit, startup removal, coefficient recovery from roundedC0, or universal/sample/perceptual claim.",
+  "controls": [
+    "All finite, expectedmetadata/frames; actualv0.2.6nativeH0 audio bytes mustmatchall70 before interpretation.",
+    "Input/rightoutput64chunkstereo peaks above activityboundary; duration<1s means no ordinary idle timeout. Report outputpeak and require<.5FS atF0/G0 for no expectedcompression/limiting.",
+    "Right rawoutput unchanged acrossallleftamplitudes/signs; left signed differential fullwindow consistency and knownpower2 scaling within2e-17FS; keepfailures andstoplinearinterpretationifviolated.",
+    "Coloredfirstframe/C0 ratio is descriptiveonly: later-stage rounding remains unresolved and this is not exactisolatedColor coefficient recovery."
+  ],
+  "candidate_selection": "This discriminator can motivate a private model only. Any production candidate requires complete existing regression and independent newvalidation with static/historyindependent current-setting targets.",
+  "prior_search": "v3activationgrid changed floatcoefficientmath/ramp/zeroactivationrules together and precedesexactHP;v6floatColorstate/rampjointHP explicitly retainedfirstwake snap. No prior unchanged c6f-vs-two-line-removal jointHP test found."
+}

@@ -1,0 +1,11 @@
+{
+  "scope": "Read-only search of existing v4/v5/v6/v7 Color/HP scripts, source variants and patches; private compiler duplicates excluded.",
+  "exact_hypothesis_found": false,
+  "observed": "All joint HP own-wake variants retain the original newActivation branch without any frameCount reset; HP scheduling changes only measuredHpPhase[stage]. Earlier first-Color-wake H1 removes first snap, whereas this H1 retains it and changes only epoch.",
+  "commands": [
+    "rg frameCount/newActivation in tools/*v6*.py/tools/*v7*.py and prior Color/HP whole-path sources",
+    "rg multiline newActivation+frameCount assignment and Color clock/epoch terms across tools and measurements/refinement-v[4567] source/text"
+  ],
+  "audited_joint_HP_source": "measurements/refinement-v6-2026-12-15/hp-pair-own-wake/hp_pair_own_public_gain.cpp",
+  "joint_HP_source_sha256": "431d5f4838e39edb8b8137c0a046578de25eb4c29bc081546eb34538cc753dca"
+}

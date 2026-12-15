@@ -1,0 +1,19 @@
+{
+  "command": [
+    "/usr/bin/clang++",
+    "-std=c++17",
+    "-O3",
+    "-DNDEBUG",
+    "-mmacosx-version-min=11.0",
+    "-isystem",
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+    "-arch",
+    "arm64",
+    "-Imeasurements/refinement-v7-2026-12-15/architecture/build/local-decode-arm64",
+    "measurements/refinement-v7-2026-12-15/architecture/build/factory-arm64/factory.cpp",
+    "-o",
+    "measurements/refinement-v7-2026-12-15/architecture/build/factory-arm64/factory"
+  ],
+  "source_sha256": "50d500c3b13480d444a64c29525395b63af4766434494cc166c33a664ea60a5e",
+  "binary_sha256": "c77301fa0d4bfe8a6854af5d71ea51a098a033508337f0c4a8e6266798a4db00"
+}

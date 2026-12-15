@@ -1,0 +1,11 @@
+--- H0.cpp
++++ H1.cpp
+@@ -300,8 +300,6 @@
+                     colorStart=colorEnd;
+                     colorEnd=colorFilter(sampleRate,colorFrequencyState,colorGainState);
+                 }
+-                if(newActivation && n==0)
+-                    colorStart=colorEnd=colorFilter(sampleRate,colorFrequencyState,colorGainState);
+                 p[n].eq=interpolate(colorStart,colorEnd,double(frameCount&31u)/32);
+                 for(int k=0;k<2;++k) {
+                     p[n].hp[k]=highpassTarget[k];

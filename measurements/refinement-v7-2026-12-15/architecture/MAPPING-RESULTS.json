@@ -1,0 +1,58 @@
+{
+  "status": "PASS",
+  "rows": [
+    {
+      "parameter": "Output",
+      "normalized_words": 65565,
+      "old_plain_crossarch_differences": 25769,
+      "old_roundtrip_norm_crossarch_differences": 3669,
+      "explicit_plain_crossarch_differences": 0,
+      "explicit_plain_vs_old_ARM_differences": 0,
+      "explicit_roundtrip_norm_crossarch_differences": 0,
+      "explicit_roundtrip_vs_old_ARM_norm_differences": 0,
+      "source_local_decode_on_old_norm_still_crossarch_different": 3669,
+      "source_local_decode_on_explicit_norm_crossarch_differences": 0,
+      "explicit_roundtrip_vs_direct_norm_differences": 19554
+    },
+    {
+      "parameter": "Fatness",
+      "normalized_words": 65565,
+      "old_plain_crossarch_differences": 0,
+      "old_roundtrip_norm_crossarch_differences": 0,
+      "explicit_plain_crossarch_differences": 0,
+      "explicit_plain_vs_old_ARM_differences": 0,
+      "explicit_roundtrip_norm_crossarch_differences": 0,
+      "explicit_roundtrip_vs_old_ARM_norm_differences": 0,
+      "source_local_decode_on_old_norm_still_crossarch_different": 0,
+      "source_local_decode_on_explicit_norm_crossarch_differences": 0,
+      "explicit_roundtrip_vs_direct_norm_differences": 10318
+    },
+    {
+      "parameter": "Color",
+      "normalized_words": 65565,
+      "old_plain_crossarch_differences": 0,
+      "old_roundtrip_norm_crossarch_differences": 0,
+      "explicit_plain_crossarch_differences": 0,
+      "explicit_plain_vs_old_ARM_differences": 0,
+      "explicit_roundtrip_norm_crossarch_differences": 0,
+      "explicit_roundtrip_vs_old_ARM_norm_differences": 0,
+      "source_local_decode_on_old_norm_still_crossarch_different": 0,
+      "source_local_decode_on_explicit_norm_crossarch_differences": 0,
+      "explicit_roundtrip_vs_direct_norm_differences": 10318
+    },
+    {
+      "parameter": "Gain",
+      "normalized_words": 65565,
+      "old_plain_crossarch_differences": 25437,
+      "old_roundtrip_norm_crossarch_differences": 882,
+      "explicit_plain_crossarch_differences": 0,
+      "explicit_plain_vs_old_ARM_differences": 0,
+      "explicit_roundtrip_norm_crossarch_differences": 0,
+      "explicit_roundtrip_vs_old_ARM_norm_differences": 0,
+      "source_local_decode_on_old_norm_still_crossarch_different": 882,
+      "source_local_decode_on_explicit_norm_crossarch_differences": 0,
+      "explicit_roundtrip_vs_direct_norm_differences": 18436
+    }
+  ],
+  "explanation": "Source-local value FMA alone cannot restore normalized bits lost by an earlier unfused JUCE normalized->plain->normalized bridge. Explicit custom JUCE range exactly retains old ARM mapping in this randomized/boundary sample; direct normalized input is a distinct path and often has different float roundtrip words."
+}

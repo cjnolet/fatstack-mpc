@@ -1,0 +1,24 @@
+{
+  "command": [
+    "/usr/bin/clang++",
+    "-std=c++17",
+    "-O3",
+    "-DNDEBUG",
+    "-mmacosx-version-min=11.0",
+    "-isystem",
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+    "-arch",
+    "arm64",
+    "-DJUCE_GLOBAL_MODULE_SETTINGS_INCLUDED=1",
+    "-DJUCE_STANDALONE_APPLICATION=1",
+    "-DJUCE_USE_CURL=0",
+    "-I/Users/cnolet/Documents/New project 2/FATSTACK-build/JUCE/modules",
+    "-Imeasurements/refinement-v7-2026-12-15/architecture/snapshot",
+    "measurements/refinement-v7-2026-12-15/architecture/build/mapping-arm64/mapping.cpp",
+    "-o",
+    "measurements/refinement-v7-2026-12-15/architecture/build/mapping-arm64/mapping"
+  ],
+  "source_sha256": "e3ba1441fa1168021b267b54ce0570254246d3cc72100137778e43e4c7c08ca6",
+  "binary_sha256": "705c930082f7c15570df1d36afb96b833f825a3ee82a54842c6e76611c74fe2f",
+  "prior_attempt": "First attempt needed the public JUCE empty build-mode sentinel definition; failure retained."
+}

@@ -1,0 +1,52 @@
+--- desktop/PluginProcessor.cpp@c6f206
++++ desktop/PluginProcessor.cpp@explicit-mapping
+@@ -1,10 +1,27 @@
+ #include <juce_audio_utils/juce_audio_utils.h>
+ #include "mpc_plugin.h"
++#include <cmath>
+ 
+ // Reuse the MPC processor directly, suppressing only its VST2 entry points.
+ #undef MPC_PLUGIN_ENTRY
+ #define MPC_PLUGIN_ENTRY(PluginClass)
+ #include "../plugins/Fatstack/src/Fatstack.cpp"
++
++namespace {
++// Keep the ARM float mapping explicit on every architecture. This preserves
++// the existing normalized/plain roundtrip and saved-state representation.
++float linearPlain(float start, float end, float normalized)
++{
++    return std::fma(end - start, normalized, start);
++}
++
++juce::NormalisableRange<float> parameterRange(const mpc::Param& p)
++{
++    return {p.min, p.max,
++        [](float start, float end, float normalized) { return linearPlain(start, end, normalized); },
++        [](float start, float end, float plain) { return (plain - start) / (end - start); }};
++}
++}
+ 
+ class FatstackProcessor final : public juce::AudioProcessor
+ {
+@@ -19,7 +36,7 @@
+             const auto& p = dsp.param(i);
+             auto* parameter = new juce::AudioParameterFloat(
+                 juce::ParameterID(p.id, 1), p.name,
+-                juce::NormalisableRange<float>(p.min, p.max), p.def,
++                parameterRange(p), p.def,
+                 juce::AudioParameterFloatAttributes().withLabel(p.unit));
+             addParameter(parameter);
+             parameters[static_cast<size_t>(i)] = parameter;
+@@ -29,7 +46,11 @@
+         {
+             factory.setProgram(static_cast<int>(program));
+             for (size_t parameter = 0; parameter < parameters.size(); ++parameter)
+-                factoryValues[program][parameter] = factory.get(static_cast<int>(parameter));
++                {
++                const auto& p = factory.param(static_cast<int>(parameter));
++                factoryValues[program][parameter] = linearPlain(
++                    p.min, p.max, factory.getNormalised(static_cast<int>(parameter)));
++            }
+         }
+     }
+ 

@@ -1,0 +1,31 @@
+{
+  "command": [
+    "/usr/bin/clang++",
+    "-std=c++17",
+    "-O3",
+    "-DNDEBUG",
+    "-mmacosx-version-min=11.0",
+    "-isystem",
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+    "-arch",
+    "arm64",
+    "-I/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v7-2026-12-15/architecture/build/explicit-float-arm64",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v7-2026-12-15/architecture/build/explicit-float-arm64/harness.cpp",
+    "-o",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v7-2026-12-15/architecture/build/explicit-float-arm64/render"
+  ],
+  "returncode": 0,
+  "change": "Explicit own-source operation order; private SDK linear Float mapping uses std::fma.",
+  "sources_before_render": {
+    "mpc_resources.h": "335f07fadc43bce2210a18b7c77cc841d89ad072c3efb18f7ee1702cecaecd6c",
+    "SOURCE.patch": "5cca70f816fb8c1a3fe508c6af479b64d69fbfd7c7cc676360eb304349b183f6",
+    "Fatstack.cpp": "11fb1b8eb721c8ef8aa89cd67541904fa097f85fcdbefca91eb7b5dc76c0e44b",
+    "FastApproxMath.h": "045045860b5fbb610c57577b8781e4450ddf5c80eace18657dce2f45b2df6ed4",
+    "render": "70efd31a51c4c0a7dc412959c33df85105d4dc220279c2b57c5cc8d59ee1ecec",
+    "harness.cpp": "ef10b88360539c0b3061e686c2d9265efa1dd17c0a98c53fde04076e93c1d9ef",
+    "mpc_vst2_abi.h": "470da1cf9b615b26d6752876e2097c14106fa1a6f665c0fb11a5035f24a1ac07",
+    "mpc_plugin.h": "ae0ae69550ba358348c43030b6d6f4c4c4c7a5f3b219cf9ffb44b57b6b4750fa",
+    "build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "root_source_unchanged": "c6f67baa4009195b02f52ef749c23173df394e5e8076b35b53e7954ca5ac9167"
+}

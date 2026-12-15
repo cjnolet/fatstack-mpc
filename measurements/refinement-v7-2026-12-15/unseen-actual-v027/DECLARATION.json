@@ -1,0 +1,51 @@
+{
+  "seed": 2026121577,
+  "scope": "Independent actualVSTengineeringvalidation: unchangedARMbaseline vs explicitownarithmetic/mappingv0.2.7; no source/model/fit changes afterlock. No goalofARMreferenceimprovement.",
+  "rates": [
+    44100,
+    48000,
+    96000
+  ],
+  "frames": "round(2.4*rate)+17",
+  "main": {
+    "recordings": 72,
+    "audio": 54,
+    "silence": 18,
+    "block": 128,
+    "cases": 6,
+    "probes": 4
+  },
+  "odd": {
+    "recordings": 12,
+    "blocks": [
+      63,
+      65
+    ],
+    "cases": [
+      "F793_C73_Gp629",
+      "combined_events"
+    ],
+    "probe": "program_bus.wav",
+    "scope": "Reusesmaininput, notnewindependentwaveforms"
+  },
+  "mapping_only": {
+    "recordings_per_product": 9,
+    "scope": "ThreearbitraryOutputnormsperrate onbus. Architecture/ARMpreservationonly, noreferenceaccuracyclaim."
+  },
+  "roles": [
+    "reference",
+    "old-arm64",
+    "old-x86_64",
+    "new-arm64",
+    "new-x86_64"
+  ],
+  "accuracy": "Output0main+odd84referencecases, including66audio+18silence; allfouractualproductrolescomparedcompleteunaligned/unscaledrawstereoWAVsamples withstartup/events/idleboundariesretained. Per-case/rate/suite/silenceseparate. No gainfit, outputnormalization orlatencyshift.",
+  "acceptance": [
+    "All93newARMactualrecordingsmustbitwiseequaloldARM;failedcasesretainedandreported.",
+    "All93newx64outputsmaxdifference\u22641e-6FSvsnewARM;allerrorsandoldx64differencesretained.",
+    "Old/newARMreferenceaccuracycannotimproveifbyteidentical;reporthonestold/newIntelaccuracywithoutassuminguniversalparity."
+  ],
+  "parameters": "NominalOutput0=.8anchorexactinDSP. Fatness/Colorpublic0..1. Gainreference72dBlinearformula vsFatstack48dBplusJUCE/SDKroundtrip matchedaccordingtopinnedGAIN-MAPPING.json; no opaqueinternalplainclaim.",
+  "input_generation": "Newseedwhite,busandlogchirp20Hz\u2192min(.475Fs,23kHz), plusdigitalsilence; whitecoversfullsampleband. Buscontainsquietinterval.391\u20131.741s andnewexcitationafter1.749s. Exactinputs/plansfrozenbeforeanypluginoutputs.",
+  "limitations": "Finitechosencontrols/signals/rates/events. Thisvalidatespreservation/architectureimprovementandmeasuresremainingreferenceerrors; itdoesnotestablishwholepluginsampleaccuracyorperceptualidentity."
+}

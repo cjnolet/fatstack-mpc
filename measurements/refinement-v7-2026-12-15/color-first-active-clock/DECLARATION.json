@@ -1,0 +1,342 @@
+{
+  "scope": "Single private Color coefficient-clock epoch discriminator using exactly six existing v6 fresh main/block128 loud-chirp cases. No new reference audio, input, fitting, target/constant change or production edit.",
+  "H0": "Frozen version207 ced source exactly.",
+  "H1": "Append frameCount=0 only in the existing first raw newActivation branch. First-Color coefficient snap retained; smoothing, gates, targets and HP own-wake clocks unchanged.",
+  "material_improvement_definition": "For EACH of the three combined_events cases, BOTH complete raw stereo RMS and complete raw maximum versus frozen reference must decrease by at least1percent (candidate<=0.99*baseline). No averaging across rates.",
+  "control_rejection": "Reject if any F0/C0 full-reference maximum or RMS increases by >1e-6FS, or any F0/C0 candidate-versus-baseline raw maximum exceeds1e-6FS. Also report exact byte containment.",
+  "decision": "REJECT and STOP unless every material-improvement/control condition passes. No variant grid, tuning or tolerance change. A passing discriminator is only promising and requires a separate616-case full regression before any acceptance.",
+  "primary": "Complete raw unaligned/unscaled stereo recording with all startup/events/tails. First20ms is diagnostic only and cannot override primary rejection.",
+  "baseline_gate": "H0 complete output must exactly reproduce frozen prior actual ARM golden words before H1 interpretation.",
+  "first_activity_detail": "Loud chirp has45 initial zero frames. Combined event boundaries at1/31/63 make first hot raw chunk begin31; F0/C0 unsplit first hot chunk begins0. Thus H1 must leave F0/C0 bytes unchanged if its single-line containment holds.",
+  "cases": [
+    {
+      "rate": 48000,
+      "block": 128,
+      "case": {
+        "name": "combined_events",
+        "parameters": {
+          "Output": 0.8,
+          "Fatness": 0.31,
+          "Color": 0.11,
+          "Gain": 0.35416666666666663
+        },
+        "events": [
+          {
+            "frame": 1,
+            "parameters": {
+              "Output": 0.8,
+              "Fatness": 0.67,
+              "Color": 0.27,
+              "Gain": 0.6458333333333334
+            }
+          },
+          {
+            "frame": 31,
+            "parameters": {
+              "Output": 0.8,
+              "Fatness": 0.13,
+              "Color": 0.55,
+              "Gain": 0.35416666666666663
+            }
+          },
+          {
+            "frame": 63,
+            "parameters": {
+              "Output": 0.8,
+              "Fatness": 0.91,
+              "Color": 0.88,
+              "Gain": 0.6458333333333334
+            }
+          },
+          {
+            "frame": 64,
+            "parameters": {
+              "Output": 0.8,
+              "Fatness": 0.04,
+              "Color": 0.11,
+              "Gain": 0.35416666666666663
+            }
+          },
+          {
+            "frame": 65,
+            "parameters": {
+              "Output": 0.8,
+              "Fatness": 0.53,
+              "Color": 0.27,
+              "Gain": 0.6458333333333334
+            }
+          },
+          {
+            "frame": 13121,
+            "parameters": {
+              "Output": 0.8,
+              "Fatness": 0.78,
+              "Color": 0.55,
+              "Gain": 0.35416666666666663
+            }
+          },
+          {
+            "frame": 30317,
+            "parameters": {
+              "Output": 0.8,
+              "Fatness": 0.28,
+              "Color": 0.88,
+              "Gain": 0.6458333333333334
+            }
+          },
+          {
+            "frame": 53619,
+            "parameters": {
+              "Output": 0.8,
+              "Fatness": 0.06,
+              "Color": 0.11,
+              "Gain": 0.35416666666666663
+            }
+          }
+        ]
+      },
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v6-2026-12-15/unseen-full-plugin/input-48000/loud_full_band_chirp.wav",
+      "reference": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v6-2026-12-15/unseen-full-plugin/reference-main-48000-b128/combined_events/loud_full_band_chirp.wav",
+      "ARM_golden": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v6-2026-12-15/unseen-full-plugin/actual-vst/generated-renders/candidate-fresh-main-48000-b128/combined_events/loud_full_band_chirp.wav",
+      "first_raw_active_chunk_start_frame": 31
+    },
+    {
+      "rate": 48000,
+      "block": 128,
+      "case": {
+        "name": "F0_C0_G0",
+        "parameters": {
+          "Output": 0.8,
+          "Fatness": 0,
+          "Color": 0,
+          "Gain": 0.5
+        }
+      },
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v6-2026-12-15/unseen-full-plugin/input-48000/loud_full_band_chirp.wav",
+      "reference": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v6-2026-12-15/unseen-full-plugin/reference-main-48000-b128/F0_C0_G0/loud_full_band_chirp.wav",
+      "ARM_golden": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v6-2026-12-15/unseen-full-plugin/actual-vst/generated-renders/candidate-fresh-main-48000-b128/F0_C0_G0/loud_full_band_chirp.wav",
+      "first_raw_active_chunk_start_frame": 0
+    },
+    {
+      "rate": 96000,
+      "block": 128,
+      "case": {
+        "name": "combined_events",
+        "parameters": {
+          "Output": 0.8,
+          "Fatness": 0.31,
+          "Color": 0.11,
+          "Gain": 0.35416666666666663
+        },
+        "events": [
+          {
+            "frame": 1,
+            "parameters": {
+              "Output": 0.8,
+              "Fatness": 0.67,
+              "Color": 0.27,
+              "Gain": 0.6458333333333334
+            }
+          },
+          {
+            "frame": 31,
+            "parameters": {
+              "Output": 0.8,
+              "Fatness": 0.13,
+              "Color": 0.55,
+              "Gain": 0.35416666666666663
+            }
+          },
+          {
+            "frame": 63,
+            "parameters": {
+              "Output": 0.8,
+              "Fatness": 0.91,
+              "Color": 0.88,
+              "Gain": 0.6458333333333334
+            }
+          },
+          {
+            "frame": 64,
+            "parameters": {
+              "Output": 0.8,
+              "Fatness": 0.04,
+              "Color": 0.11,
+              "Gain": 0.35416666666666663
+            }
+          },
+          {
+            "frame": 65,
+            "parameters": {
+              "Output": 0.8,
+              "Fatness": 0.53,
+              "Color": 0.27,
+              "Gain": 0.6458333333333334
+            }
+          },
+          {
+            "frame": 26225,
+            "parameters": {
+              "Output": 0.8,
+              "Fatness": 0.78,
+              "Color": 0.55,
+              "Gain": 0.35416666666666663
+            }
+          },
+          {
+            "frame": 60605,
+            "parameters": {
+              "Output": 0.8,
+              "Fatness": 0.28,
+              "Color": 0.88,
+              "Gain": 0.6458333333333334
+            }
+          },
+          {
+            "frame": 107235,
+            "parameters": {
+              "Output": 0.8,
+              "Fatness": 0.06,
+              "Color": 0.11,
+              "Gain": 0.35416666666666663
+            }
+          }
+        ]
+      },
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v6-2026-12-15/unseen-full-plugin/input-96000/loud_full_band_chirp.wav",
+      "reference": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v6-2026-12-15/unseen-full-plugin/reference-main-96000-b128/combined_events/loud_full_band_chirp.wav",
+      "ARM_golden": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v6-2026-12-15/unseen-full-plugin/actual-vst/generated-renders/candidate-fresh-main-96000-b128/combined_events/loud_full_band_chirp.wav",
+      "first_raw_active_chunk_start_frame": 31
+    },
+    {
+      "rate": 96000,
+      "block": 128,
+      "case": {
+        "name": "F0_C0_G0",
+        "parameters": {
+          "Output": 0.8,
+          "Fatness": 0,
+          "Color": 0,
+          "Gain": 0.5
+        }
+      },
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v6-2026-12-15/unseen-full-plugin/input-96000/loud_full_band_chirp.wav",
+      "reference": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v6-2026-12-15/unseen-full-plugin/reference-main-96000-b128/F0_C0_G0/loud_full_band_chirp.wav",
+      "ARM_golden": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v6-2026-12-15/unseen-full-plugin/actual-vst/generated-renders/candidate-fresh-main-96000-b128/F0_C0_G0/loud_full_band_chirp.wav",
+      "first_raw_active_chunk_start_frame": 0
+    },
+    {
+      "rate": 44100,
+      "block": 128,
+      "case": {
+        "name": "combined_events",
+        "parameters": {
+          "Output": 0.8,
+          "Fatness": 0.31,
+          "Color": 0.11,
+          "Gain": 0.35416666666666663
+        },
+        "events": [
+          {
+            "frame": 1,
+            "parameters": {
+              "Output": 0.8,
+              "Fatness": 0.67,
+              "Color": 0.27,
+              "Gain": 0.6458333333333334
+            }
+          },
+          {
+            "frame": 31,
+            "parameters": {
+              "Output": 0.8,
+              "Fatness": 0.13,
+              "Color": 0.55,
+              "Gain": 0.35416666666666663
+            }
+          },
+          {
+            "frame": 63,
+            "parameters": {
+              "Output": 0.8,
+              "Fatness": 0.91,
+              "Color": 0.88,
+              "Gain": 0.6458333333333334
+            }
+          },
+          {
+            "frame": 64,
+            "parameters": {
+              "Output": 0.8,
+              "Fatness": 0.04,
+              "Color": 0.11,
+              "Gain": 0.35416666666666663
+            }
+          },
+          {
+            "frame": 65,
+            "parameters": {
+              "Output": 0.8,
+              "Fatness": 0.53,
+              "Color": 0.27,
+              "Gain": 0.6458333333333334
+            }
+          },
+          {
+            "frame": 12056,
+            "parameters": {
+              "Output": 0.8,
+              "Fatness": 0.78,
+              "Color": 0.55,
+              "Gain": 0.35416666666666663
+            }
+          },
+          {
+            "frame": 27856,
+            "parameters": {
+              "Output": 0.8,
+              "Fatness": 0.28,
+              "Color": 0.88,
+              "Gain": 0.6458333333333334
+            }
+          },
+          {
+            "frame": 49263,
+            "parameters": {
+              "Output": 0.8,
+              "Fatness": 0.06,
+              "Color": 0.11,
+              "Gain": 0.35416666666666663
+            }
+          }
+        ]
+      },
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v6-2026-12-15/unseen-full-plugin/input-44100/loud_full_band_chirp.wav",
+      "reference": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v6-2026-12-15/unseen-full-plugin/reference-main-44100-b128/combined_events/loud_full_band_chirp.wav",
+      "ARM_golden": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v6-2026-12-15/unseen-full-plugin/actual-vst/generated-renders/candidate-fresh-main-44100-b128/combined_events/loud_full_band_chirp.wav",
+      "first_raw_active_chunk_start_frame": 31
+    },
+    {
+      "rate": 44100,
+      "block": 128,
+      "case": {
+        "name": "F0_C0_G0",
+        "parameters": {
+          "Output": 0.8,
+          "Fatness": 0,
+          "Color": 0,
+          "Gain": 0.5
+        }
+      },
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v6-2026-12-15/unseen-full-plugin/input-44100/loud_full_band_chirp.wav",
+      "reference": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v6-2026-12-15/unseen-full-plugin/reference-main-44100-b128/F0_C0_G0/loud_full_band_chirp.wav",
+      "ARM_golden": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v6-2026-12-15/unseen-full-plugin/actual-vst/generated-renders/candidate-fresh-main-44100-b128/F0_C0_G0/loud_full_band_chirp.wav",
+      "first_raw_active_chunk_start_frame": 0
+    }
+  ],
+  "sources": {
+    "H0.cpp": "ced2fbc53d2e99fdeddacf2992fad0de21e7e36ca637c7840bc34cf210213857",
+    "H1.cpp": "51add3028658f2fb78304771930fc876e01c73eda6942fe54744cfb0766c5d80"
+  },
+  "independent_reviewer": "exact_linear; read-only predeclaration/source/results review, no new experiments."
+}

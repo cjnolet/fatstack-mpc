@@ -1,3 +1,7 @@
+# Current 0.2.14 validation
+
+Version214 keeps the approved UI13 meter/clip/recovery wrapper byte-for-byte except its info version, with new frozen raw207 core. `integration-v0214/` retains all42clip cases and native/sanitized54recoveries plus11,624,580exact same-core/same-Output+12 audio samples each. Its positive audio control uses the verbatim tracked13 non-recovery wrapper with207headers; historical0.2.10/core205 remains a negative control. No assertion/tolerance or UI change was introduced. Earlier descriptions follow.
+
 # Meter correction in 0.2.13
 
 The user requested +6 dB meter headroom and red cells only in the upper clipping region, instead of recoloring the whole bar. The four original level IDs now span -60..+6 dBFS; all 15 IDs and their order remain stable. These are volatile non-automatable outputs; saved user controls and their ranges are unchanged. A 32-cell filmstrip uses four cells above the zero line. Its clipped variant marks the zero row and lights only the reached positive rows in red; every pixel below the zero row is identical to the normal strip. Scale labels are drawn only inside each existing meter card. The background artwork, knobs, Mix, Output fader geometry and equal-spaced ticks remain intact.

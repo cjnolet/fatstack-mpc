@@ -1,0 +1,57 @@
+{
+  "status": "ENGINEERING_CANDIDATE_READY_FOR_ACTUAL_PLUGIN_VALIDATION",
+  "source": "candidate/plugins/Fatstack/src/Fatstack.cpp",
+  "source_sha256": "ae54820ce984419292a53b43d5b89a2530bd998f7f102c3bcd8791f0983f831a",
+  "desktop": "candidate/desktop/PluginProcessor.cpp",
+  "desktop_sha256": "9dfd6ca5538d1c3bfdd1eb94b2cdb39c750ffb99ab66ad951955ffafdc12fcc7",
+  "frozen_baseline_source_sha256": "c6f67baa4009195b02f52ef749c23173df394e5e8076b35b53e7954ca5ac9167",
+  "helper_sha256": "045045860b5fbb610c57577b8781e4450ddf5c80eace18657dce2f45b2df6ed4",
+  "ARM_audio_preservation": {
+    "recordings": 859,
+    "channel_samples": 273656764,
+    "exact_recordings": 859,
+    "maximum_error": 0
+  },
+  "x64_vs_ARM_golden": {
+    "recordings": 859,
+    "exact_recordings": 858,
+    "channel_samples": 273656764,
+    "different_float_words": 1,
+    "maximum_error": 3.725290298461914e-09,
+    "exception": {
+      "rate": 44100,
+      "case": "F25_C100_G0",
+      "probe": "quiet_multitone.wav",
+      "frame": 26071,
+      "channel": "R",
+      "ARM_word": 1031648576,
+      "x64_word": 1031648577
+    }
+  },
+  "causal_attribution": {
+    "dominant": "Implicit normalized/plain FMA contraction and DSP double operation contraction available on ARM but absent on generic x64. Explicit own operation order and own local decoding close dominant difference.",
+    "one_word": "Same exact rate/frequency/gain/w inputs, public std::cos(w) first differs at coefficient call17 by1doubleULP. Traced Color coefficient/output propagation, while controls/HP match and instrumented audio bytes equal uninstrumented."
+  },
+  "random_actual_JUCE_mapping": {
+    "parameter_cases": 262260,
+    "explicit_mapping_crossarch_different_words": 0,
+    "explicit_mapping_changed_old_ARM_words": 0,
+    "old_roundtrip_crossarch_different_Output": 3669,
+    "old_roundtrip_crossarch_different_Gain": 882
+  },
+  "factory_values": {
+    "cases": 28,
+    "old_crossarch_different_words": 6,
+    "explicit_crossarch_different_words": 0,
+    "explicit_changed_old_ARM_words": 0
+  },
+  "no_reference_audio_or_proprietary_inspection": true,
+  "SDK_source_unchanged": true,
+  "product_or_device_edits_by_this_child": false,
+  "history_dependent_target_or_endpoint_fit": false,
+  "pending": [
+    "Actual desktop plugin build with explicit JUCE range and factory mapping",
+    "Fresh random/off-grid actual-plugin audio and static controls checks",
+    "Parent-owned source integration/version/build/package/check-in"
+  ]
+}

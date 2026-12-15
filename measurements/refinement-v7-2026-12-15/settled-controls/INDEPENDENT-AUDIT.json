@@ -1,0 +1,1387 @@
+{
+  "scope": "No new renders/models/fits. Separately re-read raw audio, independently validate periodic words/phase, final targets/event schedule, endpoint duplicate full recordings and all192 history-window metric rows.",
+  "dependencies_unchanged": true,
+  "input_checks": {
+    "full": {
+      "periodic_words_exact": true,
+      "all_evaluation_input_windows_bitwise_equal": true,
+      "raw_audio_sha256": "c33cc677ea786b1f4e5dc64106e0e620c7613e1566bc372ff649f94a7c8c5e79"
+    },
+    "half": {
+      "periodic_words_exact": true,
+      "all_evaluation_input_windows_bitwise_equal": true,
+      "raw_audio_sha256": "e431df855d3beca5eac7a0789cd2ead49f17995afb2bc74a8e0348f855e74f84"
+    }
+  },
+  "product_checks": {
+    "reference": {
+      "all96window_metrics_independently_recomputed": true,
+      "complete_recording_endpoint_duplicate_controls": {
+        "C0p0_fromlow_full": true,
+        "C0p0_fromlow_half": true,
+        "C1p0_fromhigh_full": true,
+        "C1p0_fromhigh_half": true
+      },
+      "activity_headroom_pass": true,
+      "exact_full_half_pass": true
+    },
+    "fatstack": {
+      "all96window_metrics_independently_recomputed": true,
+      "complete_recording_endpoint_duplicate_controls": {
+        "C0p0_fromlow_full": true,
+        "C0p0_fromlow_half": true,
+        "C1p0_fromhigh_full": true,
+        "C1p0_fromhigh_half": true
+      },
+      "activity_headroom_pass": true,
+      "exact_full_half_pass": true
+    }
+  },
+  "window_hashes": [
+    {
+      "product": "reference",
+      "case": "C0p0_static",
+      "input": "full",
+      "wait_seconds": 2,
+      "raw_sha256": "878b4475ed1cca6e750c6a1fa1e1e8f00c77bdd49c3f5052d46ded744019d900"
+    },
+    {
+      "product": "reference",
+      "case": "C0p0_static",
+      "input": "full",
+      "wait_seconds": 10,
+      "raw_sha256": "d425ef5c200297374a4e41aa302cf8e4529566419b666be0088995238af4dc7b"
+    },
+    {
+      "product": "reference",
+      "case": "C0p0_static",
+      "input": "full",
+      "wait_seconds": 20,
+      "raw_sha256": "5cae54daa9b1583a602201aead2b2b4e96aece2bb6755b44de37781354f11f11"
+    },
+    {
+      "product": "reference",
+      "case": "C0p0_static",
+      "input": "half",
+      "wait_seconds": 2,
+      "raw_sha256": "92c7a9ebc389f709df0290e78acb09e7d570505e770a30286cf1aba9f1f05f25"
+    },
+    {
+      "product": "reference",
+      "case": "C0p0_static",
+      "input": "half",
+      "wait_seconds": 10,
+      "raw_sha256": "7fef39d63da8baaec2da03bb70bd7fa175ea9de4180606b61b5e5c731c5b199b"
+    },
+    {
+      "product": "reference",
+      "case": "C0p0_static",
+      "input": "half",
+      "wait_seconds": 20,
+      "raw_sha256": "56f1bcfc376a49bad9441c74413cc883137b0a958b5449045490690e83c7dff8"
+    },
+    {
+      "product": "reference",
+      "case": "C0p0_fromlow",
+      "input": "full",
+      "wait_seconds": 2,
+      "raw_sha256": "878b4475ed1cca6e750c6a1fa1e1e8f00c77bdd49c3f5052d46ded744019d900"
+    },
+    {
+      "product": "reference",
+      "case": "C0p0_fromlow",
+      "input": "full",
+      "wait_seconds": 10,
+      "raw_sha256": "d425ef5c200297374a4e41aa302cf8e4529566419b666be0088995238af4dc7b"
+    },
+    {
+      "product": "reference",
+      "case": "C0p0_fromlow",
+      "input": "full",
+      "wait_seconds": 20,
+      "raw_sha256": "5cae54daa9b1583a602201aead2b2b4e96aece2bb6755b44de37781354f11f11"
+    },
+    {
+      "product": "reference",
+      "case": "C0p0_fromlow",
+      "input": "half",
+      "wait_seconds": 2,
+      "raw_sha256": "92c7a9ebc389f709df0290e78acb09e7d570505e770a30286cf1aba9f1f05f25"
+    },
+    {
+      "product": "reference",
+      "case": "C0p0_fromlow",
+      "input": "half",
+      "wait_seconds": 10,
+      "raw_sha256": "7fef39d63da8baaec2da03bb70bd7fa175ea9de4180606b61b5e5c731c5b199b"
+    },
+    {
+      "product": "reference",
+      "case": "C0p0_fromlow",
+      "input": "half",
+      "wait_seconds": 20,
+      "raw_sha256": "56f1bcfc376a49bad9441c74413cc883137b0a958b5449045490690e83c7dff8"
+    },
+    {
+      "product": "reference",
+      "case": "C0p0_fromhigh",
+      "input": "full",
+      "wait_seconds": 2,
+      "raw_sha256": "878b4475ed1cca6e750c6a1fa1e1e8f00c77bdd49c3f5052d46ded744019d900"
+    },
+    {
+      "product": "reference",
+      "case": "C0p0_fromhigh",
+      "input": "full",
+      "wait_seconds": 10,
+      "raw_sha256": "d425ef5c200297374a4e41aa302cf8e4529566419b666be0088995238af4dc7b"
+    },
+    {
+      "product": "reference",
+      "case": "C0p0_fromhigh",
+      "input": "full",
+      "wait_seconds": 20,
+      "raw_sha256": "5cae54daa9b1583a602201aead2b2b4e96aece2bb6755b44de37781354f11f11"
+    },
+    {
+      "product": "reference",
+      "case": "C0p0_fromhigh",
+      "input": "half",
+      "wait_seconds": 2,
+      "raw_sha256": "92c7a9ebc389f709df0290e78acb09e7d570505e770a30286cf1aba9f1f05f25"
+    },
+    {
+      "product": "reference",
+      "case": "C0p0_fromhigh",
+      "input": "half",
+      "wait_seconds": 10,
+      "raw_sha256": "7fef39d63da8baaec2da03bb70bd7fa175ea9de4180606b61b5e5c731c5b199b"
+    },
+    {
+      "product": "reference",
+      "case": "C0p0_fromhigh",
+      "input": "half",
+      "wait_seconds": 20,
+      "raw_sha256": "56f1bcfc376a49bad9441c74413cc883137b0a958b5449045490690e83c7dff8"
+    },
+    {
+      "product": "reference",
+      "case": "C0p0_cycled",
+      "input": "full",
+      "wait_seconds": 2,
+      "raw_sha256": "878b4475ed1cca6e750c6a1fa1e1e8f00c77bdd49c3f5052d46ded744019d900"
+    },
+    {
+      "product": "reference",
+      "case": "C0p0_cycled",
+      "input": "full",
+      "wait_seconds": 10,
+      "raw_sha256": "d425ef5c200297374a4e41aa302cf8e4529566419b666be0088995238af4dc7b"
+    },
+    {
+      "product": "reference",
+      "case": "C0p0_cycled",
+      "input": "full",
+      "wait_seconds": 20,
+      "raw_sha256": "5cae54daa9b1583a602201aead2b2b4e96aece2bb6755b44de37781354f11f11"
+    },
+    {
+      "product": "reference",
+      "case": "C0p0_cycled",
+      "input": "half",
+      "wait_seconds": 2,
+      "raw_sha256": "92c7a9ebc389f709df0290e78acb09e7d570505e770a30286cf1aba9f1f05f25"
+    },
+    {
+      "product": "reference",
+      "case": "C0p0_cycled",
+      "input": "half",
+      "wait_seconds": 10,
+      "raw_sha256": "7fef39d63da8baaec2da03bb70bd7fa175ea9de4180606b61b5e5c731c5b199b"
+    },
+    {
+      "product": "reference",
+      "case": "C0p0_cycled",
+      "input": "half",
+      "wait_seconds": 20,
+      "raw_sha256": "56f1bcfc376a49bad9441c74413cc883137b0a958b5449045490690e83c7dff8"
+    },
+    {
+      "product": "reference",
+      "case": "C0p04_static",
+      "input": "full",
+      "wait_seconds": 2,
+      "raw_sha256": "06366c8703f5aa1cace44f8766c807a557a07be116f9651ae0db99b5b7a1dd40"
+    },
+    {
+      "product": "reference",
+      "case": "C0p04_static",
+      "input": "full",
+      "wait_seconds": 10,
+      "raw_sha256": "a264d22f28204aff09ad39fe84c4d3cb46fbeaeed5d56ca9311c6e632c280681"
+    },
+    {
+      "product": "reference",
+      "case": "C0p04_static",
+      "input": "full",
+      "wait_seconds": 20,
+      "raw_sha256": "0365302beda51748f17bd35ac576441bc5624f7ad0196d20847b24a6d66d1ab4"
+    },
+    {
+      "product": "reference",
+      "case": "C0p04_static",
+      "input": "half",
+      "wait_seconds": 2,
+      "raw_sha256": "682285b5f76343ab3738f9ef1817b2f432ed2df6da65746edba7bced82bdc03c"
+    },
+    {
+      "product": "reference",
+      "case": "C0p04_static",
+      "input": "half",
+      "wait_seconds": 10,
+      "raw_sha256": "517db60e87d2a0e56fa4a6ffa8f1bd4a003b9ef526dc4c0fc75c42b82ccb0559"
+    },
+    {
+      "product": "reference",
+      "case": "C0p04_static",
+      "input": "half",
+      "wait_seconds": 20,
+      "raw_sha256": "6c89d1b8d8be8499b121dbbc1d77e06804fadedba81e002e2993145b3fd13d98"
+    },
+    {
+      "product": "reference",
+      "case": "C0p04_fromlow",
+      "input": "full",
+      "wait_seconds": 2,
+      "raw_sha256": "c2521df2677f1408a8bd364d271509c0bb507f4ee0584d0d0a292460d68203fd"
+    },
+    {
+      "product": "reference",
+      "case": "C0p04_fromlow",
+      "input": "full",
+      "wait_seconds": 10,
+      "raw_sha256": "420df97185e399405b4ad398d10d250adee3379a99337b62d4c9bf391e55b313"
+    },
+    {
+      "product": "reference",
+      "case": "C0p04_fromlow",
+      "input": "full",
+      "wait_seconds": 20,
+      "raw_sha256": "0365302beda51748f17bd35ac576441bc5624f7ad0196d20847b24a6d66d1ab4"
+    },
+    {
+      "product": "reference",
+      "case": "C0p04_fromlow",
+      "input": "half",
+      "wait_seconds": 2,
+      "raw_sha256": "3ffd1eb9bd5dc26211eb7ecd1ae232d7e12bec8b8bc1659793f54660700b9d63"
+    },
+    {
+      "product": "reference",
+      "case": "C0p04_fromlow",
+      "input": "half",
+      "wait_seconds": 10,
+      "raw_sha256": "2374b84d1cd6e1156488871d74b5b32e6b44e9955ee85d2df3b32bbeab3b6571"
+    },
+    {
+      "product": "reference",
+      "case": "C0p04_fromlow",
+      "input": "half",
+      "wait_seconds": 20,
+      "raw_sha256": "6c89d1b8d8be8499b121dbbc1d77e06804fadedba81e002e2993145b3fd13d98"
+    },
+    {
+      "product": "reference",
+      "case": "C0p04_fromhigh",
+      "input": "full",
+      "wait_seconds": 2,
+      "raw_sha256": "bd1d4792ef517202f7a550979e89e8732212c041188393d099e81d10f6496c3d"
+    },
+    {
+      "product": "reference",
+      "case": "C0p04_fromhigh",
+      "input": "full",
+      "wait_seconds": 10,
+      "raw_sha256": "1914739ff2d6eb7646a3d5f9bb75ab0431a7ebf976d8f564b1176a3fc1ca7c99"
+    },
+    {
+      "product": "reference",
+      "case": "C0p04_fromhigh",
+      "input": "full",
+      "wait_seconds": 20,
+      "raw_sha256": "896e93a8a0af2636bd18314873964fd709fd0e4c9c53ef8e9644cdeaec28aa2c"
+    },
+    {
+      "product": "reference",
+      "case": "C0p04_fromhigh",
+      "input": "half",
+      "wait_seconds": 2,
+      "raw_sha256": "7780fb2e4d88b53deabd7911303edafddc3894236902fa946a70c20471302f03"
+    },
+    {
+      "product": "reference",
+      "case": "C0p04_fromhigh",
+      "input": "half",
+      "wait_seconds": 10,
+      "raw_sha256": "9ba36215c7ba2f16f4389241e0d5977dfdb38e9c55ae0165fd284106040937b2"
+    },
+    {
+      "product": "reference",
+      "case": "C0p04_fromhigh",
+      "input": "half",
+      "wait_seconds": 20,
+      "raw_sha256": "d187e02a9a842137bc7a0c734d9366c4f9a0ff39bfde0fe7a388ecc2869523e5"
+    },
+    {
+      "product": "reference",
+      "case": "C0p04_cycled",
+      "input": "full",
+      "wait_seconds": 2,
+      "raw_sha256": "358adbcf91d96568675e53ee86ba44defb0a75f3fd4027f97463ca64e35ae2ca"
+    },
+    {
+      "product": "reference",
+      "case": "C0p04_cycled",
+      "input": "full",
+      "wait_seconds": 10,
+      "raw_sha256": "3282f5e624b2867d76377a49134f4ded4a593adce928970c45e196e48c45248b"
+    },
+    {
+      "product": "reference",
+      "case": "C0p04_cycled",
+      "input": "full",
+      "wait_seconds": 20,
+      "raw_sha256": "7a16640129b157ca03249d36c39589e57925addefa0d743b0f8cdd3b4e3e4257"
+    },
+    {
+      "product": "reference",
+      "case": "C0p04_cycled",
+      "input": "half",
+      "wait_seconds": 2,
+      "raw_sha256": "ec0675d606ca9873a454846ac377e3d4545c80d2538eb4df049a0f536ab39c57"
+    },
+    {
+      "product": "reference",
+      "case": "C0p04_cycled",
+      "input": "half",
+      "wait_seconds": 10,
+      "raw_sha256": "cf016cc9a6d213a63b0bd1ee8f2fb90f0d20e9c4384a6326ed30d416c8474d39"
+    },
+    {
+      "product": "reference",
+      "case": "C0p04_cycled",
+      "input": "half",
+      "wait_seconds": 20,
+      "raw_sha256": "7e435d095e77c9959878c7e38fcf4ab9fb34bd2c5693224105c2cbf069ee2f2e"
+    },
+    {
+      "product": "reference",
+      "case": "C0p11_static",
+      "input": "full",
+      "wait_seconds": 2,
+      "raw_sha256": "2bbe09abaa77f22471c04fa76a6cd5b4fda3ae04e37c9e2acf6730155fa5ac28"
+    },
+    {
+      "product": "reference",
+      "case": "C0p11_static",
+      "input": "full",
+      "wait_seconds": 10,
+      "raw_sha256": "922b811bb0d8dd64015bc367cbab41c23e3104cea46775b8a9c04901e1c54fb8"
+    },
+    {
+      "product": "reference",
+      "case": "C0p11_static",
+      "input": "full",
+      "wait_seconds": 20,
+      "raw_sha256": "b9f3a77cbff74a20e1f1fe07056e4cc9c7cb4568b339928edf7e83223e697a73"
+    },
+    {
+      "product": "reference",
+      "case": "C0p11_static",
+      "input": "half",
+      "wait_seconds": 2,
+      "raw_sha256": "a4bab99795ff003c01166f86f6bc53bf451769b07aeee83b0ca7177a91b9fa6a"
+    },
+    {
+      "product": "reference",
+      "case": "C0p11_static",
+      "input": "half",
+      "wait_seconds": 10,
+      "raw_sha256": "ef9bf7802a5bcf8b21870a016c6601ce89aa72b57382033c1d51eac00e20a650"
+    },
+    {
+      "product": "reference",
+      "case": "C0p11_static",
+      "input": "half",
+      "wait_seconds": 20,
+      "raw_sha256": "32b1fcbc64e422747990e253facefd0e87b2371921efd2d7bd7ef81ae3b280f4"
+    },
+    {
+      "product": "reference",
+      "case": "C0p11_fromlow",
+      "input": "full",
+      "wait_seconds": 2,
+      "raw_sha256": "2e11bda711b760b02b7f442bda6ce21e0002d301593a997b91366ab567464e7b"
+    },
+    {
+      "product": "reference",
+      "case": "C0p11_fromlow",
+      "input": "full",
+      "wait_seconds": 10,
+      "raw_sha256": "4b9f373cdf6362124f3e327fb25afbd3c26bc6b5b0f52350df2ab6330d551feb"
+    },
+    {
+      "product": "reference",
+      "case": "C0p11_fromlow",
+      "input": "full",
+      "wait_seconds": 20,
+      "raw_sha256": "57d606cd4b92eb16e4137f7a46ff9e21d137ba3443e3885473666d41603561c0"
+    },
+    {
+      "product": "reference",
+      "case": "C0p11_fromlow",
+      "input": "half",
+      "wait_seconds": 2,
+      "raw_sha256": "62fb500328a1ed47a5f6fabfba9d772cb1cabf1e84d2ca4a0548c4d3c4cbe5b4"
+    },
+    {
+      "product": "reference",
+      "case": "C0p11_fromlow",
+      "input": "half",
+      "wait_seconds": 10,
+      "raw_sha256": "b7aeb4a2cf1fe71f1366e382eab911d702a9d15a23d9517b88cc139a456063ba"
+    },
+    {
+      "product": "reference",
+      "case": "C0p11_fromlow",
+      "input": "half",
+      "wait_seconds": 20,
+      "raw_sha256": "31e5f35de2b19889461878b3997207672d957a6413dcd0fbe20ea04cfef0639d"
+    },
+    {
+      "product": "reference",
+      "case": "C0p11_fromhigh",
+      "input": "full",
+      "wait_seconds": 2,
+      "raw_sha256": "556fda6853633c5d15f22f5d354a0f70922670c1806c97a3eb43ac17b58add91"
+    },
+    {
+      "product": "reference",
+      "case": "C0p11_fromhigh",
+      "input": "full",
+      "wait_seconds": 10,
+      "raw_sha256": "5a1f4c8f67de57559eed98a70770207ddbe3adb7adea2c10136d92b22a026b0b"
+    },
+    {
+      "product": "reference",
+      "case": "C0p11_fromhigh",
+      "input": "full",
+      "wait_seconds": 20,
+      "raw_sha256": "d9afa2293eba4f81b5313c46cc0d887ed4077859e9ceb6ddfbea978387ad2826"
+    },
+    {
+      "product": "reference",
+      "case": "C0p11_fromhigh",
+      "input": "half",
+      "wait_seconds": 2,
+      "raw_sha256": "275add7ab243b9c79846c61207e6aa56951d31f453befc2514a327ac245031ae"
+    },
+    {
+      "product": "reference",
+      "case": "C0p11_fromhigh",
+      "input": "half",
+      "wait_seconds": 10,
+      "raw_sha256": "29de31e0edd4904e3a8d83d364857453fcceec15daf712d820df9fbef27cc570"
+    },
+    {
+      "product": "reference",
+      "case": "C0p11_fromhigh",
+      "input": "half",
+      "wait_seconds": 20,
+      "raw_sha256": "5f14080d397aeafc2127eeb9ca23ecd103b403dbdfdc8fe4465334ef4eacc437"
+    },
+    {
+      "product": "reference",
+      "case": "C0p11_cycled",
+      "input": "full",
+      "wait_seconds": 2,
+      "raw_sha256": "0d50e522c1f664459d3dcffabbe17e67eaa6ca2acc0cf3c3c301c7ea0acbb206"
+    },
+    {
+      "product": "reference",
+      "case": "C0p11_cycled",
+      "input": "full",
+      "wait_seconds": 10,
+      "raw_sha256": "acc76a1e666223c8440b6003f7205f6c1544a1330a8ff6f249bcf388c37b2aa4"
+    },
+    {
+      "product": "reference",
+      "case": "C0p11_cycled",
+      "input": "full",
+      "wait_seconds": 20,
+      "raw_sha256": "54c8d679b8f41dcf6842cfde8e170538aa30ae00370db4b8b6e2d3627bfc87ba"
+    },
+    {
+      "product": "reference",
+      "case": "C0p11_cycled",
+      "input": "half",
+      "wait_seconds": 2,
+      "raw_sha256": "a10dbdab43bca043abf86d2baefbccdb884866f2802125b7ff5f8ea6b24edc05"
+    },
+    {
+      "product": "reference",
+      "case": "C0p11_cycled",
+      "input": "half",
+      "wait_seconds": 10,
+      "raw_sha256": "d003d20f6f0c280972dc50b09206890ad5ce87f09e5c1696f42ce9e1bf3d723b"
+    },
+    {
+      "product": "reference",
+      "case": "C0p11_cycled",
+      "input": "half",
+      "wait_seconds": 20,
+      "raw_sha256": "71e0fd8402b7606d5eb9640880b0b0cd9b7041ef4d8b5d93a792367f6e6c34b9"
+    },
+    {
+      "product": "reference",
+      "case": "C1p0_static",
+      "input": "full",
+      "wait_seconds": 2,
+      "raw_sha256": "4274fb902732e2fc49229ff51ea7528ec0ba5a0d30a9e2c81a84682ee2868beb"
+    },
+    {
+      "product": "reference",
+      "case": "C1p0_static",
+      "input": "full",
+      "wait_seconds": 10,
+      "raw_sha256": "f05f607e3e53e3a500edb0df61574eb88583e4609d319ea210f9563b1ebdd3f1"
+    },
+    {
+      "product": "reference",
+      "case": "C1p0_static",
+      "input": "full",
+      "wait_seconds": 20,
+      "raw_sha256": "d09f9f50c0163136bf5caa4b210e3c1cc7f2da2e53412467d2a2c1747d5f38aa"
+    },
+    {
+      "product": "reference",
+      "case": "C1p0_static",
+      "input": "half",
+      "wait_seconds": 2,
+      "raw_sha256": "75a3574c36852b6b1a0b3fec61ca1c1e8a44b5a57c62188e74dbe9cae07e110d"
+    },
+    {
+      "product": "reference",
+      "case": "C1p0_static",
+      "input": "half",
+      "wait_seconds": 10,
+      "raw_sha256": "1dc3e6ff80a00dcd6215ea8a85956531104133f2d9a7845e8b2aadc160c7d9f0"
+    },
+    {
+      "product": "reference",
+      "case": "C1p0_static",
+      "input": "half",
+      "wait_seconds": 20,
+      "raw_sha256": "60b2ea270b3f8a3750a37cb9e12b030fc1f5a244cfe39c2713be366f0d34fc01"
+    },
+    {
+      "product": "reference",
+      "case": "C1p0_fromlow",
+      "input": "full",
+      "wait_seconds": 2,
+      "raw_sha256": "4274fb902732e2fc49229ff51ea7528ec0ba5a0d30a9e2c81a84682ee2868beb"
+    },
+    {
+      "product": "reference",
+      "case": "C1p0_fromlow",
+      "input": "full",
+      "wait_seconds": 10,
+      "raw_sha256": "f05f607e3e53e3a500edb0df61574eb88583e4609d319ea210f9563b1ebdd3f1"
+    },
+    {
+      "product": "reference",
+      "case": "C1p0_fromlow",
+      "input": "full",
+      "wait_seconds": 20,
+      "raw_sha256": "d09f9f50c0163136bf5caa4b210e3c1cc7f2da2e53412467d2a2c1747d5f38aa"
+    },
+    {
+      "product": "reference",
+      "case": "C1p0_fromlow",
+      "input": "half",
+      "wait_seconds": 2,
+      "raw_sha256": "75a3574c36852b6b1a0b3fec61ca1c1e8a44b5a57c62188e74dbe9cae07e110d"
+    },
+    {
+      "product": "reference",
+      "case": "C1p0_fromlow",
+      "input": "half",
+      "wait_seconds": 10,
+      "raw_sha256": "1dc3e6ff80a00dcd6215ea8a85956531104133f2d9a7845e8b2aadc160c7d9f0"
+    },
+    {
+      "product": "reference",
+      "case": "C1p0_fromlow",
+      "input": "half",
+      "wait_seconds": 20,
+      "raw_sha256": "60b2ea270b3f8a3750a37cb9e12b030fc1f5a244cfe39c2713be366f0d34fc01"
+    },
+    {
+      "product": "reference",
+      "case": "C1p0_fromhigh",
+      "input": "full",
+      "wait_seconds": 2,
+      "raw_sha256": "4274fb902732e2fc49229ff51ea7528ec0ba5a0d30a9e2c81a84682ee2868beb"
+    },
+    {
+      "product": "reference",
+      "case": "C1p0_fromhigh",
+      "input": "full",
+      "wait_seconds": 10,
+      "raw_sha256": "f05f607e3e53e3a500edb0df61574eb88583e4609d319ea210f9563b1ebdd3f1"
+    },
+    {
+      "product": "reference",
+      "case": "C1p0_fromhigh",
+      "input": "full",
+      "wait_seconds": 20,
+      "raw_sha256": "d09f9f50c0163136bf5caa4b210e3c1cc7f2da2e53412467d2a2c1747d5f38aa"
+    },
+    {
+      "product": "reference",
+      "case": "C1p0_fromhigh",
+      "input": "half",
+      "wait_seconds": 2,
+      "raw_sha256": "75a3574c36852b6b1a0b3fec61ca1c1e8a44b5a57c62188e74dbe9cae07e110d"
+    },
+    {
+      "product": "reference",
+      "case": "C1p0_fromhigh",
+      "input": "half",
+      "wait_seconds": 10,
+      "raw_sha256": "1dc3e6ff80a00dcd6215ea8a85956531104133f2d9a7845e8b2aadc160c7d9f0"
+    },
+    {
+      "product": "reference",
+      "case": "C1p0_fromhigh",
+      "input": "half",
+      "wait_seconds": 20,
+      "raw_sha256": "60b2ea270b3f8a3750a37cb9e12b030fc1f5a244cfe39c2713be366f0d34fc01"
+    },
+    {
+      "product": "reference",
+      "case": "C1p0_cycled",
+      "input": "full",
+      "wait_seconds": 2,
+      "raw_sha256": "4274fb902732e2fc49229ff51ea7528ec0ba5a0d30a9e2c81a84682ee2868beb"
+    },
+    {
+      "product": "reference",
+      "case": "C1p0_cycled",
+      "input": "full",
+      "wait_seconds": 10,
+      "raw_sha256": "f05f607e3e53e3a500edb0df61574eb88583e4609d319ea210f9563b1ebdd3f1"
+    },
+    {
+      "product": "reference",
+      "case": "C1p0_cycled",
+      "input": "full",
+      "wait_seconds": 20,
+      "raw_sha256": "d09f9f50c0163136bf5caa4b210e3c1cc7f2da2e53412467d2a2c1747d5f38aa"
+    },
+    {
+      "product": "reference",
+      "case": "C1p0_cycled",
+      "input": "half",
+      "wait_seconds": 2,
+      "raw_sha256": "75a3574c36852b6b1a0b3fec61ca1c1e8a44b5a57c62188e74dbe9cae07e110d"
+    },
+    {
+      "product": "reference",
+      "case": "C1p0_cycled",
+      "input": "half",
+      "wait_seconds": 10,
+      "raw_sha256": "1dc3e6ff80a00dcd6215ea8a85956531104133f2d9a7845e8b2aadc160c7d9f0"
+    },
+    {
+      "product": "reference",
+      "case": "C1p0_cycled",
+      "input": "half",
+      "wait_seconds": 20,
+      "raw_sha256": "60b2ea270b3f8a3750a37cb9e12b030fc1f5a244cfe39c2713be366f0d34fc01"
+    },
+    {
+      "product": "fatstack",
+      "case": "C0p0_static",
+      "input": "full",
+      "wait_seconds": 2,
+      "raw_sha256": "c6402fa5d612e5b040285e380b3ba0ae4d963c73364636164e56526d34c8fec9"
+    },
+    {
+      "product": "fatstack",
+      "case": "C0p0_static",
+      "input": "full",
+      "wait_seconds": 10,
+      "raw_sha256": "1cb78e8b27a20f1818bea2b41adf2797c6f680ce00947de25f9a8b43c1c0f75e"
+    },
+    {
+      "product": "fatstack",
+      "case": "C0p0_static",
+      "input": "full",
+      "wait_seconds": 20,
+      "raw_sha256": "66ac89840a57e3ac296a27b13b70a75113ed7e7d56d7e1ed54c4d37e7580febf"
+    },
+    {
+      "product": "fatstack",
+      "case": "C0p0_static",
+      "input": "half",
+      "wait_seconds": 2,
+      "raw_sha256": "75327e2ad3719fa0669f6aa817ce92ee4ded150c631a22ae58086ad3617c7d90"
+    },
+    {
+      "product": "fatstack",
+      "case": "C0p0_static",
+      "input": "half",
+      "wait_seconds": 10,
+      "raw_sha256": "7316d806020b08a78575c0a40f5746425e1332200b9eedb50d53a9336beabbc1"
+    },
+    {
+      "product": "fatstack",
+      "case": "C0p0_static",
+      "input": "half",
+      "wait_seconds": 20,
+      "raw_sha256": "8d1caf47cd0c644f7225eddbc25967cadbaa6bdd0f94109ed356eddb2177a656"
+    },
+    {
+      "product": "fatstack",
+      "case": "C0p0_fromlow",
+      "input": "full",
+      "wait_seconds": 2,
+      "raw_sha256": "c6402fa5d612e5b040285e380b3ba0ae4d963c73364636164e56526d34c8fec9"
+    },
+    {
+      "product": "fatstack",
+      "case": "C0p0_fromlow",
+      "input": "full",
+      "wait_seconds": 10,
+      "raw_sha256": "1cb78e8b27a20f1818bea2b41adf2797c6f680ce00947de25f9a8b43c1c0f75e"
+    },
+    {
+      "product": "fatstack",
+      "case": "C0p0_fromlow",
+      "input": "full",
+      "wait_seconds": 20,
+      "raw_sha256": "66ac89840a57e3ac296a27b13b70a75113ed7e7d56d7e1ed54c4d37e7580febf"
+    },
+    {
+      "product": "fatstack",
+      "case": "C0p0_fromlow",
+      "input": "half",
+      "wait_seconds": 2,
+      "raw_sha256": "75327e2ad3719fa0669f6aa817ce92ee4ded150c631a22ae58086ad3617c7d90"
+    },
+    {
+      "product": "fatstack",
+      "case": "C0p0_fromlow",
+      "input": "half",
+      "wait_seconds": 10,
+      "raw_sha256": "7316d806020b08a78575c0a40f5746425e1332200b9eedb50d53a9336beabbc1"
+    },
+    {
+      "product": "fatstack",
+      "case": "C0p0_fromlow",
+      "input": "half",
+      "wait_seconds": 20,
+      "raw_sha256": "8d1caf47cd0c644f7225eddbc25967cadbaa6bdd0f94109ed356eddb2177a656"
+    },
+    {
+      "product": "fatstack",
+      "case": "C0p0_fromhigh",
+      "input": "full",
+      "wait_seconds": 2,
+      "raw_sha256": "da7854325340505843fa0471b5e5c75f877392e3ea66fc8bc72b42ee1be0cfef"
+    },
+    {
+      "product": "fatstack",
+      "case": "C0p0_fromhigh",
+      "input": "full",
+      "wait_seconds": 10,
+      "raw_sha256": "cd1e6bf20447e7ff90a72a5e57215c5cd002d6cbbbb27da373d87f54216c6b4b"
+    },
+    {
+      "product": "fatstack",
+      "case": "C0p0_fromhigh",
+      "input": "full",
+      "wait_seconds": 20,
+      "raw_sha256": "4bff81a5eeb3bbdca0042ebd646c268ea72f4052f4b43f5c4e469b22130f405a"
+    },
+    {
+      "product": "fatstack",
+      "case": "C0p0_fromhigh",
+      "input": "half",
+      "wait_seconds": 2,
+      "raw_sha256": "ae62d2004cab8f4a8e2bf563220b6a0f5327540568578c5126daea365da5f6ca"
+    },
+    {
+      "product": "fatstack",
+      "case": "C0p0_fromhigh",
+      "input": "half",
+      "wait_seconds": 10,
+      "raw_sha256": "f5591a7925efc29a3d6f356c549dc335504610c3214e5ab0c15a67e3fa6deb8a"
+    },
+    {
+      "product": "fatstack",
+      "case": "C0p0_fromhigh",
+      "input": "half",
+      "wait_seconds": 20,
+      "raw_sha256": "f7c47a31329f63b3259eda1a8c1eca918833e9e7f276712a579e4a37b2e66d45"
+    },
+    {
+      "product": "fatstack",
+      "case": "C0p0_cycled",
+      "input": "full",
+      "wait_seconds": 2,
+      "raw_sha256": "9768e8261aa85d951c2209db2a2cd7f44bbffb2696465d1ed48ca2463e064d48"
+    },
+    {
+      "product": "fatstack",
+      "case": "C0p0_cycled",
+      "input": "full",
+      "wait_seconds": 10,
+      "raw_sha256": "1cb78e8b27a20f1818bea2b41adf2797c6f680ce00947de25f9a8b43c1c0f75e"
+    },
+    {
+      "product": "fatstack",
+      "case": "C0p0_cycled",
+      "input": "full",
+      "wait_seconds": 20,
+      "raw_sha256": "66ac89840a57e3ac296a27b13b70a75113ed7e7d56d7e1ed54c4d37e7580febf"
+    },
+    {
+      "product": "fatstack",
+      "case": "C0p0_cycled",
+      "input": "half",
+      "wait_seconds": 2,
+      "raw_sha256": "66c9e725c9260e7803a9dfa98c7da193d55fc5c2d1a5a6d92708a8043cade2fb"
+    },
+    {
+      "product": "fatstack",
+      "case": "C0p0_cycled",
+      "input": "half",
+      "wait_seconds": 10,
+      "raw_sha256": "7316d806020b08a78575c0a40f5746425e1332200b9eedb50d53a9336beabbc1"
+    },
+    {
+      "product": "fatstack",
+      "case": "C0p0_cycled",
+      "input": "half",
+      "wait_seconds": 20,
+      "raw_sha256": "8d1caf47cd0c644f7225eddbc25967cadbaa6bdd0f94109ed356eddb2177a656"
+    },
+    {
+      "product": "fatstack",
+      "case": "C0p04_static",
+      "input": "full",
+      "wait_seconds": 2,
+      "raw_sha256": "f7a0cf09634148c5aab1bd246f0604f20f383cc478eacec7a8c819f2982de188"
+    },
+    {
+      "product": "fatstack",
+      "case": "C0p04_static",
+      "input": "full",
+      "wait_seconds": 10,
+      "raw_sha256": "0d235247e099b9f967722d6fb332f61758d1aac9d866213d2435773031313ebf"
+    },
+    {
+      "product": "fatstack",
+      "case": "C0p04_static",
+      "input": "full",
+      "wait_seconds": 20,
+      "raw_sha256": "423f4243a4a6d1f92e9b1a10a3ad8bebc3319dec1e589529bfb309ce85d3e3aa"
+    },
+    {
+      "product": "fatstack",
+      "case": "C0p04_static",
+      "input": "half",
+      "wait_seconds": 2,
+      "raw_sha256": "5d6be97028d64e75bf5c29a0afd84fb84efc0a37af4ee825586356663e755860"
+    },
+    {
+      "product": "fatstack",
+      "case": "C0p04_static",
+      "input": "half",
+      "wait_seconds": 10,
+      "raw_sha256": "bf76b759d8ac6e57d57b164d53833ab8621507b083cac1917e9b9100ab5ce04e"
+    },
+    {
+      "product": "fatstack",
+      "case": "C0p04_static",
+      "input": "half",
+      "wait_seconds": 20,
+      "raw_sha256": "94b603f24af0aec7b58c90e27358ace50d7df67afc247bfa27ecec683a2635c3"
+    },
+    {
+      "product": "fatstack",
+      "case": "C0p04_fromlow",
+      "input": "full",
+      "wait_seconds": 2,
+      "raw_sha256": "a960acaaba85f5e5d8bd9e53650a2fc637d331cf44ec41e27edad6f504cf8f82"
+    },
+    {
+      "product": "fatstack",
+      "case": "C0p04_fromlow",
+      "input": "full",
+      "wait_seconds": 10,
+      "raw_sha256": "e7b30edbc96ec5bd7b38647f13046696c959585637eb8ebcbc6b61a24a190bc9"
+    },
+    {
+      "product": "fatstack",
+      "case": "C0p04_fromlow",
+      "input": "full",
+      "wait_seconds": 20,
+      "raw_sha256": "b7c7d785a0b61a0c708b6f719a171917c0f92ad96f9b3d647809ef37ac960a9d"
+    },
+    {
+      "product": "fatstack",
+      "case": "C0p04_fromlow",
+      "input": "half",
+      "wait_seconds": 2,
+      "raw_sha256": "b27ca627e39cb51a61587fbeb293e6cf1a5aba366c63c144c6daad04ec0eb855"
+    },
+    {
+      "product": "fatstack",
+      "case": "C0p04_fromlow",
+      "input": "half",
+      "wait_seconds": 10,
+      "raw_sha256": "ddf4ac71d41e7f0a25654f8d71f992f176938b76bc17911c33304629d93972e6"
+    },
+    {
+      "product": "fatstack",
+      "case": "C0p04_fromlow",
+      "input": "half",
+      "wait_seconds": 20,
+      "raw_sha256": "9b19a073253d7676b6effeb9ae36ac8a3c48a8ae26328bfdb81754539ec1ec37"
+    },
+    {
+      "product": "fatstack",
+      "case": "C0p04_fromhigh",
+      "input": "full",
+      "wait_seconds": 2,
+      "raw_sha256": "db35846f854c1536c7d3159d6e5491fd5e35d53a36edc543d680dd507340d444"
+    },
+    {
+      "product": "fatstack",
+      "case": "C0p04_fromhigh",
+      "input": "full",
+      "wait_seconds": 10,
+      "raw_sha256": "e7b30edbc96ec5bd7b38647f13046696c959585637eb8ebcbc6b61a24a190bc9"
+    },
+    {
+      "product": "fatstack",
+      "case": "C0p04_fromhigh",
+      "input": "full",
+      "wait_seconds": 20,
+      "raw_sha256": "b7c7d785a0b61a0c708b6f719a171917c0f92ad96f9b3d647809ef37ac960a9d"
+    },
+    {
+      "product": "fatstack",
+      "case": "C0p04_fromhigh",
+      "input": "half",
+      "wait_seconds": 2,
+      "raw_sha256": "971bbb5a3c2c93ba2723529d1cd6a5d5dc388fe6732a1be9e54ccc46bcf43b10"
+    },
+    {
+      "product": "fatstack",
+      "case": "C0p04_fromhigh",
+      "input": "half",
+      "wait_seconds": 10,
+      "raw_sha256": "ddf4ac71d41e7f0a25654f8d71f992f176938b76bc17911c33304629d93972e6"
+    },
+    {
+      "product": "fatstack",
+      "case": "C0p04_fromhigh",
+      "input": "half",
+      "wait_seconds": 20,
+      "raw_sha256": "9b19a073253d7676b6effeb9ae36ac8a3c48a8ae26328bfdb81754539ec1ec37"
+    },
+    {
+      "product": "fatstack",
+      "case": "C0p04_cycled",
+      "input": "full",
+      "wait_seconds": 2,
+      "raw_sha256": "1163777aa9096b9958e70a0a88965e879291e7dba82d2ea53b82a304d3957d2b"
+    },
+    {
+      "product": "fatstack",
+      "case": "C0p04_cycled",
+      "input": "full",
+      "wait_seconds": 10,
+      "raw_sha256": "e5567fd30603ef04b7a0542e6ff03a1c5b31211afad5c828c6fd9be6c9a713f8"
+    },
+    {
+      "product": "fatstack",
+      "case": "C0p04_cycled",
+      "input": "full",
+      "wait_seconds": 20,
+      "raw_sha256": "7a943f234c54204816ee22cfe0d05cff0271828f5859d1d02ca53091523ac92d"
+    },
+    {
+      "product": "fatstack",
+      "case": "C0p04_cycled",
+      "input": "half",
+      "wait_seconds": 2,
+      "raw_sha256": "cca845cabb95fce57f30095db3b0a9c759978b0e516744cb035ae27131a328a0"
+    },
+    {
+      "product": "fatstack",
+      "case": "C0p04_cycled",
+      "input": "half",
+      "wait_seconds": 10,
+      "raw_sha256": "90bf15a66d9ba7e9676b8f543ef11e6dfbdea3ae22f5095f8f7117d833f6d9e8"
+    },
+    {
+      "product": "fatstack",
+      "case": "C0p04_cycled",
+      "input": "half",
+      "wait_seconds": 20,
+      "raw_sha256": "59094ea1f60fcc42080e24423de5c6c697eab90b92fe0c74a59b3d863e356e0f"
+    },
+    {
+      "product": "fatstack",
+      "case": "C0p11_static",
+      "input": "full",
+      "wait_seconds": 2,
+      "raw_sha256": "2ad1784814bf50d61642e16babf44c72c638664c43c9f32db6c940028d5c0d7e"
+    },
+    {
+      "product": "fatstack",
+      "case": "C0p11_static",
+      "input": "full",
+      "wait_seconds": 10,
+      "raw_sha256": "3c5e7060981d8a3855420fccb70624f12b1b6de3b6a6b949b8d81cc8a264fbbe"
+    },
+    {
+      "product": "fatstack",
+      "case": "C0p11_static",
+      "input": "full",
+      "wait_seconds": 20,
+      "raw_sha256": "7f3118deaaf5942d3a018872d2d2bc168d39ebe68cce2a8ae8f16b2e9b49e8fb"
+    },
+    {
+      "product": "fatstack",
+      "case": "C0p11_static",
+      "input": "half",
+      "wait_seconds": 2,
+      "raw_sha256": "7d0358a9ade7bb31ebe86d9d2cddbb71d89eac83f9b382fecaf15f1697e03c68"
+    },
+    {
+      "product": "fatstack",
+      "case": "C0p11_static",
+      "input": "half",
+      "wait_seconds": 10,
+      "raw_sha256": "78e852edce4a3927490b1e841fe6a2a7e33784aa5c6df3f3748c34dc4170f9d7"
+    },
+    {
+      "product": "fatstack",
+      "case": "C0p11_static",
+      "input": "half",
+      "wait_seconds": 20,
+      "raw_sha256": "ef5bba14683a67cca83ee718c46d46221c0afb891e1d8c9ea4bfd48eb5ae952d"
+    },
+    {
+      "product": "fatstack",
+      "case": "C0p11_fromlow",
+      "input": "full",
+      "wait_seconds": 2,
+      "raw_sha256": "79eaf4e56bb3992dc5b7e7d8f2d2ce635e19fe0d870874c209f378871ba3215d"
+    },
+    {
+      "product": "fatstack",
+      "case": "C0p11_fromlow",
+      "input": "full",
+      "wait_seconds": 10,
+      "raw_sha256": "3c5e7060981d8a3855420fccb70624f12b1b6de3b6a6b949b8d81cc8a264fbbe"
+    },
+    {
+      "product": "fatstack",
+      "case": "C0p11_fromlow",
+      "input": "full",
+      "wait_seconds": 20,
+      "raw_sha256": "7f3118deaaf5942d3a018872d2d2bc168d39ebe68cce2a8ae8f16b2e9b49e8fb"
+    },
+    {
+      "product": "fatstack",
+      "case": "C0p11_fromlow",
+      "input": "half",
+      "wait_seconds": 2,
+      "raw_sha256": "c952bf0dbf6df64b45fdc2d3ae088f03dbd564dd4906ce62d12ce3326b2f056d"
+    },
+    {
+      "product": "fatstack",
+      "case": "C0p11_fromlow",
+      "input": "half",
+      "wait_seconds": 10,
+      "raw_sha256": "78e852edce4a3927490b1e841fe6a2a7e33784aa5c6df3f3748c34dc4170f9d7"
+    },
+    {
+      "product": "fatstack",
+      "case": "C0p11_fromlow",
+      "input": "half",
+      "wait_seconds": 20,
+      "raw_sha256": "ef5bba14683a67cca83ee718c46d46221c0afb891e1d8c9ea4bfd48eb5ae952d"
+    },
+    {
+      "product": "fatstack",
+      "case": "C0p11_fromhigh",
+      "input": "full",
+      "wait_seconds": 2,
+      "raw_sha256": "87d03dbbcd5fa25e4f6b71831e392ccb3e0a137b6c5ae10a9b3b089b35074513"
+    },
+    {
+      "product": "fatstack",
+      "case": "C0p11_fromhigh",
+      "input": "full",
+      "wait_seconds": 10,
+      "raw_sha256": "64ef9a6b3883c9a740e4e73adc373a4cd69ed32dbb5f21c4e3bc944fe1e0686c"
+    },
+    {
+      "product": "fatstack",
+      "case": "C0p11_fromhigh",
+      "input": "full",
+      "wait_seconds": 20,
+      "raw_sha256": "36d73d2c9fbd892dd79559db2ff2fa886b52bd05831660e54aa66d272627a6a1"
+    },
+    {
+      "product": "fatstack",
+      "case": "C0p11_fromhigh",
+      "input": "half",
+      "wait_seconds": 2,
+      "raw_sha256": "3e7d74ccded8a3af3724c05fd25c42cb9cd5fb2e219074710cfa5116b83791e6"
+    },
+    {
+      "product": "fatstack",
+      "case": "C0p11_fromhigh",
+      "input": "half",
+      "wait_seconds": 10,
+      "raw_sha256": "2f96de1aea13b5f9965fc90095d2dfad6ef06ce12d7fe553a595862b9c48570a"
+    },
+    {
+      "product": "fatstack",
+      "case": "C0p11_fromhigh",
+      "input": "half",
+      "wait_seconds": 20,
+      "raw_sha256": "1b0c4c51bf61ff01de8355bf710075bf76c253d0529e9b1feef8a3250f710465"
+    },
+    {
+      "product": "fatstack",
+      "case": "C0p11_cycled",
+      "input": "full",
+      "wait_seconds": 2,
+      "raw_sha256": "38e8083ca7364acbf84298b8b1eb51e61127b66791ddb1a7fa423e6a5740a713"
+    },
+    {
+      "product": "fatstack",
+      "case": "C0p11_cycled",
+      "input": "full",
+      "wait_seconds": 10,
+      "raw_sha256": "3c5e7060981d8a3855420fccb70624f12b1b6de3b6a6b949b8d81cc8a264fbbe"
+    },
+    {
+      "product": "fatstack",
+      "case": "C0p11_cycled",
+      "input": "full",
+      "wait_seconds": 20,
+      "raw_sha256": "7f3118deaaf5942d3a018872d2d2bc168d39ebe68cce2a8ae8f16b2e9b49e8fb"
+    },
+    {
+      "product": "fatstack",
+      "case": "C0p11_cycled",
+      "input": "half",
+      "wait_seconds": 2,
+      "raw_sha256": "66ee94c9cce98947cd53292bc71b3549e13ab1353b6660a0601efc0bbdc37264"
+    },
+    {
+      "product": "fatstack",
+      "case": "C0p11_cycled",
+      "input": "half",
+      "wait_seconds": 10,
+      "raw_sha256": "78e852edce4a3927490b1e841fe6a2a7e33784aa5c6df3f3748c34dc4170f9d7"
+    },
+    {
+      "product": "fatstack",
+      "case": "C0p11_cycled",
+      "input": "half",
+      "wait_seconds": 20,
+      "raw_sha256": "ef5bba14683a67cca83ee718c46d46221c0afb891e1d8c9ea4bfd48eb5ae952d"
+    },
+    {
+      "product": "fatstack",
+      "case": "C1p0_static",
+      "input": "full",
+      "wait_seconds": 2,
+      "raw_sha256": "352d7f8b065d258f022a0aecceee41839e2d950ac029fbe19e1ea7ebeb0d8bdd"
+    },
+    {
+      "product": "fatstack",
+      "case": "C1p0_static",
+      "input": "full",
+      "wait_seconds": 10,
+      "raw_sha256": "b2f984814797d0bdcfefb15af961a8c8648200c5be5fb4241755f811ad1d8a7f"
+    },
+    {
+      "product": "fatstack",
+      "case": "C1p0_static",
+      "input": "full",
+      "wait_seconds": 20,
+      "raw_sha256": "b0e55023452298f13ebae3732d75ee26f677e9db62782f676a50649a913539ac"
+    },
+    {
+      "product": "fatstack",
+      "case": "C1p0_static",
+      "input": "half",
+      "wait_seconds": 2,
+      "raw_sha256": "7cf70fd6fbe057a9d5b87665d0557327961d8dbc8daddee4bafbb749ef107bd2"
+    },
+    {
+      "product": "fatstack",
+      "case": "C1p0_static",
+      "input": "half",
+      "wait_seconds": 10,
+      "raw_sha256": "81024639a2a1bf381c5aee9ac131246697f94361fc8eb760305dc1766d5266e3"
+    },
+    {
+      "product": "fatstack",
+      "case": "C1p0_static",
+      "input": "half",
+      "wait_seconds": 20,
+      "raw_sha256": "381a6d95d3f3f88ec3fdacb857d50160a02f2fe566bcf5d50e579cefe77ab7c5"
+    },
+    {
+      "product": "fatstack",
+      "case": "C1p0_fromlow",
+      "input": "full",
+      "wait_seconds": 2,
+      "raw_sha256": "352d7f8b065d258f022a0aecceee41839e2d950ac029fbe19e1ea7ebeb0d8bdd"
+    },
+    {
+      "product": "fatstack",
+      "case": "C1p0_fromlow",
+      "input": "full",
+      "wait_seconds": 10,
+      "raw_sha256": "b2f984814797d0bdcfefb15af961a8c8648200c5be5fb4241755f811ad1d8a7f"
+    },
+    {
+      "product": "fatstack",
+      "case": "C1p0_fromlow",
+      "input": "full",
+      "wait_seconds": 20,
+      "raw_sha256": "b0e55023452298f13ebae3732d75ee26f677e9db62782f676a50649a913539ac"
+    },
+    {
+      "product": "fatstack",
+      "case": "C1p0_fromlow",
+      "input": "half",
+      "wait_seconds": 2,
+      "raw_sha256": "7cf70fd6fbe057a9d5b87665d0557327961d8dbc8daddee4bafbb749ef107bd2"
+    },
+    {
+      "product": "fatstack",
+      "case": "C1p0_fromlow",
+      "input": "half",
+      "wait_seconds": 10,
+      "raw_sha256": "81024639a2a1bf381c5aee9ac131246697f94361fc8eb760305dc1766d5266e3"
+    },
+    {
+      "product": "fatstack",
+      "case": "C1p0_fromlow",
+      "input": "half",
+      "wait_seconds": 20,
+      "raw_sha256": "381a6d95d3f3f88ec3fdacb857d50160a02f2fe566bcf5d50e579cefe77ab7c5"
+    },
+    {
+      "product": "fatstack",
+      "case": "C1p0_fromhigh",
+      "input": "full",
+      "wait_seconds": 2,
+      "raw_sha256": "352d7f8b065d258f022a0aecceee41839e2d950ac029fbe19e1ea7ebeb0d8bdd"
+    },
+    {
+      "product": "fatstack",
+      "case": "C1p0_fromhigh",
+      "input": "full",
+      "wait_seconds": 10,
+      "raw_sha256": "b2f984814797d0bdcfefb15af961a8c8648200c5be5fb4241755f811ad1d8a7f"
+    },
+    {
+      "product": "fatstack",
+      "case": "C1p0_fromhigh",
+      "input": "full",
+      "wait_seconds": 20,
+      "raw_sha256": "b0e55023452298f13ebae3732d75ee26f677e9db62782f676a50649a913539ac"
+    },
+    {
+      "product": "fatstack",
+      "case": "C1p0_fromhigh",
+      "input": "half",
+      "wait_seconds": 2,
+      "raw_sha256": "7cf70fd6fbe057a9d5b87665d0557327961d8dbc8daddee4bafbb749ef107bd2"
+    },
+    {
+      "product": "fatstack",
+      "case": "C1p0_fromhigh",
+      "input": "half",
+      "wait_seconds": 10,
+      "raw_sha256": "81024639a2a1bf381c5aee9ac131246697f94361fc8eb760305dc1766d5266e3"
+    },
+    {
+      "product": "fatstack",
+      "case": "C1p0_fromhigh",
+      "input": "half",
+      "wait_seconds": 20,
+      "raw_sha256": "381a6d95d3f3f88ec3fdacb857d50160a02f2fe566bcf5d50e579cefe77ab7c5"
+    },
+    {
+      "product": "fatstack",
+      "case": "C1p0_cycled",
+      "input": "full",
+      "wait_seconds": 2,
+      "raw_sha256": "352d7f8b065d258f022a0aecceee41839e2d950ac029fbe19e1ea7ebeb0d8bdd"
+    },
+    {
+      "product": "fatstack",
+      "case": "C1p0_cycled",
+      "input": "full",
+      "wait_seconds": 10,
+      "raw_sha256": "b2f984814797d0bdcfefb15af961a8c8648200c5be5fb4241755f811ad1d8a7f"
+    },
+    {
+      "product": "fatstack",
+      "case": "C1p0_cycled",
+      "input": "full",
+      "wait_seconds": 20,
+      "raw_sha256": "b0e55023452298f13ebae3732d75ee26f677e9db62782f676a50649a913539ac"
+    },
+    {
+      "product": "fatstack",
+      "case": "C1p0_cycled",
+      "input": "half",
+      "wait_seconds": 2,
+      "raw_sha256": "7cf70fd6fbe057a9d5b87665d0557327961d8dbc8daddee4bafbb749ef107bd2"
+    },
+    {
+      "product": "fatstack",
+      "case": "C1p0_cycled",
+      "input": "half",
+      "wait_seconds": 10,
+      "raw_sha256": "81024639a2a1bf381c5aee9ac131246697f94361fc8eb760305dc1766d5266e3"
+    },
+    {
+      "product": "fatstack",
+      "case": "C1p0_cycled",
+      "input": "half",
+      "wait_seconds": 20,
+      "raw_sha256": "381a6d95d3f3f88ec3fdacb857d50160a02f2fe566bcf5d50e579cefe77ab7c5"
+    }
+  ],
+  "audit_script_sha256": "0dade06a4edf15bd924676363bdca8885bb1347ff5bd4f7ff18a6b5731a9ad5a"
+}

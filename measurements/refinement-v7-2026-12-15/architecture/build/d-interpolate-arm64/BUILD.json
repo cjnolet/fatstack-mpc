@@ -1,0 +1,50 @@
+{
+  "command": [
+    "/usr/bin/clang++",
+    "-std=c++17",
+    "-O3",
+    "-DNDEBUG",
+    "-mmacosx-version-min=11.0",
+    "-isystem",
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+    "-arch",
+    "arm64",
+    "-I/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v7-2026-12-15/architecture/build/d-interpolate-arm64",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v7-2026-12-15/architecture/build/d-interpolate-arm64/harness.cpp",
+    "-o",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v7-2026-12-15/architecture/build/d-interpolate-arm64/render"
+  ],
+  "returncode": 0,
+  "replacements": [
+    [
+      "a.b0 + t * (b.b0 - a.b0)",
+      "std::fma(t, b.b0 - a.b0, a.b0)"
+    ],
+    [
+      "a.b1 + t * (b.b1 - a.b1)",
+      "std::fma(t, b.b1 - a.b1, a.b1)"
+    ],
+    [
+      "a.b2 + t * (b.b2 - a.b2)",
+      "std::fma(t, b.b2 - a.b2, a.b2)"
+    ],
+    [
+      "a.a1 + t * (b.a1 - a.a1)",
+      "std::fma(t, b.a1 - a.a1, a.a1)"
+    ],
+    [
+      "a.a2 + t * (b.a2 - a.a2)",
+      "std::fma(t, b.a2 - a.a2, a.a2)"
+    ]
+  ],
+  "sources_before_render": {
+    "mpc_resources.h": "335f07fadc43bce2210a18b7c77cc841d89ad072c3efb18f7ee1702cecaecd6c",
+    "Fatstack.cpp": "1c0ac61a29eebd9ceb1604b1d8196bab7f1d7f31d9b63030b653c71d31938919",
+    "FastApproxMath.h": "045045860b5fbb610c57577b8781e4450ddf5c80eace18657dce2f45b2df6ed4",
+    "render": "9d7f234f859e80624ae02b1ef543bfd8c8bb5f3dbd66137517fced154508cc6f",
+    "harness.cpp": "ef10b88360539c0b3061e686c2d9265efa1dd17c0a98c53fde04076e93c1d9ef",
+    "mpc_vst2_abi.h": "470da1cf9b615b26d6752876e2097c14106fa1a6f665c0fb11a5035f24a1ac07",
+    "mpc_plugin.h": "ae0ae69550ba358348c43030b6d6f4c4c4c7a5f3b219cf9ffb44b57b6b4750fa",
+    "build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}
