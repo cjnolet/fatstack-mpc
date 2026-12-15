@@ -18,3 +18,9 @@ Do not overwrite the root DSP with the skin's frozen header, and do not apply th
 The user authorized installation of skin package 0.2.3 on Samsung USB at 192.168.1.20, verified 26 copied files, and approved an app restart. The package SHA-256 is `42dde85e045bd050644f74093853f2f84d2e42f93719d6dbfadb4ff02bd6079c`.
 
 After restart the user reported a completely blank editor. This is a confirmed hardware regression; local validation did not detect it. A repair is in progress in the skin conversation. The tuning conversation has been notified and asked not to overwrite the device with its separately numbered package.
+
+## Repair candidate
+
+Version 0.2.4 removes the malformed background component, uses a film-strip Output fader, and adds the requested +10 dB maximum with labelled ticks. It retains the frozen core. The local build, old-state compatibility, host, sanitizer and structural tests pass; hardware validation remains pending. Reconciliation merge: `52d67c9`.
+
+Version 0.2.4 was then installed on Samsung USB, all 26 file sizes verified, and the MPC app restarted with the user's approval. The installed ZIP SHA-256 is `2813431cffa47ca42a526660b61fdf3ddf2c5393332265f418bf3ccae8b90bbf`. User confirmation of rendering and touch behavior is pending.

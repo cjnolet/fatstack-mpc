@@ -47,7 +47,7 @@ double magnitude(const std::vector<float>& x,double hz,int rate) {
 }
 void outputTrimTests() {
     int cases=0;
-    for(int mode:{0,1,2,3}) for(float mix:{0.f,50.f,100.f}) for(float trim:{-24.f,-12.f,-6.f,0.f,6.f}) {
+    for(int mode:{0,1,2,3}) for(float mix:{0.f,50.f,100.f}) for(float trim:{-24.f,-12.f,-6.f,0.f,6.f,10.f}) {
         FatstackSkin base, adjusted;
         for(auto* p:{&base,&adjusted}) {
             p->set(1,55);p->set(2,35);p->set(4,float(mode));p->set(5,1);p->set(6,mix);
@@ -77,18 +77,18 @@ void outputTrimTests() {
     const float* inputs[]={in.data(),in.data()};float* outBase[]={a.data(),ar.data()};float* outAdjusted[]={b.data(),br.data()};
     double previous=1, maximumStep=0,last=1;
     for(int block=0;block<200;++block) {
-        if(block==10)adjusted.set(0,6);
+        if(block==10)adjusted.set(0,10);
         for(int n=0;n<128;++n)in[size_t(n)]=float(.1*std::sin(.13*(block*128+n)));
         mpc::ProcessContext c;c.inputs=inputs;c.numInputs=c.numOutputs=2;c.numFrames=128;
         c.outputs=outBase;base.process(c);c.outputs=outAdjusted;adjusted.process(c);
         for(int n=0;n<128;++n)if(std::abs(a[size_t(n)])>1e-4) {
             last=double(b[size_t(n)])/a[size_t(n)];
             maximumStep=std::max(maximumStep,std::abs(last-previous));previous=last;
-            require(last>=.99999&&last<2.00001,"Output fader overshoots on a live change");
+            require(last>=.99999&&last<std::pow(10.0,.5)+1e-5,"Output fader overshoots on a live change");
         }
     }
-    require(maximumStep<.002&&std::abs(last-std::pow(10.0,6.0/20))<1e-5,"Live Output fader does not smoothly settle at +6 dB");
-    std::cout<<"PASS "<<cases<<" stereo Output trim cases (-24..+6 dB), all modes/Mix positions with Auto Gain; smooth live fader changes\n";
+    require(maximumStep<.005&&std::abs(last-std::pow(10.0,.5))<1e-5,"Live Output fader does not smoothly settle at +10 dB");
+    std::cout<<"PASS "<<cases<<" stereo Output trim cases (-24..+10 dB), all modes/Mix positions with Auto Gain; smooth live fader changes\n";
 }
 int main() {
  try {

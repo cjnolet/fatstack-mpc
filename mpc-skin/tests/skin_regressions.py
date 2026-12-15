@@ -10,6 +10,23 @@ page = json.loads((skins / 'TUI.json').read_text())['pageData']
 defs = {d['key']: d['value'] for d in page['componentDefinitions']['localComponentDefinitions']}
 children = {e['componentData']['name']: e for e in page['tabs'][0]['componentDefinition']['componentsData']}
 
+def check_custom_data(node):
+    if isinstance(node,dict):
+        component=node.get('componentData',{})
+        if component.get('type') in defs:
+            assert component.get('data',{}).get('version')==1
+            assert component['data'].get('handleName')=='Data', 'Custom component is missing its required Data handle'
+        for value in node.values():check_custom_data(value)
+    elif isinstance(node,list):
+        for value in node:check_custom_data(value)
+check_custom_data(page)
+try:
+    check_custom_data({'componentData':{'type':'main FATNESS','data':{'version':1}}})
+except AssertionError:
+    pass
+else:
+    raise AssertionError('The blank-screen regression guard accepted a missing custom-component handle')
+
 def binding(entry):
     return {m['key']: m['value'] for m in entry['handle remapping']['map']}
 
@@ -34,9 +51,27 @@ for option in options:
         assert np.count_nonzero((np.asarray(image)[...,:3] == (255,255,255)).all(axis=2)) > 20, 'Missing baked button caption'
 assert not any(e['componentData']['type'] == 'MenuOverlay' for d in defs.values() for e in d['componentsData'])
 output=children['Output']
-assert output['componentData']['type']=='Slider'
-assert output['componentData']['data']['sliderType']=='TrackAndThumb'
-assert output['componentData']['data']['direction']=='Vertical'
+assert output['componentData']['type']=='Knob'
+assert output['componentData']['data']['knobType']=='FilmStrip'
+assert output['componentData']['data'].get('dragOrientation','Vertical')=='Vertical'
+output_sheet=Image.open(skins/output['componentData']['data']['filmStrip']).convert('RGBA')
+ox,oy,ow,oh=bounds(output)
+assert output_sheet.size==(ow,oh*output['componentData']['data']['numFrames'])
+assert output_sheet.getchannel('A').getextrema()==(255,255)
+positions=[]
+for frame in (0,126):
+    pixels=np.asarray(output_sheet.crop((0,frame*oh,ow,(frame+1)*oh)))
+    ys,xs=np.where((pixels[...,:3]==(153,139,142)).all(axis=2))
+    assert xs.size and xs.min()>0 and xs.max()<ow-1
+    assert ys.min()>0 and ys.max()<oh-1
+    positions.append(float(ys.mean()))
+assert positions[0]>positions[1], 'Output fader must move up as gain increases'
+scale=np.asarray(output_sheet.crop((0,0,ow,oh)))
+for db in (10,6,0,-6,-12,-18,-24):
+    y=round(12+(1-(db+24)/34)*(267-24))
+    expected=(255,211,0) if db==0 else (218,204,184)
+    label=scale[max(0,y-7):min(oh,y+8),2:28,:3]
+    assert np.count_nonzero((label==expected).all(axis=2))>3, f'Missing Output level tick caption {db} dB'
 assert output['bounds']['acceptsHWFocus']=='Yes'
 assert binding(output)==binding(children['Output value'])=={'Data':'Parameter 0'}
 for i in (9,10): assert not intersects(bounds(output),bounds(children[f'live meter {i}']))
@@ -73,4 +108,4 @@ for row, percent in enumerate((0, 25, 50, 75, 100)):
     contact.alpha_composite(preview.crop((720, 521, 1235, 590)), (50, row * 85 + 8))
     ImageDraw.Draw(contact).text((6, row * 85 + 30), str(percent), font=font, fill='white')
 contact.save(root / 'mix-regression-preview.png')
-print(f'PASS {frames} Mix frames; four direct, focusable, uncovered Oversampling buttons; native Output fader/value bound to parameter 0 without covering meters')
+print(f'PASS custom-component required handles; {frames} Mix frames; direct Oversampling buttons; opaque Output film-strip fader bounds/orientation and parameter-0 readout')

@@ -17,6 +17,9 @@ SKINS = PROJECT / "skins"
 FRAMES = 127
 BACKGROUND = "approved-content.png"
 PANEL = (13, 11, 16, 255)
+OUTPUT_MIN_DB, OUTPUT_MAX_DB = -24, 10
+OUTPUT_UNITY = -OUTPUT_MIN_DB / (OUTPUT_MAX_DB - OUTPUT_MIN_DB)
+OUTPUT_TICKS_DB = (10, 6, 0, -6, -12, -18, -24)
 
 
 def font(size):
@@ -123,31 +126,37 @@ def main():
             draw.rounded_rectangle((1,1,48,40),7,fill=(92,46,2,255) if on else (13,10,8,255),outline=(255,205,0,255) if on else (128,72,14,255),width=2)
             draw.text((25,21),choice,font=font(21),anchor="mm",fill="white")
             image.save(SKINS/(f"os-{choice}-"+("on.png" if on else "off.png")))
-    # Native track-and-thumb fader, beside the unobstructed OUT meter bars.
-    track=Image.new("RGBA",(48,267),(3,3,5,255));draw=ImageDraw.Draw(track)
-    draw.rounded_rectangle((1,1,46,265),10,fill=(10,8,9),outline=(128,72,14),width=2)
-    draw.rounded_rectangle((20,12,27,254),3,fill=(45,28,13),outline=(190,107,18))
-    unity_y=round(12+(1-.8)*(267-24))
-    draw.line((7,unity_y,40,unity_y),fill=(255,211,0),width=2)
-    track.save(SKINS/"output-track.png")
-    thumb=Image.new("RGBA",(44,24),(0,0,0,0));draw=ImageDraw.Draw(thumb)
-    draw.rounded_rectangle((1,1,42,22),5,fill=(153,139,142),outline=(255,223,193),width=2)
-    draw.line((7,12,36,12),fill=(255,215,0),width=2)
-    thumb.save(SKINS/"output-thumb.png")
+    # Use the same film-strip Knob parser as the working main knobs and Mix.
+    track=Image.new("RGBA",(68,267),(3,3,5,255));draw=ImageDraw.Draw(track)
+    draw.rounded_rectangle((1,1,66,265),10,fill=(10,8,9),outline=(128,72,14),width=2)
+    draw.rounded_rectangle((44,12,50,254),3,fill=(45,28,13),outline=(190,107,18))
+    for tick in OUTPUT_TICKS_DB:
+        value=(tick-OUTPUT_MIN_DB)/(OUTPUT_MAX_DB-OUTPUT_MIN_DB)
+        y=round(12+(1-value)*(267-24))
+        colour=(255,211,0) if tick==0 else (218,204,184)
+        draw.text((27,y),f"+{tick}" if tick>0 else str(tick),font=font(12),anchor="rm",fill=colour)
+        draw.line((31,y,40,y),fill=colour,width=2 if tick==0 else 1)
+    thumb=Image.new("RGBA",(34,24),(0,0,0,0));draw=ImageDraw.Draw(thumb)
+    draw.rounded_rectangle((1,1,32,22),5,fill=(153,139,142),outline=(255,223,193),width=2)
+    draw.line((5,12,28,12),fill=(255,215,0),width=2)
+    def output_frame(value):
+        frame=track.copy()
+        frame.alpha_composite(thumb,(30,round((1-value)*(267-24))))
+        return frame
+    strip("output-live.png",output_frame)
+    Image.new("RGBA",(206,42),(3,3,5,255)).save(SKINS/"os-panel.png")
     output_value=Image.new("RGBA",(90,36),(3,3,5,255));draw=ImageDraw.Draw(output_value)
     draw.rounded_rectangle((1,1,88,34),7,fill=(9,7,9),outline=(229,119,9),width=2)
     output_value.save(SKINS/"output-value.png")
-    for obsolete in ("selector-bg.png","down-arrow.png","os-on.png","os-off.png"):
+    for obsolete in ("selector-bg.png","down-arrow.png","os-on.png","os-off.png","output-track.png","output-thumb.png"):
         (SKINS/obsolete).unlink(missing_ok=True)
     defs = []
     style = {"background":"ff0d0b10", "text":"ffffed00", "muted":"ffffffff", "accent":"ffff9b16"}
     for name, bipolar in (("knob overlay",False),("knob overlay bipolar",True)):
         defs.append(obj(("key",name),("value",ui.overlay_component("KnobOverlay",ui.knob_overlay_data(bipolar),style["background"]))))
-    defs.append(obj(("key","plate"),("value",ui.component_definition([],[],"ff030305",ignore_mouse=True))))
     def entry(name, kind, data, bounds, parameter=None, focus="No"):
         mapping=[] if parameter is None else [("Data",f"Parameter {parameter}")]
         return ui.entry(name,kind,data," ".join(map(str,bounds)),focus,"Show","Always",mapping)
-    def plate(bounds): return entry("opaque plate","plate",obj(("version",1)),bounds)
     def label(kind,bounds,parameter=None,text=None,height=28,colour="ffffec00"):
         return entry("label","Label",ui.label_data(kind,colour,height,"horizontallyCentred verticallyCentred",text),bounds,parameter)
     defs.append(obj(("key","value box"),("value",ui.component_definition([], [label("Value",(0,0,157,41),height=29)], "00000000",bg_image="value-box.png"))))
@@ -164,7 +173,8 @@ def main():
         children.append(entry(f"live meter {index}","Image",meter,(x,181,20,267),index))
     # Native buttons bind directly to the parameter. Captions are baked into
     # their PNGs, with no focusable container or label over their touch targets.
-    children.append(plate((126,545,206,42)))
+    panel_data=obj(("version",2),("imageType","Regular"),("colour","0"),("image","os-panel.png"))
+    children.append(entry("Oversampling background","Image",panel_data,(126,545,206,42)))
     for index,text in enumerate(("1x","2x","4x","8x")):
         children.append(entry("Oversampling "+text,"Button",ui.button_data(f"os-{text}-on.png",f"os-{text}-off.png",index,4),(126+index*52,545,50,42),4,"Yes"))
     defs.append(obj(("key","auto toggle"),("value",ui.component_definition([ui.action("Mouse Down","Q-Link","Data","")],
@@ -176,13 +186,9 @@ def main():
     mix_value=ui.component_definition([], [label("Value",(0,0,132,54),height=26,colour="ffffffff")], "ff030305",bg_image="mix-value.png")
     defs.append(obj(("key","mix value"),("value",mix_value)))
     children.append(entry("Mix value","mix value",obj(("version",1),("handleName","Data")),(1096,530,132,54),6))
-    output_fader=obj(("version",4),("sliderType","TrackAndThumb"),("direction","Vertical"),
-                     ("thumbImage","output-thumb.png"),("thumbTrackVisible",False),
-                     ("revealedImage",""),("revealType","Normal"),("handleName","Data"))
-    track_image=obj(("version",2),("imageType","Regular"),("colour","0"),("image","output-track.png"))
-    children.append(label("Text",(1059,151,90,25),text="LEVEL",height=17,colour="ffffffff"))
-    children.append(entry("Output track","Image",track_image,(1080,181,48,267)))
-    children.append(entry("Output","Slider",output_fader,(1080,181,48,267),0,"Yes"))
+    output_fader=ui.knob_filmstrip_data("output-live.png",FRAMES)
+    children.append(label("Text",(1080,151,68,25),text="LEVEL",height=17,colour="ffffffff"))
+    children.append(entry("Output","Knob",output_fader,(1080,181,68,267),0,"Yes"))
     defs.append(obj(("key","output value"),("value",ui.component_definition([], [label("Value",(0,0,90,36),height=20,colour="ffffffff")],"ff030305",bg_image="output-value.png"))))
     children.append(entry("Output value","output value",obj(("version",1),("handleName","Data")),(1059,454,90,36),0))
     root=ui.component_definition([],children,"ff0d0b10",bg_image=BACKGROUND)
@@ -213,9 +219,8 @@ def main():
         x=126+index*52
         preview.alpha_composite(Image.open(SKINS/(f"os-{text}-"+("on.png" if index==2 else "off.png"))),(x,545))
     preview.alpha_composite(Image.open(SKINS/"mix-value.png"),(1096,530));draw=ImageDraw.Draw(preview);draw.text((1162,557),"100 %",font=font(25),anchor="mm",fill="white")
-    draw.text((1104,164),"LEVEL",font=font(16),anchor="mm",fill="white")
-    preview.alpha_composite(track,(1080,181))
-    preview.alpha_composite(thumb,(1082,181+round((1-.8)*(267-24))))
+    draw.text((1114,164),"LEVEL",font=font(16),anchor="mm",fill="white")
+    preview.alpha_composite(output_frame(OUTPUT_UNITY),(1080,181))
     preview.alpha_composite(output_value,(1059,454))
     draw=ImageDraw.Draw(preview);draw.text((1104,472),"0.0 dB",font=font(19),anchor="mm",fill="white")
     preview.save(ROOT/"skin-preview.png")

@@ -1,3 +1,14 @@
+# FATSTACK 0.2.4 validation
+
+- build-0.2.4.log: native + ARM32 + ARM64; 0 validator errors/warnings.
+- host-sim-0.2.4.log: 19 passed, 0 warnings, 0 failures, with four volatile-meter state exclusions.
+- feature-tests-0.2.4.log: ASan/UBSan, 72 Output trim cases including +10 dB and live smoothing, plus existing DSP regressions.
+- control-host-0.2.4.log: four actual previous-version chunks preserve output dB; nine rate/block cases with all seven user controls editable, all four oversampling selections and 30 Hz meter notifications.
+- skin-tests-0.2.4.log: strict required custom handles, rejected malformed fixture, 127 clean Mix frames, direct button targets, opaque Output film strips with correct bounds/upward orientation and all seven level captions.
+- blank-screen-0.2.3-diagnostic.json: exported MPC TUI matches the shipped 0.2.3 file byte-for-byte; its empty plate component lacked componentData.data.handleName. That component is removed in 0.2.4.
+
+These are local checks. The 0.2.3 blank screen is an actual hardware failure that the earlier validator missed. 0.2.4 screen/touch confirmation remains pending. The source histories were reconciled in 52d67c9 while preserving root DSP checkpoint b33e6d4 separately.
+
 # FATSTACK 0.2.3 validation
 
 - build-0.2.3.log: native/ARM32/ARM64, validator 0 errors and 0 warnings.

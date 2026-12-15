@@ -4,6 +4,7 @@
 #include <cmath>
 #include <dlfcn.h>
 #include <iostream>
+#include <string>
 #include <stdexcept>
 #include <vector>
 
@@ -29,12 +30,35 @@ static VstIntPtr callback(AEffect*, VstInt32 opcode, VstInt32 index, VstIntPtr, 
 static void require(bool ok, const char* text) { if (!ok) throw std::runtime_error(text); }
 int main(int argc, char** argv) {
     try {
-        require(argc == 2, "Expected native plugin path");
+        require(argc == 2 || argc == 3, "Expected native plugin path and optional previous-version path");
         void* library = dlopen(argv[1], RTLD_NOW | RTLD_LOCAL);
         require(library != nullptr, "Plugin could not be loaded");
         using Entry = AEffect* (*)(audioMasterCallback);
         auto entry = reinterpret_cast<Entry>(dlsym(library, "VSTPluginMain"));
         require(entry != nullptr, "VSTPluginMain missing");
+        if (argc == 3) {
+            void* legacyLibrary = dlopen(argv[2], RTLD_NOW | RTLD_LOCAL);
+            require(legacyLibrary != nullptr, "Previous-version library could not be loaded");
+            auto legacyEntry = reinterpret_cast<Entry>(dlsym(legacyLibrary, "VSTPluginMain"));
+            require(legacyEntry != nullptr, "Previous-version entry missing");
+            for (float db : {-24.f, -12.f, 0.f, 6.f}) {
+                AEffect* oldEffect = legacyEntry(callback);
+                oldEffect->dispatcher(oldEffect, effOpen, 0, 0, nullptr, 0);
+                oldEffect->setParameter(oldEffect, 0, (db + 24) / 30);
+                void* bytes = nullptr;
+                const auto size = oldEffect->dispatcher(oldEffect, effGetChunk, 0, 0, &bytes, 0);
+                require(size > 0 && bytes != nullptr, "Previous-version chunk was not saved");
+                AEffect* newEffect = entry(callback);
+                newEffect->dispatcher(newEffect, effOpen, 0, 0, nullptr, 0);
+                newEffect->dispatcher(newEffect, effSetChunk, 0, size, bytes, 0);
+                require(std::abs(newEffect->getParameter(newEffect, 0) - (db + 24) / 34) < 1e-6,
+                        "Expanded Output range changed an existing project's dB setting");
+                newEffect->dispatcher(newEffect, effClose, 0, 0, nullptr, 0);
+                oldEffect->dispatcher(oldEffect, effClose, 0, 0, nullptr, 0);
+            }
+            dlclose(legacyLibrary);
+            std::cout << "PASS four actual v0.2.3 state chunks preserve Output dB with the expanded range\n";
+        }
         double largestGapMs = 0;
         int cases = 0;
         for (int rate : {44100, 48000, 96000}) for (int block : {32, 128, 512}) {

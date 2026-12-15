@@ -130,29 +130,6 @@
                     }
                 },
                 {
-                    "key": "plate",
-                    "value": {
-                        "version": 2,
-                        "actions": [],
-                        "backgroundData": {
-                            "version": 1,
-                            "focussed": {
-                                "version": 1,
-                                "colour": "ff030305",
-                                "image": ""
-                            },
-                            "unfocussed": {
-                                "version": 1,
-                                "colour": "ff030305",
-                                "image": ""
-                            }
-                        },
-                        "ignoreMousePresses": true,
-                        "disableCoarseDataWheel": false,
-                        "componentsData": []
-                    }
-                },
-                {
                     "key": "value box",
                     "value": {
                         "version": 2,
@@ -1151,10 +1128,13 @@
                             "version": 2,
                             "componentData": {
                                 "version": 1,
-                                "name": "opaque plate",
-                                "type": "plate",
+                                "name": "Oversampling background",
+                                "type": "Image",
                                 "data": {
-                                    "version": 1
+                                    "version": 2,
+                                    "imageType": "Regular",
+                                    "colour": "0",
+                                    "image": "os-panel.png"
                                 }
                             },
                             "handle remapping": {
@@ -1428,33 +1408,7 @@
                                 "showWhenDataModelInvalid": "Show",
                                 "whenVisible": "Always",
                                 "boundsType": "Absolute",
-                                "bounds": "1059 151 90 25"
-                            }
-                        },
-                        {
-                            "version": 2,
-                            "componentData": {
-                                "version": 1,
-                                "name": "Output track",
-                                "type": "Image",
-                                "data": {
-                                    "version": 2,
-                                    "imageType": "Regular",
-                                    "colour": "0",
-                                    "image": "output-track.png"
-                                }
-                            },
-                            "handle remapping": {
-                                "version": 1,
-                                "map": []
-                            },
-                            "bounds": {
-                                "version": 1,
-                                "acceptsHWFocus": "No",
-                                "showWhenDataModelInvalid": "Show",
-                                "whenVisible": "Always",
-                                "boundsType": "Absolute",
-                                "bounds": "1080 181 48 267"
+                                "bounds": "1080 151 68 25"
                             }
                         },
                         {
@@ -1462,15 +1416,13 @@
                             "componentData": {
                                 "version": 1,
                                 "name": "Output",
-                                "type": "Slider",
+                                "type": "Knob",
                                 "data": {
-                                    "version": 4,
-                                    "sliderType": "TrackAndThumb",
-                                    "direction": "Vertical",
-                                    "thumbImage": "output-thumb.png",
-                                    "thumbTrackVisible": false,
-                                    "revealedImage": "",
-                                    "revealType": "Normal",
+                                    "version": 2,
+                                    "knobType": "FilmStrip",
+                                    "filmStrip": "output-live.png",
+                                    "numFrames": 127,
+                                    "invert": false,
                                     "handleName": "Data"
                                 }
                             },
@@ -1489,7 +1441,7 @@
                                 "showWhenDataModelInvalid": "Show",
                                 "whenVisible": "Always",
                                 "boundsType": "Absolute",
-                                "bounds": "1080 181 48 267"
+                                "bounds": "1080 181 68 267"
                             }
                         },
                         {

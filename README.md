@@ -6,9 +6,9 @@ Version 0.2.1 refines the response model identified from locally rendered refere
 
 The four parameter IDs, order, ranges, plugin UID, and seven preset names remain compatible. Color 0 is now the neutral EQ setting; the Init preset and default Color have changed from 50 to 0. Saved projects retain their explicit parameter values and will use the revised DSP.
 
-## MPC skin build 0.2.3
+## MPC skin build 0.2.4
 
-The [self-contained MPC skin variant](mpc-skin/README.md) includes the approved artwork, a visible Output fader beside the OUT meters, directly bound oversampling buttons, 30 Hz meter notifications, corrected Mix graphics, and smoother Auto Gain. Its source, regression tests, and measured results are checked in under `mpc-skin/`. Build that directory to reproduce the 0.2.3 MPC package. The root project uses the newer 0.2.1 measured core and desktop VST3. The skin variant retains its frozen 0.2.0-derived core; these package version numbers describe separate source lines. See [integration status](mpc-skin/INTEGRATION.md). Version 0.2.3 currently has a reported blank-editor regression on the MPC and is being repaired.
+The [self-contained MPC skin variant](mpc-skin/README.md) includes the approved artwork, a labelled -24 to +10 dB Output fader beside the OUT meters, directly bound oversampling buttons, 30 Hz meter notifications, corrected Mix graphics, and smoother Auto Gain. Its source, regression tests, and measured results are checked in under `mpc-skin/`. Build that directory to reproduce the 0.2.4 MPC package. The root project uses the newer 0.2.1 measured core and desktop VST3. The skin variant retains its frozen 0.2.0-derived core; these package version numbers describe separate source lines. See [integration status](mpc-skin/INTEGRATION.md). Version 0.2.4 repairs the malformed skin associated with the blank 0.2.3 editor; hardware rendering/touch confirmation is pending.
 
 ## Build and use
 
