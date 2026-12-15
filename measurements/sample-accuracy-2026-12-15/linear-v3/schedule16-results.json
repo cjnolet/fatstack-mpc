@@ -1,0 +1,2433 @@
+{
+  "scope": "Exactly16 variants:4 coefficient schedules x2 target math precisions x2 amplitude formulas. BW1.893/common reciprocal/Color0 identity+activation reset fixed. Noise endpoint raw absolute RMS ranks; stereo tones and separate aligned/odd dynamic events validate. No fitting of constants, normalization, or time alignment. All inputs are reused regression data.",
+  "helper_sha256": "61a4c548d86249a7a280e610141355b50d070980e2c075fa1af0b3d61ed1faef",
+  "header_sha256": "045045860b5fbb610c57577b8781e4450ddf5c80eace18657dce2f45b2df6ed4",
+  "candidate_count": 16,
+  "candidates": [
+    {
+      "calc": 1,
+      "amplitude": 2,
+      "schedule": 0,
+      "label": "float_linear32_update32",
+      "mode": 1,
+      "noise_absolute_loss": 1.0523785641331219e-08,
+      "cases": [
+        {
+          "sample_rate": 44100,
+          "history": "static_low",
+          "probe": "noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 5.6163782608920076e-05,
+          "rms_error": 1.7012595994723953e-05,
+          "relative_rms_error_db": -74.20653146118869,
+          "final_coefficients": [
+            1.0001490116119385,
+            -1.992077112197876,
+            0.991962194442749,
+            -1.992077112197876,
+            0.9921093583106995
+          ]
+        },
+        {
+          "sample_rate": 44100,
+          "history": "up_from_zero",
+          "probe": "noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 5.342096571744892e-05,
+          "rms_error": 1.6656672001976754e-05,
+          "relative_rms_error_db": -74.39017965802672,
+          "final_coefficients": [
+            1.0001490116119385,
+            -1.992077112197876,
+            0.991962194442749,
+            -1.992077112197876,
+            0.9921093583106995
+          ]
+        },
+        {
+          "sample_rate": 44100,
+          "history": "down_from_high",
+          "probe": "noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 6.56608137189485e-05,
+          "rms_error": 1.9409196588870992e-05,
+          "relative_rms_error_db": -73.06280849318773,
+          "final_coefficients": [
+            1.0001461505889893,
+            -1.9920785427093506,
+            0.991962194442749,
+            -1.9920785427093506,
+            0.9921104907989502
+          ]
+        },
+        {
+          "sample_rate": 96000,
+          "history": "static_low",
+          "probe": "noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 0.00020267878980249204,
+          "rms_error": 6.488863385733647e-05,
+          "relative_rms_error_db": -61.966754503450936,
+          "final_coefficients": [
+            1.0000686645507812,
+            -1.9963626861572266,
+            0.9962987899780273,
+            -1.9963626861572266,
+            0.9963675737380981
+          ]
+        },
+        {
+          "sample_rate": 96000,
+          "history": "up_from_zero",
+          "probe": "noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 0.00019076397124219435,
+          "rms_error": 6.362993960582377e-05,
+          "relative_rms_error_db": -62.13689616871029,
+          "final_coefficients": [
+            1.0000686645507812,
+            -1.9963626861572266,
+            0.9962987899780273,
+            -1.9963626861572266,
+            0.9963675737380981
+          ]
+        },
+        {
+          "sample_rate": 96000,
+          "history": "down_from_high",
+          "probe": "noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 0.00010124326707131037,
+          "rms_error": 3.6344071955855346e-05,
+          "relative_rms_error_db": -67.00160585065943,
+          "final_coefficients": [
+            1.0000665187835693,
+            -1.9963603019714355,
+            0.996300220489502,
+            -1.9963603019714355,
+            0.9963668584823608
+          ]
+        },
+        {
+          "sample_rate": 44100,
+          "history": "static_low",
+          "probe": "quiet_noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 1.8383554891168404e-08,
+          "rms_error": 4.73089112776466e-09,
+          "relative_rms_error_db": -74.44172704330086
+        },
+        {
+          "sample_rate": 44100,
+          "history": "static_low",
+          "probe": "stereo_tones.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 4.377129353094755e-05,
+          "rms_error": 1.3492855236629868e-05,
+          "relative_rms_error_db": -80.33122751700263
+        },
+        {
+          "sample_rate": 44100,
+          "history": "up_from_zero",
+          "probe": "quiet_noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 1.6343373981517062e-08,
+          "rms_error": 4.744574054201789e-09,
+          "relative_rms_error_db": -74.41664122306389
+        },
+        {
+          "sample_rate": 44100,
+          "history": "up_from_zero",
+          "probe": "stereo_tones.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 4.196375778220407e-05,
+          "rms_error": 1.2916894659421128e-05,
+          "relative_rms_error_db": -80.7101422084049
+        },
+        {
+          "sample_rate": 44100,
+          "history": "down_from_high",
+          "probe": "quiet_noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 2.0161437578621773e-08,
+          "rms_error": 5.539929322239513e-09,
+          "relative_rms_error_db": -73.0715203947954
+        },
+        {
+          "sample_rate": 44100,
+          "history": "down_from_high",
+          "probe": "stereo_tones.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 6.04004962811433e-05,
+          "rms_error": 1.5500085142893594e-05,
+          "relative_rms_error_db": -79.13091645775664
+        },
+        {
+          "sample_rate": 96000,
+          "history": "static_low",
+          "probe": "quiet_noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 4.693215295710327e-08,
+          "rms_error": 1.7546693200144766e-08,
+          "relative_rms_error_db": -62.444851869616464
+        },
+        {
+          "sample_rate": 96000,
+          "history": "static_low",
+          "probe": "stereo_tones.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 0.00022318661641676507,
+          "rms_error": 5.7643845703285576e-05,
+          "relative_rms_error_db": -67.72118366079854
+        },
+        {
+          "sample_rate": 96000,
+          "history": "up_from_zero",
+          "probe": "quiet_noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 5.098284233348051e-08,
+          "rms_error": 1.7636010473576954e-08,
+          "relative_rms_error_db": -62.40074893605278
+        },
+        {
+          "sample_rate": 96000,
+          "history": "up_from_zero",
+          "probe": "stereo_tones.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 0.00019325425650099093,
+          "rms_error": 5.970909866180299e-05,
+          "relative_rms_error_db": -67.41543310150973
+        },
+        {
+          "sample_rate": 96000,
+          "history": "down_from_high",
+          "probe": "quiet_noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 3.1011561829823894e-08,
+          "rms_error": 1.0702521060460229e-08,
+          "relative_rms_error_db": -66.73917431575097
+        },
+        {
+          "sample_rate": 96000,
+          "history": "down_from_high",
+          "probe": "stereo_tones.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 0.00016858212802975392,
+          "rms_error": 4.3266833571449586e-05,
+          "relative_rms_error_db": -70.21429937300651
+        },
+        {
+          "sample_rate": 96000,
+          "history": "aligned_dynamic",
+          "probe": "noise.wav",
+          "window": "first20ms",
+          "maximum_absolute_sample_error": 2.101482634291052e-05,
+          "rms_error": 4.3334269665486695e-06,
+          "relative_rms_error_db": -85.9273319563342
+        },
+        {
+          "sample_rate": 96000,
+          "history": "aligned_dynamic",
+          "probe": "noise.wav",
+          "window": "first250ms",
+          "maximum_absolute_sample_error": 0.00032926820601664186,
+          "rms_error": 8.145174035261796e-05,
+          "relative_rms_error_db": -60.06748455147339
+        },
+        {
+          "sample_rate": 96000,
+          "history": "aligned_dynamic",
+          "probe": "stereo_tones.wav",
+          "window": "first20ms",
+          "maximum_absolute_sample_error": 0.0001938999739292957,
+          "rms_error": 2.698837185284638e-05,
+          "relative_rms_error_db": -75.4994987057517
+        },
+        {
+          "sample_rate": 96000,
+          "history": "aligned_dynamic",
+          "probe": "stereo_tones.wav",
+          "window": "first250ms",
+          "maximum_absolute_sample_error": 0.004853185976239245,
+          "rms_error": 0.0008275883259917501,
+          "relative_rms_error_db": -44.715620448740864
+        },
+        {
+          "sample_rate": 96000,
+          "history": "odd_dynamic",
+          "probe": "noise.wav",
+          "window": "first20ms",
+          "maximum_absolute_sample_error": 2.3628806292683158e-05,
+          "rms_error": 4.8275355268734505e-06,
+          "relative_rms_error_db": -84.96949181438042
+        },
+        {
+          "sample_rate": 96000,
+          "history": "odd_dynamic",
+          "probe": "noise.wav",
+          "window": "first250ms",
+          "maximum_absolute_sample_error": 0.0005233543803339069,
+          "rms_error": 0.00011742434595507219,
+          "relative_rms_error_db": -56.889059245196506
+        },
+        {
+          "sample_rate": 96000,
+          "history": "odd_dynamic",
+          "probe": "stereo_tones.wav",
+          "window": "first20ms",
+          "maximum_absolute_sample_error": 0.00015254993290215665,
+          "rms_error": 3.471990367705758e-05,
+          "relative_rms_error_db": -73.26618170301755
+        },
+        {
+          "sample_rate": 96000,
+          "history": "odd_dynamic",
+          "probe": "stereo_tones.wav",
+          "window": "first250ms",
+          "maximum_absolute_sample_error": 0.0029138684966622252,
+          "rms_error": 0.0006340867643978364,
+          "relative_rms_error_db": -47.02648593877462
+        }
+      ]
+    },
+    {
+      "calc": 1,
+      "amplitude": 2,
+      "schedule": 1,
+      "label": "float_linear32_hold32_update64",
+      "mode": 1,
+      "noise_absolute_loss": 1.0809097080773246e-08,
+      "cases": [
+        {
+          "sample_rate": 44100,
+          "history": "static_low",
+          "probe": "noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 5.6163782608920076e-05,
+          "rms_error": 1.701259599564501e-05,
+          "relative_rms_error_db": -74.20653146071844,
+          "final_coefficients": [
+            1.0001490116119385,
+            -1.992077112197876,
+            0.991962194442749,
+            -1.992077112197876,
+            0.9921093583106995
+          ]
+        },
+        {
+          "sample_rate": 44100,
+          "history": "up_from_zero",
+          "probe": "noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 5.34209657104337e-05,
+          "rms_error": 1.6656672002133052e-05,
+          "relative_rms_error_db": -74.39017965794521,
+          "final_coefficients": [
+            1.0001490116119385,
+            -1.992077112197876,
+            0.991962194442749,
+            -1.992077112197876,
+            0.9921093583106995
+          ]
+        },
+        {
+          "sample_rate": 44100,
+          "history": "down_from_high",
+          "probe": "noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 7.744716893293146e-05,
+          "rms_error": 2.572991160369218e-05,
+          "relative_rms_error_db": -70.61419378708676,
+          "final_coefficients": [
+            1.0001461505889893,
+            -1.9920785427093506,
+            0.9919620752334595,
+            -1.9920785427093506,
+            0.9921104907989502
+          ]
+        },
+        {
+          "sample_rate": 96000,
+          "history": "static_low",
+          "probe": "noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 0.00020267878960717606,
+          "rms_error": 6.488863385957704e-05,
+          "relative_rms_error_db": -61.966754503151016,
+          "final_coefficients": [
+            1.0000686645507812,
+            -1.9963626861572266,
+            0.9962987899780273,
+            -1.9963626861572266,
+            0.9963675737380981
+          ]
+        },
+        {
+          "sample_rate": 96000,
+          "history": "up_from_zero",
+          "probe": "noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 0.00019076397135377177,
+          "rms_error": 6.362993960617222e-05,
+          "relative_rms_error_db": -62.13689616866272,
+          "final_coefficients": [
+            1.0000686645507812,
+            -1.9963626861572266,
+            0.9962987899780273,
+            -1.9963626861572266,
+            0.9963675737380981
+          ]
+        },
+        {
+          "sample_rate": 96000,
+          "history": "down_from_high",
+          "probe": "noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 0.00010124326703010722,
+          "rms_error": 3.6344071958083924e-05,
+          "relative_rms_error_db": -67.00160585012684,
+          "final_coefficients": [
+            1.0000665187835693,
+            -1.9963603019714355,
+            0.996300220489502,
+            -1.9963603019714355,
+            0.9963668584823608
+          ]
+        },
+        {
+          "sample_rate": 44100,
+          "history": "static_low",
+          "probe": "quiet_noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 1.8383554889318484e-08,
+          "rms_error": 4.730891127310451e-09,
+          "relative_rms_error_db": -74.44172704413478
+        },
+        {
+          "sample_rate": 44100,
+          "history": "static_low",
+          "probe": "stereo_tones.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 4.37712935164869e-05,
+          "rms_error": 1.349285523642038e-05,
+          "relative_rms_error_db": -80.33122751713749
+        },
+        {
+          "sample_rate": 44100,
+          "history": "up_from_zero",
+          "probe": "quiet_noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 1.634337398667888e-08,
+          "rms_error": 4.7445740541798275e-09,
+          "relative_rms_error_db": -74.4166412231041
+        },
+        {
+          "sample_rate": 44100,
+          "history": "up_from_zero",
+          "probe": "stereo_tones.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 4.196375777509864e-05,
+          "rms_error": 1.2916894656811599e-05,
+          "relative_rms_error_db": -80.71014221015966
+        },
+        {
+          "sample_rate": 44100,
+          "history": "down_from_high",
+          "probe": "quiet_noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 2.6336096719725307e-08,
+          "rms_error": 7.359558928088834e-09,
+          "relative_rms_error_db": -70.60456913552537
+        },
+        {
+          "sample_rate": 44100,
+          "history": "down_from_high",
+          "probe": "stereo_tones.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 6.573452852115524e-05,
+          "rms_error": 1.6681559678385727e-05,
+          "relative_rms_error_db": -78.49286506342507
+        },
+        {
+          "sample_rate": 96000,
+          "history": "static_low",
+          "probe": "quiet_noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 4.693215295710327e-08,
+          "rms_error": 1.754669320060849e-08,
+          "relative_rms_error_db": -62.44485186938691
+        },
+        {
+          "sample_rate": 96000,
+          "history": "static_low",
+          "probe": "stereo_tones.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 0.00022318661660419847,
+          "rms_error": 5.764384570431151e-05,
+          "relative_rms_error_db": -67.72118366064396
+        },
+        {
+          "sample_rate": 96000,
+          "history": "up_from_zero",
+          "probe": "quiet_noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 5.098284231191844e-08,
+          "rms_error": 1.7636010472647663e-08,
+          "relative_rms_error_db": -62.40074893651047
+        },
+        {
+          "sample_rate": 96000,
+          "history": "up_from_zero",
+          "probe": "stereo_tones.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 0.0001932542565055706,
+          "rms_error": 5.9709098651265285e-05,
+          "relative_rms_error_db": -67.41543310304266
+        },
+        {
+          "sample_rate": 96000,
+          "history": "down_from_high",
+          "probe": "quiet_noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 3.101156183577176e-08,
+          "rms_error": 1.070252105802206e-08,
+          "relative_rms_error_db": -66.73917431772973
+        },
+        {
+          "sample_rate": 96000,
+          "history": "down_from_high",
+          "probe": "stereo_tones.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 0.00016858212801953987,
+          "rms_error": 4.326683357320129e-05,
+          "relative_rms_error_db": -70.21429937265486
+        },
+        {
+          "sample_rate": 96000,
+          "history": "aligned_dynamic",
+          "probe": "noise.wav",
+          "window": "first20ms",
+          "maximum_absolute_sample_error": 0.005717718206733849,
+          "rms_error": 0.0006452846287256993,
+          "relative_rms_error_db": -42.46893518913016
+        },
+        {
+          "sample_rate": 96000,
+          "history": "aligned_dynamic",
+          "probe": "noise.wav",
+          "window": "first250ms",
+          "maximum_absolute_sample_error": 0.005717718206733849,
+          "rms_error": 0.00020566020723795082,
+          "relative_rms_error_db": -52.02248653300276
+        },
+        {
+          "sample_rate": 96000,
+          "history": "aligned_dynamic",
+          "probe": "stereo_tones.wav",
+          "window": "first20ms",
+          "maximum_absolute_sample_error": 0.0024877205535382557,
+          "rms_error": 0.0006553867039404127,
+          "relative_rms_error_db": -47.79307988367102
+        },
+        {
+          "sample_rate": 96000,
+          "history": "aligned_dynamic",
+          "probe": "stereo_tones.wav",
+          "window": "first250ms",
+          "maximum_absolute_sample_error": 0.006203018803847216,
+          "rms_error": 0.001134603266149705,
+          "relative_rms_error_db": -41.975026977393355
+        },
+        {
+          "sample_rate": 96000,
+          "history": "odd_dynamic",
+          "probe": "noise.wav",
+          "window": "first20ms",
+          "maximum_absolute_sample_error": 0.005369949823814862,
+          "rms_error": 0.0006172141483120471,
+          "relative_rms_error_db": -42.83528392946063
+        },
+        {
+          "sample_rate": 96000,
+          "history": "odd_dynamic",
+          "probe": "noise.wav",
+          "window": "first250ms",
+          "maximum_absolute_sample_error": 0.005369949823814862,
+          "rms_error": 0.00023115042418932595,
+          "relative_rms_error_db": -51.00632834750623
+        },
+        {
+          "sample_rate": 96000,
+          "history": "odd_dynamic",
+          "probe": "stereo_tones.wav",
+          "window": "first20ms",
+          "maximum_absolute_sample_error": 0.002376476541015412,
+          "rms_error": 0.0006629999940314727,
+          "relative_rms_error_db": -47.64748144609567
+        },
+        {
+          "sample_rate": 96000,
+          "history": "odd_dynamic",
+          "probe": "stereo_tones.wav",
+          "window": "first250ms",
+          "maximum_absolute_sample_error": 0.005903897186455301,
+          "rms_error": 0.0013204653884951937,
+          "relative_rms_error_db": -40.65491925678135
+        }
+      ]
+    },
+    {
+      "calc": 0,
+      "amplitude": 2,
+      "schedule": 1,
+      "label": "float_linear32_hold32_update64",
+      "mode": 1,
+      "noise_absolute_loss": 1.1227816742795604e-08,
+      "cases": [
+        {
+          "sample_rate": 44100,
+          "history": "static_low",
+          "probe": "noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 4.774133862192609e-05,
+          "rms_error": 1.4686578911060777e-05,
+          "relative_rms_error_db": -75.4835303743584,
+          "final_coefficients": [
+            1.0001492500305176,
+            -1.9920769929885864,
+            0.991962194442749,
+            -1.9920769929885864,
+            0.9921092987060547
+          ]
+        },
+        {
+          "sample_rate": 44100,
+          "history": "up_from_zero",
+          "probe": "noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 4.376986854001674e-05,
+          "rms_error": 1.4499692429457548e-05,
+          "relative_rms_error_db": -75.59476853494337,
+          "final_coefficients": [
+            1.0001492500305176,
+            -1.9920769929885864,
+            0.991962194442749,
+            -1.9920769929885864,
+            0.9921092987060547
+          ]
+        },
+        {
+          "sample_rate": 44100,
+          "history": "down_from_high",
+          "probe": "noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 7.744716893293146e-05,
+          "rms_error": 2.572991160494198e-05,
+          "relative_rms_error_db": -70.61419378666487,
+          "final_coefficients": [
+            1.0001461505889893,
+            -1.9920785427093506,
+            0.9919620752334595,
+            -1.9920785427093506,
+            0.9921104907989502
+          ]
+        },
+        {
+          "sample_rate": 96000,
+          "history": "static_low",
+          "probe": "noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 0.00020267878978879467,
+          "rms_error": 6.488863386023755e-05,
+          "relative_rms_error_db": -61.966754503062596,
+          "final_coefficients": [
+            1.0000686645507812,
+            -1.9963626861572266,
+            0.9962987899780273,
+            -1.9963626861572266,
+            0.9963675737380981
+          ]
+        },
+        {
+          "sample_rate": 96000,
+          "history": "up_from_zero",
+          "probe": "noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 0.00019076397124219435,
+          "rms_error": 6.362993960759095e-05,
+          "relative_rms_error_db": -62.13689616846906,
+          "final_coefficients": [
+            1.0000686645507812,
+            -1.9963626861572266,
+            0.9962987899780273,
+            -1.9963626861572266,
+            0.9963675737380981
+          ]
+        },
+        {
+          "sample_rate": 96000,
+          "history": "down_from_high",
+          "probe": "noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 0.0001245839197062948,
+          "rms_error": 4.336528210705141e-05,
+          "relative_rms_error_db": -65.46743400397145,
+          "final_coefficients": [
+            1.0000665187835693,
+            -1.9963603019714355,
+            0.9963003396987915,
+            -1.9963603019714355,
+            0.9963668584823608
+          ]
+        },
+        {
+          "sample_rate": 44100,
+          "history": "static_low",
+          "probe": "quiet_noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 1.69890120693385e-08,
+          "rms_error": 4.217674966452745e-09,
+          "relative_rms_error_db": -75.43912395874008
+        },
+        {
+          "sample_rate": 44100,
+          "history": "static_low",
+          "probe": "stereo_tones.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 4.141188763751025e-05,
+          "rms_error": 1.312525953798812e-05,
+          "relative_rms_error_db": -80.5711467373119
+        },
+        {
+          "sample_rate": 44100,
+          "history": "up_from_zero",
+          "probe": "quiet_noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 1.60486971319604e-08,
+          "rms_error": 4.194350725481869e-09,
+          "relative_rms_error_db": -75.48729096018447
+        },
+        {
+          "sample_rate": 44100,
+          "history": "up_from_zero",
+          "probe": "stereo_tones.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 3.9528229264063075e-05,
+          "rms_error": 1.2525973628056133e-05,
+          "relative_rms_error_db": -80.97707470437436
+        },
+        {
+          "sample_rate": 44100,
+          "history": "down_from_high",
+          "probe": "quiet_noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 2.6336096719725307e-08,
+          "rms_error": 7.359558928060919e-09,
+          "relative_rms_error_db": -70.60456913555831
+        },
+        {
+          "sample_rate": 44100,
+          "history": "down_from_high",
+          "probe": "stereo_tones.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 6.573452850494599e-05,
+          "rms_error": 1.6681559675837706e-05,
+          "relative_rms_error_db": -78.4928650647518
+        },
+        {
+          "sample_rate": 96000,
+          "history": "static_low",
+          "probe": "quiet_noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 4.693215295710327e-08,
+          "rms_error": 1.7546693198719468e-08,
+          "relative_rms_error_db": -62.444851870322005
+        },
+        {
+          "sample_rate": 96000,
+          "history": "static_low",
+          "probe": "stereo_tones.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 0.0002231866165674501,
+          "rms_error": 5.764384571548217e-05,
+          "relative_rms_error_db": -67.72118365896074
+        },
+        {
+          "sample_rate": 96000,
+          "history": "up_from_zero",
+          "probe": "quiet_noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 5.098284231644498e-08,
+          "rms_error": 1.7636010474239344e-08,
+          "relative_rms_error_db": -62.40074893572655
+        },
+        {
+          "sample_rate": 96000,
+          "history": "up_from_zero",
+          "probe": "stereo_tones.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 0.0001932542566237816,
+          "rms_error": 5.9709098658687936e-05,
+          "relative_rms_error_db": -67.41543310196289
+        },
+        {
+          "sample_rate": 96000,
+          "history": "down_from_high",
+          "probe": "quiet_noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 4.2152180309623534e-08,
+          "rms_error": 1.271867299959057e-08,
+          "relative_rms_error_db": -65.24006010519813
+        },
+        {
+          "sample_rate": 96000,
+          "history": "down_from_high",
+          "probe": "stereo_tones.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 0.00017235847810864735,
+          "rms_error": 4.532843175558031e-05,
+          "relative_rms_error_db": -69.80998775692628
+        },
+        {
+          "sample_rate": 96000,
+          "history": "aligned_dynamic",
+          "probe": "noise.wav",
+          "window": "first20ms",
+          "maximum_absolute_sample_error": 0.005717576571975497,
+          "rms_error": 0.0006452827914011756,
+          "relative_rms_error_db": -42.46895992057432
+        },
+        {
+          "sample_rate": 96000,
+          "history": "aligned_dynamic",
+          "probe": "noise.wav",
+          "window": "first250ms",
+          "maximum_absolute_sample_error": 0.005717576571975497,
+          "rms_error": 0.00022129271955719082,
+          "relative_rms_error_db": -51.38614939398383
+        },
+        {
+          "sample_rate": 96000,
+          "history": "aligned_dynamic",
+          "probe": "stereo_tones.wav",
+          "window": "first20ms",
+          "maximum_absolute_sample_error": 0.0024834751328469268,
+          "rms_error": 0.0006556238017017863,
+          "relative_rms_error_db": -47.78993817732723
+        },
+        {
+          "sample_rate": 96000,
+          "history": "aligned_dynamic",
+          "probe": "stereo_tones.wav",
+          "window": "first250ms",
+          "maximum_absolute_sample_error": 0.006253757303005404,
+          "rms_error": 0.0011867767843345312,
+          "relative_rms_error_db": -41.5845267241845
+        },
+        {
+          "sample_rate": 96000,
+          "history": "odd_dynamic",
+          "probe": "noise.wav",
+          "window": "first20ms",
+          "maximum_absolute_sample_error": 0.005369805422434537,
+          "rms_error": 0.0006171183158703266,
+          "relative_rms_error_db": -42.83663265849167
+        },
+        {
+          "sample_rate": 96000,
+          "history": "odd_dynamic",
+          "probe": "noise.wav",
+          "window": "first250ms",
+          "maximum_absolute_sample_error": 0.005369805422434537,
+          "rms_error": 0.00022722501904997067,
+          "relative_rms_error_db": -51.155099272569075
+        },
+        {
+          "sample_rate": 96000,
+          "history": "odd_dynamic",
+          "probe": "stereo_tones.wav",
+          "window": "first20ms",
+          "maximum_absolute_sample_error": 0.0023720955572394398,
+          "rms_error": 0.000661378834881476,
+          "relative_rms_error_db": -47.66874608154331
+        },
+        {
+          "sample_rate": 96000,
+          "history": "odd_dynamic",
+          "probe": "stereo_tones.wav",
+          "window": "first250ms",
+          "maximum_absolute_sample_error": 0.005775008556881511,
+          "rms_error": 0.0012532417913784443,
+          "relative_rms_error_db": -41.10876232550859
+        }
+      ]
+    },
+    {
+      "calc": 1,
+      "amplitude": 0,
+      "schedule": 1,
+      "label": "float_linear32_hold32_update64",
+      "mode": 1,
+      "noise_absolute_loss": 1.4181577370546092e-07,
+      "cases": [
+        {
+          "sample_rate": 44100,
+          "history": "static_low",
+          "probe": "noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 4.2352704917689166e-05,
+          "rms_error": 1.2664470162318968e-05,
+          "relative_rms_error_db": -76.77020273375845,
+          "final_coefficients": [
+            1.0001492500305176,
+            -1.992077112197876,
+            0.991962194442749,
+            -1.992077112197876,
+            0.9921094179153442
+          ]
+        },
+        {
+          "sample_rate": 44100,
+          "history": "up_from_zero",
+          "probe": "noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 4.2939491676774466e-05,
+          "rms_error": 1.2342352667133694e-05,
+          "relative_rms_error_db": -76.99398530123335,
+          "final_coefficients": [
+            1.0001492500305176,
+            -1.992077112197876,
+            0.991962194442749,
+            -1.992077112197876,
+            0.9921094179153442
+          ]
+        },
+        {
+          "sample_rate": 44100,
+          "history": "down_from_high",
+          "probe": "noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 7.975589060909422e-05,
+          "rms_error": 1.9449580692431677e-05,
+          "relative_rms_error_db": -73.04475481175537,
+          "final_coefficients": [
+            1.0001461505889893,
+            -1.9920785427093506,
+            0.9919626712799072,
+            -1.9920785427093506,
+            0.9921104907989502
+          ]
+        },
+        {
+          "sample_rate": 96000,
+          "history": "static_low",
+          "probe": "noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 0.00020267878978879467,
+          "rms_error": 6.488863386023755e-05,
+          "relative_rms_error_db": -61.966754503062596,
+          "final_coefficients": [
+            1.0000686645507812,
+            -1.9963626861572266,
+            0.9962987899780273,
+            -1.9963626861572266,
+            0.9963675737380981
+          ]
+        },
+        {
+          "sample_rate": 96000,
+          "history": "up_from_zero",
+          "probe": "noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 0.00019076397144202062,
+          "rms_error": 6.362993960880254e-05,
+          "relative_rms_error_db": -62.136896168303664,
+          "final_coefficients": [
+            1.0000686645507812,
+            -1.9963626861572266,
+            0.9962987899780273,
+            -1.9963626861572266,
+            0.9963675737380981
+          ]
+        },
+        {
+          "sample_rate": 96000,
+          "history": "down_from_high",
+          "probe": "noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 0.0013267636056865928,
+          "rms_error": 0.00036450714811047194,
+          "relative_rms_error_db": -46.976156535545506,
+          "final_coefficients": [
+            1.0000665187835693,
+            -1.9963603019714355,
+            0.996300220489502,
+            -1.9963603019714355,
+            0.9963686466217041
+          ]
+        }
+      ]
+    },
+    {
+      "calc": 1,
+      "amplitude": 0,
+      "schedule": 0,
+      "label": "float_linear32_update32",
+      "mode": 1,
+      "noise_absolute_loss": 1.4210186978198334e-07,
+      "cases": [
+        {
+          "sample_rate": 44100,
+          "history": "static_low",
+          "probe": "noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 4.235270493734705e-05,
+          "rms_error": 1.2664470161751321e-05,
+          "relative_rms_error_db": -76.77020273414777,
+          "final_coefficients": [
+            1.0001492500305176,
+            -1.992077112197876,
+            0.991962194442749,
+            -1.992077112197876,
+            0.9921094179153442
+          ]
+        },
+        {
+          "sample_rate": 44100,
+          "history": "up_from_zero",
+          "probe": "noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 4.2939491657387197e-05,
+          "rms_error": 1.2342352669854533e-05,
+          "relative_rms_error_db": -76.99398529931857,
+          "final_coefficients": [
+            1.0001492500305176,
+            -1.992077112197876,
+            0.991962194442749,
+            -1.992077112197876,
+            0.9921094179153442
+          ]
+        },
+        {
+          "sample_rate": 44100,
+          "history": "down_from_high",
+          "probe": "noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 0.00010640934978841526,
+          "rms_error": 2.57756137955395e-05,
+          "relative_rms_error_db": -70.59877935161758,
+          "final_coefficients": [
+            1.0001461505889893,
+            -1.9920785427093506,
+            0.9919627904891968,
+            -1.9920785427093506,
+            0.9921104907989502
+          ]
+        },
+        {
+          "sample_rate": 96000,
+          "history": "static_low",
+          "probe": "noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 0.00020267878978879467,
+          "rms_error": 6.488863386052758e-05,
+          "relative_rms_error_db": -61.96675450302378,
+          "final_coefficients": [
+            1.0000686645507812,
+            -1.9963626861572266,
+            0.9962987899780273,
+            -1.9963626861572266,
+            0.9963675737380981
+          ]
+        },
+        {
+          "sample_rate": 96000,
+          "history": "up_from_zero",
+          "probe": "noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 0.0001907639712771525,
+          "rms_error": 6.362993960378762e-05,
+          "relative_rms_error_db": -62.136896168988244,
+          "final_coefficients": [
+            1.0000686645507812,
+            -1.9963626861572266,
+            0.9962987899780273,
+            -1.9963626861572266,
+            0.9963675737380981
+          ]
+        },
+        {
+          "sample_rate": 96000,
+          "history": "down_from_high",
+          "probe": "noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 0.0013267636056772114,
+          "rms_error": 0.0003645071481099847,
+          "relative_rms_error_db": -46.97615653555712,
+          "final_coefficients": [
+            1.0000665187835693,
+            -1.9963603019714355,
+            0.996300220489502,
+            -1.9963603019714355,
+            0.9963686466217041
+          ]
+        }
+      ]
+    },
+    {
+      "calc": 0,
+      "amplitude": 2,
+      "schedule": 0,
+      "label": "float_linear32_update32",
+      "mode": 1,
+      "noise_absolute_loss": 1.4255563496812527e-07,
+      "cases": [
+        {
+          "sample_rate": 44100,
+          "history": "static_low",
+          "probe": "noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 6.167153917619253e-05,
+          "rms_error": 1.96533769789078e-05,
+          "relative_rms_error_db": -72.95319954428808,
+          "final_coefficients": [
+            1.0001490116119385,
+            -1.992077112197876,
+            0.9919620752334595,
+            -1.992077112197876,
+            0.9921092987060547
+          ]
+        },
+        {
+          "sample_rate": 44100,
+          "history": "up_from_zero",
+          "probe": "noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 5.980608724338865e-05,
+          "rms_error": 1.9311940414750428e-05,
+          "relative_rms_error_db": -73.10542607909085,
+          "final_coefficients": [
+            1.0001490116119385,
+            -1.992077112197876,
+            0.9919620752334595,
+            -1.992077112197876,
+            0.9921092987060547
+          ]
+        },
+        {
+          "sample_rate": 44100,
+          "history": "down_from_high",
+          "probe": "noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 7.861881697046602e-05,
+          "rms_error": 2.591647457824456e-05,
+          "relative_rms_error_db": -70.55144118905439,
+          "final_coefficients": [
+            1.0001461505889893,
+            -1.9920783042907715,
+            0.9919619560241699,
+            -1.9920783042907715,
+            0.9921103715896606
+          ]
+        },
+        {
+          "sample_rate": 96000,
+          "history": "static_low",
+          "probe": "noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 0.00020267878980249204,
+          "rms_error": 6.488863385785254e-05,
+          "relative_rms_error_db": -61.96675450338185,
+          "final_coefficients": [
+            1.0000686645507812,
+            -1.9963626861572266,
+            0.9962987899780273,
+            -1.9963626861572266,
+            0.9963675737380981
+          ]
+        },
+        {
+          "sample_rate": 96000,
+          "history": "up_from_zero",
+          "probe": "noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 0.0001907639712892123,
+          "rms_error": 6.36299396029056e-05,
+          "relative_rms_error_db": -62.13689616910864,
+          "final_coefficients": [
+            1.0000686645507812,
+            -1.9963626861572266,
+            0.9962987899780273,
+            -1.9963626861572266,
+            0.9963675737380981
+          ]
+        },
+        {
+          "sample_rate": 96000,
+          "history": "down_from_high",
+          "probe": "noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 0.0013267636056407683,
+          "rms_error": 0.0003645071481144021,
+          "relative_rms_error_db": -46.97615653545186,
+          "final_coefficients": [
+            1.0000665187835693,
+            -1.9963603019714355,
+            0.996300220489502,
+            -1.9963603019714355,
+            0.9963686466217041
+          ]
+        }
+      ]
+    },
+    {
+      "calc": 0,
+      "amplitude": 0,
+      "schedule": 0,
+      "label": "float_linear32_update32",
+      "mode": 1,
+      "noise_absolute_loss": 1.9633188512818014e-07,
+      "cases": [
+        {
+          "sample_rate": 44100,
+          "history": "static_low",
+          "probe": "noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 5.154357592986438e-05,
+          "rms_error": 1.480751090840523e-05,
+          "relative_rms_error_db": -75.41230201128685,
+          "final_coefficients": [
+            1.0001492500305176,
+            -1.992077112197876,
+            0.9919620752334595,
+            -1.992077112197876,
+            0.9921094179153442
+          ]
+        },
+        {
+          "sample_rate": 44100,
+          "history": "up_from_zero",
+          "probe": "noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 4.709028383723113e-05,
+          "rms_error": 1.4443158780633885e-05,
+          "relative_rms_error_db": -75.62870062100187,
+          "final_coefficients": [
+            1.0001492500305176,
+            -1.992077112197876,
+            0.9919620752334595,
+            -1.992077112197876,
+            0.9921094179153442
+          ]
+        },
+        {
+          "sample_rate": 44100,
+          "history": "down_from_high",
+          "probe": "noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 0.0007993112895532256,
+          "rms_error": 0.00020450294057018542,
+          "relative_rms_error_db": -52.608968527443395,
+          "final_coefficients": [
+            1.0001499652862549,
+            -1.9920785427093506,
+            0.9919618368148804,
+            -1.9920785427093506,
+            0.9921104907989502
+          ]
+        },
+        {
+          "sample_rate": 96000,
+          "history": "static_low",
+          "probe": "noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 0.00013671562536601845,
+          "rms_error": 4.078049008078707e-05,
+          "relative_rms_error_db": -66.0010783064462,
+          "final_coefficients": [
+            1.0000689029693604,
+            -1.9963626861572266,
+            0.9962987899780273,
+            -1.9963626861572266,
+            0.9963675737380981
+          ]
+        },
+        {
+          "sample_rate": 96000,
+          "history": "up_from_zero",
+          "probe": "noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 0.00011837975509976228,
+          "rms_error": 4.0068477291059394e-05,
+          "relative_rms_error_db": -66.15406962128401,
+          "final_coefficients": [
+            1.0000689029693604,
+            -1.9963626861572266,
+            0.9962987899780273,
+            -1.9963626861572266,
+            0.9963675737380981
+          ]
+        },
+        {
+          "sample_rate": 96000,
+          "history": "down_from_high",
+          "probe": "noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 0.0014119606216630581,
+          "rms_error": 0.00038834782601143643,
+          "relative_rms_error_db": -46.42585995763003,
+          "final_coefficients": [
+            1.0000665187835693,
+            -1.9963603019714355,
+            0.996300220489502,
+            -1.9963603019714355,
+            0.9963687658309937
+          ]
+        }
+      ]
+    },
+    {
+      "calc": 0,
+      "amplitude": 0,
+      "schedule": 1,
+      "label": "float_linear32_hold32_update64",
+      "mode": 1,
+      "noise_absolute_loss": 2.2061453411352184e-07,
+      "cases": [
+        {
+          "sample_rate": 44100,
+          "history": "static_low",
+          "probe": "noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 4.2352704884188186e-05,
+          "rms_error": 1.2664470161006054e-05,
+          "relative_rms_error_db": -76.77020273465891,
+          "final_coefficients": [
+            1.0001492500305176,
+            -1.992077112197876,
+            0.991962194442749,
+            -1.992077112197876,
+            0.9921094179153442
+          ]
+        },
+        {
+          "sample_rate": 44100,
+          "history": "up_from_zero",
+          "probe": "noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 4.2939491676774466e-05,
+          "rms_error": 1.234235266822819e-05,
+          "relative_rms_error_db": -76.99398530046311,
+          "final_coefficients": [
+            1.0001492500305176,
+            -1.992077112197876,
+            0.991962194442749,
+            -1.992077112197876,
+            0.9921094179153442
+          ]
+        },
+        {
+          "sample_rate": 44100,
+          "history": "down_from_high",
+          "probe": "noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 0.0010015879428973695,
+          "rms_error": 0.00025733100556990025,
+          "relative_rms_error_db": -50.61311732866436,
+          "final_coefficients": [
+            1.0001499652862549,
+            -1.9920785427093506,
+            0.9919626712799072,
+            -1.9920785427093506,
+            0.9921104907989502
+          ]
+        },
+        {
+          "sample_rate": 96000,
+          "history": "static_low",
+          "probe": "noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 0.00013671562532539816,
+          "rms_error": 4.078049008430863e-05,
+          "relative_rms_error_db": -66.00107830569615,
+          "final_coefficients": [
+            1.0000689029693604,
+            -1.9963626861572266,
+            0.9962987899780273,
+            -1.9963626861572266,
+            0.9963675737380981
+          ]
+        },
+        {
+          "sample_rate": 96000,
+          "history": "up_from_zero",
+          "probe": "noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 0.00011837975492885733,
+          "rms_error": 4.006847728597262e-05,
+          "relative_rms_error_db": -66.15406962238671,
+          "final_coefficients": [
+            1.0000689029693604,
+            -1.9963626861572266,
+            0.9962987899780273,
+            -1.9963626861572266,
+            0.9963675737380981
+          ]
+        },
+        {
+          "sample_rate": 96000,
+          "history": "down_from_high",
+          "probe": "noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 0.0014119606216215289,
+          "rms_error": 0.000388347826012361,
+          "relative_rms_error_db": -46.425859957609354,
+          "final_coefficients": [
+            1.0000665187835693,
+            -1.9963603019714355,
+            0.996300220489502,
+            -1.9963603019714355,
+            0.9963687658309937
+          ]
+        }
+      ]
+    },
+    {
+      "calc": 1,
+      "amplitude": 2,
+      "schedule": 3,
+      "label": "float_onepole32_update64",
+      "mode": 2,
+      "noise_absolute_loss": 2.289947293781933e-07,
+      "cases": [
+        {
+          "sample_rate": 44100,
+          "history": "static_low",
+          "probe": "noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 0.00046878087547104486,
+          "rms_error": 0.00012405049332827854,
+          "relative_rms_error_db": -56.94997332169614,
+          "final_coefficients": [
+            1.0001461505889893,
+            -1.9920754432678223,
+            0.9919630289077759,
+            -1.9920754432678223,
+            0.9921090602874756
+          ]
+        },
+        {
+          "sample_rate": 44100,
+          "history": "up_from_zero",
+          "probe": "noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 0.0004720740321147582,
+          "rms_error": 0.00012384311064778233,
+          "relative_rms_error_db": -56.964507296025566,
+          "final_coefficients": [
+            1.0001461505889893,
+            -1.9920754432678223,
+            0.9919630289077759,
+            -1.9920754432678223,
+            0.9921090602874756
+          ]
+        },
+        {
+          "sample_rate": 44100,
+          "history": "down_from_high",
+          "probe": "noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 0.0009047189850392573,
+          "rms_error": 0.00023151009311121048,
+          "relative_rms_error_db": -51.53156107778998,
+          "final_coefficients": [
+            1.0001497268676758,
+            -1.9920754432678223,
+            0.9919611215591431,
+            -1.9920754432678223,
+            0.9921090602874756
+          ]
+        },
+        {
+          "sample_rate": 96000,
+          "history": "static_low",
+          "probe": "noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 0.00018229119285638473,
+          "rms_error": 5.987447751008568e-05,
+          "relative_rms_error_db": -62.665292386809305,
+          "final_coefficients": [
+            1.0000662803649902,
+            -1.99635910987854,
+            0.9963005781173706,
+            -1.99635910987854,
+            0.9963668584823608
+          ]
+        },
+        {
+          "sample_rate": 96000,
+          "history": "up_from_zero",
+          "probe": "noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 0.00017309717637625788,
+          "rms_error": 5.874697085175755e-05,
+          "relative_rms_error_db": -62.83041682613147,
+          "final_coefficients": [
+            1.0000662803649902,
+            -1.99635910987854,
+            0.9963005781173706,
+            -1.99635910987854,
+            0.9963668584823608
+          ]
+        },
+        {
+          "sample_rate": 96000,
+          "history": "down_from_high",
+          "probe": "noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 0.0012046217875396337,
+          "rms_error": 0.0003709932689073493,
+          "relative_rms_error_db": -46.82295692172977,
+          "final_coefficients": [
+            1.0000698566436768,
+            -1.99635910987854,
+            0.9962987899780273,
+            -1.99635910987854,
+            0.9963668584823608
+          ]
+        }
+      ]
+    },
+    {
+      "calc": 1,
+      "amplitude": 2,
+      "schedule": 2,
+      "label": "float_onepole32_update32",
+      "mode": 2,
+      "noise_absolute_loss": 2.289947293818118e-07,
+      "cases": [
+        {
+          "sample_rate": 44100,
+          "history": "static_low",
+          "probe": "noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 0.0004687808754357814,
+          "rms_error": 0.00012405049332791875,
+          "relative_rms_error_db": -56.949973321721345,
+          "final_coefficients": [
+            1.0001461505889893,
+            -1.9920754432678223,
+            0.9919630289077759,
+            -1.9920754432678223,
+            0.9921090602874756
+          ]
+        },
+        {
+          "sample_rate": 44100,
+          "history": "up_from_zero",
+          "probe": "noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 0.00047207403209696686,
+          "rms_error": 0.00012384311064722795,
+          "relative_rms_error_db": -56.964507296064454,
+          "final_coefficients": [
+            1.0001461505889893,
+            -1.9920754432678223,
+            0.9919630289077759,
+            -1.9920754432678223,
+            0.9921090602874756
+          ]
+        },
+        {
+          "sample_rate": 44100,
+          "history": "down_from_high",
+          "probe": "noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 0.0009047189850277249,
+          "rms_error": 0.00023151009311089514,
+          "relative_rms_error_db": -51.53156107780181,
+          "final_coefficients": [
+            1.0001497268676758,
+            -1.9920754432678223,
+            0.9919611215591431,
+            -1.9920754432678223,
+            0.9921090602874756
+          ]
+        },
+        {
+          "sample_rate": 96000,
+          "history": "static_low",
+          "probe": "noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 0.00018229119284712825,
+          "rms_error": 5.987447750870687e-05,
+          "relative_rms_error_db": -62.66529238700933,
+          "final_coefficients": [
+            1.0000662803649902,
+            -1.99635910987854,
+            0.9963005781173706,
+            -1.99635910987854,
+            0.9963668584823608
+          ]
+        },
+        {
+          "sample_rate": 96000,
+          "history": "up_from_zero",
+          "probe": "noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 0.00017309717636626587,
+          "rms_error": 5.874697085512428e-05,
+          "relative_rms_error_db": -62.83041682563369,
+          "final_coefficients": [
+            1.0000662803649902,
+            -1.99635910987854,
+            0.9963005781173706,
+            -1.99635910987854,
+            0.9963668584823608
+          ]
+        },
+        {
+          "sample_rate": 96000,
+          "history": "down_from_high",
+          "probe": "noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 0.0012046217875875398,
+          "rms_error": 0.00037099326891241763,
+          "relative_rms_error_db": -46.82295692161111,
+          "final_coefficients": [
+            1.0000698566436768,
+            -1.99635910987854,
+            0.9962987899780273,
+            -1.99635910987854,
+            0.9963668584823608
+          ]
+        }
+      ]
+    },
+    {
+      "calc": 0,
+      "amplitude": 2,
+      "schedule": 2,
+      "label": "float_onepole32_update32",
+      "mode": 2,
+      "noise_absolute_loss": 2.3283729282411982e-07,
+      "cases": [
+        {
+          "sample_rate": 44100,
+          "history": "static_low",
+          "probe": "noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 0.000498308914002682,
+          "rms_error": 0.0001317710915836672,
+          "relative_rms_error_db": -56.42554036385363,
+          "final_coefficients": [
+            1.0001461505889893,
+            -1.9920754432678223,
+            0.9919630289077759,
+            -1.9920754432678223,
+            0.9921091794967651
+          ]
+        },
+        {
+          "sample_rate": 44100,
+          "history": "up_from_zero",
+          "probe": "noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 0.0005016020706183622,
+          "rms_error": 0.0001315647570540193,
+          "relative_rms_error_db": -56.439152972637174,
+          "final_coefficients": [
+            1.0001461505889893,
+            -1.9920754432678223,
+            0.9919630289077759,
+            -1.9920754432678223,
+            0.9921091794967651
+          ]
+        },
+        {
+          "sample_rate": 44100,
+          "history": "down_from_high",
+          "probe": "noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 0.0009039934967527696,
+          "rms_error": 0.00023128385531658775,
+          "relative_rms_error_db": -51.54005330928637,
+          "final_coefficients": [
+            1.0001497268676758,
+            -1.9920754432678223,
+            0.9919612407684326,
+            -1.9920754432678223,
+            0.9921091794967651
+          ]
+        },
+        {
+          "sample_rate": 96000,
+          "history": "static_low",
+          "probe": "noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 0.00018229119289862872,
+          "rms_error": 5.9874477510439924e-05,
+          "relative_rms_error_db": -62.665292386757926,
+          "final_coefficients": [
+            1.0000662803649902,
+            -1.99635910987854,
+            0.9963005781173706,
+            -1.99635910987854,
+            0.9963668584823608
+          ]
+        },
+        {
+          "sample_rate": 96000,
+          "history": "up_from_zero",
+          "probe": "noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 0.00017309717639052424,
+          "rms_error": 5.874697085612841e-05,
+          "relative_rms_error_db": -62.83041682548522,
+          "final_coefficients": [
+            1.0000662803649902,
+            -1.99635910987854,
+            0.9963005781173706,
+            -1.99635910987854,
+            0.9963668584823608
+          ]
+        },
+        {
+          "sample_rate": 96000,
+          "history": "down_from_high",
+          "probe": "noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 0.0012046217876443693,
+          "rms_error": 0.00037099326890964235,
+          "relative_rms_error_db": -46.82295692167608,
+          "final_coefficients": [
+            1.0000698566436768,
+            -1.99635910987854,
+            0.9962987899780273,
+            -1.99635910987854,
+            0.9963668584823608
+          ]
+        }
+      ]
+    },
+    {
+      "calc": 0,
+      "amplitude": 2,
+      "schedule": 3,
+      "label": "float_onepole32_update64",
+      "mode": 2,
+      "noise_absolute_loss": 2.3283729282591688e-07,
+      "cases": [
+        {
+          "sample_rate": 44100,
+          "history": "static_low",
+          "probe": "noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 0.0004983089140104674,
+          "rms_error": 0.0001317710915844459,
+          "relative_rms_error_db": -56.4255403638023,
+          "final_coefficients": [
+            1.0001461505889893,
+            -1.9920754432678223,
+            0.9919630289077759,
+            -1.9920754432678223,
+            0.9921091794967651
+          ]
+        },
+        {
+          "sample_rate": 44100,
+          "history": "up_from_zero",
+          "probe": "noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 0.0005016020706474222,
+          "rms_error": 0.00013156475705422896,
+          "relative_rms_error_db": -56.43915297262333,
+          "final_coefficients": [
+            1.0001461505889893,
+            -1.9920754432678223,
+            0.9919630289077759,
+            -1.9920754432678223,
+            0.9921091794967651
+          ]
+        },
+        {
+          "sample_rate": 44100,
+          "history": "down_from_high",
+          "probe": "noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 0.00090399349677181,
+          "rms_error": 0.0002312838553173025,
+          "relative_rms_error_db": -51.54005330925952,
+          "final_coefficients": [
+            1.0001497268676758,
+            -1.9920754432678223,
+            0.9919612407684326,
+            -1.9920754432678223,
+            0.9921091794967651
+          ]
+        },
+        {
+          "sample_rate": 96000,
+          "history": "static_low",
+          "probe": "noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 0.00018229119283286188,
+          "rms_error": 5.98744775100625e-05,
+          "relative_rms_error_db": -62.665292386812666,
+          "final_coefficients": [
+            1.0000662803649902,
+            -1.99635910987854,
+            0.9963005781173706,
+            -1.99635910987854,
+            0.9963668584823608
+          ]
+        },
+        {
+          "sample_rate": 96000,
+          "history": "up_from_zero",
+          "probe": "noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 0.00017309717644202471,
+          "rms_error": 5.874697085331153e-05,
+          "relative_rms_error_db": -62.83041682590171,
+          "final_coefficients": [
+            1.0000662803649902,
+            -1.99635910987854,
+            0.9963005781173706,
+            -1.99635910987854,
+            0.9963668584823608
+          ]
+        },
+        {
+          "sample_rate": 96000,
+          "history": "down_from_high",
+          "probe": "noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 0.0012046217875986004,
+          "rms_error": 0.00037099326891177476,
+          "relative_rms_error_db": -46.82295692162616,
+          "final_coefficients": [
+            1.0000698566436768,
+            -1.99635910987854,
+            0.9962987899780273,
+            -1.99635910987854,
+            0.9963668584823608
+          ]
+        }
+      ]
+    },
+    {
+      "calc": 1,
+      "amplitude": 0,
+      "schedule": 2,
+      "label": "float_onepole32_update32",
+      "mode": 2,
+      "noise_absolute_loss": 2.3346419786411414e-07,
+      "cases": [
+        {
+          "sample_rate": 44100,
+          "history": "static_low",
+          "probe": "noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 0.000526447621285453,
+          "rms_error": 0.00013907392514770402,
+          "relative_rms_error_db": -55.957028993871816,
+          "final_coefficients": [
+            1.0001461505889893,
+            -1.9920756816864014,
+            0.9919630289077759,
+            -1.9920756816864014,
+            0.9921092987060547
+          ]
+        },
+        {
+          "sample_rate": 44100,
+          "history": "up_from_zero",
+          "probe": "noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 0.0005297407779217972,
+          "rms_error": 0.0001388691659465387,
+          "relative_rms_error_db": -55.9698277922444,
+          "final_coefficients": [
+            1.0001461505889893,
+            -1.9920756816864014,
+            0.9919630289077759,
+            -1.9920756816864014,
+            0.9921092987060547
+          ]
+        },
+        {
+          "sample_rate": 44100,
+          "history": "down_from_high",
+          "probe": "noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 0.0008758374823064352,
+          "rms_error": 0.00022397729961182855,
+          "relative_rms_error_db": -51.818879585392565,
+          "final_coefficients": [
+            1.0001497268676758,
+            -1.9920756816864014,
+            0.9919612407684326,
+            -1.9920756816864014,
+            0.9921092987060547
+          ]
+        },
+        {
+          "sample_rate": 96000,
+          "history": "static_low",
+          "probe": "noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 0.00018229119285638473,
+          "rms_error": 5.9874477510660004e-05,
+          "relative_rms_error_db": -62.665292386725994,
+          "final_coefficients": [
+            1.0000662803649902,
+            -1.99635910987854,
+            0.9963005781173706,
+            -1.99635910987854,
+            0.9963668584823608
+          ]
+        },
+        {
+          "sample_rate": 96000,
+          "history": "up_from_zero",
+          "probe": "noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 0.00017309717640696942,
+          "rms_error": 5.8746970851708315e-05,
+          "relative_rms_error_db": -62.830416826138745,
+          "final_coefficients": [
+            1.0000662803649902,
+            -1.99635910987854,
+            0.9963005781173706,
+            -1.99635910987854,
+            0.9963668584823608
+          ]
+        },
+        {
+          "sample_rate": 96000,
+          "history": "down_from_high",
+          "probe": "noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 0.00120462178757344,
+          "rms_error": 0.0003709932689074087,
+          "relative_rms_error_db": -46.82295692172838,
+          "final_coefficients": [
+            1.0000698566436768,
+            -1.99635910987854,
+            0.9962987899780273,
+            -1.99635910987854,
+            0.9963668584823608
+          ]
+        }
+      ]
+    },
+    {
+      "calc": 1,
+      "amplitude": 0,
+      "schedule": 3,
+      "label": "float_onepole32_update64",
+      "mode": 2,
+      "noise_absolute_loss": 2.3346419786443302e-07,
+      "cases": [
+        {
+          "sample_rate": 44100,
+          "history": "static_low",
+          "probe": "noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 0.000526447621285453,
+          "rms_error": 0.00013907392514792995,
+          "relative_rms_error_db": -55.957028993857705,
+          "final_coefficients": [
+            1.0001461505889893,
+            -1.9920756816864014,
+            0.9919630289077759,
+            -1.9920756816864014,
+            0.9921092987060547
+          ]
+        },
+        {
+          "sample_rate": 44100,
+          "history": "up_from_zero",
+          "probe": "noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 0.0005297407779092933,
+          "rms_error": 0.00013886916594566814,
+          "relative_rms_error_db": -55.96982779229886,
+          "final_coefficients": [
+            1.0001461505889893,
+            -1.9920756816864014,
+            0.9919630289077759,
+            -1.9920756816864014,
+            0.9921092987060547
+          ]
+        },
+        {
+          "sample_rate": 44100,
+          "history": "down_from_high",
+          "probe": "noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 0.0008758374823128051,
+          "rms_error": 0.00022397729961044736,
+          "relative_rms_error_db": -51.81887958544613,
+          "final_coefficients": [
+            1.0001497268676758,
+            -1.9920756816864014,
+            0.9919612407684326,
+            -1.9920756816864014,
+            0.9921092987060547
+          ]
+        },
+        {
+          "sample_rate": 96000,
+          "history": "static_low",
+          "probe": "noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 0.00018229119289862872,
+          "rms_error": 5.9874477509277754e-05,
+          "relative_rms_error_db": -62.66529238692651,
+          "final_coefficients": [
+            1.0000662803649902,
+            -1.99635910987854,
+            0.9963005781173706,
+            -1.99635910987854,
+            0.9963668584823608
+          ]
+        },
+        {
+          "sample_rate": 96000,
+          "history": "up_from_zero",
+          "probe": "noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 0.00017309717631919241,
+          "rms_error": 5.874697084901457e-05,
+          "relative_rms_error_db": -62.830416826537025,
+          "final_coefficients": [
+            1.0000662803649902,
+            -1.99635910987854,
+            0.9963005781173706,
+            -1.99635910987854,
+            0.9963668584823608
+          ]
+        },
+        {
+          "sample_rate": 96000,
+          "history": "down_from_high",
+          "probe": "noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 0.0012046217875986004,
+          "rms_error": 0.0003709932689095631,
+          "relative_rms_error_db": -46.82295692167794,
+          "final_coefficients": [
+            1.0000698566436768,
+            -1.99635910987854,
+            0.9962987899780273,
+            -1.99635910987854,
+            0.9963668584823608
+          ]
+        }
+      ]
+    },
+    {
+      "calc": 0,
+      "amplitude": 0,
+      "schedule": 3,
+      "label": "float_onepole32_update64",
+      "mode": 2,
+      "noise_absolute_loss": 2.6252865165399656e-07,
+      "cases": [
+        {
+          "sample_rate": 44100,
+          "history": "static_low",
+          "probe": "noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 0.0004969186857909647,
+          "rms_error": 0.00013134889685652399,
+          "relative_rms_error_db": -56.45341464261656,
+          "final_coefficients": [
+            1.0001461505889893,
+            -1.9920756816864014,
+            0.9919630289077759,
+            -1.9920756816864014,
+            0.9921091794967651
+          ]
+        },
+        {
+          "sample_rate": 44100,
+          "history": "up_from_zero",
+          "probe": "noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 0.0005002118424120988,
+          "rms_error": 0.00013114323125812635,
+          "relative_rms_error_db": -56.46702673245959,
+          "final_coefficients": [
+            1.0001461505889893,
+            -1.9920756816864014,
+            0.9919630289077759,
+            -1.9920756816864014,
+            0.9921091794967651
+          ]
+        },
+        {
+          "sample_rate": 44100,
+          "history": "down_from_high",
+          "probe": "noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 0.0009632693911819229,
+          "rms_error": 0.0002468176287625555,
+          "relative_rms_error_db": -50.97543615808546,
+          "final_coefficients": [
+            1.0001499652862549,
+            -1.9920756816864014,
+            0.9919612407684326,
+            -1.9920756816864014,
+            0.9921091794967651
+          ]
+        },
+        {
+          "sample_rate": 96000,
+          "history": "static_low",
+          "probe": "noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 0.00024926513217370105,
+          "rms_error": 7.88921911489749e-05,
+          "relative_rms_error_db": -60.26944675270593,
+          "final_coefficients": [
+            1.0000662803649902,
+            -1.99635910987854,
+            0.9963005781173706,
+            -1.99635910987854,
+            0.9963669776916504
+          ]
+        },
+        {
+          "sample_rate": 96000,
+          "history": "up_from_zero",
+          "probe": "noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 0.00024007111572885154,
+          "rms_error": 7.785513979356047e-05,
+          "relative_rms_error_db": -60.38438061242772,
+          "final_coefficients": [
+            1.0000662803649902,
+            -1.99635910987854,
+            0.9963005781173706,
+            -1.99635910987854,
+            0.9963669776916504
+          ]
+        },
+        {
+          "sample_rate": 96000,
+          "history": "down_from_high",
+          "probe": "noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 0.0012852113851504476,
+          "rms_error": 0.000393539361893085,
+          "relative_rms_error_db": -46.31051398164339,
+          "final_coefficients": [
+            1.0000700950622559,
+            -1.99635910987854,
+            0.9962987899780273,
+            -1.99635910987854,
+            0.9963669776916504
+          ]
+        }
+      ]
+    },
+    {
+      "calc": 0,
+      "amplitude": 0,
+      "schedule": 2,
+      "label": "float_onepole32_update32",
+      "mode": 2,
+      "noise_absolute_loss": 2.6252865165526113e-07,
+      "cases": [
+        {
+          "sample_rate": 44100,
+          "history": "static_low",
+          "probe": "noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 0.0004969186857909647,
+          "rms_error": 0.00013134889685652399,
+          "relative_rms_error_db": -56.45341464261656,
+          "final_coefficients": [
+            1.0001461505889893,
+            -1.9920756816864014,
+            0.9919630289077759,
+            -1.9920756816864014,
+            0.9921091794967651
+          ]
+        },
+        {
+          "sample_rate": 44100,
+          "history": "up_from_zero",
+          "probe": "noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 0.0005002118424247692,
+          "rms_error": 0.00013114323125840721,
+          "relative_rms_error_db": -56.467026732440985,
+          "final_coefficients": [
+            1.0001461505889893,
+            -1.9920756816864014,
+            0.9919630289077759,
+            -1.9920756816864014,
+            0.9921091794967651
+          ]
+        },
+        {
+          "sample_rate": 44100,
+          "history": "down_from_high",
+          "probe": "noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 0.0009632693911517387,
+          "rms_error": 0.0002468176287612185,
+          "relative_rms_error_db": -50.97543615813251,
+          "final_coefficients": [
+            1.0001499652862549,
+            -1.9920756816864014,
+            0.9919612407684326,
+            -1.9920756816864014,
+            0.9921091794967651
+          ]
+        },
+        {
+          "sample_rate": 96000,
+          "history": "static_low",
+          "probe": "noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 0.0002492651321866213,
+          "rms_error": 7.889219114765176e-05,
+          "relative_rms_error_db": -60.269446752851614,
+          "final_coefficients": [
+            1.0000662803649902,
+            -1.99635910987854,
+            0.9963005781173706,
+            -1.99635910987854,
+            0.9963669776916504
+          ]
+        },
+        {
+          "sample_rate": 96000,
+          "history": "up_from_zero",
+          "probe": "noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 0.00024007111575127804,
+          "rms_error": 7.785513979729912e-05,
+          "relative_rms_error_db": -60.38438061201062,
+          "final_coefficients": [
+            1.0000662803649902,
+            -1.99635910987854,
+            0.9963005781173706,
+            -1.99635910987854,
+            0.9963669776916504
+          ]
+        },
+        {
+          "sample_rate": 96000,
+          "history": "down_from_high",
+          "probe": "noise.wav",
+          "window": "last_second",
+          "maximum_absolute_sample_error": 0.001285211385143814,
+          "rms_error": 0.0003935393618949621,
+          "relative_rms_error_db": -46.31051398160196,
+          "final_coefficients": [
+            1.0000700950622559,
+            -1.99635910987854,
+            0.9962987899780273,
+            -1.99635910987854,
+            0.9963669776916504
+          ]
+        }
+      ]
+    }
+  ],
+  "baseline": {
+    "calc": 0,
+    "amplitude": 0,
+    "mode": 0,
+    "schedule": 0,
+    "label": "existing_double_linear32",
+    "cases": [
+      {
+        "sample_rate": 44100,
+        "history": "static_low",
+        "probe": "quiet_noise.wav",
+        "window": "last_second",
+        "maximum_absolute_sample_error": 1.4013642729347557e-07,
+        "rms_error": 3.698373205377462e-08,
+        "relative_rms_error_db": -56.58037143798474
+      },
+      {
+        "sample_rate": 44100,
+        "history": "static_low",
+        "probe": "stereo_tones.wav",
+        "window": "last_second",
+        "maximum_absolute_sample_error": 0.00012637980064317267,
+        "rms_error": 4.8424197040967346e-05,
+        "relative_rms_error_db": -69.23205617319138
+      },
+      {
+        "sample_rate": 44100,
+        "history": "up_from_zero",
+        "probe": "quiet_noise.wav",
+        "window": "last_second",
+        "maximum_absolute_sample_error": 1.4105228846229443e-07,
+        "rms_error": 3.701355068636749e-08,
+        "relative_rms_error_db": -56.57337084080762
+      },
+      {
+        "sample_rate": 44100,
+        "history": "up_from_zero",
+        "probe": "stereo_tones.wav",
+        "window": "last_second",
+        "maximum_absolute_sample_error": 0.0001237036215094578,
+        "rms_error": 4.827700077514657e-05,
+        "relative_rms_error_db": -69.25849893313197
+      },
+      {
+        "sample_rate": 44100,
+        "history": "down_from_high",
+        "probe": "quiet_noise.wav",
+        "window": "last_second",
+        "maximum_absolute_sample_error": 1.3113082670256906e-07,
+        "rms_error": 3.43216378525087e-08,
+        "relative_rms_error_db": -57.23024478638378
+      },
+      {
+        "sample_rate": 44100,
+        "history": "down_from_high",
+        "probe": "stereo_tones.wav",
+        "window": "last_second",
+        "maximum_absolute_sample_error": 0.00013281746344478984,
+        "rms_error": 4.63160179452716e-05,
+        "relative_rms_error_db": -69.6229738628575
+      },
+      {
+        "sample_rate": 96000,
+        "history": "static_low",
+        "probe": "quiet_noise.wav",
+        "window": "last_second",
+        "maximum_absolute_sample_error": 4.197370844314784e-08,
+        "rms_error": 1.5344948334962027e-08,
+        "relative_rms_error_db": -63.60944891103106
+      },
+      {
+        "sample_rate": 96000,
+        "history": "static_low",
+        "probe": "stereo_tones.wav",
+        "window": "last_second",
+        "maximum_absolute_sample_error": 0.00019922029620650372,
+        "rms_error": 5.3143684797342586e-05,
+        "relative_rms_error_db": -68.42720932961802
+      },
+      {
+        "sample_rate": 96000,
+        "history": "up_from_zero",
+        "probe": "quiet_noise.wav",
+        "window": "last_second",
+        "maximum_absolute_sample_error": 4.3716419636318735e-08,
+        "rms_error": 1.5478413268506166e-08,
+        "relative_rms_error_db": -63.534227137523146
+      },
+      {
+        "sample_rate": 96000,
+        "history": "up_from_zero",
+        "probe": "stereo_tones.wav",
+        "window": "last_second",
+        "maximum_absolute_sample_error": 0.000170518946198156,
+        "rms_error": 5.547734560885373e-05,
+        "relative_rms_error_db": -68.05392993892487
+      },
+      {
+        "sample_rate": 96000,
+        "history": "down_from_high",
+        "probe": "quiet_noise.wav",
+        "window": "last_second",
+        "maximum_absolute_sample_error": 4.0499974853103616e-08,
+        "rms_error": 1.2453398860848702e-08,
+        "relative_rms_error_db": -65.42313817756373
+      },
+      {
+        "sample_rate": 96000,
+        "history": "down_from_high",
+        "probe": "stereo_tones.wav",
+        "window": "last_second",
+        "maximum_absolute_sample_error": 0.0001785735467960542,
+        "rms_error": 4.6638809501539236e-05,
+        "relative_rms_error_db": -69.56245251184501
+      },
+      {
+        "sample_rate": 96000,
+        "history": "aligned_dynamic",
+        "probe": "noise.wav",
+        "window": "first20ms",
+        "maximum_absolute_sample_error": 2.2915393300765308e-05,
+        "rms_error": 4.4048987554404095e-06,
+        "relative_rms_error_db": -85.78524297174268
+      },
+      {
+        "sample_rate": 96000,
+        "history": "aligned_dynamic",
+        "probe": "noise.wav",
+        "window": "first250ms",
+        "maximum_absolute_sample_error": 0.0015605945698783097,
+        "rms_error": 0.0003024074143220253,
+        "relative_rms_error_db": -48.673643218022455
+      },
+      {
+        "sample_rate": 96000,
+        "history": "aligned_dynamic",
+        "probe": "stereo_tones.wav",
+        "window": "first20ms",
+        "maximum_absolute_sample_error": 0.000134317818127061,
+        "rms_error": 2.7153973492420507e-05,
+        "relative_rms_error_db": -75.44636461850091
+      },
+      {
+        "sample_rate": 96000,
+        "history": "aligned_dynamic",
+        "probe": "stereo_tones.wav",
+        "window": "first250ms",
+        "maximum_absolute_sample_error": 0.00553250164351618,
+        "rms_error": 0.0011474547771847066,
+        "relative_rms_error_db": -41.87719599808419
+      },
+      {
+        "sample_rate": 96000,
+        "history": "odd_dynamic",
+        "probe": "noise.wav",
+        "window": "first20ms",
+        "maximum_absolute_sample_error": 2.4984404368821878e-05,
+        "rms_error": 4.5748351953187145e-06,
+        "relative_rms_error_db": -85.43649231333302
+      },
+      {
+        "sample_rate": 96000,
+        "history": "odd_dynamic",
+        "probe": "noise.wav",
+        "window": "first250ms",
+        "maximum_absolute_sample_error": 0.0013581631292903795,
+        "rms_error": 0.00026690861169285533,
+        "relative_rms_error_db": -49.756970515866854
+      },
+      {
+        "sample_rate": 96000,
+        "history": "odd_dynamic",
+        "probe": "stereo_tones.wav",
+        "window": "first20ms",
+        "maximum_absolute_sample_error": 0.00011177862179063969,
+        "rms_error": 3.128846696016075e-05,
+        "relative_rms_error_db": -74.1700662448565
+      },
+      {
+        "sample_rate": 96000,
+        "history": "odd_dynamic",
+        "probe": "stereo_tones.wav",
+        "window": "first250ms",
+        "maximum_absolute_sample_error": 0.008681131442707296,
+        "rms_error": 0.0013776625506405527,
+        "relative_rms_error_db": -40.28660263904719
+      }
+    ]
+  }
+}

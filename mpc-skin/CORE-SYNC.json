@@ -1,0 +1,15 @@
+{
+  "canonical_source": "plugins/Fatstack/src/Fatstack.cpp",
+  "canonical_source_sha256": "c9f234b0e621c664c11dc7223240d03d2006b8fa0e8242e31ed413c0544c5201",
+  "canonical_info_version": 203,
+  "transformations": [
+    "Rename class and constructor Fatstack to FatstackCore.",
+    "Suppress MPC_PLUGIN_ENTRY; the skin wrapper owns the export.",
+    "Raise only the internal processing-rate cap from 384000 to 3072000 Hz for 8x oversampling."
+  ],
+  "generated_files_sha256": {
+    "plugins/Fatstack/src/FatstackCore.h": "66596b56fae8b8aa417f5b89edd5ca4f6a8a87b01e5e7333c91b7c78caf2bd03",
+    "plugins/Fatstack/src/FastApproxMath.h": "045045860b5fbb610c57577b8781e4450ddf5c80eace18657dce2f45b2df6ed4",
+    "plugins/Fatstack/Content/THIRD_PARTY_NOTICES.txt": "cc96faa40cc54a694603c171edc3b19fa973acc4de3c2f012aec41227c037592"
+  }
+}

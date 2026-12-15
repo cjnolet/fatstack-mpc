@@ -1,3 +1,15 @@
+# FATSTACK 0.2.6 local combined-core validation
+
+- Canonical root DSP 0.2.3 source SHA-256: `c9f234b0e621c664c11dc7223240d03d2006b8fa0e8242e31ed413c0544c5201`. Wrapper/preset source: `52eb658`, with only its package version changed to 206.
+- `integration-v026/final-checks/`: core drift rejection; 2,293,095 sample parity checks with maximum error zero after the declared 32-frame delay; 72 Output trim cases through +10 dB; 36 dry/rate/block/mode cases; state, meters, stereo isolation, aliasing, mode changes and in-place processing. ASan/UBSan passed. High-rate 8x checks reach 3.072 MHz internally.
+- The existing 54-case Auto Gain comparison explicitly enables its `on` instance now that factory defaults are Off. Worst tone/noise/drum RMS error: 0.00156306 / 0.0504822 / 0.447578 dB. The tested 4x third-harmonic alias reduction is 102.567 dB; that result applies to the named 19 kHz probe, not every signal.
+- `integration-v026/built-host-checks-final/`: 19 meter-aware host checks with no warnings/failures; seven presets with cached-screen refresh, distinct audio, same-program reset, chunk refresh, and rejected-state handling; nine cached-meter host cases and four real old-state chunks preserving Output dB and a saved Auto Gain On setting. The expected preset-refresh failure is reproduced against the preserved 0.2.4 binary. The current plugin and preset host also pass ASan/UBSan together.
+- `integration-v026/sdk-build/`: native, ARM32 and ARM64 builds; package validator 0 errors/0 warnings; package/ZIP versions and complete BSD notice verified. `BUILD-SNAPSHOT.json` and `CORE-SYNC.json` hold final hashes. All 22 approved skin files match `52eb658`.
+
+This package was built locally and was not installed or restarted on the MPC. Exact canonical/wrapper parity in the documented neutral wrapper mode does not establish identity with Sausage Fattener or with enhanced modes. Physical MPC audio/CPU and the combined build's preset behavior remain separate hardware checks.
+
+The sections below preserve earlier build records.
+
 # FATSTACK 0.2.5 validation
 
 - preset-baseline-0.2.4.log: reproduced missing screen notifications using the actual compiled previous build.

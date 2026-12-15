@@ -1,6 +1,8 @@
-# FATSTACK 0.2.5
+# FATSTACK 0.2.6
 
 Stereo saturation and peak compression for MPC hardware.
+
+This local integration combines the 0.2.5 preset/control refresh with the measured root 0.2.3 DSP, including separate float Fatness/Gain smoothing and the Color-controlled limiter knee. The self-contained core is generated from the canonical root source with recorded hashes. Public fastapprox routines use the BSD-3-Clause license; see Content/THIRD_PARTY_NOTICES.txt.
 
 Factory presets: Init, House Bass, Drum Bus, Supersaw, Festival Drop, Warm Vocals and Master Glue. Selecting a preset now publishes all seven parameter values and refreshes the cached host controls. Saved-state loading does the same. Every non-Init program produces different audio on the test probe; hardware preset refresh still requires confirmation.
 

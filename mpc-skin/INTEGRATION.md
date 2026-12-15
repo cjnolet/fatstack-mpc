@@ -1,5 +1,13 @@
 # FATSTACK cross-chat integration
 
+## Local synchronized candidate 0.2.6
+
+The 0.2.5 wrapper and preset refresh from `52eb658` now uses the canonical root 0.2.3 measured core, SHA-256 `c9f234b0e621c664c11dc7223240d03d2006b8fa0e8242e31ed413c0544c5201`. `sync_core.py` generates the renamed self-contained header, suppresses its entry point, and raises only the internal rate cap for 8x processing. Its helper and BSD notice are copied verbatim. `--check` and source-hash manifests reject drift.
+
+The 11-parameter wrapper, +10 dB Output, 32-frame latency, oversampling, Auto Gain/Mix, seven-control preset/state display refresh, and approved assets are retained. Auto Gain defaults Off. New core parity and refreshed feature/Auto Gain/skin evidence are recorded under `integration-v026/`. The previous frozen core is no longer the live audio implementation in this local candidate. Root 0.2.3 remains a separate four-control comparison build. No 0.2.6 installation or restart was performed by this integration.
+
+The sections below preserve the historical reconciliation and device record.
+
 The user requested reconciliation between the DSP-tuning conversation and the MPC-skin conversation on December 15, 2026.
 
 - DSP checkpoint: `b33e6d4` (root project version 0.2.1), preserving the other chat's measured dynamics, float math, source, licenses, and evidence.

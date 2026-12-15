@@ -1,0 +1,140 @@
+{
+  "status": "PASS",
+  "source_changed_during_checks": false,
+  "source_files_sha256": {
+    "plugins/Fatstack/src/Fatstack.cpp": "c9f234b0e621c664c11dc7223240d03d2006b8fa0e8242e31ed413c0544c5201",
+    "plugins/Fatstack/src/FastApproxMath.h": "045045860b5fbb610c57577b8781e4450ddf5c80eace18657dce2f45b2df6ed4",
+    "mpc-skin/plugins/Fatstack/src/Fatstack.cpp": "ab35e7461494a24f8f968f7459e34ba305daf8bb52ef81769b5e1d370b220ab2",
+    "mpc-skin/plugins/Fatstack/src/FatstackCore.h": "66596b56fae8b8aa417f5b89edd5ca4f6a8a87b01e5e7333c91b7c78caf2bd03",
+    "mpc-skin/plugins/Fatstack/src/FastApproxMath.h": "045045860b5fbb610c57577b8781e4450ddf5c80eace18657dce2f45b2df6ed4",
+    "mpc-skin/plugins/Fatstack/plugin.json": "0c6b69bbbcf19afd533802d05cad383558cac4fbeac6f4bc569e165ba9418033",
+    "mpc-skin/CORE-SYNC.json": "f4c7cb41f904913ba90519f69cd026fddf11ed3cc9a2666722d62d22ea66df7d",
+    "mpc-skin/sync_core.py": "5774793409bfafae924ada8d493cdf5e91b931b6a805f6424298d8d6d890dc98",
+    "mpc-skin/tests/autogain.cpp": "905e38a33911f98780f2b0c836fd58b13db96e548b62182206b3e28b5678c815",
+    "mpc-skin/tests/canonical_bridge.cpp": "220d200f9a83753298a99aa624f93a31cf00206dcb45172deb1ce36a6f4bb530",
+    "mpc-skin/tests/core_parity.cpp": "196981787ab05c36595456734020f2494832ecbe655fdd7f7844220936e6983e",
+    "mpc-skin/tests/features.cpp": "07818105a926738a14f19487e7fcafb8e82c7c576ba48591aba4a0420fcd29ed",
+    "mpc-skin/tests/meter_notifications.cpp": "eec41b2ad4c7440ddf60e378ba64929aac47aa538a1ecdd88aa90b4cad2ba0b0",
+    "mpc-skin/tests/preset_host.cpp": "60d59cf2cdabf6e33aa0e724c0bcffd98e0fda4262a9d2bc3fe59b3cb9687446",
+    "mpc-skin/tests/core_sync.py": "17dc464b4db50c245dcf99c6d488f424c1a120fae4932fd5bdbfca2cf8ce6075",
+    "mpc-skin/tests/meter_aware_host.py": "4bdca87838bf200ddffdb642cbe078217f7d24566b13bfb5b2f5c4128ccb62be",
+    "mpc-skin/tests/run_core_checks.py": "159dc65a9323db76b10b2c6e205aacdb421919e34ac9d234dbafaf29900045ed",
+    "mpc-skin/tests/skin_regressions.py": "60d697bcdd85f8f982900c00b5520e87f0a097ffa7645070f901cf6278a494e8"
+  },
+  "wrapper_package_version": "0.2.6",
+  "checks": [
+    {
+      "test": "core_sync",
+      "commands": [
+        [
+          "/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/.sdk-tools/zigenv/bin/python",
+          "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/mpc-skin/tests/core_sync.py"
+        ]
+      ],
+      "exit_codes": [
+        0
+      ],
+      "elapsed_seconds": 0.10808541699952912,
+      "status": "PASS"
+    },
+    {
+      "test": "core_parity",
+      "commands": [
+        [
+          "clang++",
+          "-std=c++17",
+          "-O2",
+          "-ffp-contract=off",
+          "-fsanitize=address,undefined",
+          "-fno-omit-frame-pointer",
+          "-isystem",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+          "-I/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/framework",
+          "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/mpc-skin/tests/core_parity.cpp",
+          "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/mpc-skin/tests/canonical_bridge.cpp",
+          "-o",
+          "/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/fatstack-core-checks-lyob4jb3/core_parity"
+        ],
+        [
+          "/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/fatstack-core-checks-lyob4jb3/core_parity"
+        ]
+      ],
+      "exit_codes": [
+        0,
+        0
+      ],
+      "elapsed_seconds": 3.8309334170044167,
+      "status": "PASS"
+    },
+    {
+      "test": "features",
+      "commands": [
+        [
+          "clang++",
+          "-std=c++17",
+          "-O2",
+          "-ffp-contract=off",
+          "-fsanitize=address,undefined",
+          "-fno-omit-frame-pointer",
+          "-isystem",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+          "-I/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/framework",
+          "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/mpc-skin/tests/features.cpp",
+          "-o",
+          "/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/fatstack-core-checks-lyob4jb3/features"
+        ],
+        [
+          "/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/fatstack-core-checks-lyob4jb3/features"
+        ]
+      ],
+      "exit_codes": [
+        0,
+        0
+      ],
+      "elapsed_seconds": 5.192347582997172,
+      "status": "PASS"
+    },
+    {
+      "test": "autogain",
+      "commands": [
+        [
+          "clang++",
+          "-std=c++17",
+          "-O2",
+          "-ffp-contract=off",
+          "-fsanitize=address,undefined",
+          "-fno-omit-frame-pointer",
+          "-isystem",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+          "-I/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/framework",
+          "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/mpc-skin/tests/autogain.cpp",
+          "-o",
+          "/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/fatstack-core-checks-lyob4jb3/autogain"
+        ],
+        [
+          "/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/fatstack-core-checks-lyob4jb3/autogain"
+        ]
+      ],
+      "exit_codes": [
+        0,
+        0
+      ],
+      "elapsed_seconds": 93.55871458400361,
+      "status": "PASS"
+    },
+    {
+      "test": "skin",
+      "commands": [
+        [
+          "/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/.sdk-tools/zigenv/bin/python",
+          "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/mpc-skin/tests/skin_regressions.py"
+        ]
+      ],
+      "exit_codes": [
+        0
+      ],
+      "elapsed_seconds": 0.2284109169995645,
+      "status": "PASS"
+    }
+  ]
+}
