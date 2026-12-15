@@ -9,6 +9,7 @@ public:
   release=1-std::exp(-1/(.065*sr)); tone=1-std::exp(-6.283185307*1800/sr);
   // Windowed sinc anti-alias filter at 4x sample rate.
   double sum=0; for(int j=0;j<33;++j){double t=j-16; double v=t==0?.22:std::sin(3.141592653589793*.22*t)/(3.141592653589793*t); taps[j]=v*(.42-.5*std::cos(6.283185307*j/32)+.08*std::cos(12.566370614*j/32)); sum+=taps[j];} for(float& v:taps)v/=sum;
+  double sum2=0; for(int j=0;j<33;++j){double t=j-16; double v=t==0?.44:std::sin(3.141592653589793*.44*t)/(3.141592653589793*t); taps2[j]=v*(.42-.5*std::cos(6.283185307*j/32)+.08*std::cos(12.566370614*j/32));sum2+=taps2[j];} for(float& v:taps2)v/=sum2;
   reset(f,c,g,o);
  }
  void reset(float f,float c,float g,float o) {
@@ -21,6 +22,7 @@ public:
   if(ni<1 || no<1) return;
   const float tf=f*.01f,tc=col*.01f,tg=db(g),to=db(o);
   const int factor=quality<=0?1:quality==1?2:4;
+  if(factor!=lastFactor){for(int k=0;k<2;++k){for(float& v:history[k])v=0;prev[k]=0;}cursor=0;lastFactor=factor;}
   for(int k=0;k<4;++k) peaks[k]*=std::pow(0.001f,frames/(float)(sampleRate*0.8));
   for(int n=0;n<frames;++n) {
    mix+=smooth*(std::clamp(mixPercent*.01f,0.f,1.f)-mix);
@@ -35,12 +37,11 @@ public:
    for(int k=0;k<2;++k) {
     low[k]+=tone*(x[k]-low[k]);
     float z=(x[k]+fat*(color-.5f)*1.6f*(x[k]-low[k]))*comp*drive;
-    for(int p=0;p<4;++p){float u=prev[k]+(z-prev[k])*(p+1)*.25f; history[k][(cursor+p)%33]=u/(1.f+std::abs(u));}
-    float direct=z/(1.f+std::abs(z));
-    float mid=(prev[k]+z)*.5f; float half=.5f*(direct+mid/(1.f+std::abs(mid)));
-    prev[k]=z; float wet=0; for(int j=0;j<33;++j) wet+=taps[j]*history[k][(cursor+3-j+33)%33];
-    // Lower quality paths use fewer nonlinear evaluation points for the audible result.
-    if(factor==1) wet=direct; else if(factor==2) wet=half;
+    float wet=0;
+    for(int p=0;p<factor;++p){float u=prev[k]+(z-prev[k])*(p+1)/factor; history[k][(cursor+p)%33]=u/(1.f+std::abs(u));}
+    prev[k]=z;
+    if(factor==1) wet=history[k][cursor];
+    else for(int j=0;j<33;++j) wet+=(factor==2?taps2[j]:taps[j])*history[k][(cursor+factor-1-j+33)%33];
     float dry=inputs[ni>1?k:0][n];
     float processed=x[k]+fat*(wet-x[k]);
     powerIn[k]+=release*(x[k]*x[k]-powerIn[k]);
@@ -51,11 +52,12 @@ public:
     peaks[k]=std::max(peaks[k],std::abs(dry)); peaks[k+2]=std::max(peaks[k+2],std::abs(y));
     if(k<no) outputs[k][n]=y;
    }
-   cursor=(cursor+4)%33;
+   cursor=(cursor+factor)%33;
   }
  }
  float peaks[4]={};
 private:
+ float taps2[33]={}; int lastFactor=4;
  double sampleRate=44100.;
  float mix=1,powerIn[2]={},powerWet[2]={},compensation[2]={1,1};
  static float db(float x){return std::pow(10.f,x*.05f);}
