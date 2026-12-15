@@ -26,7 +26,7 @@ def main():
     shutil.copytree(ROOT/"plugins/Fatstack",stage,ignore=shutil.ignore_patterns("build","skins","__pycache__"))
     if not a.basic_skin:
         run(sys.executable,stage/"make_custom_skin.py",a.artwork.resolve(),sdk)
-        for name in ("TUI.json","Q-Links.json","background.png","knob0.png","knob1.png","knob2.png","meter.png","auto_on.png","auto_off.png","mix.png"):
+        for name in ("TUI.json","Q-Links.json","background.png","knob0.png","knob1.png","knob2.png","meter.png","meter_off.png","meter_on.png","auto_on.png","auto_off.png","mix.png"):
             if not (stage/"skins"/name).is_file(): raise RuntimeError("Missing generated skin asset: "+name)
     run(sys.executable,sdk/"tools/build.py",stage,cwd=sdk)
     run(sys.executable,sdk/"tools/validate.py",stage,cwd=sdk)
