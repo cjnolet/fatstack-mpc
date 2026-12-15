@@ -1,23 +1,55 @@
-# Black-box comparison against Sausage Fattener
-Install a licensed copy of Sausage Fattener in a desktop DAW that can also load the SDK desktop FATSTACK VST2 build. Use identical 44.1 kHz stereo sessions, no other effects, no normalization, unity faders, identical render boundaries, 32-bit float WAV. Disable any DAW dithering. Reset plugin state between renders.
-```sh
-python3 -m pip install -r tools/requirements.txt
-python3 tools/compare.py generate measurements/input
-```
-Render each input WAV through both effects, preserving filenames, into measurements/reference/F50_C50_G0 and measurements/candidate/F50_C50_G0. Match displayed input gain in dB; FATSTACK Output must be 0 dB. Record plugin versions, host, settings and sample rate. Repeat Fatness and Color at 0,25,50,75,100 percent and Gain at -12,0,+12 dB (or shared available values).
-```sh
-python3 tools/compare.py compare measurements/reference/F50_C50_G0 measurements/candidate/F50_C50_G0 measurements/reports/F50_C50_G0.json
-```
-Reports include peak and RMS levels, lag, waveform residual and harmonic amplitudes. Inspect sine levels for static transfer, steps for compression timing, sweep/noise for tonal and aliasing behavior. These latter probes currently have aggregate metrics only; detailed spectral/attack/release fitting is future work. Alignment uses bounded cross-correlation and may be ambiguous for periodic signals. No gain normalization is performed. A low residual is not proof of perceptual equivalence. Use level-matched blind listening on drums, bass, vocals and synths as a separate test. The script does not automate proprietary plugin rendering or fit DSP parameters yet. No comparison has been run against the original.
+# Comparing and tuning FATSTACK against Sausage Fattener
 
-## Automated hosting (VST3 / macOS AU)
-Install and authorize your own Sausage Fattener copy. Use a Python architecture compatible with the plugin. Pedalboard does not host VST2; if your version only ships VST2, use the manual DAW route above. Inspect parameter names and units first:
+Use your own licensed, authorized Sausage Fattener installation. No proprietary source or plugin binaries are included. All commands below run from the FATSTACK repository root. No actual reference comparison has yet been validated.
 
+## Setup
+
+Use a Python environment compatible with NumPy, SciPy, Numba, Pedalboard and your plugin architecture (on Apple Silicon, match the Python and plugin architectures).
 ```sh
-python3 -m pip install -r tools/requirements.txt
-python3 tools/compare.py generate measurements/input
-python3 tools/render_reference.py "/path/to/Sausage Fattener.vst3" --list
-python3 tools/render_reference.py "/path/to/Sausage Fattener.vst3" --confirm-gain-db --fatness 25 50 75 --color 25 50 75 --gain 0
-python3 tools/tune.py measurements/input measurements/reference measurements/tuned.json --max-evals 100
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r tools/requirements.txt
+python tools/compare.py generate measurements/input
 ```
-Use --fatness-param, --color-param, --gain-param for discovered names and --percent-scale 1 if the plugin exposes fractional values. Gain must actually be in dB; otherwise do not use this script until its mapping is adapted. Omit the three grid flags for the full 75-setting sweep. Use --overwrite to repeat a render. Each probe uses a fresh instance and writes a float stereo WAV plus a per-setting manifest. No automatic latency correction is applied to reference renders; use matched render boundaries and inspect latency before fitting. The hosting script has not been tested against the proprietary plugin.
+On Windows activate with .venv\Scripts\activate in cmd. The generator writes 19 deterministic stereo 44.1 kHz float WAVs: four sine frequencies at four levels, a sweep, amplitude steps and noise.
+
+## Automated dual-plugin comparison (recommended)
+
+Build the desktop FATSTACK VST3 following [desktop instructions](../desktop/README.md). Pedalboard supports VST3 and macOS Audio Units, not VST2. Use actual installed plugin paths; the examples assume macOS and the default CMake output.
+```sh
+REF="/Library/Audio/Plug-Ins/VST3/Sausage Fattener.vst3"
+CAND="build-desktop/Fatstack_artefacts/Release/VST3/FATSTACK.vst3"
+python tools/compare.py plugins "$REF" "$CAND" --list
+python tools/compare.py plugins "$REF" "$CAND" --confirm-gain-db --fatness 50 --color 50 --gain 0
+```
+Inspect discovered parameter names and units before confirming. Override names with --reference-params FAT COLOR GAIN and --candidate-params FAT COLOR GAIN (replace placeholders with discovered names, in that order). Use --reference-scale 1 or --candidate-scale 1 for fractional Fatness/Color; default is 100. --candidate-output-param selects the output control, set to 0 dB. Both gain controls must actually expose dB; otherwise adapt the mapping before running. Multi-plugin bundles can use --reference-name and --candidate-name.
+
+Full sweep (use a fresh output directory after the smoke test):
+```sh
+python tools/compare.py plugins "$REF" "$CAND" --confirm-gain-db \
+  --fatness 0 25 50 75 100 --color 0 25 50 75 100 --gain -12 0 12 \
+  --out measurements/full
+```
+75 settings x 19 probes = 1425 renders per plugin, 2850 total, approximately 3 GB of float WAV data. The default grid is 25/50/75 for Fatness and Color and 0 dB gain. Each probe gets a fresh plugin instance; parameter readback is checked. --overwrite explicitly allows replacing existing renders. Outputs: reference/F50_C50_G0/*.wav, candidate/F50_C50_G0/*.wav and reports/F50_C50_G0.json under the chosen output root (default measurements/dual). Each setting has a manifest.
+
+## Reference-only rendering and tuning
+
+No FATSTACK binary is required for the numerical optimizer:
+```sh
+python tools/render_reference.py "$REF" --list
+python tools/render_reference.py "$REF" --confirm-gain-db --fatness 25 50 75 --color 25 50 75 --gain 0
+python tools/tune.py measurements/input measurements/reference measurements/tuned.json --max-evals 100
+```
+Reference-only options: --fatness-param, --color-param, --gain-param, --percent-scale 1, --plugin-name, --inputs, --out, --overwrite. Omitting grid options runs all 75 settings. Each setting includes a manifest with file checksums. Alternatively tune from the dual-plugin reference directory:
+```sh
+python tools/tune.py measurements/input measurements/full/reference measurements/tuned.json --max-evals 100
+```
+The optimizer uses a Numba model of the shared C++ DSP and bounded SciPy least squares. It fits attack/release, tone cutoff, threshold depth, compression strength, saturation drive and color strength against RMS envelopes and spectral bands. It holds out every fifth case, reports baseline and fitted scores and writes coefficients to JSON. --seconds limits probe duration; retain full duration for dynamics. Lower error is better; scores are scaled feature residuals, not dB. Coefficients are NOT automatically applied to C++; review holdout results and manually update FatstackDSP.h, rebuild both targets, then rerun comparison. The Python model has not been verified against compiled C++.
+
+## WAV-only comparison (DAW or physical MPC)
+
+Use identical 44.1 kHz stereo sessions, unity faders, no normalization/dither/other effects, identical render boundaries, 32-bit float WAV and reset state. Match input gain in dB; FATSTACK Output must be 0 dB. Preserve filenames and use F50_C50_G0-style directories. Record versions, settings and host.
+```sh
+python tools/compare.py compare measurements/reference/F50_C50_G0 measurements/candidate/F50_C50_G0 measurements/reports/F50_C50_G0.json
+```
+This also works if your reference plugin only supports VST2. Reports include RMS, peak, lag, waveform residual and harmonic amplitudes. Cross-correlation alignment can be ambiguous on periodic signals; the tuning script does not correct latency automatically. Detailed aliasing and attack/release measurements remain future work. Check latency, listen to level-matched drums, bass, vocals and synths, and test unseen material before claiming sonic equivalence. All scripts remain runtime-unverified against the licensed reference.
