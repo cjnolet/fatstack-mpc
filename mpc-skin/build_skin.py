@@ -1,242 +1,313 @@
 #!/usr/bin/env python3
-"""Generate live MPC controls over the cleaned FATSTACK artwork."""
+"""Build the supplied FreqHeads design as live MPC controls, not a flat screenshot."""
 import argparse
-import importlib.util
+from functools import lru_cache
 import json
 import math
 from pathlib import Path
-import shutil
 import sys
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 ROOT = Path(__file__).resolve().parent
-PROJECT = ROOT / "plugins/Fatstack"
-SKINS = PROJECT / "skins"
+PROJECT = ROOT / 'plugins/Fatstack'
+SKINS = PROJECT / 'skins'
+ARTWORK = ROOT / 'artwork-input/freqheads'
 FRAMES = 127
-BACKGROUND = "artwork-background.png"
-PANEL = (13, 11, 16, 255)
-OUTPUT_MIN_DB, OUTPUT_MAX_DB = -24, 10
+CANVAS = (1280, 628)
+BACKGROUND = 'artwork-background.png'
+OUTPUT_MIN_DB, OUTPUT_MAX_DB = -24, 12
 OUTPUT_UNITY = -OUTPUT_MIN_DB / (OUTPUT_MAX_DB - OUTPUT_MIN_DB)
-OUTPUT_TICKS_DB = (10, 6, 0, -6, -12, -18, -24)
-KNOB_SIZE = 236
-MAIN_KNOBS = ((197,"FATNESS",1,False),(437,"COLOR",2,False),(682,"GAIN",3,True))
-MAIN_Y, MAIN_WIDTH, MAIN_HEIGHT = 196, 236, 301
-OUTPUT_BOUNDS = (966,172,182,284)
-OUTPUT_THUMB_HEIGHT = 32
-OUTPUT_TICK_STEP = 42
+OUTPUT_BOUNDS = (1130, 218, 148, 230)
+OUTPUT_THUMB_HEIGHT, OUTPUT_TRAVEL = 38, 192
+KNOB_SIZE = 244
+MAIN_KNOBS = ((206, 'FATNESS', 1, False), (470, 'COLOR', 2, False), (729, 'GAIN', 3, True))
+MAIN_Y = 185
+METER_MIN_DB, METER_MAX_DB = -60, 6
+METER_TICKS_DB = (-60, -48, -36, -24, -18, -12, -6, 0, 6)
+METER_BARS, METER_BAR_STEP, METER_SIZE, METER_Y = 32, 7, (24, 226), 244
+METER_TICK_STEP = 27
+METERS = ((90, 7), (129, 8), (1058, 9), (1093, 10))
+OS_BOUNDS = (326, 535, 184, 59)
+AUTO_BOUNDS = (783, 542, 85, 44)
+MIX_BOUNDS = (1062, 540, 161, 49)
+YELLOW = (255, 237, 0, 255)
+RED = (255, 35, 25, 255)
 
 
 def font(size):
-    for path in ("/System/Library/Fonts/Supplemental/Arial Bold.ttf", "/System/Library/Fonts/Helvetica.ttc"):
-        if Path(path).exists(): return ImageFont.truetype(path, size)
-    return ImageFont.load_default()
+    return ImageFont.truetype('/System/Library/Fonts/Supplemental/Arial Bold.ttf', size)
+
+
+@lru_cache(maxsize=1)
+def knob_body():
+    # Asset slicing only: imagegen supplied the transparent isolated face.
+    source = Image.open(ARTWORK/'knob-face.png').convert('RGBA')
+    return source.crop((365, 110, 1163, 908)).resize((522, 522), Image.Resampling.LANCZOS)
 
 
 def knob_frame(value, bipolar=False):
-    size = 264
-    image = Image.new("RGBA", (size, size), (0,0,0,0))
+    """Imagegen metal face beneath native, parameter-driven LED arc and needle."""
+    # Supersample the native graphics to keep circles and diagonals smooth.
+    scale = 3
+    size = KNOB_SIZE*scale
+    c = size/2
+    image = Image.new('RGBA', (size, size))
+    end = 135+270*value
+    glow = Image.new('RGBA', image.size)
+    gd = ImageDraw.Draw(glow)
+    gd.arc((c-111*scale, c-111*scale, c+111*scale, c+111*scale), 135, 405,
+           fill=(154, 21, 225, 100), width=15*scale)
+    image.alpha_composite(glow.filter(ImageFilter.GaussianBlur(4*scale)))
     draw = ImageDraw.Draw(image)
-    center = size / 2
-    yy, xx = np.mgrid[:size, :size]
-    radius = np.sqrt((xx-center)**2 + (yy-center)**2)
-    angle = np.arctan2(yy-center, xx-center)
-    shade = np.clip(145 + 65*(.5+.5*np.cos(4*angle+.6)) + 4*np.cos(radius*2.2) - .15*radius, 80, 230)
-    pixels = np.asarray(image).copy()
-    mask = radius <= 90
-    for channel,tint in enumerate((1.04,.99,1.02)):
-        pixels[...,channel][mask] = np.clip(shade[mask]*tint,0,255)
-    pixels[...,3][mask] = 255
-    image = Image.fromarray(pixels)
+    def arc(radius, start, stop, color, width):
+        draw.arc((c-radius*scale, c-radius*scale, c+radius*scale, c+radius*scale), start, stop,
+                 fill=color, width=width*scale)
+    arc(118, 135, 405, (168, 84, 183, 255), 2)
+    arc(115, 135, 405, (31, 9, 39, 255), 17)
+    arc(112, 135, 405, (129, 35, 177, 255), 12)
+    for angle in np.arange(137, 405, 9):
+        a = math.radians(angle)
+        draw.line((c+101*scale*math.cos(a), c+101*scale*math.sin(a),
+                   c+115*scale*math.cos(a), c+115*scale*math.sin(a)), fill=(23, 5, 31, 255), width=2*scale)
+    lit = Image.new('RGBA', image.size)
+    ImageDraw.Draw(lit).arc((c-112*scale, c-112*scale, c+112*scale, c+112*scale), 135, end,
+                           fill=(255, 186, 0, 220), width=12*scale)
+    image.alpha_composite(lit.filter(ImageFilter.GaussianBlur(3*scale)))
     draw = ImageDraw.Draw(image)
-    draw.ellipse((42, 42, 222, 222), outline=(172, 108, 35, 255), width=3)
-    draw.ellipse((44, 44, 220, 220), outline=(53, 38, 28, 255), width=2)
-    theta = math.radians(135 + 270*value)
-    start = (center+26*math.cos(theta), center+26*math.sin(theta))
-    end = (center+80*math.cos(theta), center+80*math.sin(theta))
-    draw.line((start, end), fill=(185, 77, 0, 255), width=12)
-    draw.line((start, end), fill=(255, 218, 0, 255), width=8)
-    draw.line((start, end), fill=(255, 255, 210, 255), width=2)
-    return image.resize((KNOB_SIZE,KNOB_SIZE),Image.Resampling.LANCZOS)
-
-
-def fader_frame(value):
-    # Erase the artwork's baked fader, including its glow and fixed thumb.
-    # Keep the live thumb entirely inside the strip at both ends.
-    image = Image.new("RGBA", (290, 54), (3, 3, 5, 255))
+    for a in np.arange(135, max(135, end), .6):
+        fraction = min(1, max(0, (a-135)/120))
+        color = (255, round(65+183*fraction), round(236*(1-fraction)), 255)
+        arc(112, float(a), float(min(end, a+1.1)), color, 12)
+    image.alpha_composite(knob_body(), (105, 105))
     draw = ImageDraw.Draw(image)
-    draw.rounded_rectangle((14, 14, 275, 37), 11, fill=(53, 29, 7), outline=(155, 74, 8), width=2)
-    end = 22 + round(245*value)
-    draw.rounded_rectangle((20, 20, max(24, end), 31), 5, fill=(255, 220, 0))
-    draw.ellipse((end-17, 9, end+17, 43), fill=(185, 171, 176), outline=(255, 221, 199), width=2)
-    draw.line((end, 12, end, 40), fill=(91, 65, 73), width=2)
-    return image
+    theta = math.radians(135+270*value)
+    start = (c+36*scale*math.cos(theta), c+36*scale*math.sin(theta))
+    stop = (c+79*scale*math.cos(theta), c+79*scale*math.sin(theta))
+    draw.line((start, stop), fill=(13, 12, 17, 240), width=9*scale)
+    draw.line((start, stop), fill=(212, 211, 221, 255), width=6*scale)
+    draw.line((start, stop), fill='white', width=3*scale)
+    for x, y in (start, stop):
+        draw.ellipse((x-2*scale, y-2*scale, x+2*scale, y+2*scale), fill='white')
+    return image.resize((KNOB_SIZE, KNOB_SIZE), Image.Resampling.LANCZOS)
 
 
 def meter_frame(value, clipped=False):
-    image = Image.new("RGBA", (20, 267), (10, 8, 5, 255))
+    image = Image.new('RGBA', METER_SIZE, (8, 9, 8, 255))
     draw = ImageDraw.Draw(image)
-    count = 25
-    # Match the artwork's denser 6 dB divisions above -24 dB and 12 dB below.
-    displayed = float(np.interp(-60+60*value, [-60,-48,-36,-24,-18,-12,-6,0], np.linspace(0,1,8)))
-    for step in range(count):
-        y = 267 - (step+1)*10
-        fraction = step / (count-1)
-        lit = displayed >= (step+1)/count
-        colour = ((255, 35, 25, 255) if clipped else (255, int(248-123*fraction), 0, 255)) if lit else (55, 28, 4, 255)
-        draw.rectangle((1, y, 18, y+7), fill=colour)
+    level = METER_MIN_DB + (METER_MAX_DB-METER_MIN_DB)*value
+    positions = np.linspace(0, 1, len(METER_TICKS_DB))
+    visual = float(np.interp(level, METER_TICKS_DB, positions))
+    lit_count = min(METER_BARS, max(0, int(math.floor(visual*METER_BARS+.5))))
+    for step in range(METER_BARS):
+        y = (METER_BARS-1-step)*METER_BAR_STEP+1
+        db = float(np.interp((step+1)/METER_BARS, positions, METER_TICKS_DB))
+        lit = step < lit_count or (clipped and db == 0)
+        if not lit:
+            color = (25, 27, 22, 255)
+        elif clipped and db >= 0:
+            color = RED
+        else:
+            # Green through yellow; an overload changes only the >=0 dB cells.
+            t = np.clip((step-9)/10, 0, 1)
+            color = (round(26+229*t), 255 if step < 26 else 237, 0, 255)
+        draw.rectangle((1, y, 22, y+4), fill=color)
+    return image
+
+
+def meter_scale():
+    image = Image.new('RGBA', (43, 240))
+    draw = ImageDraw.Draw(image)
+    for index, tick in enumerate(METER_TICKS_DB):
+        y = 223 - index*METER_TICK_STEP
+        draw.text((40, y), f'+{tick}' if tick > 0 else str(tick), font=font(16), anchor='rm',
+                  fill=(255, 90, 80) if tick > 0 else 'white', stroke_width=1, stroke_fill='black')
+    return image
+
+
+def output_frame(value):
+    image = Image.new('RGBA', OUTPUT_BOUNDS[2:])
+    draw = ImageDraw.Draw(image)
+    travel = OUTPUT_TRAVEL
+    center = OUTPUT_THUMB_HEIGHT//2
+    draw.rounded_rectangle((38, 1, 62, image.height-2), 12, fill=(8, 5, 12, 255), outline=(175, 119, 187, 255), width=2)
+    draw.rounded_rectangle((44, 7, 56, image.height-9), 6, fill=(24, 8, 33, 255), outline=(66, 35, 80, 255), width=1)
+    # Unnumbered reference-style guide marks use the OUT meter's exact rows.
+    # The -60 row is below the physical fader, beside its readout, so it is
+    # outside this rail. These are shared visual guides, not a gain scale:
+    # the live dB readout remains the authoritative Output-gain indication.
+    meter_rows = [METER_Y-3+223-index*METER_TICK_STEP for index in range(len(METER_TICKS_DB))]
+    for global_y in sorted(meter_rows):
+        y = global_y-OUTPUT_BOUNDS[1]
+        if center <= y < image.height-2:
+            draw.line((12, y, 27, y), fill=(190, 153, 205, 255), width=2)
+            draw.line((75, y, 90, y), fill=(218, 190, 228, 255), width=2)
+    top = round((1-value)*travel)
+    thumb = Image.new('RGBA', (54, OUTPUT_THUMB_HEIGHT))
+    td = ImageDraw.Draw(thumb)
+    td.rounded_rectangle((0, 0, 53, OUTPUT_THUMB_HEIGHT-1), 12, fill=(48, 35, 58, 255))
+    for y in range(2, OUTPUT_THUMB_HEIGHT-2):
+        shade = round(np.interp(y, [2, 8, 17, 24, 35], [212, 161, 62, 43, 66]))
+        td.line((3, y, 50, y), fill=(shade, max(0, shade-8), min(255, shade+9), 255))
+    td.rounded_rectangle((1, 1, 52, OUTPUT_THUMB_HEIGHT-2), 10, outline=(152, 131, 161, 255), width=2)
+    td.rounded_rectangle((4, center-4, 49, center+4), 4, fill=(255, 178, 0, 255))
+    td.line((6, center, 47, center), fill=(255, 255, 88, 255), width=3)
+    image.alpha_composite(thumb, (23, top))
+    return image
+
+
+def auto_image(on):
+    image = Image.new('RGBA', AUTO_BOUNDS[2:])
+    draw = ImageDraw.Draw(image)
+    draw.rounded_rectangle((1, 1, 83, 42), 21, fill=(15, 10, 19, 255), outline=(108, 62, 120, 255), width=2)
+    x = 63 if on else 22
+    if on:
+        glow = Image.new('RGBA', image.size)
+        ImageDraw.Draw(glow).ellipse((x-19, 3, x+19, 41), fill=(255, 203, 0, 180))
+        image.alpha_composite(glow.filter(ImageFilter.GaussianBlur(4)))
+        draw = ImageDraw.Draw(image)
+    draw.ellipse((x-18, 4, x+18, 40), fill=(255, 225, 0, 255) if on else (67, 55, 76, 255),
+                 outline=(255, 243, 117, 255) if on else (130, 106, 141, 255), width=1)
     return image
 
 
 def strip(name, render):
     first = render(0)
-    sheet = Image.new("RGBA", (first.width, first.height*FRAMES))
-    for frame in range(FRAMES): sheet.paste(render(frame/(FRAMES-1)), (0, frame*first.height))
+    sheet = Image.new('RGBA', (first.width, first.height*FRAMES))
+    for i in range(FRAMES):
+        sheet.paste(render(i/(FRAMES-1)), (0, i*first.height))
     sheet.save(SKINS/name)
 
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--sdk", type=Path, required=True)
+    parser.add_argument('--sdk', type=Path, required=True)
     args = parser.parse_args()
-    sys.path.insert(0, str(args.sdk/"tools"))
+    sys.path.insert(0, str(args.sdk/'tools'))
     import gen_ui as ui
     obj = ui.obj
     SKINS.mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(ROOT/"artwork-input/background-controls-cleared-v2.png", SKINS/BACKGROUND)
-    strip("main-uni.png", knob_frame)
-    strip("main-bi.png", lambda v: knob_frame(v, True))
-    strip("mix-live.png", fader_frame)
-    strip("meter-live.png", meter_frame)
-    strip("meter-clip.png", lambda value: meter_frame(value, True))
+    background = Image.open(ARTWORK/'clean-plate.png').convert('RGBA')
+    # Static asset slicing preserves the supplied branding exactly.
+    original = Image.open(ARTWORK/'user-reference.png').convert('RGBA')
+    background.paste(original.crop((0, 0, original.width, 270)), (0, 0))
+    background = background.resize(CANVAS, Image.Resampling.LANCZOS)
+    background.save(SKINS/BACKGROUND)
+    strip('main-uni.png', knob_frame)
+    strip('main-bi.png', lambda value: knob_frame(value, True))
+    strip('meter-live.png', meter_frame)
+    strip('meter-clip.png', lambda value: meter_frame(value, True))
+    strip('output-live.png', output_frame)
+    meter_scale().save(SKINS/'meter-scale.png')
     for on in (False, True):
-        image = Image.new("RGBA", (50, 50), (0,0,0,0))
-        draw = ImageDraw.Draw(image)
-        draw.rounded_rectangle((4, 4, 46, 46), 8, fill=(23, 16, 3), outline=(255, 204, 0) if on else (104, 67, 15), width=3)
-        if on: draw.line(((12, 25), (21, 34), (39, 13)), fill=(255, 245, 0), width=5)
-        image.save(SKINS/("auto-on.png" if on else "auto-off.png"))
-    for name,size in (("value-box.png",(157,41)),("mix-value.png",(132,54))):
-        image=Image.new("RGBA",size,(3,3,5,255) if name=="mix-value.png" else (0,0,0,0));draw=ImageDraw.Draw(image)
-        if name=="mix-value.png":
-            draw.rounded_rectangle((7,7,size[0]-8,size[1]-8),12,fill=(9,7,9,255),outline=(229,119,9,255),width=2)
-        image.save(SKINS/name)
-    for choice in ("1x","2x","4x","8x"):
-        for on in (False,True):
-            image=Image.new("RGBA",(50,42),(3,3,5,255));draw=ImageDraw.Draw(image)
-            draw.rounded_rectangle((1,1,48,40),7,fill=(92,46,2,255) if on else (13,10,8,255),outline=(255,205,0,255) if on else (128,72,14,255),width=2)
-            draw.text((25,21),choice,font=font(21),anchor="mm",fill="white")
-            image.save(SKINS/(f"os-{choice}-"+("on.png" if on else "off.png")))
-    # Use the same film-strip Knob parser as the working main knobs and Mix.
-    track=Image.new("RGBA",OUTPUT_BOUNDS[2:],(0,0,0,0));draw=ImageDraw.Draw(track)
-    travel=OUTPUT_TICK_STEP*(len(OUTPUT_TICKS_DB)-1)
-    assert OUTPUT_BOUNDS[3]==travel+OUTPUT_THUMB_HEIGHT
-    draw.rounded_rectangle((54,16,62,16+travel),4,fill=(12,8,10,240),outline=(229,119,9,255),width=2)
-    for index,tick in enumerate(OUTPUT_TICKS_DB):
-        y=16+index*OUTPUT_TICK_STEP
-        colour=(255,211,0) if tick==0 else (218,204,184)
-        draw.text((112,y),f"+{tick}" if tick>0 else str(tick),font=font(22),anchor="lm",fill=colour)
-        draw.line((62,y,107,y),fill=colour,width=2)
-    thumb=Image.new("RGBA",(90,OUTPUT_THUMB_HEIGHT),(0,0,0,0));draw=ImageDraw.Draw(thumb)
-    draw.rounded_rectangle((1,1,88,30),6,fill=(153,139,142),outline=(255,223,193),width=2)
-    draw.line((12,16,77,16),fill=(255,215,0),width=2)
-    def output_frame(value):
-        frame=track.copy()
-        db_value=OUTPUT_MIN_DB+value*(OUTPUT_MAX_DB-OUTPUT_MIN_DB)
-        visual=float(np.interp(db_value,list(reversed(OUTPUT_TICKS_DB)),np.linspace(0,1,len(OUTPUT_TICKS_DB))))
-        frame.alpha_composite(thumb,(13,round((1-visual)*travel)))
-        return frame
-    strip("output-live.png",output_frame)
-    Image.new("RGBA",(206,42),(3,3,5,255)).save(SKINS/"os-panel.png")
-    output_value=Image.new("RGBA",(182,28),(0,0,0,0))
-    output_value.save(SKINS/"output-value.png")
-    output_header=Image.new("RGBA",(182,39),(0,0,0,0));draw=ImageDraw.Draw(output_header)
-    draw.text((125,20),"OUTPUT",font=font(21),anchor="mm",fill="white")
-    output_header.save(SKINS/"output-header.png")
-    for obsolete in ("selector-bg.png","down-arrow.png","os-on.png","os-off.png","output-track.png","output-thumb.png","control-bed.png","approved-content.png"):
-        (SKINS/obsolete).unlink(missing_ok=True)
-    defs = []
-    style = {"background":"ff0d0b10", "text":"ffffed00", "muted":"ffffffff", "accent":"ffff9b16"}
-    for name, bipolar in (("knob overlay",False),("knob overlay bipolar",True)):
-        defs.append(obj(("key",name),("value",ui.overlay_component("KnobOverlay",ui.knob_overlay_data(bipolar),style["background"]))))
-    def entry(name, kind, data, bounds, parameter=None, focus="No"):
-        mapping=[] if parameter is None else [("Data",f"Parameter {parameter}")]
-        return ui.entry(name,kind,data," ".join(map(str,bounds)),focus,"Show","Always",mapping)
-    def label(kind,bounds,parameter=None,text=None,height=28,colour="ffffec00"):
-        return entry("label","Label",ui.label_data(kind,colour,height,"horizontallyCentred verticallyCentred",text),bounds,parameter)
-    defs.append(obj(("key","value box"),("value",ui.component_definition([], [label("Value",(0,0,157,41),height=29)], "00000000",bg_image="value-box.png"))))
-    children=[]
-    for x,name,index,bipolar in MAIN_KNOBS:
-        members=[entry("live knob","Knob",ui.knob_filmstrip_data("main-bi.png" if bipolar else "main-uni.png",FRAMES),(0,6,KNOB_SIZE,KNOB_SIZE)),
-                 label("Text",(0,232,MAIN_WIDTH,31),text=name,height=27,colour="ffffffff"),
-                 entry("value","value box",obj(("version",1),("handleName","Data")),(40,260,157,41))]
-        definition="main "+name
-        defs.append(obj(("key",definition),("value",ui.component_definition(ui.control_actions("knob overlay bipolar" if bipolar else "knob overlay"),members,"00000000"))))
-        children.append(entry(name,definition,obj(("version",1), ("handleName","Data")),(x,MAIN_Y,MAIN_WIDTH,MAIN_HEIGHT),index,"Yes"))
-    for x,index in ((39,7),(64,8),(1170,9),(1195,10)):
-        meter=obj(("version",2),("imageType","FilmStrip"),("colour","0"),("image","meter-live.png"),("numFrames",FRAMES),("handleName","Data"))
-        children.append(entry(f"live meter {index}","Image",meter,(x,181,20,267),index))
-        red_meter=obj(("version",2),("imageType","FilmStrip"),("colour","0"),("image","meter-clip.png"),("numFrames",FRAMES),("handleName","Data"))
-        children.append(ui.entry(f"clip meter {index}","Image",red_meter,f"{x} 181 20 267","No","Hide","Always",
-                                 [("Data",f"Parameter {index}")],invalidating=[f"IndexedEnabling/1/2/Parameter {index+4}"]))
-    # Native buttons bind directly to the parameter. Captions are baked into
-    # their PNGs, with no focusable container or label over their touch targets.
-    panel_data=obj(("version",2),("imageType","Regular"),("colour","0"),("image","os-panel.png"))
-    children.append(entry("Oversampling background","Image",panel_data,(126,545,206,42)))
-    for index,text in enumerate(("1x","2x","4x","8x")):
-        children.append(entry("Oversampling "+text,"Button",ui.button_data(f"os-{text}-on.png",f"os-{text}-off.png",index,4),(126+index*52,545,50,42),4,"Yes"))
-    defs.append(obj(("key","auto toggle"),("value",ui.component_definition([ui.action("Mouse Down","Q-Link","Data","")],
-        [entry("check","Button",ui.button_data("auto-on.png","auto-off.png",1,1),(0,0,50,50))],"00000000"))))
-    children.append(entry("Auto Gain","auto toggle",obj(("version",1),("handleName","Data")),(562,531,50,50),5,"Yes"))
-    defs.append(obj(("key","mix control"),("value",ui.component_definition(ui.control_actions("knob overlay"),[
-        entry("Mix","Knob",ui.knob_filmstrip_data("mix-live.png",FRAMES,"Horizontal"),(0,0,290,54))],"ff030305"))))
-    children.append(entry("Mix","mix control",obj(("version",1),("handleName","Data")),(800,530,290,54),6,"Yes"))
-    mix_value=ui.component_definition([], [label("Value",(0,0,132,54),height=26,colour="ffffffff")], "ff030305",bg_image="mix-value.png")
-    defs.append(obj(("key","mix value"),("value",mix_value)))
-    children.append(entry("Mix value","mix value",obj(("version",1),("handleName","Data")),(1096,530,132,54),6))
-    output_fader=ui.knob_filmstrip_data("output-live.png",FRAMES)
-    header_data=obj(("version",2),("imageType","Regular"),("colour","0"),("image","output-header.png"))
-    children.append(entry("Output header","Image",header_data,(966,133,182,39)))
-    children.append(entry("Output","Knob",output_fader,OUTPUT_BOUNDS,0,"Yes"))
-    defs.append(obj(("key","output value"),("value",ui.component_definition([], [label("Value",(0,0,116,28),height=24,colour="ffffffff")],"00000000",bg_image="output-value.png"))))
-    children.append(entry("Output value","output value",obj(("version",1),("handleName","Data")),(966,456,182,28),0))
-    root=ui.component_definition([],children,"ff0d0b10",bg_image=BACKGROUND)
-    page=obj(("version",1),("componentDefinitions",obj(("version",2),("importFiles",[]),("localComponentDefinitions",defs))),
-             ("replacementStrings",[obj(("key","Parameter 4"),("value",["1x","2x","4x","8x"])),obj(("key","Parameter 5"),("value",["Off","On"]))]+
-              [obj(("key",f"Parameter {i}"),("value",["Off","On"])) for i in range(11,15)]),
-             ("info",obj(("version",1),("type","CompleteDescription"))),
-             ("tabs",[obj(("version",1),("tabName","FATSTACK"),("fnKeyIndex",0),("fnKeySubIndex",0),("componentDefinition",root),("qlinkBoundsData",[]))]))
-    (SKINS/"TUI.json").write_text(ui.dump_json(obj(("pageData",page)))+"\n")
-    mapping={str(q):-1 for q in range(1,17)}
-    mapping.update({"13":1,"14":2,"15":3,"16":0,"9":4,"10":5,"11":6})
-    qlinks={f"Q-Link {q}":mapping[str(q)] for q in range(1,17)}
-    q={"version":4,"info":{"version":1,"type":"CompleteDescription"},"Screen Mode Q-Links":{"version":4,"map":[{"Tab":1,"SubTab":1,"Bank Direction":"RowTopDown","Q-Links":qlinks}]},
-       "Program Mode Q-Links":{f"Q-Link {i+1}":p for i,p in enumerate([0,1,2,3,4,5,6]+[-1]*9)}}
-    (SKINS/"Q-Links.json").write_text(json.dumps(q,indent=2)+"\n")
-    # Render the same layers at example settings as a build-time layout preview.
-    preview=Image.open(SKINS/BACKGROUND).convert("RGBA")
-    draw=ImageDraw.Draw(preview)
-    example_values={"FATNESS":(.8,"80 %"),"COLOR":(.65,"65 %"),"GAIN":(19/48,"-5.0 dB")}
-    for x,name,index,bipolar in MAIN_KNOBS:
-        value,text=example_values[name]
-        preview.alpha_composite(knob_frame(value,bipolar),(x,MAIN_Y+6))
-        draw=ImageDraw.Draw(preview)
-        draw.text((x+MAIN_WIDTH/2,443.5),name,font=font(26),anchor="mm",fill="white")
-        preview.alpha_composite(Image.open(SKINS/"value-box.png"),(x+40,456));draw=ImageDraw.Draw(preview)
-        draw.text((x+118.5,476.5),text,font=font(28),anchor="mm",fill="#ffed00")
-    for x,level in ((39,.78),(64,.7),(1170,.73),(1195,.68)):preview.alpha_composite(meter_frame(level),(x,181))
-    preview.alpha_composite(Image.open(SKINS/"auto-off.png"),(562,531));preview.alpha_composite(fader_frame(1),(800,530))
-    draw=ImageDraw.Draw(preview);draw.rectangle((126,545,331,586),fill=(3,3,5,255))
-    for index,text in enumerate(("1x","2x","4x","8x")):
-        x=126+index*52
-        preview.alpha_composite(Image.open(SKINS/(f"os-{text}-"+("on.png" if index==2 else "off.png"))),(x,545))
-    preview.alpha_composite(Image.open(SKINS/"mix-value.png"),(1096,530));draw=ImageDraw.Draw(preview);draw.text((1162,557),"100 %",font=font(25),anchor="mm",fill="white")
-    preview.alpha_composite(output_header,(966,133))
-    preview.alpha_composite(output_frame(OUTPUT_UNITY),OUTPUT_BOUNDS[:2])
-    preview.alpha_composite(output_value,(966,456))
-    draw=ImageDraw.Draw(preview);draw.text((1024,470),"0.0 dB",font=font(23),anchor="mm",fill="white")
-    preview.save(ROOT/"skin-preview.png")
-    print("Generated live skin assets and TUI over the cleaned artwork copy")
+        auto_image(on).save(SKINS/('auto-on.png' if on else 'auto-off.png'))
+    # Transparent native layers reveal the reference's own pill housings.
+    for name, size in (('value-box.png', (157, 43)), ('mix-value.png', MIX_BOUNDS[2:]),
+                       ('output-value.png', (100, 32))):
+        Image.new('RGBA', size).save(SKINS/name)
+    mix_idle = Image.new('RGBA', MIX_BOUNDS[2:])
+    strip('mix-live.png', lambda value: mix_idle)
+    arrow = Image.new('RGBA', (28, 24))
+    ImageDraw.Draw(arrow).polygon(((4, 7), (24, 7), (14, 19)), fill=YELLOW)
+    arrow.save(SKINS/'down-arrow.png')
+    # Remove obsolete live assets from the previous, unrelated layout.
+    for name in ('os-panel.png', 'selector-bg.png', 'os-on.png', 'os-off.png', 'output-track.png',
+                 'output-thumb.png', 'control-bed.png', 'approved-content.png', 'output-header.png'):
+        (SKINS/name).unlink(missing_ok=True)
+    for choice in ('1x', '2x', '4x', '8x'):
+        for state in ('on', 'off'):
+            (SKINS/f'os-{choice}-{state}.png').unlink(missing_ok=True)
+    definitions = []
+    def define(name, value):
+        definitions.append(obj(('key', name), ('value', value)))
+    def entry(name, kind, data, bounds, parameter=None, focus='No'):
+        mapping = [] if parameter is None else [('Data', f'Parameter {parameter}')]
+        return ui.entry(name, kind, data, ' '.join(map(str, bounds)), focus, 'Show', 'Always', mapping)
+    def image_entry(name, path, bounds):
+        return entry(name, 'Image', obj(('version', 2), ('imageType', 'Regular'), ('colour', '0'), ('image', path)), bounds)
+    def custom(name, kind, bounds, parameter, focus='No'):
+        return entry(name, kind, obj(('version', 1), ('handleName', 'Data')), bounds, parameter, focus)
+    def value_label(bounds, height):
+        return entry('value', 'Label', obj(('version', 1), ('textStyle', obj(('version', 1),
+            ('font', obj(('version', 1), ('name', 'Roboto'), ('style', 'Bold'), ('height', float(height)))),
+            ('colour', 'ffffed00'), ('justification', 'horizontallyCentred verticallyCentred'), ('case', 'Original'))),
+            ('type', 'Value'), ('handleName', 'Data')), bounds)
+    for name, bipolar in (('knob overlay', False), ('knob overlay bipolar', True)):
+        define(name, ui.overlay_component('KnobOverlay', ui.knob_overlay_data(bipolar), 'ff100b15'))
+    define('menu overlay', ui.overlay_component('MenuOverlay', ui.menu_overlay_data(), 'ff100b15'))
+    define('value box', ui.component_definition([], [value_label((0, 0, 157, 43), 30)], '00000000'))
+    children = []
+    for x, name, parameter, bipolar in MAIN_KNOBS:
+        members = [entry('live knob', 'Knob', ui.knob_filmstrip_data('main-bi.png' if bipolar else 'main-uni.png', FRAMES),
+                         (0, 0, KNOB_SIZE, KNOB_SIZE)),
+                   custom('value', 'value box', (44, 263, 157, 43), None)]
+        define('main '+name, ui.component_definition(ui.control_actions('knob overlay bipolar' if bipolar else 'knob overlay'), members, '00000000'))
+        children.append(custom(name, 'main '+name, (x, MAIN_Y, KNOB_SIZE, 310), parameter, 'Yes'))
+    for x, parameter in METERS:
+        for clipped in (False, True):
+            data = obj(('version', 2), ('imageType', 'FilmStrip'), ('colour', '0'),
+                       ('image', 'meter-clip.png' if clipped else 'meter-live.png'), ('numFrames', FRAMES), ('handleName', 'Data'))
+            if clipped:
+                children.append(ui.entry(f'clip meter {parameter}', 'Image', data, f'{x} {METER_Y} 24 226', 'No', 'Hide', 'Always',
+                                         [('Data', f'Parameter {parameter}')], invalidating=[f'IndexedEnabling/1/2/Parameter {parameter+4}']))
+            else:
+                children.append(entry(f'live meter {parameter}', 'Image', data, (x, METER_Y, *METER_SIZE), parameter))
+    for x in (31, 999):
+        children.append(image_entry(f'meter scale {x}', 'meter-scale.png', (x, METER_Y-3, 43, 240)))
+    os_members = [value_label((0, 0, 135, 59), 32), image_entry('arrow', 'down-arrow.png', (132, 18, 28, 24))]
+    os_actions = [ui.action('Mouse Down', 'Show Overlay', 'Data', 'menu overlay'),
+                  ui.action('Enter Pressed', 'Show Overlay', 'Data', 'menu overlay')]
+    define('oversampling menu', ui.component_definition(os_actions, os_members, '00000000'))
+    children.append(custom('Oversampling', 'oversampling menu', OS_BOUNDS, 4, 'Yes'))
+    # Direct native Button consumes taps; no label or transparent control overlays it.
+    children.append(entry('Auto Gain', 'Button', ui.button_data('auto-on.png', 'auto-off.png', 1, 1), AUTO_BOUNDS, 5, 'Yes'))
+    define('mix control', ui.component_definition(ui.control_actions('knob overlay'), [
+        entry('drag value', 'Knob', ui.knob_filmstrip_data('mix-live.png', FRAMES, 'Horizontal'), (0, 0, *MIX_BOUNDS[2:])),
+        value_label((0, 0, *MIX_BOUNDS[2:]), 31)], '00000000'))
+    children.append(custom('Mix', 'mix control', MIX_BOUNDS, 6, 'Yes'))
+    # Film-strip Knob is the known working MPC vertical-fader implementation.
+    children.append(entry('Output', 'Knob', ui.knob_filmstrip_data('output-live.png', FRAMES), OUTPUT_BOUNDS, 0, 'Yes'))
+    define('output value', ui.component_definition([], [value_label((0, 0, 100, 32), 22)], '00000000'))
+    children.append(custom('Output value', 'output value', (1133, 451, 100, 32), 0))
+    root = ui.component_definition([], children, 'ff100b15', bg_image=BACKGROUND)
+    replacement = [obj(('key', 'Parameter 4'), ('value', ['1x', '2x', '4x', '8x'])),
+                   obj(('key', 'Parameter 5'), ('value', ['Off', 'On']))]
+    replacement += [obj(('key', f'Parameter {i}'), ('value', ['Off', 'On'])) for i in range(11, 15)]
+    page = obj(('version', 1), ('componentDefinitions', obj(('version', 2), ('importFiles', []), ('localComponentDefinitions', definitions))),
+               ('replacementStrings', replacement), ('info', obj(('version', 1), ('type', 'CompleteDescription'))),
+               ('tabs', [obj(('version', 1), ('tabName', 'FATSTACK'), ('fnKeyIndex', 0), ('fnKeySubIndex', 0),
+                             ('componentDefinition', root), ('qlinkBoundsData', []))]))
+    (SKINS/'TUI.json').write_text(ui.dump_json(obj(('pageData', page)))+'\n')
+    mapping = {str(q): -1 for q in range(1, 17)}
+    mapping.update({'13': 1, '14': 2, '15': 3, '16': 0, '9': 4, '10': 5, '11': 6})
+    qlinks = {f'Q-Link {q}': mapping[str(q)] for q in range(1, 17)}
+    q = {'version': 4, 'info': {'version': 1, 'type': 'CompleteDescription'},
+         'Screen Mode Q-Links': {'version': 4, 'map': [{'Tab': 1, 'SubTab': 1, 'Bank Direction': 'RowTopDown', 'Q-Links': qlinks}]},
+         'Program Mode Q-Links': {f'Q-Link {i+1}': p for i, p in enumerate([0, 1, 2, 3, 4, 5, 6]+[-1]*9)}}
+    (SKINS/'Q-Links.json').write_text(json.dumps(q, indent=2)+'\n')
+    # Build-time preview uses these same assets and positions, at reference settings.
+    preview = background.copy()
+    for (x, name, _, bipolar), (value, text) in zip(MAIN_KNOBS, ((.8, '80%'), (.65, '65%'), (19/48, '-5.0 dB'))):
+        preview.alpha_composite(knob_frame(value, bipolar), (x, MAIN_Y))
+        ImageDraw.Draw(preview).text((x+122, 470), text, font=font(30), anchor='mm', fill=YELLOW)
+    for x, _ in METERS:
+        preview.alpha_composite(meter_frame((60-12)/66), (x, METER_Y))
+    for x in (31, 999):
+        preview.alpha_composite(meter_scale(), (x, METER_Y-3))
+    preview.alpha_composite(output_frame(OUTPUT_UNITY), OUTPUT_BOUNDS[:2])
+    preview.alpha_composite(auto_image(True), AUTO_BOUNDS[:2])
+    preview.alpha_composite(arrow, (OS_BOUNDS[0]+132, OS_BOUNDS[1]+18))
+    draw = ImageDraw.Draw(preview)
+    draw.text((OS_BOUNDS[0]+67, OS_BOUNDS[1]+29), '4x', font=font(32), anchor='mm', fill=YELLOW)
+    draw.text((MIX_BOUNDS[0]+80, MIX_BOUNDS[1]+24), '100%', font=font(31), anchor='mm', fill=YELLOW)
+    draw.text((1183, 467), '0.0 dB', font=font(22), anchor='mm', fill=YELLOW)
+    preview.save(ROOT/'skin-preview.png')
+    for x, level in ((90, 1.5), (1093, 6)):
+        preview.alpha_composite(meter_frame((60+level)/66, True), (x, METER_Y))
+    preview.save(ROOT/'clipping-preview.png')
+    print('Generated FreqHeads reference skin: live knobs/rings, +6 dB meters, +12 dB Output, menu, toggle and Mix')
 
 
-if __name__ == "__main__": main()
+if __name__ == '__main__':
+    main()

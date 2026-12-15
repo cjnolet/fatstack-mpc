@@ -1,0 +1,10 @@
+{
+  "reason": "Installed NumPy FFT preserves float32 input as complex64. That is insufficient for coefficient-bit inference even though the measured reference variation is much larger than the FFT floor.",
+  "repair": "Cast all audio inputs/outputs to float64 before FFT; keep probes/models/coefficient variables/weights/selection unchanged.",
+  "prior_results_preserved": [
+    "identification-complex64-fft",
+    "diagnostics-complex64-fft"
+  ],
+  "reference_rerenders": false,
+  "model_expansion": false
+}

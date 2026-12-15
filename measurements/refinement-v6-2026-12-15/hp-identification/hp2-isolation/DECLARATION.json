@@ -1,0 +1,15 @@
+{
+  "scope": "New causal gate preflight after HP1 identification; no coefficient claim until guard controls pass.",
+  "hp1_freeze_sha256": "bbf107d0e9679d46c95611885720993b236d1204e1ab614a59c1cd62c55f4986",
+  "threshold": 9.999959729611874e-06,
+  "guard": "Right15Hz sine amplitude4e-5 plus1e-12DC; nominal HP1 output1.9e-5 keepsHP2awake, HP2 output4.4e-6 permits C0/gain/makeup/limiter sleep. Validate measured and reconstructed levels rather than assume.",
+  "timing": "0.2second periodic inputs, twelve warmup cycles(2.4seconds), recorded cycle0.2seconds, block64, F0/C0/Gain0 throughout warmup.",
+  "inputs": [
+    "quiet guard with leftDC2^-22",
+    "quiet guard with same leftDC plus2^-17 impulse midcycle",
+    "positive active control with right amplitude4e-4"
+  ],
+  "downstream_controls": "At recorded frame0 only, change Color\u2192100, Gain\u2192+24dB, Fatness\u2192100, or allthree. Require complete quiet-guard waveforms bitwise unchanged; active control must exhibit a difference. Warmup initial parameters remainF0/C0/Gain0 in every case.",
+  "hp1_reconstruction": "Frozen nested-FMA DFI and exact bits; original stage sleeps until a64frame chunk first exceeds public input floor, then stays awake under guard. Simulate all13cycles from zero state.",
+  "stopping": "If raw quiet controls differ or input/output activity boundaries fail, report and stop without HP2 coefficient inference. No grid expansion or production edits."
+}

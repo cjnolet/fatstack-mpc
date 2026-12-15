@@ -41,7 +41,7 @@ static void configure(AEffect* effect,int rate,int block,int mode) {
     effect->dispatcher(effect,effOpen,0,0,nullptr,0); // MPC opens twice.
     effect->dispatcher(effect,effSetSampleRate,0,0,nullptr,float(rate));
     effect->dispatcher(effect,effSetBlockSize,0,block,nullptr,0);
-    effect->setParameter(effect,0,24.f/34.f);
+    // Each fresh instance already has its declared 0 dB Output default.
     effect->setParameter(effect,1,.55f);effect->setParameter(effect,2,.48f);
     effect->setParameter(effect,3,.5f);effect->setParameter(effect,4,float(mode)/3);
     effect->setParameter(effect,5,0);effect->setParameter(effect,6,1);

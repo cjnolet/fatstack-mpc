@@ -14,12 +14,12 @@
                             "version": 1,
                             "focussed": {
                                 "version": 1,
-                                "colour": "ff0d0b10",
+                                "colour": "ff100b15",
                                 "image": ""
                             },
                             "unfocussed": {
                                 "version": 1,
-                                "colour": "ff0d0b10",
+                                "colour": "ff100b15",
                                 "image": ""
                             }
                         },
@@ -76,12 +76,12 @@
                             "version": 1,
                             "focussed": {
                                 "version": 1,
-                                "colour": "ff0d0b10",
+                                "colour": "ff100b15",
                                 "image": ""
                             },
                             "unfocussed": {
                                 "version": 1,
-                                "colour": "ff0d0b10",
+                                "colour": "ff100b15",
                                 "image": ""
                             }
                         },
@@ -130,6 +130,65 @@
                     }
                 },
                 {
+                    "key": "menu overlay",
+                    "value": {
+                        "version": 2,
+                        "actions": [],
+                        "backgroundData": {
+                            "version": 1,
+                            "focussed": {
+                                "version": 1,
+                                "colour": "ff100b15",
+                                "image": ""
+                            },
+                            "unfocussed": {
+                                "version": 1,
+                                "colour": "ff100b15",
+                                "image": ""
+                            }
+                        },
+                        "ignoreMousePresses": true,
+                        "disableCoarseDataWheel": false,
+                        "componentsData": [
+                            {
+                                "version": 2,
+                                "componentData": {
+                                    "version": 1,
+                                    "name": "overlay",
+                                    "type": "MenuOverlay",
+                                    "data": {
+                                        "version": 1,
+                                        "version": 1,
+                                        "actions": [
+                                            {
+                                                "version": 1,
+                                                "onAction": "Focus Lost",
+                                                "handler": "Focus Lost",
+                                                "handleName": "Focus Lost",
+                                                "additionalData": ""
+                                            }
+                                        ],
+                                        "withNumbers": false,
+                                        "handleName": "Data"
+                                    }
+                                },
+                                "handle remapping": {
+                                    "version": 1,
+                                    "map": []
+                                },
+                                "bounds": {
+                                    "version": 1,
+                                    "acceptsHWFocus": "No",
+                                    "showWhenDataModelInvalid": "Show",
+                                    "whenVisible": "Always",
+                                    "boundsType": "Absolute",
+                                    "bounds": "0 0 1280 800"
+                                }
+                            }
+                        ]
+                    }
+                },
+                {
                     "key": "value box",
                     "value": {
                         "version": 2,
@@ -139,12 +198,12 @@
                             "focussed": {
                                 "version": 1,
                                 "colour": "00000000",
-                                "image": "value-box.png"
+                                "image": ""
                             },
                             "unfocussed": {
                                 "version": 1,
                                 "colour": "00000000",
-                                "image": "value-box.png"
+                                "image": ""
                             }
                         },
                         "ignoreMousePresses": false,
@@ -154,7 +213,7 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "label",
+                                    "name": "value",
                                     "type": "Label",
                                     "data": {
                                         "version": 1,
@@ -162,11 +221,11 @@
                                             "version": 1,
                                             "font": {
                                                 "version": 1,
-                                                "name": "Titillium Web",
-                                                "style": "Regular",
-                                                "height": 29.0
+                                                "name": "Roboto",
+                                                "style": "Bold",
+                                                "height": 30.0
                                             },
-                                            "colour": "ffffec00",
+                                            "colour": "ffffed00",
                                             "justification": "horizontallyCentred verticallyCentred",
                                             "case": "Original"
                                         },
@@ -184,7 +243,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "0 0 157 41"
+                                    "bounds": "0 0 157 43"
                                 }
                             }
                         ]
@@ -258,45 +317,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "0 6 236 236"
-                                }
-                            },
-                            {
-                                "version": 2,
-                                "componentData": {
-                                    "version": 1,
-                                    "name": "label",
-                                    "type": "Label",
-                                    "data": {
-                                        "version": 1,
-                                        "textStyle": {
-                                            "version": 1,
-                                            "font": {
-                                                "version": 1,
-                                                "name": "Titillium Web",
-                                                "style": "Regular",
-                                                "height": 27.0
-                                            },
-                                            "colour": "ffffffff",
-                                            "justification": "horizontallyCentred verticallyCentred",
-                                            "case": "Original"
-                                        },
-                                        "type": "Text",
-                                        "handleName": "Data",
-                                        "text": "FATNESS"
-                                    }
-                                },
-                                "handle remapping": {
-                                    "version": 1,
-                                    "map": []
-                                },
-                                "bounds": {
-                                    "version": 1,
-                                    "acceptsHWFocus": "No",
-                                    "showWhenDataModelInvalid": "Show",
-                                    "whenVisible": "Always",
-                                    "boundsType": "Absolute",
-                                    "bounds": "0 232 236 31"
+                                    "bounds": "0 0 244 244"
                                 }
                             },
                             {
@@ -320,7 +341,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "40 260 157 41"
+                                    "bounds": "44 263 157 43"
                                 }
                             }
                         ]
@@ -394,45 +415,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "0 6 236 236"
-                                }
-                            },
-                            {
-                                "version": 2,
-                                "componentData": {
-                                    "version": 1,
-                                    "name": "label",
-                                    "type": "Label",
-                                    "data": {
-                                        "version": 1,
-                                        "textStyle": {
-                                            "version": 1,
-                                            "font": {
-                                                "version": 1,
-                                                "name": "Titillium Web",
-                                                "style": "Regular",
-                                                "height": 27.0
-                                            },
-                                            "colour": "ffffffff",
-                                            "justification": "horizontallyCentred verticallyCentred",
-                                            "case": "Original"
-                                        },
-                                        "type": "Text",
-                                        "handleName": "Data",
-                                        "text": "COLOR"
-                                    }
-                                },
-                                "handle remapping": {
-                                    "version": 1,
-                                    "map": []
-                                },
-                                "bounds": {
-                                    "version": 1,
-                                    "acceptsHWFocus": "No",
-                                    "showWhenDataModelInvalid": "Show",
-                                    "whenVisible": "Always",
-                                    "boundsType": "Absolute",
-                                    "bounds": "0 232 236 31"
+                                    "bounds": "0 0 244 244"
                                 }
                             },
                             {
@@ -456,7 +439,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "40 260 157 41"
+                                    "bounds": "44 263 157 43"
                                 }
                             }
                         ]
@@ -530,45 +513,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "0 6 236 236"
-                                }
-                            },
-                            {
-                                "version": 2,
-                                "componentData": {
-                                    "version": 1,
-                                    "name": "label",
-                                    "type": "Label",
-                                    "data": {
-                                        "version": 1,
-                                        "textStyle": {
-                                            "version": 1,
-                                            "font": {
-                                                "version": 1,
-                                                "name": "Titillium Web",
-                                                "style": "Regular",
-                                                "height": 27.0
-                                            },
-                                            "colour": "ffffffff",
-                                            "justification": "horizontallyCentred verticallyCentred",
-                                            "case": "Original"
-                                        },
-                                        "type": "Text",
-                                        "handleName": "Data",
-                                        "text": "GAIN"
-                                    }
-                                },
-                                "handle remapping": {
-                                    "version": 1,
-                                    "map": []
-                                },
-                                "bounds": {
-                                    "version": 1,
-                                    "acceptsHWFocus": "No",
-                                    "showWhenDataModelInvalid": "Show",
-                                    "whenVisible": "Always",
-                                    "boundsType": "Absolute",
-                                    "bounds": "0 232 236 31"
+                                    "bounds": "0 0 244 244"
                                 }
                             },
                             {
@@ -592,23 +537,30 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "40 260 157 41"
+                                    "bounds": "44 263 157 43"
                                 }
                             }
                         ]
                     }
                 },
                 {
-                    "key": "auto toggle",
+                    "key": "oversampling menu",
                     "value": {
                         "version": 2,
                         "actions": [
                             {
                                 "version": 1,
                                 "onAction": "Mouse Down",
-                                "handler": "Q-Link",
+                                "handler": "Show Overlay",
                                 "handleName": "Data",
-                                "additionalData": ""
+                                "additionalData": "menu overlay"
+                            },
+                            {
+                                "version": 1,
+                                "onAction": "Enter Pressed",
+                                "handler": "Show Overlay",
+                                "handleName": "Data",
+                                "additionalData": "menu overlay"
                             }
                         ],
                         "backgroundData": {
@@ -631,16 +583,24 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "check",
-                                    "type": "Button",
+                                    "name": "value",
+                                    "type": "Label",
                                     "data": {
-                                        "version": 2,
-                                        "onImage": "auto-on.png",
-                                        "offImage": "auto-off.png",
-                                        "buttonId": 1,
-                                        "numButtonsInGroup": 1,
-                                        "handleName": "Data",
-                                        "gestureBehaviour": "Instant"
+                                        "version": 1,
+                                        "textStyle": {
+                                            "version": 1,
+                                            "font": {
+                                                "version": 1,
+                                                "name": "Roboto",
+                                                "style": "Bold",
+                                                "height": 32.0
+                                            },
+                                            "colour": "ffffed00",
+                                            "justification": "horizontallyCentred verticallyCentred",
+                                            "case": "Original"
+                                        },
+                                        "type": "Value",
+                                        "handleName": "Data"
                                     }
                                 },
                                 "handle remapping": {
@@ -653,7 +613,33 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "0 0 50 50"
+                                    "bounds": "0 0 135 59"
+                                }
+                            },
+                            {
+                                "version": 2,
+                                "componentData": {
+                                    "version": 1,
+                                    "name": "arrow",
+                                    "type": "Image",
+                                    "data": {
+                                        "version": 2,
+                                        "imageType": "Regular",
+                                        "colour": "0",
+                                        "image": "down-arrow.png"
+                                    }
+                                },
+                                "handle remapping": {
+                                    "version": 1,
+                                    "map": []
+                                },
+                                "bounds": {
+                                    "version": 1,
+                                    "acceptsHWFocus": "No",
+                                    "showWhenDataModelInvalid": "Show",
+                                    "whenVisible": "Always",
+                                    "boundsType": "Absolute",
+                                    "bounds": "132 18 28 24"
                                 }
                             }
                         ]
@@ -690,12 +676,12 @@
                             "version": 1,
                             "focussed": {
                                 "version": 1,
-                                "colour": "ff030305",
+                                "colour": "00000000",
                                 "image": ""
                             },
                             "unfocussed": {
                                 "version": 1,
-                                "colour": "ff030305",
+                                "colour": "00000000",
                                 "image": ""
                             }
                         },
@@ -706,7 +692,7 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "Mix",
+                                    "name": "drag value",
                                     "type": "Knob",
                                     "data": {
                                         "version": 3,
@@ -728,38 +714,14 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "0 0 290 54"
+                                    "bounds": "0 0 161 49"
                                 }
-                            }
-                        ]
-                    }
-                },
-                {
-                    "key": "mix value",
-                    "value": {
-                        "version": 2,
-                        "actions": [],
-                        "backgroundData": {
-                            "version": 1,
-                            "focussed": {
-                                "version": 1,
-                                "colour": "ff030305",
-                                "image": "mix-value.png"
                             },
-                            "unfocussed": {
-                                "version": 1,
-                                "colour": "ff030305",
-                                "image": "mix-value.png"
-                            }
-                        },
-                        "ignoreMousePresses": false,
-                        "disableCoarseDataWheel": false,
-                        "componentsData": [
                             {
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "label",
+                                    "name": "value",
                                     "type": "Label",
                                     "data": {
                                         "version": 1,
@@ -767,11 +729,11 @@
                                             "version": 1,
                                             "font": {
                                                 "version": 1,
-                                                "name": "Titillium Web",
-                                                "style": "Regular",
-                                                "height": 26.0
+                                                "name": "Roboto",
+                                                "style": "Bold",
+                                                "height": 31.0
                                             },
-                                            "colour": "ffffffff",
+                                            "colour": "ffffed00",
                                             "justification": "horizontallyCentred verticallyCentred",
                                             "case": "Original"
                                         },
@@ -789,7 +751,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "0 0 132 54"
+                                    "bounds": "0 0 161 49"
                                 }
                             }
                         ]
@@ -805,12 +767,12 @@
                             "focussed": {
                                 "version": 1,
                                 "colour": "00000000",
-                                "image": "output-value.png"
+                                "image": ""
                             },
                             "unfocussed": {
                                 "version": 1,
                                 "colour": "00000000",
-                                "image": "output-value.png"
+                                "image": ""
                             }
                         },
                         "ignoreMousePresses": false,
@@ -820,7 +782,7 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "label",
+                                    "name": "value",
                                     "type": "Label",
                                     "data": {
                                         "version": 1,
@@ -828,11 +790,11 @@
                                             "version": 1,
                                             "font": {
                                                 "version": 1,
-                                                "name": "Titillium Web",
-                                                "style": "Regular",
-                                                "height": 24.0
+                                                "name": "Roboto",
+                                                "style": "Bold",
+                                                "height": 22.0
                                             },
-                                            "colour": "ffffffff",
+                                            "colour": "ffffed00",
                                             "justification": "horizontallyCentred verticallyCentred",
                                             "case": "Original"
                                         },
@@ -850,7 +812,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "0 0 116 28"
+                                    "bounds": "0 0 100 32"
                                 }
                             }
                         ]
@@ -921,12 +883,12 @@
                         "version": 1,
                         "focussed": {
                             "version": 1,
-                            "colour": "ff0d0b10",
+                            "colour": "ff100b15",
                             "image": "artwork-background.png"
                         },
                         "unfocussed": {
                             "version": 1,
-                            "colour": "ff0d0b10",
+                            "colour": "ff100b15",
                             "image": "artwork-background.png"
                         }
                     },
@@ -959,7 +921,7 @@
                                 "showWhenDataModelInvalid": "Show",
                                 "whenVisible": "Always",
                                 "boundsType": "Absolute",
-                                "bounds": "197 196 236 301"
+                                "bounds": "206 185 244 310"
                             }
                         },
                         {
@@ -988,7 +950,7 @@
                                 "showWhenDataModelInvalid": "Show",
                                 "whenVisible": "Always",
                                 "boundsType": "Absolute",
-                                "bounds": "437 196 236 301"
+                                "bounds": "470 185 244 310"
                             }
                         },
                         {
@@ -1017,7 +979,7 @@
                                 "showWhenDataModelInvalid": "Show",
                                 "whenVisible": "Always",
                                 "boundsType": "Absolute",
-                                "bounds": "682 196 236 301"
+                                "bounds": "729 185 244 310"
                             }
                         },
                         {
@@ -1050,7 +1012,7 @@
                                 "showWhenDataModelInvalid": "Show",
                                 "whenVisible": "Always",
                                 "boundsType": "Absolute",
-                                "bounds": "39 181 20 267"
+                                "bounds": "90 244 24 226"
                             }
                         },
                         {
@@ -1083,7 +1045,7 @@
                                 "showWhenDataModelInvalid": "Hide",
                                 "whenVisible": "Always",
                                 "boundsType": "Absolute",
-                                "bounds": "39 181 20 267",
+                                "bounds": "90 244 24 226",
                                 "additionalInvalidatingHandles": [
                                     "IndexedEnabling/1/2/Parameter 11"
                                 ]
@@ -1119,7 +1081,7 @@
                                 "showWhenDataModelInvalid": "Show",
                                 "whenVisible": "Always",
                                 "boundsType": "Absolute",
-                                "bounds": "64 181 20 267"
+                                "bounds": "129 244 24 226"
                             }
                         },
                         {
@@ -1152,7 +1114,7 @@
                                 "showWhenDataModelInvalid": "Hide",
                                 "whenVisible": "Always",
                                 "boundsType": "Absolute",
-                                "bounds": "64 181 20 267",
+                                "bounds": "129 244 24 226",
                                 "additionalInvalidatingHandles": [
                                     "IndexedEnabling/1/2/Parameter 12"
                                 ]
@@ -1188,7 +1150,7 @@
                                 "showWhenDataModelInvalid": "Show",
                                 "whenVisible": "Always",
                                 "boundsType": "Absolute",
-                                "bounds": "1170 181 20 267"
+                                "bounds": "1058 244 24 226"
                             }
                         },
                         {
@@ -1221,7 +1183,7 @@
                                 "showWhenDataModelInvalid": "Hide",
                                 "whenVisible": "Always",
                                 "boundsType": "Absolute",
-                                "bounds": "1170 181 20 267",
+                                "bounds": "1058 244 24 226",
                                 "additionalInvalidatingHandles": [
                                     "IndexedEnabling/1/2/Parameter 13"
                                 ]
@@ -1257,7 +1219,7 @@
                                 "showWhenDataModelInvalid": "Show",
                                 "whenVisible": "Always",
                                 "boundsType": "Absolute",
-                                "bounds": "1195 181 20 267"
+                                "bounds": "1093 244 24 226"
                             }
                         },
                         {
@@ -1290,7 +1252,7 @@
                                 "showWhenDataModelInvalid": "Hide",
                                 "whenVisible": "Always",
                                 "boundsType": "Absolute",
-                                "bounds": "1195 181 20 267",
+                                "bounds": "1093 244 24 226",
                                 "additionalInvalidatingHandles": [
                                     "IndexedEnabling/1/2/Parameter 14"
                                 ]
@@ -1300,13 +1262,13 @@
                             "version": 2,
                             "componentData": {
                                 "version": 1,
-                                "name": "Oversampling background",
+                                "name": "meter scale 31",
                                 "type": "Image",
                                 "data": {
                                     "version": 2,
                                     "imageType": "Regular",
                                     "colour": "0",
-                                    "image": "os-panel.png"
+                                    "image": "meter-scale.png"
                                 }
                             },
                             "handle remapping": {
@@ -1319,23 +1281,44 @@
                                 "showWhenDataModelInvalid": "Show",
                                 "whenVisible": "Always",
                                 "boundsType": "Absolute",
-                                "bounds": "126 545 206 42"
+                                "bounds": "31 241 43 240"
                             }
                         },
                         {
                             "version": 2,
                             "componentData": {
                                 "version": 1,
-                                "name": "Oversampling 1x",
-                                "type": "Button",
+                                "name": "meter scale 999",
+                                "type": "Image",
                                 "data": {
                                     "version": 2,
-                                    "onImage": "os-1x-on.png",
-                                    "offImage": "os-1x-off.png",
-                                    "buttonId": 0,
-                                    "numButtonsInGroup": 4,
-                                    "handleName": "Data",
-                                    "gestureBehaviour": "Instant"
+                                    "imageType": "Regular",
+                                    "colour": "0",
+                                    "image": "meter-scale.png"
+                                }
+                            },
+                            "handle remapping": {
+                                "version": 1,
+                                "map": []
+                            },
+                            "bounds": {
+                                "version": 1,
+                                "acceptsHWFocus": "No",
+                                "showWhenDataModelInvalid": "Show",
+                                "whenVisible": "Always",
+                                "boundsType": "Absolute",
+                                "bounds": "999 241 43 240"
+                            }
+                        },
+                        {
+                            "version": 2,
+                            "componentData": {
+                                "version": 1,
+                                "name": "Oversampling",
+                                "type": "oversampling menu",
+                                "data": {
+                                    "version": 1,
+                                    "handleName": "Data"
                                 }
                             },
                             "handle remapping": {
@@ -1353,109 +1336,7 @@
                                 "showWhenDataModelInvalid": "Show",
                                 "whenVisible": "Always",
                                 "boundsType": "Absolute",
-                                "bounds": "126 545 50 42"
-                            }
-                        },
-                        {
-                            "version": 2,
-                            "componentData": {
-                                "version": 1,
-                                "name": "Oversampling 2x",
-                                "type": "Button",
-                                "data": {
-                                    "version": 2,
-                                    "onImage": "os-2x-on.png",
-                                    "offImage": "os-2x-off.png",
-                                    "buttonId": 1,
-                                    "numButtonsInGroup": 4,
-                                    "handleName": "Data",
-                                    "gestureBehaviour": "Instant"
-                                }
-                            },
-                            "handle remapping": {
-                                "version": 1,
-                                "map": [
-                                    {
-                                        "key": "Data",
-                                        "value": "Parameter 4"
-                                    }
-                                ]
-                            },
-                            "bounds": {
-                                "version": 1,
-                                "acceptsHWFocus": "Yes",
-                                "showWhenDataModelInvalid": "Show",
-                                "whenVisible": "Always",
-                                "boundsType": "Absolute",
-                                "bounds": "178 545 50 42"
-                            }
-                        },
-                        {
-                            "version": 2,
-                            "componentData": {
-                                "version": 1,
-                                "name": "Oversampling 4x",
-                                "type": "Button",
-                                "data": {
-                                    "version": 2,
-                                    "onImage": "os-4x-on.png",
-                                    "offImage": "os-4x-off.png",
-                                    "buttonId": 2,
-                                    "numButtonsInGroup": 4,
-                                    "handleName": "Data",
-                                    "gestureBehaviour": "Instant"
-                                }
-                            },
-                            "handle remapping": {
-                                "version": 1,
-                                "map": [
-                                    {
-                                        "key": "Data",
-                                        "value": "Parameter 4"
-                                    }
-                                ]
-                            },
-                            "bounds": {
-                                "version": 1,
-                                "acceptsHWFocus": "Yes",
-                                "showWhenDataModelInvalid": "Show",
-                                "whenVisible": "Always",
-                                "boundsType": "Absolute",
-                                "bounds": "230 545 50 42"
-                            }
-                        },
-                        {
-                            "version": 2,
-                            "componentData": {
-                                "version": 1,
-                                "name": "Oversampling 8x",
-                                "type": "Button",
-                                "data": {
-                                    "version": 2,
-                                    "onImage": "os-8x-on.png",
-                                    "offImage": "os-8x-off.png",
-                                    "buttonId": 3,
-                                    "numButtonsInGroup": 4,
-                                    "handleName": "Data",
-                                    "gestureBehaviour": "Instant"
-                                }
-                            },
-                            "handle remapping": {
-                                "version": 1,
-                                "map": [
-                                    {
-                                        "key": "Data",
-                                        "value": "Parameter 4"
-                                    }
-                                ]
-                            },
-                            "bounds": {
-                                "version": 1,
-                                "acceptsHWFocus": "Yes",
-                                "showWhenDataModelInvalid": "Show",
-                                "whenVisible": "Always",
-                                "boundsType": "Absolute",
-                                "bounds": "282 545 50 42"
+                                "bounds": "326 535 184 59"
                             }
                         },
                         {
@@ -1463,10 +1344,15 @@
                             "componentData": {
                                 "version": 1,
                                 "name": "Auto Gain",
-                                "type": "auto toggle",
+                                "type": "Button",
                                 "data": {
-                                    "version": 1,
-                                    "handleName": "Data"
+                                    "version": 2,
+                                    "onImage": "auto-on.png",
+                                    "offImage": "auto-off.png",
+                                    "buttonId": 1,
+                                    "numButtonsInGroup": 1,
+                                    "handleName": "Data",
+                                    "gestureBehaviour": "Instant"
                                 }
                             },
                             "handle remapping": {
@@ -1484,7 +1370,7 @@
                                 "showWhenDataModelInvalid": "Show",
                                 "whenVisible": "Always",
                                 "boundsType": "Absolute",
-                                "bounds": "562 531 50 50"
+                                "bounds": "783 542 85 44"
                             }
                         },
                         {
@@ -1513,62 +1399,7 @@
                                 "showWhenDataModelInvalid": "Show",
                                 "whenVisible": "Always",
                                 "boundsType": "Absolute",
-                                "bounds": "800 530 290 54"
-                            }
-                        },
-                        {
-                            "version": 2,
-                            "componentData": {
-                                "version": 1,
-                                "name": "Mix value",
-                                "type": "mix value",
-                                "data": {
-                                    "version": 1,
-                                    "handleName": "Data"
-                                }
-                            },
-                            "handle remapping": {
-                                "version": 1,
-                                "map": [
-                                    {
-                                        "key": "Data",
-                                        "value": "Parameter 6"
-                                    }
-                                ]
-                            },
-                            "bounds": {
-                                "version": 1,
-                                "acceptsHWFocus": "No",
-                                "showWhenDataModelInvalid": "Show",
-                                "whenVisible": "Always",
-                                "boundsType": "Absolute",
-                                "bounds": "1096 530 132 54"
-                            }
-                        },
-                        {
-                            "version": 2,
-                            "componentData": {
-                                "version": 1,
-                                "name": "Output header",
-                                "type": "Image",
-                                "data": {
-                                    "version": 2,
-                                    "imageType": "Regular",
-                                    "colour": "0",
-                                    "image": "output-header.png"
-                                }
-                            },
-                            "handle remapping": {
-                                "version": 1,
-                                "map": []
-                            },
-                            "bounds": {
-                                "version": 1,
-                                "acceptsHWFocus": "No",
-                                "showWhenDataModelInvalid": "Show",
-                                "whenVisible": "Always",
-                                "boundsType": "Absolute",
-                                "bounds": "966 133 182 39"
+                                "bounds": "1062 540 161 49"
                             }
                         },
                         {
@@ -1601,7 +1432,7 @@
                                 "showWhenDataModelInvalid": "Show",
                                 "whenVisible": "Always",
                                 "boundsType": "Absolute",
-                                "bounds": "966 172 182 284"
+                                "bounds": "1130 218 148 230"
                             }
                         },
                         {
@@ -1630,7 +1461,7 @@
                                 "showWhenDataModelInvalid": "Show",
                                 "whenVisible": "Always",
                                 "boundsType": "Absolute",
-                                "bounds": "966 456 182 28"
+                                "bounds": "1133 451 100 32"
                             }
                         }
                     ]

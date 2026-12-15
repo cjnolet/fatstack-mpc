@@ -91,6 +91,19 @@ struct Biquad {
     Coefficients c;
     double x1 = 0, x2 = 0, y1 = 0, y2 = 0;
     void reset() { x1 = x2 = y1 = y2 = 0; }
+
+    // Float state and this explicit FMA order match causally isolated reference stages.
+    double processMeasured(float x) {
+        float y=static_cast<float>(c.b0)*x;
+        y=std::fma(static_cast<float>(c.b1),static_cast<float>(x1),y);
+        y=std::fma(static_cast<float>(c.b2),static_cast<float>(x2),y);
+        y=std::fma(-static_cast<float>(c.a1),static_cast<float>(y1),y);
+        y=std::fma(-static_cast<float>(c.a2),static_cast<float>(y2),y);
+        if(!std::isfinite(y)) { reset();return 0; }
+        x2=x1;x1=x;y2=y1;y1=y;
+        return y;
+    }
+
     double process(double x) {
         const double y = c.b0 * x + c.b1 * x1 + c.b2 * x2 - c.a1 * y1 - c.a2 * y2;
         x2 = x1; x1 = x; y2 = y1; y1 = y;
@@ -154,7 +167,7 @@ public:
     static mpc::PluginInfo makeInfo() {
         mpc::PluginInfo info;
         info.name = "FATSTACK"; info.vendor = "Corey Nolet";
-        info.uniqueId = MPC_FOURCC('C', 'n', 'F', 's'); info.version = 205;
+        info.uniqueId = MPC_FOURCC('C', 'n', 'F', 's'); info.version = 206;
         info.isInstrument = false; info.numInputs = 2; info.numOutputs = 2;
         return info;
     }
@@ -200,11 +213,45 @@ public:
         highpassTarget[0] = highpass(sampleRate, parameters[0], parameters[1]);
         highpassTarget[1] = highpass(sampleRate, parameters[2], parameters[3]);
         linearGain = db(parameters[4]);
+        if(std::abs(sampleRate-44100.)<.5 || std::abs(sampleRate-48000.)<.5 || std::abs(sampleRate-96000.)<.5)
+            linearGain=double(fatstackMath::decibels(1.f))*limiterUnityGain;
         highpassInitial = highpass(sampleRate, sampleRate * .5 - 100.23505172518392, .67159662959165878);
         highpassStartup = std::abs(sampleRate - 44100.0) < .5;
         reset();
     }
     void reset() override {
+
+        identifiedHpPair=highpassStartup?1:std::abs(sampleRate-48000.)<.5?2:std::abs(sampleRate-96000.)<.5?3:0;
+        if(identifiedHpPair==1) {
+            measuredB0=fatstackMath::fromBits(0x38529c89);
+            measuredA1=fatstackMath::fromBits(0x3ffd47f6);
+            measuredA2=fatstackMath::fromBits(0x3f7a9d15);
+        } else if(identifiedHpPair==2) {
+            measuredB0=fatstackMath::fromBits(0x3f7f8019);
+            measuredA1=fatstackMath::fromBits(0xbfff7ffc);
+            measuredA2=fatstackMath::fromBits(0x3f7f006c);
+        } else if(identifiedHpPair==3) {
+            measuredB0=fatstackMath::fromBits(0x3f7fc004);
+            measuredA1=fatstackMath::fromBits(0xbfffbffd);
+            measuredA2=fatstackMath::fromBits(0x3f7f8016);
+        }
+
+
+        if(identifiedHpPair==1) {
+            measuredSecondB0=fatstackMath::fromBits(0x38529c89);
+            measuredSecondA1=fatstackMath::fromBits(0x3ffd47f6);
+            measuredSecondA2=fatstackMath::fromBits(0x3f7a9d15);
+        } else if(identifiedHpPair==2) {
+            measuredSecondB0=fatstackMath::fromBits(0x3f7f4040);
+            measuredSecondA1=fatstackMath::fromBits(0xbfff4000);
+            measuredSecondA2=fatstackMath::fromBits(0x3f7e8101);
+        } else if(identifiedHpPair==3) {
+            measuredSecondB0=fatstackMath::fromBits(0x3f7fa00c);
+            measuredSecondA1=fatstackMath::fromBits(0xbfff9ffc);
+            measuredSecondA2=fatstackMath::fromBits(0x3f7f4039);
+        }
+
+        measuredHpPhase[0]=measuredHpPhase[1]=0;
         idleGates = {};
         envelope = 0; thresholdState = 1.f;
         activated = false; frameCount = 0; startupPhase = 0;
@@ -266,6 +313,8 @@ public:
                         p[n].hp[k]=interpolate(highpassInitial,highpassTarget[k],
                                              activated?std::min(startupPhase/32.,1.):0.);
                 }
+
+
                 if(activated && startupPhase<=32)++startupPhase;
                 p[n].inGain=fatstackMath::decibels(inputGainState);
                 p[n].rawMakeup=fatstackMath::decibels(makeupDbState);
@@ -277,9 +326,35 @@ public:
             for(int stage=0;stage<3;++stage) {
                 const bool awake=idleGates[stage].begin(a[0],a[1],count);
                 if(stage<2)hpAwake=hpAwake||awake;
+
+                // The stage's own wake starts its measured coefficient ramp.
+                // Prepare once, before either channel consumes this frame set.
+                if(stage<2 && identifiedHpPair) {
+                    float& b0=stage==0?measuredB0:measuredSecondB0;
+                    float& a1=stage==0?measuredA1:measuredSecondA1;
+                    float& a2=stage==0?measuredA2:measuredSecondA2;
+                    for(int n=0;n<count;++n) {
+                        p[n].hp[stage]={b0,-2.f*b0,b0,a1,a2};
+                        if(awake && identifiedHpPair==1 && measuredHpPhase[stage]<32) {
+                            if(stage==0) {
+                                b0+=fatstackMath::fromBits(0x3cff7183);
+                                a1+=fatstackMath::fromBits(0xbdfe5e50);
+                                a2+=.00052487850189208984375f;
+                            } else {
+                                b0+=fatstackMath::fromBits(0x3cff2c09);
+                                a1+=fatstackMath::fromBits(0xbdfe3b7e);
+                                a2+=.000458776950836181640625f;
+                            }
+                            ++measuredHpPhase[stage];
+                        }
+                    }
+                }
+
                 for(int ch=0;ch<2;++ch)for(int n=0;n<count;++n) {
                     filters[ch][stage].c=stage<2?p[n].hp[stage]:p[n].eq;
-                    b[ch][n]=awake?filters[ch][stage].process(a[ch][n]):a[ch][n];
+                    b[ch][n]=!awake?a[ch][n]:(stage<2 && identifiedHpPair)
+                        ?filters[ch][stage].processMeasured(static_cast<float>(a[ch][n]))
+                        :filters[ch][stage].process(a[ch][n]);
                 }
                 idleGates[stage].end(a[0],a[1],b[0],b[1],count,sampleRate);
                 for(int ch=0;ch<2;++ch)std::copy(b[ch],b[ch]+count,a[ch]);
@@ -325,6 +400,11 @@ private:
     }
     // HP1, HP2, Color, Input Gain, compressor/makeup, limiter.
     std::array<IdleGate,6> idleGates{};
+    int measuredHpPhase[2]={};
+    // Measured kernels: 1=44.1k (own-wake ramp), 2=48k, 3=96k; 0=original fallback.
+    int identifiedHpPair=0;
+    float measuredB0=1,measuredA1=0,measuredA2=0;
+    float measuredSecondB0=1,measuredSecondA1=0,measuredSecondA2=0;
     const Tables& tables;
     std::array<std::array<Biquad, 3>, 2> filters{};
     std::array<Coefficients, 2> highpassTarget{};

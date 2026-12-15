@@ -1,0 +1,64 @@
+# FATSTACK cross-chat integration
+
+## Local common-core update 0.2.10
+
+The approved 0.2.9 wrapper/UI now uses canonical root DSP 0.2.5 (`6fd286c1f4768fdfc87805a5164559564360b8c59b7d6a594540f39715e1b1ee`), including measured per-stage idle behavior. The generated adapter retains the same class/entry-point/internal-rate transformations. Production wrapper code changes only version 209 to 210. All 23 approved assets, eleven parameter IDs/order, Output-preserving factory loads, preset/state display refresh, Auto Gain Off default and 32-frame latency are retained. `integration-v0210/` records full synchronization, parity, feature, AGC, native sanitizer, preset, meter, legacy-state, SDK build and package checks. The frozen 0.2.9 and 0.2.8 ZIPs remain unchanged. Version 0.2.10 is a local package only; no device installation, app restart or original-checkout Git operation was performed.
+
+## Local common-core update 0.2.9
+
+The approved 0.2.8 wrapper/UI handoff at `25c14e9` now uses canonical root DSP 0.2.4 (`8de1be7ed587027b1a3bdaaaf58b375cc8b8641b9a28ba2f8c24ce0529b8c056`). The generated adapter retains the documented class/entry-point/internal-rate transformations. Production wrapper math, eleven parameter IDs/order, current-Output preservation across factory loads, preset/state display refresh, 32-frame latency and every approved UI file are unchanged; its version is 209. `integration-v029/` records source hashes, refreshed checks and preserved 0.2.8 archive provenance. Version 0.2.9 is a local package only; no installation or restart was performed.
+
+## Local synchronized candidate 0.2.6
+
+The 0.2.5 wrapper and preset refresh from `52eb658` now uses the canonical root 0.2.3 measured core, SHA-256 `c9f234b0e621c664c11dc7223240d03d2006b8fa0e8242e31ed413c0544c5201`. `sync_core.py` generates the renamed self-contained header, suppresses its entry point, and raises only the internal rate cap for 8x processing. Its helper and BSD notice are copied verbatim. `--check` and source-hash manifests reject drift.
+
+The 11-parameter wrapper, +10 dB Output, 32-frame latency, oversampling, Auto Gain/Mix, seven-control preset/state display refresh, and approved assets are retained. Auto Gain defaults Off. New core parity and refreshed feature/Auto Gain/skin evidence are recorded under `integration-v026/`. The previous frozen core is no longer the live audio implementation in this local candidate. Root 0.2.3 remains a separate four-control comparison build. No 0.2.6 installation or restart was performed by this integration.
+
+The sections below preserve the historical reconciliation and device record.
+
+The user requested reconciliation between the DSP-tuning conversation and the MPC-skin conversation on December 15, 2026.
+
+- DSP checkpoint: `b33e6d4` (root project version 0.2.1), preserving the other chat's measured dynamics, float math, source, licenses, and evidence.
+- Skin base: `7112a2a` (self-contained `mpc-skin/` 0.2.2), based on root checkpoint `d9a5050` / core version 0.2.0.
+- Output/touch update: `2e26cf1` (`mpc-skin/` version 0.2.3).
+- Both histories are merged on the isolated skin branch; the other chat's active checkout/index has not been modified by this reconciliation.
+
+## Source boundaries
+
+The root `plugins/Fatstack/` and `desktop/` are the newer raw reference-comparison model. The `mpc-skin/` build wraps its frozen `FatstackCore.h` in real oversampling, stereo RMS Auto Gain, latency-aligned Mix, output trim, and four meters. Those features change the response and latency. The separate `0.2.3` skin package number does not mean it contains the newer root 0.2.1 DSP checkpoint.
+
+Do not overwrite the root DSP with the skin's frozen header, and do not apply the root comparison reports to the feature wrapper. A future core refresh must carry the updated implementation, helper headers and license notices together, then rebuild and rerun the wrapper's feature/latency/state tests before deployment.
+
+## Device state at reconciliation
+
+The user authorized installation of skin package 0.2.3 on Samsung USB at 192.168.1.20, verified 26 copied files, and approved an app restart. The package SHA-256 is `42dde85e045bd050644f74093853f2f84d2e42f93719d6dbfadb4ff02bd6079c`.
+
+After restart the user reported a completely blank editor. This is a confirmed hardware regression; local validation did not detect it. A repair is in progress in the skin conversation. The tuning conversation has been notified and asked not to overwrite the device with its separately numbered package.
+
+## Repair candidate
+
+Version 0.2.4 removes the malformed background component, uses a film-strip Output fader, and adds the requested +10 dB maximum with labelled ticks. It retains the frozen core. The local build, old-state compatibility, host, sanitizer and structural tests pass; hardware validation remains pending. Reconciliation merge: `52d67c9`.
+
+Version 0.2.4 was then installed on Samsung USB, all 26 file sizes verified, and the MPC app restarted with the user's approval. The installed ZIP SHA-256 is `2813431cffa47ca42a526660b61fdf3ddf2c5393332265f418bf3ccae8b90bbf`. User confirmation of rendering and touch behavior is pending.
+
+## Latest reconciliation and hardware confirmation
+
+Root DSP checkpoint `f40021a` (version 0.2.2) is merged into the isolated skin branch after the initial `52d67c9` reconciliation. Its root DSP, desktop, tools and evidence are preserved exactly. Skin repair commit: `006ff5e`.
+
+On December 15 the user confirmed: “The skin is visible and both controls work” for installed 0.2.4, including LEVEL and Oversampling. Its artifact SHA remains `2813431cffa47ca42a526660b61fdf3ddf2c5393332265f418bf3ccae8b90bbf`.
+
+The tuning conversation owns a separate follow-up to synchronize the frozen wrapper core and test wrapper/core parity, including helper headers and licenses. That work does not authorize a device deployment. The skin conversation continues to own UI, hardware feedback and the newly reported factory-preset refresh issue. This merge reconciles history while keeping the currently tested 0.2.4 core intact.
+
+## Preset follow-up
+
+Version 0.2.5 adds host value/display notifications after factory program or saved-state loading and defaults Auto Gain to Off for new instances/factory programs. Its skin files match working 0.2.4 exactly. Local tests, including sanitizer-instrumented host/plugin lifecycle and actual old-state compatibility, pass; MPC preset confirmation is pending. The tuning chat reserved 0.2.6 or later for a separate core sync and has agreed not to modify this wrapper/UI follow-up while it is prepared.
+
+## Combined 0.2.8 source integration
+
+The user confirmed installed 0.2.5 works. UI checkpoint 93a7b1b (0.2.7) adds the approved isolated silver knobs/transparent backgrounds, enlarged Output target with equal-spaced marks, and factory-program Output preservation. It is merged with the other chat's completed 0d08173 common-core/DSP integration. The only code conflicts were package version 0.2.7 versus 0.2.6 and wrapper version 207 versus 206; both resolve to combined 0.2.8/208.
+
+The canonical root sources and generated core/helper/notices/sync generator from 0d08173 are retained unchanged. Canonical DSP is 0.2.3, source SHA-256 c9f234b0e621c664c11dc7223240d03d2006b8fa0e8242e31ed413c0544c5201. The local Output-preserving factory dispatcher, UI, original parameter IDs/order, +10 dB maximum, Auto Gain Off default, Mix and 30 Hz meters remain intact. Full validation is recorded under integration-v028/; this version is built locally pending installation approval and hardware confirmation. No root checkout/index or device files were changed by this integration.
+
+## 0.2.8 deployment
+
+After the user explicitly approved this build's installation and restart and confirmed their project was saved, the official SDK remote tool installed the pinned 0.2.8 ZIP on Samsung USB at 192.168.1.20. It verified all 28 copied file sizes; the installed list reports FATSTACK 0.2.8. The approved app restart returned “running again.” Artifact SHA-256: 6be9cd43bf6fc1b8203e857ea12a755ed97ee42737219032782ec9fbb82fd8d9. integration-v028/deployment.json records the result without the device serial number. The new layout's hardware feedback remains pending. No root checkout/index was changed.

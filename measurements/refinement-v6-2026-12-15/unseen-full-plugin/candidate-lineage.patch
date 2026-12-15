@@ -1,0 +1,27 @@
+--- /Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v6-2026-12-15/hp-pair-own-wake/hp_pair_own_public_gain.cpp
++++ /Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v6-2026-12-15/candidate/Fatstack-v026.cpp
+@@ -88,6 +88,7 @@
+     double x1 = 0, x2 = 0, y1 = 0, y2 = 0;
+     void reset() { x1 = x2 = y1 = y2 = 0; }
+ 
++    // Float state and this explicit FMA order match causally isolated reference stages.
+     double processMeasured(float x) {
+         float y=static_cast<float>(c.b0)*x;
+         y=std::fma(static_cast<float>(c.b1),static_cast<float>(x1),y);
+@@ -162,7 +163,7 @@
+     static mpc::PluginInfo makeInfo() {
+         mpc::PluginInfo info;
+         info.name = "FATSTACK"; info.vendor = "Corey Nolet";
+-        info.uniqueId = MPC_FOURCC('C', 'n', 'F', 's'); info.version = 205;
++        info.uniqueId = MPC_FOURCC('C', 'n', 'F', 's'); info.version = 206;
+         info.isInstrument = false; info.numInputs = 2; info.numOutputs = 2;
+         return info;
+     }
+@@ -396,6 +397,7 @@
+     // HP1, HP2, Color, Input Gain, compressor/makeup, limiter.
+     std::array<IdleGate,6> idleGates{};
+     int measuredHpPhase[2]={};
++    // Measured kernels: 1=44.1k (own-wake ramp), 2=48k, 3=96k; 0=original fallback.
+     int identifiedHpPair=0;
+     float measuredB0=1,measuredA1=0,measuredA2=0;
+     float measuredSecondB0=1,measuredSecondA1=0,measuredSecondA2=0;

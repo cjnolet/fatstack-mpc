@@ -1,0 +1,20 @@
+{
+  "script_sha256": "60884979e65d59ad6468ed2f41178129d8ae31df8321aed03f586f5dc145be52",
+  "hp1_source_sha256": "6a17d7458921df80f98ffcb861d6a5b35a4f5c6b2217d8a05044698b04247f1e",
+  "sample_rate": 44100,
+  "frames": 64,
+  "host_block": 1,
+  "guard_targets": [
+    "(n+1)*2^-16",
+    "(n+1)*nextafter(public_minus100,+infinity)"
+  ],
+  "construction": "Invert frozen HP1 chained float-FMA model, selecting nearest output among analytic inverse guess and16 neighboring float inputs in each direction.",
+  "hard_limits": {
+    "maximum_absolute_input": 32,
+    "maximum_absolute_predicted_hp1_guard_output": 0.002,
+    "maximum_guard_target_error": 2e-06
+  },
+  "reference_acceptance": "All complete reference guard samples must remain strictly below downstreamwakefloor; inferred actual HP1output must wakeHP2 atframe0. Otherwise stop identification and retain failure.",
+  "left_probe_policy": "If a guard passes, inverse HP1 to sparse desired HP2input \u00b12^-23; verify complete reference bothchannels below downstreamwakefloor. Freeze inputs before rendering.",
+  "scope": "Bounded analytic isolation only, no physical fitting, no product/core/Git/device changes."
+}

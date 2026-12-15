@@ -1,0 +1,99 @@
+{
+  "status": "FEASIBILITY_AND_NEXT_EXPERIMENT_ONLY_NOT_RUN",
+  "new_reference_recordings": 0,
+  "candidate_changes": false,
+  "rate": 96000,
+  "host_block": 128,
+  "warmup_cycles": 0,
+  "event_frame": 288000,
+  "event_mod32": 0,
+  "frames": 288549,
+  "directions": [
+    {
+      "name": "up",
+      "before": 0.11,
+      "after": 1.0,
+      "guard_before_hz": 40.0,
+      "guard_after_hz": 6720.0
+    },
+    {
+      "name": "down",
+      "before": 1.0,
+      "after": 0.11,
+      "guard_before_hz": 6720.0,
+      "guard_after_hz": 40.0
+    }
+  ],
+  "prime_frames": [
+    0,
+    24000
+  ],
+  "prime_amplitude": 0.03125,
+  "postprime_guard_amplitude": 9.8e-06,
+  "right_phase_radians": 0.37,
+  "left_pulse_amplitudes": [
+    7.62939453125e-06,
+    -7.62939453125e-06
+  ],
+  "pulse_offsets": [
+    -1,
+    0,
+    1,
+    2,
+    30,
+    31,
+    32,
+    33,
+    34,
+    62,
+    63,
+    64,
+    65,
+    94,
+    95,
+    96,
+    97
+  ],
+  "planned_inputs_per_family": 35,
+  "planned_reference_recordings": 140,
+  "public_gain_bins": {
+    "0.25": {
+      "bits": 1051352957,
+      "normalized": 0.3327597677707672,
+      "plain_fma": -12.04129695892334,
+      "run_first": 1051352953,
+      "run_last": 1051352962,
+      "run_length": 10,
+      "rule": "Middle of first longest contiguous public-helper exact-output run; no reference audio selection."
+    },
+    "0.125": {
+      "bits": 1048518316,
+      "normalized": 0.2491404414176941,
+      "plain_fma": -18.061887741088867,
+      "run_first": 1048518300,
+      "run_last": 1048518333,
+      "run_length": 34,
+      "rule": "Middle of first longest contiguous public-helper exact-output run; no reference audio selection."
+    }
+  },
+  "activity_boundary": 9.999959729611874e-06,
+  "postsettling_gate_window": [
+    240000,
+    288549
+  ],
+  "scalar_differential_tolerance_fs": 2e-17,
+  "scope": "Fixed proposed sample-boundary discriminator. No new coefficient formula, fit, gain normalization, time alignment, general update law, or equivalence claim. Stop isolated interpretation on any FEASIBILITY.md gate failure; do not retune a guard under this declaration.",
+  "required_before_execution": "Implement runner, generate fixed inputs/plans, hash-freeze runner/all inputs/plans/host/reference/candidate/supporting evidence before any new reference audio. This document is not proof of execution.",
+  "supporting_files_sha256": {
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v6-2026-12-15/color-b0-boundaries/FEASIBILITY.md": "e3c2299b04aa52b38776f079b77f270a9b3494224bea046767b9952a095a8f3d",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v6-2026-12-15/color-isolation/PREFLIGHT.json": "04dad824e0280d9eeacb503bc8ada8d6b3d1bfcfbc928ab4453bad957e32e7e7",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v6-2026-12-15/color-isolation/preflight-frozen-after.json": "f80294163aa8d9960da2fedf8cb21791611856983aa074db80fff99261b49037",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v6-2026-12-15/color-closed-loop/FROZEN-BEFORE.json": "70757011f5c70ef1f9c539849c0446458b144572666d4de929acd1711a9025f5",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v6-2026-12-15/color-closed-loop/FROZEN-AFTER.json": "5c62467a13362ec6a33b7c827a0c26a9e653125cba75aa9f12341438848cbca6",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v6-2026-12-15/color-closed-loop/RESULTS.json": "40f40611fc4469945822dd1bfd0aa06884285c94dbfd190fa6520c181eb6055b",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v6-2026-12-15/color-closed-loop/README.md": "5556c43a1c04b76b38ddebaf9219aae2146586ee3986ed51ff987345fe3dfc95",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v6-2026-12-15/candidate/Fatstack-v026.cpp": "c6f67baa4009195b02f52ef749c23173df394e5e8076b35b53e7954ca5ac9167",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v6-2026-12-15/unseen-full-plugin/frozen-host/FatstackRender": "245ccd388752bd79bbe64f10119592878f562d112175e264897fb1668b3ab341",
+    "/Library/Audio/Plug-Ins/VST3/SausageFattener.vst3/Contents/MacOS/SausageFattener": "0d71d09dc70f47df0932d73c9d23a4ca288f9b08789ffede5262801e6dadc93f"
+  }
+}

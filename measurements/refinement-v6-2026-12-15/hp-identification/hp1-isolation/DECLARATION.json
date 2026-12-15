@@ -1,0 +1,26 @@
+{
+  "scope": "Separately authorized causal isolation, not expansion of the failed rational inference.",
+  "hypothesis": "A right input just above the public idle floor keeps HP1 awake while its attenuated output remains below the floor. Subthreshold left impulses then expose only HP1, provided first feedthrough, right-only/full output, recurrence and guard controls corroborate isolation.",
+  "threshold": 9.999959729611874e-06,
+  "first_guard_value": 9.999960639106575e-06,
+  "guard_controls": {
+    "constant": "nextafter(threshold,+inf)",
+    "slow": "same+n*2^-30",
+    "requested": "same+n*2^-22; explicit falsifier, expected possible downstream wake without44.1startup ramp"
+  },
+  "training": {
+    "rates": [
+      48000,
+      96000
+    ],
+    "frames": 4096,
+    "host_block": 1,
+    "warmup": 0,
+    "left": "signed2^-17 pulses at0,7,31,65,257,1001 under constant guard; signed2^-18 at7,257; three right-only guard controls"
+  },
+  "gates": "Require observed complete right/left output below threshold for accepted guard; compare initial right feedthrough with plausible single-HP b0 near1, verify second-order recurrence, compare right output unchanged by left probes and exact amplitude/sign/onset invariance.",
+  "inference": "Direct power-of-two first feedthrough gives b0float bits if stable across onsets/signs/levels. Estimate a1/a2 from post-impulse second differences in a well-conditioned real regression.",
+  "bounded_realization": "Only if validated guard and stable direct b0: denominator float centers from isolated recurrence plus/minus4ULP (81combos); b1=-2*b0,b2=b0 hypothesis tested by all samples; eight independently authored float/double forms from v5 arithmetic kernel; gain1, one stage. Screen all complete raw samples of one pulse; score best16 on every constant guard training probe. No neighborhood expansion.",
+  "promotion": "Require exact complete left+right waveform equality on all declared valid training probes before freezing a candidate for fresh seed/onsets/levels. Preserve every mismatch. No product edits.",
+  "public_access": "Public plugin parameter/audio API only, no proprietary code/binary analysis."
+}

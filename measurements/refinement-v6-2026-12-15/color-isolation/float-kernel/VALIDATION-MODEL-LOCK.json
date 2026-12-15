@@ -1,0 +1,165 @@
+{
+  "scope": "All max-and-RMS tied declared float candidates plus fixed identity control; frozen before new audio. Initial lexicographic winner lock retained unchanged.",
+  "initial_model_lock_sha256": "4b59291108cb98fee1d0b9532d302df0f52e1cca6eb7c2935a8beccd4f4b67ae",
+  "source_sha256": "80e22c9b40573521a9d4a74a89cc91c9c022661f27af10178f24a29fedbdc884",
+  "kernel_sha256": "9b75b003805a3083dfe3072e95300413371079c7cbf8904d1dec976d6148f7d7",
+  "library_sha256": "06ace9e89590e7bdad15a49c464c82a870b4116f6e9849edcf4d59f0786a2a35",
+  "models": {
+    "C1": [
+      {
+        "id": 381,
+        "coefficients": [
+          1.2481098175048828,
+          -1.5126705169677734,
+          0.42367255687713623,
+          -1.5126705169677734,
+          0.6717815399169922
+        ],
+        "bits": [
+          1067434512,
+          3217137456,
+          1054403484,
+          3217137456,
+          1059846624
+        ],
+        "d1": 0,
+        "d2": 0,
+        "db": -1,
+        "a2_center_bits": 1059846624,
+        "b2_center_bits": 1054403485,
+        "model": "candidate_381"
+      },
+      {
+        "id": 382,
+        "coefficients": [
+          1.2481098175048828,
+          -1.5126705169677734,
+          0.4236725866794586,
+          -1.5126705169677734,
+          0.6717815399169922
+        ],
+        "bits": [
+          1067434512,
+          3217137456,
+          1054403485,
+          3217137456,
+          1059846624
+        ],
+        "d1": 0,
+        "d2": 0,
+        "db": 0,
+        "a2_center_bits": 1059846624,
+        "b2_center_bits": 1054403485,
+        "model": "candidate_382"
+      },
+      {
+        "model": "identity",
+        "coefficients": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "bits": [
+          1065353216,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "C004": [
+      {
+        "id": 472,
+        "coefficients": [
+          1.0000667572021484,
+          -1.9963628053665161,
+          0.9963006973266602,
+          -1.9963628053665161,
+          0.9963685274124146
+        ],
+        "bits": [
+          1065353776,
+          3221194961,
+          1065291152,
+          3221194961,
+          1065292290
+        ],
+        "d1": 1,
+        "d2": 1,
+        "db": 0,
+        "a2_center_bits": 1065292289,
+        "b2_center_bits": 1065291152,
+        "model": "candidate_472"
+      },
+      {
+        "model": "identity",
+        "coefficients": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "bits": [
+          1065353216,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "C0": [
+      {
+        "id": 62,
+        "coefficients": [
+          1.0000019073486328,
+          -1.9963126182556152,
+          0.9963191747665405,
+          -1.9963126182556152,
+          0.9963202476501465
+        ],
+        "bits": [
+          1065353232,
+          3221194540,
+          1065291462,
+          3221194540,
+          1065291480
+        ],
+        "d1": -4,
+        "d2": 4,
+        "db": 0,
+        "a2_center_bits": 1065291476,
+        "b2_center_bits": 1065291462,
+        "model": "candidate_62"
+      },
+      {
+        "model": "identity",
+        "coefficients": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "bits": [
+          1065353216,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "seed": 2026121573,
+  "prediction_modes": [
+    "Zero state/literal input/no injected forcing",
+    "Fixed training-zero additive diagnostic, not an exact forcing law"
+  ],
+  "fresh_waveforms": "Full16384-sample sustained nonzero seeded noise+multisine,chirp+DC,binarymultilevel signals; no endpoint trimming or gain fit. Matchedzero traces retained in full.",
+  "exactness_scope": "Even complete excited-wave equality establishes this conditional kernel/coefficients only. Zero-history forcing and untested controls/rates remain separate."
+}

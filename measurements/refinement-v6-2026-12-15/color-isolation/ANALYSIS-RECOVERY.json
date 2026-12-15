@@ -1,0 +1,12 @@
+{
+  "failure": "Original analyzer stopped before scoring on exact Python-double JSON equality for normalized parameters/events. Host serializes finite decimal digits; intended float32 bits are unchanged.",
+  "example": {
+    "plan": 0.3327597677707672,
+    "host_manifest": 0.332759767770767
+  },
+  "original_source_sha256": "c0773a1eab3d6c0ad61becb3e7a7bc5d2a2f1bc8557d219ca2ed5f3ddda32d6c",
+  "corrected_analyzer_sha256": "090e15c97faff2df6078722c8ff8c9a88f6f3cbfe3b0d0731c870d40789e5f21",
+  "only_change": "Compare parameter maps by exact float32 bits; keep exact event frames, rates, block sizes and all scoring/isolation predicates unchanged.",
+  "audio_rerendered": false,
+  "plan_or_source_DSP_changes": false
+}

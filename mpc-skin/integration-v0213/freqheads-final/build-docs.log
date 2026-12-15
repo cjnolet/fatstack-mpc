@@ -1,0 +1,11 @@
+Building FATSTACK by Corey Nolet  (/Users/cnolet/Documents/New project 2/FATSTACK-openmpc-registration-20261215/mpc-skin/plugins/Fatstack)
+  MPC Plugin SDK 1.1
+  toolchain: zig   target: all   release
+Using zig 0.17.1 (from /Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/.sdk-tools/zigenv)
+
+[1/7] Native build (for host_sim and testing on this computer)
+  [native] compiling 1 source file -> build/native/fatstack.dylib
+error: failed to create output directory "/Users/cnolet/.cache/zig/tmp/d77c4547a55e3304": PermissionDenied
+
+ERROR: native build failed (compiler exit code 1). The compiler messages above say what is wrong.
+  Command: "/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/.sdk-tools/zigenv/bin/python" -m ziglang c++ -std=c++17 -fPIC -shared -fvisibility=hidden -fvisibility-inlines-hidden -ffunction-sections -fdata-sections -Wall -Wextra -O2 "-I/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/framework" "-I/Users/cnolet/Documents/New project 2/FATSTACK-openmpc-registration-20261215/mpc-skin/plugins/Fatstack/src" -o "/Users/cnolet/Documents/New project 2/FATSTACK-openmpc-registration-20261215/mpc-skin/plugins/Fatstack/build/native/fatstack.dylib" "/Users/cnolet/Documents/New project 2/FATSTACK-openmpc-registration-20261215/mpc-skin/plugins/Fatstack/src/Fatstack.cpp"

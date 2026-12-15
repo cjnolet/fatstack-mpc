@@ -1,3 +1,31 @@
+# FATSTACK 0.2.13 validation — FreqHeads reference skin
+
+The latest supplied FreqHeads artwork supersedes the separate silver-knob layout. Original header/brand pixels are retained; generated clean plate and transparent dark-metal face are combined with native live controls. See UI-LAYOUT.md and artwork-input/freqheads/PROVENANCE.json for the original and built-in imagegen prompts. The preview is an offline native-asset composition, not an MPC screenshot; supported live Roboto Bold values can differ slightly from the local Arial Bold preview.
+
+The user requested −60…+6 dBFS meters with peak-only upper red cells, then removed the additional OUTPUT heading and fader number labels. Unlabeled fader guide marks align with OUT meter rows at exactly 27px intervals. The user explicitly retained −24…+12 dB Output gain. Meter peak hold is 750ms; lower cells retain green/yellow. All 15 IDs/order, defaults, presets/Output semantics, 32-frame latency, idle recovery and canonical raw206 source are retained.
+
+Final checks are under integration-v0213/freqheads-final:
+
+- meter-aligned-checks: canonical sync/parity, features, 42 clipping cases, 54 Auto Gain cases and skin checks pass with ASan/UBSan. Parity is 2,293,095 samples/max0 against canonical FATSTACK after 32 frames; it does not prove exactness against the commercial reference. 84 Output cases reach +12 dB.
+- plugin-hosts: native and instrumented hosts each pass 54 idle recoveries and 11,624,580 exact same-core/same-range audio samples; 84 preset/reselection operations preserve Output, legacy chunks keep saved dB, meter cadence remains 30Hz. Deliberately failing historical controls remain recorded.
+- build-final.log: native/ARM32/ARM64 build and SDK validation, zero errors/warnings. Later UI changes do not change the tested native binary hash.
+- catalog-check-armv7.txt and catalog-check-aarch64.txt: portable catalog packages pass with five warnings each because the retained 127-frame knob/meter/fader filmstrips exceed the suggested 16384px height. These warnings are disclosed, not suppressed.
+- RESULTS.json and verify_release.py audit source/test hashes, exact packaged skin/binaries/notices, versions and archive digests. Earlier 0.2.13 drafts under integration-v0213 and earlier logs are superseded; final hashes apply only to the final package.
+
+No hardware operation occurred. Installed 0.2.11 remains the baseline while the MPC updates its OS. The new design, touch/menu behavior, idle recovery and CPU still need real-device confirmation. OpenMPC uses an initial prerelease under MIT, with no Verified or exact commercial-reference claim. Visual fidelity is close rather than pixel-identical: knob/ring lighting, LED density and fader finish are native approximations; requested scale differences are intentional.
+
+# FATSTACK 0.2.12 common-core integration
+
+The complete meter/clip wrapper from `8ba65f246ad91f9b2479c506a96156f98ced3aca` now uses canonical raw DSP 0.2.6 at root checkpoint `77c791b`. Canonical source SHA-256 is `c6f67baa4009195b02f52ef749c23173df394e5e8076b35b53e7954ca5ac9167`; generated core SHA-256 is `7f22d850643119147db289adc8eeef4f5602421f89d7e5c564e39fe8907fabc9`. Production wrapper changes only `info.version = 211` to `212`. All 24 approved skin assets, 15 parameter IDs/order, NeedIdle/effIdle recovery, Output-preserving factory loader, Auto Gain Off default, 4x default, Mix 100 and 32-frame latency remain intact.
+
+- `integration-v0212/core-checks/results.json`: all six checks pass, including 2,293,095 canonical/wrapper samples with maximum error zero after the known 32-frame delay; 8x finite output through 3.072 MHz; 72 Output cases; 36 dry/rate/block/mode cases; 30 clipping cases; 54 AGC comparisons; ASan/UBSan. Worst tone/noise/drum AGC RMS errors are 0.00156309 / 0.0504826 / 0.447578 dB.
+- `integration-v0212/compiled-host-checks/results.json`: all 17 checks pass. Native and identically sanitized idle hosts each retain 54 recovery episodes and 11,624,580 exact same-core audio samples. Tests retain one UI-thread display refresh per wake, no audio-thread refresh, stopped clip cleanup, 70 Output-preserving selections/reselections, legacy state, preset/meter hosts and the 19-pass meter-aware simulator with no warnings/failures.
+- Historical 0.2.10/core205 remains the expected recovery-failure control. It cannot be the positive exact-audio control after the deliberate core206 update. A separately frozen b043ecc non-recovery wrapper with core206 supplies the same-core exact-audio comparison, using matching native or sanitizer/FP options. Both old wrappers still fail the intended recovery assertion; candidate206 versus historical205 fails the exact-audio assertion as expected. No assertion or tolerance was weakened. The test runner alone adds the separately identified audio-baseline arguments.
+- `integration-v0212/sdk-build/`: native, ARM32 and ARM64 builds pass; validator reports zero errors and warnings. Independent source/test-contract review passes. All 24 assets match 8ba byte-for-byte; helper, notice and artwork generator are unchanged.
+- `integration-v0212/RESULTS.json` and `BUILD-SNAPSHOT.json` record provenance, source/artifact hashes and verified ZIP contents. Package `dist/fatstack-0.2.12-mpc.zip` is 11,826,948 bytes with 31 entries; SHA-256 `990f18b63321a94e00b661b7cd274fbfa5f785a7d1ce4d477a893ff87e3c0521`. Existing 0.2.6/0.2.8/0.2.9/0.2.10 archives and the copied historical 0.2.11 archive retain their recorded hashes.
+
+Version 0.2.12 was built locally only. No installation or restart occurred; the recorded device baseline remains 0.2.8. Exact wrapper/canonical parity applies to 1x, Auto Gain Off, Mix 100 and neutral Output after latency alignment. It does not establish exact commercial-reference equality, enhanced-mode equivalence or physical-MPC behavior. Historical records below are preserved.
+
 # FATSTACK 0.2.11 validation
 
 Meter wake-recovery candidate plus per-channel clipping colors, based on reconciled b043ecc/raw DSP 0.2.5. Core/helper/notices/generator unchanged. Installed hardware baseline is still 0.2.8; no new install or restart has occurred.

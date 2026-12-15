@@ -47,7 +47,7 @@ int main(int argc,char**argv) {
     std::array<float,128> left{},right{},outL{},outR{};
     float* in[]={left.data(),right.data()};float* out[]={outL.data(),outR.data()};
     std::vector<float> init;
-    const float outputTrim=(24.f-9.5f)/34.f;
+    const float outputTrim=(24.f-9.5f)/36.f;
     e->setParameter(e,0,outputTrim);model.values[0]=e->getParameter(e,0);
     for(int program=0;program<e->numPrograms;++program) {
         // A user edit followed by selecting the already-current preset must
@@ -86,8 +86,8 @@ int main(int argc,char**argv) {
         if(program)require(std::sqrt(difference/reference)>.05,"Factory preset is not meaningfully different from Init on the probe");
         std::cout<<"PASS preset "<<program<<" "<<name<<": cached controls refreshed; relative audio difference="<<std::sqrt(difference/reference)<<'\n';
     }
-    for(float db:{-24.f,-9.5f,0.f,3.25f,10.f}) {
-        const float norm=(db+24.f)/34.f;
+    for(float db:{-24.f,-9.5f,0.f,3.25f,10.f,12.f}) {
+        const float norm=(db+24.f)/36.f;
         e->setParameter(e,0,norm);model.values[0]=e->getParameter(e,0);
         for(int program=0;program<e->numPrograms;++program)for(int repeat=0;repeat<2;++repeat) {
             e->dispatcher(e,effSetProgram,0,program,nullptr,0);
@@ -95,8 +95,8 @@ int main(int argc,char**argv) {
             require(!model.incomplete,"Factory selection published an incomplete screen state");
         }
     }
-    std::cout<<"PASS 70 factory/reselection changes preserve Output at five levels (-24..+10 dB)\n";
-    e->setParameter(e,0,(24.f+3.25f)/34.f);model.values[0]=e->getParameter(e,0);
+    std::cout<<"PASS 84 factory/reselection changes preserve Output at six levels (-24..+12 dB)\n";
+    e->setParameter(e,0,(24.f+3.25f)/36.f);model.values[0]=e->getParameter(e,0);
     void* data=nullptr;const auto size=e->dispatcher(e,effGetChunk,0,0,&data,0);
     require(size>0&&data,"Chunk not saved");
     const auto* begin=static_cast<const uint8_t*>(data);std::vector<uint8_t> saved(begin,begin+size);

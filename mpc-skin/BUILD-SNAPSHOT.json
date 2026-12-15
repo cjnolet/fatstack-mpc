@@ -1,70 +1,79 @@
 {
   "status": "PASS",
-  "version": "0.2.11",
-  "base_reconciliation": "b043ecc",
-  "canonical_root_version": "0.2.5",
-  "canonical_source_sha256": "6fd286c1f4768fdfc87805a5164559564360b8c59b7d6a594540f39715e1b1ee",
-  "installed_version": "0.2.8",
-  "hardware_recovery_and_clip_feedback": "pending",
+  "version": "0.2.13",
+  "canonical_raw_version": "0.2.6",
+  "canonical_source_sha256": "c6f67baa4009195b02f52ef749c23173df394e5e8076b35b53e7954ca5ac9167",
+  "built_native_sha256": "c0636cfe5579229ff0fd04a269846b0aa19a72c5d23e49f7efce52bad2ea4224",
   "parameter_count": 15,
-  "first_11_ids_order_preserved": true,
-  "new_clip_flag_indices": [
-    11,
-    12,
-    13,
-    14
+  "output_range_db": [
+    -24,
+    12
   ],
-  "successful_checks": [
-    "integration-v0211/core-checks/results.json",
-    "integration-v0211/final-monitor-checks/results.json",
-    "integration-v0211/final-plugin-hosts/results.json"
+  "meter_range_dbfs": [
+    -60,
+    6
   ],
-  "historical_failed_diagnostic": "integration-v0211/plugin-hosts/results.json (mismatched sanitizer/release audio comparison, corrected by final run)",
-  "files": {
-    "build_skin.py": "d0854fb3d0eb3630d9fdb043efae39dba1c3243772616efe5575cef7e621561b",
-    "sync_core.py": "5774793409bfafae924ada8d493cdf5e91b931b6a805f6424298d8d6d890dc98",
-    "CORE-SYNC.json": "9771007578d2dc01ae205c9e44e0e4be22059dc7da0577034e2bd2556228d902",
-    "plugins/Fatstack/plugin.json": "4265299b4b50483388b5eea06e8afe69447b67fd87e197307ba43030c5b82f4e",
-    "plugins/Fatstack/src/FastApproxMath.h": "045045860b5fbb610c57577b8781e4450ddf5c80eace18657dce2f45b2df6ed4",
-    "plugins/Fatstack/src/Fatstack.cpp": "a7357a361c489e7cce2428b4986d7435f3661d3f4bb943fb30c4c3e7af7b55f6",
-    "plugins/Fatstack/src/FatstackCore.h": "73f9b417ff697be1398c160474c95e62fdcb4886921edf23d7a10799ae1d74be",
-    "plugins/Fatstack/Content/THIRD_PARTY_NOTICES.txt": "cc96faa40cc54a694603c171edc3b19fa973acc4de3c2f012aec41227c037592",
-    "plugins/Fatstack/skins/Q-Links.json": "2c6f94105d0aa867aaa4da91029da0c811f6b3273c727ffb76d126b791487ba1",
-    "plugins/Fatstack/skins/TUI.json": "2075eeb73b2c357155574b60d0d5388f08b0e380d8bad59cde8441497286e639",
-    "plugins/Fatstack/skins/artwork-background.png": "fe7df7ab752be5e4c69493fa1c704a08d38a6ce1a115a7ddfdb4621f600201a6",
-    "plugins/Fatstack/skins/auto-off.png": "58e2275b592ee8b137c3ce9ee1a3ff1f01f78d9b0ef8808fefc45e180e624201",
-    "plugins/Fatstack/skins/auto-on.png": "7ffc40c25508fd93283962f9eef346b154e18fd1425f1127cac114fbb85ff5bc",
-    "plugins/Fatstack/skins/main-bi.png": "bbf32c9adde34b53f54edd7435e72d31e2d1113ac934b879c88f70f1fe7b12d4",
-    "plugins/Fatstack/skins/main-uni.png": "bbf32c9adde34b53f54edd7435e72d31e2d1113ac934b879c88f70f1fe7b12d4",
-    "plugins/Fatstack/skins/meter-clip.png": "148a2edcfe96ce8e0292395d1563eb553d91f9f807cef9271f8375f1f4549863",
-    "plugins/Fatstack/skins/meter-live.png": "d09927afc182c805c628058dab643da70efb61e1caea2dd51fc08a807876692b",
-    "plugins/Fatstack/skins/mix-live.png": "146a7fa6a1f6109fc78afaa4b6933835aeda1bf7b595abcc8a26e5f3e1acc49c",
-    "plugins/Fatstack/skins/mix-value.png": "41e4d4cba0b7a7f51b3c099e171ae77a47b7e429fdae631ee128c8dca81d66bf",
-    "plugins/Fatstack/skins/os-1x-off.png": "62e5f4e2ef9fbe0c279455441e7aa4d8b36ff0ab45829e7d9cbbbeb3d10d524c",
-    "plugins/Fatstack/skins/os-1x-on.png": "452c2b6511c62d3c8fba25df360ae822895a634a46cd22471ba97a67dd4d8f0e",
-    "plugins/Fatstack/skins/os-2x-off.png": "f141b9366d8e7dd4529549fe6e406600380f7d490793341ab8bf6b293c3bceac",
-    "plugins/Fatstack/skins/os-2x-on.png": "20b048341afa41d0afcb699822c97c1e54196ce561dce7c1718c76721fe3a234",
-    "plugins/Fatstack/skins/os-4x-off.png": "7f3a7aee6d8b1396353f5a8546a7731ddf9bd4f0b2649f0b644b5a3e4c0bb00e",
-    "plugins/Fatstack/skins/os-4x-on.png": "f088505ee0d6d070e72ad941d366b8fc4d8679a70e025219091ffe68d4fac2e9",
-    "plugins/Fatstack/skins/os-8x-off.png": "1b6932dae4ad7e492ee3767aa96c5b3640ddbcfede70f9f5344bb4f9e9d67bfb",
-    "plugins/Fatstack/skins/os-8x-on.png": "e445586be89cfc8260009c58160d1deddb5b24629bdabf15ef58728c93406905",
-    "plugins/Fatstack/skins/os-panel.png": "4325af628e5cab46a3bfd5a0a1c9cfeb45dc0a470ca825adcc8f18453a8bd597",
-    "plugins/Fatstack/skins/output-header.png": "d9221438fdd97f649c6aab5014f9c293c15008fb58418161bd3175f5e25434d5",
-    "plugins/Fatstack/skins/output-live.png": "141b01452a86faafcb2146a256fd4042de80f86517284b3cecc9097850f13d9e",
-    "plugins/Fatstack/skins/output-value.png": "a78c0610b5147fe0335d16be7b6f16e5246e42a6a848e773e1b6858024badfd8",
-    "plugins/Fatstack/skins/value-box.png": "301c95cfb016203be1cabd2882e3289c9bc232ac031fb9c1c1793da758bf7073",
-    "tests/autogain.cpp": "905e38a33911f98780f2b0c836fd58b13db96e548b62182206b3e28b5678c815",
-    "tests/canonical_bridge.cpp": "220d200f9a83753298a99aa624f93a31cf00206dcb45172deb1ce36a6f4bb530",
-    "tests/core_parity.cpp": "85e2bdd03e25b1295f56860d5855df7652c9c80e64ad5fa3ca8287cf860d1ebc",
-    "tests/features.cpp": "58f1df5b83c3939acbc2d2b500ad7068e43b0aefc0d956a103afca8c91844fcb",
-    "tests/meter_clipping.cpp": "7f5d888dd6e9274f18711e88861864a5ea8387f0aa37f5ed1570257a4648e34f",
-    "tests/meter_idle.cpp": "e28444dff6341c94467a9e79bc7687f84d0e8cfe94ebca8e486e51e311a3168c",
-    "tests/meter_notifications.cpp": "b0c3f4f029ef5bcd3230e98f0706dc0661fbdbe9a15bd2f5fb0d234c541695de",
-    "tests/preset_host.cpp": "a3bf65cb2b0661aa79a7253f8f3274f6b1dcf5a684e56809548a29aab5ada5e6",
-    "tests/core_sync.py": "17dc464b4db50c245dcf99c6d488f424c1a120fae4932fd5bdbfca2cf8ce6075",
-    "tests/meter_aware_host.py": "1b08f744cad3b7909eb27ac25a1f6ed1cd6cb46be7045b8508de7f900a0a0e8f",
-    "tests/run_core_checks.py": "f8f69f1cc9b1c37e6f1384b09a2decc50b8f02dccf26333fc6a4774b03286d3f",
-    "tests/run_plugin_hosts.py": "1d890e95971dfe8e961f12685860aadf6dc3e072226e2c44fa54220e8b69e8fd",
-    "tests/skin_regressions.py": "a8c04de8ee887cf38fec68e4b3c02457aa2716979725e603f74bcc23b8c2ff76"
-  }
+  "output_tick_spacing_pixels": 27,
+  "fader_marks": "Unnumbered guides share OUT meter rows; no extra OUTPUT heading",
+  "packages": {
+    "dist/fatstack-0.2.13-mpc.zip": {
+      "sha256": "074710b69ad1235d272f342bde221821835a267cf0b0575a9055d3f1758da81a",
+      "bytes": 21977448,
+      "entries": 26
+    },
+    "dist/openmpc-0.2.13/FATSTACK-0.2.13-mpc-aarch64.zip": {
+      "sha256": "46552a93fe4ce789f6a438445363ff18c45bdaa4f201da6d4248723713cba2b3",
+      "bytes": 21896186,
+      "entries": 32
+    },
+    "dist/openmpc-0.2.13/FATSTACK-0.2.13-mpc-armv7.zip": {
+      "sha256": "59500605432cad482b26ef02f96adb5fe1dddae1ecc14cd2b75d5f06971dbfde",
+      "bytes": 21888297,
+      "entries": 32
+    },
+    "dist/openmpc-0.2.13/FATSTACK-0.2.13-mpc-sdk.zip": {
+      "sha256": "093912a258d4d23d38c2fdfbe363c899f91f13998c178d14ebe76f99079f196c",
+      "bytes": 21975695,
+      "entries": 25
+    }
+  },
+  "skin_files_sha256": {
+    "mix-live.png": "5b1dc2cfb664db6f302743955f34d390c368f59211dbcf455d8f739122b1ad8c",
+    "meter-scale.png": "3f85baf7c48e9e7b231f2bf3aeef69d70cc98aad7148df872a446c3628540739",
+    "down-arrow.png": "99c8dd53bd3ce2f4f30177259ebf3acfbb01396ccd7758f0fe20a79767d09f6f",
+    "artwork-background.png": "7307297357a296cb8e7a33687f7f7a324b9e3110b6b978ad1c0463946240cebf",
+    "mix-value.png": "a0a7f04da21280f2077edd996df24411ce101dbee40e9d23e29412a329b9aea2",
+    "auto-on.png": "49e400d2ee1f19a5c61f1c26aba224b018d027edec760199cde55aed872657f8",
+    "meter-live.png": "27470b50efd8986865a2a56ce2cd3ed64aef8279c56ab01facc78d0849a1e7e3",
+    "value-box.png": "7d8eab3366fee979b3c00135d7bd9b69343def1b713876fae94a5b2c76b7d7be",
+    "auto-off.png": "67b6ec3c5235b853a40173100a421a59ba5fd7f7e9e06db4e604279b5a3d2ee3",
+    "output-live.png": "8ce3b6a2a834be0b182b2588a592236c614d159b100ca242f6dd2a5899ddd251",
+    "output-value.png": "138287546e2f067ce9974bf98a8a5e3c355058eff7d4a471613f5eead9af6700",
+    "meter-clip.png": "470f87521c7af21ac2053db9820b1bf059041434307f56da8c5b787e087f0ee7",
+    "Q-Links.json": "2c6f94105d0aa867aaa4da91029da0c811f6b3273c727ffb76d126b791487ba1",
+    "TUI.json": "9f0cff19cd7d4b70eb569b16b4c18330fd31ca0511b23effde042d3a177da9ce",
+    "main-uni.png": "5ec562264d22b0a8632f23eaef1a20ade9737c2c7e86144cb5b4f701f72fe053",
+    "main-bi.png": "5ec562264d22b0a8632f23eaef1a20ade9737c2c7e86144cb5b4f701f72fe053"
+  },
+  "source_and_preview_sha256": {
+    "build_skin.py": "2a56c4252c8b57b4324e0197608f7e97696e16a83fb546e3442951826d9d80c1",
+    "skin-preview.png": "077129e1252f2324e1cb0718f3d0b9ce78a8e827433da4b865e5948c64f3e1e4",
+    "clipping-preview.png": "e5f33187a39e35b562019e0b308fc872ecf2a1ffe92983333bd566e9de6e3393",
+    "artwork-input/freqheads/PROVENANCE.json": "a3bfa92a30dd095559a084efa7521525574011bad8f4f8ee9b6be53471d01c11",
+    "artwork-input/freqheads/clean-plate.png": "c0f2bb2d5b8f1ac12f2cdf73fc20d546e06ca7b8d6f55899981883478f47e295",
+    "artwork-input/freqheads/knob-face.png": "602fcf1f278b31464188ae0b909978bf8363aa7043c5c383051efe64d5742f99",
+    "artwork-input/freqheads/user-reference.png": "0c292d577b30dce67f28175d3d39e0e3a5b8ffc82e02f4cc7a3e64395560bbe5"
+  },
+  "checks": [
+    "meter-aligned-checks/results.json",
+    "plugin-hosts/results.json",
+    "build-final.log",
+    "meter-aligned-checks/skin.log",
+    "catalog-check-armv7.txt",
+    "catalog-check-aarch64.txt"
+  ],
+  "openmpc_warnings": "Five 127-frame filmstrips exceed the suggested 16384px height; no checker errors. Same established frame count retained; hardware rendering unconfirmed.",
+  "hardware_status": "Not installed; 0.2.11 remains baseline; user paused device operations for OS update.",
+  "preview_status": "Offline native-asset composition. Live Roboto Bold values can differ slightly from local Arial Bold preview text.",
+  "audio_scope": "Exact internal FATSTACK parity/recovery audio; no exact commercial-reference claim."
 }

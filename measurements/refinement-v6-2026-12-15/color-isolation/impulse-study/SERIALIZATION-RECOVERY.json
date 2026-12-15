@@ -1,0 +1,7 @@
+{
+  "failure": "Gate checks passed and deterministic coefficient estimation completed, but JSON rejected a numpy.bool_ AR rank-eligibility flag before any model lock or fresh data.",
+  "original_source_sha256": "569ebe5a5be4ce25515338a59c1be0293b138889ad8d9d219475405ab8b6c3e5",
+  "corrected_source_sha256": "e6a5309441dea3ee9f8c7ecb5c3af7e35aa379c825cd3023b0b550d13eba8279",
+  "only_change": "Convert numpy rank scalar to int before comparison so eligibility is a Python bool; no mathematical, coefficient, selection, input, plan, render or gate-criterion change.",
+  "fresh_inputs_existed": false
+}

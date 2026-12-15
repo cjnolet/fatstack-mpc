@@ -23,11 +23,22 @@ def main():
     parser.add_argument('--old-v023', type=Path, required=True)
     parser.add_argument('--old-v024', type=Path, required=True)
     parser.add_argument('--old-meter-baseline', type=Path, required=True)
+    parser.add_argument('--audio-baseline', type=Path,
+                        help='same-core native audio control; historical meter baseline remains the negative recovery control')
+    parser.add_argument('--audio-baseline-source', type=Path,
+                        help='frozen source directory for the matching sanitizer audio control')
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=False)
     sdk = args.sdk.resolve()
     plugin = SKIN / 'plugins/Fatstack/build/native/fatstack.dylib'
+    audio_baseline = args.audio_baseline.resolve() if args.audio_baseline else args.old_meter_baseline.resolve()
+    if bool(args.audio_baseline) != bool(args.audio_baseline_source):
+        parser.error('--audio-baseline and --audio-baseline-source must be supplied together')
+    baseline_source_hashes = ({name: digest(args.audio_baseline_source / name)
+                              for name in ('Fatstack.cpp', 'FatstackCore.h', 'FastApproxMath.h')}
+                             if args.audio_baseline_source else {})
+    audio_baseline_sha = digest(audio_baseline)
     env = os.environ.copy()
     env['ZIG_GLOBAL_CACHE_DIR'] = str(sdk.parent / '.zig-global-cache-fatstack021')
     env['ZIG_LOCAL_CACHE_DIR'] = str(SKIN / 'plugins/Fatstack/build/.zig-cache')
@@ -73,7 +84,12 @@ def main():
             run('compile-meter-idle-host', [*common, SKIN / 'tests/meter_idle.cpp', '-o', idle])
             run('negative-control-v0210-meter-wake', [idle, args.old_meter_baseline.resolve()], expected=1,
                 error_contains='Meters did not recover after idle without reopening the editor')
-            run('meter-idle-host-and-exact-audio', [idle, plugin, args.old_meter_baseline.resolve()])
+            if args.audio_baseline:
+                run('negative-control-same-core-meter-wake', [idle, audio_baseline], expected=1,
+                    error_contains='Meters did not recover after idle without reopening the editor')
+                run('expected-historical-core-audio-mismatch', [idle, plugin, args.old_meter_baseline.resolve()], expected=1,
+                    error_contains='Meter changes altered audio')
+            run('meter-idle-host-and-exact-audio', [idle, plugin, audio_baseline])
             sanitized_plugin = temporary / 'fatstack-sanitized.dylib'
             run('compile-sanitized-plugin', [*common, '-fsanitize=address,undefined', '-shared', '-dynamiclib',
                                             SKIN / 'plugins/Fatstack/src/Fatstack.cpp', '-o', sanitized_plugin])
@@ -86,22 +102,29 @@ def main():
                                                     SKIN / 'tests/meter_idle.cpp', '-o', idle_asan])
             # Compare instrumented builds with identical FP/compiler options.
             # SDK native binaries may use FMA, unlike these -ffp-contract=off builds.
-            baseline_sources = temporary / 'baseline-v0210'
+            baseline_sources = temporary / 'baseline-audio-control'
             baseline_sources.mkdir()
             for name in ('Fatstack.cpp', 'FatstackCore.h', 'FastApproxMath.h'):
-                content = subprocess.check_output(['git', 'show', 'b043ecc:mpc-skin/plugins/Fatstack/src/' + name],
-                                                  cwd=SKIN.parent)
+                content = ((args.audio_baseline_source / name).read_bytes() if args.audio_baseline_source else
+                           subprocess.check_output(['git', 'show', 'b043ecc:mpc-skin/plugins/Fatstack/src/' + name],
+                                                   cwd=SKIN.parent))
                 (baseline_sources / name).write_bytes(content)
             baseline_asan = temporary / 'fatstack-baseline-sanitized.dylib'
-            run('compile-sanitized-v0210-baseline', [*common, '-fsanitize=address,undefined', '-shared', '-dynamiclib',
-                                                  baseline_sources / 'Fatstack.cpp', '-o', baseline_asan])
+            run('compile-sanitized-audio-baseline', [*common, '-fsanitize=address,undefined', '-shared', '-dynamiclib',
+                                                   baseline_sources / 'Fatstack.cpp', '-o', baseline_asan])
             run('meter-idle-host-sanitized', [idle_asan, sanitized_plugin, baseline_asan])
         except RuntimeError as error:
             failure = str(error)
     unchanged = all(digest(SKIN / name) == value for name, value in hashes.items()) and digest(plugin) == native_sha
+    unchanged = unchanged and digest(audio_baseline) == audio_baseline_sha
+    if args.audio_baseline_source:
+        unchanged = unchanged and all(digest(args.audio_baseline_source / name) == value
+                                      for name, value in baseline_source_hashes.items())
     report = {'status': 'PASS' if failure is None and unchanged else 'FAIL', 'error': failure,
               'source_changed_during_checks': not unchanged, 'source_files_sha256': hashes,
               'built_native_sha256': native_sha,
+              'audio_baseline': str(audio_baseline), 'audio_baseline_sha256': audio_baseline_sha,
+              'audio_baseline_source_sha256': baseline_source_hashes,
               'legacy_binary_sha256': {'v023': digest(args.old_v023), 'v024': digest(args.old_v024),
                                        'meter_baseline': digest(args.old_meter_baseline)},
               'checks': records}

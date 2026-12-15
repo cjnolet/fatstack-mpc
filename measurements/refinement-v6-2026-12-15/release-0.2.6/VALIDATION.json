@@ -1,0 +1,23 @@
+{
+  "recording": "Transcribed exact successful tool outputs from this session; validates frozen binary0a162d987e0995a6db562529514728681937e189944463c2c4b5874569120e24. No additional render performed to create this record.",
+  "checks": {
+    "arm64": {
+      "command": "build-mac/FatstackValidate_artefacts/Release/FatstackValidate dist/0.2.6/FATSTACK.vst3",
+      "exit_code": 0,
+      "stdout": "PASS VST3 scan, load, four controls, seven presets\nPASS all presets: mono/stereo, 44.1/48/96 kHz, 32/128/512 frames\nPASS state round trip and invalid state handling\nPASS unload\n"
+    },
+    "x86_64": {
+      "command": "arch -x86_64 build-mac/FatstackValidate_artefacts/Release/FatstackValidate dist/0.2.6/FATSTACK.vst3",
+      "exit_code": 0,
+      "stdout": "PASS VST3 scan, load, four controls, seven presets\nPASS all presets: mono/stereo, 44.1/48/96 kHz, 32/128/512 frames\nPASS state round trip and invalid state handling\nPASS unload\n"
+    }
+  },
+  "mpc_build": {
+    "command": "ZIG_GLOBAL_CACHE_DIR=\"$PWD/.sdk-tools/zig-cache\" .sdk-tools/zigenv/bin/python tools/build.py ../fatstack-mpc/plugins/Fatstack --target all",
+    "exit_code": 0,
+    "native_arm32_arm64": true,
+    "validator_errors": 0,
+    "validator_warnings": 0,
+    "compiler_warnings": "Existing unused kneeStart/kneeSpan warnings; desktop additionally retains signedness/exact-float comparisons and dependency deprecation warnings."
+  }
+}

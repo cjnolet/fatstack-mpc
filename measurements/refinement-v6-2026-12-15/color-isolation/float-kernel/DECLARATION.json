@@ -1,0 +1,92 @@
+{
+  "scope": "New bounded float kernel/bit recovery from existing isolated traces. Independent of completed FIR/AR2 study; no output-gain fit, product change or parameter law lookup.",
+  "kernel": "Float DFI with chained FMAs: fma(-a2,y2,fma(-a1,y1,fma(b2,x2,fma(b1,x1,b0*x)))). First test only this HP-supported form; b1=a1 is a hypothesis.",
+  "bounds": "b0 pinned by all signed binary feedthroughs; a1 +/-4ULP about median paired-odd n1 equation. For eacha1, a2 +/-8ULP about median full/half n3 equation with rounded -a1*y2. For eachpair,b2 +/-2ULP about median n2 inversion. Strictly stable candidates only; no AR-centered or widened search.",
+  "equations": {
+    "a1": "odd_y1/(delta-odd_y0)",
+    "a2": "(float(-a1*odd_y2)-odd_y3)/odd_y1",
+    "b2": "(odd_y2+a2*odd_y0+a1*odd_y1)/delta"
+  },
+  "derivation": [
+    {
+      "endpoint": "C1",
+      "b0_bits": 1067434512,
+      "b0": 1.2481098175048828,
+      "a1_raw_centers": [
+        -1.5126704707067136,
+        -1.5126704707067136
+      ],
+      "a1_center_bits": 3217137456,
+      "a1_center": -1.5126705169677734,
+      "stable_candidates": 765,
+      "odd_first4_full": [
+        9.522322216071188e-06,
+        2.8633758120122366e-06,
+        1.1667891612887615e-06,
+        -1.5859544078011822e-07
+      ],
+      "odd_first4_half": [
+        4.761161108035594e-06,
+        1.4316879060061183e-06,
+        5.833945806443808e-07,
+        -7.929772039005911e-08
+      ],
+      "matched_zero_peak_Color_coordinates": 1.2562118166060076e-17
+    },
+    {
+      "endpoint": "C004",
+      "b0_bits": 1065353776,
+      "b0": 1.0000667572021484,
+      "a1_raw_centers": [
+        -1.9963627406529019,
+        -1.9963627406529019
+      ],
+      "a1_center_bits": 3221194960,
+      "a1_center": -1.9963626861572266,
+      "stable_candidates": 765,
+      "odd_first4_full": [
+        7.629903848282993e-06,
+        1.01678154784679e-09,
+        1.0050222876145654e-09,
+        9.932999978090606e-10
+      ],
+      "odd_first4_half": [
+        3.814951924141496e-06,
+        5.08390773923395e-10,
+        5.025111438072827e-10,
+        4.966499989045303e-10
+      ],
+      "matched_zero_peak_Color_coordinates": 1.2945110565169886e-16
+    },
+    {
+      "endpoint": "C0",
+      "b0_bits": 1065353232,
+      "b0": 1.0000019073486328,
+      "a1_raw_centers": [
+        -1.9963130950927734,
+        -1.9963130950927734
+      ],
+      "a1_center_bits": 3221194544,
+      "a1_center": -1.9963130950927734,
+      "stable_candidates": 765,
+      "odd_first4_full": [
+        7.629409083165228e-06,
+        2.9050178929068693e-11,
+        3.552383387450675e-11,
+        4.197340218448087e-11
+      ],
+      "odd_first4_half": [
+        3.814704541582614e-06,
+        1.4525089464534346e-11,
+        1.7761916937253375e-11,
+        2.0986700224878696e-11
+      ],
+      "matched_zero_peak_Color_coordinates": 1.2947169914022898e-16
+    }
+  ],
+  "scoring": "All16384 samples of both full/half odd responses. Rank max raw Color-coordinate residual, then RMS, then candidateid; retain every score. Full zero/positive/negative raw outputs and even components are separate diagnostics, never masked or gain corrected.",
+  "denormal": "Signal kernel starts with zero state, literal input, no injected forcing. Paired odd response reduces shared zero-history bias for bit identification only. Keep complete raw zero/even errors, and separately report fixed training-zero additive prediction; neither is an exact forcing recovery.",
+  "selection": "Select stable lexicographic minimum per endpoint, retain primary ties and neighborhood-edge flags. Freeze before NEW independent waveform generation; do not infer original bits from selection alone.",
+  "fresh_seed": 2026121573,
+  "fresh_scope": "New sustained nonzero multisine/noise, chirp and multilevelbinary signals; full16384-sample endpoints at original positions and both exact scalar settings. No startup trimming, gain fit or post-validation coefficient change."
+}

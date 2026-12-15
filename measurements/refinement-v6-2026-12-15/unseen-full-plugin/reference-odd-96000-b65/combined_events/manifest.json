@@ -1,0 +1,214 @@
+{
+  "plugin": "/Library/Audio/Plug-Ins/VST3/SausageFattener.vst3",
+  "plugin_name": "SausageFattener",
+  "plugin_version": "1.4.1.0",
+  "host": "JUCE 8.0.12",
+  "sample_rate": 96000.0,
+  "buffer_size": 65,
+  "warmup_cycles": 0,
+  "normalized_parameters": {
+    "0": 0.31,
+    "1": 0.11,
+    "2": 0.402777777777778
+  },
+  "automation_events": [
+    {
+      "frame": 1,
+      "parameters": {
+        "0": 0.67,
+        "1": 0.27,
+        "2": 0.597222222222222
+      }
+    },
+    {
+      "frame": 31,
+      "parameters": {
+        "0": 0.13,
+        "1": 0.55,
+        "2": 0.402777777777778
+      }
+    },
+    {
+      "frame": 63,
+      "parameters": {
+        "0": 0.91,
+        "1": 0.88,
+        "2": 0.597222222222222
+      }
+    },
+    {
+      "frame": 64,
+      "parameters": {
+        "0": 0.04,
+        "1": 0.11,
+        "2": 0.402777777777778
+      }
+    },
+    {
+      "frame": 65,
+      "parameters": {
+        "0": 0.53,
+        "1": 0.27,
+        "2": 0.597222222222222
+      }
+    },
+    {
+      "frame": 26225,
+      "parameters": {
+        "0": 0.78,
+        "1": 0.55,
+        "2": 0.402777777777778
+      }
+    },
+    {
+      "frame": 60605,
+      "parameters": {
+        "0": 0.28,
+        "1": 0.88,
+        "2": 0.597222222222222
+      }
+    },
+    {
+      "frame": 107235,
+      "parameters": {
+        "0": 0.06,
+        "1": 0.11,
+        "2": 0.402777777777778
+      }
+    }
+  ],
+  "actual_parameters": [
+    {
+      "id": "0",
+      "index": 0,
+      "name": "Fattness",
+      "normalized": 0.310000002384186,
+      "text": "0.3100",
+      "label": " ",
+      "default_normalized": 0.0,
+      "is_discrete": false,
+      "text_at_normalized": {
+        "0": "0.0000",
+        "0.1": "0.1000",
+        "0.25": "0.2500",
+        "0.5": "0.5000",
+        "0.75": "0.7500",
+        "0.9": "0.9000",
+        "1": "1.0000"
+      }
+    },
+    {
+      "id": "1",
+      "index": 1,
+      "name": "Color",
+      "normalized": 0.109999999403954,
+      "text": "0.1100",
+      "label": " ",
+      "default_normalized": 0.0,
+      "is_discrete": false,
+      "text_at_normalized": {
+        "0": "0.0000",
+        "0.1": "0.1000",
+        "0.25": "0.2500",
+        "0.5": "0.5000",
+        "0.75": "0.7500",
+        "0.9": "0.9000",
+        "1": "1.0000"
+      }
+    },
+    {
+      "id": "2",
+      "index": 2,
+      "name": "Gain",
+      "normalized": 0.402777791023254,
+      "text": "0.4028",
+      "label": " ",
+      "default_normalized": 0.5,
+      "is_discrete": false,
+      "text_at_normalized": {
+        "0": "0.0000",
+        "0.1": "0.1000",
+        "0.25": "0.2500",
+        "0.5": "0.5000",
+        "0.75": "0.7500",
+        "0.9": "0.9000",
+        "1": "1.0000"
+      }
+    }
+  ],
+  "latency_compensation": false,
+  "files": [
+    {
+      "file": "active_broadband.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v6-2026-12-15/unseen-full-plugin/input-96000/active_broadband.wav",
+      "frames": 147017,
+      "latency_samples": 0,
+      "peak": 0.988552093505859,
+      "rms": 0.348122486216677
+    },
+    {
+      "file": "channel_asymmetry.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v6-2026-12-15/unseen-full-plugin/input-96000/channel_asymmetry.wav",
+      "frames": 147017,
+      "latency_samples": 0,
+      "peak": 0.988552093505859,
+      "rms": 0.453138632826038
+    },
+    {
+      "file": "digital_silence.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v6-2026-12-15/unseen-full-plugin/input-96000/digital_silence.wav",
+      "frames": 147017,
+      "latency_samples": 0,
+      "peak": 1.000000045813705e-18,
+      "rms": 1.000000045814754e-18
+    },
+    {
+      "file": "loud_full_band_chirp.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v6-2026-12-15/unseen-full-plugin/input-96000/loud_full_band_chirp.wav",
+      "frames": 147017,
+      "latency_samples": 0,
+      "peak": 0.988552093505859,
+      "rms": 0.690270272156302
+    },
+    {
+      "file": "lowband_intermodulation.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v6-2026-12-15/unseen-full-plugin/input-96000/lowband_intermodulation.wav",
+      "frames": 147017,
+      "latency_samples": 0,
+      "peak": 0.988552093505859,
+      "rms": 0.555355318497848
+    },
+    {
+      "file": "program_synth_bus.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v6-2026-12-15/unseen-full-plugin/input-96000/program_synth_bus.wav",
+      "frames": 147017,
+      "latency_samples": 0,
+      "peak": 0.988552093505859,
+      "rms": 0.469736975735239
+    },
+    {
+      "file": "quiet_full_band_chirp.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v6-2026-12-15/unseen-full-plugin/input-96000/quiet_full_band_chirp.wav",
+      "frames": 147017,
+      "latency_samples": 0,
+      "peak": 0.008784955367446,
+      "rms": 0.00306279706584
+    },
+    {
+      "file": "threshold_idle_reentry.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v6-2026-12-15/unseen-full-plugin/input-96000/threshold_idle_reentry.wav",
+      "frames": 147017,
+      "latency_samples": 0,
+      "peak": 0.988552093505859,
+      "rms": 0.067407700875793
+    },
+    {
+      "file": "transient_train.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v6-2026-12-15/unseen-full-plugin/input-96000/transient_train.wav",
+      "frames": 147017,
+      "latency_samples": 0,
+      "peak": 0.988552093505859,
+      "rms": 0.059636655904695
+    }
+  ]
+}

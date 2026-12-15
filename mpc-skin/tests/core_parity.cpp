@@ -31,7 +31,7 @@ int main() {
                              "meter_in_l", "meter_in_r", "meter_out_l", "meter_out_r",
                              "clip_in_l", "clip_in_r", "clip_out_l", "clip_out_r"};
         for (int i = 0; i < 15; ++i) require(skin.param(i).id == ids[i], "Skin parameter order changed");
-        require(skin.param(0).min == -24 && skin.param(0).max == 10, "Skin Output range changed");
+        require(skin.param(0).min == -24 && skin.param(0).max == 12, "Skin Output range changed");
         skin.set(0, 0); skin.set(4, 0); skin.set(5, 0); skin.set(6, 100);
         canonical_set(canonical, 0, 0);
         canonical_prepare(canonical, rate, 512); skin.prepare(rate, 512);

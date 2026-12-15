@@ -1,0 +1,7 @@
+{
+  "causal_inputs": "Frozen HP1 reconstruction provides the actual candidate HP2 input; matched guard/pulse outputs constrain direct feedthrough and first two recurrence samples. C0/gain/makeup bypass supported by preflight control changes.",
+  "bounded_space": "b0 nearest float from matched pulse onset y/u plus/minus1ULP. For each b0, infer a1 from first adjacent sample with b1=-2b0 and round plus/minus1ULP. For each a1, infer a2 from second adjacent sample and round plus/minus1ULP. At most27sets/rate. b2=b0. No expansion.",
+  "arithmetic": "The HP1-identified nested-FMA DFI only; two64frame-gated HP stages simulated from zero over all13cycles. HP1 coefficients/kernel immutable.",
+  "scoring": "Complete raw stereo guard and pulse outputs; report all max/RMS/exact counts. Right-only coefficient uniqueness ranks first because left zero-history bias is unresolved. No raw mask or gain/latency adjustment; no whole-plugin claim.",
+  "promotion": "Require unique exact right waveform fit before freezing any candidate for new always-nonzero inputs. No product edit; retain left raw discrepancies."
+}

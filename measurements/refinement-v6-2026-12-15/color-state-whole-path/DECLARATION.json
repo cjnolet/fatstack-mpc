@@ -1,0 +1,21 @@
+{
+  "scope": "Bounded diagnostic on old regression data only. No production change or exact-Color-law claim.",
+  "models": [
+    "baseline",
+    "paired_hp",
+    "paired_hp_float_color_state"
+  ],
+  "hypothesis": "Same chained-FMA float state as causally established HPs, with original Color target and interpolation unchanged. This separates sample arithmetic from coefficient-generation changes.",
+  "difference": "One branch extends processMeasured to Color at44.1/48/96 only. No new target formula, coefficient ramp or parameter fit.",
+  "selection": "Require lower mean complete and post500ms RMS at every rate, and no cohort/rate raw-maximum regression above1e-6. Retain every strict per-case regression. Otherwise preserve as research until HP2 is identified.",
+  "dependencies": {
+    "tools/trial_color_precision_v6.py": "49162436595028de70fb4330ea6dc7fc9201b5037167488ee10c93c178330ce9",
+    "tools/trial_identified_hp1_v6.py": "689e570cdb16020806542fecc5788d795f2f087956cfdf56f9ffd14d60752c0e",
+    "plugins/Fatstack/src/FastApproxMath.h": "045045860b5fbb610c57577b8781e4450ddf5c80eace18657dce2f45b2df6ed4"
+  },
+  "sources": {
+    "baseline.cpp": "6fd286c1f4768fdfc87805a5164559564360b8c59b7d6a594540f39715e1b1ee",
+    "paired_hp.cpp": "947b46704d05a01efe67815f788d3703db8e5825835516f14b06eaafa855f834",
+    "paired_hp_float_color_state.cpp": "4cbf99e041fad6c5d6daca8dc0f70de44e194d7f110d8b59fce7a6ad4d6bc74c"
+  }
+}

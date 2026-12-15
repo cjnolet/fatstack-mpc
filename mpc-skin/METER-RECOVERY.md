@@ -1,3 +1,13 @@
+# Meter correction in 0.2.13
+
+The user requested +6 dB meter headroom and red cells only in the upper clipping region, instead of recoloring the whole bar. The four original level IDs now span -60..+6 dBFS; all 15 IDs and their order remain stable. These are volatile non-automatable outputs; saved user controls and their ranges are unchanged. A 32-cell filmstrip uses four cells above the zero line. Its clipped variant marks the zero row and lights only the reached positive rows in red; every pixel below the zero row is identical to the normal strip. Scale labels are drawn only inside each existing meter card. The background artwork, knobs, Mix, Output fader geometry and equal-spaced ticks remain intact.
+
+A separate 750 ms peak hold retains the magnitude of an overload, rather than holding only a bool. It expires even during a smaller continuing overload, so the display can follow a reduced clipping level. The host-idle cleanup now clears all monitor values after audio callbacks cease, and atomically asks process() to clear monitor history on resume. No audio state is changed by that cleanup. OUTPUT and its fader tick captions gain a one-pixel black glyph outline; regression checks limit dark ink to the immediate glyph edge and reject an opaque plate.
+
+The baseline core is raw 0.2.6. Tests compare exact audio with an old-wrapper control using that same core; comparison with the historical raw-0.2.5 meter binary is retained as an expected mismatch. Current tests pass 42 signed/adjacent-float/stereo/rate clip cases, post-fader level measurement, peak height/expiry and replacement by a lower continuing overload. Both native and ASan host runs retain 54 recovery episodes and 11,624,580 equal same-core audio samples. The final label-outline change touched only generated graphics; the native binary SHA-256 remained identical after rebuilding.
+
+The following sections describe the original 0.2.11 host-recovery model and its hardware limitations, retained for provenance.
+
 # Idle meter recovery and clipping indicators
 
 The user reports that installed 0.2.8 continues processing audio normally after a long silence, but the four displayed meters stay frozen until closing/reopening the plugin window. Previous tests exercised three seconds of audio/decay and never resumed sound after an extended silent interval.
@@ -11,3 +21,11 @@ Four clipping booleans are appended to the eleven existing parameter IDs, in Inp
 Threshold tests include adjacent float values below/above unity, negative overloads, stereo isolation, three rates, hold timing, reset and clipping caused solely by positive Output trim. The initial instrumented-host run compared the ASan/UBSan plugin built with FP contraction disabled against the SDK release baseline and failed exact audio equality. The SDK-native comparison passed. The final sanitizer run builds the committed 0.2.10 baseline with the same compiler, instrumentation and FP options as the candidate; it also passes exact audio equality. The first failed comparison remains in integration-v0211/plugin-hosts/ for provenance; final-plugin-hosts/ is the corrected comparison. No production code changed between these runs.
 
 The existing normal meter strip, approved artwork/knobs/fader/footer, Q-Link mapping, preset behavior and latency are retained. New monitor IDs are permanent; future core-only updates must preserve all 15 wrapper parameters and the idle dispatcher hooks.
+
+## 0.2.12 core206 integration
+
+The historical descriptions above refer to the 0.2.11/core205 meter change. Version 0.2.12 retains that complete wrapper and all 24 assets, changing only its version to 212 while generating the shared core from canonical raw DSP 0.2.6. Historical 0.2.10/core205 remains frozen and still fails the intended recovery assertion. Comparing candidate206 audio with that historical205 binary now fails exact equality, as expected for the deliberate DSP update; that failure is recorded under `integration-v0212/compiled-host-checks/`.
+
+To isolate the meter changes, a separate control freezes the b043ecc non-recovery wrapper with the current generated core206 and helper. `integration-v0212/same-core-audio-control/CONTROL.json` records its exact sources, native build command and hash. It is a test control, not a historical 0.2.10 audio artifact. The runner accepts paired `--audio-baseline` and `--audio-baseline-source` arguments while retaining `--old-meter-baseline` for the actual historical recovery control. Sanitized comparisons rebuild the frozen control with the same instrumentation and FP options as the candidate; native comparisons use matching SDK options. No test assertion or tolerance changes.
+
+Native and sanitized host tests each pass 54 recovery episodes and compare 11,624,580 audio samples exactly against the same-core control. Both historical and same-core non-recovery controls fail the expected recovery assertion. One UI-thread refresh per wake, no audio-thread refresh, stopped clip cleanup and all 15 parameter IDs remain checked. No physical MPC installation, restart or extended-idle validation was performed for 0.2.12.

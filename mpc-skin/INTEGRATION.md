@@ -1,5 +1,21 @@
 # FATSTACK cross-chat integration
 
+## 0.2.13 release reconciliation
+
+The MIT branch ed7335a merges completed raw/core reconciliation e7dd745 (including 750dd1c), retaining canonical raw 0.2.6 and its generated core/helper/notices. The wrapper extends meter display to −60…+6 dBFS and Output to −24…+12 dB, tracks the actual overload height with a 750 ms hold, and clears stopped monitor values. All 15 IDs/order, defaults, idle recovery, latency and Output-preserving presets remain intact. Saved chunks retain their plain Output dB across the range expansion.
+
+The user's new attached FreqHeads design replaces the separate silver-control skin. Live dark-metal knobs/rings, green/yellow ladders, peak-only upper red overlays, vertical Output with meter-aligned unnumbered marks and no extra heading, Oversampling MenuOverlay, Auto Gain toggle and numeric Mix match the new reference. Supplied header pixels are preserved. UI source/provenance is under artwork-input/freqheads; final tests and package records under integration-v0213/freqheads-final. A same-core, same-Output-range old wrapper is frozen solely for exact recovery/audio comparisons; historical failures remain negative controls.
+
+Installed version 0.2.11 remains the hardware baseline. The user paused operations for an MPC OS update; no 0.2.13 installation or restart is authorized by source reconciliation or OpenMPC registration. Parent checkout/index is untouched. The user approved and received a cross-chat build-status notification. OpenMPC registration is prepared as an MIT prerelease.
+
+## Local combined candidate 0.2.12
+
+Canonical raw DSP 0.2.6 at root checkpoint `77c791b` (source SHA-256 `c6f67baa4009195b02f52ef749c23173df394e5e8076b35b53e7954ca5ac9167`) is synchronized with the complete meter/clip wrapper from `8ba65f246ad91f9b2479c506a96156f98ced3aca`. Generated core SHA-256 is `7f22d850643119147db289adc8eeef4f5602421f89d7e5c564e39fe8907fabc9`. Production wrapper changes only version 211 to 212; all 24 approved assets, 15 parameter IDs/order, idle recovery, clipping bars, preset/Output behavior and latency are retained.
+
+`integration-v0212/RESULTS.json` records six passing core checks, 17 passing host checks, independent review, native/ARM32/ARM64 builds, zero validator errors/warnings and verified packaging. The historical core205 binary remains the recovery negative control; exact-audio testing uses a separately frozen non-recovery wrapper carrying the same core206, with matching compiler/FP options. Native and sanitized tests each retain 11,624,580 exact same-core audio samples and 54 recovery episodes. The 0.2.12 ZIP SHA-256 is `990f18b63321a94e00b661b7cd274fbfa5f785a7d1ce4d477a893ff87e3c0521`.
+
+This is a local build only. No installation, restart or original-checkout Git mutation was performed by this integration; the parent conversation owns reconciliation/check-in. Recorded installed version 0.2.8 and its historical device evidence remain unchanged. No physical-device or exact commercial-reference claim follows from local canonical parity.
+
 ## Meter/clip update 0.2.11
 
 This isolated branch fast-forwards the complete b043ecc reconciliation before adding host-idle meter recovery and per-channel red clipping bars. Canonical DSP 0.2.5, generated core/helper/notices and sync generator remain unchanged. The first eleven parameter IDs/order are retained; four non-automatable bool clip flags are appended at indices 11–14. All 22 existing non-TUI assets, including the normal meter filmstrip, are unchanged; TUI adds conditional red overlays and a new red filmstrip. Output-preserving presets, Auto Gain Off, +10 dB Output, Mix and 32-frame latency remain intact. The prior frozen 0.2.8 ZIP remains the installed device baseline. Version 0.2.11 is local pending approval and a real-device long-idle check; integration-v0211 records tests and package provenance. The other chat continues independent raw-DSP research without wrapper/device changes.

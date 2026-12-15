@@ -92,12 +92,12 @@ class FatstackSkin final : public mpc::Plugin {
     };
 public:
     static mpc::PluginInfo makeInfo() {
-        auto info = FatstackCore::makeInfo(); info.version = 211; info.latencySamples = latency;
+        auto info = FatstackCore::makeInfo(); info.version = 213; info.latencySamples = latency;
         return info;
     }
     FatstackSkin() : mpc::Plugin(makeInfo()) {
         using namespace mpc;
-        addParam(floatParam("output", "Output", -24, 10, 0, "dB", 1));
+        addParam(floatParam("output", "Output", -24, 12, 0, "dB", 1));
         addParam(floatParam("fatness", "Fatness", 0, 100, 0, "%", 0));
         addParam(floatParam("color", "Color", 0, 100, 0, "%", 0));
         addParam(floatParam("gain", "Gain", -24, 24, 0, "dB", 1));
@@ -109,7 +109,7 @@ public:
         const char* ids[] = {"meter_in_l", "meter_in_r", "meter_out_l", "meter_out_r"};
         const char* names[] = {"In L", "In R", "Out L", "Out R"};
         for (int i = 0; i < 4; ++i) {
-            auto meter = floatParam(ids[i], names[i], -60, 0, -60, "dBFS", 1);
+            auto meter = floatParam(ids[i], names[i], -60, 6, -60, "dBFS", 1);
             meter.automatable = false; addParam(meter);
         }
         const char* clipIds[] = {"clip_in_l", "clip_in_r", "clip_out_l", "clip_out_r"};
@@ -163,8 +163,8 @@ public:
         stoppedMeterPolls = processed ? 0 : std::min(stoppedMeterPolls + 1, 60);
         if (stoppedMeterPolls == 20) {
             clearClipHold.store(true, std::memory_order_release);
-            for (int parameter = 11; parameter < 15; ++parameter) if (getBool(parameter)) {
-                set(parameter, 0);
+            for (int parameter = 7; parameter < 15; ++parameter) if (getNormalised(parameter) != 0) {
+                set(parameter, param(parameter).min);
                 notifyHostParameterChanged(parameter);
             }
         }
@@ -203,6 +203,7 @@ public:
         for (auto& v : dry) v.fill(0);
         meterPeaks.fill(0); inputEnergy = wetEnergy = 0;
         clipFrames.fill(0);
+        clipPeakFrames.fill(0); clipPeaks.fill(0);
         clearClipHold.store(false, std::memory_order_relaxed);
         for (int parameter = 11; parameter < 15; ++parameter) set(parameter, 0);
         meterUpdateFrames = meterUpdateInterval;
@@ -210,7 +211,9 @@ public:
     }
     void process(mpc::ProcessContext& context) override {
         if (context.numInputs < 1 || context.numOutputs < 1 || capacity <= 0) return;
-        if (clearClipHold.exchange(false, std::memory_order_acq_rel)) clipFrames.fill(0);
+        if (clearClipHold.exchange(false, std::memory_order_acq_rel)) {
+            clipFrames.fill(0); clipPeakFrames.fill(0); clipPeaks.fill(0); meterPeaks.fill(0);
+        }
         const int desired = std::clamp(static_cast<int>(safe(4)), 0, 3);
         const float fatness = safe(1), color = safe(2), gain = safe(3);
         for (auto& engine : engines) engine.parameters(fatness, color, gain);
@@ -231,7 +234,7 @@ public:
                 for (int channel = 0; channel < 2; ++channel) {
                     input[channel] = context.inputs[channel < context.numInputs ? channel : 0][offset + n];
                     if (!std::isfinite(input[channel])) input[channel] = 0;
-                    updateClip(channel, std::abs(input[channel]) >= 1);
+                    updateClip(channel, std::abs(input[channel]));
                     dry[static_cast<size_t>(channel)][dryCursor & 63u] = static_cast<float>(input[channel]);
                     delayed[channel] = dry[static_cast<size_t>(channel)][(dryCursor - latency) & 63u];
                     effected[channel] = mainOutput[channel][n];
@@ -253,12 +256,16 @@ public:
                     const double compensated = effected[channel] * (1 + autoBlend * (autoLevel - 1));
                     const double value = (delayed[channel] * (1 - mix) + compensated * mix) * outputLevel;
                     context.outputs[channel][offset + n] = static_cast<float>(value);
-                    updateClip(channel + 2, std::abs(context.outputs[channel][offset + n]) >= 1);
+                    updateClip(channel + 2, std::abs(context.outputs[channel][offset + n]));
                     meterPeaks[static_cast<size_t>(channel + 2)] = std::max(std::abs(value), meterPeaks[static_cast<size_t>(channel + 2)] * meterRelease);
                 }
             }
         }
-        for (int i = 0; i < 4; ++i) set(i + 7, static_cast<float>(20 * std::log10(std::max(meterPeaks[static_cast<size_t>(i)], 1e-3))));
+        for (int i = 0; i < 4; ++i) {
+            const auto channel = static_cast<size_t>(i);
+            const double peak = std::max(meterPeaks[channel], clipPeakFrames[channel] > 0 ? clipPeaks[channel] : 0);
+            set(i + 7, static_cast<float>(20 * std::log10(std::max(peak, 1e-3))));
+        }
         for (int i = 0; i < 4; ++i) set(i + 11, clipFrames[static_cast<size_t>(i)] > 0 ? 1.f : 0.f);
         meterGeneration.fetch_add(1, std::memory_order_release);
         // The MPC caches parameter values for its skin. Atomic writes alone
@@ -280,9 +287,17 @@ public:
         result = text; return true;
     }
 private:
-    void updateClip(int channel, bool clipped) {
-        auto& hold = clipFrames[static_cast<size_t>(channel)];
-        if (clipped) hold = clipHoldSamples;
+    void updateClip(int channel, double magnitude) {
+        const auto i = static_cast<size_t>(channel);
+        auto& hold = clipFrames[i];
+        if (clipPeakFrames[i] > 0) --clipPeakFrames[i];
+        if (magnitude >= 1) {
+            hold = clipHoldSamples;
+            if (clipPeakFrames[i] == 0 || magnitude >= clipPeaks[i]) {
+                clipPeaks[i] = magnitude;
+                clipPeakFrames[i] = clipHoldSamples;
+            }
+        }
         else if (hold > 0) --hold;
     }
     float safe(int index) const { const float v = get(index); return std::isfinite(v) ? v : param(index).def; }
@@ -291,6 +306,8 @@ private:
     std::array<std::array<float, 64>, 2> dry{};
     std::array<double, 4> meterPeaks{};
     std::array<int, 4> clipFrames{};
+    std::array<int, 4> clipPeakFrames{};
+    std::array<double, 4> clipPeaks{};
     int clipHoldSamples = 33075;
     std::atomic<bool> clearClipHold{false};
     size_t dryCursor = 0;

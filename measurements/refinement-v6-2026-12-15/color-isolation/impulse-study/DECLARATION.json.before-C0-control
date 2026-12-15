@@ -1,0 +1,50 @@
+{
+  "scope": "New direct Color-response identification at96k. No C0 proxy, output-gain fit, endpoint lookup or production changes. Failed DC-unity preflight preserved.",
+  "rate": 96000,
+  "block": 128,
+  "warmup_cycles": 0,
+  "onsets": {
+    "C1": 240000,
+    "C004": 408000
+  },
+  "tail_frames": 16384,
+  "Color_step": 384000,
+  "C004_response_ends_seconds_after_step": 0.4206666666666667,
+  "probes": {
+    "zero": 0.0,
+    "positive_full": 7.62939453125e-06,
+    "negative_full": -7.62939453125e-06,
+    "positive_half": 3.814697265625e-06,
+    "negative_half": -3.814697265625e-06
+  },
+  "gate_criteria": [
+    "Retain the seven successful frozen preflight gate/order/scalar checks. Do not require Color DC unity.",
+    "Quarter and eighth right-output samples are exact power2 in both measurement windows.",
+    "Quarter left/right output peaks stay below activity boundary in both measurement windows, leaving downstream quiet stages asleep.",
+    "Direct left pulse-minus-zero responses, rescaled by known4/8, agree within2e-17 FS; preserve raw scaling errors and every failure.",
+    "All plans/events/rates/shapes and public-bin/source hashes remain frozen. Stop new extraction if gate/scalar criteria fail."
+  ],
+  "unresolved_hypothesis": "Shared5.364ppm C1 DC response may be finite-precision filter behavior or remaining common scalar. It must not be removed by a fitted gain.",
+  "coefficient_recovery": {
+    "training": "Quarter positive_full-minus-zero only; known input2^-17, output gain exactly.25 from public bins and causal ratio evidence.",
+    "method": "Unweighted AR2 least-squares on normalized impulse tail: C1 samples3:256, C004 samples3:4096; b0 first feedthrough; b1,b2 direct first-three-sample identities. No separate gain fit.",
+    "frozen_models": [
+      "Measured FIR first8192samples",
+      "Direct double-coefficient AR2 if strictly stable",
+      "Nearestfloat coefficients with double recurrence if strictly stable",
+      "Identity negative control"
+    ],
+    "no_model_selection": "Carry every declared stable model to fresh validation; no endpoint/control/rate production lookup."
+  },
+  "fresh_validation": {
+    "seed": 2026121567,
+    "generate_only_after_model_lock": true,
+    "waveforms": [
+      "New multisine+noise",
+      "New signed sparsebinary impulses",
+      "New multilevelbinary steps"
+    ],
+    "primary": "Complete16384-sample left endpoint windows at original positions/levels for both known scalar settings; no fitting, normalization or alignment.",
+    "exactness": "Report raw max/RMS, input-normalized residual, floatULP and exact audio bits. Raw1e-6 passes at these quiet levels are insufficient for exactness. No original-coefficient-bit claim without scalar agreement and exact new-waveform reproduction."
+  }
+}

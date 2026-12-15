@@ -1,0 +1,736 @@
+{
+  "sample_rate": 44100,
+  "amplitude": 0.000244140625,
+  "signed_stereo_ratio": -2,
+  "source_sha256": "6fd286c1f4768fdfc87805a5164559564360b8c59b7d6a594540f39715e1b1ee",
+  "host_sha256": "245ccd388752bd79bbe64f10119592878f562d112175e264897fb1668b3ab341",
+  "reference_binary_sha256": "0d71d09dc70f47df0932d73c9d23a4ca288f9b08789ffede5262801e6dadc93f",
+  "scope": "Audio input/output only; no reference binary/source inspection. No physical retuning.",
+  "training": "cold onsets 0..40 at block64; reconstruct diagonal only, first 33 phases.",
+  "bounded_models": [
+    "quadratic observable diagonal for phases0..32",
+    "double interpolation",
+    "float interpolation separate multiply/add",
+    "float interpolation fused multiply/add",
+    "float repeated addition"
+  ],
+  "diagnostics": "No-op events split process calls at1/31/63/64/65. Blocks1/31/63/64/65.",
+  "heldout_policy": "Future onsets and reactivation generated after observable law lock; no refitting.",
+  "inputs": [
+    {
+      "file": "train-diagonal/cold_000.wav",
+      "sha256": "1fb45bc4c1470e6a111ac1d0f7c962f35a74442b2811ba80a6f76ca34bb0e568",
+      "onsets": [
+        [
+          0,
+          1
+        ]
+      ],
+      "right_alternating_guard": false,
+      "frames": 512
+    },
+    {
+      "file": "train-diagonal/cold_001.wav",
+      "sha256": "71e246c23ee4b8f5bb6fc088ba94156ffb0258fe5958588324771a2bcc4ea90c",
+      "onsets": [
+        [
+          1,
+          1
+        ]
+      ],
+      "right_alternating_guard": false,
+      "frames": 512
+    },
+    {
+      "file": "train-diagonal/cold_002.wav",
+      "sha256": "138e8c026356f58a15e91a5acdf3080c55d4bec157962534f53063f819c2c807",
+      "onsets": [
+        [
+          2,
+          1
+        ]
+      ],
+      "right_alternating_guard": false,
+      "frames": 512
+    },
+    {
+      "file": "train-diagonal/cold_003.wav",
+      "sha256": "378922b74b5c4323be6a1d94abe741fb6fe834b5e97fa0dfcf9bed9d43e74989",
+      "onsets": [
+        [
+          3,
+          1
+        ]
+      ],
+      "right_alternating_guard": false,
+      "frames": 512
+    },
+    {
+      "file": "train-diagonal/cold_004.wav",
+      "sha256": "7dd98374c366d6a08d9fa86d3712c9c8088683d2fdd01996236eb8036b923bf7",
+      "onsets": [
+        [
+          4,
+          1
+        ]
+      ],
+      "right_alternating_guard": false,
+      "frames": 512
+    },
+    {
+      "file": "train-diagonal/cold_005.wav",
+      "sha256": "169a3041b5b56ca474d3b6953e55a05adeb4ca393c06f7ce75c71da81545428d",
+      "onsets": [
+        [
+          5,
+          1
+        ]
+      ],
+      "right_alternating_guard": false,
+      "frames": 512
+    },
+    {
+      "file": "train-diagonal/cold_006.wav",
+      "sha256": "014d473fe8249896b399358241ab94921b3383d81010cea64a7b166fa73fa256",
+      "onsets": [
+        [
+          6,
+          1
+        ]
+      ],
+      "right_alternating_guard": false,
+      "frames": 512
+    },
+    {
+      "file": "train-diagonal/cold_007.wav",
+      "sha256": "89b5ffae6a2494e6347a44a5d7950c9fa13320cd56d4425753cde50144561a99",
+      "onsets": [
+        [
+          7,
+          1
+        ]
+      ],
+      "right_alternating_guard": false,
+      "frames": 512
+    },
+    {
+      "file": "train-diagonal/cold_008.wav",
+      "sha256": "53062f689653eb2777195ba50849e5436b6dbde4967f9b7be48696948458dcab",
+      "onsets": [
+        [
+          8,
+          1
+        ]
+      ],
+      "right_alternating_guard": false,
+      "frames": 512
+    },
+    {
+      "file": "train-diagonal/cold_009.wav",
+      "sha256": "a73a3decfa05bcffbbb55f5ec8a424b343dcf2d839c3e01df3ea170b91d52805",
+      "onsets": [
+        [
+          9,
+          1
+        ]
+      ],
+      "right_alternating_guard": false,
+      "frames": 512
+    },
+    {
+      "file": "train-diagonal/cold_010.wav",
+      "sha256": "d246ac013ddfe68757a56e06c77abfee5e0d09e8167ca717fe4816715d6dc40a",
+      "onsets": [
+        [
+          10,
+          1
+        ]
+      ],
+      "right_alternating_guard": false,
+      "frames": 512
+    },
+    {
+      "file": "train-diagonal/cold_011.wav",
+      "sha256": "5f6d05dbf2e1a3952c77ce52c89c6727fc0d817ffdf76dda064c387dde81bded",
+      "onsets": [
+        [
+          11,
+          1
+        ]
+      ],
+      "right_alternating_guard": false,
+      "frames": 512
+    },
+    {
+      "file": "train-diagonal/cold_012.wav",
+      "sha256": "5d8ed6437a621c788be6a28f81a4113797f2f1b3e7edcf5c47c63fa3b70e29e5",
+      "onsets": [
+        [
+          12,
+          1
+        ]
+      ],
+      "right_alternating_guard": false,
+      "frames": 512
+    },
+    {
+      "file": "train-diagonal/cold_013.wav",
+      "sha256": "620c6e2c4a0bd7c421b36a001c9ff82fdf3164778caa52acf0b66c1578f29660",
+      "onsets": [
+        [
+          13,
+          1
+        ]
+      ],
+      "right_alternating_guard": false,
+      "frames": 512
+    },
+    {
+      "file": "train-diagonal/cold_014.wav",
+      "sha256": "044fdb05ccaab139358156b62c8c3428ba662e0957bc20ff9b11fefeff0b831d",
+      "onsets": [
+        [
+          14,
+          1
+        ]
+      ],
+      "right_alternating_guard": false,
+      "frames": 512
+    },
+    {
+      "file": "train-diagonal/cold_015.wav",
+      "sha256": "adfe5051b5d8b4d110389b0e2e650bc1f5d484a2d847d357e7fd1ad0884c64c2",
+      "onsets": [
+        [
+          15,
+          1
+        ]
+      ],
+      "right_alternating_guard": false,
+      "frames": 512
+    },
+    {
+      "file": "train-diagonal/cold_016.wav",
+      "sha256": "875b28b6c4e2dba31ae3ca618bce0a6ee919c4866c699b01c812986af7b2028a",
+      "onsets": [
+        [
+          16,
+          1
+        ]
+      ],
+      "right_alternating_guard": false,
+      "frames": 512
+    },
+    {
+      "file": "train-diagonal/cold_017.wav",
+      "sha256": "91dc89f0a26d5751da27576c0826605967a034711d0cc22daac35135ce99103c",
+      "onsets": [
+        [
+          17,
+          1
+        ]
+      ],
+      "right_alternating_guard": false,
+      "frames": 512
+    },
+    {
+      "file": "train-diagonal/cold_018.wav",
+      "sha256": "fd8cd0fa49f84a560eb68e718c309b49cd749a0ecc17b6b66bad0991e0d4f75a",
+      "onsets": [
+        [
+          18,
+          1
+        ]
+      ],
+      "right_alternating_guard": false,
+      "frames": 512
+    },
+    {
+      "file": "train-diagonal/cold_019.wav",
+      "sha256": "4f9efab41d8fb79961af2109364c91cb51f247e5fedae3e9ea3c66f287817c67",
+      "onsets": [
+        [
+          19,
+          1
+        ]
+      ],
+      "right_alternating_guard": false,
+      "frames": 512
+    },
+    {
+      "file": "train-diagonal/cold_020.wav",
+      "sha256": "2376297b1ac23b0a4f0edf44c763276f54ae89577a7e93b01e1faf09136dfa56",
+      "onsets": [
+        [
+          20,
+          1
+        ]
+      ],
+      "right_alternating_guard": false,
+      "frames": 512
+    },
+    {
+      "file": "train-diagonal/cold_021.wav",
+      "sha256": "2150536f709f63c1faad14aa9008320c71f819854e9c966b5aee00f653b11343",
+      "onsets": [
+        [
+          21,
+          1
+        ]
+      ],
+      "right_alternating_guard": false,
+      "frames": 512
+    },
+    {
+      "file": "train-diagonal/cold_022.wav",
+      "sha256": "1012b4a76dbd706ec675a6a6f9fc39dd0bf31265ae1c43adb7c61a2f129df08e",
+      "onsets": [
+        [
+          22,
+          1
+        ]
+      ],
+      "right_alternating_guard": false,
+      "frames": 512
+    },
+    {
+      "file": "train-diagonal/cold_023.wav",
+      "sha256": "4f51b99e9f0d5655fd8ed2bdc531773d9f593e9cc69b3835a067bd41a282e602",
+      "onsets": [
+        [
+          23,
+          1
+        ]
+      ],
+      "right_alternating_guard": false,
+      "frames": 512
+    },
+    {
+      "file": "train-diagonal/cold_024.wav",
+      "sha256": "4a33b11d39a0287544329f9b4013267ea58a194dc90970a8d37fae0d6e44c405",
+      "onsets": [
+        [
+          24,
+          1
+        ]
+      ],
+      "right_alternating_guard": false,
+      "frames": 512
+    },
+    {
+      "file": "train-diagonal/cold_025.wav",
+      "sha256": "ba3e215a7a0baf3e4e5edf93a2dffebe7586bd7ba51982570a358927cc9e4e99",
+      "onsets": [
+        [
+          25,
+          1
+        ]
+      ],
+      "right_alternating_guard": false,
+      "frames": 512
+    },
+    {
+      "file": "train-diagonal/cold_026.wav",
+      "sha256": "cdce710ec7ac7ef40ff47a078b44f14f77215d40daf9e7a88aa82d5bd8c7234b",
+      "onsets": [
+        [
+          26,
+          1
+        ]
+      ],
+      "right_alternating_guard": false,
+      "frames": 512
+    },
+    {
+      "file": "train-diagonal/cold_027.wav",
+      "sha256": "13c84c867efe0ca9d602ddca375c6357ac07afed2c4c900949559ccae2d952ba",
+      "onsets": [
+        [
+          27,
+          1
+        ]
+      ],
+      "right_alternating_guard": false,
+      "frames": 512
+    },
+    {
+      "file": "train-diagonal/cold_028.wav",
+      "sha256": "e6fa327f0157ff39e99044ef3e308623b26dba460351bc74e765be569e219144",
+      "onsets": [
+        [
+          28,
+          1
+        ]
+      ],
+      "right_alternating_guard": false,
+      "frames": 512
+    },
+    {
+      "file": "train-diagonal/cold_029.wav",
+      "sha256": "28ba5f3d568f0467a43d1c7b876875c1b6b949674bdf582c4e2cbb72cb0e1fbf",
+      "onsets": [
+        [
+          29,
+          1
+        ]
+      ],
+      "right_alternating_guard": false,
+      "frames": 512
+    },
+    {
+      "file": "train-diagonal/cold_030.wav",
+      "sha256": "4a853e61a9af88b880405856ed356ddfbaf9422bc65681e5ce343489e760268e",
+      "onsets": [
+        [
+          30,
+          1
+        ]
+      ],
+      "right_alternating_guard": false,
+      "frames": 512
+    },
+    {
+      "file": "train-diagonal/cold_031.wav",
+      "sha256": "e486dce3933a3499905bf8967388239241c9a63d26840eda0344f7423fd707a7",
+      "onsets": [
+        [
+          31,
+          1
+        ]
+      ],
+      "right_alternating_guard": false,
+      "frames": 512
+    },
+    {
+      "file": "train-diagonal/cold_032.wav",
+      "sha256": "35adb8121c4e5cf5214871b7a5138a87004a39a6ddac885d7bd8d4051d507335",
+      "onsets": [
+        [
+          32,
+          1
+        ]
+      ],
+      "right_alternating_guard": false,
+      "frames": 512
+    },
+    {
+      "file": "train-diagonal/cold_033.wav",
+      "sha256": "c34bac929cb40370c732c424d36747c05f15e2b838ffdd93dfe9a32cfe4d9437",
+      "onsets": [
+        [
+          33,
+          1
+        ]
+      ],
+      "right_alternating_guard": false,
+      "frames": 512
+    },
+    {
+      "file": "train-diagonal/cold_034.wav",
+      "sha256": "1863432ba6e0655ef82a5dd140d2e3a73b8de8125b8c821c3f27648e8e38b5a0",
+      "onsets": [
+        [
+          34,
+          1
+        ]
+      ],
+      "right_alternating_guard": false,
+      "frames": 512
+    },
+    {
+      "file": "train-diagonal/cold_035.wav",
+      "sha256": "44513c95056a446f88744b486588917245257ed983e3a18b9dc7cac18f5efc02",
+      "onsets": [
+        [
+          35,
+          1
+        ]
+      ],
+      "right_alternating_guard": false,
+      "frames": 512
+    },
+    {
+      "file": "train-diagonal/cold_036.wav",
+      "sha256": "2bdc7ea7e13ae765640627f6f9359c4c9611bd402691851c9400e8350d106a03",
+      "onsets": [
+        [
+          36,
+          1
+        ]
+      ],
+      "right_alternating_guard": false,
+      "frames": 512
+    },
+    {
+      "file": "train-diagonal/cold_037.wav",
+      "sha256": "2680bd9b772979cd3475db5537594466740731aa4d62ff2431b62e9812c145ee",
+      "onsets": [
+        [
+          37,
+          1
+        ]
+      ],
+      "right_alternating_guard": false,
+      "frames": 512
+    },
+    {
+      "file": "train-diagonal/cold_038.wav",
+      "sha256": "9ffee569ec8f420ad68927d2810b6c9ae3f7108a23513ce1ccdebb918e72b0f2",
+      "onsets": [
+        [
+          38,
+          1
+        ]
+      ],
+      "right_alternating_guard": false,
+      "frames": 512
+    },
+    {
+      "file": "train-diagonal/cold_039.wav",
+      "sha256": "62541557ec1ad65ad7ec97b5d5d5cd760c562651b0f2c4114790b183f2faf9fa",
+      "onsets": [
+        [
+          39,
+          1
+        ]
+      ],
+      "right_alternating_guard": false,
+      "frames": 512
+    },
+    {
+      "file": "train-diagonal/cold_040.wav",
+      "sha256": "3ffc78ae17c4041e8e83dc8690fe798b34274a7e8c28372a8309593c9b7622c0",
+      "onsets": [
+        [
+          40,
+          1
+        ]
+      ],
+      "right_alternating_guard": false,
+      "frames": 512
+    },
+    {
+      "file": "schedule/cold_000.wav",
+      "sha256": "1fb45bc4c1470e6a111ac1d0f7c962f35a74442b2811ba80a6f76ca34bb0e568",
+      "onsets": [
+        [
+          0,
+          1
+        ]
+      ],
+      "right_alternating_guard": false,
+      "frames": 512
+    },
+    {
+      "file": "schedule/guard_000.wav",
+      "sha256": "fe45441675b760f18b9265916c4cbe62e22f6cd601a673285eb4db6ff09e7361",
+      "onsets": [
+        [
+          0,
+          1
+        ]
+      ],
+      "right_alternating_guard": true,
+      "frames": 512
+    },
+    {
+      "file": "schedule/cold_001.wav",
+      "sha256": "71e246c23ee4b8f5bb6fc088ba94156ffb0258fe5958588324771a2bcc4ea90c",
+      "onsets": [
+        [
+          1,
+          1
+        ]
+      ],
+      "right_alternating_guard": false,
+      "frames": 512
+    },
+    {
+      "file": "schedule/guard_001.wav",
+      "sha256": "6dace3caeeb7929dc32843d16ba25c6bd5f5fd2fd259a21e9d4cee653a28fd9f",
+      "onsets": [
+        [
+          1,
+          1
+        ]
+      ],
+      "right_alternating_guard": true,
+      "frames": 512
+    },
+    {
+      "file": "schedule/cold_030.wav",
+      "sha256": "4a853e61a9af88b880405856ed356ddfbaf9422bc65681e5ce343489e760268e",
+      "onsets": [
+        [
+          30,
+          1
+        ]
+      ],
+      "right_alternating_guard": false,
+      "frames": 512
+    },
+    {
+      "file": "schedule/guard_030.wav",
+      "sha256": "fb734cd6aeba9b92c61ddfee8e6b71cfa3930f1aca77be71bb0cb10382904597",
+      "onsets": [
+        [
+          30,
+          1
+        ]
+      ],
+      "right_alternating_guard": true,
+      "frames": 512
+    },
+    {
+      "file": "schedule/cold_031.wav",
+      "sha256": "e486dce3933a3499905bf8967388239241c9a63d26840eda0344f7423fd707a7",
+      "onsets": [
+        [
+          31,
+          1
+        ]
+      ],
+      "right_alternating_guard": false,
+      "frames": 512
+    },
+    {
+      "file": "schedule/guard_031.wav",
+      "sha256": "4bb9aa383bd674114beda1fca41e6bdb452f3bc7699daa1923ff4743d80cca79",
+      "onsets": [
+        [
+          31,
+          1
+        ]
+      ],
+      "right_alternating_guard": true,
+      "frames": 512
+    },
+    {
+      "file": "schedule/cold_032.wav",
+      "sha256": "35adb8121c4e5cf5214871b7a5138a87004a39a6ddac885d7bd8d4051d507335",
+      "onsets": [
+        [
+          32,
+          1
+        ]
+      ],
+      "right_alternating_guard": false,
+      "frames": 512
+    },
+    {
+      "file": "schedule/guard_032.wav",
+      "sha256": "0bb1780ca65ae750a9dbf4b7988004563b0b4294ad46cab8f3f80c480a112872",
+      "onsets": [
+        [
+          32,
+          1
+        ]
+      ],
+      "right_alternating_guard": true,
+      "frames": 512
+    },
+    {
+      "file": "schedule/cold_062.wav",
+      "sha256": "ab77b18414820a65590491ba7722fb0ec812f112efe3ded2e73995a2eae0f2e5",
+      "onsets": [
+        [
+          62,
+          1
+        ]
+      ],
+      "right_alternating_guard": false,
+      "frames": 512
+    },
+    {
+      "file": "schedule/guard_062.wav",
+      "sha256": "b67e7bd8b1fce9d9a81dbc84ab46078a45681877fdac8ed229d0a5bdfdcd244d",
+      "onsets": [
+        [
+          62,
+          1
+        ]
+      ],
+      "right_alternating_guard": true,
+      "frames": 512
+    },
+    {
+      "file": "schedule/cold_063.wav",
+      "sha256": "7d039fe5ff845ae1978c9c6a3dc04d17df342ccab806c9e98e94d2af974be6fd",
+      "onsets": [
+        [
+          63,
+          1
+        ]
+      ],
+      "right_alternating_guard": false,
+      "frames": 512
+    },
+    {
+      "file": "schedule/guard_063.wav",
+      "sha256": "a9e62703beabfa92666b147dd1aa947d828903c741a7c605c805acda16dc5942",
+      "onsets": [
+        [
+          63,
+          1
+        ]
+      ],
+      "right_alternating_guard": true,
+      "frames": 512
+    },
+    {
+      "file": "schedule/cold_064.wav",
+      "sha256": "1e0019d2ad3f64684d5fc1c60c5a89f7fd4d978e7f661ab44f58479e49cf403e",
+      "onsets": [
+        [
+          64,
+          1
+        ]
+      ],
+      "right_alternating_guard": false,
+      "frames": 512
+    },
+    {
+      "file": "schedule/guard_064.wav",
+      "sha256": "b6ef48f9de29bdd6bfd0f4ceff41ec67a36cd241ed65b46cbaea17a038101edd",
+      "onsets": [
+        [
+          64,
+          1
+        ]
+      ],
+      "right_alternating_guard": true,
+      "frames": 512
+    },
+    {
+      "file": "schedule/cold_065.wav",
+      "sha256": "45e1125c9235afa4a18e72956bea689fa5d964e28c595030efd69aa2ee3abaf3",
+      "onsets": [
+        [
+          65,
+          1
+        ]
+      ],
+      "right_alternating_guard": false,
+      "frames": 512
+    },
+    {
+      "file": "schedule/guard_065.wav",
+      "sha256": "d0b5361c93651b95f7018b82c995c635a7f0a8c1a61b3d1f5b2ae2561797f7a8",
+      "onsets": [
+        [
+          65,
+          1
+        ]
+      ],
+      "right_alternating_guard": true,
+      "frames": 512
+    },
+    {
+      "file": "schedule/digital_silence.wav",
+      "sha256": "fdbab1d8c3f44fcfb32c596d30c3aa90d36162a1ee4dfa28c19f29284c406d71",
+      "onsets": [],
+      "right_alternating_guard": false,
+      "frames": 512
+    }
+  ]
+}
