@@ -1,0 +1,40 @@
+{
+  "baseline_source_sha256": "8de1be7ed587027b1a3bdaaaf58b375cc8b8641b9a28ba2f8c24ce0529b8c056",
+  "baseline_binary_sha256": "9814c32e8eb61ca2e69b7257578425f0dc9f1a96b8a31be5520932fa6b43e4a6",
+  "seed": 202612151701,
+  "rates": [
+    48000,
+    96000
+  ],
+  "frames_per_cycle": 65536,
+  "warmup_cycles": 1,
+  "prior_rejections": "V4 full physical retunes regressed settled RMS; initial-only and 32-frame hybrid failed broad acceptance. Beta0.25 was accepted as an approximation, not exact coefficient identification.",
+  "coefficient_space": {
+    "hp_frequencies_hz": [
+      20,
+      30
+    ],
+    "common_q": [
+      0.6666666666666666,
+      0.7071067811865476
+    ],
+    "methods": [
+      "double design rounded to float",
+      "float reciprocal",
+      "float division",
+      "double trig then float reciprocal"
+    ],
+    "color0": [
+      "none",
+      "float reciprocal BW1.893",
+      "float division BW1.893",
+      "float reciprocal BW1.9",
+      "float division BW1.9"
+    ]
+  },
+  "ranking": "Complex periodic transfer picks top8 coefficient sets per rate; no continuous parameter fitting.",
+  "explicit_arithmetic": "Both HP orders; C0 stage omitted or inserted at each of3 positions; fixed makeup before/between/after stages;8 declared state/evaluation orders.",
+  "stability": "Strict Jury inequalities before simulation; no unstable candidate accepted.",
+  "acceptance": "Require lower raw RMS and raw maximum than the frozen baseline at both rates on declared training probes before freezing a winner for new validation.",
+  "proprietary_access": "Public audio parameter/render API only; no proprietary source/disassembly inspection."
+}

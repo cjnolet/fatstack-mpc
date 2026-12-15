@@ -92,7 +92,7 @@ class FatstackSkin final : public mpc::Plugin {
     };
 public:
     static mpc::PluginInfo makeInfo() {
-        auto info = FatstackCore::makeInfo(); info.version = 209; info.latencySamples = latency;
+        auto info = FatstackCore::makeInfo(); info.version = 210; info.latencySamples = latency;
         return info;
     }
     FatstackSkin() : mpc::Plugin(makeInfo()) {

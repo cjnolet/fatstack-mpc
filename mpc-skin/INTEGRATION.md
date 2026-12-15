@@ -1,5 +1,9 @@
 # FATSTACK cross-chat integration
 
+## Local common-core update 0.2.10
+
+The approved 0.2.9 wrapper/UI now uses canonical root DSP 0.2.5 (`6fd286c1f4768fdfc87805a5164559564360b8c59b7d6a594540f39715e1b1ee`), including measured per-stage idle behavior. The generated adapter retains the same class/entry-point/internal-rate transformations. Production wrapper code changes only version 209 to 210. All 23 approved assets, eleven parameter IDs/order, Output-preserving factory loads, preset/state display refresh, Auto Gain Off default and 32-frame latency are retained. `integration-v0210/` records full synchronization, parity, feature, AGC, native sanitizer, preset, meter, legacy-state, SDK build and package checks. The frozen 0.2.9 and 0.2.8 ZIPs remain unchanged. Version 0.2.10 is a local package only; no device installation, app restart or original-checkout Git operation was performed.
+
 ## Local common-core update 0.2.9
 
 The approved 0.2.8 wrapper/UI handoff at `25c14e9` now uses canonical root DSP 0.2.4 (`8de1be7ed587027b1a3bdaaaf58b375cc8b8641b9a28ba2f8c24ce0529b8c056`). The generated adapter retains the documented class/entry-point/internal-rate transformations. Production wrapper math, eleven parameter IDs/order, current-Output preservation across factory loads, preset/state display refresh, 32-frame latency and every approved UI file are unchanged; its version is 209. `integration-v029/` records source hashes, refreshed checks and preserved 0.2.8 archive provenance. Version 0.2.9 is a local package only; no installation or restart was performed.

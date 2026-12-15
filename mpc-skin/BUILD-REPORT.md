@@ -1,3 +1,16 @@
+# FATSTACK 0.2.10 common-core update
+
+The approved 0.2.9 wrapper and all 23 approved skin files are retained. Production wrapper code changes only version 209 to 210. The common core is regenerated from raw DSP 0.2.5, source `6fd286c1f4768fdfc87805a5164559564360b8c59b7d6a594540f39715e1b1ee`, including measured per-stage idle behavior. The helper and complete BSD notice remain unchanged.
+
+- integration-v0210/core-checks/: source-drift rejection; exact canonical/wrapper parity (2,293,095 samples, max 0 after the known 32-frame delay); high-rate 8x through 3.072 MHz; 72 Output trim cases, 36 dry/rate/block/mode cases; state, aliasing, stereo isolation, live changes and in-place processing; 54 Auto Gain comparisons. ASan/UBSan passed. Worst tone/noise/drum AGC RMS error: 0.00156309 / 0.0504826 / 0.447578 dB.
+- integration-v0210/compiled-host-checks/: 19 meter-aware simulator checks with no warnings/failures; seven distinct program states/audio; 70 factory/reselection operations preserving current Output at five levels; state/UI refresh, invalid-load handling, old saved Output/Auto Gain values, and nine meter host cases. The actual plugin and preset host pass ASan/UBSan together. Preserved 0.2.4 remains the expected preset-refresh negative control.
+- integration-v0210/sdk-build/: native/ARM32/ARM64 compilation; package validator 0 errors/0 warnings. All 30 ZIP entries, versions, architecture hashes, full notices and approved UI files were checked. The convenience dist folder now exactly matches the built folder; one obsolete artwork file absent from the approved assets and previous ZIP is preserved in evidence.
+- integration-v0210/RESULTS.json and BUILD-SNAPSHOT.json record source/artifact/UI hashes. The frozen 0.2.9 and 0.2.8 ZIPs retain their hashes. The 0.2.10 ZIP is `6d6ee9f0e2b76d30d39fddb1c9046da71830dbb04bafeb41f3e43d4690a05891`.
+
+The 0.2.10 package was built locally only. No installation or MPC restart was performed. Exact canonical/core parity in 1x / AGC off / Mix 100% does not establish exact reference-plugin equality or physical-device validation. The canonical root source remained frozen throughout this integration.
+
+Earlier build records follow.
+
 # FATSTACK 0.2.9 common-core update
 
 The 25c14e9/0.2.8 wrapper and every approved skin file are retained. Production wrapper code changes only version 208 to 209. The common core is regenerated from raw DSP 0.2.4, source `8de1be7ed587027b1a3bdaaaf58b375cc8b8641b9a28ba2f8c24ce0529b8c056`; the helper and BSD notice remain unchanged.

@@ -71,3 +71,7 @@ The earlier reports above describe version 0.1. Version 0.2 replaces its topolog
 ## Version 0.2.4 refinement
 
 The [v4 validation](../measurements/refinement-v4-2026-12-15/README.md) separates previously used selection/regression data from a newly frozen, previously unseen suite. Primary acceptance compares complete renders without alignment, trimming, or gain fitting. Settled windows, automation event windows, and warmed full-spectrum renders are separate diagnostics. All non-silence cases still fail the 1e-6 maximum-error criterion; reports retain regressions and zero-input controls. The guarded Color alternative was tested as a compiled plugin and rejected.
+
+## Version 0.2.5 activity model
+
+The [v5 results](../measurements/refinement-v5-2026-12-15/README.md) add exact float-neighbor activation probes, separate stage timers, and a nominal Output-unity correction. A new seed with 72 complete idle/re-entry recordings is separated from reused data; 63/65-frame and odd-event host checks test scheduling. Broad matrix, fresh targeted tests, warmed full-spectrum diagnostics, and sanitizer/adapter parity establish different properties and remain separate. Neither the lower targeted RMS error nor the exact boundary proves complete sample accuracy.

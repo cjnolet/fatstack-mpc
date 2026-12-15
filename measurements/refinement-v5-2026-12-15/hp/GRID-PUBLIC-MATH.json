@@ -1,0 +1,33 @@
+{
+  "reason": "Standard-trig nominal coefficient grid did not explain the measured transfer. The already identified public fastapprox library also supplies trig/tan functions not previously tested.",
+  "profile": [
+    "strict",
+    "contract",
+    "fast"
+  ],
+  "formulas": [
+    "RBJ sin/cos",
+    "bilinear tan prewarp"
+  ],
+  "trig_pairs": "stdlib pair; matching fast/fastfull/faster/fasterfull pairs; each public sine with stdlib cosine; stdlib sine with each public cosine.",
+  "tan": "stdlib, fasttan, fasttanfull, fastertan, fastertanfull",
+  "normalization": [
+    "float reciprocal",
+    "float division"
+  ],
+  "frequencies_hz": [
+    20,
+    30
+  ],
+  "common_q": [
+    0.6666666666666666,
+    0.7071067811865476
+  ],
+  "continuous_fitting": false,
+  "license": "Public fastapprox BSD-3-Clause; full source/header notices retained.",
+  "headers_sha256": {
+    "COPYING": "c14592a44389720e40fe1ff4f9eef4b9a61ec80ff4f3a3e1fe63d4382837c86c",
+    "fasttrig.h": "081d4bfe5d45b96ca3c02a331f5516baf9c37a60049a4d2a859f869d1ab585ef",
+    "sse.h": "7396daa1a9abef8b652541cc192375c4a252c82ae2659d5b4f15c20921ed3f56"
+  }
+}

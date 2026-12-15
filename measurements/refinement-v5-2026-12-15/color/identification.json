@@ -1,0 +1,546 @@
+{
+  "scope": "Pulse-only endpoint identification at96k, Color.04. Two histories x paired/generic biquad structures =4 bounded continuous fits. Two81-point nearest-float paired lattices. No target law, rejected ramp, output alignment, or external gain normalization. Subsequent noise and continuous-background responses excluded from parameter fitting/selection. Reference Color0 differential output is independently rounded input, not an exact internal node.",
+  "training_samples": 8192,
+  "clean_tail_samples": 32768,
+  "models": [
+    {
+      "history": "static",
+      "model": "nominal",
+      "coefficients": [
+        1.0000681541922531,
+        -1.9963609480484232,
+        0.9962997077427972,
+        -1.9963609480484232,
+        0.9963678619350506
+      ],
+      "stability": {
+        "jury_margins": [
+          6.913886627324395e-06,
+          3.9927288099834737,
+          0.0036321380649494417
+        ],
+        "maximum_pole_radius": 0.9981822789125493,
+        "strictly_stable": true
+      }
+    },
+    {
+      "history": "static",
+      "model": "paired_double",
+      "coefficients": [
+        1.0000677550270558,
+        -1.9963524132125137,
+        0.9962898398638368,
+        -1.9963524132125137,
+        0.9963574727209391
+      ],
+      "stability": {
+        "jury_margins": [
+          5.059508425442338e-06,
+          3.992709885933453,
+          0.003642527279060892
+        ],
+        "maximum_pole_radius": 0.9981770748323863,
+        "strictly_stable": true
+      }
+    },
+    {
+      "history": "static",
+      "model": "paired_float_lattice",
+      "coefficients": [
+        1.0000677108764648,
+        -1.9963525533676147,
+        0.996289849281311,
+        -1.9963525533676147,
+        0.9963574409484863
+      ],
+      "stability": {
+        "jury_margins": [
+          4.887580871582031e-06,
+          3.992709994316101,
+          0.003642559051513672
+        ],
+        "maximum_pole_radius": 0.9981770589171475,
+        "strictly_stable": true
+      }
+    },
+    {
+      "history": "static",
+      "model": "generic_double",
+      "coefficients": [
+        1.0000666883372669,
+        -1.9963505731785685,
+        0.9962890641150777,
+        -1.9963527103135363,
+        0.9963577675186538
+      ],
+      "stability": {
+        "jury_margins": [
+          5.057205117453556e-06,
+          3.99271047783219,
+          0.003642232481346208
+        ],
+        "maximum_pole_radius": 0.9981772225004205,
+        "strictly_stable": true
+      }
+    },
+    {
+      "history": "down",
+      "model": "nominal",
+      "coefficients": [
+        1.0000681541922531,
+        -1.9963609480484232,
+        0.9962997077427972,
+        -1.9963609480484232,
+        0.9963678619350506
+      ],
+      "stability": {
+        "jury_margins": [
+          6.913886627324395e-06,
+          3.9927288099834737,
+          0.0036321380649494417
+        ],
+        "maximum_pole_radius": 0.9981822789125493,
+        "strictly_stable": true
+      }
+    },
+    {
+      "history": "down",
+      "model": "paired_double",
+      "coefficients": [
+        1.0000674215416672,
+        -1.9963456846015504,
+        0.9962847434233487,
+        -1.9963456846015504,
+        0.9963522780199504
+      ],
+      "stability": {
+        "jury_margins": [
+          6.593418400036022e-06,
+          3.992697962621501,
+          0.0036477219800495897
+        ],
+        "maximum_pole_radius": 0.9981744727350779,
+        "strictly_stable": true
+      }
+    },
+    {
+      "history": "down",
+      "model": "paired_float_lattice",
+      "coefficients": [
+        1.0000674724578857,
+        -1.9963455200195312,
+        0.9962847232818604,
+        -1.9963455200195312,
+        0.9963523149490356
+      ],
+      "stability": {
+        "jury_margins": [
+          6.794929504394531e-06,
+          3.992697834968567,
+          0.0036476850509643555
+        ],
+        "maximum_pole_radius": 0.9981744912333896,
+        "strictly_stable": true
+      }
+    },
+    {
+      "history": "down",
+      "model": "generic_double",
+      "coefficients": [
+        1.0000681557792193,
+        -1.9963473025679939,
+        0.9962856275364509,
+        -1.9963458314465605,
+        0.9963524252263475
+      ],
+      "stability": {
+        "jury_margins": [
+          6.593779786956411e-06,
+          3.9926982566729077,
+          0.0036475747736525177
+        ],
+        "maximum_pole_radius": 0.9981745464728841,
+        "strictly_stable": true
+      }
+    }
+  ],
+  "fits": [
+    {
+      "history": "static",
+      "model": "paired_double",
+      "parameters": [
+        3.642527279060941,
+        5.059508425438454,
+        0.06775502705580977,
+        0.12216995350433715
+      ],
+      "coefficients": [
+        1.0000677550270558,
+        -1.9963524132125137,
+        0.9962898398638368,
+        -1.9963524132125137,
+        0.9963574727209391
+      ],
+      "optimizer_evaluations": 6,
+      "optimizer_status": 1,
+      "optimizer_message": "`gtol` termination condition is satisfied.",
+      "training_first8192": {
+        "maximum_absolute_sample_error": 2.1010160001598414e-07,
+        "rms_error": 4.9369558404973344e-08,
+        "relative_rms_error_db": -82.83822733722081,
+        "bitwise_equal": false
+      },
+      "pulse_tail_excluded_from_fit": {
+        "maximum_absolute_sample_error": 1.935273769614283e-10,
+        "rms_error": 2.8894640295905672e-11,
+        "relative_rms_error_db": -44.72350879760675,
+        "bitwise_equal": false
+      },
+      "entire_clean_pulse": {
+        "maximum_absolute_sample_error": 2.1010160001598414e-07,
+        "rms_error": 2.468479188591018e-08,
+        "relative_rms_error_db": -82.83822287496564,
+        "bitwise_equal": false
+      },
+      "stability": {
+        "jury_margins": [
+          5.059508425442338e-06,
+          3.992709885933453,
+          0.003642527279060892
+        ],
+        "maximum_pole_radius": 0.9981770748323863,
+        "strictly_stable": true
+      },
+      "nearest_float_coefficients": [
+        1.0000677108764648,
+        -1.9963524341583252,
+        0.996289849281311,
+        -1.9963524341583252,
+        0.9963575005531311
+      ],
+      "distance_from_nearest_float_in_ulp": [
+        0.3703620005398989,
+        0.17570620216429234,
+        -0.15799899958074093,
+        0.17570620216429234,
+        -0.4669466968625784
+      ]
+    },
+    {
+      "history": "static",
+      "model": "paired_float_lattice",
+      "coefficients": [
+        1.0000677108764648,
+        -1.9963525533676147,
+        0.996289849281311,
+        -1.9963525533676147,
+        0.9963574409484863
+      ],
+      "declared_lattice_points": 81,
+      "stable_lattice_points": 81,
+      "rejected_unstable": 0,
+      "selection": "lexicographic raw maximum then RMS on first8192 pulse samples only",
+      "training_first8192": {
+        "maximum_absolute_sample_error": 2.0636415428524897e-07,
+        "rms_error": 4.9866068167426994e-08,
+        "relative_rms_error_db": -82.75130966184503,
+        "bitwise_equal": false
+      },
+      "pulse_tail_excluded_from_fit": {
+        "maximum_absolute_sample_error": 8.483110353142712e-11,
+        "rms_error": 9.674812399512351e-12,
+        "relative_rms_error_db": -54.2270035944986,
+        "bitwise_equal": false
+      },
+      "entire_clean_pulse": {
+        "maximum_absolute_sample_error": 2.0636415428524897e-07,
+        "rms_error": 2.493303549151437e-08,
+        "relative_rms_error_db": -82.75130917210012,
+        "bitwise_equal": false
+      },
+      "stability": {
+        "jury_margins": [
+          4.887580871582031e-06,
+          3.992709994316101,
+          0.003642559051513672
+        ],
+        "maximum_pole_radius": 0.9981770589171475,
+        "strictly_stable": true
+      }
+    },
+    {
+      "history": "static",
+      "model": "generic_double",
+      "parameters": [
+        3.6422324813462597,
+        5.057205117253774,
+        0.06668833726680132,
+        -2.015066309345525,
+        2.13713496792663
+      ],
+      "coefficients": [
+        1.0000666883372669,
+        -1.9963505731785685,
+        0.9962890641150777,
+        -1.9963527103135363,
+        0.9963577675186538
+      ],
+      "optimizer_evaluations": 7,
+      "optimizer_status": 1,
+      "optimizer_message": "`gtol` termination condition is satisfied.",
+      "training_first8192": {
+        "maximum_absolute_sample_error": 2.101442758289544e-07,
+        "rms_error": 4.9363445954277016e-08,
+        "relative_rms_error_db": -82.83930280479275,
+        "bitwise_equal": false
+      },
+      "pulse_tail_excluded_from_fit": {
+        "maximum_absolute_sample_error": 1.9082399601663732e-10,
+        "rms_error": 2.8580822969853632e-11,
+        "relative_rms_error_db": -44.81836004692518,
+        "bitwise_equal": false
+      },
+      "entire_clean_pulse": {
+        "maximum_absolute_sample_error": 2.101442758289544e-07,
+        "rms_error": 2.4681735388091905e-08,
+        "relative_rms_error_db": -82.83929843787146,
+        "bitwise_equal": false
+      },
+      "stability": {
+        "jury_margins": [
+          5.057205117453556e-06,
+          3.99271047783219,
+          0.003642232481346208
+        ],
+        "maximum_pole_radius": 0.9981772225004205,
+        "strictly_stable": true
+      },
+      "nearest_float_coefficients": [
+        1.0000666379928589,
+        -1.9963505268096924,
+        0.996289074420929,
+        -1.9963526725769043,
+        0.9963577389717102
+      ],
+      "distance_from_nearest_float_in_ulp": [
+        0.4223195035010576,
+        -0.3889703247696161,
+        -0.17290349304676056,
+        -0.3165578134357929,
+        0.47893823869526386
+      ]
+    },
+    {
+      "history": "down",
+      "model": "paired_double",
+      "parameters": [
+        3.647721980049592,
+        6.593418400023368,
+        0.06742154166710393,
+        -0.11305493458321825
+      ],
+      "coefficients": [
+        1.0000674215416672,
+        -1.9963456846015504,
+        0.9962847434233487,
+        -1.9963456846015504,
+        0.9963522780199504
+      ],
+      "optimizer_evaluations": 4,
+      "optimizer_status": 1,
+      "optimizer_message": "`gtol` termination condition is satisfied.",
+      "training_first8192": {
+        "maximum_absolute_sample_error": 2.597630603710596e-07,
+        "rms_error": 5.312263041045805e-08,
+        "relative_rms_error_db": -82.20199752498596,
+        "bitwise_equal": false
+      },
+      "pulse_tail_excluded_from_fit": {
+        "maximum_absolute_sample_error": 4.101481239685154e-11,
+        "rms_error": 7.54846472652014e-12,
+        "relative_rms_error_db": -55.6965696663194,
+        "bitwise_equal": false
+      },
+      "entire_clean_pulse": {
+        "maximum_absolute_sample_error": 2.597630603710596e-07,
+        "rms_error": 2.656131600967882e-08,
+        "relative_rms_error_db": -82.2019972625088,
+        "bitwise_equal": false
+      },
+      "stability": {
+        "jury_margins": [
+          6.593418400036022e-06,
+          3.992697962621501,
+          0.0036477219800495897
+        ],
+        "maximum_pole_radius": 0.9981744727350779,
+        "strictly_stable": true
+      },
+      "nearest_float_coefficients": [
+        1.0000674724578857,
+        -1.9963456392288208,
+        0.9962847232818604,
+        -1.9963456392288208,
+        0.9963522553443909
+      ],
+      "distance_from_nearest_float_in_ulp": [
+        -0.4271161984652281,
+        -0.3806140422821045,
+        0.3379181008785963,
+        -0.3806140422821045,
+        0.3804327603429556
+      ]
+    },
+    {
+      "history": "down",
+      "model": "paired_float_lattice",
+      "coefficients": [
+        1.0000674724578857,
+        -1.9963455200195312,
+        0.9962847232818604,
+        -1.9963455200195312,
+        0.9963523149490356
+      ],
+      "declared_lattice_points": 81,
+      "stable_lattice_points": 81,
+      "rejected_unstable": 0,
+      "selection": "lexicographic raw maximum then RMS on first8192 pulse samples only",
+      "training_first8192": {
+        "maximum_absolute_sample_error": 2.3522973627857153e-07,
+        "rms_error": 5.695203959079108e-08,
+        "relative_rms_error_db": -81.59740331509167,
+        "bitwise_equal": false
+      },
+      "pulse_tail_excluded_from_fit": {
+        "maximum_absolute_sample_error": 2.113507603115834e-10,
+        "rms_error": 1.8316101601758957e-11,
+        "relative_rms_error_db": -47.99708138653307,
+        "bitwise_equal": false
+      },
+      "entire_clean_pulse": {
+        "maximum_absolute_sample_error": 2.3522973627857153e-07,
+        "rms_error": 2.847602421331746e-08,
+        "relative_rms_error_db": -81.5974019681046,
+        "bitwise_equal": false
+      },
+      "stability": {
+        "jury_margins": [
+          6.794929504394531e-06,
+          3.992697834968567,
+          0.0036476850509643555
+        ],
+        "maximum_pole_radius": 0.9981744912333896,
+        "strictly_stable": true
+      }
+    },
+    {
+      "history": "down",
+      "model": "generic_double",
+      "parameters": [
+        3.647574773652484,
+        6.5937797869608445,
+        0.0681557792192736,
+        1.3580893226611794,
+        -1.4711214334342786
+      ],
+      "coefficients": [
+        1.0000681557792193,
+        -1.9963473025679939,
+        0.9962856275364509,
+        -1.9963458314465605,
+        0.9963524252263475
+      ],
+      "optimizer_evaluations": 5,
+      "optimizer_status": 1,
+      "optimizer_message": "`gtol` termination condition is satisfied.",
+      "training_first8192": {
+        "maximum_absolute_sample_error": 2.597924472761597e-07,
+        "rms_error": 5.3119326141754106e-08,
+        "relative_rms_error_db": -82.2025378108436,
+        "bitwise_equal": false
+      },
+      "pulse_tail_excluded_from_fit": {
+        "maximum_absolute_sample_error": 4.0732296406491706e-11,
+        "rms_error": 7.53123773268071e-12,
+        "relative_rms_error_db": -55.716415128493885,
+        "bitwise_equal": false
+      },
+      "entire_clean_pulse": {
+        "maximum_absolute_sample_error": 2.597924472761597e-07,
+        "rms_error": 2.6559663871709045e-08,
+        "relative_rms_error_db": -82.2025375495332,
+        "bitwise_equal": false
+      },
+      "stability": {
+        "jury_margins": [
+          6.593779786956411e-06,
+          3.9926982566729077,
+          0.0036475747736525177
+        ],
+        "maximum_pole_radius": 0.9981745464728841,
+        "strictly_stable": true
+      },
+      "nearest_float_coefficients": [
+        1.000068187713623,
+        -1.9963473081588745,
+        0.996285617351532,
+        -1.9963458776474,
+        0.9963524341583252
+      ],
+      "distance_from_nearest_float_in_ulp": [
+        -0.26788519509136677,
+        0.0468997061252594,
+        0.17087458446621895,
+        0.3875607308000326,
+        -0.14985371939837933
+      ]
+    }
+  ],
+  "source_sha256": "c436bab858ea6685b655efbd7b6b9b586f85597ddde7af6f53d22c63a4d195d5",
+  "input_manifest": {
+    "seed": 2026121517,
+    "sample_rate": 96000,
+    "frames": 248832,
+    "event_frame": 38400,
+    "gap_begin_frame": 96000,
+    "pulse_frame": 144000,
+    "pulse_amplitudes": [
+      0.0625,
+      -0.046875
+    ],
+    "clean_tail_frames": 32768,
+    "clean_tail_seconds": 0.3413333333333333,
+    "noise_begin_frame": 176768,
+    "paired_no_pulse_zero_interval_seconds": 0.8413333333333334,
+    "noise_frames": 72064,
+    "files": {
+      "gap-pulse.wav": "a3780605f930bdc2661fa501233979dd4d60533700ae2b1ad35f81791078d20d",
+      "continuous-pulse.wav": "629fca111f8f2e456d1812e9a3e341e05c81811d4f87a6a629b03de7e2886501",
+      "continuous-no-pulse.wav": "62401616f84cd62d176260578b46643cfd91fb193737847213ab6f1ee5ca15ec",
+      "gap-no-pulse.wav": "4f9c94ad080c02b0e957b0f418fb3a0d7f8d67aaca1901a0eea58a8d9bf3a721"
+    },
+    "scope": "Fresh procedural input. No coefficient structure selected; later noise excluded from initial impulse identification."
+  },
+  "reference_sha256": {
+    "measurements/refinement-v5-2026-12-15/color/reference-96000/static/gap-pulse.wav": "8492f4426601e3f4b67653c6b7afb7dfdb4cbdf6dba7017ee9c7e8a137d6106d",
+    "measurements/refinement-v5-2026-12-15/color/reference-96000/static/continuous-pulse.wav": "7ae4d027573136ec942ec18c15f49e7afe817706178fd2670afb6cc31cc6776d",
+    "measurements/refinement-v5-2026-12-15/color/reference-96000/static/continuous-no-pulse.wav": "e299314a0df9757a01038a1c6ed519db6d483d550b42f2e0568bb638ff8c9d01",
+    "measurements/refinement-v5-2026-12-15/color/reference-96000/static/gap-no-pulse.wav": "727961b5fbb540c4aa5f8d6462e3035f7d09909cbe27ad1a8208a3f16a05a9b0",
+    "measurements/refinement-v5-2026-12-15/color/reference-96000/repeat/gap-pulse.wav": "8492f4426601e3f4b67653c6b7afb7dfdb4cbdf6dba7017ee9c7e8a137d6106d",
+    "measurements/refinement-v5-2026-12-15/color/reference-96000/repeat/continuous-pulse.wav": "7ae4d027573136ec942ec18c15f49e7afe817706178fd2670afb6cc31cc6776d",
+    "measurements/refinement-v5-2026-12-15/color/reference-96000/repeat/continuous-no-pulse.wav": "e299314a0df9757a01038a1c6ed519db6d483d550b42f2e0568bb638ff8c9d01",
+    "measurements/refinement-v5-2026-12-15/color/reference-96000/repeat/gap-no-pulse.wav": "727961b5fbb540c4aa5f8d6462e3035f7d09909cbe27ad1a8208a3f16a05a9b0",
+    "measurements/refinement-v5-2026-12-15/color/reference-96000/up/gap-pulse.wav": "dac0260e7804fe2433026d65100af433a948b1ccf2b8dc8ad0787000ccb34dd3",
+    "measurements/refinement-v5-2026-12-15/color/reference-96000/up/continuous-pulse.wav": "3501e10d89cef34aa816ccd9f3c9d16d3eb50f5e80c2a56810001034c6b7d59e",
+    "measurements/refinement-v5-2026-12-15/color/reference-96000/up/continuous-no-pulse.wav": "082e57f856e64f54ec17528e8dcc3c36b340257d2768064b9acb29fdfccf7243",
+    "measurements/refinement-v5-2026-12-15/color/reference-96000/up/gap-no-pulse.wav": "eba485f53c21246a6b460ee34135ae684377a2b4286100604e71d7eaa59ff728",
+    "measurements/refinement-v5-2026-12-15/color/reference-96000/down/gap-pulse.wav": "d107b1c44bdb833e152c067cf46524c0ad43377b9ae96e7c2e67626da1982712",
+    "measurements/refinement-v5-2026-12-15/color/reference-96000/down/continuous-pulse.wav": "1870ef480cf63a7c26d77f5f648553e1c0f7db18ad402cffa2670d77a5208333",
+    "measurements/refinement-v5-2026-12-15/color/reference-96000/down/continuous-no-pulse.wav": "5a47c5117d35bd5f53484c129ace303d319fc93c3fba6263d52cf467127dd560",
+    "measurements/refinement-v5-2026-12-15/color/reference-96000/down/gap-no-pulse.wav": "7999b360413df9f1ae41454d66cf8dbd5e3ff88e9768349836b5d01ab9636f2c",
+    "measurements/refinement-v5-2026-12-15/color/reference-96000/baseline/gap-pulse.wav": "ae8307c468bae758c9327470f5a65c429c681152fa18c02847defefed3b04a9c",
+    "measurements/refinement-v5-2026-12-15/color/reference-96000/baseline/continuous-pulse.wav": "a03499521718a922ad47153c2383d91f7780ece90637a4132dc72ef9c4997a9c",
+    "measurements/refinement-v5-2026-12-15/color/reference-96000/baseline/continuous-no-pulse.wav": "c7f2aad704e78889dc2027f7f50209a7ba89312b97ab85d606a46f7cf4ee0f85",
+    "measurements/refinement-v5-2026-12-15/color/reference-96000/baseline/gap-no-pulse.wav": "b7c1254dbc71da484ba0b493f529dc335c08efedf60658eb6941ac92ff581b7a"
+  }
+}

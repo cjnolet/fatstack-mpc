@@ -123,12 +123,38 @@ float smoothFloat(float state, float target, float decay) {
 }
 }
 
+
+// Each stereo stage wakes on its input and sleeps only after one second
+// with both input and output below the measured public -100 dB boundary.
+// Detection and timeout updates follow chunks of at most 64 host frames.
+struct IdleGate {
+    // Exact fastapprox decibels(-100.f), measured independently at 48/96 kHz.
+    static constexpr double threshold = 0x1.4f8bp-17;
+    bool awake = false;
+    uint64_t quiet = 0;
+    static bool hot(const double* a, const double* b, int count) {
+        for (int n=0; n<count; ++n)
+            if (std::max(std::abs(a[n]),std::abs(b[n])) > threshold) return true;
+        return false;
+    }
+    bool begin(const double* a,const double* b,int count) {
+        if (hot(a,b,count)) { awake=true; quiet=0; }
+        return awake;
+    }
+    void end(const double* a,const double* b,const double* c,const double* d,int count,double rate) {
+        if (!awake) return;
+        if (hot(a,b,count) || hot(c,d,count)) quiet=0;
+        else quiet+=static_cast<uint64_t>(count);
+        if (quiet >= static_cast<uint64_t>(rate)) awake=false;
+    }
+};
+
 class FatstackCore : public mpc::Plugin {
 public:
     static mpc::PluginInfo makeInfo() {
         mpc::PluginInfo info;
         info.name = "FATSTACK"; info.vendor = "Corey Nolet";
-        info.uniqueId = MPC_FOURCC('C', 'n', 'F', 's'); info.version = 204;
+        info.uniqueId = MPC_FOURCC('C', 'n', 'F', 's'); info.version = 205;
         info.isInstrument = false; info.numInputs = 2; info.numOutputs = 2;
         return info;
     }
@@ -179,6 +205,7 @@ public:
         reset();
     }
     void reset() override {
+        idleGates = {};
         envelope = 0; thresholdState = 1.f;
         activated = false; frameCount = 0; startupPhase = 0;
         for (auto& channel : filters) for (auto& filter : channel) filter.reset();
@@ -194,82 +221,110 @@ public:
         colorFrequencyState = 40;
         outputGain = db(value(0));
     }
+
     void process(mpc::ProcessContext& context) override {
         if (context.numInputs < 1 || context.numOutputs < 1) return;
-        const double fatness = std::clamp(value(1) * .01, 0.0, 1.0);
-        const double color = std::clamp(value(2) * .01, 0.0, 1.0);
-        const double targetFrequency = colorFrequency(color), targetColorGain = 8 * color;
-        const double targetInputGain = value(3), targetOutput = db(value(0));
-        const float targetMakeupDb = 1.f + 39.f * static_cast<float>(fatness);
-        const float targetKnee = .9f + .1f * static_cast<float>(color);
-        // Smooth the linear threshold computed from the raw requested Fatness.
-        // This is not interchangeable with smoothing sidechain input drive
-        // while the control moves, even though their settled gains agree.
-        const float targetThreshold = static_cast<float>(db(-34 * fatness));
-        for (int i = 0; i < context.numFrames; ++i) {
-            makeupDbState = smoothFloat(makeupDbState, targetMakeupDb, controlDecay);
-            kneeState = smoothFloat(kneeState, targetKnee, controlDecay);
-            colorFrequencyState = smoothFloat(colorFrequencyState, static_cast<float>(targetFrequency), controlDecay);
-            colorGainState = smoothFloat(colorGainState, static_cast<float>(targetColorGain), controlDecay);
-            inputGainState = smoothFloat(inputGainState, static_cast<float>(targetInputGain), controlDecay);
-            const double inputGain = fatstackMath::decibels(inputGainState);
-            // The +1 dB offset is normalized out: linearGain already includes it.
-            const double fatnessGain = double(fatstackMath::decibels(makeupDbState))
-                / double(fatstackMath::decibels(1.f));
-            thresholdState = smoothFloat(thresholdState, targetThreshold, controlDecay);
-            outputGain += smooth * (targetOutput - outputGain);
-            if ((frameCount & 31u) == 0) {
-                colorStart = colorEnd;
-                colorEnd = colorFilter(sampleRate, colorFrequencyState, colorGainState);
+        const double fatness=std::clamp(value(1)*.01,0.0,1.0);
+        const double color=std::clamp(value(2)*.01,0.0,1.0);
+        const double targetFrequency=colorFrequency(color), targetColorGain=8*color;
+        const double targetInputGain=value(3), targetOutput=db(value(0));
+        const float targetMakeupDb=1.f+39.f*static_cast<float>(fatness);
+        const float targetKnee=.9f+.1f*static_cast<float>(color);
+        const float targetThreshold=static_cast<float>(db(-34*fatness));
+        struct Controls {
+            double inGain, fatGain, rawMakeup, outGain;
+            float threshold,knee;
+            Coefficients hp[2],eq;
+        };
+        for (int offset=0;offset<context.numFrames;offset+=64) {
+            const int count=std::min(64,context.numFrames-offset);
+            double a[2][64]={},b[2][64]={}; Controls p[64];
+            for(int ch=0;ch<2;++ch)for(int n=0;n<count;++n) {
+                const double x=context.inputs[ch<context.numInputs?ch:0][offset+n];
+                a[ch][n]=std::isfinite(x)?x:0;
             }
-            // The measured processor checks chunks up to 64 samples long.
-            // Start coefficient interpolation at that chunk's beginning.
-            if (!activated && (i & 63) == 0)
-                for (int look = i; look < std::min(i + 64, context.numFrames) && !activated; ++look)
-                    for (int channel = 0; channel < context.numInputs; ++channel)
-                        if (std::abs(context.inputs[channel][look]) >= 1e-5f) {
-                            activated = true; startupPhase = highpassStartup ? 0 : 33;
-                            colorStart = colorEnd = colorFilter(sampleRate, colorFrequencyState, colorGainState);
-                            break;
-                        }
-            const auto currentColor = interpolate(colorStart, colorEnd, double(frameCount & 31u) / 32);
-            for (auto& channel : filters) channel[2].c = currentColor;
-            if (activated && startupPhase <= 32) {
-                const double fraction = std::min(startupPhase / 32.0, 1.0);
-                for (auto& channel : filters)
-                    for (size_t section = 0; section < highpassTarget.size(); ++section)
-                        channel[section].c = interpolate(highpassInitial, highpassTarget[section], fraction);
-                ++startupPhase;
-            }
-            double values[2] = {};
-            for (int channel = 0; channel < 2; ++channel) {
-                const int source = channel < context.numInputs ? channel : 0;
-                double value = context.inputs[source][i];
-                if (!std::isfinite(value)) value = 0;
-                if (activated) {
-                    for (auto& filter : filters[static_cast<size_t>(channel)]) value = filter.process(value);
-                    value *= linearGain * inputGain;
+            const bool newActivation=!activated && IdleGate::hot(a[0],a[1],count);
+            if(newActivation) { activated=true;startupPhase=highpassStartup?0:33; }
+            for(int n=0;n<count;++n) {
+                makeupDbState=smoothFloat(makeupDbState,targetMakeupDb,controlDecay);
+                kneeState=smoothFloat(kneeState,targetKnee,controlDecay);
+                colorFrequencyState=smoothFloat(colorFrequencyState,static_cast<float>(targetFrequency),controlDecay);
+                colorGainState=smoothFloat(colorGainState,static_cast<float>(targetColorGain),controlDecay);
+                inputGainState=smoothFloat(inputGainState,static_cast<float>(targetInputGain),controlDecay);
+                thresholdState=smoothFloat(thresholdState,targetThreshold,controlDecay);
+                outputGain+=smooth*(targetOutput-outputGain);
+                if((frameCount&31u)==0) {
+                    colorStart=colorEnd;
+                    colorEnd=colorFilter(sampleRate,colorFrequencyState,colorGainState);
                 }
-                values[channel] = value;
+                if(newActivation && n==0)
+                    colorStart=colorEnd=colorFilter(sampleRate,colorFrequencyState,colorGainState);
+                p[n].eq=interpolate(colorStart,colorEnd,double(frameCount&31u)/32);
+                for(int k=0;k<2;++k) {
+                    p[n].hp[k]=highpassTarget[k];
+                    if(highpassStartup && (!activated || startupPhase<=32))
+                        p[n].hp[k]=interpolate(highpassInitial,highpassTarget[k],
+                                             activated?std::min(startupPhase/32.,1.):0.);
+                }
+                if(activated && startupPhase<=32)++startupPhase;
+                p[n].inGain=fatstackMath::decibels(inputGainState);
+                p[n].rawMakeup=fatstackMath::decibels(makeupDbState);
+                p[n].fatGain=p[n].rawMakeup/double(fatstackMath::decibels(1.f));
+                p[n].outGain=outputGain;p[n].threshold=thresholdState;p[n].knee=kneeState;
+                ++frameCount;
             }
-            const double level = std::max(std::abs(values[0]), std::abs(values[1]));
-            envelope += (level > envelope ? attack : release) * (level - envelope);
-            const double normalizedEnvelope = envelope / (thresholdState * detectorNormalization);
-            const double reduction = activated && normalizedEnvelope > 1
-                ? fatstackMath::pow(static_cast<float>(std::min(normalizedEnvelope, double(std::numeric_limits<float>::max()))), -.9f) : 1;
-            for (int channel = 0; channel < std::min(context.numOutputs, 2); ++channel) {
-                const double value = activated ? tables.limit(values[channel] * reduction * fatnessGain,
-                                                               kneeState) : values[channel];
-                context.outputs[channel][i] = static_cast<float>(value * outputGain);
+            bool hpAwake=false;
+            for(int stage=0;stage<3;++stage) {
+                const bool awake=idleGates[stage].begin(a[0],a[1],count);
+                if(stage<2)hpAwake=hpAwake||awake;
+                for(int ch=0;ch<2;++ch)for(int n=0;n<count;++n) {
+                    filters[ch][stage].c=stage<2?p[n].hp[stage]:p[n].eq;
+                    b[ch][n]=awake?filters[ch][stage].process(a[ch][n]):a[ch][n];
+                }
+                idleGates[stage].end(a[0],a[1],b[0],b[1],count,sampleRate);
+                for(int ch=0;ch<2;++ch)std::copy(b[ch],b[ch]+count,a[ch]);
             }
-            ++frameCount;
+            const bool gainAwake=idleGates[3].begin(a[0],a[1],count);
+            for(int ch=0;ch<2;++ch)for(int n=0;n<count;++n)
+                b[ch][n]=gainAwake?a[ch][n]*p[n].inGain:a[ch][n];
+            idleGates[3].end(a[0],a[1],b[0],b[1],count,sampleRate);
+            for(int ch=0;ch<2;++ch)std::copy(b[ch],b[ch]+count,a[ch]);
+            const bool compAwake=idleGates[4].begin(a[0],a[1],count);
+            for(int n=0;n<count;++n) {
+                // Keep the active reference-F0 calibration; sleeping HP stages
+                // expose the separately measured makeup/limiter normalization.
+                const double linear=hpAwake?linearGain:double(fatstackMath::decibels(1.f))*limiterUnityGain;
+                const double level=std::max(std::abs(a[0][n]),std::abs(a[1][n]))*linear;
+                envelope+=(level>envelope?attack:release)*(level-envelope);
+                const double ratio=envelope/(p[n].threshold*detectorNormalization);
+                const double reduction=activated && ratio>1
+                    ?fatstackMath::pow(static_cast<float>(std::min(ratio,double(std::numeric_limits<float>::max()))),-.9f):1;
+                for(int ch=0;ch<2;++ch)
+                    b[ch][n]=compAwake?a[ch][n]*linear*reduction*p[n].fatGain/limiterUnityGain:a[ch][n];
+            }
+            idleGates[4].end(a[0],a[1],b[0],b[1],count,sampleRate);
+            for(int ch=0;ch<2;++ch)std::copy(b[ch],b[ch]+count,a[ch]);
+            const bool limitAwake=idleGates[5].begin(a[0],a[1],count);
+            for(int ch=0;ch<2;++ch)for(int n=0;n<count;++n)
+                b[ch][n]=limitAwake?tables.limit(a[ch][n]*limiterUnityGain,p[n].knee):a[ch][n];
+            idleGates[5].end(a[0],a[1],b[0],b[1],count,sampleRate);
+            for(int ch=0;ch<std::min(context.numOutputs,2);++ch)for(int n=0;n<count;++n)
+                context.outputs[ch][offset+n]=static_cast<float>(b[ch][n]*p[n].outGain);
         }
     }
+
 private:
     double value(int index) const {
-        const double result = get(index);
-        return std::isfinite(result) ? result : double(param(index).def);
+        const float normalized = getNormalised(index);
+        const double result = param(index).toPlain(normalized);
+        if (!std::isfinite(result)) return double(param(index).def);
+        // Decode the exact nominal 0 dB anchor without a float FMA residue.
+        // Adjacent automation values keep their ordinary continuous mapping.
+        if (index == 0 && normalized == param(0).toNormalised(0.f)) return 0;
+        return result;
     }
+    // HP1, HP2, Color, Input Gain, compressor/makeup, limiter.
+    std::array<IdleGate,6> idleGates{};
     const Tables& tables;
     std::array<std::array<Biquad, 3>, 2> filters{};
     std::array<Coefficients, 2> highpassTarget{};

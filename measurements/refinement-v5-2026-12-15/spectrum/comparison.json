@@ -1,0 +1,3678 @@
+{
+  "scope": "Frozen actual VST3 warm regression, existing probes/reference/v024; no fitting, alignment, trimming or gain correction.",
+  "absolute_sample_tolerance": 1e-06,
+  "aggregate": {
+    "cases": 81,
+    "v024": {
+      "mean_case_rms": 8.822462691649603e-05,
+      "maximum_sample_error": 0.00904768705368042,
+      "passes_1e_minus6": 15
+    },
+    "v025": {
+      "mean_case_rms": 8.822470199983387e-05,
+      "maximum_sample_error": 0.009047746658325195,
+      "passes_1e_minus6": 15
+    },
+    "max_abs_error": {
+      "improved": 21,
+      "regressed": 14,
+      "equal": 46
+    },
+    "rms_error": {
+      "improved": 41,
+      "regressed": 40,
+      "equal": 0
+    },
+    "max_output_change": 5.960464477539063e-08,
+    "max_output_ulp_distance": 5
+  },
+  "per_rate": {
+    "44100": {
+      "cases": 27,
+      "v024": {
+        "mean_case_rms": 4.1839244554083985e-05,
+        "maximum_sample_error": 0.0016622543334960938,
+        "passes_1e_minus6": 6
+      },
+      "v025": {
+        "mean_case_rms": 4.183952931733e-05,
+        "maximum_sample_error": 0.0016621947288513184,
+        "passes_1e_minus6": 6
+      },
+      "max_abs_error": {
+        "improved": 10,
+        "regressed": 0,
+        "equal": 17
+      },
+      "rms_error": {
+        "improved": 17,
+        "regressed": 10,
+        "equal": 0
+      },
+      "max_output_change": 5.960464477539063e-08,
+      "max_output_ulp_distance": 5
+    },
+    "48000": {
+      "cases": 27,
+      "v024": {
+        "mean_case_rms": 5.5296695850662356e-05,
+        "maximum_sample_error": 0.0017237663269042969,
+        "passes_1e_minus6": 6
+      },
+      "v025": {
+        "mean_case_rms": 5.529615537650971e-05,
+        "maximum_sample_error": 0.0017237067222595215,
+        "passes_1e_minus6": 6
+      },
+      "max_abs_error": {
+        "improved": 9,
+        "regressed": 3,
+        "equal": 15
+      },
+      "rms_error": {
+        "improved": 18,
+        "regressed": 9,
+        "equal": 0
+      },
+      "max_output_change": 5.960464477539063e-08,
+      "max_output_ulp_distance": 1
+    },
+    "96000": {
+      "cases": 27,
+      "v024": {
+        "mean_case_rms": 0.00016753794034474176,
+        "maximum_sample_error": 0.00904768705368042,
+        "passes_1e_minus6": 3
+      },
+      "v025": {
+        "mean_case_rms": 0.00016753842130566194,
+        "maximum_sample_error": 0.009047746658325195,
+        "passes_1e_minus6": 3
+      },
+      "max_abs_error": {
+        "improved": 2,
+        "regressed": 11,
+        "equal": 14
+      },
+      "rms_error": {
+        "improved": 6,
+        "regressed": 21,
+        "equal": 0
+      },
+      "max_output_change": 5.960464477539063e-08,
+      "max_output_ulp_distance": 1
+    }
+  },
+  "regions": [
+    {
+      "sample_rate": 44100,
+      "band": "audible",
+      "v024": {
+        "cases": 27,
+        "eligible_cases": 27,
+        "excluded_low_reference_cases": 0,
+        "candidate_energy_in_low_reference_cases": 0,
+        "mean_absolute_band_level_error_db": 0.0001438643991833548,
+        "median_absolute_band_level_error_db": 0.00012869721058850203,
+        "median_relative_wave_mse_db": -76.08441302088019
+      },
+      "v025": {
+        "cases": 27,
+        "eligible_cases": 27,
+        "excluded_low_reference_cases": 0,
+        "candidate_energy_in_low_reference_cases": 0,
+        "mean_absolute_band_level_error_db": 0.00014379172169649485,
+        "median_absolute_band_level_error_db": 0.00012905350701064577,
+        "median_relative_wave_mse_db": -76.08430551342518
+      },
+      "residual_power_changes": {
+        "improved": 17,
+        "regressed": 10,
+        "equal": 0
+      }
+    },
+    {
+      "sample_rate": 44100,
+      "band": "ultrasonic",
+      "v024": {
+        "cases": 27,
+        "eligible_cases": 27,
+        "excluded_low_reference_cases": 0,
+        "candidate_energy_in_low_reference_cases": 0,
+        "mean_absolute_band_level_error_db": 0.00021619941833540257,
+        "median_absolute_band_level_error_db": 0.00026301991736943364,
+        "median_relative_wave_mse_db": -90.2931884067793
+      },
+      "v025": {
+        "cases": 27,
+        "eligible_cases": 27,
+        "excluded_low_reference_cases": 0,
+        "candidate_energy_in_low_reference_cases": 0,
+        "mean_absolute_band_level_error_db": 0.00021585000404340034,
+        "median_absolute_band_level_error_db": 0.0002626604382953701,
+        "median_relative_wave_mse_db": -90.30482772438963
+      },
+      "residual_power_changes": {
+        "improved": 25,
+        "regressed": 2,
+        "equal": 0
+      }
+    },
+    {
+      "sample_rate": 44100,
+      "band": "near-nyquist",
+      "v024": {
+        "cases": 27,
+        "eligible_cases": 27,
+        "excluded_low_reference_cases": 0,
+        "candidate_energy_in_low_reference_cases": 0,
+        "mean_absolute_band_level_error_db": 0.00021581328142056472,
+        "median_absolute_band_level_error_db": 0.00026301843912790446,
+        "median_relative_wave_mse_db": -90.30136556883802
+      },
+      "v025": {
+        "cases": 27,
+        "eligible_cases": 27,
+        "excluded_low_reference_cases": 0,
+        "candidate_energy_in_low_reference_cases": 0,
+        "mean_absolute_band_level_error_db": 0.00021546308659947254,
+        "median_absolute_band_level_error_db": 0.0002626600295627668,
+        "median_relative_wave_mse_db": -90.31315155595247
+      },
+      "residual_power_changes": {
+        "improved": 25,
+        "regressed": 2,
+        "equal": 0
+      }
+    },
+    {
+      "sample_rate": 48000,
+      "band": "audible",
+      "v024": {
+        "cases": 27,
+        "eligible_cases": 27,
+        "excluded_low_reference_cases": 0,
+        "candidate_energy_in_low_reference_cases": 0,
+        "mean_absolute_band_level_error_db": 8.114880111819856e-05,
+        "median_absolute_band_level_error_db": 6.114501221787805e-05,
+        "median_relative_wave_mse_db": -73.87222609625158
+      },
+      "v025": {
+        "cases": 27,
+        "eligible_cases": 27,
+        "excluded_low_reference_cases": 0,
+        "candidate_energy_in_low_reference_cases": 0,
+        "mean_absolute_band_level_error_db": 8.10097618675754e-05,
+        "median_absolute_band_level_error_db": 6.078688582533687e-05,
+        "median_relative_wave_mse_db": -73.87233386979823
+      },
+      "residual_power_changes": {
+        "improved": 18,
+        "regressed": 9,
+        "equal": 0
+      }
+    },
+    {
+      "sample_rate": 48000,
+      "band": "ultrasonic",
+      "v024": {
+        "cases": 27,
+        "eligible_cases": 27,
+        "excluded_low_reference_cases": 0,
+        "candidate_energy_in_low_reference_cases": 0,
+        "mean_absolute_band_level_error_db": 4.838863303594057e-05,
+        "median_absolute_band_level_error_db": 5.822548205003386e-05,
+        "median_relative_wave_mse_db": -103.416376311633
+      },
+      "v025": {
+        "cases": 27,
+        "eligible_cases": 27,
+        "excluded_low_reference_cases": 0,
+        "candidate_energy_in_low_reference_cases": 0,
+        "mean_absolute_band_level_error_db": 4.866889699810199e-05,
+        "median_absolute_band_level_error_db": 5.8581853721761945e-05,
+        "median_relative_wave_mse_db": -103.36372692592343
+      },
+      "residual_power_changes": {
+        "improved": 4,
+        "regressed": 23,
+        "equal": 0
+      }
+    },
+    {
+      "sample_rate": 48000,
+      "band": "near-nyquist",
+      "v024": {
+        "cases": 27,
+        "eligible_cases": 27,
+        "excluded_low_reference_cases": 0,
+        "candidate_energy_in_low_reference_cases": 0,
+        "mean_absolute_band_level_error_db": 4.992120089108164e-05,
+        "median_absolute_band_level_error_db": 5.820407309897746e-05,
+        "median_relative_wave_mse_db": -103.35753105558533
+      },
+      "v025": {
+        "cases": 27,
+        "eligible_cases": 27,
+        "excluded_low_reference_cases": 0,
+        "candidate_energy_in_low_reference_cases": 0,
+        "mean_absolute_band_level_error_db": 5.01427752686928e-05,
+        "median_absolute_band_level_error_db": 5.8556283804023224e-05,
+        "median_relative_wave_mse_db": -103.30670433202926
+      },
+      "residual_power_changes": {
+        "improved": 5,
+        "regressed": 22,
+        "equal": 0
+      }
+    },
+    {
+      "sample_rate": 96000,
+      "band": "audible",
+      "v024": {
+        "cases": 27,
+        "eligible_cases": 27,
+        "excluded_low_reference_cases": 0,
+        "candidate_energy_in_low_reference_cases": 0,
+        "mean_absolute_band_level_error_db": 0.00035483209518368436,
+        "median_absolute_band_level_error_db": 0.00037374060613615256,
+        "median_relative_wave_mse_db": -64.25440468204032
+      },
+      "v025": {
+        "cases": 27,
+        "eligible_cases": 27,
+        "excluded_low_reference_cases": 0,
+        "candidate_energy_in_low_reference_cases": 0,
+        "mean_absolute_band_level_error_db": 0.000355050855197426,
+        "median_absolute_band_level_error_db": 0.00037409815973177274,
+        "median_relative_wave_mse_db": -64.25432359316545
+      },
+      "residual_power_changes": {
+        "improved": 6,
+        "regressed": 21,
+        "equal": 0
+      }
+    },
+    {
+      "sample_rate": 96000,
+      "band": "ultrasonic",
+      "v024": {
+        "cases": 27,
+        "eligible_cases": 27,
+        "excluded_low_reference_cases": 0,
+        "candidate_energy_in_low_reference_cases": 0,
+        "mean_absolute_band_level_error_db": 1.4242886025678453e-05,
+        "median_absolute_band_level_error_db": 7.059748909910013e-06,
+        "median_relative_wave_mse_db": -113.37523967882265
+      },
+      "v025": {
+        "cases": 27,
+        "eligible_cases": 27,
+        "excluded_low_reference_cases": 0,
+        "candidate_energy_in_low_reference_cases": 0,
+        "mean_absolute_band_level_error_db": 1.4460367925953168e-05,
+        "median_absolute_band_level_error_db": 7.416884940880664e-06,
+        "median_relative_wave_mse_db": -113.31559215330836
+      },
+      "residual_power_changes": {
+        "improved": 5,
+        "regressed": 22,
+        "equal": 0
+      }
+    },
+    {
+      "sample_rate": 96000,
+      "band": "near-nyquist",
+      "v024": {
+        "cases": 27,
+        "eligible_cases": 27,
+        "excluded_low_reference_cases": 0,
+        "candidate_energy_in_low_reference_cases": 0,
+        "mean_absolute_band_level_error_db": 1.3299082111315227e-05,
+        "median_absolute_band_level_error_db": 7.077574082359206e-06,
+        "median_relative_wave_mse_db": -114.74746216767782
+      },
+      "v025": {
+        "cases": 27,
+        "eligible_cases": 27,
+        "excluded_low_reference_cases": 0,
+        "candidate_energy_in_low_reference_cases": 0,
+        "mean_absolute_band_level_error_db": 1.3482854384302865e-05,
+        "median_absolute_band_level_error_db": 7.44394181140251e-06,
+        "median_relative_wave_mse_db": -114.65823450383473
+      },
+      "residual_power_changes": {
+        "improved": 5,
+        "regressed": 22,
+        "equal": 0
+      }
+    }
+  ],
+  "raw_cases": [
+    {
+      "sample_rate": 44100,
+      "setting": "F0_C0_G0",
+      "probe": "moderate_logchirp.wav",
+      "v024": {
+        "max_abs_error": 0.00016541779041290283,
+        "rms_error": 3.117370986718245e-05,
+        "samples_above_1e_minus6": 342775,
+        "passes_1e_minus6": false
+      },
+      "v025": {
+        "max_abs_error": 0.00016540288925170898,
+        "rms_error": 3.117391231463693e-05,
+        "samples_above_1e_minus6": 342774,
+        "passes_1e_minus6": false
+      },
+      "output_change": {
+        "max_abs_error": 1.4901161193847656e-08,
+        "rms_error": 8.543423654799687e-09,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 183173,
+      "rms_error_regressed": true,
+      "max_abs_error_regressed": false
+    },
+    {
+      "sample_rate": 44100,
+      "setting": "F0_C0_G0",
+      "probe": "quiet_fullband_noise.wav",
+      "v024": {
+        "max_abs_error": 2.1338928490877151e-07,
+        "rms_error": 5.664917912033545e-08,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "v025": {
+        "max_abs_error": 2.1338928490877151e-07,
+        "rms_error": 5.6648023706627425e-08,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_change": {
+        "max_abs_error": 1.1641532182693481e-10,
+        "rms_error": 1.368352630640942e-11,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 175763,
+      "rms_error_regressed": false,
+      "max_abs_error_regressed": false
+    },
+    {
+      "sample_rate": 44100,
+      "setting": "F0_C0_G0",
+      "probe": "quiet_logchirp.wav",
+      "v024": {
+        "max_abs_error": 6.593763828277588e-07,
+        "rms_error": 1.5430684201714486e-07,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "v025": {
+        "max_abs_error": 6.592599675059319e-07,
+        "rms_error": 1.543078998930137e-07,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_change": {
+        "max_abs_error": 1.1641532182693481e-10,
+        "rms_error": 4.6872531084915715e-11,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 171436,
+      "rms_error_regressed": true,
+      "max_abs_error_regressed": false
+    },
+    {
+      "sample_rate": 44100,
+      "setting": "F0_C50_G0",
+      "probe": "moderate_logchirp.wav",
+      "v024": {
+        "max_abs_error": 0.0001659989356994629,
+        "rms_error": 3.1790800969158605e-05,
+        "samples_above_1e_minus6": 343135,
+        "passes_1e_minus6": false
+      },
+      "v025": {
+        "max_abs_error": 0.0001659989356994629,
+        "rms_error": 3.1790525444234576e-05,
+        "samples_above_1e_minus6": 343125,
+        "passes_1e_minus6": false
+      },
+      "output_change": {
+        "max_abs_error": 2.9802322387695312e-08,
+        "rms_error": 1.0123715652697528e-08,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 180108,
+      "rms_error_regressed": false,
+      "max_abs_error_regressed": false
+    },
+    {
+      "sample_rate": 44100,
+      "setting": "F0_C50_G0",
+      "probe": "quiet_fullband_noise.wav",
+      "v024": {
+        "max_abs_error": 2.1461164578795433e-07,
+        "rms_error": 5.692497821762703e-08,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "v025": {
+        "max_abs_error": 2.1461164578795433e-07,
+        "rms_error": 5.6923654075455114e-08,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_change": {
+        "max_abs_error": 1.1641532182693481e-10,
+        "rms_error": 1.4240977196142174e-11,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 176017,
+      "rms_error_regressed": false,
+      "max_abs_error_regressed": false
+    },
+    {
+      "sample_rate": 44100,
+      "setting": "F0_C50_G0",
+      "probe": "quiet_logchirp.wav",
+      "v024": {
+        "max_abs_error": 6.631016731262207e-07,
+        "rms_error": 1.6121018649110323e-07,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "v025": {
+        "max_abs_error": 6.631016731262207e-07,
+        "rms_error": 1.612095070783683e-07,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_change": {
+        "max_abs_error": 1.1641532182693481e-10,
+        "rms_error": 5.210566953108307e-11,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 5,
+      "output_changed_samples": 171732,
+      "rms_error_regressed": false,
+      "max_abs_error_regressed": false
+    },
+    {
+      "sample_rate": 44100,
+      "setting": "F0_C100_G0",
+      "probe": "moderate_logchirp.wav",
+      "v024": {
+        "max_abs_error": 0.00016604363918304443,
+        "rms_error": 3.165313014525397e-05,
+        "samples_above_1e_minus6": 343011,
+        "passes_1e_minus6": false
+      },
+      "v025": {
+        "max_abs_error": 0.00016604363918304443,
+        "rms_error": 3.165227706848054e-05,
+        "samples_above_1e_minus6": 343023,
+        "passes_1e_minus6": false
+      },
+      "output_change": {
+        "max_abs_error": 5.960464477539063e-08,
+        "rms_error": 1.2061012642287252e-08,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 180420,
+      "rms_error_regressed": false,
+      "max_abs_error_regressed": false
+    },
+    {
+      "sample_rate": 44100,
+      "setting": "F0_C100_G0",
+      "probe": "quiet_fullband_noise.wav",
+      "v024": {
+        "max_abs_error": 2.2881431505084038e-07,
+        "rms_error": 5.783428040412763e-08,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "v025": {
+        "max_abs_error": 2.2881431505084038e-07,
+        "rms_error": 5.7830775541722305e-08,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_change": {
+        "max_abs_error": 1.1641532182693481e-10,
+        "rms_error": 2.2031529850324633e-11,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 175934,
+      "rms_error_regressed": false,
+      "max_abs_error_regressed": false
+    },
+    {
+      "sample_rate": 44100,
+      "setting": "F0_C100_G0",
+      "probe": "quiet_logchirp.wav",
+      "v024": {
+        "max_abs_error": 6.690388545393944e-07,
+        "rms_error": 1.5676646428766028e-07,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "v025": {
+        "max_abs_error": 6.690388545393944e-07,
+        "rms_error": 1.5676244311644318e-07,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_change": {
+        "max_abs_error": 2.3283064365386963e-10,
+        "rms_error": 6.265693789737432e-11,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 3,
+      "output_changed_samples": 172186,
+      "rms_error_regressed": false,
+      "max_abs_error_regressed": false
+    },
+    {
+      "sample_rate": 44100,
+      "setting": "F50_C0_G0",
+      "probe": "moderate_logchirp.wav",
+      "v024": {
+        "max_abs_error": 0.001100301742553711,
+        "rms_error": 0.0001620722085393436,
+        "samples_above_1e_minus6": 227046,
+        "passes_1e_minus6": false
+      },
+      "v025": {
+        "max_abs_error": 0.001100301742553711,
+        "rms_error": 0.00016207506935721864,
+        "samples_above_1e_minus6": 227044,
+        "passes_1e_minus6": false
+      },
+      "output_change": {
+        "max_abs_error": 5.960464477539063e-08,
+        "rms_error": 4.167561012503423e-08,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 210299,
+      "rms_error_regressed": true,
+      "max_abs_error_regressed": false
+    },
+    {
+      "sample_rate": 44100,
+      "setting": "F50_C0_G0",
+      "probe": "quiet_fullband_noise.wav",
+      "v024": {
+        "max_abs_error": 2.0149163901805878e-06,
+        "rms_error": 5.348283755778557e-07,
+        "samples_above_1e_minus6": 23360,
+        "passes_1e_minus6": false
+      },
+      "v025": {
+        "max_abs_error": 2.01445072889328e-06,
+        "rms_error": 5.348177318640306e-07,
+        "samples_above_1e_minus6": 23360,
+        "passes_1e_minus6": false
+      },
+      "output_change": {
+        "max_abs_error": 9.313225746154785e-10,
+        "rms_error": 1.2943345545227589e-10,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 176073,
+      "rms_error_regressed": false,
+      "max_abs_error_regressed": false
+    },
+    {
+      "sample_rate": 44100,
+      "setting": "F50_C0_G0",
+      "probe": "quiet_logchirp.wav",
+      "v024": {
+        "max_abs_error": 6.224960088729858e-06,
+        "rms_error": 1.4568219996576438e-06,
+        "samples_above_1e_minus6": 168898,
+        "passes_1e_minus6": false
+      },
+      "v025": {
+        "max_abs_error": 6.224960088729858e-06,
+        "rms_error": 1.4568325280095772e-06,
+        "samples_above_1e_minus6": 168883,
+        "passes_1e_minus6": false
+      },
+      "output_change": {
+        "max_abs_error": 9.313225746154785e-10,
+        "rms_error": 4.368349441004176e-10,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 2,
+      "output_changed_samples": 169932,
+      "rms_error_regressed": true,
+      "max_abs_error_regressed": false
+    },
+    {
+      "sample_rate": 44100,
+      "setting": "F50_C50_G0",
+      "probe": "moderate_logchirp.wav",
+      "v024": {
+        "max_abs_error": 0.001105189323425293,
+        "rms_error": 0.000158343134927122,
+        "samples_above_1e_minus6": 199053,
+        "passes_1e_minus6": false
+      },
+      "v025": {
+        "max_abs_error": 0.001105189323425293,
+        "rms_error": 0.0001583461245918192,
+        "samples_above_1e_minus6": 199061,
+        "passes_1e_minus6": false
+      },
+      "output_change": {
+        "max_abs_error": 5.960464477539063e-08,
+        "rms_error": 4.443190379970027e-08,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 233515,
+      "rms_error_regressed": true,
+      "max_abs_error_regressed": false
+    },
+    {
+      "sample_rate": 44100,
+      "setting": "F50_C50_G0",
+      "probe": "quiet_fullband_noise.wav",
+      "v024": {
+        "max_abs_error": 2.0260922610759735e-06,
+        "rms_error": 5.374320545806232e-07,
+        "samples_above_1e_minus6": 23714,
+        "passes_1e_minus6": false
+      },
+      "v025": {
+        "max_abs_error": 2.0260922610759735e-06,
+        "rms_error": 5.37419623442415e-07,
+        "samples_above_1e_minus6": 23716,
+        "passes_1e_minus6": false
+      },
+      "output_change": {
+        "max_abs_error": 9.313225746154785e-10,
+        "rms_error": 1.3476701397147828e-10,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 175596,
+      "rms_error_regressed": false,
+      "max_abs_error_regressed": false
+    },
+    {
+      "sample_rate": 44100,
+      "setting": "F50_C50_G0",
+      "probe": "quiet_logchirp.wav",
+      "v024": {
+        "max_abs_error": 6.260350346565247e-06,
+        "rms_error": 1.5219965170377664e-06,
+        "samples_above_1e_minus6": 176871,
+        "passes_1e_minus6": false
+      },
+      "v025": {
+        "max_abs_error": 6.259419023990631e-06,
+        "rms_error": 1.5219895363780075e-06,
+        "samples_above_1e_minus6": 176861,
+        "passes_1e_minus6": false
+      },
+      "output_change": {
+        "max_abs_error": 1.862645149230957e-09,
+        "rms_error": 4.868554966787539e-10,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 5,
+      "output_changed_samples": 173536,
+      "rms_error_regressed": false,
+      "max_abs_error_regressed": false
+    },
+    {
+      "sample_rate": 44100,
+      "setting": "F50_C100_G0",
+      "probe": "moderate_logchirp.wav",
+      "v024": {
+        "max_abs_error": 0.0010986328125,
+        "rms_error": 0.0001561214650786941,
+        "samples_above_1e_minus6": 175788,
+        "passes_1e_minus6": false
+      },
+      "v025": {
+        "max_abs_error": 0.0010986328125,
+        "rms_error": 0.0001561245271806344,
+        "samples_above_1e_minus6": 175788,
+        "passes_1e_minus6": false
+      },
+      "output_change": {
+        "max_abs_error": 5.960464477539063e-08,
+        "rms_error": 4.819010062988713e-08,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 267471,
+      "rms_error_regressed": true,
+      "max_abs_error_regressed": false
+    },
+    {
+      "sample_rate": 44100,
+      "setting": "F50_C100_G0",
+      "probe": "quiet_fullband_noise.wav",
+      "v024": {
+        "max_abs_error": 2.16066837310791e-06,
+        "rms_error": 5.460170278624228e-07,
+        "samples_above_1e_minus6": 24979,
+        "passes_1e_minus6": false
+      },
+      "v025": {
+        "max_abs_error": 2.16066837310791e-06,
+        "rms_error": 5.459842825419464e-07,
+        "samples_above_1e_minus6": 24975,
+        "passes_1e_minus6": false
+      },
+      "output_change": {
+        "max_abs_error": 1.862645149230957e-09,
+        "rms_error": 2.086243821136443e-10,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 175627,
+      "rms_error_regressed": false,
+      "max_abs_error_regressed": false
+    },
+    {
+      "sample_rate": 44100,
+      "setting": "F50_C100_G0",
+      "probe": "quiet_logchirp.wav",
+      "v024": {
+        "max_abs_error": 6.317161023616791e-06,
+        "rms_error": 1.4800422700586511e-06,
+        "samples_above_1e_minus6": 172282,
+        "passes_1e_minus6": false
+      },
+      "v025": {
+        "max_abs_error": 6.317161023616791e-06,
+        "rms_error": 1.4800026729275703e-06,
+        "samples_above_1e_minus6": 172281,
+        "passes_1e_minus6": false
+      },
+      "output_change": {
+        "max_abs_error": 1.862645149230957e-09,
+        "rms_error": 5.826121455550963e-10,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 4,
+      "output_changed_samples": 172709,
+      "rms_error_regressed": false,
+      "max_abs_error_regressed": false
+    },
+    {
+      "sample_rate": 44100,
+      "setting": "F100_C0_G0",
+      "probe": "moderate_logchirp.wav",
+      "v024": {
+        "max_abs_error": 0.0016618967056274414,
+        "rms_error": 0.00017072654639117154,
+        "samples_above_1e_minus6": 125800,
+        "passes_1e_minus6": false
+      },
+      "v025": {
+        "max_abs_error": 0.001661837100982666,
+        "rms_error": 0.00017072674563441145,
+        "samples_above_1e_minus6": 125794,
+        "passes_1e_minus6": false
+      },
+      "output_change": {
+        "max_abs_error": 5.960464477539063e-08,
+        "rms_error": 5.062498952491784e-08,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 276972,
+      "rms_error_regressed": true,
+      "max_abs_error_regressed": false
+    },
+    {
+      "sample_rate": 44100,
+      "setting": "F100_C0_G0",
+      "probe": "quiet_fullband_noise.wav",
+      "v024": {
+        "max_abs_error": 1.901760697364807e-05,
+        "rms_error": 5.049059224912691e-06,
+        "samples_above_1e_minus6": 295991,
+        "passes_1e_minus6": false
+      },
+      "v025": {
+        "max_abs_error": 1.901388168334961e-05,
+        "rms_error": 5.0489600913475525e-06,
+        "samples_above_1e_minus6": 295986,
+        "passes_1e_minus6": false
+      },
+      "output_change": {
+        "max_abs_error": 7.450580596923828e-09,
+        "rms_error": 1.2164725176603665e-09,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 175543,
+      "rms_error_regressed": false,
+      "max_abs_error_regressed": false
+    },
+    {
+      "sample_rate": 44100,
+      "setting": "F100_C0_G0",
+      "probe": "quiet_logchirp.wav",
+      "v024": {
+        "max_abs_error": 5.8770179748535156e-05,
+        "rms_error": 1.3753157451295515e-05,
+        "samples_above_1e_minus6": 331967,
+        "passes_1e_minus6": false
+      },
+      "v025": {
+        "max_abs_error": 5.8770179748535156e-05,
+        "rms_error": 1.375325199263478e-05,
+        "samples_above_1e_minus6": 331964,
+        "passes_1e_minus6": false
+      },
+      "output_change": {
+        "max_abs_error": 7.450580596923828e-09,
+        "rms_error": 3.952840278585415e-09,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 175507,
+      "rms_error_regressed": true,
+      "max_abs_error_regressed": false
+    },
+    {
+      "sample_rate": 44100,
+      "setting": "F100_C50_G0",
+      "probe": "moderate_logchirp.wav",
+      "v024": {
+        "max_abs_error": 0.0016622543334960938,
+        "rms_error": 0.00016408141122613117,
+        "samples_above_1e_minus6": 111714,
+        "passes_1e_minus6": false
+      },
+      "v025": {
+        "max_abs_error": 0.0016621947288513184,
+        "rms_error": 0.00016408168397833353,
+        "samples_above_1e_minus6": 111717,
+        "passes_1e_minus6": false
+      },
+      "output_change": {
+        "max_abs_error": 5.960464477539063e-08,
+        "rms_error": 5.197329895138111e-08,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 290392,
+      "rms_error_regressed": true,
+      "max_abs_error_regressed": false
+    },
+    {
+      "sample_rate": 44100,
+      "setting": "F100_C50_G0",
+      "probe": "quiet_fullband_noise.wav",
+      "v024": {
+        "max_abs_error": 1.912936568260193e-05,
+        "rms_error": 5.073639564128236e-06,
+        "samples_above_1e_minus6": 296408,
+        "passes_1e_minus6": false
+      },
+      "v025": {
+        "max_abs_error": 1.9125640392303467e-05,
+        "rms_error": 5.0735249139644875e-06,
+        "samples_above_1e_minus6": 296415,
+        "passes_1e_minus6": false
+      },
+      "output_change": {
+        "max_abs_error": 7.450580596923828e-09,
+        "rms_error": 1.2683473749609046e-09,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 175906,
+      "rms_error_regressed": false,
+      "max_abs_error_regressed": false
+    },
+    {
+      "sample_rate": 44100,
+      "setting": "F100_C50_G0",
+      "probe": "quiet_logchirp.wav",
+      "v024": {
+        "max_abs_error": 5.910545587539673e-05,
+        "rms_error": 1.436841832487661e-05,
+        "samples_above_1e_minus6": 332941,
+        "passes_1e_minus6": false
+      },
+      "v025": {
+        "max_abs_error": 5.9098005294799805e-05,
+        "rms_error": 1.4368363051503511e-05,
+        "samples_above_1e_minus6": 332936,
+        "passes_1e_minus6": false
+      },
+      "output_change": {
+        "max_abs_error": 1.4901161193847656e-08,
+        "rms_error": 4.556070237915895e-09,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 3,
+      "output_changed_samples": 177116,
+      "rms_error_regressed": false,
+      "max_abs_error_regressed": false
+    },
+    {
+      "sample_rate": 44100,
+      "setting": "F100_C100_G0",
+      "probe": "moderate_logchirp.wav",
+      "v024": {
+        "max_abs_error": 0.0015794038772583008,
+        "rms_error": 0.00015960502443020734,
+        "samples_above_1e_minus6": 99109,
+        "passes_1e_minus6": false
+      },
+      "v025": {
+        "max_abs_error": 0.0015794038772583008,
+        "rms_error": 0.00015960521701140285,
+        "samples_above_1e_minus6": 99110,
+        "passes_1e_minus6": false
+      },
+      "output_change": {
+        "max_abs_error": 5.960464477539063e-08,
+        "rms_error": 5.3364163866719194e-08,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 304780,
+      "rms_error_regressed": true,
+      "max_abs_error_regressed": false
+    },
+    {
+      "sample_rate": 44100,
+      "setting": "F100_C100_G0",
+      "probe": "quiet_fullband_noise.wav",
+      "v024": {
+        "max_abs_error": 2.0392239093780518e-05,
+        "rms_error": 5.1546860529940895e-06,
+        "samples_above_1e_minus6": 297544,
+        "passes_1e_minus6": false
+      },
+      "v025": {
+        "max_abs_error": 2.0392239093780518e-05,
+        "rms_error": 5.154371057953373e-06,
+        "samples_above_1e_minus6": 297543,
+        "passes_1e_minus6": false
+      },
+      "output_change": {
+        "max_abs_error": 1.4901161193847656e-08,
+        "rms_error": 1.976680108799112e-09,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 175709,
+      "rms_error_regressed": false,
+      "max_abs_error_regressed": false
+    },
+    {
+      "sample_rate": 44100,
+      "setting": "F100_C100_G0",
+      "probe": "quiet_logchirp.wav",
+      "v024": {
+        "max_abs_error": 5.963444709777832e-05,
+        "rms_error": 1.3972380592482586e-05,
+        "samples_above_1e_minus6": 331787,
+        "passes_1e_minus6": false
+      },
+      "v025": {
+        "max_abs_error": 5.9626996517181396e-05,
+        "rms_error": 1.3972009200759032e-05,
+        "samples_above_1e_minus6": 331771,
+        "passes_1e_minus6": false
+      },
+      "output_change": {
+        "max_abs_error": 2.9802322387695312e-08,
+        "rms_error": 5.313496094228691e-09,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 4,
+      "output_changed_samples": 177827,
+      "rms_error_regressed": false,
+      "max_abs_error_regressed": false
+    },
+    {
+      "sample_rate": 48000,
+      "setting": "F0_C0_G0",
+      "probe": "moderate_logchirp.wav",
+      "v024": {
+        "max_abs_error": 0.00018065422773361206,
+        "rms_error": 3.836338020698192e-05,
+        "samples_above_1e_minus6": 374233,
+        "passes_1e_minus6": false
+      },
+      "v025": {
+        "max_abs_error": 0.00018065422773361206,
+        "rms_error": 3.836304550477004e-05,
+        "samples_above_1e_minus6": 374239,
+        "passes_1e_minus6": false
+      },
+      "output_change": {
+        "max_abs_error": 1.4901161193847656e-08,
+        "rms_error": 8.542695521345225e-09,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 198671,
+      "rms_error_regressed": false,
+      "max_abs_error_regressed": false
+    },
+    {
+      "sample_rate": 48000,
+      "setting": "F0_C0_G0",
+      "probe": "quiet_fullband_noise.wav",
+      "v024": {
+        "max_abs_error": 2.9077637009322643e-07,
+        "rms_error": 6.254677413623156e-08,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "v025": {
+        "max_abs_error": 2.9077637009322643e-07,
+        "rms_error": 6.254701548402468e-08,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_change": {
+        "max_abs_error": 1.1641532182693481e-10,
+        "rms_error": 1.3706112195997708e-11,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 191918,
+      "rms_error_regressed": true,
+      "max_abs_error_regressed": false
+    },
+    {
+      "sample_rate": 48000,
+      "setting": "F0_C0_G0",
+      "probe": "quiet_logchirp.wav",
+      "v024": {
+        "max_abs_error": 8.302740752696991e-07,
+        "rms_error": 1.9044916415336405e-07,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "v025": {
+        "max_abs_error": 8.302158676087856e-07,
+        "rms_error": 1.9044755682351038e-07,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_change": {
+        "max_abs_error": 1.1641532182693481e-10,
+        "rms_error": 4.690205168184099e-11,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 185802,
+      "rms_error_regressed": false,
+      "max_abs_error_regressed": false
+    },
+    {
+      "sample_rate": 48000,
+      "setting": "F0_C50_G0",
+      "probe": "moderate_logchirp.wav",
+      "v024": {
+        "max_abs_error": 0.00018274039030075073,
+        "rms_error": 3.881928639339159e-05,
+        "samples_above_1e_minus6": 374661,
+        "passes_1e_minus6": false
+      },
+      "v025": {
+        "max_abs_error": 0.00018274039030075073,
+        "rms_error": 3.8818920301927154e-05,
+        "samples_above_1e_minus6": 374642,
+        "passes_1e_minus6": false
+      },
+      "output_change": {
+        "max_abs_error": 2.9802322387695312e-08,
+        "rms_error": 1.0137091616658242e-08,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 196414,
+      "rms_error_regressed": false,
+      "max_abs_error_regressed": false
+    },
+    {
+      "sample_rate": 48000,
+      "setting": "F0_C50_G0",
+      "probe": "quiet_fullband_noise.wav",
+      "v024": {
+        "max_abs_error": 2.9377406463027e-07,
+        "rms_error": 6.273549587835622e-08,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "v025": {
+        "max_abs_error": 2.9383227229118347e-07,
+        "rms_error": 6.273568855111679e-08,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_change": {
+        "max_abs_error": 1.1641532182693481e-10,
+        "rms_error": 1.4228036227817332e-11,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 191807,
+      "rms_error_regressed": true,
+      "max_abs_error_regressed": true
+    },
+    {
+      "sample_rate": 48000,
+      "setting": "F0_C50_G0",
+      "probe": "quiet_logchirp.wav",
+      "v024": {
+        "max_abs_error": 8.381321094930172e-07,
+        "rms_error": 1.9275538420572627e-07,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "v025": {
+        "max_abs_error": 8.381321094930172e-07,
+        "rms_error": 1.9275356056221182e-07,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_change": {
+        "max_abs_error": 1.1641532182693481e-10,
+        "rms_error": 5.236020363327024e-11,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 187178,
+      "rms_error_regressed": false,
+      "max_abs_error_regressed": false
+    },
+    {
+      "sample_rate": 48000,
+      "setting": "F0_C100_G0",
+      "probe": "moderate_logchirp.wav",
+      "v024": {
+        "max_abs_error": 0.00018065422773361206,
+        "rms_error": 3.836895300308038e-05,
+        "samples_above_1e_minus6": 374289,
+        "passes_1e_minus6": false
+      },
+      "v025": {
+        "max_abs_error": 0.00018064677715301514,
+        "rms_error": 3.836860367427093e-05,
+        "samples_above_1e_minus6": 374305,
+        "passes_1e_minus6": false
+      },
+      "output_change": {
+        "max_abs_error": 5.960464477539063e-08,
+        "rms_error": 1.2062558532040851e-08,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 196440,
+      "rms_error_regressed": false,
+      "max_abs_error_regressed": false
+    },
+    {
+      "sample_rate": 48000,
+      "setting": "F0_C100_G0",
+      "probe": "quiet_fullband_noise.wav",
+      "v024": {
+        "max_abs_error": 2.928136382251978e-07,
+        "rms_error": 6.257138469884365e-08,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "v025": {
+        "max_abs_error": 2.928427420556545e-07,
+        "rms_error": 6.257152756465602e-08,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_change": {
+        "max_abs_error": 1.1641532182693481e-10,
+        "rms_error": 2.1707059052426575e-11,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 191509,
+      "rms_error_regressed": true,
+      "max_abs_error_regressed": true
+    },
+    {
+      "sample_rate": 48000,
+      "setting": "F0_C100_G0",
+      "probe": "quiet_logchirp.wav",
+      "v024": {
+        "max_abs_error": 8.300412446260452e-07,
+        "rms_error": 1.9047880235211466e-07,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "v025": {
+        "max_abs_error": 8.300412446260452e-07,
+        "rms_error": 1.904770515251052e-07,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_change": {
+        "max_abs_error": 2.3283064365386963e-10,
+        "rms_error": 6.268472221160345e-11,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 187141,
+      "rms_error_regressed": false,
+      "max_abs_error_regressed": false
+    },
+    {
+      "sample_rate": 48000,
+      "setting": "F50_C0_G0",
+      "probe": "moderate_logchirp.wav",
+      "v024": {
+        "max_abs_error": 0.0016115903854370117,
+        "rms_error": 0.00022988081781631317,
+        "samples_above_1e_minus6": 248949,
+        "passes_1e_minus6": false
+      },
+      "v025": {
+        "max_abs_error": 0.0016115903854370117,
+        "rms_error": 0.0002298769587961243,
+        "samples_above_1e_minus6": 248874,
+        "passes_1e_minus6": false
+      },
+      "output_change": {
+        "max_abs_error": 5.960464477539063e-08,
+        "rms_error": 4.175469822779945e-08,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 229377,
+      "rms_error_regressed": false,
+      "max_abs_error_regressed": false
+    },
+    {
+      "sample_rate": 48000,
+      "setting": "F50_C0_G0",
+      "probe": "quiet_fullband_noise.wav",
+      "v024": {
+        "max_abs_error": 2.745073288679123e-06,
+        "rms_error": 5.905079631927731e-07,
+        "samples_above_1e_minus6": 33913,
+        "passes_1e_minus6": false
+      },
+      "v025": {
+        "max_abs_error": 2.7455389499664307e-06,
+        "rms_error": 5.905102247059915e-07,
+        "samples_above_1e_minus6": 33916,
+        "passes_1e_minus6": false
+      },
+      "output_change": {
+        "max_abs_error": 9.313225746154785e-10,
+        "rms_error": 1.2897736647606374e-10,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 191238,
+      "rms_error_regressed": true,
+      "max_abs_error_regressed": true
+    },
+    {
+      "sample_rate": 48000,
+      "setting": "F50_C0_G0",
+      "probe": "quiet_logchirp.wav",
+      "v024": {
+        "max_abs_error": 7.838942110538483e-06,
+        "rms_error": 1.7980435713505765e-06,
+        "samples_above_1e_minus6": 191338,
+        "passes_1e_minus6": false
+      },
+      "v025": {
+        "max_abs_error": 7.838476449251175e-06,
+        "rms_error": 1.7980276969234138e-06,
+        "samples_above_1e_minus6": 191342,
+        "passes_1e_minus6": false
+      },
+      "output_change": {
+        "max_abs_error": 9.313225746154785e-10,
+        "rms_error": 4.383177755016271e-10,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 184541,
+      "rms_error_regressed": false,
+      "max_abs_error_regressed": false
+    },
+    {
+      "sample_rate": 48000,
+      "setting": "F50_C50_G0",
+      "probe": "moderate_logchirp.wav",
+      "v024": {
+        "max_abs_error": 0.0017237663269042969,
+        "rms_error": 0.00022936229054228318,
+        "samples_above_1e_minus6": 217481,
+        "passes_1e_minus6": false
+      },
+      "v025": {
+        "max_abs_error": 0.0017237067222595215,
+        "rms_error": 0.00022935826054949418,
+        "samples_above_1e_minus6": 217483,
+        "passes_1e_minus6": false
+      },
+      "output_change": {
+        "max_abs_error": 5.960464477539063e-08,
+        "rms_error": 4.444418123386643e-08,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 254080,
+      "rms_error_regressed": false,
+      "max_abs_error_regressed": false
+    },
+    {
+      "sample_rate": 48000,
+      "setting": "F50_C50_G0",
+      "probe": "quiet_fullband_noise.wav",
+      "v024": {
+        "max_abs_error": 2.773478627204895e-06,
+        "rms_error": 5.922893374644679e-07,
+        "samples_above_1e_minus6": 34248,
+        "passes_1e_minus6": false
+      },
+      "v025": {
+        "max_abs_error": 2.773478627204895e-06,
+        "rms_error": 5.922913265668065e-07,
+        "samples_above_1e_minus6": 34249,
+        "passes_1e_minus6": false
+      },
+      "output_change": {
+        "max_abs_error": 9.313225746154785e-10,
+        "rms_error": 1.339722791201115e-10,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 191096,
+      "rms_error_regressed": true,
+      "max_abs_error_regressed": false
+    },
+    {
+      "sample_rate": 48000,
+      "setting": "F50_C50_G0",
+      "probe": "quiet_logchirp.wav",
+      "v024": {
+        "max_abs_error": 7.912516593933105e-06,
+        "rms_error": 1.8198146843938496e-06,
+        "samples_above_1e_minus6": 193851,
+        "passes_1e_minus6": false
+      },
+      "v025": {
+        "max_abs_error": 7.912050932645798e-06,
+        "rms_error": 1.8197975787505703e-06,
+        "samples_above_1e_minus6": 193846,
+        "passes_1e_minus6": false
+      },
+      "output_change": {
+        "max_abs_error": 1.862645149230957e-09,
+        "rms_error": 4.875219799005412e-10,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 188699,
+      "rms_error_regressed": false,
+      "max_abs_error_regressed": false
+    },
+    {
+      "sample_rate": 48000,
+      "setting": "F50_C100_G0",
+      "probe": "moderate_logchirp.wav",
+      "v024": {
+        "max_abs_error": 0.0017055273056030273,
+        "rms_error": 0.0002269038280112435,
+        "samples_above_1e_minus6": 191147,
+        "passes_1e_minus6": false
+      },
+      "v025": {
+        "max_abs_error": 0.001705467700958252,
+        "rms_error": 0.0002268997808064175,
+        "samples_above_1e_minus6": 191145,
+        "passes_1e_minus6": false
+      },
+      "output_change": {
+        "max_abs_error": 5.960464477539063e-08,
+        "rms_error": 4.82232622703157e-08,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 292071,
+      "rms_error_regressed": false,
+      "max_abs_error_regressed": false
+    },
+    {
+      "sample_rate": 48000,
+      "setting": "F50_C100_G0",
+      "probe": "quiet_fullband_noise.wav",
+      "v024": {
+        "max_abs_error": 2.764631062746048e-06,
+        "rms_error": 5.907412240491337e-07,
+        "samples_above_1e_minus6": 33932,
+        "passes_1e_minus6": false
+      },
+      "v025": {
+        "max_abs_error": 2.764631062746048e-06,
+        "rms_error": 5.907427327218754e-07,
+        "samples_above_1e_minus6": 33931,
+        "passes_1e_minus6": false
+      },
+      "output_change": {
+        "max_abs_error": 1.862645149230957e-09,
+        "rms_error": 2.053815832204115e-10,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 191985,
+      "rms_error_regressed": true,
+      "max_abs_error_regressed": false
+    },
+    {
+      "sample_rate": 48000,
+      "setting": "F50_C100_G0",
+      "probe": "quiet_logchirp.wav",
+      "v024": {
+        "max_abs_error": 7.836613804101944e-06,
+        "rms_error": 1.7983225848505244e-06,
+        "samples_above_1e_minus6": 191422,
+        "passes_1e_minus6": false
+      },
+      "v025": {
+        "max_abs_error": 7.836148142814636e-06,
+        "rms_error": 1.7983055191468442e-06,
+        "samples_above_1e_minus6": 191414,
+        "passes_1e_minus6": false
+      },
+      "output_change": {
+        "max_abs_error": 1.862645149230957e-09,
+        "rms_error": 5.812602506002111e-10,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 187959,
+      "rms_error_regressed": false,
+      "max_abs_error_regressed": false
+    },
+    {
+      "sample_rate": 48000,
+      "setting": "F100_C0_G0",
+      "probe": "moderate_logchirp.wav",
+      "v024": {
+        "max_abs_error": 0.001582711935043335,
+        "rms_error": 0.00021068612401560198,
+        "samples_above_1e_minus6": 137980,
+        "passes_1e_minus6": false
+      },
+      "v025": {
+        "max_abs_error": 0.001582711935043335,
+        "rms_error": 0.00021068571726885502,
+        "samples_above_1e_minus6": 137997,
+        "passes_1e_minus6": false
+      },
+      "output_change": {
+        "max_abs_error": 5.960464477539063e-08,
+        "rms_error": 5.064582134061443e-08,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 301434,
+      "rms_error_regressed": false,
+      "max_abs_error_regressed": false
+    },
+    {
+      "sample_rate": 48000,
+      "setting": "F100_C0_G0",
+      "probe": "quiet_fullband_noise.wav",
+      "v024": {
+        "max_abs_error": 2.5920569896697998e-05,
+        "rms_error": 5.574708767459547e-06,
+        "samples_above_1e_minus6": 328411,
+        "passes_1e_minus6": false
+      },
+      "v025": {
+        "max_abs_error": 2.5920569896697998e-05,
+        "rms_error": 5.574729138755457e-06,
+        "samples_above_1e_minus6": 328415,
+        "passes_1e_minus6": false
+      },
+      "output_change": {
+        "max_abs_error": 7.450580596923828e-09,
+        "rms_error": 1.2184421874047078e-09,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 191470,
+      "rms_error_regressed": true,
+      "max_abs_error_regressed": false
+    },
+    {
+      "sample_rate": 48000,
+      "setting": "F100_C0_G0",
+      "probe": "quiet_logchirp.wav",
+      "v024": {
+        "max_abs_error": 7.400289177894592e-05,
+        "rms_error": 1.6974471594286358e-05,
+        "samples_above_1e_minus6": 361295,
+        "passes_1e_minus6": false
+      },
+      "v025": {
+        "max_abs_error": 7.399916648864746e-05,
+        "rms_error": 1.6974327299116656e-05,
+        "samples_above_1e_minus6": 361305,
+        "passes_1e_minus6": false
+      },
+      "output_change": {
+        "max_abs_error": 7.450580596923828e-09,
+        "rms_error": 3.9557018073105735e-09,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 190646,
+      "rms_error_regressed": false,
+      "max_abs_error_regressed": false
+    },
+    {
+      "sample_rate": 48000,
+      "setting": "F100_C50_G0",
+      "probe": "moderate_logchirp.wav",
+      "v024": {
+        "max_abs_error": 0.0015919655561447144,
+        "rms_error": 0.0002047148471202198,
+        "samples_above_1e_minus6": 122196,
+        "passes_1e_minus6": false
+      },
+      "v025": {
+        "max_abs_error": 0.0015919655561447144,
+        "rms_error": 0.0002047145051082906,
+        "samples_above_1e_minus6": 122187,
+        "passes_1e_minus6": false
+      },
+      "output_change": {
+        "max_abs_error": 5.960464477539063e-08,
+        "rms_error": 5.2021042910908615e-08,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 316669,
+      "rms_error_regressed": false,
+      "max_abs_error_regressed": false
+    },
+    {
+      "sample_rate": 48000,
+      "setting": "F100_C50_G0",
+      "probe": "quiet_fullband_noise.wav",
+      "v024": {
+        "max_abs_error": 2.6185065507888794e-05,
+        "rms_error": 5.591526873344449e-06,
+        "samples_above_1e_minus6": 328324,
+        "passes_1e_minus6": false
+      },
+      "v025": {
+        "max_abs_error": 2.6185065507888794e-05,
+        "rms_error": 5.591541907819305e-06,
+        "samples_above_1e_minus6": 328333,
+        "passes_1e_minus6": false
+      },
+      "output_change": {
+        "max_abs_error": 7.450580596923828e-09,
+        "rms_error": 1.2665202344234592e-09,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 191402,
+      "rms_error_regressed": true,
+      "max_abs_error_regressed": false
+    },
+    {
+      "sample_rate": 48000,
+      "setting": "F100_C50_G0",
+      "probe": "quiet_logchirp.wav",
+      "v024": {
+        "max_abs_error": 7.470324635505676e-05,
+        "rms_error": 1.7180011069584765e-05,
+        "samples_above_1e_minus6": 362121,
+        "passes_1e_minus6": false
+      },
+      "v025": {
+        "max_abs_error": 7.46995210647583e-05,
+        "rms_error": 1.7179841061596497e-05,
+        "samples_above_1e_minus6": 362118,
+        "passes_1e_minus6": false
+      },
+      "output_change": {
+        "max_abs_error": 1.4901161193847656e-08,
+        "rms_error": 4.550899366538717e-09,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 192523,
+      "rms_error_regressed": false,
+      "max_abs_error_regressed": false
+    },
+    {
+      "sample_rate": 48000,
+      "setting": "F100_C100_G0",
+      "probe": "moderate_logchirp.wav",
+      "v024": {
+        "max_abs_error": 0.0015825331211090088,
+        "rms_error": 0.0002000852697677488,
+        "samples_above_1e_minus6": 107602,
+        "passes_1e_minus6": false
+      },
+      "v025": {
+        "max_abs_error": 0.0015825331211090088,
+        "rms_error": 0.0002000848811313208,
+        "samples_above_1e_minus6": 107602,
+        "passes_1e_minus6": false
+      },
+      "output_change": {
+        "max_abs_error": 5.960464477539063e-08,
+        "rms_error": 5.3420387397533525e-08,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 332304,
+      "rms_error_regressed": false,
+      "max_abs_error_regressed": false
+    },
+    {
+      "sample_rate": 48000,
+      "setting": "F100_C100_G0",
+      "probe": "quiet_fullband_noise.wav",
+      "v024": {
+        "max_abs_error": 2.609938383102417e-05,
+        "rms_error": 5.5769046479200696e-06,
+        "samples_above_1e_minus6": 328545,
+        "passes_1e_minus6": false
+      },
+      "v025": {
+        "max_abs_error": 2.609938383102417e-05,
+        "rms_error": 5.576917689888775e-06,
+        "samples_above_1e_minus6": 328532,
+        "passes_1e_minus6": false
+      },
+      "output_change": {
+        "max_abs_error": 1.4901161193847656e-08,
+        "rms_error": 1.939797923715478e-09,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 191410,
+      "rms_error_regressed": true,
+      "max_abs_error_regressed": false
+    },
+    {
+      "sample_rate": 48000,
+      "setting": "F100_C100_G0",
+      "probe": "quiet_logchirp.wav",
+      "v024": {
+        "max_abs_error": 7.398054003715515e-05,
+        "rms_error": 1.697711176769814e-05,
+        "samples_above_1e_minus6": 361337,
+        "passes_1e_minus6": false
+      },
+      "v025": {
+        "max_abs_error": 7.398054003715515e-05,
+        "rms_error": 1.6976957447788876e-05,
+        "samples_above_1e_minus6": 361337,
+        "passes_1e_minus6": false
+      },
+      "output_change": {
+        "max_abs_error": 2.9802322387695312e-08,
+        "rms_error": 5.31945876131268e-09,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 194011,
+      "rms_error_regressed": false,
+      "max_abs_error_regressed": false
+    },
+    {
+      "sample_rate": 96000,
+      "setting": "F0_C0_G0",
+      "probe": "moderate_logchirp.wav",
+      "v024": {
+        "max_abs_error": 0.0004481375217437744,
+        "rms_error": 0.00010989308588332076,
+        "samples_above_1e_minus6": 760780,
+        "passes_1e_minus6": false
+      },
+      "v025": {
+        "max_abs_error": 0.0004481375217437744,
+        "rms_error": 0.00010989379564628293,
+        "samples_above_1e_minus6": 760775,
+        "passes_1e_minus6": false
+      },
+      "output_change": {
+        "max_abs_error": 1.4901161193847656e-08,
+        "rms_error": 8.582039812427786e-09,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 398916,
+      "rms_error_regressed": true,
+      "max_abs_error_regressed": false
+    },
+    {
+      "sample_rate": 96000,
+      "setting": "F0_C0_G0",
+      "probe": "quiet_fullband_noise.wav",
+      "v024": {
+        "max_abs_error": 6.557966116815805e-07,
+        "rms_error": 1.6859726171325919e-07,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "v025": {
+        "max_abs_error": 6.557966116815805e-07,
+        "rms_error": 1.685972692617915e-07,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_change": {
+        "max_abs_error": 1.1641532182693481e-10,
+        "rms_error": 1.3670843345908044e-11,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 382751,
+      "rms_error_regressed": true,
+      "max_abs_error_regressed": false
+    },
+    {
+      "sample_rate": 96000,
+      "setting": "F0_C0_G0",
+      "probe": "quiet_logchirp.wav",
+      "v024": {
+        "max_abs_error": 2.271292032673955e-06,
+        "rms_error": 5.258773158323497e-07,
+        "samples_above_1e_minus6": 50545,
+        "passes_1e_minus6": false
+      },
+      "v025": {
+        "max_abs_error": 2.271292032673955e-06,
+        "rms_error": 5.258807381831619e-07,
+        "samples_above_1e_minus6": 50546,
+        "passes_1e_minus6": false
+      },
+      "output_change": {
+        "max_abs_error": 1.1641532182693481e-10,
+        "rms_error": 4.711630840182106e-11,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 371063,
+      "rms_error_regressed": true,
+      "max_abs_error_regressed": false
+    },
+    {
+      "sample_rate": 96000,
+      "setting": "F0_C50_G0",
+      "probe": "moderate_logchirp.wav",
+      "v024": {
+        "max_abs_error": 0.0004355907440185547,
+        "rms_error": 0.00011283787976050733,
+        "samples_above_1e_minus6": 761805,
+        "passes_1e_minus6": false
+      },
+      "v025": {
+        "max_abs_error": 0.0004355907440185547,
+        "rms_error": 0.00011283865075699772,
+        "samples_above_1e_minus6": 761807,
+        "passes_1e_minus6": false
+      },
+      "output_change": {
+        "max_abs_error": 2.9802322387695312e-08,
+        "rms_error": 1.0012042669385509e-08,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 393635,
+      "rms_error_regressed": true,
+      "max_abs_error_regressed": false
+    },
+    {
+      "sample_rate": 96000,
+      "setting": "F0_C50_G0",
+      "probe": "quiet_fullband_noise.wav",
+      "v024": {
+        "max_abs_error": 6.77035131957382e-07,
+        "rms_error": 1.6949564345771884e-07,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "v025": {
+        "max_abs_error": 6.770387699361891e-07,
+        "rms_error": 1.6949563917608734e-07,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_change": {
+        "max_abs_error": 1.1641532182693481e-10,
+        "rms_error": 1.3983424910392624e-11,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 382951,
+      "rms_error_regressed": false,
+      "max_abs_error_regressed": true
+    },
+    {
+      "sample_rate": 96000,
+      "setting": "F0_C50_G0",
+      "probe": "quiet_logchirp.wav",
+      "v024": {
+        "max_abs_error": 2.2497260943055153e-06,
+        "rms_error": 5.416987579744923e-07,
+        "samples_above_1e_minus6": 56108,
+        "passes_1e_minus6": false
+      },
+      "v025": {
+        "max_abs_error": 2.2497260943055153e-06,
+        "rms_error": 5.417024376287817e-07,
+        "samples_above_1e_minus6": 56110,
+        "passes_1e_minus6": false
+      },
+      "output_change": {
+        "max_abs_error": 1.1641532182693481e-10,
+        "rms_error": 5.212081047365878e-11,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 373987,
+      "rms_error_regressed": true,
+      "max_abs_error_regressed": false
+    },
+    {
+      "sample_rate": 96000,
+      "setting": "F0_C100_G0",
+      "probe": "moderate_logchirp.wav",
+      "v024": {
+        "max_abs_error": 0.00044892728328704834,
+        "rms_error": 0.00010999852187863021,
+        "samples_above_1e_minus6": 761035,
+        "passes_1e_minus6": false
+      },
+      "v025": {
+        "max_abs_error": 0.00044892728328704834,
+        "rms_error": 0.00010999919360198727,
+        "samples_above_1e_minus6": 761024,
+        "passes_1e_minus6": false
+      },
+      "output_change": {
+        "max_abs_error": 5.960464477539063e-08,
+        "rms_error": 1.194743009494705e-08,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 393073,
+      "rms_error_regressed": true,
+      "max_abs_error_regressed": false
+    },
+    {
+      "sample_rate": 96000,
+      "setting": "F0_C100_G0",
+      "probe": "quiet_fullband_noise.wav",
+      "v024": {
+        "max_abs_error": 6.607442628592253e-07,
+        "rms_error": 1.6862156111333625e-07,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "v025": {
+        "max_abs_error": 6.607151590287685e-07,
+        "rms_error": 1.6862151163648865e-07,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_change": {
+        "max_abs_error": 1.1641532182693481e-10,
+        "rms_error": 1.86982006349488e-11,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 382495,
+      "rms_error_regressed": false,
+      "max_abs_error_regressed": false
+    },
+    {
+      "sample_rate": 96000,
+      "setting": "F0_C100_G0",
+      "probe": "quiet_logchirp.wav",
+      "v024": {
+        "max_abs_error": 2.273794962093234e-06,
+        "rms_error": 5.263913429094486e-07,
+        "samples_above_1e_minus6": 50732,
+        "passes_1e_minus6": false
+      },
+      "v025": {
+        "max_abs_error": 2.273824065923691e-06,
+        "rms_error": 5.263946705606076e-07,
+        "samples_above_1e_minus6": 50734,
+        "passes_1e_minus6": false
+      },
+      "output_change": {
+        "max_abs_error": 2.3283064365386963e-10,
+        "rms_error": 6.194040546093293e-11,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 373999,
+      "rms_error_regressed": true,
+      "max_abs_error_regressed": true
+    },
+    {
+      "sample_rate": 96000,
+      "setting": "F50_C0_G0",
+      "probe": "moderate_logchirp.wav",
+      "v024": {
+        "max_abs_error": 0.003933370113372803,
+        "rms_error": 0.0005955648352289916,
+        "samples_above_1e_minus6": 529286,
+        "passes_1e_minus6": false
+      },
+      "v025": {
+        "max_abs_error": 0.003933370113372803,
+        "rms_error": 0.0005955679039325326,
+        "samples_above_1e_minus6": 529296,
+        "passes_1e_minus6": false
+      },
+      "output_change": {
+        "max_abs_error": 5.960464477539063e-08,
+        "rms_error": 4.174572131403266e-08,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 458444,
+      "rms_error_regressed": true,
+      "max_abs_error_regressed": false
+    },
+    {
+      "sample_rate": 96000,
+      "setting": "F50_C0_G0",
+      "probe": "quiet_fullband_noise.wav",
+      "v024": {
+        "max_abs_error": 6.191199645400047e-06,
+        "rms_error": 1.59173775738339e-06,
+        "samples_above_1e_minus6": 409728,
+        "passes_1e_minus6": false
+      },
+      "v025": {
+        "max_abs_error": 6.191432476043701e-06,
+        "rms_error": 1.591737879668348e-06,
+        "samples_above_1e_minus6": 409724,
+        "passes_1e_minus6": false
+      },
+      "output_change": {
+        "max_abs_error": 9.313225746154785e-10,
+        "rms_error": 1.2921813113748694e-10,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 382520,
+      "rms_error_regressed": true,
+      "max_abs_error_regressed": true
+    },
+    {
+      "sample_rate": 96000,
+      "setting": "F50_C0_G0",
+      "probe": "quiet_logchirp.wav",
+      "v024": {
+        "max_abs_error": 2.144300378859043e-05,
+        "rms_error": 4.964841747176283e-06,
+        "samples_above_1e_minus6": 623382,
+        "passes_1e_minus6": false
+      },
+      "v025": {
+        "max_abs_error": 2.144300378859043e-05,
+        "rms_error": 4.9648745208647304e-06,
+        "samples_above_1e_minus6": 623373,
+        "passes_1e_minus6": false
+      },
+      "output_change": {
+        "max_abs_error": 9.313225746154785e-10,
+        "rms_error": 4.402206448601084e-10,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 368753,
+      "rms_error_regressed": true,
+      "max_abs_error_regressed": false
+    },
+    {
+      "sample_rate": 96000,
+      "setting": "F50_C50_G0",
+      "probe": "moderate_logchirp.wav",
+      "v024": {
+        "max_abs_error": 0.003950953483581543,
+        "rms_error": 0.0005896875551428267,
+        "samples_above_1e_minus6": 448313,
+        "passes_1e_minus6": false
+      },
+      "v025": {
+        "max_abs_error": 0.003950953483581543,
+        "rms_error": 0.0005896905472148811,
+        "samples_above_1e_minus6": 448330,
+        "passes_1e_minus6": false
+      },
+      "output_change": {
+        "max_abs_error": 5.960464477539063e-08,
+        "rms_error": 4.443929511345522e-08,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 508035,
+      "rms_error_regressed": true,
+      "max_abs_error_regressed": false
+    },
+    {
+      "sample_rate": 96000,
+      "setting": "F50_C50_G0",
+      "probe": "quiet_fullband_noise.wav",
+      "v024": {
+        "max_abs_error": 6.391899660229683e-06,
+        "rms_error": 1.6002193852007661e-06,
+        "samples_above_1e_minus6": 412171,
+        "passes_1e_minus6": false
+      },
+      "v025": {
+        "max_abs_error": 6.391899660229683e-06,
+        "rms_error": 1.6002189979528364e-06,
+        "samples_above_1e_minus6": 412173,
+        "passes_1e_minus6": false
+      },
+      "output_change": {
+        "max_abs_error": 9.313225746154785e-10,
+        "rms_error": 1.319136019940807e-10,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 382887,
+      "rms_error_regressed": false,
+      "max_abs_error_regressed": false
+    },
+    {
+      "sample_rate": 96000,
+      "setting": "F50_C50_G0",
+      "probe": "quiet_logchirp.wav",
+      "v024": {
+        "max_abs_error": 2.1239742636680603e-05,
+        "rms_error": 5.114212517678326e-06,
+        "samples_above_1e_minus6": 632503,
+        "passes_1e_minus6": false
+      },
+      "v025": {
+        "max_abs_error": 2.1239975467324257e-05,
+        "rms_error": 5.114246972911256e-06,
+        "samples_above_1e_minus6": 632492,
+        "passes_1e_minus6": false
+      },
+      "output_change": {
+        "max_abs_error": 1.862645149230957e-09,
+        "rms_error": 4.857303912143521e-10,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 377216,
+      "rms_error_regressed": true,
+      "max_abs_error_regressed": true
+    },
+    {
+      "sample_rate": 96000,
+      "setting": "F50_C100_G0",
+      "probe": "moderate_logchirp.wav",
+      "v024": {
+        "max_abs_error": 0.004062294960021973,
+        "rms_error": 0.0005845097674851591,
+        "samples_above_1e_minus6": 382513,
+        "passes_1e_minus6": false
+      },
+      "v025": {
+        "max_abs_error": 0.004062354564666748,
+        "rms_error": 0.0005845129590911194,
+        "samples_above_1e_minus6": 382514,
+        "passes_1e_minus6": false
+      },
+      "output_change": {
+        "max_abs_error": 5.960464477539063e-08,
+        "rms_error": 4.824930976340475e-08,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 583450,
+      "rms_error_regressed": true,
+      "max_abs_error_regressed": true
+    },
+    {
+      "sample_rate": 96000,
+      "setting": "F50_C100_G0",
+      "probe": "quiet_fullband_noise.wav",
+      "v024": {
+        "max_abs_error": 6.238464266061783e-06,
+        "rms_error": 1.5919670303994902e-06,
+        "samples_above_1e_minus6": 409650,
+        "passes_1e_minus6": false
+      },
+      "v025": {
+        "max_abs_error": 6.237998604774475e-06,
+        "rms_error": 1.5919664798850588e-06,
+        "samples_above_1e_minus6": 409651,
+        "passes_1e_minus6": false
+      },
+      "output_change": {
+        "max_abs_error": 9.313225746154785e-10,
+        "rms_error": 1.764870160828129e-10,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 382766,
+      "rms_error_regressed": false,
+      "max_abs_error_regressed": false
+    },
+    {
+      "sample_rate": 96000,
+      "setting": "F50_C100_G0",
+      "probe": "quiet_logchirp.wav",
+      "v024": {
+        "max_abs_error": 2.1467451006174088e-05,
+        "rms_error": 4.969693088062356e-06,
+        "samples_above_1e_minus6": 623741,
+        "passes_1e_minus6": false
+      },
+      "v025": {
+        "max_abs_error": 2.146768383681774e-05,
+        "rms_error": 4.969724787893754e-06,
+        "samples_above_1e_minus6": 623743,
+        "passes_1e_minus6": false
+      },
+      "output_change": {
+        "max_abs_error": 1.862645149230957e-09,
+        "rms_error": 5.755272937992903e-10,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 375880,
+      "rms_error_regressed": true,
+      "max_abs_error_regressed": true
+    },
+    {
+      "sample_rate": 96000,
+      "setting": "F100_C0_G0",
+      "probe": "moderate_logchirp.wav",
+      "v024": {
+        "max_abs_error": 0.008946418762207031,
+        "rms_error": 0.0007428085946058265,
+        "samples_above_1e_minus6": 285957,
+        "passes_1e_minus6": false
+      },
+      "v025": {
+        "max_abs_error": 0.008946478366851807,
+        "rms_error": 0.0007428087700634348,
+        "samples_above_1e_minus6": 285936,
+        "passes_1e_minus6": false
+      },
+      "output_change": {
+        "max_abs_error": 5.960464477539063e-08,
+        "rms_error": 5.0757884298295814e-08,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 604861,
+      "rms_error_regressed": true,
+      "max_abs_error_regressed": true
+    },
+    {
+      "sample_rate": 96000,
+      "setting": "F100_C0_G0",
+      "probe": "quiet_fullband_noise.wav",
+      "v024": {
+        "max_abs_error": 5.844980478286743e-05,
+        "rms_error": 1.5026836924782625e-05,
+        "samples_above_1e_minus6": 730451,
+        "passes_1e_minus6": false
+      },
+      "v025": {
+        "max_abs_error": 5.8453530073165894e-05,
+        "rms_error": 1.5026838136408646e-05,
+        "samples_above_1e_minus6": 730455,
+        "passes_1e_minus6": false
+      },
+      "output_change": {
+        "max_abs_error": 7.450580596923828e-09,
+        "rms_error": 1.2197836650812513e-09,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 382433,
+      "rms_error_regressed": true,
+      "max_abs_error_regressed": true
+    },
+    {
+      "sample_rate": 96000,
+      "setting": "F100_C0_G0",
+      "probe": "quiet_logchirp.wav",
+      "v024": {
+        "max_abs_error": 0.0002024322748184204,
+        "rms_error": 4.687071082630213e-05,
+        "samples_above_1e_minus6": 753303,
+        "passes_1e_minus6": false
+      },
+      "v025": {
+        "max_abs_error": 0.0002024322748184204,
+        "rms_error": 4.68710093248142e-05,
+        "samples_above_1e_minus6": 753300,
+        "passes_1e_minus6": false
+      },
+      "output_change": {
+        "max_abs_error": 7.450580596923828e-09,
+        "rms_error": 3.967320904518914e-09,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 381239,
+      "rms_error_regressed": true,
+      "max_abs_error_regressed": false
+    },
+    {
+      "sample_rate": 96000,
+      "setting": "F100_C50_G0",
+      "probe": "moderate_logchirp.wav",
+      "v024": {
+        "max_abs_error": 0.00904768705368042,
+        "rms_error": 0.0007454140321120757,
+        "samples_above_1e_minus6": 248573,
+        "passes_1e_minus6": false
+      },
+      "v025": {
+        "max_abs_error": 0.009047746658325195,
+        "rms_error": 0.0007454141654743441,
+        "samples_above_1e_minus6": 248548,
+        "passes_1e_minus6": false
+      },
+      "output_change": {
+        "max_abs_error": 5.960464477539063e-08,
+        "rms_error": 5.20984256175357e-08,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 634443,
+      "rms_error_regressed": true,
+      "max_abs_error_regressed": true
+    },
+    {
+      "sample_rate": 96000,
+      "setting": "F100_C50_G0",
+      "probe": "quiet_fullband_noise.wav",
+      "v024": {
+        "max_abs_error": 6.034271791577339e-05,
+        "rms_error": 1.5106907331707886e-05,
+        "samples_above_1e_minus6": 729908,
+        "passes_1e_minus6": false
+      },
+      "v025": {
+        "max_abs_error": 6.03431835770607e-05,
+        "rms_error": 1.510690599252867e-05,
+        "samples_above_1e_minus6": 729904,
+        "passes_1e_minus6": false
+      },
+      "output_change": {
+        "max_abs_error": 7.450580596923828e-09,
+        "rms_error": 1.244668362145317e-09,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 382358,
+      "rms_error_regressed": false,
+      "max_abs_error_regressed": true
+    },
+    {
+      "sample_rate": 96000,
+      "setting": "F100_C50_G0",
+      "probe": "quiet_logchirp.wav",
+      "v024": {
+        "max_abs_error": 0.00020051747560501099,
+        "rms_error": 4.8280840203723936e-05,
+        "samples_above_1e_minus6": 754144,
+        "passes_1e_minus6": false
+      },
+      "v025": {
+        "max_abs_error": 0.00020051747560501099,
+        "rms_error": 4.828116963379281e-05,
+        "samples_above_1e_minus6": 754140,
+        "passes_1e_minus6": false
+      },
+      "output_change": {
+        "max_abs_error": 1.4901161193847656e-08,
+        "rms_error": 4.519146071564497e-09,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 385180,
+      "rms_error_regressed": true,
+      "max_abs_error_regressed": false
+    },
+    {
+      "sample_rate": 96000,
+      "setting": "F100_C100_G0",
+      "probe": "moderate_logchirp.wav",
+      "v024": {
+        "max_abs_error": 0.008961200714111328,
+        "rms_error": 0.000723645952987425,
+        "samples_above_1e_minus6": 213911,
+        "passes_1e_minus6": false
+      },
+      "v025": {
+        "max_abs_error": 0.008961200714111328,
+        "rms_error": 0.0007236461997067742,
+        "samples_above_1e_minus6": 213909,
+        "passes_1e_minus6": false
+      },
+      "output_change": {
+        "max_abs_error": 5.960464477539063e-08,
+        "rms_error": 5.344418472057413e-08,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 664667,
+      "rms_error_regressed": true,
+      "max_abs_error_regressed": false
+    },
+    {
+      "sample_rate": 96000,
+      "setting": "F100_C100_G0",
+      "probe": "quiet_fullband_noise.wav",
+      "v024": {
+        "max_abs_error": 5.88931143283844e-05,
+        "rms_error": 1.5028999538884225e-05,
+        "samples_above_1e_minus6": 730324,
+        "passes_1e_minus6": false
+      },
+      "v025": {
+        "max_abs_error": 5.88931143283844e-05,
+        "rms_error": 1.5028994593437927e-05,
+        "samples_above_1e_minus6": 730326,
+        "passes_1e_minus6": false
+      },
+      "output_change": {
+        "max_abs_error": 1.4901161193847656e-08,
+        "rms_error": 1.6718904004092824e-09,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 383337,
+      "rms_error_regressed": false,
+      "max_abs_error_regressed": false
+    },
+    {
+      "sample_rate": 96000,
+      "setting": "F100_C100_G0",
+      "probe": "quiet_logchirp.wav",
+      "v024": {
+        "max_abs_error": 0.0002026595175266266,
+        "rms_error": 4.691651598896285e-05,
+        "samples_above_1e_minus6": 753367,
+        "passes_1e_minus6": false
+      },
+      "v025": {
+        "max_abs_error": 0.00020266324281692505,
+        "rms_error": 4.6916810177912594e-05,
+        "samples_above_1e_minus6": 753365,
+        "passes_1e_minus6": false
+      },
+      "output_change": {
+        "max_abs_error": 2.9802322387695312e-08,
+        "rms_error": 5.256679384928797e-09,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 386598,
+      "rms_error_regressed": true,
+      "max_abs_error_regressed": true
+    }
+  ],
+  "raw_regressions": [
+    {
+      "sample_rate": 44100,
+      "setting": "F0_C0_G0",
+      "probe": "moderate_logchirp.wav",
+      "v024": {
+        "max_abs_error": 0.00016541779041290283,
+        "rms_error": 3.117370986718245e-05,
+        "samples_above_1e_minus6": 342775,
+        "passes_1e_minus6": false
+      },
+      "v025": {
+        "max_abs_error": 0.00016540288925170898,
+        "rms_error": 3.117391231463693e-05,
+        "samples_above_1e_minus6": 342774,
+        "passes_1e_minus6": false
+      },
+      "output_change": {
+        "max_abs_error": 1.4901161193847656e-08,
+        "rms_error": 8.543423654799687e-09,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 183173,
+      "rms_error_regressed": true,
+      "max_abs_error_regressed": false
+    },
+    {
+      "sample_rate": 44100,
+      "setting": "F0_C0_G0",
+      "probe": "quiet_logchirp.wav",
+      "v024": {
+        "max_abs_error": 6.593763828277588e-07,
+        "rms_error": 1.5430684201714486e-07,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "v025": {
+        "max_abs_error": 6.592599675059319e-07,
+        "rms_error": 1.543078998930137e-07,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_change": {
+        "max_abs_error": 1.1641532182693481e-10,
+        "rms_error": 4.6872531084915715e-11,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 171436,
+      "rms_error_regressed": true,
+      "max_abs_error_regressed": false
+    },
+    {
+      "sample_rate": 44100,
+      "setting": "F50_C0_G0",
+      "probe": "moderate_logchirp.wav",
+      "v024": {
+        "max_abs_error": 0.001100301742553711,
+        "rms_error": 0.0001620722085393436,
+        "samples_above_1e_minus6": 227046,
+        "passes_1e_minus6": false
+      },
+      "v025": {
+        "max_abs_error": 0.001100301742553711,
+        "rms_error": 0.00016207506935721864,
+        "samples_above_1e_minus6": 227044,
+        "passes_1e_minus6": false
+      },
+      "output_change": {
+        "max_abs_error": 5.960464477539063e-08,
+        "rms_error": 4.167561012503423e-08,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 210299,
+      "rms_error_regressed": true,
+      "max_abs_error_regressed": false
+    },
+    {
+      "sample_rate": 44100,
+      "setting": "F50_C0_G0",
+      "probe": "quiet_logchirp.wav",
+      "v024": {
+        "max_abs_error": 6.224960088729858e-06,
+        "rms_error": 1.4568219996576438e-06,
+        "samples_above_1e_minus6": 168898,
+        "passes_1e_minus6": false
+      },
+      "v025": {
+        "max_abs_error": 6.224960088729858e-06,
+        "rms_error": 1.4568325280095772e-06,
+        "samples_above_1e_minus6": 168883,
+        "passes_1e_minus6": false
+      },
+      "output_change": {
+        "max_abs_error": 9.313225746154785e-10,
+        "rms_error": 4.368349441004176e-10,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 2,
+      "output_changed_samples": 169932,
+      "rms_error_regressed": true,
+      "max_abs_error_regressed": false
+    },
+    {
+      "sample_rate": 44100,
+      "setting": "F50_C50_G0",
+      "probe": "moderate_logchirp.wav",
+      "v024": {
+        "max_abs_error": 0.001105189323425293,
+        "rms_error": 0.000158343134927122,
+        "samples_above_1e_minus6": 199053,
+        "passes_1e_minus6": false
+      },
+      "v025": {
+        "max_abs_error": 0.001105189323425293,
+        "rms_error": 0.0001583461245918192,
+        "samples_above_1e_minus6": 199061,
+        "passes_1e_minus6": false
+      },
+      "output_change": {
+        "max_abs_error": 5.960464477539063e-08,
+        "rms_error": 4.443190379970027e-08,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 233515,
+      "rms_error_regressed": true,
+      "max_abs_error_regressed": false
+    },
+    {
+      "sample_rate": 44100,
+      "setting": "F50_C100_G0",
+      "probe": "moderate_logchirp.wav",
+      "v024": {
+        "max_abs_error": 0.0010986328125,
+        "rms_error": 0.0001561214650786941,
+        "samples_above_1e_minus6": 175788,
+        "passes_1e_minus6": false
+      },
+      "v025": {
+        "max_abs_error": 0.0010986328125,
+        "rms_error": 0.0001561245271806344,
+        "samples_above_1e_minus6": 175788,
+        "passes_1e_minus6": false
+      },
+      "output_change": {
+        "max_abs_error": 5.960464477539063e-08,
+        "rms_error": 4.819010062988713e-08,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 267471,
+      "rms_error_regressed": true,
+      "max_abs_error_regressed": false
+    },
+    {
+      "sample_rate": 44100,
+      "setting": "F100_C0_G0",
+      "probe": "moderate_logchirp.wav",
+      "v024": {
+        "max_abs_error": 0.0016618967056274414,
+        "rms_error": 0.00017072654639117154,
+        "samples_above_1e_minus6": 125800,
+        "passes_1e_minus6": false
+      },
+      "v025": {
+        "max_abs_error": 0.001661837100982666,
+        "rms_error": 0.00017072674563441145,
+        "samples_above_1e_minus6": 125794,
+        "passes_1e_minus6": false
+      },
+      "output_change": {
+        "max_abs_error": 5.960464477539063e-08,
+        "rms_error": 5.062498952491784e-08,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 276972,
+      "rms_error_regressed": true,
+      "max_abs_error_regressed": false
+    },
+    {
+      "sample_rate": 44100,
+      "setting": "F100_C0_G0",
+      "probe": "quiet_logchirp.wav",
+      "v024": {
+        "max_abs_error": 5.8770179748535156e-05,
+        "rms_error": 1.3753157451295515e-05,
+        "samples_above_1e_minus6": 331967,
+        "passes_1e_minus6": false
+      },
+      "v025": {
+        "max_abs_error": 5.8770179748535156e-05,
+        "rms_error": 1.375325199263478e-05,
+        "samples_above_1e_minus6": 331964,
+        "passes_1e_minus6": false
+      },
+      "output_change": {
+        "max_abs_error": 7.450580596923828e-09,
+        "rms_error": 3.952840278585415e-09,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 175507,
+      "rms_error_regressed": true,
+      "max_abs_error_regressed": false
+    },
+    {
+      "sample_rate": 44100,
+      "setting": "F100_C50_G0",
+      "probe": "moderate_logchirp.wav",
+      "v024": {
+        "max_abs_error": 0.0016622543334960938,
+        "rms_error": 0.00016408141122613117,
+        "samples_above_1e_minus6": 111714,
+        "passes_1e_minus6": false
+      },
+      "v025": {
+        "max_abs_error": 0.0016621947288513184,
+        "rms_error": 0.00016408168397833353,
+        "samples_above_1e_minus6": 111717,
+        "passes_1e_minus6": false
+      },
+      "output_change": {
+        "max_abs_error": 5.960464477539063e-08,
+        "rms_error": 5.197329895138111e-08,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 290392,
+      "rms_error_regressed": true,
+      "max_abs_error_regressed": false
+    },
+    {
+      "sample_rate": 44100,
+      "setting": "F100_C100_G0",
+      "probe": "moderate_logchirp.wav",
+      "v024": {
+        "max_abs_error": 0.0015794038772583008,
+        "rms_error": 0.00015960502443020734,
+        "samples_above_1e_minus6": 99109,
+        "passes_1e_minus6": false
+      },
+      "v025": {
+        "max_abs_error": 0.0015794038772583008,
+        "rms_error": 0.00015960521701140285,
+        "samples_above_1e_minus6": 99110,
+        "passes_1e_minus6": false
+      },
+      "output_change": {
+        "max_abs_error": 5.960464477539063e-08,
+        "rms_error": 5.3364163866719194e-08,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 304780,
+      "rms_error_regressed": true,
+      "max_abs_error_regressed": false
+    },
+    {
+      "sample_rate": 48000,
+      "setting": "F0_C0_G0",
+      "probe": "quiet_fullband_noise.wav",
+      "v024": {
+        "max_abs_error": 2.9077637009322643e-07,
+        "rms_error": 6.254677413623156e-08,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "v025": {
+        "max_abs_error": 2.9077637009322643e-07,
+        "rms_error": 6.254701548402468e-08,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_change": {
+        "max_abs_error": 1.1641532182693481e-10,
+        "rms_error": 1.3706112195997708e-11,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 191918,
+      "rms_error_regressed": true,
+      "max_abs_error_regressed": false
+    },
+    {
+      "sample_rate": 48000,
+      "setting": "F0_C50_G0",
+      "probe": "quiet_fullband_noise.wav",
+      "v024": {
+        "max_abs_error": 2.9377406463027e-07,
+        "rms_error": 6.273549587835622e-08,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "v025": {
+        "max_abs_error": 2.9383227229118347e-07,
+        "rms_error": 6.273568855111679e-08,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_change": {
+        "max_abs_error": 1.1641532182693481e-10,
+        "rms_error": 1.4228036227817332e-11,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 191807,
+      "rms_error_regressed": true,
+      "max_abs_error_regressed": true
+    },
+    {
+      "sample_rate": 48000,
+      "setting": "F0_C100_G0",
+      "probe": "quiet_fullband_noise.wav",
+      "v024": {
+        "max_abs_error": 2.928136382251978e-07,
+        "rms_error": 6.257138469884365e-08,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "v025": {
+        "max_abs_error": 2.928427420556545e-07,
+        "rms_error": 6.257152756465602e-08,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_change": {
+        "max_abs_error": 1.1641532182693481e-10,
+        "rms_error": 2.1707059052426575e-11,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 191509,
+      "rms_error_regressed": true,
+      "max_abs_error_regressed": true
+    },
+    {
+      "sample_rate": 48000,
+      "setting": "F50_C0_G0",
+      "probe": "quiet_fullband_noise.wav",
+      "v024": {
+        "max_abs_error": 2.745073288679123e-06,
+        "rms_error": 5.905079631927731e-07,
+        "samples_above_1e_minus6": 33913,
+        "passes_1e_minus6": false
+      },
+      "v025": {
+        "max_abs_error": 2.7455389499664307e-06,
+        "rms_error": 5.905102247059915e-07,
+        "samples_above_1e_minus6": 33916,
+        "passes_1e_minus6": false
+      },
+      "output_change": {
+        "max_abs_error": 9.313225746154785e-10,
+        "rms_error": 1.2897736647606374e-10,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 191238,
+      "rms_error_regressed": true,
+      "max_abs_error_regressed": true
+    },
+    {
+      "sample_rate": 48000,
+      "setting": "F50_C50_G0",
+      "probe": "quiet_fullband_noise.wav",
+      "v024": {
+        "max_abs_error": 2.773478627204895e-06,
+        "rms_error": 5.922893374644679e-07,
+        "samples_above_1e_minus6": 34248,
+        "passes_1e_minus6": false
+      },
+      "v025": {
+        "max_abs_error": 2.773478627204895e-06,
+        "rms_error": 5.922913265668065e-07,
+        "samples_above_1e_minus6": 34249,
+        "passes_1e_minus6": false
+      },
+      "output_change": {
+        "max_abs_error": 9.313225746154785e-10,
+        "rms_error": 1.339722791201115e-10,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 191096,
+      "rms_error_regressed": true,
+      "max_abs_error_regressed": false
+    },
+    {
+      "sample_rate": 48000,
+      "setting": "F50_C100_G0",
+      "probe": "quiet_fullband_noise.wav",
+      "v024": {
+        "max_abs_error": 2.764631062746048e-06,
+        "rms_error": 5.907412240491337e-07,
+        "samples_above_1e_minus6": 33932,
+        "passes_1e_minus6": false
+      },
+      "v025": {
+        "max_abs_error": 2.764631062746048e-06,
+        "rms_error": 5.907427327218754e-07,
+        "samples_above_1e_minus6": 33931,
+        "passes_1e_minus6": false
+      },
+      "output_change": {
+        "max_abs_error": 1.862645149230957e-09,
+        "rms_error": 2.053815832204115e-10,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 191985,
+      "rms_error_regressed": true,
+      "max_abs_error_regressed": false
+    },
+    {
+      "sample_rate": 48000,
+      "setting": "F100_C0_G0",
+      "probe": "quiet_fullband_noise.wav",
+      "v024": {
+        "max_abs_error": 2.5920569896697998e-05,
+        "rms_error": 5.574708767459547e-06,
+        "samples_above_1e_minus6": 328411,
+        "passes_1e_minus6": false
+      },
+      "v025": {
+        "max_abs_error": 2.5920569896697998e-05,
+        "rms_error": 5.574729138755457e-06,
+        "samples_above_1e_minus6": 328415,
+        "passes_1e_minus6": false
+      },
+      "output_change": {
+        "max_abs_error": 7.450580596923828e-09,
+        "rms_error": 1.2184421874047078e-09,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 191470,
+      "rms_error_regressed": true,
+      "max_abs_error_regressed": false
+    },
+    {
+      "sample_rate": 48000,
+      "setting": "F100_C50_G0",
+      "probe": "quiet_fullband_noise.wav",
+      "v024": {
+        "max_abs_error": 2.6185065507888794e-05,
+        "rms_error": 5.591526873344449e-06,
+        "samples_above_1e_minus6": 328324,
+        "passes_1e_minus6": false
+      },
+      "v025": {
+        "max_abs_error": 2.6185065507888794e-05,
+        "rms_error": 5.591541907819305e-06,
+        "samples_above_1e_minus6": 328333,
+        "passes_1e_minus6": false
+      },
+      "output_change": {
+        "max_abs_error": 7.450580596923828e-09,
+        "rms_error": 1.2665202344234592e-09,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 191402,
+      "rms_error_regressed": true,
+      "max_abs_error_regressed": false
+    },
+    {
+      "sample_rate": 48000,
+      "setting": "F100_C100_G0",
+      "probe": "quiet_fullband_noise.wav",
+      "v024": {
+        "max_abs_error": 2.609938383102417e-05,
+        "rms_error": 5.5769046479200696e-06,
+        "samples_above_1e_minus6": 328545,
+        "passes_1e_minus6": false
+      },
+      "v025": {
+        "max_abs_error": 2.609938383102417e-05,
+        "rms_error": 5.576917689888775e-06,
+        "samples_above_1e_minus6": 328532,
+        "passes_1e_minus6": false
+      },
+      "output_change": {
+        "max_abs_error": 1.4901161193847656e-08,
+        "rms_error": 1.939797923715478e-09,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 191410,
+      "rms_error_regressed": true,
+      "max_abs_error_regressed": false
+    },
+    {
+      "sample_rate": 96000,
+      "setting": "F0_C0_G0",
+      "probe": "moderate_logchirp.wav",
+      "v024": {
+        "max_abs_error": 0.0004481375217437744,
+        "rms_error": 0.00010989308588332076,
+        "samples_above_1e_minus6": 760780,
+        "passes_1e_minus6": false
+      },
+      "v025": {
+        "max_abs_error": 0.0004481375217437744,
+        "rms_error": 0.00010989379564628293,
+        "samples_above_1e_minus6": 760775,
+        "passes_1e_minus6": false
+      },
+      "output_change": {
+        "max_abs_error": 1.4901161193847656e-08,
+        "rms_error": 8.582039812427786e-09,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 398916,
+      "rms_error_regressed": true,
+      "max_abs_error_regressed": false
+    },
+    {
+      "sample_rate": 96000,
+      "setting": "F0_C0_G0",
+      "probe": "quiet_fullband_noise.wav",
+      "v024": {
+        "max_abs_error": 6.557966116815805e-07,
+        "rms_error": 1.6859726171325919e-07,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "v025": {
+        "max_abs_error": 6.557966116815805e-07,
+        "rms_error": 1.685972692617915e-07,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_change": {
+        "max_abs_error": 1.1641532182693481e-10,
+        "rms_error": 1.3670843345908044e-11,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 382751,
+      "rms_error_regressed": true,
+      "max_abs_error_regressed": false
+    },
+    {
+      "sample_rate": 96000,
+      "setting": "F0_C0_G0",
+      "probe": "quiet_logchirp.wav",
+      "v024": {
+        "max_abs_error": 2.271292032673955e-06,
+        "rms_error": 5.258773158323497e-07,
+        "samples_above_1e_minus6": 50545,
+        "passes_1e_minus6": false
+      },
+      "v025": {
+        "max_abs_error": 2.271292032673955e-06,
+        "rms_error": 5.258807381831619e-07,
+        "samples_above_1e_minus6": 50546,
+        "passes_1e_minus6": false
+      },
+      "output_change": {
+        "max_abs_error": 1.1641532182693481e-10,
+        "rms_error": 4.711630840182106e-11,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 371063,
+      "rms_error_regressed": true,
+      "max_abs_error_regressed": false
+    },
+    {
+      "sample_rate": 96000,
+      "setting": "F0_C50_G0",
+      "probe": "moderate_logchirp.wav",
+      "v024": {
+        "max_abs_error": 0.0004355907440185547,
+        "rms_error": 0.00011283787976050733,
+        "samples_above_1e_minus6": 761805,
+        "passes_1e_minus6": false
+      },
+      "v025": {
+        "max_abs_error": 0.0004355907440185547,
+        "rms_error": 0.00011283865075699772,
+        "samples_above_1e_minus6": 761807,
+        "passes_1e_minus6": false
+      },
+      "output_change": {
+        "max_abs_error": 2.9802322387695312e-08,
+        "rms_error": 1.0012042669385509e-08,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 393635,
+      "rms_error_regressed": true,
+      "max_abs_error_regressed": false
+    },
+    {
+      "sample_rate": 96000,
+      "setting": "F0_C50_G0",
+      "probe": "quiet_fullband_noise.wav",
+      "v024": {
+        "max_abs_error": 6.77035131957382e-07,
+        "rms_error": 1.6949564345771884e-07,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "v025": {
+        "max_abs_error": 6.770387699361891e-07,
+        "rms_error": 1.6949563917608734e-07,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_change": {
+        "max_abs_error": 1.1641532182693481e-10,
+        "rms_error": 1.3983424910392624e-11,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 382951,
+      "rms_error_regressed": false,
+      "max_abs_error_regressed": true
+    },
+    {
+      "sample_rate": 96000,
+      "setting": "F0_C50_G0",
+      "probe": "quiet_logchirp.wav",
+      "v024": {
+        "max_abs_error": 2.2497260943055153e-06,
+        "rms_error": 5.416987579744923e-07,
+        "samples_above_1e_minus6": 56108,
+        "passes_1e_minus6": false
+      },
+      "v025": {
+        "max_abs_error": 2.2497260943055153e-06,
+        "rms_error": 5.417024376287817e-07,
+        "samples_above_1e_minus6": 56110,
+        "passes_1e_minus6": false
+      },
+      "output_change": {
+        "max_abs_error": 1.1641532182693481e-10,
+        "rms_error": 5.212081047365878e-11,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 373987,
+      "rms_error_regressed": true,
+      "max_abs_error_regressed": false
+    },
+    {
+      "sample_rate": 96000,
+      "setting": "F0_C100_G0",
+      "probe": "moderate_logchirp.wav",
+      "v024": {
+        "max_abs_error": 0.00044892728328704834,
+        "rms_error": 0.00010999852187863021,
+        "samples_above_1e_minus6": 761035,
+        "passes_1e_minus6": false
+      },
+      "v025": {
+        "max_abs_error": 0.00044892728328704834,
+        "rms_error": 0.00010999919360198727,
+        "samples_above_1e_minus6": 761024,
+        "passes_1e_minus6": false
+      },
+      "output_change": {
+        "max_abs_error": 5.960464477539063e-08,
+        "rms_error": 1.194743009494705e-08,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 393073,
+      "rms_error_regressed": true,
+      "max_abs_error_regressed": false
+    },
+    {
+      "sample_rate": 96000,
+      "setting": "F0_C100_G0",
+      "probe": "quiet_logchirp.wav",
+      "v024": {
+        "max_abs_error": 2.273794962093234e-06,
+        "rms_error": 5.263913429094486e-07,
+        "samples_above_1e_minus6": 50732,
+        "passes_1e_minus6": false
+      },
+      "v025": {
+        "max_abs_error": 2.273824065923691e-06,
+        "rms_error": 5.263946705606076e-07,
+        "samples_above_1e_minus6": 50734,
+        "passes_1e_minus6": false
+      },
+      "output_change": {
+        "max_abs_error": 2.3283064365386963e-10,
+        "rms_error": 6.194040546093293e-11,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 373999,
+      "rms_error_regressed": true,
+      "max_abs_error_regressed": true
+    },
+    {
+      "sample_rate": 96000,
+      "setting": "F50_C0_G0",
+      "probe": "moderate_logchirp.wav",
+      "v024": {
+        "max_abs_error": 0.003933370113372803,
+        "rms_error": 0.0005955648352289916,
+        "samples_above_1e_minus6": 529286,
+        "passes_1e_minus6": false
+      },
+      "v025": {
+        "max_abs_error": 0.003933370113372803,
+        "rms_error": 0.0005955679039325326,
+        "samples_above_1e_minus6": 529296,
+        "passes_1e_minus6": false
+      },
+      "output_change": {
+        "max_abs_error": 5.960464477539063e-08,
+        "rms_error": 4.174572131403266e-08,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 458444,
+      "rms_error_regressed": true,
+      "max_abs_error_regressed": false
+    },
+    {
+      "sample_rate": 96000,
+      "setting": "F50_C0_G0",
+      "probe": "quiet_fullband_noise.wav",
+      "v024": {
+        "max_abs_error": 6.191199645400047e-06,
+        "rms_error": 1.59173775738339e-06,
+        "samples_above_1e_minus6": 409728,
+        "passes_1e_minus6": false
+      },
+      "v025": {
+        "max_abs_error": 6.191432476043701e-06,
+        "rms_error": 1.591737879668348e-06,
+        "samples_above_1e_minus6": 409724,
+        "passes_1e_minus6": false
+      },
+      "output_change": {
+        "max_abs_error": 9.313225746154785e-10,
+        "rms_error": 1.2921813113748694e-10,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 382520,
+      "rms_error_regressed": true,
+      "max_abs_error_regressed": true
+    },
+    {
+      "sample_rate": 96000,
+      "setting": "F50_C0_G0",
+      "probe": "quiet_logchirp.wav",
+      "v024": {
+        "max_abs_error": 2.144300378859043e-05,
+        "rms_error": 4.964841747176283e-06,
+        "samples_above_1e_minus6": 623382,
+        "passes_1e_minus6": false
+      },
+      "v025": {
+        "max_abs_error": 2.144300378859043e-05,
+        "rms_error": 4.9648745208647304e-06,
+        "samples_above_1e_minus6": 623373,
+        "passes_1e_minus6": false
+      },
+      "output_change": {
+        "max_abs_error": 9.313225746154785e-10,
+        "rms_error": 4.402206448601084e-10,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 368753,
+      "rms_error_regressed": true,
+      "max_abs_error_regressed": false
+    },
+    {
+      "sample_rate": 96000,
+      "setting": "F50_C50_G0",
+      "probe": "moderate_logchirp.wav",
+      "v024": {
+        "max_abs_error": 0.003950953483581543,
+        "rms_error": 0.0005896875551428267,
+        "samples_above_1e_minus6": 448313,
+        "passes_1e_minus6": false
+      },
+      "v025": {
+        "max_abs_error": 0.003950953483581543,
+        "rms_error": 0.0005896905472148811,
+        "samples_above_1e_minus6": 448330,
+        "passes_1e_minus6": false
+      },
+      "output_change": {
+        "max_abs_error": 5.960464477539063e-08,
+        "rms_error": 4.443929511345522e-08,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 508035,
+      "rms_error_regressed": true,
+      "max_abs_error_regressed": false
+    },
+    {
+      "sample_rate": 96000,
+      "setting": "F50_C50_G0",
+      "probe": "quiet_logchirp.wav",
+      "v024": {
+        "max_abs_error": 2.1239742636680603e-05,
+        "rms_error": 5.114212517678326e-06,
+        "samples_above_1e_minus6": 632503,
+        "passes_1e_minus6": false
+      },
+      "v025": {
+        "max_abs_error": 2.1239975467324257e-05,
+        "rms_error": 5.114246972911256e-06,
+        "samples_above_1e_minus6": 632492,
+        "passes_1e_minus6": false
+      },
+      "output_change": {
+        "max_abs_error": 1.862645149230957e-09,
+        "rms_error": 4.857303912143521e-10,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 377216,
+      "rms_error_regressed": true,
+      "max_abs_error_regressed": true
+    },
+    {
+      "sample_rate": 96000,
+      "setting": "F50_C100_G0",
+      "probe": "moderate_logchirp.wav",
+      "v024": {
+        "max_abs_error": 0.004062294960021973,
+        "rms_error": 0.0005845097674851591,
+        "samples_above_1e_minus6": 382513,
+        "passes_1e_minus6": false
+      },
+      "v025": {
+        "max_abs_error": 0.004062354564666748,
+        "rms_error": 0.0005845129590911194,
+        "samples_above_1e_minus6": 382514,
+        "passes_1e_minus6": false
+      },
+      "output_change": {
+        "max_abs_error": 5.960464477539063e-08,
+        "rms_error": 4.824930976340475e-08,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 583450,
+      "rms_error_regressed": true,
+      "max_abs_error_regressed": true
+    },
+    {
+      "sample_rate": 96000,
+      "setting": "F50_C100_G0",
+      "probe": "quiet_logchirp.wav",
+      "v024": {
+        "max_abs_error": 2.1467451006174088e-05,
+        "rms_error": 4.969693088062356e-06,
+        "samples_above_1e_minus6": 623741,
+        "passes_1e_minus6": false
+      },
+      "v025": {
+        "max_abs_error": 2.146768383681774e-05,
+        "rms_error": 4.969724787893754e-06,
+        "samples_above_1e_minus6": 623743,
+        "passes_1e_minus6": false
+      },
+      "output_change": {
+        "max_abs_error": 1.862645149230957e-09,
+        "rms_error": 5.755272937992903e-10,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 375880,
+      "rms_error_regressed": true,
+      "max_abs_error_regressed": true
+    },
+    {
+      "sample_rate": 96000,
+      "setting": "F100_C0_G0",
+      "probe": "moderate_logchirp.wav",
+      "v024": {
+        "max_abs_error": 0.008946418762207031,
+        "rms_error": 0.0007428085946058265,
+        "samples_above_1e_minus6": 285957,
+        "passes_1e_minus6": false
+      },
+      "v025": {
+        "max_abs_error": 0.008946478366851807,
+        "rms_error": 0.0007428087700634348,
+        "samples_above_1e_minus6": 285936,
+        "passes_1e_minus6": false
+      },
+      "output_change": {
+        "max_abs_error": 5.960464477539063e-08,
+        "rms_error": 5.0757884298295814e-08,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 604861,
+      "rms_error_regressed": true,
+      "max_abs_error_regressed": true
+    },
+    {
+      "sample_rate": 96000,
+      "setting": "F100_C0_G0",
+      "probe": "quiet_fullband_noise.wav",
+      "v024": {
+        "max_abs_error": 5.844980478286743e-05,
+        "rms_error": 1.5026836924782625e-05,
+        "samples_above_1e_minus6": 730451,
+        "passes_1e_minus6": false
+      },
+      "v025": {
+        "max_abs_error": 5.8453530073165894e-05,
+        "rms_error": 1.5026838136408646e-05,
+        "samples_above_1e_minus6": 730455,
+        "passes_1e_minus6": false
+      },
+      "output_change": {
+        "max_abs_error": 7.450580596923828e-09,
+        "rms_error": 1.2197836650812513e-09,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 382433,
+      "rms_error_regressed": true,
+      "max_abs_error_regressed": true
+    },
+    {
+      "sample_rate": 96000,
+      "setting": "F100_C0_G0",
+      "probe": "quiet_logchirp.wav",
+      "v024": {
+        "max_abs_error": 0.0002024322748184204,
+        "rms_error": 4.687071082630213e-05,
+        "samples_above_1e_minus6": 753303,
+        "passes_1e_minus6": false
+      },
+      "v025": {
+        "max_abs_error": 0.0002024322748184204,
+        "rms_error": 4.68710093248142e-05,
+        "samples_above_1e_minus6": 753300,
+        "passes_1e_minus6": false
+      },
+      "output_change": {
+        "max_abs_error": 7.450580596923828e-09,
+        "rms_error": 3.967320904518914e-09,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 381239,
+      "rms_error_regressed": true,
+      "max_abs_error_regressed": false
+    },
+    {
+      "sample_rate": 96000,
+      "setting": "F100_C50_G0",
+      "probe": "moderate_logchirp.wav",
+      "v024": {
+        "max_abs_error": 0.00904768705368042,
+        "rms_error": 0.0007454140321120757,
+        "samples_above_1e_minus6": 248573,
+        "passes_1e_minus6": false
+      },
+      "v025": {
+        "max_abs_error": 0.009047746658325195,
+        "rms_error": 0.0007454141654743441,
+        "samples_above_1e_minus6": 248548,
+        "passes_1e_minus6": false
+      },
+      "output_change": {
+        "max_abs_error": 5.960464477539063e-08,
+        "rms_error": 5.20984256175357e-08,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 634443,
+      "rms_error_regressed": true,
+      "max_abs_error_regressed": true
+    },
+    {
+      "sample_rate": 96000,
+      "setting": "F100_C50_G0",
+      "probe": "quiet_fullband_noise.wav",
+      "v024": {
+        "max_abs_error": 6.034271791577339e-05,
+        "rms_error": 1.5106907331707886e-05,
+        "samples_above_1e_minus6": 729908,
+        "passes_1e_minus6": false
+      },
+      "v025": {
+        "max_abs_error": 6.03431835770607e-05,
+        "rms_error": 1.510690599252867e-05,
+        "samples_above_1e_minus6": 729904,
+        "passes_1e_minus6": false
+      },
+      "output_change": {
+        "max_abs_error": 7.450580596923828e-09,
+        "rms_error": 1.244668362145317e-09,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 382358,
+      "rms_error_regressed": false,
+      "max_abs_error_regressed": true
+    },
+    {
+      "sample_rate": 96000,
+      "setting": "F100_C50_G0",
+      "probe": "quiet_logchirp.wav",
+      "v024": {
+        "max_abs_error": 0.00020051747560501099,
+        "rms_error": 4.8280840203723936e-05,
+        "samples_above_1e_minus6": 754144,
+        "passes_1e_minus6": false
+      },
+      "v025": {
+        "max_abs_error": 0.00020051747560501099,
+        "rms_error": 4.828116963379281e-05,
+        "samples_above_1e_minus6": 754140,
+        "passes_1e_minus6": false
+      },
+      "output_change": {
+        "max_abs_error": 1.4901161193847656e-08,
+        "rms_error": 4.519146071564497e-09,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 385180,
+      "rms_error_regressed": true,
+      "max_abs_error_regressed": false
+    },
+    {
+      "sample_rate": 96000,
+      "setting": "F100_C100_G0",
+      "probe": "moderate_logchirp.wav",
+      "v024": {
+        "max_abs_error": 0.008961200714111328,
+        "rms_error": 0.000723645952987425,
+        "samples_above_1e_minus6": 213911,
+        "passes_1e_minus6": false
+      },
+      "v025": {
+        "max_abs_error": 0.008961200714111328,
+        "rms_error": 0.0007236461997067742,
+        "samples_above_1e_minus6": 213909,
+        "passes_1e_minus6": false
+      },
+      "output_change": {
+        "max_abs_error": 5.960464477539063e-08,
+        "rms_error": 5.344418472057413e-08,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 664667,
+      "rms_error_regressed": true,
+      "max_abs_error_regressed": false
+    },
+    {
+      "sample_rate": 96000,
+      "setting": "F100_C100_G0",
+      "probe": "quiet_logchirp.wav",
+      "v024": {
+        "max_abs_error": 0.0002026595175266266,
+        "rms_error": 4.691651598896285e-05,
+        "samples_above_1e_minus6": 753367,
+        "passes_1e_minus6": false
+      },
+      "v025": {
+        "max_abs_error": 0.00020266324281692505,
+        "rms_error": 4.6916810177912594e-05,
+        "samples_above_1e_minus6": 753365,
+        "passes_1e_minus6": false
+      },
+      "output_change": {
+        "max_abs_error": 2.9802322387695312e-08,
+        "rms_error": 5.256679384928797e-09,
+        "samples_above_1e_minus6": 0,
+        "passes_1e_minus6": true
+      },
+      "output_max_ulp_distance": 1,
+      "output_changed_samples": 386598,
+      "rms_error_regressed": true,
+      "max_abs_error_regressed": true
+    }
+  ],
+  "band_rows": 1620,
+  "fine_rows": 7749
+}

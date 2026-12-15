@@ -1,0 +1,148 @@
+{
+  "seed": 2026121525,
+  "rates": [
+    44100,
+    48000,
+    96000
+  ],
+  "settings": [
+    [
+      "F0",
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      "F2",
+      0.02,
+      0.0,
+      0.0
+    ],
+    [
+      "F24",
+      0.24,
+      0.0,
+      0.0
+    ],
+    [
+      "F63_C37_Gneg7",
+      0.63,
+      0.37,
+      -7.0
+    ],
+    [
+      "F88_C91_Gpos5",
+      0.88,
+      0.91,
+      5.0
+    ],
+    [
+      "automated",
+      0.45,
+      0.2,
+      0.0
+    ]
+  ],
+  "files": [
+    {
+      "file": "input-44100/digital_silence.wav",
+      "sha256": "aecb207e3b94f54632b7787e54884870a2a6188456e3256b87b3e987b7e935e8",
+      "rate": 44100,
+      "frames": 150031
+    },
+    {
+      "file": "input-44100/quiet_reentry.wav",
+      "sha256": "a2e5bc474879b7cbd59214f1eba9fd8edcef9b3be32178b0cefcf00ad7179006",
+      "rate": 44100,
+      "frames": 150031
+    },
+    {
+      "file": "input-44100/threshold_ladder.wav",
+      "sha256": "c510660f5750d5739e1fd81a9afad3a54aab510fb95cc91ad8a0bf001104c3a5",
+      "rate": 44100,
+      "frames": 150031
+    },
+    {
+      "file": "input-44100/cold_quiet_noise.wav",
+      "sha256": "f95121124a80d376290d184ce63e9779fad40ed40a41cc541dd8fffa89240e3b",
+      "rate": 44100,
+      "frames": 150031
+    },
+    {
+      "file": "input-44100/alternating_channel_reentry.wav",
+      "sha256": "1c13b168d52a0b89584d6ebc78f9650170cd18a26bf8bfa814026e41ab3b8d96",
+      "rate": 44100,
+      "frames": 150031
+    },
+    {
+      "file": "input-48000/digital_silence.wav",
+      "sha256": "9ee459fcd87e794cd5e9b2c881911b78cfe070522f5a44e14dde1237a960b42b",
+      "rate": 48000,
+      "frames": 163291
+    },
+    {
+      "file": "input-48000/quiet_reentry.wav",
+      "sha256": "2066a8134ece7fed838f0a8f5bb4b93be47e5224093f72af17c28dfd3bcdf595",
+      "rate": 48000,
+      "frames": 163291
+    },
+    {
+      "file": "input-48000/threshold_ladder.wav",
+      "sha256": "9b8e2db624c9e968b37392bebc0d840d252ee1c8b59bff598025a01781aabf05",
+      "rate": 48000,
+      "frames": 163291
+    },
+    {
+      "file": "input-48000/cold_quiet_noise.wav",
+      "sha256": "27b57d3cf77f10067b59bae4c315afcd8e0370d72e41a9fb4c0f2bf255877ad5",
+      "rate": 48000,
+      "frames": 163291
+    },
+    {
+      "file": "input-48000/alternating_channel_reentry.wav",
+      "sha256": "e367daf092a40552f6c1816cdfe1171365a7fa260595a308dbfdc375ca790434",
+      "rate": 48000,
+      "frames": 163291
+    },
+    {
+      "file": "input-96000/digital_silence.wav",
+      "sha256": "6def9d792a6b1e2115749639fcd96863c960e2e78278796c0f2255ae3609ba5f",
+      "rate": 96000,
+      "frames": 326491
+    },
+    {
+      "file": "input-96000/quiet_reentry.wav",
+      "sha256": "abdbc6a0731c5f9f6ec399a69d71d1992addd3eeede88d79590716aefa8f9f73",
+      "rate": 96000,
+      "frames": 326491
+    },
+    {
+      "file": "input-96000/threshold_ladder.wav",
+      "sha256": "174929d8f93947b6cfd03335a7ce64c432c5749838ddb2bfe33fab708146bf43",
+      "rate": 96000,
+      "frames": 326491
+    },
+    {
+      "file": "input-96000/cold_quiet_noise.wav",
+      "sha256": "57e286f42e0384b50f880647aec283d2f203add69aaa6871f8a9976d0f18e715",
+      "rate": 96000,
+      "frames": 326491
+    },
+    {
+      "file": "input-96000/alternating_channel_reentry.wav",
+      "sha256": "ae8f99a264cbfcebea0caa35128f6f131f81ee5a7e28e755bb6bcdb8b2c7b51d",
+      "rate": 96000,
+      "frames": 326491
+    }
+  ],
+  "plans": {
+    "plan-reference-48000.json": "afad390bcbb2bd0693d5564184cd0c4d5d48ac59353e007acd1b189d193e2d61",
+    "plan-candidate-96000.json": "30aae1814c248f861914f550d02086fb5d6579c6372570257c1c36d5e9209475",
+    "plan-reference-44100.json": "321d750e8482dac65799f68fecaaf459e2dc3a7c4a25371658e9b1f61077d3a3",
+    "plan-candidate-44100.json": "0a5a617de5daf61f48c632fbe4ec6dbde92e7bd696a50780dc1044c2267b6452",
+    "plan-candidate-48000.json": "ae21f0040a957e5ac0b78591a80e8ee6482f031e3ea7008187b48e9b14eee973",
+    "plan-reference-96000.json": "3585b489bcc20c184ee8dde4bed5334f84c3284f3eb65ba028def99e1e88c46d"
+  },
+  "purpose": "New independent full-render validation; no output alignment, gain fitting, trimming, or latency correction.",
+  "candidate_policy": "Choose/freeze model using earlier regression data before rendering any new reference audio."
+}

@@ -1,0 +1,133 @@
+{
+  "plugin": "/Library/Audio/Plug-Ins/VST3/SausageFattener.vst3",
+  "plugin_name": "SausageFattener",
+  "plugin_version": "1.4.1.0",
+  "host": "JUCE 8.0.12",
+  "sample_rate": 48000.0,
+  "buffer_size": 128,
+  "warmup_cycles": 1,
+  "normalized_parameters": {
+    "0": 0,
+    "1": 0,
+    "2": 0.5
+  },
+  "automation_events": [],
+  "actual_parameters": [
+    {
+      "id": "0",
+      "index": 0,
+      "name": "Fattness",
+      "normalized": 0.0,
+      "text": "0.0000",
+      "label": " ",
+      "default_normalized": 0.0,
+      "is_discrete": false,
+      "text_at_normalized": {
+        "0": "0.0000",
+        "0.1": "0.1000",
+        "0.25": "0.2500",
+        "0.5": "0.5000",
+        "0.75": "0.7500",
+        "0.9": "0.9000",
+        "1": "1.0000"
+      }
+    },
+    {
+      "id": "1",
+      "index": 1,
+      "name": "Color",
+      "normalized": 0.0,
+      "text": "0.0000",
+      "label": " ",
+      "default_normalized": 0.0,
+      "is_discrete": false,
+      "text_at_normalized": {
+        "0": "0.0000",
+        "0.1": "0.1000",
+        "0.25": "0.2500",
+        "0.5": "0.5000",
+        "0.75": "0.7500",
+        "0.9": "0.9000",
+        "1": "1.0000"
+      }
+    },
+    {
+      "id": "2",
+      "index": 2,
+      "name": "Gain",
+      "normalized": 0.5,
+      "text": "0.5000",
+      "label": " ",
+      "default_normalized": 0.5,
+      "is_discrete": false,
+      "text_at_normalized": {
+        "0": "0.0000",
+        "0.1": "0.1000",
+        "0.25": "0.2500",
+        "0.5": "0.5000",
+        "0.75": "0.7500",
+        "0.9": "0.9000",
+        "1": "1.0000"
+      }
+    }
+  ],
+  "latency_compensation": false,
+  "files": [
+    {
+      "file": "impulse_train.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v5-2026-12-15/hp/input-48000/impulse_train.wav",
+      "frames": 65536,
+      "latency_samples": 0,
+      "peak": 0.139560222625732,
+      "rms": 0.00068379132631
+    },
+    {
+      "file": "noise_pow2_high.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v5-2026-12-15/hp/input-48000/noise_pow2_high.wav",
+      "frames": 65536,
+      "latency_samples": 0,
+      "peak": 0.14234159886837,
+      "rms": 0.032029810167927
+    },
+    {
+      "file": "noise_pow2_low.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v5-2026-12-15/hp/input-48000/noise_pow2_low.wav",
+      "frames": 65536,
+      "latency_samples": 0,
+      "peak": 0.00055602187058,
+      "rms": 0.000125116445968
+    },
+    {
+      "file": "noise_pow2_mid.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v5-2026-12-15/hp/input-48000/noise_pow2_mid.wav",
+      "frames": 65536,
+      "latency_samples": 0,
+      "peak": 0.017792699858546,
+      "rms": 0.004003726270991
+    },
+    {
+      "file": "noise_ratio_0037.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v5-2026-12-15/hp/input-48000/noise_ratio_0037.wav",
+      "frames": 65536,
+      "latency_samples": 0,
+      "peak": 0.004213835112751,
+      "rms": 0.000948082396444
+    },
+    {
+      "file": "noise_ratio_027.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v5-2026-12-15/hp/input-48000/noise_ratio_027.wav",
+      "frames": 65536,
+      "latency_samples": 0,
+      "peak": 0.030748447403312,
+      "rms": 0.006918438622709
+    },
+    {
+      "file": "nyquist_steps.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v5-2026-12-15/hp/input-48000/nyquist_steps.wav",
+      "frames": 65536,
+      "latency_samples": 0,
+      "peak": 0.140674412250519,
+      "rms": 0.063131769095548
+    }
+  ]
+}

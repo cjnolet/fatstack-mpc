@@ -1,0 +1,7 @@
+# Remaining sample-accuracy work
+
+1. Preserve the accepted stage-activity behavior and exact threshold. Identify internal signal precision, intermediate activity boundaries and HP normalization ownership with isolated reactivation histories. Existing gates are a response model, not proof of the original module graph.
+2. Resolve HP sample/coefficient arithmetic using the new exact power-of-two homogeneity constraint. Do not repeat the rejected physical retunes or nominal public-trig grid; its apparent improvements worsened broadband and impulse probes. Stable structure and finite-precision operation order must explain multiple rates and amplitudes together.
+3. Derive a general Color endpoint/control law that explains static/up/down histories and continuous-background controls. Conditional 96 kHz/.04 effective endpoints are useful measurements, not a production lookup or recovered coefficient bits. C0 itself may have numerical behavior, so measured-C0 proxy input cannot be treated as an exact isolated stage input.
+4. Retain the production peak envelope, attack and release until a new discriminator survives fresh validation. The v5 float-arithmetic timing change was rejected on independent keys.
+5. Continue primary raw complete-render maximum/RMS comparisons with no alignment, gain fitting or trimming. Existing grids and these new studies are now regression/selection data; freeze the next model before generating a new independent seed. Keep quiet/warmed passes separate from active cold-start failures.

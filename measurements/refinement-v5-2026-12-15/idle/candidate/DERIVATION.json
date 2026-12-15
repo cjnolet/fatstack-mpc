@@ -1,0 +1,133 @@
+{
+  "raw_version": "0.2.5",
+  "source": "measurements/refinement-v5-2026-12-15/idle/candidate/Fatstack-v025.cpp",
+  "source_sha256": "6fd286c1f4768fdfc87805a5164559564360b8c59b7d6a594540f39715e1b1ee",
+  "parent": {
+    "selected": "keep",
+    "selected_source": "measurements/refinement-v5-2026-12-15/idle/gate-trial/gate_reset0.cpp",
+    "selected_source_sha256": "4836ac1768d8f9986d45696f58b5a53e910cb2687810883bfd506b053ece3c40",
+    "reason": "Both frozen prototypes show zero RMS/max regressions on441+108 reused audio cases; keep has a slight complete-recording RMS advantage on already reused reentry data. This does not establish universally correct reset behavior.",
+    "reentry_keep_better": 8,
+    "reentry_reset_better": 10,
+    "reentry_ties": 0,
+    "reentry_rows": [
+      {
+        "rate": 44100,
+        "case": "automated",
+        "keep_rmse": 5.6130689595005386e-05,
+        "reset_rmse": 5.612844838059115e-05
+      },
+      {
+        "rate": 44100,
+        "case": "flat_drive_max_color",
+        "keep_rmse": 3.312293867912059e-06,
+        "reset_rmse": 3.312405069146621e-06
+      },
+      {
+        "rate": 44100,
+        "case": "max_drive_flat",
+        "keep_rmse": 3.893518292619719e-05,
+        "reset_rmse": 3.898893803718621e-05
+      },
+      {
+        "rate": 44100,
+        "case": "offgrid_hot",
+        "keep_rmse": 3.369026916399207e-05,
+        "reset_rmse": 3.371239172164334e-05
+      },
+      {
+        "rate": 44100,
+        "case": "offgrid_low",
+        "keep_rmse": 7.221182351383358e-06,
+        "reset_rmse": 7.221214816465254e-06
+      },
+      {
+        "rate": 44100,
+        "case": "offgrid_mid",
+        "keep_rmse": 1.9445801047161767e-05,
+        "reset_rmse": 1.9446358038847525e-05
+      },
+      {
+        "rate": 48000,
+        "case": "automated",
+        "keep_rmse": 6.228907395117671e-05,
+        "reset_rmse": 6.224045016569725e-05
+      },
+      {
+        "rate": 48000,
+        "case": "flat_drive_max_color",
+        "keep_rmse": 4.005819463290527e-06,
+        "reset_rmse": 4.005806443544406e-06
+      },
+      {
+        "rate": 48000,
+        "case": "max_drive_flat",
+        "keep_rmse": 4.19518492972812e-05,
+        "reset_rmse": 4.195583593247669e-05
+      },
+      {
+        "rate": 48000,
+        "case": "offgrid_hot",
+        "keep_rmse": 3.590330855464806e-05,
+        "reset_rmse": 3.5911434108626374e-05
+      },
+      {
+        "rate": 48000,
+        "case": "offgrid_low",
+        "keep_rmse": 7.715398168096087e-06,
+        "reset_rmse": 7.71516031857035e-06
+      },
+      {
+        "rate": 48000,
+        "case": "offgrid_mid",
+        "keep_rmse": 3.180053619779255e-05,
+        "reset_rmse": 3.180039647471893e-05
+      },
+      {
+        "rate": 96000,
+        "case": "automated",
+        "keep_rmse": 0.00029579812644541604,
+        "reset_rmse": 0.000295802379469885
+      },
+      {
+        "rate": 96000,
+        "case": "flat_drive_max_color",
+        "keep_rmse": 9.91690684940081e-06,
+        "reset_rmse": 9.916824725780439e-06
+      },
+      {
+        "rate": 96000,
+        "case": "max_drive_flat",
+        "keep_rmse": 0.00011376326176564895,
+        "reset_rmse": 0.00011376230836632546
+      },
+      {
+        "rate": 96000,
+        "case": "offgrid_hot",
+        "keep_rmse": 9.195788495483885e-05,
+        "reset_rmse": 9.19534403904022e-05
+      },
+      {
+        "rate": 96000,
+        "case": "offgrid_low",
+        "keep_rmse": 2.138426379751074e-05,
+        "reset_rmse": 2.1384048904693965e-05
+      },
+      {
+        "rate": 96000,
+        "case": "offgrid_mid",
+        "keep_rmse": 0.00010905472839647809,
+        "reset_rmse": 0.00010905414135899686
+      }
+    ],
+    "matrix_audio_output_hashes_identical": true,
+    "native_baseline_bitwise_cases": 616,
+    "selection_scope": "Existing regression and reentry only; selection recorded before root fresh validation."
+  },
+  "corrections_before_unseen_reference_render": [
+    "Strict > public fastapprox -100 dB threshold from independent float-neighbor identification.",
+    "Exact nominal Output=0dB anchor; no broad near-zero tolerance or output fitting.",
+    "Remove the unselected reset-on-wake branch; change version metadata to205."
+  ],
+  "validation_policy": "No new reference outputs at seed2026121525 have been rendered. Do not refit after validation."
+}

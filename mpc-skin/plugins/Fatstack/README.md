@@ -1,4 +1,4 @@
-# FATSTACK 0.2.9
+# FATSTACK 0.2.10
 
 Stereo saturation and peak compression for MPC hardware, with separate silver controls over the completed sausage artwork. The larger Output fader has equally spaced marks and no surrounding panel. Mix remains in the footer.
 
@@ -6,7 +6,7 @@ Output: −24 to +10 dB after Auto Gain/Mix, default 0 dB. Factory preset change
 
 Factory programs: Init, House Bass, Drum Bus, Supersaw, Festival Drop, Warm Vocals and Master Glue. All seven controls refresh after selecting a program or loading saved state. The eleven parameter IDs/order, UID, factory order, Q-Link mapping and 32-frame latency are retained.
 
-The shared measured processor is synchronized with canonical DSP 0.2.4. This update retains the 0.2.8 layout, controls and Output-preserving preset behavior. The wrapper adds oversampling, RMS Auto Gain, aligned Mix and Output trim. Its math helper's BSD-3-Clause notice is included in Content/THIRD_PARTY_NOTICES.txt. These models are approximations and do not promise exact reference-plugin identity.
+The shared measured processor is synchronized with canonical DSP 0.2.5, including its measured stage idle behavior. This update retains the approved layout, controls and Output-preserving preset behavior. The wrapper adds oversampling, RMS Auto Gain, aligned Mix and Output trim. Its math helper's BSD-3-Clause notice is included in Content/THIRD_PARTY_NOTICES.txt. These models are approximations and do not promise exact reference-plugin identity.
 
 Requires MPC OS 3.10.1+, Enable Enhancements and External Plugin Support. Install the complete folder under VST2 Plugins on the selected drive. Save and restart the MPC app to rescan; choose External Plugins → FATSTACK. The new skin/core combination still needs hardware confirmation; native tests do not measure MPC CPU.
 

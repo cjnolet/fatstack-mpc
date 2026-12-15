@@ -1,0 +1,20 @@
+{
+  "coefficient_rank_sha256": "d48c4dce4dc84b7337378161a54ec8fd403fecbaaaf8ecb5dda97e4144a8f78e",
+  "kernel_sha256": "e99afe53d0c70bbaec35b1b576237fff9b8f6af86534884be73f299805281392",
+  "training_probes": "Existing seven warmed v5 F0/C0 probes per rate; no reference rerenders.",
+  "candidate_selection": "Eight distinct stable coefficient sets already chosen by periodic complex response; both HP orders; omit C0 or insert selected C0 at each of three positions; gain at all stage boundaries; eight declared arithmetic modes. Deduplicate identical coefficient/order/gain/mode configurations.",
+  "first_stage": "Raw-waveform RMSE and maximum on noise_pow2_high at each rate; retain union of 16 smallest RMSE and 16 smallest maximum configurations, with deterministic config ID ties.",
+  "second_stage": "Score retained configurations over all seven predeclared probes; compare to authoritative frozen baseline VST3 outputs. Report best aggregate RMSE, smallest aggregate maximum, aggregate Pareto acceptance and all-probe Pareto acceptance.",
+  "acceptance": "A frozen per-rate model must improve both aggregate raw RMS and raw maximum at both rates before any fresh heldout validation. All-probe acceptance is reported as a stricter secondary criterion. No production edits or continuous fitting.",
+  "gain": 1.1219635009765625,
+  "cycles": 2,
+  "compile_flags": [
+    "-std=c++17",
+    "-O3",
+    "-ffp-contract=off",
+    "-fno-fast-math",
+    "-shared",
+    "-dynamiclib",
+    "-fvisibility=hidden"
+  ]
+}

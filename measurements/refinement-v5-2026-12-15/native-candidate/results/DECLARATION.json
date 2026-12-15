@@ -1,0 +1,90 @@
+{
+  "candidate": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v5-2026-12-15/idle/candidate/Fatstack-v025.cpp",
+  "candidate_sha256": "6fd286c1f4768fdfc87805a5164559564360b8c59b7d6a594540f39715e1b1ee",
+  "unchanged_header": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/plugins/Fatstack/src/FastApproxMath.h",
+  "header_sha256": "045045860b5fbb610c57577b8781e4450ddf5c80eace18657dce2f45b2df6ed4",
+  "established_harness": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/tools/test_model_v2.py",
+  "established_harness_sha256": "9a187988a446c225913f3d7c204cfd9260c3e192647fb215716d93ed59aafdc6",
+  "baseline": {
+    "cpp_unchanged": true,
+    "optimization": "O1",
+    "full_existing_coverage_retained": true
+  },
+  "edge": {
+    "full_existing_cpp_retained": true,
+    "optimization": "O3",
+    "frames": [
+      0,
+      1,
+      31,
+      63,
+      64,
+      65,
+      3,
+      5,
+      17,
+      33,
+      67,
+      127,
+      129,
+      157,
+      511,
+      513,
+      1025
+    ],
+    "rates": [
+      8000,
+      44100,
+      48000,
+      96000,
+      192000,
+      384000,
+      0,
+      -1,
+      "NaN",
+      "+Inf",
+      "-Inf"
+    ],
+    "input_output_counts": [
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "checks": [
+      "separate/inplace exactness",
+      "buffer canaries",
+      "null buffers with zero frames",
+      "zero-frame state no-op",
+      "mono to stereo symmetry",
+      "inactive output preservation",
+      "one-second idle timer exhaust and reentry",
+      "moving controls and resets"
+    ]
+  },
+  "compile_common": [
+    "clang++",
+    "-std=c++17",
+    "-g",
+    "-fno-omit-frame-pointer",
+    "-fsanitize=address,undefined",
+    "-fno-sanitize-recover=all",
+    "-isystem",
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+    "-I",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/framework"
+  ],
+  "scope": "Actual frozen candidate snapshot plus unchanged header only; no candidate, product, Git, or device writes."
+}

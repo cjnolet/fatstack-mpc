@@ -1,0 +1,69 @@
+{
+  "status": "PASS",
+  "source_sha256": "6fd286c1f4768fdfc87805a5164559564360b8c59b7d6a594540f39715e1b1ee",
+  "header_sha256": "045045860b5fbb610c57577b8781e4450ddf5c80eace18657dce2f45b2df6ed4",
+  "frozen_originals_unchanged": true,
+  "reports": {
+    "baseline": {
+      "db_lookup_max_relative_error": 3.57965457276066e-09,
+      "compression_lookup_max_relative_error": 1.273717509242545e-08,
+      "limiter_lookup_max_absolute_error": 3.628647060605061e-08,
+      "stress_frames": 1863400,
+      "sample_checks": 3726800,
+      "inplace_sample_checks": 304920,
+      "inplace_maximum_absolute_error": 0,
+      "output_peak": 1.972420692443848,
+      "sanitizers": "address,undefined",
+      "status": "PASS",
+      "source_sha256": "6fd286c1f4768fdfc87805a5164559564360b8c59b7d6a594540f39715e1b1ee",
+      "header_sha256": {
+        "FastApproxMath.h": "045045860b5fbb610c57577b8781e4450ddf5c80eace18657dce2f45b2df6ed4"
+      },
+      "harness_cpp_sha256": "8579023c0469f20cbb4d72348c7a6bcaa358ac3955afbad8e415dcfb1db346fb",
+      "binary_sha256": "2e006c6c3385ab233f7d4c0c98676080994bd878e0cdb1f4f59d9a395f48dfb1",
+      "optimization": "-O1",
+      "fastapprox_float_golden_checks": 7,
+      "color_limiter_cases": 100005,
+      "negative_gain_zero_settle_rates": 3,
+      "tiny_negative_db_endpoint_checks": 6,
+      "nonfinite_parameter_reset_regression": true,
+      "nonfinite_sample_rate_regression": true
+    },
+    "edge": {
+      "db_lookup_max_relative_error": 3.57965457276066e-09,
+      "compression_lookup_max_relative_error": 1.273717509242545e-08,
+      "limiter_lookup_max_absolute_error": 3.628647060605061e-08,
+      "stress_frames": 1863400,
+      "sample_checks": 3726800,
+      "inplace_sample_checks": 304920,
+      "inplace_maximum_absolute_error": 0,
+      "output_peak": 1.972420692443848,
+      "sanitizers": "address,undefined",
+      "status": "PASS",
+      "source_sha256": "6fd286c1f4768fdfc87805a5164559564360b8c59b7d6a594540f39715e1b1ee",
+      "header_sha256": {
+        "FastApproxMath.h": "045045860b5fbb610c57577b8781e4450ddf5c80eace18657dce2f45b2df6ed4"
+      },
+      "harness_cpp_sha256": "f892d6ea958e789a7ee212d02b66e05abf3bc3d01d13de67c056257c5e599307",
+      "binary_sha256": "2a2dcf5623238a8f32c4c17f34f594435f0c415e645abd4ca0ce1593f6660740",
+      "optimization": "-O3",
+      "fastapprox_float_golden_checks": 7,
+      "color_limiter_cases": 100005,
+      "negative_gain_zero_settle_rates": 3,
+      "tiny_negative_db_endpoint_checks": 6,
+      "nonfinite_parameter_reset_regression": true,
+      "nonfinite_sample_rate_regression": true,
+      "edge_checks": {
+        "edge_frames": 5050660,
+        "edge_process_calls": 58460,
+        "edge_sample_comparisons": 7575990,
+        "edge_guard_checks": 2829312,
+        "zero_frame_null_buffer_calls": 484,
+        "mono_to_stereo_sample_checks": 1262665,
+        "rate_io_cases": 44,
+        "edge_inplace_maximum_absolute_error": 0,
+        "status": "PASS"
+      }
+    }
+  }
+}

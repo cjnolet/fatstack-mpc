@@ -1,0 +1,161 @@
+{
+  "compile_command": [
+    "clang++",
+    "-std=c++17",
+    "-O3",
+    "-ffp-contract=off",
+    "-fno-fast-math",
+    "-shared",
+    "-dynamiclib",
+    "-fvisibility=hidden",
+    "-isystem",
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v5-2026-12-15/hp/arithmetic.cpp",
+    "-o",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v5-2026-12-15/hp/state-grid/libarithmetic.dylib"
+  ],
+  "library_sha256": "20a553d4b4a712f45e5d6c961c06219a4a7f262ef3d3a1f7aae912f7915099b8",
+  "both_rates_accepted": false,
+  "rates": [
+    {
+      "sample_rate": 48000,
+      "configuration_count": 1104,
+      "full_evaluation_count": 31,
+      "baseline": {
+        "per_probe": {
+          "impulse_train": {
+            "rmse": 6.263012386053252e-08,
+            "max_abs": 9.387731552124023e-07,
+            "squared_error": 5.14134168670784e-10,
+            "samples": 131072,
+            "exact_samples": 0
+          },
+          "noise_pow2_high": {
+            "rmse": 7.821822205807389e-06,
+            "max_abs": 2.5410205125808716e-05,
+            "squared_error": 8.019103268111853e-06,
+            "samples": 131072,
+            "exact_samples": 11
+          },
+          "noise_pow2_low": {
+            "rmse": 3.055399299143511e-08,
+            "max_abs": 9.92586137726903e-08,
+            "squared_error": 1.2236180523852314e-10,
+            "samples": 131072,
+            "exact_samples": 11
+          },
+          "noise_pow2_mid": {
+            "rmse": 9.777277757259236e-07,
+            "max_abs": 3.1762756407260895e-06,
+            "squared_error": 1.252984885642477e-07,
+            "samples": 131072,
+            "exact_samples": 11
+          },
+          "noise_ratio_0037": {
+            "rmse": 2.4710066621437135e-07,
+            "max_abs": 8.67992639541626e-07,
+            "squared_error": 8.003091070135325e-09,
+            "samples": 131072,
+            "exact_samples": 11
+          },
+          "noise_ratio_027": {
+            "rmse": 1.832747666210381e-06,
+            "max_abs": 5.843117833137512e-06,
+            "squared_error": 4.4026613045652323e-07,
+            "samples": 131072,
+            "exact_samples": 18
+          },
+          "nyquist_steps": {
+            "rmse": 6.498884979778533e-05,
+            "max_abs": 0.00017549097537994385,
+            "squared_error": 0.0005535892239861813,
+            "samples": 131072,
+            "exact_samples": 6
+          }
+        },
+        "total": {
+          "rmse": 2.4753390333701005e-05,
+          "max_abs": 0.00017549097537994385,
+          "squared_error": 0.000562182531460358,
+          "samples": 917504,
+          "exact_samples": 68
+        }
+      },
+      "best_rmse_id": 11,
+      "smallest_max_id": 6,
+      "accepted_ids": [],
+      "all_probe_accepted_ids": []
+    },
+    {
+      "sample_rate": 96000,
+      "configuration_count": 1248,
+      "full_evaluation_count": 32,
+      "baseline": {
+        "per_probe": {
+          "impulse_train": {
+            "rmse": 1.8222202804101738e-07,
+            "max_abs": 1.7136590031441301e-06,
+            "squared_error": 4.352228393403197e-09,
+            "samples": 131072,
+            "exact_samples": 0
+          },
+          "noise_pow2_high": {
+            "rmse": 2.3096959462549453e-05,
+            "max_abs": 6.80685043334961e-05,
+            "squared_error": 6.992291907694137e-05,
+            "samples": 131072,
+            "exact_samples": 2
+          },
+          "noise_pow2_low": {
+            "rmse": 9.02224979005838e-08,
+            "max_abs": 2.658925950527191e-07,
+            "squared_error": 1.0669390728293056e-09,
+            "samples": 131072,
+            "exact_samples": 2
+          },
+          "noise_pow2_mid": {
+            "rmse": 2.8871199328186816e-06,
+            "max_abs": 8.508563041687012e-06,
+            "squared_error": 1.0925456105772089e-06,
+            "samples": 131072,
+            "exact_samples": 2
+          },
+          "noise_ratio_0037": {
+            "rmse": 6.440962410665021e-07,
+            "max_abs": 2.184824552386999e-06,
+            "squared_error": 5.43765256937141e-08,
+            "samples": 131072,
+            "exact_samples": 7
+          },
+          "noise_ratio_027": {
+            "rmse": 4.1343012054472025e-06,
+            "max_abs": 1.5848316252231598e-05,
+            "squared_error": 2.240341142059377e-06,
+            "samples": 131072,
+            "exact_samples": 6
+          },
+          "nyquist_steps": {
+            "rmse": 0.00042654721807867127,
+            "max_abs": 0.0014659911394119263,
+            "squared_error": 0.023847571193941663,
+            "samples": 131072,
+            "exact_samples": 15
+          }
+        },
+        "total": {
+          "rmse": 0.0001614673265931472,
+          "max_abs": 0.0014659911394119263,
+          "squared_error": 0.0239208867954644,
+          "samples": 917504,
+          "exact_samples": 34
+        }
+      },
+      "best_rmse_id": 1123,
+      "smallest_max_id": 1123,
+      "accepted_ids": [
+        1123
+      ],
+      "all_probe_accepted_ids": []
+    }
+  ]
+}
