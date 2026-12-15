@@ -1,0 +1,224 @@
+#include "FatstackCore.h"
+#include <cstdio>
+#include <memory>
+#include <vector>
+
+// Skin-feature snapshot. The first four parameter IDs retain compatibility.
+// Polyphase FIR oversampling, aligned dry/wet mixing, loudness compensation,
+// and four non-automatable peak-meter parameters are added around the core.
+class FatstackSkin final : public mpc::Plugin {
+    static constexpr int maximumFactor = 8;
+    static constexpr int latency = 32;
+    static constexpr int transitionLength = 512;
+    struct Engine {
+        FatstackCore core;
+        std::array<std::array<float, 64>, 2> inputHistory{}, directDelay{};
+        std::array<std::array<float, 512>, 2> filteredHistory{};
+        std::array<std::vector<float>, 2> upsampled;
+        std::vector<double> taps;
+        size_t inputCursor = 0, highCursor = 0;
+        int factor = 1;
+        void prepare(double rate, int frames, int selectedFactor) {
+            factor = selectedFactor;
+            for (auto& values : upsampled) values.resize(static_cast<size_t>(frames * maximumFactor));
+            taps.resize(static_cast<size_t>(32 * factor + 1));
+            const double cutoff = .46 / factor;
+            double total = 0;
+            for (size_t i = 0; i < taps.size(); ++i) {
+                const double t = double(i) - double(taps.size() - 1) / 2;
+                const double sinc = t == 0 ? 2 * cutoff : std::sin(2 * pi * cutoff * t) / (pi * t);
+                const double window = .42 - .5 * std::cos(2 * pi * double(i) / double(taps.size() - 1))
+                    + .08 * std::cos(4 * pi * double(i) / double(taps.size() - 1));
+                taps[i] = sinc * window; total += taps[i];
+            }
+            for (auto& tap : taps) tap /= total;
+            core.prepare(rate * factor, frames * factor);
+            reset();
+        }
+        void reset() {
+            core.reset(); inputCursor = highCursor = 0;
+            for (auto& v : inputHistory) v.fill(0);
+            for (auto& v : directDelay) v.fill(0);
+            for (auto& v : filteredHistory) v.fill(0);
+        }
+        void parameters(float fatness, float color, float gain) {
+            core.set(0, 0); core.set(1, fatness); core.set(2, color); core.set(3, gain);
+        }
+        void render(const float* const* inputs, int channels, int offset, int count, float* const* output) {
+            for (int n = 0; n < count; ++n) {
+                for (int channel = 0; channel < 2; ++channel) {
+                    float sample = inputs[channel < channels ? channel : 0][offset + n];
+                    if (!std::isfinite(sample)) sample = 0;
+                    inputHistory[static_cast<size_t>(channel)][inputCursor & 63u] = sample;
+                    for (int phase = 0; phase < factor; ++phase) {
+                        double value = sample;
+                        if (factor != 1) {
+                            value = 0;
+                            for (size_t k = 0, tap = static_cast<size_t>(phase); tap < taps.size(); ++k, tap += static_cast<size_t>(factor))
+                                value += inputHistory[static_cast<size_t>(channel)][(inputCursor - k) & 63u] * taps[tap] * factor;
+                        }
+                        upsampled[static_cast<size_t>(channel)][static_cast<size_t>(n * factor + phase)] = static_cast<float>(value);
+                    }
+                }
+                ++inputCursor;
+            }
+            const float* in[2] = {upsampled[0].data(), upsampled[1].data()};
+            float* out[2] = {upsampled[0].data(), upsampled[1].data()};
+            mpc::ProcessContext context;
+            context.inputs = in; context.outputs = out; context.numInputs = context.numOutputs = 2;
+            context.numFrames = count * factor;
+            core.process(context);
+            for (int n = 0; n < count; ++n) {
+                for (int phase = 0; phase < factor; ++phase) {
+                    for (int channel = 0; channel < 2; ++channel) {
+                        const float sample = upsampled[static_cast<size_t>(channel)][static_cast<size_t>(n * factor + phase)];
+                        filteredHistory[static_cast<size_t>(channel)][highCursor & 511u] = sample;
+                        if (phase == 0) {
+                            double value = 0;
+                            if (factor == 1) {
+                                directDelay[static_cast<size_t>(channel)][highCursor & 63u] = sample;
+                                value = directDelay[static_cast<size_t>(channel)][(highCursor - latency) & 63u];
+                            } else {
+                                for (size_t tap = 0; tap < taps.size(); ++tap)
+                                    value += filteredHistory[static_cast<size_t>(channel)][(highCursor - tap) & 511u] * taps[tap];
+                            }
+                            output[channel][n] = static_cast<float>(value);
+                        }
+                    }
+                    ++highCursor;
+                }
+            }
+        }
+    };
+public:
+    static mpc::PluginInfo makeInfo() {
+        auto info = FatstackCore::makeInfo(); info.version = 202; info.latencySamples = latency;
+        return info;
+    }
+    FatstackSkin() : mpc::Plugin(makeInfo()) {
+        using namespace mpc;
+        addParam(floatParam("output", "Output", -24, 6, 0, "dB", 1));
+        addParam(floatParam("fatness", "Fatness", 0, 100, 0, "%", 0));
+        addParam(floatParam("color", "Color", 0, 100, 0, "%", 0));
+        addParam(floatParam("gain", "Gain", -24, 24, 0, "dB", 1));
+        auto oversampling = choiceParam("oversampling", "Oversampling", {"1x", "2x", "4x", "8x"}, 2);
+        oversampling.automatable = false; addParam(oversampling);
+        addParam(boolParam("auto_gain", "Auto Gain", true));
+        addParam(floatParam("mix", "Mix", 0, 100, 100, "%", 0));
+        const char* ids[] = {"meter_in_l", "meter_in_r", "meter_out_l", "meter_out_r"};
+        const char* names[] = {"In L", "In R", "Out L", "Out R"};
+        for (int i = 0; i < 4; ++i) {
+            auto meter = floatParam(ids[i], names[i], -60, 0, -60, "dBFS", 1);
+            meter.automatable = false; addParam(meter);
+        }
+        addProgram("Init", {0, 0, 0, 0, 2, 1, 100, -60, -60, -60, -60});
+        addProgram("House Bass", {-3, 55, 35, 0, 2, 1, 100, -60, -60, -60, -60});
+        addProgram("Drum Bus", {-3, 35, 55, 0, 2, 1, 100, -60, -60, -60, -60});
+        addProgram("Supersaw", {-4, 50, 65, 0, 2, 1, 100, -60, -60, -60, -60});
+        addProgram("Festival Drop", {-5, 80, 65, 0, 2, 1, 100, -60, -60, -60, -60});
+        addProgram("Warm Vocals", {-2, 20, 35, 0, 2, 1, 100, -60, -60, -60, -60});
+        addProgram("Master Glue", {-1, 12, 50, 0, 2, 1, 100, -60, -60, -60, -60});
+    }
+    void prepare(double rate, int maxFrames) override {
+        sampleRate = std::isfinite(rate) ? std::clamp(rate, 8000.0, 384000.0) : 44100;
+        capacity = std::max(512, maxFrames);
+        for (size_t i = 0; i < engines.size(); ++i) engines[i].prepare(sampleRate, capacity, 1 << i);
+        for (auto& v : wet) v.resize(static_cast<size_t>(capacity));
+        for (auto& v : oldWet) v.resize(static_cast<size_t>(capacity));
+        smooth = 1 - std::exp(-1 / (.02 * sampleRate));
+        // Match average programme level without riding individual drum hits.
+        energySmooth = 1 - std::exp(-1 / (1.0 * sampleRate));
+        meterRelease = std::exp(-1 / (.3 * sampleRate));
+        meterUpdateInterval = std::max(1, static_cast<int>(std::lround(sampleRate / 30)));
+        reset();
+    }
+    void reset() override {
+        for (auto& engine : engines) {
+            engine.parameters(safe(1), safe(2), safe(3)); engine.reset();
+        }
+        activeMode = previousMode = std::clamp(static_cast<int>(safe(4)), 0, 3);
+        transition = 0; dryCursor = 0;
+        for (auto& v : dry) v.fill(0);
+        meterPeaks.fill(0); inputEnergy = wetEnergy = 0;
+        meterUpdateFrames = meterUpdateInterval;
+        autoLevel = 1; autoBlend = safe(5); mix = safe(6) * .01; outputLevel = db(safe(0));
+    }
+    void process(mpc::ProcessContext& context) override {
+        if (context.numInputs < 1 || context.numOutputs < 1 || capacity <= 0) return;
+        const int desired = std::clamp(static_cast<int>(safe(4)), 0, 3);
+        const float fatness = safe(1), color = safe(2), gain = safe(3);
+        for (auto& engine : engines) engine.parameters(fatness, color, gain);
+        if (desired != activeMode) {
+            previousMode = activeMode; activeMode = desired;
+            engines[static_cast<size_t>(activeMode)].reset(); transition = transitionLength;
+        }
+        const double targetMix = safe(6) * .01, targetAuto = safe(5), targetOutput = db(safe(0));
+        float* mainOutput[2] = {wet[0].data(), wet[1].data()};
+        float* priorOutput[2] = {oldWet[0].data(), oldWet[1].data()};
+        for (int offset = 0; offset < context.numFrames; offset += capacity) {
+            const int count = std::min(capacity, context.numFrames - offset);
+            engines[static_cast<size_t>(activeMode)].render(context.inputs, context.numInputs, offset, count, mainOutput);
+            if (transition > 0) engines[static_cast<size_t>(previousMode)].render(context.inputs, context.numInputs, offset, count, priorOutput);
+            for (int n = 0; n < count; ++n) {
+                double input[2], delayed[2], effected[2];
+                const double fade = transition > 0 ? 1 - double(transition) / transitionLength : 1;
+                for (int channel = 0; channel < 2; ++channel) {
+                    input[channel] = context.inputs[channel < context.numInputs ? channel : 0][offset + n];
+                    if (!std::isfinite(input[channel])) input[channel] = 0;
+                    dry[static_cast<size_t>(channel)][dryCursor & 63u] = static_cast<float>(input[channel]);
+                    delayed[channel] = dry[static_cast<size_t>(channel)][(dryCursor - latency) & 63u];
+                    effected[channel] = mainOutput[channel][n];
+                    if (transition > 0) effected[channel] = priorOutput[channel][n] * (1 - fade) + effected[channel] * fade;
+                    meterPeaks[static_cast<size_t>(channel)] = std::max(std::abs(input[channel]), meterPeaks[static_cast<size_t>(channel)] * meterRelease);
+                }
+                ++dryCursor; if (transition > 0) --transition;
+                const double inputPower = .5 * (delayed[0] * delayed[0] + delayed[1] * delayed[1]);
+                const double wetPower = .5 * (effected[0] * effected[0] + effected[1] * effected[1]);
+                inputEnergy += energySmooth * (inputPower - inputEnergy);
+                wetEnergy += energySmooth * (wetPower - wetEnergy);
+                const double desiredAuto = inputEnergy > 1e-12 && wetEnergy > 1e-14
+                    ? std::clamp(std::sqrt(inputEnergy / wetEnergy), .0158489319, 3.98107171) : 1;
+                autoLevel += smooth * (desiredAuto - autoLevel);
+                autoBlend += smooth * (targetAuto - autoBlend);
+                mix += smooth * (targetMix - mix);
+                outputLevel += smooth * (targetOutput - outputLevel);
+                for (int channel = 0; channel < std::min(context.numOutputs, 2); ++channel) {
+                    const double compensated = effected[channel] * (1 + autoBlend * (autoLevel - 1));
+                    const double value = (delayed[channel] * (1 - mix) + compensated * mix) * outputLevel;
+                    context.outputs[channel][offset + n] = static_cast<float>(value);
+                    meterPeaks[static_cast<size_t>(channel + 2)] = std::max(std::abs(value), meterPeaks[static_cast<size_t>(channel + 2)] * meterRelease);
+                }
+            }
+        }
+        for (int i = 0; i < 4; ++i) set(i + 7, static_cast<float>(20 * std::log10(std::max(meterPeaks[static_cast<size_t>(i)], 1e-3))));
+        // The MPC caches parameter values for its skin. Atomic writes alone
+        // become visible only on an incidental host refresh. Publish the four
+        // volatile outputs at 30 Hz, independently of the audio block size.
+        // Four bounded host callbacks per tick; the meters remain excluded
+        // from automation lanes. No allocation, locks, or I/O here.
+        meterUpdateFrames += context.numFrames;
+        if (meterUpdateFrames >= meterUpdateInterval) {
+            meterUpdateFrames %= meterUpdateInterval;
+            for (int i = 7; i < 11; ++i) notifyHostParameterChanged(i);
+        }
+    }
+    bool formatValue(int index, float plain, std::string& result) override {
+        char text[48];
+        if (index == 0 || index == 3) std::snprintf(text, sizeof text, "%.1f dB", double(plain));
+        else if (index == 1 || index == 2 || index == 6) std::snprintf(text, sizeof text, "%.0f %%", double(plain));
+        else return false;
+        result = text; return true;
+    }
+private:
+    float safe(int index) const { const float v = get(index); return std::isfinite(v) ? v : param(index).def; }
+    std::array<Engine, 4> engines;
+    std::array<std::vector<float>, 2> wet, oldWet;
+    std::array<std::array<float, 64>, 2> dry{};
+    std::array<double, 4> meterPeaks{};
+    size_t dryCursor = 0;
+    int capacity = 0, activeMode = 2, previousMode = 2, transition = 0;
+    int meterUpdateFrames = 0, meterUpdateInterval = 1470;
+    double sampleRate = 44100, smooth = .001, energySmooth = .0001, meterRelease = .999;
+    double inputEnergy = 0, wetEnergy = 0, autoLevel = 1, autoBlend = 1, mix = 1, outputLevel = 1;
+};
+MPC_PLUGIN_ENTRY(FatstackSkin)

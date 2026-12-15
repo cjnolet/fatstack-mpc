@@ -1,0 +1,94 @@
+#include "mpc_vst2_abi.h"
+#include <algorithm>
+#include <array>
+#include <cmath>
+#include <dlfcn.h>
+#include <iostream>
+#include <stdexcept>
+#include <vector>
+
+// Model a host that keeps a cached UI value and updates it only when notified.
+// This catches the hardware regression that ordinary getParameter tests miss.
+struct Host {
+    std::array<float, 4> cached{};
+    std::array<std::vector<int>, 4> ticks;
+    int frames = 0, unexpected = 0;
+    bool invalid = false;
+};
+static Host* active = nullptr;
+static VstIntPtr callback(AEffect*, VstInt32 opcode, VstInt32 index, VstIntPtr, void*, float value) {
+    if (opcode == audioMasterVersion) return 2400;
+    if (opcode == audioMasterAutomate && active) {
+        if (index < 7 || index > 10) { ++active->unexpected; return 0; }
+        active->invalid |= !std::isfinite(value) || value < 0 || value > 1;
+        active->cached[static_cast<size_t>(index - 7)] = value;
+        active->ticks[static_cast<size_t>(index - 7)].push_back(active->frames);
+    }
+    return 0;
+}
+static void require(bool ok, const char* text) { if (!ok) throw std::runtime_error(text); }
+int main(int argc, char** argv) {
+    try {
+        require(argc == 2, "Expected native plugin path");
+        void* library = dlopen(argv[1], RTLD_NOW | RTLD_LOCAL);
+        require(library != nullptr, "Plugin could not be loaded");
+        using Entry = AEffect* (*)(audioMasterCallback);
+        auto entry = reinterpret_cast<Entry>(dlsym(library, "VSTPluginMain"));
+        require(entry != nullptr, "VSTPluginMain missing");
+        double largestGapMs = 0;
+        int cases = 0;
+        for (int rate : {44100, 48000, 96000}) for (int block : {32, 128, 512}) {
+            Host host;
+            active = &host;
+            AEffect* effect = entry(callback);
+            require(effect != nullptr && effect->numParams == 11, "Plugin identity changed");
+            effect->dispatcher(effect, effOpen, 0, 0, nullptr, 0);
+            effect->dispatcher(effect, effSetSampleRate, 0, 0, nullptr, float(rate));
+            effect->dispatcher(effect, effSetBlockSize, 0, block, nullptr, 0);
+            effect->dispatcher(effect, effMainsChanged, 0, 1, nullptr, 0);
+            for (int i = 7; i < 11; ++i)
+                require(effect->dispatcher(effect, effCanBeAutomated, i, 0, nullptr, 0) == 0,
+                        "Live meter became automatable");
+            std::array<std::vector<float>, 2> input, output;
+            for (auto& c : input) c.resize(static_cast<size_t>(block));
+            for (auto& c : output) c.resize(static_cast<size_t>(block));
+            float* ins[] = {input[0].data(), input[1].data()};
+            float* outs[] = {output[0].data(), output[1].data()};
+            const int total = rate * 3;
+            bool sawInput = false, sawOutput = false;
+            for (int offset = 0; offset < total; offset += block) {
+                const int count = std::min(block, total - offset);
+                for (int n = 0; n < count; ++n) {
+                    const float sample = offset + n < rate / 2
+                        ? float(.5 * std::sin(6.283185307179586 * 997 * (offset + n) / rate)) : 0;
+                    input[0][static_cast<size_t>(n)] = sample;
+                    input[1][static_cast<size_t>(n)] = sample * .5f;
+                }
+                host.frames += count;
+                effect->processReplacing(effect, ins, outs, count);
+                sawInput |= host.cached[0] > .8f && host.cached[1] > .7f;
+                sawOutput |= host.cached[2] > .5f && host.cached[3] > .4f;
+            }
+            require(!host.invalid && host.unexpected == 0, "Invalid or unrelated host notification");
+            require(sawInput && sawOutput, "Cached UI meters did not respond to audio");
+            for (int i = 0; i < 4; ++i) {
+                const auto& ticks = host.ticks[static_cast<size_t>(i)];
+                require(ticks.size() >= 89 && ticks.size() <= 92, "Meter cadence is not 30 Hz");
+                require(host.cached[static_cast<size_t>(i)] == 0, "Cached meter did not decay to silence");
+                for (size_t n = 1; n < ticks.size(); ++n) {
+                    const int gap = ticks[n] - ticks[n - 1];
+                    require(gap <= int(std::lround(rate / 30.0)) + block, "Stale cached meter value");
+                    require(gap >= int(std::lround(rate / 30.0)) - block, "Excessive meter callbacks");
+                    largestGapMs = std::max(largestGapMs, 1000.0 * gap / rate);
+                }
+            }
+            effect->dispatcher(effect, effMainsChanged, 0, 0, nullptr, 0);
+            effect->dispatcher(effect, effClose, 0, 0, nullptr, 0);
+            active = nullptr;
+            ++cases;
+        }
+        dlclose(library);
+        std::cout << "PASS " << cases << " cached-host cases: 30 Hz notifications, four responsive meters, silence release, no control automation; largest gap " << largestGapMs << " ms\n";
+        return 0;
+    } catch (const std::exception& e) { std::cerr << "FAIL " << e.what() << '\n'; return 1; }
+}
