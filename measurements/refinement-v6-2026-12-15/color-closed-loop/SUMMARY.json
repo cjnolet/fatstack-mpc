@@ -1,0 +1,67 @@
+{
+  "scope": "Four frozen Color histories; direct b0 and conditional equation centers only. No target/BW fit, endpoint lookup or newly selected production algorithm.",
+  "all_gates_pass": true,
+  "histories": [
+    {
+      "family": "immediate",
+      "history": "no_loop",
+      "b0": 1.2481098175048828,
+      "b0_bits": 1067434512,
+      "b0_ULP_from_immediate_no_loop": 0,
+      "a1_equation_center_bits": 3217137456,
+      "a2_equation_center_bits": 1059846624,
+      "b2_equation_center_bits": 1054403485,
+      "left_endpoint_max_vs_baseline": 0.0,
+      "left_endpoint_rms_vs_baseline": 0.0
+    },
+    {
+      "family": "delayed",
+      "history": "no_loop",
+      "b0": 1.2481094598770142,
+      "b0_bits": 1067434509,
+      "b0_ULP_from_immediate_no_loop": -3,
+      "a1_equation_center_bits": 3217137465,
+      "a2_equation_center_bits": 1059846638,
+      "b2_equation_center_bits": 1054403497,
+      "left_endpoint_max_vs_baseline": 1.7905676941154525e-12,
+      "left_endpoint_rms_vs_baseline": 3.3665884902780706e-14
+    },
+    {
+      "family": "immediate",
+      "history": "one_loop",
+      "b0": 1.2481098175048828,
+      "b0_bits": 1067434512,
+      "b0_ULP_from_immediate_no_loop": 0,
+      "a1_equation_center_bits": 3217137456,
+      "a2_equation_center_bits": 1059846624,
+      "b2_equation_center_bits": 1054403481,
+      "left_endpoint_max_vs_baseline": 3.694822225952521e-13,
+      "left_endpoint_rms_vs_baseline": 5.737630877448328e-15
+    },
+    {
+      "family": "immediate",
+      "history": "four_loops",
+      "b0": 1.2481098175048828,
+      "b0_bits": 1067434512,
+      "b0_ULP_from_immediate_no_loop": 0,
+      "a1_equation_center_bits": 3217137456,
+      "a2_equation_center_bits": 1059846624,
+      "b2_equation_center_bits": 1054403505,
+      "left_endpoint_max_vs_baseline": 1.8189894035458565e-12,
+      "left_endpoint_rms_vs_baseline": 2.8350311260409022e-14
+    }
+  ],
+  "component_spans_float_bits": {
+    "b0_bits": 3,
+    "a1_equation_center_bits": 9,
+    "a2_equation_center_bits": 14,
+    "b2_equation_center_bits": 24
+  },
+  "interpretation": [
+    "Delayed first wake changes directb0 by\u22123ULP; it is an initialization/history observation, not proof that the held endpoint equals an intended target.",
+    "One/four closed loops retain identical first two odd impulse samples while later response changes. Unchangedb0 does not imply an unchanged coefficient vector.",
+    "Theb2 equation centers differ by24ULP between one/four loops. Centers are not exact-bit selections; observed spans do not exceed the conditional32ULP fixed-target self-correcting box.",
+    "No netb0 walk does not globally reject previous-target accumulation; rounding drift can be component dependent or cancel.",
+    "Neither general law is uniquely selected. Require a candidate to predict all histories/control phases with unchanged targets before another frozen independent sequence."
+  ]
+}

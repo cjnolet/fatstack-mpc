@@ -1,0 +1,174 @@
+{
+  "scope": "Four-history public black-box Color discriminator; no coefficient target/BW fitting, conditional production lookup or product changes.",
+  "rate": 96000,
+  "host_block": 128,
+  "warmup_cycles": 0,
+  "histories": [
+    "immediate first wake/no loop",
+    "delayed first wake after0.75s never-active Color1 settling/no loop",
+    "immediate wake/one final closed loop",
+    "immediate wake/four closed loops"
+  ],
+  "initial_and_final_controls": {
+    "Fatness": 0.0,
+    "Color": 1.0,
+    "Gain": "Exact public quarter/eighth bins"
+  },
+  "immediate_prime": [
+    0,
+    24000
+  ],
+  "delayed_prime": [
+    72000,
+    96000
+  ],
+  "loop_events": [
+    {
+      "frame": 288000,
+      "mod32": 0,
+      "full_loop_control": 0.04
+    },
+    {
+      "frame": 312000,
+      "mod32": 0,
+      "full_loop_control": 1.0
+    },
+    {
+      "frame": 336000,
+      "mod32": 0,
+      "full_loop_control": 0.04
+    },
+    {
+      "frame": 360000,
+      "mod32": 0,
+      "full_loop_control": 1.0
+    },
+    {
+      "frame": 384000,
+      "mod32": 0,
+      "full_loop_control": 0.04
+    },
+    {
+      "frame": 408000,
+      "mod32": 0,
+      "full_loop_control": 1.0
+    },
+    {
+      "frame": 432000,
+      "mod32": 0,
+      "full_loop_control": 0.04
+    },
+    {
+      "frame": 456000,
+      "mod32": 0,
+      "full_loop_control": 1.0
+    }
+  ],
+  "one_loop": "Use only final down/up events; all earlier frames sendFatness0 noop. No-loop controls sendFatness0 at all same frames.",
+  "shared_input_guard": "After primes, all histories share exactly the same raw9.8e-6 right sine,40Hz in each down slot and6720Hz otherwise, regardless of actual Color event. Slots last0.25s, shorter than idle timer.",
+  "late_wake_split": "All histories have identical Fatness0 noop at72000 to align delayed first wake with a host-call boundary.",
+  "probe_frame": 480000,
+  "probe_mod32": 0,
+  "final_return_frame": 456000,
+  "return_to_probe_seconds": 0.25,
+  "endpoint_frames": 16384,
+  "gate_validation_window": [
+    240000,
+    496384
+  ],
+  "gate_criteria": [
+    "Quarter/eighth right raw samples agree by exactpower2 throughout post-settling loop/probe interval.",
+    "Quarter full stereo output peak stays below activity boundary throughout that interval; preserve every transition peak.",
+    "Each high-frequency return provides inferred pregain Color output above boundary before one second can elapse; report longest quiet64 chunk run.",
+    "Left pulse-minus-zero responses agree after known4/8 rescaling within2e-17 FS. Stop isolated-law interpretation if any gate/scalar criterion fails."
+  ],
+  "hypotheses": [
+    "Delayed settled first wake can expose initialization/target versus accumulated endpoint; it is not assumed to reveal target bits until audio supports that interpretation.",
+    "A self-correcting target-minus-current32-add ramp has bounded held error at a fixed same-binade target. Under equal settled control targets, endpoint span beyond32ULP across histories contradicts that restricted family.",
+    "A previous-target difference applied to current32times without reset can retain cumulative drift and loop-count dependence. Absence of net drift does not rule it out because per-cycle errors can cancel.",
+    "Parameter-event resets or residual control-state differences are alternative explanations; fixed event/frame/noop/elapsed-time controls and full right output remain available to test them."
+  ],
+  "analysis": "Complete raw recordings and fixed endpoint windows; matchedzero/even/odd and first-sample feedthrough diagnostics. No gain fit, alignment or trimming to claim reference equivalence. No new general model selected in this measurement run.",
+  "inputs": [
+    {
+      "file": "input-immediate/zero.wav",
+      "sha256": "42febfa94f83b2072d9f3f59d7614234520e20ec40d6d47f4f0026af5a71cb2b",
+      "family": "immediate",
+      "probe": "zero",
+      "left_amplitude": 0.0,
+      "frames": 496421
+    },
+    {
+      "file": "input-immediate/positive_full.wav",
+      "sha256": "dfc0191f25826e4942e8c11b499f1971f62af786fbf9e398cd1d0a97b0c8404b",
+      "family": "immediate",
+      "probe": "positive_full",
+      "left_amplitude": 7.62939453125e-06,
+      "frames": 496421
+    },
+    {
+      "file": "input-immediate/negative_full.wav",
+      "sha256": "d5b2dd4dbcd054db0f175b37bd9cfca17c879e1d52c8731c07538fddd0be6cf5",
+      "family": "immediate",
+      "probe": "negative_full",
+      "left_amplitude": -7.62939453125e-06,
+      "frames": 496421
+    },
+    {
+      "file": "input-immediate/positive_half.wav",
+      "sha256": "3de13d73351277f34eb71163f7275e10b0d82fc7c0010a7e7b81e91c4250272c",
+      "family": "immediate",
+      "probe": "positive_half",
+      "left_amplitude": 3.814697265625e-06,
+      "frames": 496421
+    },
+    {
+      "file": "input-immediate/negative_half.wav",
+      "sha256": "6eddf59e0a7543f260d929219df0da37c544885aa205b9039353d9af4225f3c8",
+      "family": "immediate",
+      "probe": "negative_half",
+      "left_amplitude": -3.814697265625e-06,
+      "frames": 496421
+    },
+    {
+      "file": "input-delayed/zero.wav",
+      "sha256": "0d89e80a7584a59127544e67657d322c3fd0dd7f66d7b2e95b7322a794288ead",
+      "family": "delayed",
+      "probe": "zero",
+      "left_amplitude": 0.0,
+      "frames": 496421
+    },
+    {
+      "file": "input-delayed/positive_full.wav",
+      "sha256": "15915cc3f21e18777b69af8f04b7ce4bc8a578acfc9132bf4055ef2e6001190d",
+      "family": "delayed",
+      "probe": "positive_full",
+      "left_amplitude": 7.62939453125e-06,
+      "frames": 496421
+    },
+    {
+      "file": "input-delayed/negative_full.wav",
+      "sha256": "241e8f6c3945eb6df39aba628f2556e95261ba7aa28b8c1de5d701092b506214",
+      "family": "delayed",
+      "probe": "negative_full",
+      "left_amplitude": -7.62939453125e-06,
+      "frames": 496421
+    },
+    {
+      "file": "input-delayed/positive_half.wav",
+      "sha256": "fbd93a6b0a4cdae0f686585b2c87987bbb8dcaf00c2e4eafdedf57ddc6d562e1",
+      "family": "delayed",
+      "probe": "positive_half",
+      "left_amplitude": 3.814697265625e-06,
+      "frames": 496421
+    },
+    {
+      "file": "input-delayed/negative_half.wav",
+      "sha256": "17fbf4f6c6c934c2b9ca7707c72ee076e6627f19f16c751a38632866caa68dc0",
+      "family": "delayed",
+      "probe": "negative_half",
+      "left_amplitude": -3.814697265625e-06,
+      "frames": 496421
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+Building FATSTACK by Corey Nolet  (/Users/cnolet/Documents/New project 2/FATSTACK-skin-commit-20261215/mpc-skin/plugins/Fatstack)
+  MPC Plugin SDK 1.1
+  toolchain: zig   target: all   release
+Using zig 0.17.1 (from /Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/.sdk-tools/zigenv)
+
+[1/7] Native build (for host_sim and testing on this computer)
+  [native] compiling 1 source file -> build/native/fatstack.dylib
+  [native] ok (380 KB, 1.6s)
+
+[2/7] Parameter dump (host_sim) -> build/params.json
+  host_sim dump -> build/params.json
+
+[3/7] arm32 build (MPC Live/X/One (32-bit))
+  [arm32] compiling 1 source file -> build/Corey Nolet - VST - FATSTACK/VST/fatstack-arm32.so
+  [arm32] ok (226 KB, 1.4s)
+
+[4/7] arm64 build (MPC Live II/One+/Key 61/X SE/3 (64-bit))
+  [arm64] compiling 1 source file -> build/Corey Nolet - VST - FATSTACK/VST/fatstack-arm64.so
+  [arm64] ok (275 KB, 1.5s)
+
+[5/7] Assemble output folder: build/Corey Nolet - VST - FATSTACK/
+  copied plugin.json
+  copying hand-written skins/ -> Plugin Skins/ (gen_ui.py not run)
+  copied 1 file from Content/ into Content/
+
+[6/7] version.xml
+  version 0.2.11.0, uiversion 0.1.0.0
+
+[7/7] Validate
+Validating /Users/cnolet/Documents/New project 2/FATSTACK-skin-commit-20261215/mpc-skin/plugins/Fatstack/build/Corey Nolet - VST - FATSTACK
+OK     plugin.json: FATSTACK by Corey Nolet (effect, uid CnFs)
+OK     folder name "Corey Nolet - VST - FATSTACK"
+OK     file32: fatstack-arm32.so is a 32-bit ARM shared object
+OK     file32: needed libraries: libm.so.6, libc.so.6, ld-linux-armhf.so.3, libdl.so.2
+OK     file32: max GLIBC requirement 2.29
+OK     file32: exports VSTPluginMain
+OK     file64: fatstack-arm64.so is a 64-bit AArch64 shared object
+OK     file64: needed libraries: libm.so.6, libc.so.6, libpthread.so.0, libdl.so.2
+OK     file64: max GLIBC requirement 2.29
+OK     file64: exports VSTPluginMain
+OK     uid matches the binary (CnFs)
+OK     name matches the binary (FATSTACK)
+OK     manufacturer matches the binary (Corey Nolet)
+OK     kind matches the binary (effect)
+OK     numInputs matches the binary (2)
+OK     numOutputs matches the binary (2)
+OK     knob 1 (knobs[0]) -> [1] "Fatness", label "Fatness", value "0 %"
+OK     knob 2 (knobs[1]) -> [2] "Color", label "Color", value "0 %"
+OK     knob 3 (knobs[2]) -> [3] "Gain", label "Gain", value "0.0 dB"
+OK     SHIFT knob 1 (shiftKnobs[0]) -> [0] "Output", label "Output", value "0.0 dB"
+OK     SHIFT knob 2 (shiftKnobs[1]) -> [5] "Auto Gain", label "AutoGain", value "Off"
+OK     SHIFT knob 3 (shiftKnobs[2]) -> [6] "Mix", label "Mix", value "100 %"
+OK     TUI.json: Q-Link group rectangles enclose their controls evenly
+OK     TUI.json: all parameter handles are within 0..14
+OK     TUI.json: image artwork-background.png present
+OK     TUI.json: image auto-off.png present
+OK     TUI.json: image auto-on.png present
+OK     TUI.json: image main-bi.png present
+OK     TUI.json: image main-uni.png present
+OK     TUI.json: image meter-clip.png present
+OK     TUI.json: image meter-live.png present
+OK     TUI.json: image mix-live.png present
+OK     TUI.json: image mix-value.png present
+OK     TUI.json: image os-1x-off.png present
+OK     TUI.json: image os-1x-on.png present
+OK     TUI.json: image os-2x-off.png present
+OK     TUI.json: image os-2x-on.png present
+OK     TUI.json: image os-4x-off.png present
+OK     TUI.json: image os-4x-on.png present
+OK     TUI.json: image os-8x-off.png present
+OK     TUI.json: image os-8x-on.png present
+OK     TUI.json: image os-panel.png present
+OK     TUI.json: image output-header.png present
+OK     TUI.json: image output-live.png present
+OK     TUI.json: image output-value.png present
+OK     TUI.json: image value-box.png present
+OK     TUI.json: 1 tab
+OK     Q-Links.json: 1 tab map, all values in range
+OK     version.xml uiversion 0.1.0.0
+OK     Content/: 1 file, 0.0 MB (loaded by the plugin at run time, see framework/mpc_resources.h)
+0 errors, 0 warnings
+
+========================================================================
+Build finished: Corey Nolet - VST - FATSTACK
+  Output folder: /Users/cnolet/Documents/New project 2/FATSTACK-skin-commit-20261215/mpc-skin/plugins/Fatstack/build/Corey Nolet - VST - FATSTACK
+    plugin.json                              749 B
+    version.xml                              153 B
+    Content/THIRD_PARTY_NOTICES.txt          2 KB
+    Plugin Skins/Q-Links.json                1 KB
+    Plugin Skins/TUI.json                    74 KB
+    Plugin Skins/artwork-background.png      1.3 MB
+    Plugin Skins/auto-off.png                275 B
+    Plugin Skins/auto-on.png                 395 B
+    Plugin Skins/main-bi.png                 4.8 MB
+    Plugin Skins/main-uni.png                4.8 MB
+    Plugin Skins/meter-clip.png              32 KB
+    Plugin Skins/meter-live.png              34 KB
+    Plugin Skins/mix-live.png                78 KB
+    Plugin Skins/mix-value.png               365 B
+    Plugin Skins/os-1x-off.png               707 B
+    Plugin Skins/os-1x-on.png                712 B
+    Plugin Skins/os-2x-off.png               903 B
+    Plugin Skins/os-2x-on.png                913 B
+    Plugin Skins/os-4x-off.png               790 B
+    Plugin Skins/os-4x-on.png                798 B
+    Plugin Skins/os-8x-off.png               1007 B
+    Plugin Skins/os-8x-on.png                1006 B
+    Plugin Skins/os-panel.png                200 B
+    Plugin Skins/output-header.png           833 B
+    Plugin Skins/output-live.png             473 KB
+    Plugin Skins/output-value.png            100 B
+    Plugin Skins/value-box.png               104 B
+    VST/fatstack-arm32.so                    226 KB
+    VST/fatstack-arm64.so                    275 KB
+  Native test build: /Users/cnolet/Documents/New project 2/FATSTACK-skin-commit-20261215/mpc-skin/plugins/Fatstack/build/native/fatstack.dylib
+
+Next:
+  * Make a zip for sharing:   python tools/package.py plugins/Fatstack
+  * Or copy the output folder into a folder named "VST2 Plugins" on your MPC's drive (see INSTALL.txt in the zip).

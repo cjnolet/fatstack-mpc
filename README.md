@@ -6,13 +6,11 @@ Version 0.2.6 reconstructs both measured high-pass stages with float state, expl
 
 The four parameter IDs, order, ranges, plugin UID, and seven preset names remain compatible. Color 0 is now the neutral EQ setting; the Init preset and default Color have changed from 50 to 0. Saved projects retain their explicit parameter values and will use the revised DSP.
 
-## MPC skin build 0.2.10
+## MPC skin build 0.2.12
 
-The [MPC skin variant](mpc-skin/README.md) incorporates the other chat's reconciled 0.2.8 artwork, wider Output fader, oversampling, meter notifications, Auto Gain off default, and factory preset loading that preserves Output. Version 0.2.10 shares the measured 0.2.5 core with the raw MPC project and desktop VST3 through a checked source generator. [Core sharing](mpc-skin/CORE-SHARING.md) and [integration evidence](mpc-skin/INTEGRATION.md) document parity and the oversampling rate adaptation. Canonical comparison mode is 1×, Auto Gain off and 100% Mix, with the wrapper's 32-sample delay accounted for only in the internal parity test.
+The [MPC skin variant](mpc-skin/README.md) combines the other chat's 0.2.11 meter-recovery and red clipping indicators with the measured 0.2.6 core through a checked source generator. It preserves the approved artwork/layout, wider Output fader, oversampling, Auto Gain off default, Mix and factory preset loading that preserves Output. All fifteen wrapper parameter IDs remain intact. [Core sharing](mpc-skin/CORE-SHARING.md) and [integration evidence](mpc-skin/INTEGRATION.md) document parity and the oversampling rate adaptation. Canonical comparison mode is 1×, Auto Gain off and 100% Mix, with the wrapper's 32-sample delay accounted for only in the internal parity test.
 
-The installed MPC package is the other chat's 0.2.8; installation and app restart succeeded, with final hardware layout/audio feedback pending. The new 0.2.10 core update is local only.
-
-The skin source remains pinned to the 0.2.5 DSP while the other chat completes its 0.2.11 meter/clip update. Regenerating the new 0.2.6 core and rerunning full parity/UI/meter checks belong to the subsequent 0.2.12+ reconciliation. The generator's canonical-source check therefore reports the pending update in this checkpoint. No skin wrapper, artwork or device files were changed for 0.2.6.
+Version 0.2.12 is local only. The other chat owns hardware trials, installation and app restart. The frozen 0.2.11 package keeps its earlier core for its separate meter/clip trial; this reconciliation does not replace it on the MPC. Host-mode meter recovery tests do not establish the exact firmware failure mechanism or hardware confirmation.
 
 ## Build and use
 

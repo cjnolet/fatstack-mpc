@@ -1,0 +1,86 @@
+{
+  "scope": "Intel output vs frozen public reference, complete raw audio only; silence excluded. Odd blocks reuse main inputs.",
+  "groups": [
+    {
+      "suite": "main",
+      "rate": 44100,
+      "audio_recordings": 56,
+      "passes_1e_minus6": 5,
+      "max_abs_error": 0.2033824920654297,
+      "mean_recording_rmse": 0.00024981311492146995,
+      "samples_over_tolerance": 2648539
+    },
+    {
+      "suite": "main",
+      "rate": 48000,
+      "audio_recordings": 56,
+      "passes_1e_minus6": 10,
+      "max_abs_error": 0.15415161848068237,
+      "mean_recording_rmse": 0.0002571037471768009,
+      "samples_over_tolerance": 2717830
+    },
+    {
+      "suite": "main",
+      "rate": 96000,
+      "audio_recordings": 56,
+      "passes_1e_minus6": 10,
+      "max_abs_error": 0.08154785633087158,
+      "mean_recording_rmse": 0.0007176640195960179,
+      "samples_over_tolerance": 5896752
+    },
+    {
+      "suite": "odd",
+      "rate": 44100,
+      "audio_recordings": 16,
+      "passes_1e_minus6": 0,
+      "max_abs_error": 0.2033824920654297,
+      "mean_recording_rmse": 0.0009396101292358744,
+      "samples_over_tolerance": 1069446
+    },
+    {
+      "suite": "odd",
+      "rate": 48000,
+      "audio_recordings": 16,
+      "passes_1e_minus6": 0,
+      "max_abs_error": 0.15415161848068237,
+      "mean_recording_rmse": 0.0009848104750361623,
+      "samples_over_tolerance": 1067405
+    },
+    {
+      "suite": "odd",
+      "rate": 96000,
+      "audio_recordings": 16,
+      "passes_1e_minus6": 0,
+      "max_abs_error": 0.08154785633087158,
+      "mean_recording_rmse": 0.002263640302550267,
+      "samples_over_tolerance": 2397110
+    },
+    {
+      "suite": "main+odd",
+      "rate": 44100,
+      "audio_recordings": 72,
+      "passes_1e_minus6": 5,
+      "max_abs_error": 0.2033824920654297,
+      "mean_recording_rmse": 0.00040310134032467095,
+      "samples_over_tolerance": 3717985
+    },
+    {
+      "suite": "main+odd",
+      "rate": 48000,
+      "audio_recordings": 72,
+      "passes_1e_minus6": 10,
+      "max_abs_error": 0.15415161848068237,
+      "mean_recording_rmse": 0.00041881635336777,
+      "samples_over_tolerance": 3785235
+    },
+    {
+      "suite": "main+odd",
+      "rate": 96000,
+      "audio_recordings": 72,
+      "passes_1e_minus6": 10,
+      "max_abs_error": 0.08154785633087158,
+      "mean_recording_rmse": 0.001061214304696962,
+      "samples_over_tolerance": 8293862
+    }
+  ]
+}

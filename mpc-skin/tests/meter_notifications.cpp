@@ -11,8 +11,8 @@
 // Model a host that keeps a cached UI value and updates it only when notified.
 // This catches the hardware regression that ordinary getParameter tests miss.
 struct Host {
-    std::array<float, 4> cached{};
-    std::array<std::vector<int>, 4> ticks;
+    std::array<float, 8> cached{};
+    std::array<std::vector<int>, 8> ticks;
     int frames = 0, unexpected = 0;
     bool invalid = false;
 };
@@ -20,7 +20,7 @@ static Host* active = nullptr;
 static VstIntPtr callback(AEffect*, VstInt32 opcode, VstInt32 index, VstIntPtr, void*, float value) {
     if (opcode == audioMasterVersion) return 2400;
     if (opcode == audioMasterAutomate && active) {
-        if (index < 7 || index > 10) { ++active->unexpected; return 0; }
+        if (index < 7 || index > 14) { ++active->unexpected; return 0; }
         active->invalid |= !std::isfinite(value) || value < 0 || value > 1;
         active->cached[static_cast<size_t>(index - 7)] = value;
         active->ticks[static_cast<size_t>(index - 7)].push_back(active->frames);
@@ -67,7 +67,7 @@ int main(int argc, char** argv) {
             Host host;
             active = &host;
             AEffect* effect = entry(callback);
-            require(effect != nullptr && effect->numParams == 11, "Plugin identity changed");
+            require(effect != nullptr && effect->numParams == 15, "Plugin identity changed");
             effect->dispatcher(effect, effOpen, 0, 0, nullptr, 0);
             effect->dispatcher(effect, effSetSampleRate, 0, 0, nullptr, float(rate));
             effect->dispatcher(effect, effSetBlockSize, 0, block, nullptr, 0);
@@ -83,7 +83,7 @@ int main(int argc, char** argv) {
                 require(display == expected, "Oversampling button value selects the wrong mode");
             }
             effect->setParameter(effect, 4, 2.f / 3);
-            for (int i = 7; i < 11; ++i)
+            for (int i = 7; i < 15; ++i)
                 require(effect->dispatcher(effect, effCanBeAutomated, i, 0, nullptr, 0) == 0,
                         "Live meter became automatable");
             std::array<std::vector<float>, 2> input, output;

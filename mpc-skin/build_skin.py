@@ -74,7 +74,7 @@ def fader_frame(value):
     return image
 
 
-def meter_frame(value):
+def meter_frame(value, clipped=False):
     image = Image.new("RGBA", (20, 267), (10, 8, 5, 255))
     draw = ImageDraw.Draw(image)
     count = 25
@@ -84,7 +84,7 @@ def meter_frame(value):
         y = 267 - (step+1)*10
         fraction = step / (count-1)
         lit = displayed >= (step+1)/count
-        colour = (255, int(248-123*fraction), 0, 255) if lit else (55, 28, 4, 255)
+        colour = ((255, 35, 25, 255) if clipped else (255, int(248-123*fraction), 0, 255)) if lit else (55, 28, 4, 255)
         draw.rectangle((1, y, 18, y+7), fill=colour)
     return image
 
@@ -109,6 +109,7 @@ def main():
     strip("main-bi.png", lambda v: knob_frame(v, True))
     strip("mix-live.png", fader_frame)
     strip("meter-live.png", meter_frame)
+    strip("meter-clip.png", lambda value: meter_frame(value, True))
     for on in (False, True):
         image = Image.new("RGBA", (50, 50), (0,0,0,0))
         draw = ImageDraw.Draw(image)
@@ -175,6 +176,9 @@ def main():
     for x,index in ((39,7),(64,8),(1170,9),(1195,10)):
         meter=obj(("version",2),("imageType","FilmStrip"),("colour","0"),("image","meter-live.png"),("numFrames",FRAMES),("handleName","Data"))
         children.append(entry(f"live meter {index}","Image",meter,(x,181,20,267),index))
+        red_meter=obj(("version",2),("imageType","FilmStrip"),("colour","0"),("image","meter-clip.png"),("numFrames",FRAMES),("handleName","Data"))
+        children.append(ui.entry(f"clip meter {index}","Image",red_meter,f"{x} 181 20 267","No","Hide","Always",
+                                 [("Data",f"Parameter {index}")],invalidating=[f"IndexedEnabling/1/2/Parameter {index+4}"]))
     # Native buttons bind directly to the parameter. Captions are baked into
     # their PNGs, with no focusable container or label over their touch targets.
     panel_data=obj(("version",2),("imageType","Regular"),("colour","0"),("image","os-panel.png"))
@@ -198,7 +202,8 @@ def main():
     children.append(entry("Output value","output value",obj(("version",1),("handleName","Data")),(966,456,182,28),0))
     root=ui.component_definition([],children,"ff0d0b10",bg_image=BACKGROUND)
     page=obj(("version",1),("componentDefinitions",obj(("version",2),("importFiles",[]),("localComponentDefinitions",defs))),
-             ("replacementStrings",[obj(("key","Parameter 4"),("value",["1x","2x","4x","8x"])),obj(("key","Parameter 5"),("value",["Off","On"]))]),
+             ("replacementStrings",[obj(("key","Parameter 4"),("value",["1x","2x","4x","8x"])),obj(("key","Parameter 5"),("value",["Off","On"]))]+
+              [obj(("key",f"Parameter {i}"),("value",["Off","On"])) for i in range(11,15)]),
              ("info",obj(("version",1),("type","CompleteDescription"))),
              ("tabs",[obj(("version",1),("tabName","FATSTACK"),("fnKeyIndex",0),("fnKeySubIndex",0),("componentDefinition",root),("qlinkBoundsData",[]))]))
     (SKINS/"TUI.json").write_text(ui.dump_json(obj(("pageData",page)))+"\n")

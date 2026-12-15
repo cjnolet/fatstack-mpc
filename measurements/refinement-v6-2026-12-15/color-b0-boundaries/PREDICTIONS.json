@@ -1,0 +1,26 @@
+{
+  "scope": "Finite boundary diagnostics only, not coefficient/target/BW models or evidence of whole-plugin accuracy.",
+  "phase0_integer_increment": {
+    "prediction": "For each direction, observed adjacent b0 float-bit differences are constant within each floor(n/32) group, where n is the later offset. All coefficients remain in positive[1,2) binade. This tests a constant float-add increment applied before each boundary sample.",
+    "group_rule": "later_offset//32",
+    "acceptance": "Every group with at least2 adjacent differences has zero spread in integer float-bit increments."
+  },
+  "phase1_integer_increment": {
+    "prediction": "Same diagnostic with each floor((n-1)/32) group; tests boundary increment change after the boundary sample.",
+    "group_rule": "(later_offset-1)//32",
+    "acceptance": "Every group with at least2 adjacent differences has zero spread in integer float-bit increments."
+  },
+  "phase0_linear_rounded": {
+    "prediction": "Direct start+position*ramp may alternate neighboring float-bit increments. Each floor(n/32) group has at most1ULP increment spread.",
+    "acceptance": "All populated groups with2 or more differences have spread<=1."
+  },
+  "phase1_linear_rounded": {
+    "prediction": "Same rounded-ramp diagnostic with floor((n-1)/32).",
+    "acceptance": "All populated groups with2 or more differences have spread<=1."
+  },
+  "held32": {
+    "prediction": "Direct b0 bits remain equal within each offset//32 group.",
+    "acceptance": "No observed within-group b0-bit change."
+  },
+  "limitations": "Sparse neighborhoods and hidden control history can leave multiple families compatible. Constant-step tests require scalar/headroom/awake/left-right and exact direct-bit corroboration gates first. A unique general update law may not be inferred. No fitted target, formula, source model or postaudio prediction adjustment."
+}

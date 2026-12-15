@@ -3,7 +3,7 @@
 
 The unmodified simulator assumes every parameter is a persistent control. It
 renders audio after loading a state, so live meter values must then change.
-Only our four named, non-automatable meters are exempt; all seven controls
+Only our eight named, non-automatable meters/clip flags are exempt; all seven controls
 retain the original round-trip check. The original SDK is never modified.
 """
 import argparse
@@ -24,7 +24,7 @@ replacement='''            int meterOutputs = 0;
             for (int i = 0; i < numParams; ++i)
             {
                 const auto& name = p.paramNames[(size_t)i];
-                if (!p.automatable[(size_t)i] && (name == "In L" || name == "In R" || name == "Out L" || name == "Out R"))
+                if (!p.automatable[(size_t)i] && (name == "In L" || name == "In R" || name == "Out L" || name == "Out R" || name == "Clip In L" || name == "Clip In R" || name == "Clip Out L" || name == "Clip Out R"))
                 { ++meterOutputs; continue; }
                 float now = getParam(e, i);'''
 assert source.count(needle)==1

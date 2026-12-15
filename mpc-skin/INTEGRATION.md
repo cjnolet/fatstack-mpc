@@ -1,5 +1,17 @@
 # FATSTACK cross-chat integration
 
+## Local combined candidate 0.2.12
+
+Canonical raw DSP 0.2.6 at root checkpoint `77c791b` (source SHA-256 `c6f67baa4009195b02f52ef749c23173df394e5e8076b35b53e7954ca5ac9167`) is synchronized with the complete meter/clip wrapper from `8ba65f246ad91f9b2479c506a96156f98ced3aca`. Generated core SHA-256 is `7f22d850643119147db289adc8eeef4f5602421f89d7e5c564e39fe8907fabc9`. Production wrapper changes only version 211 to 212; all 24 approved assets, 15 parameter IDs/order, idle recovery, clipping bars, preset/Output behavior and latency are retained.
+
+`integration-v0212/RESULTS.json` records six passing core checks, 17 passing host checks, independent review, native/ARM32/ARM64 builds, zero validator errors/warnings and verified packaging. The historical core205 binary remains the recovery negative control; exact-audio testing uses a separately frozen non-recovery wrapper carrying the same core206, with matching compiler/FP options. Native and sanitized tests each retain 11,624,580 exact same-core audio samples and 54 recovery episodes. The 0.2.12 ZIP SHA-256 is `990f18b63321a94e00b661b7cd274fbfa5f785a7d1ce4d477a893ff87e3c0521`.
+
+This is a local build only. No installation, restart or original-checkout Git mutation was performed by this integration; the parent conversation owns reconciliation/check-in. Recorded installed version 0.2.8 and its historical device evidence remain unchanged. No physical-device or exact commercial-reference claim follows from local canonical parity.
+
+## Meter/clip update 0.2.11
+
+This isolated branch fast-forwards the complete b043ecc reconciliation before adding host-idle meter recovery and per-channel red clipping bars. Canonical DSP 0.2.5, generated core/helper/notices and sync generator remain unchanged. The first eleven parameter IDs/order are retained; four non-automatable bool clip flags are appended at indices 11–14. All 22 existing non-TUI assets, including the normal meter filmstrip, are unchanged; TUI adds conditional red overlays and a new red filmstrip. Output-preserving presets, Auto Gain Off, +10 dB Output, Mix and 32-frame latency remain intact. The prior frozen 0.2.8 ZIP remains the installed device baseline. Version 0.2.11 is local pending approval and a real-device long-idle check; integration-v0211 records tests and package provenance. The other chat continues independent raw-DSP research without wrapper/device changes.
+
 ## Local common-core update 0.2.10
 
 The approved 0.2.9 wrapper/UI now uses canonical root DSP 0.2.5 (`6fd286c1f4768fdfc87805a5164559564360b8c59b7d6a594540f39715e1b1ee`), including measured per-stage idle behavior. The generated adapter retains the same class/entry-point/internal-rate transformations. Production wrapper code changes only version 209 to 210. All 23 approved assets, eleven parameter IDs/order, Output-preserving factory loads, preset/state display refresh, Auto Gain Off default and 32-frame latency are retained. `integration-v0210/` records full synchronization, parity, feature, AGC, native sanitizer, preset, meter, legacy-state, SDK build and package checks. The frozen 0.2.9 and 0.2.8 ZIPs remain unchanged. Version 0.2.10 is a local package only; no device installation, app restart or original-checkout Git operation was performed.
