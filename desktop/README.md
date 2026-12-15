@@ -11,3 +11,5 @@ python3 tools/compare.py generate measurements/input
 python3 tools/compare.py plugins "/path/to/Sausage Fattener.vst3" "build-desktop/Fatstack_artefacts/Release/VST3/FATSTACK.vst3" --list
 ```
 After verifying parameter names and units, repeat with --confirm-gain-db instead of --list. The desktop target uses a generic editor and the same DSP header as MPC; it does not use the MPC skin or factory presets. JUCE 8.0.6 is fetched at configure time; review its AGPL/commercial licensing requirements before distributing binaries or source. No license choice is made here. Build and runtime testing are pending.
+
+For the complete parameter discovery, smoke test, full sweep, reference-only rendering, WAV comparison and numerical tuning workflow, see [Comparison and tuning](../docs/COMPARISON.md). For native ARM64 installation and on-device limitations see [MPC build guide](../docs/BUILD.md). Run commands from the repository root. Do not distribute the JUCE build until licensing is resolved.
