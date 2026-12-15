@@ -57,6 +57,8 @@ for i in range(61):
         y=i*340+323-j*17
         dr.rectangle((1,y,18,y+13),fill=((255,220-j*5,0) if (j+1)*3<=i else (49,25,8)))
 meter.save(out/"meter.png")
+meter.crop((0,0,20,340)).save(out/"meter_off.png")
+meter.crop((0,60*340,20,61*340)).save(out/"meter_on.png")
 # Auto gain checkbox and mix strip.
 for on in (False,True):
     img=Image.new("RGB",(52,52),(13,8,5)); dr=ImageDraw.Draw(img)
@@ -85,8 +87,10 @@ for i,(cx,name) in enumerate([(414,"Fatness"),(783,"Color"),(1152,"Gain")]):
     children.append(entry(name,name,obj(("version",1),("handleName","Data")),xy(cx-156,386,312,365),i+1,"Yes"))
 # Meter widgets use filmstrip with no focus. Host must poll parameter values.
 for x,idx in [(48,6),(78,7),(1432,8),(1463,9)]:
-    children.append(entry(f"meter{idx}","Knob",u.knob_filmstrip_data("meter.png",61),xy(x,341,20,340),idx))
-children.append(label("Oversampling (fixed)",xy(191,811,174,35),text="4x"))
+    children.append(entry(f"meter{idx}","Meter",obj(("version",3),("direction","Up"),("invert",False),("inactiveImage","meter_off.png"),("peakImage","meter_on.png"),("rmsImage","meter_on.png"),("peakHandle",f"Parameter {idx}"),("rmsHandle",f"Parameter {idx}"),("peakHoldHandle",f"Hold/Parameter {idx}"),("peakHoldSize",2),("peakHoldColour","ffffdf35")),xy(x,341,20,340)))
+defs.append(("quality",u.component_definition(u.control_actions("menu overlay"),[entry("value","Label",u.label_data("Value","ffffdf35",24,center),"0 0 142 28")],"00000000")))
+children.append(entry("Oversampling","quality",obj(("version",1),("handleName","Data")),xy(191,811,174,35),10,"Yes"))
+defs.append(("menu overlay",u.overlay_component("MenuOverlay",u.menu_overlay_data(),"ff100c13")))
 children.append(entry("Auto Gain","Button",u.button_data("auto_on.png","auto_off.png",1,1),xy(691,788,52,52),5,"Yes"))
 children.append(entry("Mix","Knob",u.knob_filmstrip_data("mix.png",N,"Horizontal"),xy(990,791,337,48),4,"Yes"))
 children.append(label("Mix value",xy(1360,795,114,37),4))
@@ -94,11 +98,11 @@ defs.append(("knob overlay",u.overlay_component("KnobOverlay",u.knob_overlay_dat
 def tab(name,index,items,rects,bg=""):
     return obj(("version",1),("tabName",name),("fnKeyIndex",index),("fnKeySubIndex",0),("componentDefinition",u.component_definition([],items,"ff100c13",bg_image=bg)),("qlinkBoundsData",rects))
 # Output trim is retained on a separate tab; original main panel stays uncluttered.
-tabs=[tab("FATSTACK",0,children,["200 210 870 300","550 530 650 70"],"background.png"),tab("OUTPUT",1,[entry("Output","Slider",u.slider_data(),"300 200 680 100",0,"Yes")],["290 190 700 120"])]
+tabs=[tab("FATSTACK",0,children,["200 210 870 300","145 530 1055 70"],"background.png"),tab("OUTPUT",1,[entry("Output","Slider",u.slider_data(),"300 200 680 100",0,"Yes")],["290 190 700 120"])]
 info=obj(("version",1),("type","CompleteDescription"))
-tui=obj(("pageData",obj(("version",1),("componentDefinitions",obj(("version",2),("importFiles",[]),("localComponentDefinitions",[obj(("key",k),("value",v)) for k,v in defs]))),("replacementStrings",[]),("info",info),("tabs",tabs))))
+tui=obj(("pageData",obj(("version",1),("componentDefinitions",obj(("version",2),("importFiles",[]),("localComponentDefinitions",[obj(("key",k),("value",v)) for k,v in defs]))),("replacementStrings",[obj(("key","Parameter 10"),("value",["1x","2x","4x"])),obj(("key","Parameter 5"),("value",["Off","On"]))]),("info",info),("tabs",tabs))))
 def qmap(mapping): return obj(*[(f"Q-Link {i}",mapping.get(i,-1)) for i in range(1,17)])
-maps=[obj(("Tab",i+1),("SubTab",1),("Bank Direction","RowTopDown"),("Q-Links",qmap(m))) for i,m in enumerate([{13:1,14:2,15:3,9:5,10:4},{13:0}])]
+maps=[obj(("Tab",i+1),("SubTab",1),("Bank Direction","RowTopDown"),("Q-Links",qmap(m))) for i,m in enumerate([{13:1,14:2,15:3,9:10,10:5,11:4},{13:0}])]
 q=obj(("version",4),("info",info),("Screen Mode Q-Links",obj(("version",4),("map",maps))),("Program Mode Q-Links",qmap({1:0,2:1,3:2,4:3,5:4,6:5})))
 for name,data in [("TUI.json",tui),("Q-Links.json",q)]: (out/name).write_text(u.dump_json(data)+"\n")
 print("Generated final skin candidate:",out)
