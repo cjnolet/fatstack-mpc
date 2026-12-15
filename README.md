@@ -8,3 +8,6 @@ Clone the [Akai SDK](https://github.com/inmusic-software/mpc-plugin-builder-sdk)
 - [Build, installation and on-device limitations](docs/BUILD.md)
 - [Sausage Fattener reference comparison](docs/COMPARISON.md)
 - [Premium skin integration](plugins/Fatstack/SKIN.md)
+
+## Desktop VST3
+See [desktop build instructions](desktop/README.md) for the JUCE target and automated Pedalboard comparison. Both targets share `plugins/Fatstack/src/FatstackDSP.h`. Desktop compilation and runtime validation remain pending.
