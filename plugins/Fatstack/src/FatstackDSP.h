@@ -4,7 +4,7 @@
 class FatstackDSP {
 public:
  void prepare(double sr, float f, float c, float g, float o) {
-  sr=std::max(8000.0,sr);
+  sr=std::max(8000.0,sr); sampleRate=sr;
   smooth=1-std::exp(-1/(.015*sr)); attack=1-std::exp(-1/(.003*sr));
   release=1-std::exp(-1/(.065*sr)); tone=1-std::exp(-6.283185307*1800/sr);
   // Windowed sinc anti-alias filter at 4x sample rate.
@@ -17,10 +17,11 @@ public:
   cursor=0; mix=1; for(int k=0;k<2;++k){powerIn[k]=powerWet[k]=0; compensation[k]=1;}
   fat=f*.01f; color=c*.01f; gain=db(g); output=db(o);
  }
- void process(const float* const* inputs, float* const* outputs, int ni,int no,int frames,float f,float col,float g,float o,float mixPercent=100.f,bool autoGain=false) {
+ void process(const float* const* inputs, float* const* outputs, int ni,int no,int frames,float f,float col,float g,float o,float mixPercent=100.f,bool autoGain=false,int quality=2) {
   if(ni<1 || no<1) return;
   const float tf=f*.01f,tc=col*.01f,tg=db(g),to=db(o);
-  for(int k=0;k<4;++k) peaks[k]=0;
+  const int factor=quality<=0?1:quality==1?2:4;
+  for(int k=0;k<4;++k) peaks[k]*=std::pow(0.001f,frames/(float)(sampleRate*0.8));
   for(int n=0;n<frames;++n) {
    mix+=smooth*(std::clamp(mixPercent*.01f,0.f,1.f)-mix);
    fat+=smooth*(tf-fat); color+=smooth*(tc-color);
@@ -35,7 +36,11 @@ public:
     low[k]+=tone*(x[k]-low[k]);
     float z=(x[k]+fat*(color-.5f)*1.6f*(x[k]-low[k]))*comp*drive;
     for(int p=0;p<4;++p){float u=prev[k]+(z-prev[k])*(p+1)*.25f; history[k][(cursor+p)%33]=u/(1.f+std::abs(u));}
+    float direct=z/(1.f+std::abs(z));
+    float mid=(prev[k]+z)*.5f; float half=.5f*(direct+mid/(1.f+std::abs(mid)));
     prev[k]=z; float wet=0; for(int j=0;j<33;++j) wet+=taps[j]*history[k][(cursor+3-j+33)%33];
+    // Lower quality paths use fewer nonlinear evaluation points for the audible result.
+    if(factor==1) wet=direct; else if(factor==2) wet=half;
     float dry=inputs[ni>1?k:0][n];
     float processed=x[k]+fat*(wet-x[k]);
     powerIn[k]+=release*(x[k]*x[k]-powerIn[k]);
@@ -51,6 +56,7 @@ public:
  }
  float peaks[4]={};
 private:
+ double sampleRate=44100.;
  float mix=1,powerIn[2]={},powerWet[2]={},compensation[2]={1,1};
  static float db(float x){return std::pow(10.f,x*.05f);}
  float prev[2]={},history[2][33]={},taps[33]={}; int cursor=0;
