@@ -1,0 +1,19 @@
+Rendered /Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/sample-accuracy-2026-12-14/automation/suite/v024-44100/fatness: 3 probes
+Rendered /Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/sample-accuracy-2026-12-14/automation/suite/v024-44100/color: 3 probes
+Rendered /Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/sample-accuracy-2026-12-14/automation/suite/v024-44100/gain: 3 probes
+Rendered /Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/sample-accuracy-2026-12-14/automation/suite/v024-44100/combined: 3 probes
+FAIL Input directory does not exist
+Traceback (most recent call last):
+  File "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/tools/sample_automation.py", line 105, in <module>
+    if __name__ == "__main__": main()
+                               ~~~~^^
+  File "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/tools/sample_automation.py", line 101, in main
+    render(args.root, args.rates, args.host, args.plugin, args.role, args.label)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/tools/sample_automation.py", line 55, in render
+    subprocess.run(command, check=True)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.13/3.13.5/Frameworks/Python.framework/Versions/3.13/lib/python3.13/subprocess.py", line 577, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/build-mac/FatstackRender_artefacts/Release/FatstackRender', '--plugin', '/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/dist/0.2.4/FATSTACK.vst3', '--input', '/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/sample-accuracy-2026-12-14/automation/suite/input-48000', '--output', '/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/sample-accuracy-2026-12-14/automation/suite/v024-48000', '--plan', '/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/sample-accuracy-2026-12-14/automation/suite/plan-candidate-48000.json', '--sample-rate', '48000']' returned non-zero exit status 1.

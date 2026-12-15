@@ -1,0 +1,4797 @@
+{
+  "normalization_P": 0.9999858472729102,
+  "P_squared": 0.99997169474612,
+  "training": "96k high_ladder only; heldout rates/amplitudes/stereo keys unchanged",
+  "control_exclusion": "Initial heldout_stereo_keys F0 saturated; kept as invalid detector-control diagnostics and replaced in valid comparisons with independently rendered half-level _safe key. Known C0 soft limiter is inverted for safe F0 baseline peaks with a .005FS distance from ceiling; no saturation inversion is attempted.",
+  "fitted_parameters": [
+    0.008394285828219075,
+    0.0006889701074158596,
+    0.99997169474612
+  ],
+  "nearest_float_decay_parameters": [
+    0.008394300937652588,
+    0.0006889700889587402,
+    0.99997169474612
+  ],
+  "nominal_time_candidates": {
+    "release32.9_float_decay": 0.0006889700889587402,
+    "attack2.69_double": 0.008394212184466898,
+    "attack2.69_float_decay": 0.008394241333007812
+  },
+  "summary": [
+    {
+      "model": "P2_attack2.69_double_release32.9_float_decay",
+      "heldout_cases": 32,
+      "max_abs_error": 2.215468938485121e-06,
+      "mean_rmse": 3.278570141509612e-08,
+      "median_relative_error_db": -116.10167588365086
+    },
+    {
+      "model": "P2_attack2.69_float_decay_release32.9_float_decay",
+      "heldout_cases": 32,
+      "max_abs_error": 2.215468938485121e-06,
+      "mean_rmse": 3.086286175686669e-08,
+      "median_relative_error_db": -117.25354693286087
+    },
+    {
+      "model": "P2_nearest_float_decay",
+      "heldout_cases": 32,
+      "max_abs_error": 2.215468938485121e-06,
+      "mean_rmse": 3.2171396789886306e-08,
+      "median_relative_error_db": -120.72406522270721
+    },
+    {
+      "model": "P2_production_attack_release32.9_float_decay",
+      "heldout_cases": 32,
+      "max_abs_error": 2.6620329783497154e-06,
+      "mean_rmse": 4.2098097254192925e-08,
+      "median_relative_error_db": -117.40155366620405
+    },
+    {
+      "model": "P2_timing_fit96k_high",
+      "heldout_cases": 32,
+      "max_abs_error": 2.215468938485121e-06,
+      "mean_rmse": 3.1009617315112136e-08,
+      "median_relative_error_db": -119.5796336920651
+    },
+    {
+      "model": "production_P0",
+      "heldout_cases": 32,
+      "max_abs_error": 4.888910984754413e-06,
+      "mean_rmse": 9.572956751426596e-08,
+      "median_relative_error_db": -105.10657754422883
+    },
+    {
+      "model": "production_P1",
+      "heldout_cases": 32,
+      "max_abs_error": 3.424625401551862e-06,
+      "mean_rmse": 5.8278892436676574e-08,
+      "median_relative_error_db": -108.909190914077
+    },
+    {
+      "model": "production_P2",
+      "heldout_cases": 32,
+      "max_abs_error": 2.554441196067625e-06,
+      "mean_rmse": 4.0547426567406774e-08,
+      "median_relative_error_db": -116.23148908982282
+    },
+    {
+      "model": "production_P3",
+      "heldout_cases": 32,
+      "max_abs_error": 3.477289174672049e-06,
+      "mean_rmse": 7.212114347937414e-08,
+      "median_relative_error_db": -110.60599284757853
+    },
+    {
+      "model": "v3_P0",
+      "heldout_cases": 32,
+      "max_abs_error": 4.052639194521146e-06,
+      "mean_rmse": 8.571247818545962e-08,
+      "median_relative_error_db": -105.35065642671913
+    },
+    {
+      "model": "v3_P1",
+      "heldout_cases": 32,
+      "max_abs_error": 2.704687476068335e-06,
+      "mean_rmse": 4.9782633809886485e-08,
+      "median_relative_error_db": -109.26612714334559
+    },
+    {
+      "model": "v3_P2",
+      "heldout_cases": 32,
+      "max_abs_error": 2.215468938485121e-06,
+      "mean_rmse": 3.1542334005814325e-08,
+      "median_relative_error_db": -119.92899366204496
+    },
+    {
+      "model": "v3_P3",
+      "heldout_cases": 32,
+      "max_abs_error": 3.681420051873663e-06,
+      "mean_rmse": 7.731282106263852e-08,
+      "median_relative_error_db": -110.70771651543528
+    },
+    {
+      "model": "v3_free_threshold",
+      "heldout_cases": 32,
+      "max_abs_error": 2.215468938485121e-06,
+      "mean_rmse": 3.178647218175174e-08,
+      "median_relative_error_db": -121.29931973416308
+    }
+  ],
+  "stability": [
+    {
+      "rate": 44100,
+      "fatness": 0.25,
+      "probe": "high_ladder",
+      "attack": 0.008395174867331105,
+      "release": 0.0006889488709185012,
+      "cost": 7.646234767905746e-13
+    },
+    {
+      "rate": 44100,
+      "fatness": 0.5,
+      "probe": "high_ladder",
+      "attack": 0.00839453617632535,
+      "release": 0.00068896831038313,
+      "cost": 5.8710783483317935e-12
+    },
+    {
+      "rate": 44100,
+      "fatness": 0.75,
+      "probe": "high_ladder",
+      "attack": 0.008392509076220401,
+      "release": 0.0006889753383566247,
+      "cost": 2.8658320013634753e-10
+    },
+    {
+      "rate": 44100,
+      "fatness": 1.0,
+      "probe": "high_ladder",
+      "attack": 0.008394297158726744,
+      "release": 0.0006889699600840304,
+      "cost": 7.008776876744105e-11
+    },
+    {
+      "rate": 48000,
+      "fatness": 0.25,
+      "probe": "high_ladder",
+      "attack": 0.00839518883336544,
+      "release": 0.0006889466516069186,
+      "cost": 7.60119243316341e-13
+    },
+    {
+      "rate": 48000,
+      "fatness": 0.5,
+      "probe": "high_ladder",
+      "attack": 0.008394531518407295,
+      "release": 0.000688968565213471,
+      "cost": 6.3828027715445384e-12
+    },
+    {
+      "rate": 48000,
+      "fatness": 0.75,
+      "probe": "high_ladder",
+      "attack": 0.008392428660443894,
+      "release": 0.0006889749234120695,
+      "cost": 2.702996797752952e-10
+    },
+    {
+      "rate": 48000,
+      "fatness": 1.0,
+      "probe": "high_ladder",
+      "attack": 0.008394290285790014,
+      "release": 0.000688970027447879,
+      "cost": 6.26335424799264e-11
+    },
+    {
+      "rate": 96000,
+      "fatness": 0.25,
+      "probe": "high_ladder",
+      "attack": 0.008395382822767012,
+      "release": 0.0006889476527912759,
+      "cost": 6.121239020928917e-13
+    },
+    {
+      "rate": 96000,
+      "fatness": 0.5,
+      "probe": "high_ladder",
+      "attack": 0.008394591289366558,
+      "release": 0.0006889683053171021,
+      "cost": 3.697009538904823e-12
+    },
+    {
+      "rate": 96000,
+      "fatness": 0.75,
+      "probe": "high_ladder",
+      "attack": 0.008392219202421418,
+      "release": 0.0006889747401976844,
+      "cost": 2.0365863796128216e-10
+    },
+    {
+      "rate": 96000,
+      "fatness": 1.0,
+      "probe": "high_ladder",
+      "attack": 0.008394306461602115,
+      "release": 0.0006889701128024174,
+      "cost": 3.4835009361011876e-11
+    },
+    {
+      "rate": 44100,
+      "fatness": 1.0,
+      "probe": "low_ladder",
+      "attack": 0.008394288939945834,
+      "release": 0.000688970108599138,
+      "cost": 4.5747338137152244e-11
+    },
+    {
+      "rate": 48000,
+      "fatness": 1.0,
+      "probe": "low_ladder",
+      "attack": 0.00839428252282088,
+      "release": 0.0006889698717887857,
+      "cost": 4.978867201437429e-11
+    },
+    {
+      "rate": 96000,
+      "fatness": 1.0,
+      "probe": "low_ladder",
+      "attack": 0.008394298322139653,
+      "release": 0.0006889695065835097,
+      "cost": 2.485319286283678e-11
+    }
+  ],
+  "rows": [
+    {
+      "model": "production_P0",
+      "rate": 44100,
+      "probe": "high_ladder",
+      "fatness": 0.25,
+      "max_abs_error": 5.532360040721128e-08,
+      "rmse": 7.385593250949932e-09,
+      "relative_error_db": -100.90158969671256
+    },
+    {
+      "model": "production_P0",
+      "rate": 44100,
+      "probe": "high_ladder",
+      "fatness": 0.5,
+      "max_abs_error": 1.6883588178700712e-07,
+      "rmse": 2.6814415489427457e-08,
+      "relative_error_db": -98.40760855780958
+    },
+    {
+      "model": "production_P0",
+      "rate": 44100,
+      "probe": "high_ladder",
+      "fatness": 0.75,
+      "max_abs_error": 3.044203211229751e-07,
+      "rmse": 2.7760746453453478e-08,
+      "relative_error_db": -106.91492491927997
+    },
+    {
+      "model": "production_P0",
+      "rate": 44100,
+      "probe": "high_ladder",
+      "fatness": 1.0,
+      "max_abs_error": 1.7295529082042571e-06,
+      "rmse": 1.705940034194178e-07,
+      "relative_error_db": -99.24819417913483
+    },
+    {
+      "model": "production_P0",
+      "rate": 44100,
+      "probe": "low_ladder",
+      "fatness": 0.25,
+      "max_abs_error": 2.821182332884975e-10,
+      "rmse": 5.4346451343278873e-11,
+      "relative_error_db": -143.91696231676164
+    },
+    {
+      "model": "production_P0",
+      "rate": 44100,
+      "probe": "low_ladder",
+      "fatness": 0.5,
+      "max_abs_error": 6.841286213747633e-10,
+      "rmse": 1.459279221592918e-10,
+      "relative_error_db": -145.0878859902033
+    },
+    {
+      "model": "production_P0",
+      "rate": 44100,
+      "probe": "low_ladder",
+      "fatness": 0.75,
+      "max_abs_error": 2.3054758675061793e-09,
+      "rmse": 4.891396580532822e-10,
+      "relative_error_db": -144.3317979574909
+    },
+    {
+      "model": "production_P0",
+      "rate": 44100,
+      "probe": "low_ladder",
+      "fatness": 1.0,
+      "max_abs_error": 1.2012083072179824e-06,
+      "rmse": 1.3126440372827192e-07,
+      "relative_error_db": -105.09140919488893
+    },
+    {
+      "model": "production_P0",
+      "rate": 44100,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.25,
+      "max_abs_error": 1.812715548846211e-09,
+      "rmse": 1.265222692441393e-10,
+      "relative_error_db": -144.5430474460849
+    },
+    {
+      "model": "production_P0",
+      "rate": 44100,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.5,
+      "max_abs_error": 7.105924339848024e-07,
+      "rmse": 5.6390294598918394e-08,
+      "relative_error_db": -101.03879228029217
+    },
+    {
+      "model": "production_P0",
+      "rate": 44100,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.75,
+      "max_abs_error": 1.2446707117544364e-06,
+      "rmse": 8.735015960408732e-08,
+      "relative_error_db": -104.16520985034475
+    },
+    {
+      "model": "production_P0",
+      "rate": 44100,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 1.0,
+      "max_abs_error": 3.388762293637937e-06,
+      "rmse": 6.170389475971785e-07,
+      "relative_error_db": -92.27392125021257
+    },
+    {
+      "model": "production_P0",
+      "rate": 48000,
+      "probe": "high_ladder",
+      "fatness": 0.25,
+      "max_abs_error": 5.5227507956808267e-08,
+      "rmse": 7.3467483601564e-09,
+      "relative_error_db": -100.9478554898759
+    },
+    {
+      "model": "production_P0",
+      "rate": 48000,
+      "probe": "high_ladder",
+      "fatness": 0.5,
+      "max_abs_error": 1.69576944029394e-07,
+      "rmse": 2.6699469084530656e-08,
+      "relative_error_db": -98.45086307501853
+    },
+    {
+      "model": "production_P0",
+      "rate": 48000,
+      "probe": "high_ladder",
+      "fatness": 0.75,
+      "max_abs_error": 3.04292035716372e-07,
+      "rmse": 2.7392557268181864e-08,
+      "relative_error_db": -107.05280378096141
+    },
+    {
+      "model": "production_P0",
+      "rate": 48000,
+      "probe": "high_ladder",
+      "fatness": 1.0,
+      "max_abs_error": 1.7331596334421717e-06,
+      "rmse": 1.6948510296001064e-07,
+      "relative_error_db": -99.33304226910464
+    },
+    {
+      "model": "production_P0",
+      "rate": 48000,
+      "probe": "low_ladder",
+      "fatness": 0.25,
+      "max_abs_error": 2.662492459577087e-10,
+      "rmse": 5.4459611675541895e-11,
+      "relative_error_db": -143.89903050734114
+    },
+    {
+      "model": "production_P0",
+      "rate": 48000,
+      "probe": "low_ladder",
+      "fatness": 0.5,
+      "max_abs_error": 6.896731879167672e-10,
+      "rmse": 1.4586973047050387e-10,
+      "relative_error_db": -145.0914855288036
+    },
+    {
+      "model": "production_P0",
+      "rate": 48000,
+      "probe": "low_ladder",
+      "fatness": 0.75,
+      "max_abs_error": 2.3186232343819224e-09,
+      "rmse": 4.868395471198667e-10,
+      "relative_error_db": -144.3728736491344
+    },
+    {
+      "model": "production_P0",
+      "rate": 48000,
+      "probe": "low_ladder",
+      "fatness": 1.0,
+      "max_abs_error": 1.2005861698138887e-06,
+      "rmse": 1.3082223820973332e-07,
+      "relative_error_db": -105.12174589356871
+    },
+    {
+      "model": "production_P0",
+      "rate": 48000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.25,
+      "max_abs_error": 2.226768982746541e-09,
+      "rmse": 1.2525198663054924e-10,
+      "relative_error_db": -144.56634914581235
+    },
+    {
+      "model": "production_P0",
+      "rate": 48000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.5,
+      "max_abs_error": 6.892220470976207e-07,
+      "rmse": 6.032900244794447e-08,
+      "relative_error_db": -100.36056486087988
+    },
+    {
+      "model": "production_P0",
+      "rate": 48000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.75,
+      "max_abs_error": 1.4589288094141173e-06,
+      "rmse": 9.108653592250579e-08,
+      "relative_error_db": -103.85252023290549
+    },
+    {
+      "model": "production_P0",
+      "rate": 48000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 1.0,
+      "max_abs_error": 4.866698692734817e-06,
+      "rmse": 6.259405441742937e-07,
+      "relative_error_db": -91.97051914493359
+    },
+    {
+      "model": "production_P0",
+      "rate": 96000,
+      "probe": "high_ladder",
+      "fatness": 0.25,
+      "max_abs_error": 5.969474524566108e-08,
+      "rmse": 7.223868809274894e-09,
+      "relative_error_db": -101.09619236262776
+    },
+    {
+      "model": "production_P0",
+      "rate": 96000,
+      "probe": "high_ladder",
+      "fatness": 0.5,
+      "max_abs_error": 1.6951523778511307e-07,
+      "rmse": 2.5897739392039552e-08,
+      "relative_error_db": -98.74850260319901
+    },
+    {
+      "model": "production_P0",
+      "rate": 96000,
+      "probe": "high_ladder",
+      "fatness": 0.75,
+      "max_abs_error": 3.045988165705643e-07,
+      "rmse": 2.403937892952751e-08,
+      "relative_error_db": -108.30842145591578
+    },
+    {
+      "model": "production_P0",
+      "rate": 96000,
+      "probe": "high_ladder",
+      "fatness": 1.0,
+      "max_abs_error": 1.7312232185873189e-06,
+      "rmse": 1.614109280977722e-07,
+      "relative_error_db": -99.91237546225247
+    },
+    {
+      "model": "production_P0",
+      "rate": 96000,
+      "probe": "low_ladder",
+      "fatness": 0.25,
+      "max_abs_error": 2.647736502704029e-10,
+      "rmse": 5.441721462345008e-11,
+      "relative_error_db": -143.90573175298312
+    },
+    {
+      "model": "production_P0",
+      "rate": 96000,
+      "probe": "low_ladder",
+      "fatness": 0.5,
+      "max_abs_error": 6.596672969157169e-10,
+      "rmse": 1.4583425107633818e-10,
+      "relative_error_db": -145.09353503278754
+    },
+    {
+      "model": "production_P0",
+      "rate": 96000,
+      "probe": "low_ladder",
+      "fatness": 0.75,
+      "max_abs_error": 2.452592129387199e-09,
+      "rmse": 4.881017138888189e-10,
+      "relative_error_db": -144.35032059995984
+    },
+    {
+      "model": "production_P0",
+      "rate": 96000,
+      "probe": "low_ladder",
+      "fatness": 1.0,
+      "max_abs_error": 1.2039618774405125e-06,
+      "rmse": 1.2596029224226627e-07,
+      "relative_error_db": -105.45572028956096
+    },
+    {
+      "model": "production_P0",
+      "rate": 96000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.25,
+      "max_abs_error": 1.1755533797048676e-07,
+      "rmse": 1.0394762884117206e-08,
+      "relative_error_db": -105.97545569290787
+    },
+    {
+      "model": "production_P0",
+      "rate": 96000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.5,
+      "max_abs_error": 1.3915943735086367e-06,
+      "rmse": 8.985649332859917e-08,
+      "relative_error_db": -95.9370510775276
+    },
+    {
+      "model": "production_P0",
+      "rate": 96000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.75,
+      "max_abs_error": 2.3147819561836203e-06,
+      "rmse": 1.0097258463076214e-07,
+      "relative_error_db": -100.61119930491839
+    },
+    {
+      "model": "production_P0",
+      "rate": 96000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 1.0,
+      "max_abs_error": 4.888910984754413e-06,
+      "rmse": 4.7014455444541937e-07,
+      "relative_error_db": -90.67925107204843
+    },
+    {
+      "model": "v3_P0",
+      "rate": 44100,
+      "probe": "high_ladder",
+      "fatness": 0.25,
+      "max_abs_error": 5.0721678993394595e-08,
+      "rmse": 7.448879457571955e-09,
+      "relative_error_db": -100.82747848938949
+    },
+    {
+      "model": "v3_P0",
+      "rate": 44100,
+      "probe": "high_ladder",
+      "fatness": 0.5,
+      "max_abs_error": 1.2718228534864748e-07,
+      "rmse": 2.6610344040782977e-08,
+      "relative_error_db": -98.47396545741226
+    },
+    {
+      "model": "v3_P0",
+      "rate": 44100,
+      "probe": "high_ladder",
+      "fatness": 0.75,
+      "max_abs_error": 1.7403139653503208e-07,
+      "rmse": 2.2242274404071783e-08,
+      "relative_error_db": -108.83996382412987
+    },
+    {
+      "model": "v3_P0",
+      "rate": 44100,
+      "probe": "high_ladder",
+      "fatness": 1.0,
+      "max_abs_error": 1.046458115154525e-06,
+      "rmse": 1.517468087442673e-07,
+      "relative_error_db": -100.2650780704147
+    },
+    {
+      "model": "v3_P0",
+      "rate": 44100,
+      "probe": "low_ladder",
+      "fatness": 0.25,
+      "max_abs_error": 2.821182332884975e-10,
+      "rmse": 5.4346451343278873e-11,
+      "relative_error_db": -143.91696231676164
+    },
+    {
+      "model": "v3_P0",
+      "rate": 44100,
+      "probe": "low_ladder",
+      "fatness": 0.5,
+      "max_abs_error": 6.841286213747633e-10,
+      "rmse": 1.459279221592918e-10,
+      "relative_error_db": -145.0878859902033
+    },
+    {
+      "model": "v3_P0",
+      "rate": 44100,
+      "probe": "low_ladder",
+      "fatness": 0.75,
+      "max_abs_error": 2.3054758675061793e-09,
+      "rmse": 4.891396580532822e-10,
+      "relative_error_db": -144.3317979574909
+    },
+    {
+      "model": "v3_P0",
+      "rate": 44100,
+      "probe": "low_ladder",
+      "fatness": 1.0,
+      "max_abs_error": 1.0668310746336784e-06,
+      "rmse": 1.314701206823638e-07,
+      "relative_error_db": -105.07780736521636
+    },
+    {
+      "model": "v3_P0",
+      "rate": 44100,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.25,
+      "max_abs_error": 1.812715548846211e-09,
+      "rmse": 1.265222692441393e-10,
+      "relative_error_db": -144.5430474460849
+    },
+    {
+      "model": "v3_P0",
+      "rate": 44100,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.5,
+      "max_abs_error": 8.520998500197163e-07,
+      "rmse": 5.853828895465643e-08,
+      "relative_error_db": -100.71407906834136
+    },
+    {
+      "model": "v3_P0",
+      "rate": 44100,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.75,
+      "max_abs_error": 1.3359097052467739e-06,
+      "rmse": 7.650353459531511e-08,
+      "relative_error_db": -105.31685389195158
+    },
+    {
+      "model": "v3_P0",
+      "rate": 44100,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 1.0,
+      "max_abs_error": 3.388762293637937e-06,
+      "rmse": 5.372298375444166e-07,
+      "relative_error_db": -93.47697029853079
+    },
+    {
+      "model": "v3_P0",
+      "rate": 48000,
+      "probe": "high_ladder",
+      "fatness": 0.25,
+      "max_abs_error": 5.0505487846595754e-08,
+      "rmse": 7.40332187690189e-09,
+      "relative_error_db": -100.88122614850882
+    },
+    {
+      "model": "v3_P0",
+      "rate": 48000,
+      "probe": "high_ladder",
+      "fatness": 0.5,
+      "max_abs_error": 1.2696640618297533e-07,
+      "rmse": 2.6536014881681917e-08,
+      "relative_error_db": -98.50420154487176
+    },
+    {
+      "model": "v3_P0",
+      "rate": 48000,
+      "probe": "high_ladder",
+      "fatness": 0.75,
+      "max_abs_error": 1.7344390733191328e-07,
+      "rmse": 2.2330677824890536e-08,
+      "relative_error_db": -108.82741722980704
+    },
+    {
+      "model": "v3_P0",
+      "rate": 48000,
+      "probe": "high_ladder",
+      "fatness": 1.0,
+      "max_abs_error": 1.1878498030540308e-06,
+      "rmse": 1.5193902272500472e-07,
+      "relative_error_db": -100.2822863259207
+    },
+    {
+      "model": "v3_P0",
+      "rate": 48000,
+      "probe": "low_ladder",
+      "fatness": 0.25,
+      "max_abs_error": 2.662492459577087e-10,
+      "rmse": 5.4459611675541895e-11,
+      "relative_error_db": -143.89903050734114
+    },
+    {
+      "model": "v3_P0",
+      "rate": 48000,
+      "probe": "low_ladder",
+      "fatness": 0.5,
+      "max_abs_error": 6.896731879167672e-10,
+      "rmse": 1.4586973047050387e-10,
+      "relative_error_db": -145.0914855288036
+    },
+    {
+      "model": "v3_P0",
+      "rate": 48000,
+      "probe": "low_ladder",
+      "fatness": 0.75,
+      "max_abs_error": 2.3186232343819224e-09,
+      "rmse": 4.868395471198667e-10,
+      "relative_error_db": -144.3728736491344
+    },
+    {
+      "model": "v3_P0",
+      "rate": 48000,
+      "probe": "low_ladder",
+      "fatness": 1.0,
+      "max_abs_error": 1.0392356333752129e-06,
+      "rmse": 1.31256360016967e-07,
+      "relative_error_db": -105.09297026990923
+    },
+    {
+      "model": "v3_P0",
+      "rate": 48000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.25,
+      "max_abs_error": 2.226768982746541e-09,
+      "rmse": 1.2525198663054924e-10,
+      "relative_error_db": -144.56634914581235
+    },
+    {
+      "model": "v3_P0",
+      "rate": 48000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.5,
+      "max_abs_error": 6.585638285122597e-07,
+      "rmse": 6.235487501188047e-08,
+      "relative_error_db": -100.07367948478263
+    },
+    {
+      "model": "v3_P0",
+      "rate": 48000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.75,
+      "max_abs_error": 1.3209283798026883e-06,
+      "rmse": 7.339690324371189e-08,
+      "relative_error_db": -105.72804921922553
+    },
+    {
+      "model": "v3_P0",
+      "rate": 48000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 1.0,
+      "max_abs_error": 4.052639194521146e-06,
+      "rmse": 5.418161340811845e-07,
+      "relative_error_db": -93.22414214282173
+    },
+    {
+      "model": "v3_P0",
+      "rate": 96000,
+      "probe": "high_ladder",
+      "fatness": 0.25,
+      "max_abs_error": 5.5098778568114445e-08,
+      "rmse": 7.281163941580113e-09,
+      "relative_error_db": -101.02757317467567
+    },
+    {
+      "model": "v3_P0",
+      "rate": 96000,
+      "probe": "high_ladder",
+      "fatness": 0.5,
+      "max_abs_error": 1.272261147158664e-07,
+      "rmse": 2.5952341468481392e-08,
+      "relative_error_db": -98.73020879237257
+    },
+    {
+      "model": "v3_P0",
+      "rate": 96000,
+      "probe": "high_ladder",
+      "fatness": 0.75,
+      "max_abs_error": 1.7451810785384936e-07,
+      "rmse": 2.1694848451718546e-08,
+      "relative_error_db": -109.19975390606223
+    },
+    {
+      "model": "v3_P0",
+      "rate": 96000,
+      "probe": "high_ladder",
+      "fatness": 1.0,
+      "max_abs_error": 1.0667642506359543e-06,
+      "rmse": 1.5347118307284456e-07,
+      "relative_error_db": -100.35049733564611
+    },
+    {
+      "model": "v3_P0",
+      "rate": 96000,
+      "probe": "low_ladder",
+      "fatness": 0.25,
+      "max_abs_error": 2.647736502704029e-10,
+      "rmse": 5.441721462345008e-11,
+      "relative_error_db": -143.90573175298312
+    },
+    {
+      "model": "v3_P0",
+      "rate": 96000,
+      "probe": "low_ladder",
+      "fatness": 0.5,
+      "max_abs_error": 6.596672969157169e-10,
+      "rmse": 1.4583425107633818e-10,
+      "relative_error_db": -145.09353503278754
+    },
+    {
+      "model": "v3_P0",
+      "rate": 96000,
+      "probe": "low_ladder",
+      "fatness": 0.75,
+      "max_abs_error": 2.452592129387199e-09,
+      "rmse": 4.881017138888189e-10,
+      "relative_error_db": -144.35032059995984
+    },
+    {
+      "model": "v3_P0",
+      "rate": 96000,
+      "probe": "low_ladder",
+      "fatness": 1.0,
+      "max_abs_error": 1.056220361082827e-06,
+      "rmse": 1.2699795448814032e-07,
+      "relative_error_db": -105.38445896148666
+    },
+    {
+      "model": "v3_P0",
+      "rate": 96000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.25,
+      "max_abs_error": 1.2364344620591564e-07,
+      "rmse": 1.1018972166672968e-08,
+      "relative_error_db": -105.46892571265795
+    },
+    {
+      "model": "v3_P0",
+      "rate": 96000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.5,
+      "max_abs_error": 1.3915943735086367e-06,
+      "rmse": 9.024606903861066e-08,
+      "relative_error_db": -95.89947452274815
+    },
+    {
+      "model": "v3_P0",
+      "rate": 96000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.75,
+      "max_abs_error": 1.573574370763997e-06,
+      "rmse": 7.56637722844409e-08,
+      "relative_error_db": -103.1175089760729
+    },
+    {
+      "model": "v3_P0",
+      "rate": 96000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 1.0,
+      "max_abs_error": 3.8615498309663154e-06,
+      "rmse": 4.077324255148888e-07,
+      "relative_error_db": -91.91637426072683
+    },
+    {
+      "model": "production_P1",
+      "rate": 44100,
+      "probe": "high_ladder",
+      "fatness": 0.25,
+      "max_abs_error": 4.1517836165761227e-08,
+      "rmse": 4.929868492023348e-09,
+      "relative_error_db": -104.4125907295617
+    },
+    {
+      "model": "production_P1",
+      "rate": 44100,
+      "probe": "high_ladder",
+      "fatness": 0.5,
+      "max_abs_error": 1.2718228534864748e-07,
+      "rmse": 1.5390844824610217e-08,
+      "relative_error_db": -103.2297260574845
+    },
+    {
+      "model": "production_P1",
+      "rate": 44100,
+      "probe": "high_ladder",
+      "fatness": 0.75,
+      "max_abs_error": 1.9235951749692337e-07,
+      "rmse": 2.218238149028327e-08,
+      "relative_error_db": -108.86338431187413
+    },
+    {
+      "model": "production_P1",
+      "rate": 44100,
+      "probe": "high_ladder",
+      "fatness": 1.0,
+      "max_abs_error": 1.3391549915225953e-06,
+      "rmse": 1.0237321608431594e-07,
+      "relative_error_db": -103.68374246209024
+    },
+    {
+      "model": "production_P1",
+      "rate": 44100,
+      "probe": "low_ladder",
+      "fatness": 0.25,
+      "max_abs_error": 2.821182332884975e-10,
+      "rmse": 5.4346451343278873e-11,
+      "relative_error_db": -143.91696231676164
+    },
+    {
+      "model": "production_P1",
+      "rate": 44100,
+      "probe": "low_ladder",
+      "fatness": 0.5,
+      "max_abs_error": 6.841286213747633e-10,
+      "rmse": 1.459279221592918e-10,
+      "relative_error_db": -145.0878859902033
+    },
+    {
+      "model": "production_P1",
+      "rate": 44100,
+      "probe": "low_ladder",
+      "fatness": 0.75,
+      "max_abs_error": 2.3054758675061793e-09,
+      "rmse": 4.891396580532822e-10,
+      "relative_error_db": -144.3317979574909
+    },
+    {
+      "model": "production_P1",
+      "rate": 44100,
+      "probe": "low_ladder",
+      "fatness": 1.0,
+      "max_abs_error": 8.007780566837708e-07,
+      "rmse": 6.951688697784568e-08,
+      "relative_error_db": -110.61254228066485
+    },
+    {
+      "model": "production_P1",
+      "rate": 44100,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.25,
+      "max_abs_error": 1.812715548846211e-09,
+      "rmse": 1.265222692441393e-10,
+      "relative_error_db": -144.5430474460849
+    },
+    {
+      "model": "production_P1",
+      "rate": 44100,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.5,
+      "max_abs_error": 4.1963471750228187e-07,
+      "rmse": 3.028560036489689e-08,
+      "relative_error_db": -106.43815580379453
+    },
+    {
+      "model": "production_P1",
+      "rate": 44100,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.75,
+      "max_abs_error": 1.3230154772558844e-06,
+      "rmse": 8.723465674348974e-08,
+      "relative_error_db": -104.17670277701951
+    },
+    {
+      "model": "production_P1",
+      "rate": 44100,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 1.0,
+      "max_abs_error": 2.42278394654849e-06,
+      "rmse": 3.5800539141676316e-07,
+      "relative_error_db": -97.00238146306971
+    },
+    {
+      "model": "production_P1",
+      "rate": 48000,
+      "probe": "high_ladder",
+      "fatness": 0.25,
+      "max_abs_error": 4.141696553099962e-08,
+      "rmse": 4.889920591425133e-09,
+      "relative_error_db": -104.4837226525213
+    },
+    {
+      "model": "production_P1",
+      "rate": 48000,
+      "probe": "high_ladder",
+      "fatness": 0.5,
+      "max_abs_error": 1.2696640618297533e-07,
+      "rmse": 1.529531620080017e-08,
+      "relative_error_db": -103.28974639416163
+    },
+    {
+      "model": "production_P1",
+      "rate": 48000,
+      "probe": "high_ladder",
+      "fatness": 0.75,
+      "max_abs_error": 1.7471180481856696e-07,
+      "rmse": 2.200507694584348e-08,
+      "relative_error_db": -108.95499751627987
+    },
+    {
+      "model": "production_P1",
+      "rate": 48000,
+      "probe": "high_ladder",
+      "fatness": 1.0,
+      "max_abs_error": 1.3223639416179434e-06,
+      "rmse": 1.0129635482158311e-07,
+      "relative_error_db": -103.80379655104412
+    },
+    {
+      "model": "production_P1",
+      "rate": 48000,
+      "probe": "low_ladder",
+      "fatness": 0.25,
+      "max_abs_error": 2.662492459577087e-10,
+      "rmse": 5.4459611675541895e-11,
+      "relative_error_db": -143.89903050734114
+    },
+    {
+      "model": "production_P1",
+      "rate": 48000,
+      "probe": "low_ladder",
+      "fatness": 0.5,
+      "max_abs_error": 6.896731879167672e-10,
+      "rmse": 1.4586973047050387e-10,
+      "relative_error_db": -145.0914855288036
+    },
+    {
+      "model": "production_P1",
+      "rate": 48000,
+      "probe": "low_ladder",
+      "fatness": 0.75,
+      "max_abs_error": 2.3186232343819224e-09,
+      "rmse": 4.868395471198667e-10,
+      "relative_error_db": -144.3728736491344
+    },
+    {
+      "model": "production_P1",
+      "rate": 48000,
+      "probe": "low_ladder",
+      "fatness": 1.0,
+      "max_abs_error": 8.013967203318595e-07,
+      "rmse": 6.947147931388184e-08,
+      "relative_error_db": -110.6192464604745
+    },
+    {
+      "model": "production_P1",
+      "rate": 48000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.25,
+      "max_abs_error": 2.226768982746541e-09,
+      "rmse": 1.2525198663054924e-10,
+      "relative_error_db": -144.56634914581235
+    },
+    {
+      "model": "production_P1",
+      "rate": 48000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.5,
+      "max_abs_error": 2.2784399157302349e-07,
+      "rmse": 3.25749489752086e-08,
+      "relative_error_db": -105.71341286319463
+    },
+    {
+      "model": "production_P1",
+      "rate": 48000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.75,
+      "max_abs_error": 1.3303021743488186e-06,
+      "rmse": 9.070312152902712e-08,
+      "relative_error_db": -103.88915928148727
+    },
+    {
+      "model": "production_P1",
+      "rate": 48000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 1.0,
+      "max_abs_error": 3.0870292321294457e-06,
+      "rmse": 3.6374101871511417e-07,
+      "relative_error_db": -96.68533523160391
+    },
+    {
+      "model": "production_P1",
+      "rate": 96000,
+      "probe": "high_ladder",
+      "fatness": 0.25,
+      "max_abs_error": 4.1310878534824014e-08,
+      "rmse": 4.8181920177315144e-09,
+      "relative_error_db": -104.61390729219514
+    },
+    {
+      "model": "production_P1",
+      "rate": 96000,
+      "probe": "high_ladder",
+      "fatness": 0.5,
+      "max_abs_error": 1.2406093895158538e-07,
+      "rmse": 1.4741201412889458e-08,
+      "relative_error_db": -103.64308212627627
+    },
+    {
+      "model": "production_P1",
+      "rate": 96000,
+      "probe": "high_ladder",
+      "fatness": 0.75,
+      "max_abs_error": 2.0621015312319302e-07,
+      "rmse": 2.1133069635644182e-08,
+      "relative_error_db": -109.42763463903356
+    },
+    {
+      "model": "production_P1",
+      "rate": 96000,
+      "probe": "high_ladder",
+      "fatness": 1.0,
+      "max_abs_error": 1.3325478378165e-06,
+      "rmse": 9.201560458500426e-08,
+      "relative_error_db": -104.79380447608493
+    },
+    {
+      "model": "production_P1",
+      "rate": 96000,
+      "probe": "low_ladder",
+      "fatness": 0.25,
+      "max_abs_error": 2.647736502704029e-10,
+      "rmse": 5.441721462345008e-11,
+      "relative_error_db": -143.90573175298312
+    },
+    {
+      "model": "production_P1",
+      "rate": 96000,
+      "probe": "low_ladder",
+      "fatness": 0.5,
+      "max_abs_error": 6.596672969157169e-10,
+      "rmse": 1.4583425107633818e-10,
+      "relative_error_db": -145.09353503278754
+    },
+    {
+      "model": "production_P1",
+      "rate": 96000,
+      "probe": "low_ladder",
+      "fatness": 0.75,
+      "max_abs_error": 2.452592129387199e-09,
+      "rmse": 4.881017138888189e-10,
+      "relative_error_db": -144.35032059995984
+    },
+    {
+      "model": "production_P1",
+      "rate": 96000,
+      "probe": "low_ladder",
+      "fatness": 1.0,
+      "max_abs_error": 7.970212941230126e-07,
+      "rmse": 6.685757555790467e-08,
+      "relative_error_db": -110.95738100486422
+    },
+    {
+      "model": "production_P1",
+      "rate": 96000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.25,
+      "max_abs_error": 8.39571618360159e-08,
+      "rmse": 6.619943722849639e-09,
+      "relative_error_db": -109.89466148486143
+    },
+    {
+      "model": "production_P1",
+      "rate": 96000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.5,
+      "max_abs_error": 1.036944556862679e-06,
+      "rmse": 5.013767278868581e-08,
+      "relative_error_db": -101.0047569664436
+    },
+    {
+      "model": "production_P1",
+      "rate": 96000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.75,
+      "max_abs_error": 1.3164664408177318e-06,
+      "rmse": 7.004579604652995e-08,
+      "relative_error_db": -103.78762726354113
+    },
+    {
+      "model": "production_P1",
+      "rate": 96000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 1.0,
+      "max_abs_error": 3.424625401551862e-06,
+      "rmse": 2.790507760142836e-07,
+      "relative_error_db": -95.21021458352095
+    },
+    {
+      "model": "v3_P1",
+      "rate": 44100,
+      "probe": "high_ladder",
+      "fatness": 0.25,
+      "max_abs_error": 3.660050382171473e-08,
+      "rmse": 4.991932869509948e-09,
+      "relative_error_db": -104.30392268730137
+    },
+    {
+      "model": "v3_P1",
+      "rate": 44100,
+      "probe": "high_ladder",
+      "fatness": 0.5,
+      "max_abs_error": 8.480195304045451e-08,
+      "rmse": 1.5131027120922196e-08,
+      "relative_error_db": -103.37760705356118
+    },
+    {
+      "model": "v3_P1",
+      "rate": 44100,
+      "probe": "high_ladder",
+      "fatness": 0.75,
+      "max_abs_error": 1.7311991020417528e-07,
+      "rmse": 2.0782319710554816e-08,
+      "relative_error_db": -109.42966727878417
+    },
+    {
+      "model": "v3_P1",
+      "rate": 44100,
+      "probe": "high_ladder",
+      "fatness": 1.0,
+      "max_abs_error": 6.541636044660182e-07,
+      "rmse": 8.091381910253798e-08,
+      "relative_error_db": -105.72701539793094
+    },
+    {
+      "model": "v3_P1",
+      "rate": 44100,
+      "probe": "low_ladder",
+      "fatness": 0.25,
+      "max_abs_error": 2.821182332884975e-10,
+      "rmse": 5.4346451343278873e-11,
+      "relative_error_db": -143.91696231676164
+    },
+    {
+      "model": "v3_P1",
+      "rate": 44100,
+      "probe": "low_ladder",
+      "fatness": 0.5,
+      "max_abs_error": 6.841286213747633e-10,
+      "rmse": 1.459279221592918e-10,
+      "relative_error_db": -145.0878859902033
+    },
+    {
+      "model": "v3_P1",
+      "rate": 44100,
+      "probe": "low_ladder",
+      "fatness": 0.75,
+      "max_abs_error": 2.3054758675061793e-09,
+      "rmse": 4.891396580532822e-10,
+      "relative_error_db": -144.3317979574909
+    },
+    {
+      "model": "v3_P1",
+      "rate": 44100,
+      "probe": "low_ladder",
+      "fatness": 1.0,
+      "max_abs_error": 6.668657535902067e-07,
+      "rmse": 6.929380966940623e-08,
+      "relative_error_db": -110.64045982011578
+    },
+    {
+      "model": "v3_P1",
+      "rate": 44100,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.25,
+      "max_abs_error": 1.812715548846211e-09,
+      "rmse": 1.265222692441393e-10,
+      "relative_error_db": -144.5430474460849
+    },
+    {
+      "model": "v3_P1",
+      "rate": 44100,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.5,
+      "max_abs_error": 5.690850179568274e-07,
+      "rmse": 3.221625201940576e-08,
+      "relative_error_db": -105.90137927001172
+    },
+    {
+      "model": "v3_P1",
+      "rate": 44100,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.75,
+      "max_abs_error": 1.286137003141119e-06,
+      "rmse": 8.633934810923204e-08,
+      "relative_error_db": -104.26630860208502
+    },
+    {
+      "model": "v3_P1",
+      "rate": 44100,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 1.0,
+      "max_abs_error": 2.029147239054896e-06,
+      "rmse": 2.7406915853050566e-07,
+      "relative_error_db": -99.32296947510767
+    },
+    {
+      "model": "v3_P1",
+      "rate": 48000,
+      "probe": "high_ladder",
+      "fatness": 0.25,
+      "max_abs_error": 3.6813451389063404e-08,
+      "rmse": 4.949864165735225e-09,
+      "relative_error_db": -104.37789316033027
+    },
+    {
+      "model": "v3_P1",
+      "rate": 48000,
+      "probe": "high_ladder",
+      "fatness": 0.5,
+      "max_abs_error": 8.4303073463049e-08,
+      "rmse": 1.5116985537378395e-08,
+      "relative_error_db": -103.39161163463558
+    },
+    {
+      "model": "v3_P1",
+      "rate": 48000,
+      "probe": "high_ladder",
+      "fatness": 0.75,
+      "max_abs_error": 1.4476159390132415e-07,
+      "rmse": 2.0633132612772922e-08,
+      "relative_error_db": -109.51415195705843
+    },
+    {
+      "model": "v3_P1",
+      "rate": 48000,
+      "probe": "high_ladder",
+      "fatness": 1.0,
+      "max_abs_error": 6.610052806013678e-07,
+      "rmse": 8.136681667366985e-08,
+      "relative_error_db": -105.70672639246092
+    },
+    {
+      "model": "v3_P1",
+      "rate": 48000,
+      "probe": "low_ladder",
+      "fatness": 0.25,
+      "max_abs_error": 2.662492459577087e-10,
+      "rmse": 5.4459611675541895e-11,
+      "relative_error_db": -143.89903050734114
+    },
+    {
+      "model": "v3_P1",
+      "rate": 48000,
+      "probe": "low_ladder",
+      "fatness": 0.5,
+      "max_abs_error": 6.896731879167672e-10,
+      "rmse": 1.4586973047050387e-10,
+      "relative_error_db": -145.0914855288036
+    },
+    {
+      "model": "v3_P1",
+      "rate": 48000,
+      "probe": "low_ladder",
+      "fatness": 0.75,
+      "max_abs_error": 2.3186232343819224e-09,
+      "rmse": 4.868395471198667e-10,
+      "relative_error_db": -144.3728736491344
+    },
+    {
+      "model": "v3_P1",
+      "rate": 48000,
+      "probe": "low_ladder",
+      "fatness": 1.0,
+      "max_abs_error": 6.683335704998905e-07,
+      "rmse": 6.959723914133977e-08,
+      "relative_error_db": -110.60353715802185
+    },
+    {
+      "model": "v3_P1",
+      "rate": 48000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.25,
+      "max_abs_error": 2.226768982746541e-09,
+      "rmse": 1.2525198663054924e-10,
+      "relative_error_db": -144.56634914581235
+    },
+    {
+      "model": "v3_P1",
+      "rate": 48000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.5,
+      "max_abs_error": 3.431885054541728e-07,
+      "rmse": 3.436040815476963e-08,
+      "relative_error_db": -105.2499214651672
+    },
+    {
+      "model": "v3_P1",
+      "rate": 48000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.75,
+      "max_abs_error": 1.3303021743488186e-06,
+      "rmse": 9.138024649921975e-08,
+      "relative_error_db": -103.82455744620682
+    },
+    {
+      "model": "v3_P1",
+      "rate": 48000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 1.0,
+      "max_abs_error": 2.6931571891625206e-06,
+      "rmse": 2.7617412593048427e-07,
+      "relative_error_db": -99.07752104362685
+    },
+    {
+      "model": "v3_P1",
+      "rate": 96000,
+      "probe": "high_ladder",
+      "fatness": 0.25,
+      "max_abs_error": 3.570402430240656e-08,
+      "rmse": 4.882128513846078e-09,
+      "relative_error_db": -104.49940522196792
+    },
+    {
+      "model": "v3_P1",
+      "rate": 96000,
+      "probe": "high_ladder",
+      "fatness": 0.5,
+      "max_abs_error": 8.503399793547209e-08,
+      "rmse": 1.4777075544190758e-08,
+      "relative_error_db": -103.62196985748035
+    },
+    {
+      "model": "v3_P1",
+      "rate": 96000,
+      "probe": "high_ladder",
+      "fatness": 0.75,
+      "max_abs_error": 1.7346577951306286e-07,
+      "rmse": 1.9958713760493813e-08,
+      "relative_error_db": -109.92423532591069
+    },
+    {
+      "model": "v3_P1",
+      "rate": 96000,
+      "probe": "high_ladder",
+      "fatness": 1.0,
+      "max_abs_error": 7.902403558780746e-07,
+      "rmse": 8.24072039980815e-08,
+      "relative_error_db": -105.75173057228793
+    },
+    {
+      "model": "v3_P1",
+      "rate": 96000,
+      "probe": "low_ladder",
+      "fatness": 0.25,
+      "max_abs_error": 2.647736502704029e-10,
+      "rmse": 5.441721462345008e-11,
+      "relative_error_db": -143.90573175298312
+    },
+    {
+      "model": "v3_P1",
+      "rate": 96000,
+      "probe": "low_ladder",
+      "fatness": 0.5,
+      "max_abs_error": 6.596672969157169e-10,
+      "rmse": 1.4583425107633818e-10,
+      "relative_error_db": -145.09353503278754
+    },
+    {
+      "model": "v3_P1",
+      "rate": 96000,
+      "probe": "low_ladder",
+      "fatness": 0.75,
+      "max_abs_error": 2.452592129387199e-09,
+      "rmse": 4.881017138888189e-10,
+      "relative_error_db": -144.35032059995984
+    },
+    {
+      "model": "v3_P1",
+      "rate": 96000,
+      "probe": "low_ladder",
+      "fatness": 1.0,
+      "max_abs_error": 6.664828800830025e-07,
+      "rmse": 6.738526505292394e-08,
+      "relative_error_db": -110.88909466194184
+    },
+    {
+      "model": "v3_P1",
+      "rate": 96000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.25,
+      "max_abs_error": 8.414705108660686e-08,
+      "rmse": 7.252003771758072e-09,
+      "relative_error_db": -109.10258700790699
+    },
+    {
+      "model": "v3_P1",
+      "rate": 96000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.5,
+      "max_abs_error": 9.744780408091347e-07,
+      "rmse": 5.036129422248337e-08,
+      "relative_error_db": -100.96610275221528
+    },
+    {
+      "model": "v3_P1",
+      "rate": 96000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.75,
+      "max_abs_error": 8.854429279295251e-07,
+      "rmse": 7.337821139815939e-08,
+      "relative_error_db": -103.38392633725098
+    },
+    {
+      "model": "v3_P1",
+      "rate": 96000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 1.0,
+      "max_abs_error": 2.704687476068335e-06,
+      "rmse": 2.1503431126731318e-07,
+      "relative_error_db": -97.47372402995587
+    },
+    {
+      "model": "production_P2",
+      "rate": 44100,
+      "probe": "high_ladder",
+      "fatness": 0.25,
+      "max_abs_error": 2.7426343252034968e-08,
+      "rmse": 2.5312273685120835e-09,
+      "relative_error_db": -110.2026742637866
+    },
+    {
+      "model": "production_P2",
+      "rate": 44100,
+      "probe": "high_ladder",
+      "fatness": 0.5,
+      "max_abs_error": 8.480195304045451e-08,
+      "rmse": 5.419654516403279e-09,
+      "relative_error_db": -112.29554319360344
+    },
+    {
+      "model": "production_P2",
+      "rate": 44100,
+      "probe": "high_ladder",
+      "fatness": 0.75,
+      "max_abs_error": 3.364383831284956e-07,
+      "rmse": 5.5517882212890683e-08,
+      "relative_error_db": -100.89488988831745
+    },
+    {
+      "model": "production_P2",
+      "rate": 44100,
+      "probe": "high_ladder",
+      "fatness": 1.0,
+      "max_abs_error": 9.274186659538608e-07,
+      "rmse": 4.5277402521130435e-08,
+      "relative_error_db": -110.76983931700647
+    },
+    {
+      "model": "production_P2",
+      "rate": 44100,
+      "probe": "low_ladder",
+      "fatness": 0.25,
+      "max_abs_error": 2.821182332884975e-10,
+      "rmse": 5.4346451343278873e-11,
+      "relative_error_db": -143.91696231676164
+    },
+    {
+      "model": "production_P2",
+      "rate": 44100,
+      "probe": "low_ladder",
+      "fatness": 0.5,
+      "max_abs_error": 6.841286213747633e-10,
+      "rmse": 1.459279221592918e-10,
+      "relative_error_db": -145.0878859902033
+    },
+    {
+      "model": "production_P2",
+      "rate": 44100,
+      "probe": "low_ladder",
+      "fatness": 0.75,
+      "max_abs_error": 2.3054758675061793e-09,
+      "rmse": 4.891396580532822e-10,
+      "relative_error_db": -144.3317979574909
+    },
+    {
+      "model": "production_P2",
+      "rate": 44100,
+      "probe": "low_ladder",
+      "fatness": 1.0,
+      "max_abs_error": 4.0045837713942323e-07,
+      "rmse": 1.6132627969932504e-08,
+      "relative_error_db": -123.30024622153184
+    },
+    {
+      "model": "production_P2",
+      "rate": 44100,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.25,
+      "max_abs_error": 1.812715548846211e-09,
+      "rmse": 1.265222692441393e-10,
+      "relative_error_db": -144.5430474460849
+    },
+    {
+      "model": "production_P2",
+      "rate": 44100,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.5,
+      "max_abs_error": 1.5986332948386694e-07,
+      "rmse": 8.914890143104761e-09,
+      "relative_error_db": -117.06055963380109
+    },
+    {
+      "model": "production_P2",
+      "rate": 44100,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.75,
+      "max_abs_error": 2.1181562388783437e-06,
+      "rmse": 2.024633123208334e-07,
+      "relative_error_db": -96.86355715391491
+    },
+    {
+      "model": "production_P2",
+      "rate": 44100,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 1.0,
+      "max_abs_error": 1.5187722839787865e-06,
+      "rmse": 1.4817490297579673e-07,
+      "relative_error_db": -104.66467977218107
+    },
+    {
+      "model": "production_P2",
+      "rate": 48000,
+      "probe": "high_ladder",
+      "fatness": 0.25,
+      "max_abs_error": 2.7311576267056992e-08,
+      "rmse": 2.5072421048363778e-09,
+      "relative_error_db": -110.28583333557353
+    },
+    {
+      "model": "production_P2",
+      "rate": 48000,
+      "probe": "high_ladder",
+      "fatness": 0.5,
+      "max_abs_error": 8.475977457574058e-08,
+      "rmse": 5.372260797404171e-09,
+      "relative_error_db": -112.37777383793778
+    },
+    {
+      "model": "production_P2",
+      "rate": 48000,
+      "probe": "high_ladder",
+      "fatness": 0.75,
+      "max_abs_error": 3.05065007552216e-07,
+      "rmse": 5.513387970167474e-08,
+      "relative_error_db": -100.97708426032952
+    },
+    {
+      "model": "production_P2",
+      "rate": 48000,
+      "probe": "high_ladder",
+      "fatness": 1.0,
+      "max_abs_error": 9.093309152469198e-07,
+      "rmse": 4.361962997706938e-08,
+      "relative_error_db": -111.12203335640018
+    },
+    {
+      "model": "production_P2",
+      "rate": 48000,
+      "probe": "low_ladder",
+      "fatness": 0.25,
+      "max_abs_error": 2.662492459577087e-10,
+      "rmse": 5.4459611675541895e-11,
+      "relative_error_db": -143.89903050734114
+    },
+    {
+      "model": "production_P2",
+      "rate": 48000,
+      "probe": "low_ladder",
+      "fatness": 0.5,
+      "max_abs_error": 6.896731879167672e-10,
+      "rmse": 1.4586973047050387e-10,
+      "relative_error_db": -145.0914855288036
+    },
+    {
+      "model": "production_P2",
+      "rate": 48000,
+      "probe": "low_ladder",
+      "fatness": 0.75,
+      "max_abs_error": 2.3186232343819224e-09,
+      "rmse": 4.868395471198667e-10,
+      "relative_error_db": -144.3728736491344
+    },
+    {
+      "model": "production_P2",
+      "rate": 48000,
+      "probe": "low_ladder",
+      "fatness": 1.0,
+      "max_abs_error": 5.352704206748604e-07,
+      "rmse": 1.5961006089306848e-08,
+      "relative_error_db": -123.39417213010327
+    },
+    {
+      "model": "production_P2",
+      "rate": 48000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.25,
+      "max_abs_error": 2.226768982746541e-09,
+      "rmse": 1.2525198663054924e-10,
+      "relative_error_db": -144.56634914581235
+    },
+    {
+      "model": "production_P2",
+      "rate": 48000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.5,
+      "max_abs_error": 3.940759105147684e-07,
+      "rmse": 1.0405912461285245e-08,
+      "relative_error_db": -115.62548438316679
+    },
+    {
+      "model": "production_P2",
+      "rate": 48000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.75,
+      "max_abs_error": 2.554441196067625e-06,
+      "rmse": 2.0905482765988056e-07,
+      "relative_error_db": -96.63639992941799
+    },
+    {
+      "model": "production_P2",
+      "rate": 48000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 1.0,
+      "max_abs_error": 2.0333644725756272e-06,
+      "rmse": 1.5501380861957785e-07,
+      "relative_error_db": -104.09377307078806
+    },
+    {
+      "model": "production_P2",
+      "rate": 96000,
+      "probe": "high_ladder",
+      "fatness": 0.25,
+      "max_abs_error": 2.7522978501533582e-08,
+      "rmse": 2.463845776657078e-09,
+      "relative_error_db": -110.4393189706589
+    },
+    {
+      "model": "production_P2",
+      "rate": 96000,
+      "probe": "high_ladder",
+      "fatness": 0.5,
+      "max_abs_error": 7.757035639602977e-08,
+      "rmse": 4.931114457310739e-09,
+      "relative_error_db": -113.15483806523841
+    },
+    {
+      "model": "production_P2",
+      "rate": 96000,
+      "probe": "high_ladder",
+      "fatness": 0.75,
+      "max_abs_error": 3.0510090113719524e-07,
+      "rmse": 5.490117815523312e-08,
+      "relative_error_db": -101.13525303434152
+    },
+    {
+      "model": "production_P2",
+      "rate": 96000,
+      "probe": "high_ladder",
+      "fatness": 1.0,
+      "max_abs_error": 9.338724570456813e-07,
+      "rmse": 3.222074280533109e-08,
+      "relative_error_db": -113.90832319038525
+    },
+    {
+      "model": "production_P2",
+      "rate": 96000,
+      "probe": "low_ladder",
+      "fatness": 0.25,
+      "max_abs_error": 2.647736502704029e-10,
+      "rmse": 5.441721462345008e-11,
+      "relative_error_db": -143.90573175298312
+    },
+    {
+      "model": "production_P2",
+      "rate": 96000,
+      "probe": "low_ladder",
+      "fatness": 0.5,
+      "max_abs_error": 6.596672969157169e-10,
+      "rmse": 1.4583425107633818e-10,
+      "relative_error_db": -145.09353503278754
+    },
+    {
+      "model": "production_P2",
+      "rate": 96000,
+      "probe": "low_ladder",
+      "fatness": 0.75,
+      "max_abs_error": 2.452592129387199e-09,
+      "rmse": 4.881017138888189e-10,
+      "relative_error_db": -144.35032059995984
+    },
+    {
+      "model": "production_P2",
+      "rate": 96000,
+      "probe": "low_ladder",
+      "fatness": 1.0,
+      "max_abs_error": 5.110539063012121e-07,
+      "rmse": 1.3326588542952942e-08,
+      "relative_error_db": -124.96601369853705
+    },
+    {
+      "model": "production_P2",
+      "rate": 96000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.25,
+      "max_abs_error": 5.273540202264948e-08,
+      "rmse": 2.976546570763618e-09,
+      "relative_error_db": -116.83749379647885
+    },
+    {
+      "model": "production_P2",
+      "rate": 96000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.5,
+      "max_abs_error": 7.197057822101727e-07,
+      "rmse": 1.6649182623274997e-08,
+      "relative_error_db": -110.58018205900294
+    },
+    {
+      "model": "production_P2",
+      "rate": 96000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.75,
+      "max_abs_error": 1.4564852633333625e-06,
+      "rmse": 1.639163726767185e-07,
+      "relative_error_db": -96.40282206973961
+    },
+    {
+      "model": "production_P2",
+      "rate": 96000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 1.0,
+      "max_abs_error": 2.483478681078455e-06,
+      "rmse": 1.1683178194738247e-07,
+      "relative_error_db": -102.77265926103182
+    },
+    {
+      "model": "v3_P2",
+      "rate": 44100,
+      "probe": "high_ladder",
+      "fatness": 0.25,
+      "max_abs_error": 2.1311759130886176e-08,
+      "rmse": 2.560601606543599e-09,
+      "relative_error_db": -110.10245714281345
+    },
+    {
+      "model": "v3_P2",
+      "rate": 44100,
+      "probe": "high_ladder",
+      "fatness": 0.5,
+      "max_abs_error": 4.2380664498414475e-08,
+      "rmse": 4.839944166697619e-09,
+      "relative_error_db": -113.27816821404147
+    },
+    {
+      "model": "v3_P2",
+      "rate": 44100,
+      "probe": "high_ladder",
+      "fatness": 0.75,
+      "max_abs_error": 3.05087120105324e-07,
+      "rmse": 5.688354267873333e-08,
+      "relative_error_db": -100.68381498715304
+    },
+    {
+      "model": "v3_P2",
+      "rate": 44100,
+      "probe": "high_ladder",
+      "fatness": 1.0,
+      "max_abs_error": 3.9840266229107524e-07,
+      "rmse": 1.152127251177703e-08,
+      "relative_error_db": -122.65746042024875
+    },
+    {
+      "model": "v3_P2",
+      "rate": 44100,
+      "probe": "low_ladder",
+      "fatness": 0.25,
+      "max_abs_error": 2.821182332884975e-10,
+      "rmse": 5.4346451343278873e-11,
+      "relative_error_db": -143.91696231676164
+    },
+    {
+      "model": "v3_P2",
+      "rate": 44100,
+      "probe": "low_ladder",
+      "fatness": 0.5,
+      "max_abs_error": 6.841286213747633e-10,
+      "rmse": 1.459279221592918e-10,
+      "relative_error_db": -145.0878859902033
+    },
+    {
+      "model": "v3_P2",
+      "rate": 44100,
+      "probe": "low_ladder",
+      "fatness": 0.75,
+      "max_abs_error": 2.3054758675061793e-09,
+      "rmse": 4.891396580532822e-10,
+      "relative_error_db": -144.3317979574909
+    },
+    {
+      "model": "v3_P2",
+      "rate": 44100,
+      "probe": "low_ladder",
+      "fatness": 1.0,
+      "max_abs_error": 2.8518746530981076e-07,
+      "rmse": 1.0420386251232987e-08,
+      "relative_error_db": -127.09667225296828
+    },
+    {
+      "model": "v3_P2",
+      "rate": 44100,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.25,
+      "max_abs_error": 1.812715548846211e-09,
+      "rmse": 1.265222692441393e-10,
+      "relative_error_db": -144.5430474460849
+    },
+    {
+      "model": "v3_P2",
+      "rate": 44100,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.5,
+      "max_abs_error": 1.8632396235271353e-07,
+      "rmse": 8.579769838400127e-09,
+      "relative_error_db": -117.39336679801154
+    },
+    {
+      "model": "v3_P2",
+      "rate": 44100,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.75,
+      "max_abs_error": 2.206363533679978e-06,
+      "rmse": 2.0562322338017901e-07,
+      "relative_error_db": -96.72904064875152
+    },
+    {
+      "model": "v3_P2",
+      "rate": 44100,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 1.0,
+      "max_abs_error": 1.0189620958112044e-06,
+      "rmse": 6.843541766451701e-08,
+      "relative_error_db": -111.37455436054161
+    },
+    {
+      "model": "v3_P2",
+      "rate": 48000,
+      "probe": "high_ladder",
+      "fatness": 0.25,
+      "max_abs_error": 2.3013201240810154e-08,
+      "rmse": 2.55477605458955e-09,
+      "relative_error_db": -110.12270204495108
+    },
+    {
+      "model": "v3_P2",
+      "rate": 48000,
+      "probe": "high_ladder",
+      "fatness": 0.5,
+      "max_abs_error": 4.245557158979486e-08,
+      "rmse": 4.857203801836269e-09,
+      "relative_error_db": -113.25318906071358
+    },
+    {
+      "model": "v3_P2",
+      "rate": 48000,
+      "probe": "high_ladder",
+      "fatness": 0.75,
+      "max_abs_error": 3.043884493885568e-07,
+      "rmse": 5.6386464449189e-08,
+      "relative_error_db": -100.7819580613812
+    },
+    {
+      "model": "v3_P2",
+      "rate": 48000,
+      "probe": "high_ladder",
+      "fatness": 1.0,
+      "max_abs_error": 3.610162735423472e-07,
+      "rmse": 1.1818234924042472e-08,
+      "relative_error_db": -122.46462052607838
+    },
+    {
+      "model": "v3_P2",
+      "rate": 48000,
+      "probe": "low_ladder",
+      "fatness": 0.25,
+      "max_abs_error": 2.662492459577087e-10,
+      "rmse": 5.4459611675541895e-11,
+      "relative_error_db": -143.89903050734114
+    },
+    {
+      "model": "v3_P2",
+      "rate": 48000,
+      "probe": "low_ladder",
+      "fatness": 0.5,
+      "max_abs_error": 6.896731879167672e-10,
+      "rmse": 1.4586973047050387e-10,
+      "relative_error_db": -145.0914855288036
+    },
+    {
+      "model": "v3_P2",
+      "rate": 48000,
+      "probe": "low_ladder",
+      "fatness": 0.75,
+      "max_abs_error": 2.3186232343819224e-09,
+      "rmse": 4.868395471198667e-10,
+      "relative_error_db": -144.3728736491344
+    },
+    {
+      "model": "v3_P2",
+      "rate": 48000,
+      "probe": "low_ladder",
+      "fatness": 1.0,
+      "max_abs_error": 3.2485026648688964e-07,
+      "rmse": 1.0317635650675708e-08,
+      "relative_error_db": -127.18377364668541
+    },
+    {
+      "model": "v3_P2",
+      "rate": 48000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.25,
+      "max_abs_error": 2.226768982746541e-09,
+      "rmse": 1.2525198663054924e-10,
+      "relative_error_db": -144.56634914581235
+    },
+    {
+      "model": "v3_P2",
+      "rate": 48000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.5,
+      "max_abs_error": 3.877141978476939e-07,
+      "rmse": 9.612148840813412e-09,
+      "relative_error_db": -116.31467800379517
+    },
+    {
+      "model": "v3_P2",
+      "rate": 48000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.75,
+      "max_abs_error": 2.215468938485121e-06,
+      "rmse": 2.159470486244056e-07,
+      "relative_error_db": -96.35465849358438
+    },
+    {
+      "model": "v3_P2",
+      "rate": 48000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 1.0,
+      "max_abs_error": 1.950364694525142e-06,
+      "rmse": 7.227297985413522e-08,
+      "relative_error_db": -110.72166158143803
+    },
+    {
+      "model": "v3_P2",
+      "rate": 96000,
+      "probe": "high_ladder",
+      "fatness": 0.25,
+      "max_abs_error": 2.2927011823770105e-08,
+      "rmse": 2.5061249396855925e-09,
+      "relative_error_db": -110.29153500009298
+    },
+    {
+      "model": "v3_P2",
+      "rate": 96000,
+      "probe": "high_ladder",
+      "fatness": 0.5,
+      "max_abs_error": 3.866622832202418e-08,
+      "rmse": 4.742229266823758e-09,
+      "relative_error_db": -113.49408879932481
+    },
+    {
+      "model": "v3_P2",
+      "rate": 96000,
+      "probe": "high_ladder",
+      "fatness": 0.75,
+      "max_abs_error": 3.0510090113719524e-07,
+      "rmse": 5.504876063182815e-08,
+      "relative_error_db": -101.1119354065518
+    },
+    {
+      "model": "v3_P2",
+      "rate": 96000,
+      "probe": "high_ladder",
+      "fatness": 1.0,
+      "max_abs_error": 3.9858963559250005e-07,
+      "rmse": 1.1452794591080595e-08,
+      "relative_error_db": -122.89280472367815
+    },
+    {
+      "model": "v3_P2",
+      "rate": 96000,
+      "probe": "low_ladder",
+      "fatness": 0.25,
+      "max_abs_error": 2.647736502704029e-10,
+      "rmse": 5.441721462345008e-11,
+      "relative_error_db": -143.90573175298312
+    },
+    {
+      "model": "v3_P2",
+      "rate": 96000,
+      "probe": "low_ladder",
+      "fatness": 0.5,
+      "max_abs_error": 6.596672969157169e-10,
+      "rmse": 1.4583425107633818e-10,
+      "relative_error_db": -145.09353503278754
+    },
+    {
+      "model": "v3_P2",
+      "rate": 96000,
+      "probe": "low_ladder",
+      "fatness": 0.75,
+      "max_abs_error": 2.452592129387199e-09,
+      "rmse": 4.881017138888189e-10,
+      "relative_error_db": -144.35032059995984
+    },
+    {
+      "model": "v3_P2",
+      "rate": 96000,
+      "probe": "low_ladder",
+      "fatness": 1.0,
+      "max_abs_error": 3.9986173563585914e-07,
+      "rmse": 1.016758682300936e-08,
+      "relative_error_db": -127.31603568877367
+    },
+    {
+      "model": "v3_P2",
+      "rate": 96000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.25,
+      "max_abs_error": 6.844031012189986e-08,
+      "rmse": 3.576445975810305e-09,
+      "relative_error_db": -115.2427140504532
+    },
+    {
+      "model": "v3_P2",
+      "rate": 96000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.5,
+      "max_abs_error": 7.197057822101727e-07,
+      "rmse": 1.514460683718487e-08,
+      "relative_error_db": -111.40288033478639
+    },
+    {
+      "model": "v3_P2",
+      "rate": 96000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.75,
+      "max_abs_error": 1.6639012237890105e-06,
+      "rmse": 1.7926553248024233e-07,
+      "relative_error_db": -95.62533285953899
+    },
+    {
+      "model": "v3_P2",
+      "rate": 96000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 1.0,
+      "max_abs_error": 1.4722446239345821e-06,
+      "rmse": 4.6253155415758714e-08,
+      "relative_error_db": -110.821051957367
+    },
+    {
+      "model": "production_P3",
+      "rate": 44100,
+      "probe": "high_ladder",
+      "fatness": 0.25,
+      "max_abs_error": 1.755119035913924e-08,
+      "rmse": 7.063914528256013e-10,
+      "relative_error_db": -121.28838870075492
+    },
+    {
+      "model": "production_P3",
+      "rate": 44100,
+      "probe": "high_ladder",
+      "fatness": 0.5,
+      "max_abs_error": 8.508003469754818e-08,
+      "rmse": 1.0027386863487497e-08,
+      "relative_error_db": -106.95121983471792
+    },
+    {
+      "model": "production_P3",
+      "rate": 44100,
+      "probe": "high_ladder",
+      "fatness": 0.75,
+      "max_abs_error": 4.7198995642080965e-07,
+      "rmse": 9.198155724035373e-08,
+      "relative_error_db": -96.50953255390075
+    },
+    {
+      "model": "production_P3",
+      "rate": 44100,
+      "probe": "high_ladder",
+      "fatness": 1.0,
+      "max_abs_error": 6.638171768449941e-07,
+      "rmse": 7.69722947158883e-08,
+      "relative_error_db": -106.16078072105333
+    },
+    {
+      "model": "production_P3",
+      "rate": 44100,
+      "probe": "low_ladder",
+      "fatness": 0.25,
+      "max_abs_error": 2.821182332884975e-10,
+      "rmse": 5.4346451343278873e-11,
+      "relative_error_db": -143.91696231676164
+    },
+    {
+      "model": "production_P3",
+      "rate": 44100,
+      "probe": "low_ladder",
+      "fatness": 0.5,
+      "max_abs_error": 6.841286213747633e-10,
+      "rmse": 1.459279221592918e-10,
+      "relative_error_db": -145.0878859902033
+    },
+    {
+      "model": "production_P3",
+      "rate": 44100,
+      "probe": "low_ladder",
+      "fatness": 0.75,
+      "max_abs_error": 2.3054758675061793e-09,
+      "rmse": 4.891396580532822e-10,
+      "relative_error_db": -144.3317979574909
+    },
+    {
+      "model": "production_P3",
+      "rate": 44100,
+      "probe": "low_ladder",
+      "fatness": 1.0,
+      "max_abs_error": 7.975991203196253e-07,
+      "rmse": 6.99496639588526e-08,
+      "relative_error_db": -110.55863594778077
+    },
+    {
+      "model": "production_P3",
+      "rate": 44100,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.25,
+      "max_abs_error": 1.812715548846211e-09,
+      "rmse": 1.265222692441393e-10,
+      "relative_error_db": -144.5430474460849
+    },
+    {
+      "model": "production_P3",
+      "rate": 44100,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.5,
+      "max_abs_error": 5.629743103155449e-07,
+      "rmse": 2.7094376976664866e-08,
+      "relative_error_db": -107.4052961686973
+    },
+    {
+      "model": "production_P3",
+      "rate": 44100,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.75,
+      "max_abs_error": 2.9654673798784614e-06,
+      "rmse": 3.2794134022336407e-07,
+      "relative_error_db": -92.67456056337136
+    },
+    {
+      "model": "production_P3",
+      "rate": 44100,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 1.0,
+      "max_abs_error": 1.9373153488794204e-06,
+      "rmse": 2.604250158938505e-07,
+      "relative_error_db": -99.7665188161516
+    },
+    {
+      "model": "production_P3",
+      "rate": 48000,
+      "probe": "high_ladder",
+      "fatness": 0.25,
+      "max_abs_error": 1.3420722133118158e-08,
+      "rmse": 6.801587020820927e-10,
+      "relative_error_db": -121.61755360636343
+    },
+    {
+      "model": "production_P3",
+      "rate": 48000,
+      "probe": "high_ladder",
+      "fatness": 0.5,
+      "max_abs_error": 8.439228398526497e-08,
+      "rmse": 1.0004217454271682e-08,
+      "relative_error_db": -106.97725312426505
+    },
+    {
+      "model": "production_P3",
+      "rate": 48000,
+      "probe": "high_ladder",
+      "fatness": 0.75,
+      "max_abs_error": 4.7139065449848527e-07,
+      "rmse": 9.157636719534263e-08,
+      "relative_error_db": -96.56978712228013
+    },
+    {
+      "model": "production_P3",
+      "rate": 48000,
+      "probe": "high_ladder",
+      "fatness": 1.0,
+      "max_abs_error": 6.705856131043741e-07,
+      "rmse": 7.758105206803489e-08,
+      "relative_error_db": -106.12055960517596
+    },
+    {
+      "model": "production_P3",
+      "rate": 48000,
+      "probe": "low_ladder",
+      "fatness": 0.25,
+      "max_abs_error": 2.662492459577087e-10,
+      "rmse": 5.4459611675541895e-11,
+      "relative_error_db": -143.89903050734114
+    },
+    {
+      "model": "production_P3",
+      "rate": 48000,
+      "probe": "low_ladder",
+      "fatness": 0.5,
+      "max_abs_error": 6.896731879167672e-10,
+      "rmse": 1.4586973047050387e-10,
+      "relative_error_db": -145.0914855288036
+    },
+    {
+      "model": "production_P3",
+      "rate": 48000,
+      "probe": "low_ladder",
+      "fatness": 0.75,
+      "max_abs_error": 2.3186232343819224e-09,
+      "rmse": 4.868395471198667e-10,
+      "relative_error_db": -144.3728736491344
+    },
+    {
+      "model": "production_P3",
+      "rate": 48000,
+      "probe": "low_ladder",
+      "fatness": 1.0,
+      "max_abs_error": 8.213218301994507e-07,
+      "rmse": 6.919924919347994e-08,
+      "relative_error_db": -110.65334974737631
+    },
+    {
+      "model": "production_P3",
+      "rate": 48000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.25,
+      "max_abs_error": 2.226768982746541e-09,
+      "rmse": 1.2525198663054924e-10,
+      "relative_error_db": -144.56634914581235
+    },
+    {
+      "model": "production_P3",
+      "rate": 48000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.5,
+      "max_abs_error": 9.03345530853944e-07,
+      "rmse": 2.9230089991047348e-08,
+      "relative_error_db": -106.65448469693445
+    },
+    {
+      "model": "production_P3",
+      "rate": 48000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.75,
+      "max_abs_error": 3.477289174672049e-06,
+      "rmse": 3.3714275240663864e-07,
+      "relative_error_db": -92.48532739014188
+    },
+    {
+      "model": "production_P3",
+      "rate": 48000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 1.0,
+      "max_abs_error": 2.647509220798927e-06,
+      "rmse": 2.639128256685022e-07,
+      "relative_error_db": -99.47197087451003
+    },
+    {
+      "model": "production_P3",
+      "rate": 96000,
+      "probe": "high_ladder",
+      "fatness": 0.25,
+      "max_abs_error": 1.367366299787759e-08,
+      "rmse": 6.530076322173097e-10,
+      "relative_error_db": -121.97322422311443
+    },
+    {
+      "model": "production_P3",
+      "rate": 96000,
+      "probe": "high_ladder",
+      "fatness": 0.5,
+      "max_abs_error": 8.335126241553609e-08,
+      "rmse": 9.817004360003201e-09,
+      "relative_error_db": -107.17416005098576
+    },
+    {
+      "model": "production_P3",
+      "rate": 96000,
+      "probe": "high_ladder",
+      "fatness": 0.75,
+      "max_abs_error": 4.734405873695058e-07,
+      "rmse": 9.070605138866737e-08,
+      "relative_error_db": -96.77416108734761
+    },
+    {
+      "model": "production_P3",
+      "rate": 96000,
+      "probe": "high_ladder",
+      "fatness": 1.0,
+      "max_abs_error": 7.060559607981187e-07,
+      "rmse": 8.01438557559438e-08,
+      "relative_error_db": -105.99362950177563
+    },
+    {
+      "model": "production_P3",
+      "rate": 96000,
+      "probe": "low_ladder",
+      "fatness": 0.25,
+      "max_abs_error": 2.647736502704029e-10,
+      "rmse": 5.441721462345008e-11,
+      "relative_error_db": -143.90573175298312
+    },
+    {
+      "model": "production_P3",
+      "rate": 96000,
+      "probe": "low_ladder",
+      "fatness": 0.5,
+      "max_abs_error": 6.596672969157169e-10,
+      "rmse": 1.4583425107633818e-10,
+      "relative_error_db": -145.09353503278754
+    },
+    {
+      "model": "production_P3",
+      "rate": 96000,
+      "probe": "low_ladder",
+      "fatness": 0.75,
+      "max_abs_error": 2.452592129387199e-09,
+      "rmse": 4.881017138888189e-10,
+      "relative_error_db": -144.35032059995984
+    },
+    {
+      "model": "production_P3",
+      "rate": 96000,
+      "probe": "low_ladder",
+      "fatness": 1.0,
+      "max_abs_error": 6.693256303369477e-07,
+      "rmse": 6.734878588905453e-08,
+      "relative_error_db": -110.89379806092653
+    },
+    {
+      "model": "production_P3",
+      "rate": 96000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.25,
+      "max_abs_error": 4.7225163664604136e-08,
+      "rmse": 1.6042036159422447e-09,
+      "relative_error_db": -122.20655761543503
+    },
+    {
+      "model": "production_P3",
+      "rate": 96000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.5,
+      "max_abs_error": 5.993277695064136e-07,
+      "rmse": 3.854351888899549e-08,
+      "relative_error_db": -103.28901316628291
+    },
+    {
+      "model": "production_P3",
+      "rate": 96000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.75,
+      "max_abs_error": 2.1236734658522383e-06,
+      "rmse": 2.7450530566052657e-07,
+      "relative_error_db": -91.92425390981529
+    },
+    {
+      "model": "production_P3",
+      "rate": 96000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 1.0,
+      "max_abs_error": 1.492969465693994e-06,
+      "rmse": 1.7913332692448202e-07,
+      "relative_error_db": -99.0603514384655
+    },
+    {
+      "model": "v3_P3",
+      "rate": 44100,
+      "probe": "high_ladder",
+      "fatness": 0.25,
+      "max_abs_error": 9.281845188497187e-09,
+      "rmse": 5.143787474303399e-10,
+      "relative_error_db": -124.04363708438795
+    },
+    {
+      "model": "v3_P3",
+      "rate": 44100,
+      "probe": "high_ladder",
+      "fatness": 0.5,
+      "max_abs_error": 7.072950442693626e-08,
+      "rmse": 9.84815129101603e-09,
+      "relative_error_db": -107.10788101220743
+    },
+    {
+      "model": "v3_P3",
+      "rate": 44100,
+      "probe": "high_ladder",
+      "fatness": 0.75,
+      "max_abs_error": 4.335459591973262e-07,
+      "rmse": 9.397828667575821e-08,
+      "relative_error_db": -96.32299724915315
+    },
+    {
+      "model": "v3_P3",
+      "rate": 44100,
+      "probe": "high_ladder",
+      "fatness": 1.0,
+      "max_abs_error": 6.673215646700592e-07,
+      "rmse": 8.018642127562814e-08,
+      "relative_error_db": -105.80545277541363
+    },
+    {
+      "model": "v3_P3",
+      "rate": 44100,
+      "probe": "low_ladder",
+      "fatness": 0.25,
+      "max_abs_error": 2.821182332884975e-10,
+      "rmse": 5.4346451343278873e-11,
+      "relative_error_db": -143.91696231676164
+    },
+    {
+      "model": "v3_P3",
+      "rate": 44100,
+      "probe": "low_ladder",
+      "fatness": 0.5,
+      "max_abs_error": 6.841286213747633e-10,
+      "rmse": 1.459279221592918e-10,
+      "relative_error_db": -145.0878859902033
+    },
+    {
+      "model": "v3_P3",
+      "rate": 44100,
+      "probe": "low_ladder",
+      "fatness": 0.75,
+      "max_abs_error": 2.3054758675061793e-09,
+      "rmse": 4.891396580532822e-10,
+      "relative_error_db": -144.3317979574909
+    },
+    {
+      "model": "v3_P3",
+      "rate": 44100,
+      "probe": "low_ladder",
+      "fatness": 1.0,
+      "max_abs_error": 7.960838294338024e-07,
+      "rmse": 6.926056366825963e-08,
+      "relative_error_db": -110.64462816349538
+    },
+    {
+      "model": "v3_P3",
+      "rate": 44100,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.25,
+      "max_abs_error": 1.812715548846211e-09,
+      "rmse": 1.265222692441393e-10,
+      "relative_error_db": -144.5430474460849
+    },
+    {
+      "model": "v3_P3",
+      "rate": 44100,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.5,
+      "max_abs_error": 4.2781166527741665e-07,
+      "rmse": 2.4332615373956066e-08,
+      "relative_error_db": -108.33910372423396
+    },
+    {
+      "model": "v3_P3",
+      "rate": 44100,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.75,
+      "max_abs_error": 2.7007803012207843e-06,
+      "rmse": 3.3199055321692243e-07,
+      "relative_error_db": -92.56796938656484
+    },
+    {
+      "model": "v3_P3",
+      "rate": 44100,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 1.0,
+      "max_abs_error": 2.018711134227358e-06,
+      "rmse": 3.078395868077246e-07,
+      "relative_error_db": -98.31368345424643
+    },
+    {
+      "model": "v3_P3",
+      "rate": 48000,
+      "probe": "high_ladder",
+      "fatness": 0.25,
+      "max_abs_error": 9.268192626018211e-09,
+      "rmse": 4.969008319746349e-10,
+      "relative_error_db": -124.34436430598154
+    },
+    {
+      "model": "v3_P3",
+      "rate": 48000,
+      "probe": "high_ladder",
+      "fatness": 0.5,
+      "max_abs_error": 6.947931678992839e-08,
+      "rmse": 9.84381060959112e-09,
+      "relative_error_db": -107.11765059655848
+    },
+    {
+      "model": "v3_P3",
+      "rate": 48000,
+      "probe": "high_ladder",
+      "fatness": 0.75,
+      "max_abs_error": 4.326488402661005e-07,
+      "rmse": 9.336612524346437e-08,
+      "relative_error_db": -96.40166863313782
+    },
+    {
+      "model": "v3_P3",
+      "rate": 48000,
+      "probe": "high_ladder",
+      "fatness": 1.0,
+      "max_abs_error": 6.655465289648332e-07,
+      "rmse": 8.012796621343041e-08,
+      "relative_error_db": -105.83999050494558
+    },
+    {
+      "model": "v3_P3",
+      "rate": 48000,
+      "probe": "low_ladder",
+      "fatness": 0.25,
+      "max_abs_error": 2.662492459577087e-10,
+      "rmse": 5.4459611675541895e-11,
+      "relative_error_db": -143.89903050734114
+    },
+    {
+      "model": "v3_P3",
+      "rate": 48000,
+      "probe": "low_ladder",
+      "fatness": 0.5,
+      "max_abs_error": 6.896731879167672e-10,
+      "rmse": 1.4586973047050387e-10,
+      "relative_error_db": -145.0914855288036
+    },
+    {
+      "model": "v3_P3",
+      "rate": 48000,
+      "probe": "low_ladder",
+      "fatness": 0.75,
+      "max_abs_error": 2.3186232343819224e-09,
+      "rmse": 4.868395471198667e-10,
+      "relative_error_db": -144.3728736491344
+    },
+    {
+      "model": "v3_P3",
+      "rate": 48000,
+      "probe": "low_ladder",
+      "fatness": 1.0,
+      "max_abs_error": 7.038108742855875e-07,
+      "rmse": 6.82697993485598e-08,
+      "relative_error_db": -110.77080486737518
+    },
+    {
+      "model": "v3_P3",
+      "rate": 48000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.25,
+      "max_abs_error": 2.226768982746541e-09,
+      "rmse": 1.2525198663054924e-10,
+      "relative_error_db": -144.56634914581235
+    },
+    {
+      "model": "v3_P3",
+      "rate": 48000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.5,
+      "max_abs_error": 6.90457162340341e-07,
+      "rmse": 2.6172653234687343e-08,
+      "relative_error_db": -107.61413272197348
+    },
+    {
+      "model": "v3_P3",
+      "rate": 48000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.75,
+      "max_abs_error": 3.681420051873663e-06,
+      "rmse": 3.457840407472643e-07,
+      "relative_error_db": -92.26550504985163
+    },
+    {
+      "model": "v3_P3",
+      "rate": 48000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 1.0,
+      "max_abs_error": 2.6002753131249e-06,
+      "rmse": 3.139258985900309e-07,
+      "relative_error_db": -97.96463788586965
+    },
+    {
+      "model": "v3_P3",
+      "rate": 96000,
+      "probe": "high_ladder",
+      "fatness": 0.25,
+      "max_abs_error": 9.247552698859324e-09,
+      "rmse": 4.906571521337877e-10,
+      "relative_error_db": -124.45602669243749
+    },
+    {
+      "model": "v3_P3",
+      "rate": 96000,
+      "probe": "high_ladder",
+      "fatness": 0.5,
+      "max_abs_error": 7.06870780771765e-08,
+      "rmse": 9.594562701411895e-09,
+      "relative_error_db": -107.37323602138453
+    },
+    {
+      "model": "v3_P3",
+      "rate": 96000,
+      "probe": "high_ladder",
+      "fatness": 0.75,
+      "max_abs_error": 4.341389337868956e-07,
+      "rmse": 9.11636768120562e-08,
+      "relative_error_db": -96.73044966432698
+    },
+    {
+      "model": "v3_P3",
+      "rate": 96000,
+      "probe": "high_ladder",
+      "fatness": 1.0,
+      "max_abs_error": 6.687014505457611e-07,
+      "rmse": 8.06565941665829e-08,
+      "relative_error_db": -105.93823656793363
+    },
+    {
+      "model": "v3_P3",
+      "rate": 96000,
+      "probe": "low_ladder",
+      "fatness": 0.25,
+      "max_abs_error": 2.647736502704029e-10,
+      "rmse": 5.441721462345008e-11,
+      "relative_error_db": -143.90573175298312
+    },
+    {
+      "model": "v3_P3",
+      "rate": 96000,
+      "probe": "low_ladder",
+      "fatness": 0.5,
+      "max_abs_error": 6.596672969157169e-10,
+      "rmse": 1.4583425107633818e-10,
+      "relative_error_db": -145.09353503278754
+    },
+    {
+      "model": "v3_P3",
+      "rate": 96000,
+      "probe": "low_ladder",
+      "fatness": 0.75,
+      "max_abs_error": 2.452592129387199e-09,
+      "rmse": 4.881017138888189e-10,
+      "relative_error_db": -144.35032059995984
+    },
+    {
+      "model": "v3_P3",
+      "rate": 96000,
+      "probe": "low_ladder",
+      "fatness": 1.0,
+      "max_abs_error": 7.852235054360557e-07,
+      "rmse": 6.660241948137821e-08,
+      "relative_error_db": -110.99059335768685
+    },
+    {
+      "model": "v3_P3",
+      "rate": 96000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.25,
+      "max_abs_error": 2.984721561224979e-08,
+      "rmse": 1.0212117573617484e-09,
+      "relative_error_db": -126.12943130874805
+    },
+    {
+      "model": "v3_P3",
+      "rate": 96000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.5,
+      "max_abs_error": 5.423321970260409e-07,
+      "rmse": 3.642109069116537e-08,
+      "relative_error_db": -103.7809814536064
+    },
+    {
+      "model": "v3_P3",
+      "rate": 96000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.75,
+      "max_abs_error": 2.343415456657061e-06,
+      "rmse": 2.9263755845189445e-07,
+      "relative_error_db": -91.36866747432384
+    },
+    {
+      "model": "v3_P3",
+      "rate": 96000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 1.0,
+      "max_abs_error": 1.526612578878206e-06,
+      "rmse": 2.190735313906496e-07,
+      "relative_error_db": -97.31208109560103
+    },
+    {
+      "model": "v3_free_threshold",
+      "rate": 44100,
+      "probe": "high_ladder",
+      "fatness": 0.25,
+      "max_abs_error": 2.1311759130886176e-08,
+      "rmse": 2.5277645985365258e-09,
+      "relative_error_db": -110.21456487074657
+    },
+    {
+      "model": "v3_free_threshold",
+      "rate": 44100,
+      "probe": "high_ladder",
+      "fatness": 0.5,
+      "max_abs_error": 4.2380664498414475e-08,
+      "rmse": 4.755454889159722e-09,
+      "relative_error_db": -113.43113392244611
+    },
+    {
+      "model": "v3_free_threshold",
+      "rate": 44100,
+      "probe": "high_ladder",
+      "fatness": 0.75,
+      "max_abs_error": 3.05087120105324e-07,
+      "rmse": 5.73553567260846e-08,
+      "relative_error_db": -100.61206800661076
+    },
+    {
+      "model": "v3_free_threshold",
+      "rate": 44100,
+      "probe": "high_ladder",
+      "fatness": 1.0,
+      "max_abs_error": 2.6567712394995335e-07,
+      "rmse": 8.928729910852788e-09,
+      "relative_error_db": -124.87167568195382
+    },
+    {
+      "model": "v3_free_threshold",
+      "rate": 44100,
+      "probe": "low_ladder",
+      "fatness": 0.25,
+      "max_abs_error": 2.821182332884975e-10,
+      "rmse": 5.4346451343278873e-11,
+      "relative_error_db": -143.91696231676164
+    },
+    {
+      "model": "v3_free_threshold",
+      "rate": 44100,
+      "probe": "low_ladder",
+      "fatness": 0.5,
+      "max_abs_error": 6.841286213747633e-10,
+      "rmse": 1.459279221592918e-10,
+      "relative_error_db": -145.0878859902033
+    },
+    {
+      "model": "v3_free_threshold",
+      "rate": 44100,
+      "probe": "low_ladder",
+      "fatness": 0.75,
+      "max_abs_error": 2.3054758675061793e-09,
+      "rmse": 4.891396580532822e-10,
+      "relative_error_db": -144.3317979574909
+    },
+    {
+      "model": "v3_free_threshold",
+      "rate": 44100,
+      "probe": "low_ladder",
+      "fatness": 1.0,
+      "max_abs_error": 3.8371445037002627e-07,
+      "rmse": 8.448350604361627e-09,
+      "relative_error_db": -128.91891002361186
+    },
+    {
+      "model": "v3_free_threshold",
+      "rate": 44100,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.25,
+      "max_abs_error": 1.812715548846211e-09,
+      "rmse": 1.265222692441393e-10,
+      "relative_error_db": -144.5430474460849
+    },
+    {
+      "model": "v3_free_threshold",
+      "rate": 44100,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.5,
+      "max_abs_error": 1.8632396235271353e-07,
+      "rmse": 8.25649625348602e-09,
+      "relative_error_db": -117.72696378637235
+    },
+    {
+      "model": "v3_free_threshold",
+      "rate": 44100,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.75,
+      "max_abs_error": 2.206363533679978e-06,
+      "rmse": 2.072337337523451e-07,
+      "relative_error_db": -96.66127487143905
+    },
+    {
+      "model": "v3_free_threshold",
+      "rate": 44100,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 1.0,
+      "max_abs_error": 1.025432457668618e-06,
+      "rmse": 7.379237042163722e-08,
+      "relative_error_db": -110.71994357596942
+    },
+    {
+      "model": "v3_free_threshold",
+      "rate": 48000,
+      "probe": "high_ladder",
+      "fatness": 0.25,
+      "max_abs_error": 2.2985406647252002e-08,
+      "rmse": 2.523128757794619e-09,
+      "relative_error_db": -110.2309705125931
+    },
+    {
+      "model": "v3_free_threshold",
+      "rate": 48000,
+      "probe": "high_ladder",
+      "fatness": 0.5,
+      "max_abs_error": 4.235118984891387e-08,
+      "rmse": 4.772164841275729e-09,
+      "relative_error_db": -113.40660685098653
+    },
+    {
+      "model": "v3_free_threshold",
+      "rate": 48000,
+      "probe": "high_ladder",
+      "fatness": 0.75,
+      "max_abs_error": 3.05065007552216e-07,
+      "rmse": 5.6865306518902745e-08,
+      "relative_error_db": -100.70850765754564
+    },
+    {
+      "model": "v3_free_threshold",
+      "rate": 48000,
+      "probe": "high_ladder",
+      "fatness": 1.0,
+      "max_abs_error": 2.6728407796078324e-07,
+      "rmse": 8.779978186338756e-09,
+      "relative_error_db": -125.04580416139203
+    },
+    {
+      "model": "v3_free_threshold",
+      "rate": 48000,
+      "probe": "low_ladder",
+      "fatness": 0.25,
+      "max_abs_error": 2.662492459577087e-10,
+      "rmse": 5.4459611675541895e-11,
+      "relative_error_db": -143.89903050734114
+    },
+    {
+      "model": "v3_free_threshold",
+      "rate": 48000,
+      "probe": "low_ladder",
+      "fatness": 0.5,
+      "max_abs_error": 6.896731879167672e-10,
+      "rmse": 1.4586973047050387e-10,
+      "relative_error_db": -145.0914855288036
+    },
+    {
+      "model": "v3_free_threshold",
+      "rate": 48000,
+      "probe": "low_ladder",
+      "fatness": 0.75,
+      "max_abs_error": 2.3186232343819224e-09,
+      "rmse": 4.868395471198667e-10,
+      "relative_error_db": -144.3728736491344
+    },
+    {
+      "model": "v3_free_threshold",
+      "rate": 48000,
+      "probe": "low_ladder",
+      "fatness": 1.0,
+      "max_abs_error": 2.6935005397951683e-07,
+      "rmse": 8.467079170933556e-09,
+      "relative_error_db": -128.90070498306866
+    },
+    {
+      "model": "v3_free_threshold",
+      "rate": 48000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.25,
+      "max_abs_error": 2.226768982746541e-09,
+      "rmse": 1.2525198663054924e-10,
+      "relative_error_db": -144.56634914581235
+    },
+    {
+      "model": "v3_free_threshold",
+      "rate": 48000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.5,
+      "max_abs_error": 3.877141978476939e-07,
+      "rmse": 9.313139311487344e-09,
+      "relative_error_db": -116.58916575669933
+    },
+    {
+      "model": "v3_free_threshold",
+      "rate": 48000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.75,
+      "max_abs_error": 2.215468938485121e-06,
+      "rmse": 2.1767639264353555e-07,
+      "relative_error_db": -96.28537731778046
+    },
+    {
+      "model": "v3_free_threshold",
+      "rate": 48000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 1.0,
+      "max_abs_error": 1.950364694525142e-06,
+      "rmse": 7.78495802115911e-08,
+      "relative_error_db": -110.07605530584591
+    },
+    {
+      "model": "v3_free_threshold",
+      "rate": 96000,
+      "probe": "high_ladder",
+      "fatness": 0.25,
+      "max_abs_error": 2.2927011823770105e-08,
+      "rmse": 2.478307770376355e-09,
+      "relative_error_db": -110.38848459704239
+    },
+    {
+      "model": "v3_free_threshold",
+      "rate": 96000,
+      "probe": "high_ladder",
+      "fatness": 0.5,
+      "max_abs_error": 3.866622832202418e-08,
+      "rmse": 4.654855759820562e-09,
+      "relative_error_db": -113.65561516797317
+    },
+    {
+      "model": "v3_free_threshold",
+      "rate": 96000,
+      "probe": "high_ladder",
+      "fatness": 0.75,
+      "max_abs_error": 3.0510090113719524e-07,
+      "rmse": 5.5529596841075584e-08,
+      "relative_error_db": -101.03639591280647
+    },
+    {
+      "model": "v3_free_threshold",
+      "rate": 96000,
+      "probe": "high_ladder",
+      "fatness": 1.0,
+      "max_abs_error": 3.9858963559250005e-07,
+      "rmse": 8.542463819213738e-09,
+      "relative_error_db": -125.43937119446889
+    },
+    {
+      "model": "v3_free_threshold",
+      "rate": 96000,
+      "probe": "low_ladder",
+      "fatness": 0.25,
+      "max_abs_error": 2.647736502704029e-10,
+      "rmse": 5.441721462345008e-11,
+      "relative_error_db": -143.90573175298312
+    },
+    {
+      "model": "v3_free_threshold",
+      "rate": 96000,
+      "probe": "low_ladder",
+      "fatness": 0.5,
+      "max_abs_error": 6.596672969157169e-10,
+      "rmse": 1.4583425107633818e-10,
+      "relative_error_db": -145.09353503278754
+    },
+    {
+      "model": "v3_free_threshold",
+      "rate": 96000,
+      "probe": "low_ladder",
+      "fatness": 0.75,
+      "max_abs_error": 2.452592129387199e-09,
+      "rmse": 4.881017138888189e-10,
+      "relative_error_db": -144.35032059995984
+    },
+    {
+      "model": "v3_free_threshold",
+      "rate": 96000,
+      "probe": "low_ladder",
+      "fatness": 1.0,
+      "max_abs_error": 4.0102464162264373e-07,
+      "rmse": 7.769924862673465e-09,
+      "relative_error_db": -129.65205709966594
+    },
+    {
+      "model": "v3_free_threshold",
+      "rate": 96000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.25,
+      "max_abs_error": 6.844031012189986e-08,
+      "rmse": 3.5236612454329508e-09,
+      "relative_error_db": -115.37186443518605
+    },
+    {
+      "model": "v3_free_threshold",
+      "rate": 96000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.5,
+      "max_abs_error": 7.197057822101727e-07,
+      "rmse": 1.4679915163469538e-08,
+      "relative_error_db": -111.67356948511603
+    },
+    {
+      "model": "v3_free_threshold",
+      "rate": 96000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.75,
+      "max_abs_error": 1.6639012237890105e-06,
+      "rmse": 1.8065922557151825e-07,
+      "relative_error_db": -95.55806588436111
+    },
+    {
+      "model": "v3_free_threshold",
+      "rate": 96000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 1.0,
+      "max_abs_error": 1.4722446239345821e-06,
+      "rmse": 5.067264581835356e-08,
+      "relative_error_db": -110.02840765310899
+    },
+    {
+      "model": "P2_timing_fit96k_high",
+      "rate": 44100,
+      "probe": "high_ladder",
+      "fatness": 0.25,
+      "max_abs_error": 2.1311759130886176e-08,
+      "rmse": 2.5738606093772687e-09,
+      "relative_error_db": -110.05759694656332
+    },
+    {
+      "model": "P2_timing_fit96k_high",
+      "rate": 44100,
+      "probe": "high_ladder",
+      "fatness": 0.5,
+      "max_abs_error": 4.2380664498414475e-08,
+      "rmse": 4.8654282838581445e-09,
+      "relative_error_db": -113.23255373834195
+    },
+    {
+      "model": "P2_timing_fit96k_high",
+      "rate": 44100,
+      "probe": "high_ladder",
+      "fatness": 0.75,
+      "max_abs_error": 3.05087120105324e-07,
+      "rmse": 5.6700006464143225e-08,
+      "relative_error_db": -100.71188554321566
+    },
+    {
+      "model": "P2_timing_fit96k_high",
+      "rate": 44100,
+      "probe": "high_ladder",
+      "fatness": 1.0,
+      "max_abs_error": 3.9840266229107524e-07,
+      "rmse": 1.2260436467403875e-08,
+      "relative_error_db": -122.11735077796355
+    },
+    {
+      "model": "P2_timing_fit96k_high",
+      "rate": 44100,
+      "probe": "low_ladder",
+      "fatness": 0.25,
+      "max_abs_error": 2.821182332884975e-10,
+      "rmse": 5.4346451343278873e-11,
+      "relative_error_db": -143.91696231676164
+    },
+    {
+      "model": "P2_timing_fit96k_high",
+      "rate": 44100,
+      "probe": "low_ladder",
+      "fatness": 0.5,
+      "max_abs_error": 6.841286213747633e-10,
+      "rmse": 1.459279221592918e-10,
+      "relative_error_db": -145.0878859902033
+    },
+    {
+      "model": "P2_timing_fit96k_high",
+      "rate": 44100,
+      "probe": "low_ladder",
+      "fatness": 0.75,
+      "max_abs_error": 2.3054758675061793e-09,
+      "rmse": 4.891396580532822e-10,
+      "relative_error_db": -144.3317979574909
+    },
+    {
+      "model": "P2_timing_fit96k_high",
+      "rate": 44100,
+      "probe": "low_ladder",
+      "fatness": 1.0,
+      "max_abs_error": 3.4947963282322414e-07,
+      "rmse": 1.0661703318634845e-08,
+      "relative_error_db": -126.8978167306559
+    },
+    {
+      "model": "P2_timing_fit96k_high",
+      "rate": 44100,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.25,
+      "max_abs_error": 1.812715548846211e-09,
+      "rmse": 1.265222692441393e-10,
+      "relative_error_db": -144.5430474460849
+    },
+    {
+      "model": "P2_timing_fit96k_high",
+      "rate": 44100,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.5,
+      "max_abs_error": 1.8632396235271353e-07,
+      "rmse": 8.900238228720894e-09,
+      "relative_error_db": -117.07484692237549
+    },
+    {
+      "model": "P2_timing_fit96k_high",
+      "rate": 44100,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.75,
+      "max_abs_error": 2.206363533679978e-06,
+      "rmse": 2.0377309099889184e-07,
+      "relative_error_db": -96.80754724256124
+    },
+    {
+      "model": "P2_timing_fit96k_high",
+      "rate": 44100,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 1.0,
+      "max_abs_error": 1.018372091154962e-06,
+      "rmse": 6.194118122828065e-08,
+      "relative_error_db": -112.24058313961982
+    },
+    {
+      "model": "P2_timing_fit96k_high",
+      "rate": 48000,
+      "probe": "high_ladder",
+      "fatness": 0.25,
+      "max_abs_error": 2.3013201240810154e-08,
+      "rmse": 2.5626271527044267e-09,
+      "relative_error_db": -110.09605031456948
+    },
+    {
+      "model": "P2_timing_fit96k_high",
+      "rate": 48000,
+      "probe": "high_ladder",
+      "fatness": 0.5,
+      "max_abs_error": 4.245557158979486e-08,
+      "rmse": 4.882033303481947e-09,
+      "relative_error_db": -113.20890083238935
+    },
+    {
+      "model": "P2_timing_fit96k_high",
+      "rate": 48000,
+      "probe": "high_ladder",
+      "fatness": 0.75,
+      "max_abs_error": 3.043884493885568e-07,
+      "rmse": 5.626778334637249e-08,
+      "relative_error_db": -100.80025921491472
+    },
+    {
+      "model": "P2_timing_fit96k_high",
+      "rate": 48000,
+      "probe": "high_ladder",
+      "fatness": 1.0,
+      "max_abs_error": 3.610162735423472e-07,
+      "rmse": 1.2347033369759513e-08,
+      "relative_error_db": -122.08442046175472
+    },
+    {
+      "model": "P2_timing_fit96k_high",
+      "rate": 48000,
+      "probe": "low_ladder",
+      "fatness": 0.25,
+      "max_abs_error": 2.662492459577087e-10,
+      "rmse": 5.4459611675541895e-11,
+      "relative_error_db": -143.89903050734114
+    },
+    {
+      "model": "P2_timing_fit96k_high",
+      "rate": 48000,
+      "probe": "low_ladder",
+      "fatness": 0.5,
+      "max_abs_error": 6.896731879167672e-10,
+      "rmse": 1.4586973047050387e-10,
+      "relative_error_db": -145.0914855288036
+    },
+    {
+      "model": "P2_timing_fit96k_high",
+      "rate": 48000,
+      "probe": "low_ladder",
+      "fatness": 0.75,
+      "max_abs_error": 2.3186232343819224e-09,
+      "rmse": 4.868395471198667e-10,
+      "relative_error_db": -144.3728736491344
+    },
+    {
+      "model": "P2_timing_fit96k_high",
+      "rate": 48000,
+      "probe": "low_ladder",
+      "fatness": 1.0,
+      "max_abs_error": 3.2485026648688964e-07,
+      "rmse": 1.0562681331835804e-08,
+      "relative_error_db": -126.979893842808
+    },
+    {
+      "model": "P2_timing_fit96k_high",
+      "rate": 48000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.25,
+      "max_abs_error": 2.226768982746541e-09,
+      "rmse": 1.2525198663054924e-10,
+      "relative_error_db": -144.56634914581235
+    },
+    {
+      "model": "P2_timing_fit96k_high",
+      "rate": 48000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.5,
+      "max_abs_error": 2.7583382060381023e-07,
+      "rmse": 9.883911212120807e-09,
+      "relative_error_db": -116.07251103649718
+    },
+    {
+      "model": "P2_timing_fit96k_high",
+      "rate": 48000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.75,
+      "max_abs_error": 2.215468938485121e-06,
+      "rmse": 2.145465143535677e-07,
+      "relative_error_db": -96.4111746883683
+    },
+    {
+      "model": "P2_timing_fit96k_high",
+      "rate": 48000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 1.0,
+      "max_abs_error": 1.2486903656627746e-06,
+      "rmse": 6.645962404329952e-08,
+      "relative_error_db": -111.45002320349924
+    },
+    {
+      "model": "P2_timing_fit96k_high",
+      "rate": 96000,
+      "probe": "high_ladder",
+      "fatness": 0.25,
+      "max_abs_error": 2.2928842816701163e-08,
+      "rmse": 2.5170920573806632e-09,
+      "relative_error_db": -110.25360738304535
+    },
+    {
+      "model": "P2_timing_fit96k_high",
+      "rate": 96000,
+      "probe": "high_ladder",
+      "fatness": 0.5,
+      "max_abs_error": 4.020428772408616e-08,
+      "rmse": 4.765139766963292e-09,
+      "relative_error_db": -113.45222685828729
+    },
+    {
+      "model": "P2_timing_fit96k_high",
+      "rate": 96000,
+      "probe": "high_ladder",
+      "fatness": 0.75,
+      "max_abs_error": 3.0510090113719524e-07,
+      "rmse": 5.490320004621478e-08,
+      "relative_error_db": -101.13493315780806
+    },
+    {
+      "model": "P2_timing_fit96k_high",
+      "rate": 96000,
+      "probe": "high_ladder",
+      "fatness": 1.0,
+      "max_abs_error": 3.9858963559250005e-07,
+      "rmse": 1.229990390661064e-08,
+      "relative_error_db": -122.27299978544549
+    },
+    {
+      "model": "P2_timing_fit96k_high",
+      "rate": 96000,
+      "probe": "low_ladder",
+      "fatness": 0.25,
+      "max_abs_error": 2.647736502704029e-10,
+      "rmse": 5.441721462345008e-11,
+      "relative_error_db": -143.90573175298312
+    },
+    {
+      "model": "P2_timing_fit96k_high",
+      "rate": 96000,
+      "probe": "low_ladder",
+      "fatness": 0.5,
+      "max_abs_error": 6.596672969157169e-10,
+      "rmse": 1.4583425107633818e-10,
+      "relative_error_db": -145.09353503278754
+    },
+    {
+      "model": "P2_timing_fit96k_high",
+      "rate": 96000,
+      "probe": "low_ladder",
+      "fatness": 0.75,
+      "max_abs_error": 2.452592129387199e-09,
+      "rmse": 4.881017138888189e-10,
+      "relative_error_db": -144.35032059995984
+    },
+    {
+      "model": "P2_timing_fit96k_high",
+      "rate": 96000,
+      "probe": "low_ladder",
+      "fatness": 1.0,
+      "max_abs_error": 3.9986173563585914e-07,
+      "rmse": 1.0566079015774831e-08,
+      "relative_error_db": -126.9821163986197
+    },
+    {
+      "model": "P2_timing_fit96k_high",
+      "rate": 96000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.25,
+      "max_abs_error": 6.844031012189986e-08,
+      "rmse": 3.6183814620358143e-09,
+      "relative_error_db": -115.14146043923006
+    },
+    {
+      "model": "P2_timing_fit96k_high",
+      "rate": 96000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.5,
+      "max_abs_error": 6.964004856807593e-07,
+      "rmse": 1.551905553268367e-08,
+      "relative_error_db": -111.19073465651267
+    },
+    {
+      "model": "P2_timing_fit96k_high",
+      "rate": 96000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.75,
+      "max_abs_error": 1.6639012237890105e-06,
+      "rmse": 1.7807709347611003e-07,
+      "relative_error_db": -95.68310759639162
+    },
+    {
+      "model": "P2_timing_fit96k_high",
+      "rate": 96000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 1.0,
+      "max_abs_error": 1.4923802501703998e-06,
+      "rmse": 4.30222805282459e-08,
+      "relative_error_db": -111.45001071974399
+    },
+    {
+      "model": "P2_nearest_float_decay",
+      "rate": 44100,
+      "probe": "high_ladder",
+      "fatness": 0.25,
+      "max_abs_error": 2.1311759130886176e-08,
+      "rmse": 2.5448514003261035e-09,
+      "relative_error_db": -110.15604885614187
+    },
+    {
+      "model": "P2_nearest_float_decay",
+      "rate": 44100,
+      "probe": "high_ladder",
+      "fatness": 0.5,
+      "max_abs_error": 4.2380664498414475e-08,
+      "rmse": 4.800807670107498e-09,
+      "relative_error_db": -113.34868909525238
+    },
+    {
+      "model": "P2_nearest_float_decay",
+      "rate": 44100,
+      "probe": "high_ladder",
+      "fatness": 0.75,
+      "max_abs_error": 3.05087120105324e-07,
+      "rmse": 5.711119284192772e-08,
+      "relative_error_db": -100.64912308996698
+    },
+    {
+      "model": "P2_nearest_float_decay",
+      "rate": 44100,
+      "probe": "high_ladder",
+      "fatness": 1.0,
+      "max_abs_error": 3.5771285873328895e-07,
+      "rmse": 1.0453709106027793e-08,
+      "relative_error_db": -123.50206118435537
+    },
+    {
+      "model": "P2_nearest_float_decay",
+      "rate": 44100,
+      "probe": "low_ladder",
+      "fatness": 0.25,
+      "max_abs_error": 2.821182332884975e-10,
+      "rmse": 5.4346451343278873e-11,
+      "relative_error_db": -143.91696231676164
+    },
+    {
+      "model": "P2_nearest_float_decay",
+      "rate": 44100,
+      "probe": "low_ladder",
+      "fatness": 0.5,
+      "max_abs_error": 6.841286213747633e-10,
+      "rmse": 1.459279221592918e-10,
+      "relative_error_db": -145.0878859902033
+    },
+    {
+      "model": "P2_nearest_float_decay",
+      "rate": 44100,
+      "probe": "low_ladder",
+      "fatness": 0.75,
+      "max_abs_error": 2.3054758675061793e-09,
+      "rmse": 4.891396580532822e-10,
+      "relative_error_db": -144.3317979574909
+    },
+    {
+      "model": "P2_nearest_float_decay",
+      "rate": 44100,
+      "probe": "low_ladder",
+      "fatness": 1.0,
+      "max_abs_error": 2.7689407435492475e-07,
+      "rmse": 9.259432758808948e-09,
+      "relative_error_db": -128.12266095254256
+    },
+    {
+      "model": "P2_nearest_float_decay",
+      "rate": 44100,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.25,
+      "max_abs_error": 1.812715548846211e-09,
+      "rmse": 1.265222692441393e-10,
+      "relative_error_db": -144.5430474460849
+    },
+    {
+      "model": "P2_nearest_float_decay",
+      "rate": 44100,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.5,
+      "max_abs_error": 1.8632396235271353e-07,
+      "rmse": 8.05082737107871e-09,
+      "relative_error_db": -117.94606926105905
+    },
+    {
+      "model": "P2_nearest_float_decay",
+      "rate": 44100,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.75,
+      "max_abs_error": 2.206363533679978e-06,
+      "rmse": 2.08191168309402e-07,
+      "relative_error_db": -96.62123786074778
+    },
+    {
+      "model": "P2_nearest_float_decay",
+      "rate": 44100,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 1.0,
+      "max_abs_error": 1.025432457668618e-06,
+      "rmse": 7.691718208058012e-08,
+      "relative_error_db": -110.35970549993607
+    },
+    {
+      "model": "P2_nearest_float_decay",
+      "rate": 48000,
+      "probe": "high_ladder",
+      "fatness": 0.25,
+      "max_abs_error": 2.2952586364735975e-08,
+      "rmse": 2.538918854898484e-09,
+      "relative_error_db": -110.1767823673421
+    },
+    {
+      "model": "P2_nearest_float_decay",
+      "rate": 48000,
+      "probe": "high_ladder",
+      "fatness": 0.5,
+      "max_abs_error": 3.214345222629644e-08,
+      "rmse": 4.8137339639774644e-09,
+      "relative_error_db": -113.33127388893716
+    },
+    {
+      "model": "P2_nearest_float_decay",
+      "rate": 48000,
+      "probe": "high_ladder",
+      "fatness": 0.75,
+      "max_abs_error": 3.043884493885568e-07,
+      "rmse": 5.664673536259272e-08,
+      "relative_error_db": -100.74195762913689
+    },
+    {
+      "model": "P2_nearest_float_decay",
+      "rate": 48000,
+      "probe": "high_ladder",
+      "fatness": 1.0,
+      "max_abs_error": 2.7085159837875183e-07,
+      "rmse": 1.0283857346691544e-08,
+      "relative_error_db": -123.67255202636642
+    },
+    {
+      "model": "P2_nearest_float_decay",
+      "rate": 48000,
+      "probe": "low_ladder",
+      "fatness": 0.25,
+      "max_abs_error": 2.662492459577087e-10,
+      "rmse": 5.4459611675541895e-11,
+      "relative_error_db": -143.89903050734114
+    },
+    {
+      "model": "P2_nearest_float_decay",
+      "rate": 48000,
+      "probe": "low_ladder",
+      "fatness": 0.5,
+      "max_abs_error": 6.896731879167672e-10,
+      "rmse": 1.4586973047050387e-10,
+      "relative_error_db": -145.0914855288036
+    },
+    {
+      "model": "P2_nearest_float_decay",
+      "rate": 48000,
+      "probe": "low_ladder",
+      "fatness": 0.75,
+      "max_abs_error": 2.3186232343819224e-09,
+      "rmse": 4.868395471198667e-10,
+      "relative_error_db": -144.3728736491344
+    },
+    {
+      "model": "P2_nearest_float_decay",
+      "rate": 48000,
+      "probe": "low_ladder",
+      "fatness": 1.0,
+      "max_abs_error": 2.692317091802787e-07,
+      "rmse": 9.052532351907256e-09,
+      "relative_error_db": -128.3199756843523
+    },
+    {
+      "model": "P2_nearest_float_decay",
+      "rate": 48000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.25,
+      "max_abs_error": 2.226768982746541e-09,
+      "rmse": 1.2525198663054924e-10,
+      "relative_error_db": -144.56634914581235
+    },
+    {
+      "model": "P2_nearest_float_decay",
+      "rate": 48000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.5,
+      "max_abs_error": 3.877141978476939e-07,
+      "rmse": 9.12777195870058e-09,
+      "relative_error_db": -116.76379211621692
+    },
+    {
+      "model": "P2_nearest_float_decay",
+      "rate": 48000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.75,
+      "max_abs_error": 2.215468938485121e-06,
+      "rmse": 2.1846887829919557e-07,
+      "relative_error_db": -96.25381237380967
+    },
+    {
+      "model": "P2_nearest_float_decay",
+      "rate": 48000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 1.0,
+      "max_abs_error": 1.950364694525142e-06,
+      "rmse": 8.022817386968467e-08,
+      "relative_error_db": -109.81464266650815
+    },
+    {
+      "model": "P2_nearest_float_decay",
+      "rate": 96000,
+      "probe": "high_ladder",
+      "fatness": 0.25,
+      "max_abs_error": 2.2927011823770105e-08,
+      "rmse": 2.4970231489487063e-09,
+      "relative_error_db": -110.3231379971113
+    },
+    {
+      "model": "P2_nearest_float_decay",
+      "rate": 96000,
+      "probe": "high_ladder",
+      "fatness": 0.5,
+      "max_abs_error": 3.866622832202418e-08,
+      "rmse": 4.696752224888865e-09,
+      "relative_error_db": -113.5777867330831
+    },
+    {
+      "model": "P2_nearest_float_decay",
+      "rate": 96000,
+      "probe": "high_ladder",
+      "fatness": 0.75,
+      "max_abs_error": 3.0510090113719524e-07,
+      "rmse": 5.5303471773088695e-08,
+      "relative_error_db": -101.07183840546165
+    },
+    {
+      "model": "P2_nearest_float_decay",
+      "rate": 96000,
+      "probe": "high_ladder",
+      "fatness": 1.0,
+      "max_abs_error": 3.9858963559250005e-07,
+      "rmse": 9.692367175239314e-09,
+      "relative_error_db": -124.34243699324396
+    },
+    {
+      "model": "P2_nearest_float_decay",
+      "rate": 96000,
+      "probe": "low_ladder",
+      "fatness": 0.25,
+      "max_abs_error": 2.647736502704029e-10,
+      "rmse": 5.441721462345008e-11,
+      "relative_error_db": -143.90573175298312
+    },
+    {
+      "model": "P2_nearest_float_decay",
+      "rate": 96000,
+      "probe": "low_ladder",
+      "fatness": 0.5,
+      "max_abs_error": 6.596672969157169e-10,
+      "rmse": 1.4583425107633818e-10,
+      "relative_error_db": -145.09353503278754
+    },
+    {
+      "model": "P2_nearest_float_decay",
+      "rate": 96000,
+      "probe": "low_ladder",
+      "fatness": 0.75,
+      "max_abs_error": 2.452592129387199e-09,
+      "rmse": 4.881017138888189e-10,
+      "relative_error_db": -144.35032059995984
+    },
+    {
+      "model": "P2_nearest_float_decay",
+      "rate": 96000,
+      "probe": "low_ladder",
+      "fatness": 1.0,
+      "max_abs_error": 3.854298967695402e-07,
+      "rmse": 8.685208648528844e-09,
+      "relative_error_db": -128.68478835807323
+    },
+    {
+      "model": "P2_nearest_float_decay",
+      "rate": 96000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.25,
+      "max_abs_error": 6.844031012189986e-08,
+      "rmse": 3.4970023812673003e-09,
+      "relative_error_db": -115.43782887309534
+    },
+    {
+      "model": "P2_nearest_float_decay",
+      "rate": 96000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.5,
+      "max_abs_error": 7.197057822101727e-07,
+      "rmse": 1.4461135643935084e-08,
+      "relative_error_db": -111.80399240488931
+    },
+    {
+      "model": "P2_nearest_float_decay",
+      "rate": 96000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.75,
+      "max_abs_error": 1.6639012237890105e-06,
+      "rmse": 1.809321416273866e-07,
+      "relative_error_db": -95.54495429262026
+    },
+    {
+      "model": "P2_nearest_float_decay",
+      "rate": 96000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 1.0,
+      "max_abs_error": 1.4722446239345821e-06,
+      "rmse": 5.1102725073051866e-08,
+      "relative_error_db": -109.95499808171131
+    },
+    {
+      "model": "P2_production_attack_release32.9_float_decay",
+      "rate": 44100,
+      "probe": "high_ladder",
+      "fatness": 0.25,
+      "max_abs_error": 2.1311759130886176e-08,
+      "rmse": 2.4036972458610867e-09,
+      "relative_error_db": -110.65170209841415
+    },
+    {
+      "model": "P2_production_attack_release32.9_float_decay",
+      "rate": 44100,
+      "probe": "high_ladder",
+      "fatness": 0.5,
+      "max_abs_error": 4.2678188647178594e-08,
+      "rmse": 4.261960236381966e-09,
+      "relative_error_db": -114.38278737806036
+    },
+    {
+      "model": "P2_production_attack_release32.9_float_decay",
+      "rate": 44100,
+      "probe": "high_ladder",
+      "fatness": 0.75,
+      "max_abs_error": 3.364383831284956e-07,
+      "rmse": 6.010694979704837e-08,
+      "relative_error_db": -100.20505391718294
+    },
+    {
+      "model": "P2_production_attack_release32.9_float_decay",
+      "rate": 44100,
+      "probe": "high_ladder",
+      "fatness": 1.0,
+      "max_abs_error": 4.00789186880135e-07,
+      "rmse": 2.1506102337164588e-08,
+      "relative_error_db": -117.23623524045334
+    },
+    {
+      "model": "P2_production_attack_release32.9_float_decay",
+      "rate": 44100,
+      "probe": "low_ladder",
+      "fatness": 0.25,
+      "max_abs_error": 2.821182332884975e-10,
+      "rmse": 5.4346451343278873e-11,
+      "relative_error_db": -143.91696231676164
+    },
+    {
+      "model": "P2_production_attack_release32.9_float_decay",
+      "rate": 44100,
+      "probe": "low_ladder",
+      "fatness": 0.5,
+      "max_abs_error": 6.841286213747633e-10,
+      "rmse": 1.459279221592918e-10,
+      "relative_error_db": -145.0878859902033
+    },
+    {
+      "model": "P2_production_attack_release32.9_float_decay",
+      "rate": 44100,
+      "probe": "low_ladder",
+      "fatness": 0.75,
+      "max_abs_error": 2.3054758675061793e-09,
+      "rmse": 4.891396580532822e-10,
+      "relative_error_db": -144.3317979574909
+    },
+    {
+      "model": "P2_production_attack_release32.9_float_decay",
+      "rate": 44100,
+      "probe": "low_ladder",
+      "fatness": 1.0,
+      "max_abs_error": 4.0298413794825905e-07,
+      "rmse": 2.0723897423328483e-08,
+      "relative_error_db": -121.12491991702709
+    },
+    {
+      "model": "P2_production_attack_release32.9_float_decay",
+      "rate": 44100,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.25,
+      "max_abs_error": 1.812715548846211e-09,
+      "rmse": 1.265222692441393e-10,
+      "relative_error_db": -144.5430474460849
+    },
+    {
+      "model": "P2_production_attack_release32.9_float_decay",
+      "rate": 44100,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.5,
+      "max_abs_error": 1.5986332948386694e-07,
+      "rmse": 8.42170713054608e-09,
+      "relative_error_db": -117.5548768593404
+    },
+    {
+      "model": "P2_production_attack_release32.9_float_decay",
+      "rate": 44100,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.75,
+      "max_abs_error": 2.3151889542091797e-06,
+      "rmse": 2.4325516152695676e-07,
+      "relative_error_db": -95.269242624454
+    },
+    {
+      "model": "P2_production_attack_release32.9_float_decay",
+      "rate": 44100,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 1.0,
+      "max_abs_error": 1.2631295788906316e-06,
+      "rmse": 1.437306888502206e-07,
+      "relative_error_db": -104.92918266288123
+    },
+    {
+      "model": "P2_production_attack_release32.9_float_decay",
+      "rate": 48000,
+      "probe": "high_ladder",
+      "fatness": 0.25,
+      "max_abs_error": 2.247877066690468e-08,
+      "rmse": 2.366175297785927e-09,
+      "relative_error_db": -110.78882046125852
+    },
+    {
+      "model": "P2_production_attack_release32.9_float_decay",
+      "rate": 48000,
+      "probe": "high_ladder",
+      "fatness": 0.5,
+      "max_abs_error": 4.2648179078563775e-08,
+      "rmse": 4.290125706413828e-09,
+      "relative_error_db": -114.33151523064973
+    },
+    {
+      "model": "P2_production_attack_release32.9_float_decay",
+      "rate": 48000,
+      "probe": "high_ladder",
+      "fatness": 0.75,
+      "max_abs_error": 3.4845248825937647e-07,
+      "rmse": 5.953420684595747e-08,
+      "relative_error_db": -100.31012390566875
+    },
+    {
+      "model": "P2_production_attack_release32.9_float_decay",
+      "rate": 48000,
+      "probe": "high_ladder",
+      "fatness": 1.0,
+      "max_abs_error": 3.9568079702317904e-07,
+      "rmse": 2.1546271169173298e-08,
+      "relative_error_db": -117.24823047306772
+    },
+    {
+      "model": "P2_production_attack_release32.9_float_decay",
+      "rate": 48000,
+      "probe": "low_ladder",
+      "fatness": 0.25,
+      "max_abs_error": 2.662492459577087e-10,
+      "rmse": 5.4459611675541895e-11,
+      "relative_error_db": -143.89903050734114
+    },
+    {
+      "model": "P2_production_attack_release32.9_float_decay",
+      "rate": 48000,
+      "probe": "low_ladder",
+      "fatness": 0.5,
+      "max_abs_error": 6.896731879167672e-10,
+      "rmse": 1.4586973047050387e-10,
+      "relative_error_db": -145.0914855288036
+    },
+    {
+      "model": "P2_production_attack_release32.9_float_decay",
+      "rate": 48000,
+      "probe": "low_ladder",
+      "fatness": 0.75,
+      "max_abs_error": 2.3186232343819224e-09,
+      "rmse": 4.868395471198667e-10,
+      "relative_error_db": -144.3728736491344
+    },
+    {
+      "model": "P2_production_attack_release32.9_float_decay",
+      "rate": 48000,
+      "probe": "low_ladder",
+      "fatness": 1.0,
+      "max_abs_error": 3.992723330084602e-07,
+      "rmse": 2.0651618310575264e-08,
+      "relative_error_db": -121.15629560202873
+    },
+    {
+      "model": "P2_production_attack_release32.9_float_decay",
+      "rate": 48000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.25,
+      "max_abs_error": 2.226768982746541e-09,
+      "rmse": 1.2525198663054924e-10,
+      "relative_error_db": -144.56634914581235
+    },
+    {
+      "model": "P2_production_attack_release32.9_float_decay",
+      "rate": 48000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.5,
+      "max_abs_error": 5.166220310992564e-07,
+      "rmse": 1.008680513052957e-08,
+      "relative_error_db": -115.89601513213596
+    },
+    {
+      "model": "P2_production_attack_release32.9_float_decay",
+      "rate": 48000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.75,
+      "max_abs_error": 2.6620329783497154e-06,
+      "rmse": 2.5052770933350886e-07,
+      "relative_error_db": -95.06448860073297
+    },
+    {
+      "model": "P2_production_attack_release32.9_float_decay",
+      "rate": 48000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 1.0,
+      "max_abs_error": 1.921776667482278e-06,
+      "rmse": 1.42279700364384e-07,
+      "relative_error_db": -104.83832196897696
+    },
+    {
+      "model": "P2_production_attack_release32.9_float_decay",
+      "rate": 96000,
+      "probe": "high_ladder",
+      "fatness": 0.25,
+      "max_abs_error": 2.2927011823770105e-08,
+      "rmse": 2.351228285447474e-09,
+      "relative_error_db": -110.84569341427522
+    },
+    {
+      "model": "P2_production_attack_release32.9_float_decay",
+      "rate": 96000,
+      "probe": "high_ladder",
+      "fatness": 0.5,
+      "max_abs_error": 5.566058315035344e-08,
+      "rmse": 4.162195795076747e-09,
+      "relative_error_db": -114.62728960590977
+    },
+    {
+      "model": "P2_production_attack_release32.9_float_decay",
+      "rate": 96000,
+      "probe": "high_ladder",
+      "fatness": 0.75,
+      "max_abs_error": 3.0510090113719524e-07,
+      "rmse": 5.8095864850279925e-08,
+      "relative_error_db": -100.64398189551108
+    },
+    {
+      "model": "P2_production_attack_release32.9_float_decay",
+      "rate": 96000,
+      "probe": "high_ladder",
+      "fatness": 1.0,
+      "max_abs_error": 3.9898317778438996e-07,
+      "rmse": 2.2025868747806143e-08,
+      "relative_error_db": -117.21237321703633
+    },
+    {
+      "model": "P2_production_attack_release32.9_float_decay",
+      "rate": 96000,
+      "probe": "low_ladder",
+      "fatness": 0.25,
+      "max_abs_error": 2.647736502704029e-10,
+      "rmse": 5.441721462345008e-11,
+      "relative_error_db": -143.90573175298312
+    },
+    {
+      "model": "P2_production_attack_release32.9_float_decay",
+      "rate": 96000,
+      "probe": "low_ladder",
+      "fatness": 0.5,
+      "max_abs_error": 6.596672969157169e-10,
+      "rmse": 1.4583425107633818e-10,
+      "relative_error_db": -145.09353503278754
+    },
+    {
+      "model": "P2_production_attack_release32.9_float_decay",
+      "rate": 96000,
+      "probe": "low_ladder",
+      "fatness": 0.75,
+      "max_abs_error": 2.452592129387199e-09,
+      "rmse": 4.881017138888189e-10,
+      "relative_error_db": -144.35032059995984
+    },
+    {
+      "model": "P2_production_attack_release32.9_float_decay",
+      "rate": 96000,
+      "probe": "low_ladder",
+      "fatness": 1.0,
+      "max_abs_error": 4.0196539462938885e-07,
+      "rmse": 2.012810643153775e-08,
+      "relative_error_db": -121.38433507726259
+    },
+    {
+      "model": "P2_production_attack_release32.9_float_decay",
+      "rate": 96000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.25,
+      "max_abs_error": 5.200437488061746e-08,
+      "rmse": 2.5620823780727715e-09,
+      "relative_error_db": -118.13988564573022
+    },
+    {
+      "model": "P2_production_attack_release32.9_float_decay",
+      "rate": 96000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.5,
+      "max_abs_error": 7.197057822101727e-07,
+      "rmse": 1.2639234355385436e-08,
+      "relative_error_db": -112.97362506903926
+    },
+    {
+      "model": "P2_production_attack_release32.9_float_decay",
+      "rate": 96000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.75,
+      "max_abs_error": 1.9042224201765157e-06,
+      "rmse": 2.0231115327116912e-07,
+      "relative_error_db": -94.5748722531458
+    },
+    {
+      "model": "P2_production_attack_release32.9_float_decay",
+      "rate": 96000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 1.0,
+      "max_abs_error": 1.4722446239345821e-06,
+      "rmse": 9.148904863588727e-08,
+      "relative_error_db": -104.89649704456495
+    },
+    {
+      "model": "P2_attack2.69_double_release32.9_float_decay",
+      "rate": 44100,
+      "probe": "high_ladder",
+      "fatness": 0.25,
+      "max_abs_error": 2.304126972638848e-08,
+      "rmse": 2.702748164496216e-09,
+      "relative_error_db": -109.6331857939144
+    },
+    {
+      "model": "P2_attack2.69_double_release32.9_float_decay",
+      "rate": 44100,
+      "probe": "high_ladder",
+      "fatness": 0.5,
+      "max_abs_error": 4.2527338254237657e-08,
+      "rmse": 5.2568193212463034e-09,
+      "relative_error_db": -112.56051423923543
+    },
+    {
+      "model": "P2_attack2.69_double_release32.9_float_decay",
+      "rate": 44100,
+      "probe": "high_ladder",
+      "fatness": 0.75,
+      "max_abs_error": 2.9816676386934526e-07,
+      "rmse": 5.487874503273559e-08,
+      "relative_error_db": -100.99546428401645
+    },
+    {
+      "model": "P2_attack2.69_double_release32.9_float_decay",
+      "rate": 44100,
+      "probe": "high_ladder",
+      "fatness": 1.0,
+      "max_abs_error": 3.9840266229107524e-07,
+      "rmse": 1.9803351611527935e-08,
+      "relative_error_db": -117.9526954317685
+    },
+    {
+      "model": "P2_attack2.69_double_release32.9_float_decay",
+      "rate": 44100,
+      "probe": "low_ladder",
+      "fatness": 0.25,
+      "max_abs_error": 2.821182332884975e-10,
+      "rmse": 5.4346451343278873e-11,
+      "relative_error_db": -143.91696231676164
+    },
+    {
+      "model": "P2_attack2.69_double_release32.9_float_decay",
+      "rate": 44100,
+      "probe": "low_ladder",
+      "fatness": 0.5,
+      "max_abs_error": 6.841286213747633e-10,
+      "rmse": 1.459279221592918e-10,
+      "relative_error_db": -145.0878859902033
+    },
+    {
+      "model": "P2_attack2.69_double_release32.9_float_decay",
+      "rate": 44100,
+      "probe": "low_ladder",
+      "fatness": 0.75,
+      "max_abs_error": 2.3054758675061793e-09,
+      "rmse": 4.891396580532822e-10,
+      "relative_error_db": -144.3317979574909
+    },
+    {
+      "model": "P2_attack2.69_double_release32.9_float_decay",
+      "rate": 44100,
+      "probe": "low_ladder",
+      "fatness": 1.0,
+      "max_abs_error": 4.0059988233240307e-07,
+      "rmse": 1.864662670463524e-08,
+      "relative_error_db": -122.0423430656572
+    },
+    {
+      "model": "P2_attack2.69_double_release32.9_float_decay",
+      "rate": 44100,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.25,
+      "max_abs_error": 1.812715548846211e-09,
+      "rmse": 1.265222692441393e-10,
+      "relative_error_db": -144.5430474460849
+    },
+    {
+      "model": "P2_attack2.69_double_release32.9_float_decay",
+      "rate": 44100,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.5,
+      "max_abs_error": 1.8793625713303674e-07,
+      "rmse": 1.1942079746929612e-08,
+      "relative_error_db": -114.5212802099104
+    },
+    {
+      "model": "P2_attack2.69_double_release32.9_float_decay",
+      "rate": 44100,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.75,
+      "max_abs_error": 2.054117319613691e-06,
+      "rmse": 1.8287838069281118e-07,
+      "relative_error_db": -97.74723655573162
+    },
+    {
+      "model": "P2_attack2.69_double_release32.9_float_decay",
+      "rate": 44100,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 1.0,
+      "max_abs_error": 1.356317662917772e-06,
+      "rmse": 8.484065439891898e-08,
+      "relative_error_db": -109.50809260916051
+    },
+    {
+      "model": "P2_attack2.69_double_release32.9_float_decay",
+      "rate": 48000,
+      "probe": "high_ladder",
+      "fatness": 0.25,
+      "max_abs_error": 2.3013201240810154e-08,
+      "rmse": 2.676982611427419e-09,
+      "relative_error_db": -109.71684777995372
+    },
+    {
+      "model": "P2_attack2.69_double_release32.9_float_decay",
+      "rate": 48000,
+      "probe": "high_ladder",
+      "fatness": 0.5,
+      "max_abs_error": 5.6207010771820026e-08,
+      "rmse": 5.271200410576485e-09,
+      "relative_error_db": -112.54272501890377
+    },
+    {
+      "model": "P2_attack2.69_double_release32.9_float_decay",
+      "rate": 48000,
+      "probe": "high_ladder",
+      "fatness": 0.75,
+      "max_abs_error": 3.040564594460754e-07,
+      "rmse": 5.4472552594071465e-08,
+      "relative_error_db": -101.08190080911183
+    },
+    {
+      "model": "P2_attack2.69_double_release32.9_float_decay",
+      "rate": 48000,
+      "probe": "high_ladder",
+      "fatness": 1.0,
+      "max_abs_error": 3.988660492171281e-07,
+      "rmse": 2.0496517000826032e-08,
+      "relative_error_db": -117.68207155739131
+    },
+    {
+      "model": "P2_attack2.69_double_release32.9_float_decay",
+      "rate": 48000,
+      "probe": "low_ladder",
+      "fatness": 0.25,
+      "max_abs_error": 2.662492459577087e-10,
+      "rmse": 5.4459611675541895e-11,
+      "relative_error_db": -143.89903050734114
+    },
+    {
+      "model": "P2_attack2.69_double_release32.9_float_decay",
+      "rate": 48000,
+      "probe": "low_ladder",
+      "fatness": 0.5,
+      "max_abs_error": 6.896731879167672e-10,
+      "rmse": 1.4586973047050387e-10,
+      "relative_error_db": -145.0914855288036
+    },
+    {
+      "model": "P2_attack2.69_double_release32.9_float_decay",
+      "rate": 48000,
+      "probe": "low_ladder",
+      "fatness": 0.75,
+      "max_abs_error": 2.3186232343819224e-09,
+      "rmse": 4.868395471198667e-10,
+      "relative_error_db": -144.3728736491344
+    },
+    {
+      "model": "P2_attack2.69_double_release32.9_float_decay",
+      "rate": 48000,
+      "probe": "low_ladder",
+      "fatness": 1.0,
+      "max_abs_error": 4.0087637979274726e-07,
+      "rmse": 1.8951424401357574e-08,
+      "relative_error_db": -121.90254024807035
+    },
+    {
+      "model": "P2_attack2.69_double_release32.9_float_decay",
+      "rate": 48000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.25,
+      "max_abs_error": 2.226768982746541e-09,
+      "rmse": 1.2525198663054924e-10,
+      "relative_error_db": -144.56634914581235
+    },
+    {
+      "model": "P2_attack2.69_double_release32.9_float_decay",
+      "rate": 48000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.5,
+      "max_abs_error": 2.2935265496168422e-07,
+      "rmse": 1.2733733987633916e-08,
+      "relative_error_db": -113.87197228444607
+    },
+    {
+      "model": "P2_attack2.69_double_release32.9_float_decay",
+      "rate": 48000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.75,
+      "max_abs_error": 2.215468938485121e-06,
+      "rmse": 1.9514656184099878e-07,
+      "relative_error_db": -97.23438586820174
+    },
+    {
+      "model": "P2_attack2.69_double_release32.9_float_decay",
+      "rate": 48000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 1.0,
+      "max_abs_error": 1.8513341159820396e-06,
+      "rmse": 8.405767661986214e-08,
+      "relative_error_db": -109.40963317108462
+    },
+    {
+      "model": "P2_attack2.69_double_release32.9_float_decay",
+      "rate": 96000,
+      "probe": "high_ladder",
+      "fatness": 0.25,
+      "max_abs_error": 2.3031868222290683e-08,
+      "rmse": 2.638109204462041e-09,
+      "relative_error_db": -109.8457339842546
+    },
+    {
+      "model": "P2_attack2.69_double_release32.9_float_decay",
+      "rate": 96000,
+      "probe": "high_ladder",
+      "fatness": 0.5,
+      "max_abs_error": 4.2241717125926503e-08,
+      "rmse": 5.123645881454711e-09,
+      "relative_error_db": -112.82215760778995
+    },
+    {
+      "model": "P2_attack2.69_double_release32.9_float_decay",
+      "rate": 96000,
+      "probe": "high_ladder",
+      "fatness": 0.75,
+      "max_abs_error": 3.027017455390496e-07,
+      "rmse": 5.327608885521479e-08,
+      "relative_error_db": -101.39623962922151
+    },
+    {
+      "model": "P2_attack2.69_double_release32.9_float_decay",
+      "rate": 96000,
+      "probe": "high_ladder",
+      "fatness": 1.0,
+      "max_abs_error": 4.0156482910072566e-07,
+      "rmse": 2.0919809590975447e-08,
+      "relative_error_db": -117.65987960913343
+    },
+    {
+      "model": "P2_attack2.69_double_release32.9_float_decay",
+      "rate": 96000,
+      "probe": "low_ladder",
+      "fatness": 0.25,
+      "max_abs_error": 2.647736502704029e-10,
+      "rmse": 5.441721462345008e-11,
+      "relative_error_db": -143.90573175298312
+    },
+    {
+      "model": "P2_attack2.69_double_release32.9_float_decay",
+      "rate": 96000,
+      "probe": "low_ladder",
+      "fatness": 0.5,
+      "max_abs_error": 6.596672969157169e-10,
+      "rmse": 1.4583425107633818e-10,
+      "relative_error_db": -145.09353503278754
+    },
+    {
+      "model": "P2_attack2.69_double_release32.9_float_decay",
+      "rate": 96000,
+      "probe": "low_ladder",
+      "fatness": 0.75,
+      "max_abs_error": 2.452592129387199e-09,
+      "rmse": 4.881017138888189e-10,
+      "relative_error_db": -144.35032059995984
+    },
+    {
+      "model": "P2_attack2.69_double_release32.9_float_decay",
+      "rate": 96000,
+      "probe": "low_ladder",
+      "fatness": 1.0,
+      "max_abs_error": 4.0221583513105896e-07,
+      "rmse": 1.8430848350744183e-08,
+      "relative_error_db": -122.14948696604105
+    },
+    {
+      "model": "P2_attack2.69_double_release32.9_float_decay",
+      "rate": 96000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.25,
+      "max_abs_error": 6.300015441577586e-08,
+      "rmse": 4.208694691485693e-09,
+      "relative_error_db": -113.82879899074669
+    },
+    {
+      "model": "P2_attack2.69_double_release32.9_float_decay",
+      "rate": 96000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.5,
+      "max_abs_error": 7.197057822101727e-07,
+      "rmse": 1.9525591715464644e-08,
+      "relative_error_db": -109.19595632285294
+    },
+    {
+      "model": "P2_attack2.69_double_release32.9_float_decay",
+      "rate": 96000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.75,
+      "max_abs_error": 1.3223953404528643e-06,
+      "rmse": 1.6524705043741292e-07,
+      "relative_error_db": -96.33259444221069
+    },
+    {
+      "model": "P2_attack2.69_double_release32.9_float_decay",
+      "rate": 96000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 1.0,
+      "max_abs_error": 1.4923802501703998e-06,
+      "rmse": 6.465749459162819e-08,
+      "relative_error_db": -107.91150183211003
+    },
+    {
+      "model": "P2_attack2.69_float_decay_release32.9_float_decay",
+      "rate": 44100,
+      "probe": "high_ladder",
+      "fatness": 0.25,
+      "max_abs_error": 2.304126972638848e-08,
+      "rmse": 2.645435656123324e-09,
+      "relative_error_db": -109.81935335901028
+    },
+    {
+      "model": "P2_attack2.69_float_decay_release32.9_float_decay",
+      "rate": 44100,
+      "probe": "high_ladder",
+      "fatness": 0.5,
+      "max_abs_error": 4.2527338254237657e-08,
+      "rmse": 5.056930625210491e-09,
+      "relative_error_db": -112.89723533373042
+    },
+    {
+      "model": "P2_attack2.69_float_decay_release32.9_float_decay",
+      "rate": 44100,
+      "probe": "high_ladder",
+      "fatness": 0.75,
+      "max_abs_error": 3.05087120105324e-07,
+      "rmse": 5.561416168478772e-08,
+      "relative_error_db": -100.87983980830083
+    },
+    {
+      "model": "P2_attack2.69_float_decay_release32.9_float_decay",
+      "rate": 44100,
+      "probe": "high_ladder",
+      "fatness": 1.0,
+      "max_abs_error": 3.9840266229107524e-07,
+      "rmse": 1.6967332112037355e-08,
+      "relative_error_db": -119.29519818910094
+    },
+    {
+      "model": "P2_attack2.69_float_decay_release32.9_float_decay",
+      "rate": 44100,
+      "probe": "low_ladder",
+      "fatness": 0.25,
+      "max_abs_error": 2.821182332884975e-10,
+      "rmse": 5.4346451343278873e-11,
+      "relative_error_db": -143.91696231676164
+    },
+    {
+      "model": "P2_attack2.69_float_decay_release32.9_float_decay",
+      "rate": 44100,
+      "probe": "low_ladder",
+      "fatness": 0.5,
+      "max_abs_error": 6.841286213747633e-10,
+      "rmse": 1.459279221592918e-10,
+      "relative_error_db": -145.0878859902033
+    },
+    {
+      "model": "P2_attack2.69_float_decay_release32.9_float_decay",
+      "rate": 44100,
+      "probe": "low_ladder",
+      "fatness": 0.75,
+      "max_abs_error": 2.3054758675061793e-09,
+      "rmse": 4.891396580532822e-10,
+      "relative_error_db": -144.3317979574909
+    },
+    {
+      "model": "P2_attack2.69_float_decay_release32.9_float_decay",
+      "rate": 44100,
+      "probe": "low_ladder",
+      "fatness": 1.0,
+      "max_abs_error": 3.922679560376674e-07,
+      "rmse": 1.5624111999161484e-08,
+      "relative_error_db": -123.57844172770785
+    },
+    {
+      "model": "P2_attack2.69_float_decay_release32.9_float_decay",
+      "rate": 44100,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.25,
+      "max_abs_error": 1.812715548846211e-09,
+      "rmse": 1.265222692441393e-10,
+      "relative_error_db": -144.5430474460849
+    },
+    {
+      "model": "P2_attack2.69_float_decay_release32.9_float_decay",
+      "rate": 44100,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.5,
+      "max_abs_error": 1.8632396235271353e-07,
+      "rmse": 1.0700462498362436e-08,
+      "relative_error_db": -115.47482856398031
+    },
+    {
+      "model": "P2_attack2.69_float_decay_release32.9_float_decay",
+      "rate": 44100,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.75,
+      "max_abs_error": 2.054117319613691e-06,
+      "rmse": 1.9113649882482653e-07,
+      "relative_error_db": -97.36361137772644
+    },
+    {
+      "model": "P2_attack2.69_float_decay_release32.9_float_decay",
+      "rate": 44100,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 1.0,
+      "max_abs_error": 1.17518018286078e-06,
+      "rmse": 5.684300837958056e-08,
+      "relative_error_db": -112.98663171054166
+    },
+    {
+      "model": "P2_attack2.69_float_decay_release32.9_float_decay",
+      "rate": 48000,
+      "probe": "high_ladder",
+      "fatness": 0.25,
+      "max_abs_error": 2.3013201240810154e-08,
+      "rmse": 2.630027760044054e-09,
+      "relative_error_db": -109.87055213374879
+    },
+    {
+      "model": "P2_attack2.69_float_decay_release32.9_float_decay",
+      "rate": 48000,
+      "probe": "high_ladder",
+      "fatness": 0.5,
+      "max_abs_error": 4.245557158979486e-08,
+      "rmse": 5.07923381910601e-09,
+      "relative_error_db": -112.86495147139
+    },
+    {
+      "model": "P2_attack2.69_float_decay_release32.9_float_decay",
+      "rate": 48000,
+      "probe": "high_ladder",
+      "fatness": 0.75,
+      "max_abs_error": 3.040564594460754e-07,
+      "rmse": 5.5160456225483895e-08,
+      "relative_error_db": -100.97289835621582
+    },
+    {
+      "model": "P2_attack2.69_float_decay_release32.9_float_decay",
+      "rate": 48000,
+      "probe": "high_ladder",
+      "fatness": 1.0,
+      "max_abs_error": 3.988660492171281e-07,
+      "rmse": 1.754568709066639e-08,
+      "relative_error_db": -119.03226530174145
+    },
+    {
+      "model": "P2_attack2.69_float_decay_release32.9_float_decay",
+      "rate": 48000,
+      "probe": "low_ladder",
+      "fatness": 0.25,
+      "max_abs_error": 2.662492459577087e-10,
+      "rmse": 5.4459611675541895e-11,
+      "relative_error_db": -143.89903050734114
+    },
+    {
+      "model": "P2_attack2.69_float_decay_release32.9_float_decay",
+      "rate": 48000,
+      "probe": "low_ladder",
+      "fatness": 0.5,
+      "max_abs_error": 6.896731879167672e-10,
+      "rmse": 1.4586973047050387e-10,
+      "relative_error_db": -145.0914855288036
+    },
+    {
+      "model": "P2_attack2.69_float_decay_release32.9_float_decay",
+      "rate": 48000,
+      "probe": "low_ladder",
+      "fatness": 0.75,
+      "max_abs_error": 2.3186232343819224e-09,
+      "rmse": 4.868395471198667e-10,
+      "relative_error_db": -144.3728736491344
+    },
+    {
+      "model": "P2_attack2.69_float_decay_release32.9_float_decay",
+      "rate": 48000,
+      "probe": "low_ladder",
+      "fatness": 1.0,
+      "max_abs_error": 4.0087637979274726e-07,
+      "rmse": 1.5974562516337228e-08,
+      "relative_error_db": -123.38679793003195
+    },
+    {
+      "model": "P2_attack2.69_float_decay_release32.9_float_decay",
+      "rate": 48000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.25,
+      "max_abs_error": 2.226768982746541e-09,
+      "rmse": 1.2525198663054924e-10,
+      "relative_error_db": -144.56634914581235
+    },
+    {
+      "model": "P2_attack2.69_float_decay_release32.9_float_decay",
+      "rate": 48000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.5,
+      "max_abs_error": 2.588063645961314e-07,
+      "rmse": 1.1554976045066018e-08,
+      "relative_error_db": -114.71570675611447
+    },
+    {
+      "model": "P2_attack2.69_float_decay_release32.9_float_decay",
+      "rate": 48000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.75,
+      "max_abs_error": 2.215468938485121e-06,
+      "rmse": 2.0294963318712776e-07,
+      "relative_error_db": -96.89383853678459
+    },
+    {
+      "model": "P2_attack2.69_float_decay_release32.9_float_decay",
+      "rate": 48000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 1.0,
+      "max_abs_error": 1.4777328368603682e-06,
+      "rmse": 6.128729020792869e-08,
+      "relative_error_db": -112.15377241458839
+    },
+    {
+      "model": "P2_attack2.69_float_decay_release32.9_float_decay",
+      "rate": 96000,
+      "probe": "high_ladder",
+      "fatness": 0.25,
+      "max_abs_error": 2.294724867914731e-08,
+      "rmse": 2.5877917215067203e-09,
+      "relative_error_db": -110.01300298409956
+    },
+    {
+      "model": "P2_attack2.69_float_decay_release32.9_float_decay",
+      "rate": 96000,
+      "probe": "high_ladder",
+      "fatness": 0.5,
+      "max_abs_error": 4.2241717125926503e-08,
+      "rmse": 4.9462291723060174e-09,
+      "relative_error_db": -113.12825503770455
+    },
+    {
+      "model": "P2_attack2.69_float_decay_release32.9_float_decay",
+      "rate": 96000,
+      "probe": "high_ladder",
+      "fatness": 0.75,
+      "max_abs_error": 3.0487420490769856e-07,
+      "rmse": 5.389713780390324e-08,
+      "relative_error_db": -101.29557226707911
+    },
+    {
+      "model": "P2_attack2.69_float_decay_release32.9_float_decay",
+      "rate": 96000,
+      "probe": "high_ladder",
+      "fatness": 1.0,
+      "max_abs_error": 4.009874622103171e-07,
+      "rmse": 1.7903142529744908e-08,
+      "relative_error_db": -119.01244877237993
+    },
+    {
+      "model": "P2_attack2.69_float_decay_release32.9_float_decay",
+      "rate": 96000,
+      "probe": "low_ladder",
+      "fatness": 0.25,
+      "max_abs_error": 2.647736502704029e-10,
+      "rmse": 5.441721462345008e-11,
+      "relative_error_db": -143.90573175298312
+    },
+    {
+      "model": "P2_attack2.69_float_decay_release32.9_float_decay",
+      "rate": 96000,
+      "probe": "low_ladder",
+      "fatness": 0.5,
+      "max_abs_error": 6.596672969157169e-10,
+      "rmse": 1.4583425107633818e-10,
+      "relative_error_db": -145.09353503278754
+    },
+    {
+      "model": "P2_attack2.69_float_decay_release32.9_float_decay",
+      "rate": 96000,
+      "probe": "low_ladder",
+      "fatness": 0.75,
+      "max_abs_error": 2.452592129387199e-09,
+      "rmse": 4.881017138888189e-10,
+      "relative_error_db": -144.35032059995984
+    },
+    {
+      "model": "P2_attack2.69_float_decay_release32.9_float_decay",
+      "rate": 96000,
+      "probe": "low_ladder",
+      "fatness": 1.0,
+      "max_abs_error": 4.0221583513105896e-07,
+      "rmse": 1.553147225917343e-08,
+      "relative_error_db": -123.63614097476385
+    },
+    {
+      "model": "P2_attack2.69_float_decay_release32.9_float_decay",
+      "rate": 96000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.25,
+      "max_abs_error": 6.300015441577586e-08,
+      "rmse": 3.9710344829496485e-09,
+      "relative_error_db": -114.3336742673383
+    },
+    {
+      "model": "P2_attack2.69_float_decay_release32.9_float_decay",
+      "rate": 96000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.5,
+      "max_abs_error": 7.197057822101727e-07,
+      "rmse": 1.799874746372993e-08,
+      "relative_error_db": -109.90319472995628
+    },
+    {
+      "model": "P2_attack2.69_float_decay_release32.9_float_decay",
+      "rate": 96000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 0.75,
+      "max_abs_error": 1.6639012237890105e-06,
+      "rmse": 1.7035591156173678e-07,
+      "relative_error_db": -96.06812459426308
+    },
+    {
+      "model": "P2_attack2.69_float_decay_release32.9_float_decay",
+      "rate": 96000,
+      "probe": "heldout_stereo_keys_safe",
+      "fatness": 1.0,
+      "max_abs_error": 1.4923802501703998e-06,
+      "rmse": 5.066789146400926e-08,
+      "relative_error_db": -110.02922264379825
+    }
+  ],
+  "source_sha256": "40b30a0aefbe9abe696c6360e49137c144ca10c27a774af9cff1089b64b8daa6",
+  "header_sha256": "045045860b5fbb610c57577b8781e4450ddf5c80eace18657dce2f45b2df6ed4",
+  "inputs": {
+    "input-44100/low_ladder.wav": "e6b7072e38104f3e1c1b0d0eb9ae45b64d962ad8c03fb0f9520c6cba02e394e5",
+    "input-44100/high_ladder.wav": "bce9fdd7d2adf67d4e63ae83c8f5a021921d8d1b9c24e607752240b47bc6ca83",
+    "input-44100/heldout_stereo_keys.wav": "fa4aede2c83509df43e8f64062c85857997d1b792edbd587f2005185964d8c1f",
+    "input-48000/low_ladder.wav": "9f1e83b9e170b87e5d6672f2676431c0378bf2664b3cce21749409234ba299f2",
+    "input-48000/high_ladder.wav": "8a14bd8e036fd41bfbe557cfcccd2b4d2a57763770f33ceacb1f11db4a08fa41",
+    "input-48000/heldout_stereo_keys.wav": "32731f05b133bd4c46629fbf42129e40ee0e2d1f84ab2486b3306cb86acd2289",
+    "input-96000/low_ladder.wav": "a58b0f46c67940e2f7b709fecb775f0b47e0024a9f4bfbc3e53b7b8ff8a55a1c",
+    "input-96000/high_ladder.wav": "90829de17b5fd9d1cea0f5ec8929b1ad1757d6a0002ee68b57a4208ed6d8545e",
+    "input-96000/heldout_stereo_keys.wav": "37763b4cc41180e22087540114c5f2dccc551bc16892001948dae331177b5982",
+    "safe-input-44100/heldout_stereo_keys_safe.wav": "86e3b54859a0f4e6c19b58acdadc2b73392987f1626d9bc4b2591fe6db174911",
+    "safe-input-48000/heldout_stereo_keys_safe.wav": "679c1acf856209a77817979800fa6fb35a187ad759f3a53a9230201782a2e164",
+    "safe-input-96000/heldout_stereo_keys_safe.wav": "3dbfc2fefb728c745f2716f9fecbf16af686acb08444e6ac69b8e3bfebce1766"
+  }
+}

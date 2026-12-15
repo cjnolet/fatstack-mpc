@@ -1,0 +1,29 @@
+{
+  "raw_version": "0.2.4",
+  "source_sha256": "8de1be7ed587027b1a3bdaaaf58b375cc8b8641b9a28ba2f8c24ce0529b8c056",
+  "mac": {
+    "architectures": [
+      "arm64",
+      "x86_64"
+    ],
+    "host_validator": [
+      "PASS",
+      "PASS"
+    ],
+    "signature": "codesign --verify --deep --strict: PASS"
+  },
+  "sanitizer": "native-sanitizer.json",
+  "mpc": {
+    "architectures": [
+      "native",
+      "arm32",
+      "arm64"
+    ],
+    "sdk_validator_errors": 0,
+    "sdk_validator_warnings": 0,
+    "existing_compiler_warnings": "two unused knee constants per architecture, unchanged from prior source",
+    "simulator": "PASS 19, warnings0, failures0",
+    "package": "dist/0.2.4/fatstack-0.2.4-mpc.zip"
+  },
+  "deployed": false
+}

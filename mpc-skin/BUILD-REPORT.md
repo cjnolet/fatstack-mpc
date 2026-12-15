@@ -1,3 +1,16 @@
+# FATSTACK 0.2.9 common-core update
+
+The 25c14e9/0.2.8 wrapper and every approved skin file are retained. Production wrapper code changes only version 208 to 209. The common core is regenerated from raw DSP 0.2.4, source `8de1be7ed587027b1a3bdaaaf58b375cc8b8641b9a28ba2f8c24ce0529b8c056`; the helper and BSD notice remain unchanged.
+
+- integration-v029/core-checks/: source-drift checks; exact canonical/wrapper parity (2,293,095 samples, max 0 after the known 32-frame delay); high-rate 8x through 3.072 MHz; 72 Output trim cases, 36 dry/rate/block/mode cases; state, aliasing, channel isolation, live changes and in-place processing; 54 Auto Gain comparisons. ASan/UBSan passed. Worst tone/noise/drum AGC RMS error: 0.00156309 / 0.0504826 / 0.447578 dB.
+- integration-v029/compiled-host-checks/: 19 meter-aware simulator checks with no warnings/failures; seven distinct program states/audio; 70 factory/reselection operations preserving current Output at five levels; state/UI refresh; invalid-load handling; old saved Output/Auto Gain values retained; nine meter host cases. The actual plugin and preset host pass ASan/UBSan together. The preserved old 0.2.4 preset-refresh failure remains a negative control.
+- integration-v029/sdk-build/: native/ARM32/ARM64 compilation and package validator 0 errors/0 warnings. Archive versions, architectures and full notice were verified.
+- integration-v029/RESULTS.json and BUILD-SNAPSHOT.json hold source/artifact/UI hashes. PRESERVED-v028.json verifies the frozen 0.2.8 ZIP; it was not overwritten.
+
+The 0.2.9 package was built locally only. This work did not install anything or restart the MPC. Parity with the common core in 1x / AGC off / Mix 100% is distinct from exact reference-plugin equality or physical-device validation.
+
+Earlier build records follow.
+
 # FATSTACK 0.2.8 validation
 
 Combined local build of approved UI checkpoint 93a7b1b and common-core update 0d08173. Version-only merge conflicts resolve to 0.2.8/208. The canonical root DSP and generated core/helper/notices/sync generator remain unchanged from 0d08173.

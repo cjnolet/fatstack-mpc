@@ -1,0 +1,79 @@
+{
+  "model_freeze": {
+    "models_sha256": {
+      "baseline": "c9f234b0e621c664c11dc7223240d03d2006b8fa0e8242e31ed413c0544c5201",
+      "beta_0250": "3f6764d89ad1ee27c7dfb003ff1fce79144b5e7ad908fdde091e561404e91b61"
+    },
+    "scope": "Supplement added to fulfill the requested unclipped0.0037F0 path. Original onset12 clipped and remains in the84-case heldout report; no observations removed and no model changes/fitting.",
+    "probe": "Signed stereo impulse amplitude0.0037/-0.00259 at onset256, a common64-frame chunk boundary in all tested blocks.",
+    "block_sizes": [
+      32,
+      128,
+      512
+    ],
+    "assessment": "Check F0/C0 peak below0.88FS and report all raw/warm residuals."
+  },
+  "unclipped": true,
+  "rows": [
+    {
+      "model": "baseline",
+      "block_size": 32,
+      "max_abs_error": 1.5325378626585007e-05,
+      "rmse": 1.7315300212306702e-06,
+      "post500ms_max_abs_error": 2.8628731583635053e-16,
+      "post500ms_rmse": 1.7196602223348242e-16,
+      "reference_peak": 0.028912141919136047,
+      "candidate_peak": 0.028919581323862076
+    },
+    {
+      "model": "beta_0250",
+      "block_size": 32,
+      "max_abs_error": 1.306086778640747e-05,
+      "rmse": 1.350361869518012e-06,
+      "post500ms_max_abs_error": 2.862873158257868e-16,
+      "post500ms_rmse": 1.7196602222836242e-16,
+      "reference_peak": 0.028912141919136047,
+      "candidate_peak": 0.028918765485286713
+    },
+    {
+      "model": "baseline",
+      "block_size": 128,
+      "max_abs_error": 1.5325378626585007e-05,
+      "rmse": 1.7315300212307665e-06,
+      "post500ms_max_abs_error": 2.890656368902746e-16,
+      "post500ms_rmse": 1.7293292094002075e-16,
+      "reference_peak": 0.028912141919136047,
+      "candidate_peak": 0.028919581323862076
+    },
+    {
+      "model": "beta_0250",
+      "block_size": 128,
+      "max_abs_error": 1.306086778640747e-05,
+      "rmse": 1.3503618695181096e-06,
+      "post500ms_max_abs_error": 2.890656368902746e-16,
+      "post500ms_rmse": 1.7293292093479127e-16,
+      "reference_peak": 0.028912141919136047,
+      "candidate_peak": 0.028918765485286713
+    },
+    {
+      "model": "baseline",
+      "block_size": 512,
+      "max_abs_error": 1.5325378626585007e-05,
+      "rmse": 1.7315300212307348e-06,
+      "post500ms_max_abs_error": 2.898844795222531e-16,
+      "post500ms_rmse": 1.7293046774485727e-16,
+      "reference_peak": 0.028912141919136047,
+      "candidate_peak": 0.028919581323862076
+    },
+    {
+      "model": "beta_0250",
+      "block_size": 512,
+      "max_abs_error": 1.306086778640747e-05,
+      "rmse": 1.3503618695180774e-06,
+      "post500ms_max_abs_error": 2.898844795222531e-16,
+      "post500ms_rmse": 1.7293046773979273e-16,
+      "reference_peak": 0.028912141919136047,
+      "candidate_peak": 0.028918765485286713
+    }
+  ]
+}

@@ -15,6 +15,11 @@
 namespace {
 constexpr double pi = 3.14159265358979323846;
 constexpr double ceiling = 0.9885520935058594;
+constexpr double limiterInputGain = 1.011566162109375;
+constexpr double limiterUnityGain = limiterInputGain * ceiling;
+// Reference-F0 detector coordinates include the limiter normalization.
+// Independent stereo keys support this squared ratio correction.
+constexpr double detectorNormalization = limiterUnityGain * limiterUnityGain;
 constexpr double kneeStart = .9 * ceiling, kneeSpan = .1 * ceiling;
 constexpr int tableSize = 4096;
 
@@ -119,7 +124,7 @@ public:
     static mpc::PluginInfo makeInfo() {
         mpc::PluginInfo info;
         info.name = "FATSTACK"; info.vendor = "Corey Nolet";
-        info.uniqueId = MPC_FOURCC('C', 'n', 'F', 's'); info.version = 203;
+        info.uniqueId = MPC_FOURCC('C', 'n', 'F', 's'); info.version = 204;
         info.isInstrument = false; info.numInputs = 2; info.numOutputs = 2;
         return info;
     }
@@ -149,11 +154,11 @@ public:
         if (std::abs(sampleRate - 96000) < .5) controlDecay = .99896240234375f;
         // The measured envelope uses a fixed 44.1 kHz timing basis at every rate.
         attack = .00839442;
-        release = .000688977;
+        release = 1 - double(float(std::exp(-1 / (.0329 * 44100))));
         // Per-rate response fits; interpolate physical parameters between anchors.
         constexpr double rates[3] = {44100, 48000, 96000};
         constexpr double anchors[3][5] = {
-            {19.529006430839, .648047319293, 29.155478973414, .655063741162, .999714312682468},
+            {19.519600192132188, .64907917608362165, 29.185864624508525, .6547511327224701, .99971431268246802},
             {20.0950443481, .678870705121, 30.0228179404, .666773486739, .999392928179},
             {19.6298296477, .655865439885, 30.1497347037, .674668268186, .999444102667}
         };
@@ -165,7 +170,7 @@ public:
         highpassTarget[0] = highpass(sampleRate, parameters[0], parameters[1]);
         highpassTarget[1] = highpass(sampleRate, parameters[2], parameters[3]);
         linearGain = db(parameters[4]);
-        highpassInitial = highpass(sampleRate, sampleRate * .5 - 100.392365, .67275813);
+        highpassInitial = highpass(sampleRate, sampleRate * .5 - 100.23505172518392, .67159662959165878);
         highpassStartup = std::abs(sampleRate - 44100.0) < .5;
         reset();
     }
@@ -245,7 +250,7 @@ public:
             }
             const double level = std::max(std::abs(values[0]), std::abs(values[1]));
             envelope += (level > envelope ? attack : release) * (level - envelope);
-            const double normalizedEnvelope = envelope / thresholdState;
+            const double normalizedEnvelope = envelope / (thresholdState * detectorNormalization);
             const double reduction = activated && normalizedEnvelope > 1
                 ? fatstackMath::pow(static_cast<float>(std::min(normalizedEnvelope, double(std::numeric_limits<float>::max()))), -.9f) : 1;
             for (int channel = 0; channel < std::min(context.numOutputs, 2); ++channel) {

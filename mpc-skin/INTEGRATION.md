@@ -1,5 +1,9 @@
 # FATSTACK cross-chat integration
 
+## Local common-core update 0.2.9
+
+The approved 0.2.8 wrapper/UI handoff at `25c14e9` now uses canonical root DSP 0.2.4 (`8de1be7ed587027b1a3bdaaaf58b375cc8b8641b9a28ba2f8c24ce0529b8c056`). The generated adapter retains the documented class/entry-point/internal-rate transformations. Production wrapper math, eleven parameter IDs/order, current-Output preservation across factory loads, preset/state display refresh, 32-frame latency and every approved UI file are unchanged; its version is 209. `integration-v029/` records source hashes, refreshed checks and preserved 0.2.8 archive provenance. Version 0.2.9 is a local package only; no installation or restart was performed.
+
 ## Local synchronized candidate 0.2.6
 
 The 0.2.5 wrapper and preset refresh from `52eb658` now uses the canonical root 0.2.3 measured core, SHA-256 `c9f234b0e621c664c11dc7223240d03d2006b8fa0e8242e31ed413c0544c5201`. `sync_core.py` generates the renamed self-contained header, suppresses its entry point, and raises only the internal rate cap for 8x processing. Its helper and BSD notice are copied verbatim. `--check` and source-hash manifests reject drift.

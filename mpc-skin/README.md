@@ -1,4 +1,4 @@
-# FATSTACK 0.2.8 — separate controls and shared DSP
+# FATSTACK 0.2.9 — measured core update with the approved controls
 
 The user-approved layout keeps the completed sausage and woven purple/black artwork visible between three smaller, isolated silver knobs and a larger separate Output fader. There are no knob backplates, connecting panels or backing behind OUTPUT and the numeric readouts. Mix stays in its existing position. See skin-preview.png, UI-LAYOUT.md and ARTWORK-PROMPTS.md for the native-layer preview, geometry and artwork provenance.
 
@@ -6,7 +6,7 @@ Output spans −24 to +10 dB after Auto Gain/Mix, defaults to 0 dB, and has seve
 
 Factory programs remain Init, House Bass, Drum Bus, Supersaw, Festival Drop, Warm Vocals and Master Glue. Program/state loading publishes all seven user controls before requesting display refresh. Auto Gain defaults Off for new instances and factory programs; saved states retain their saved setting. Oversampling offers direct 1×/2×/4×/8× buttons, default 4×. Mix defaults to 100% wet. Four peak meters publish to the host at 30 Hz. The eleven parameter IDs/order, UID CnFs, factory order, Q-Link mapping and 32-frame latency are stable.
 
-This package also integrates the other conversation's common-core update from 0d08173. The canonical root processor is DSP 0.2.3 (source SHA-256 c9f234b0e621c664c11dc7223240d03d2006b8fa0e8242e31ed413c0544c5201). sync_core.py --check verifies the generated self-contained core, math helper and notices. CORE-SHARING.md documents the only adaptations: class rename, entry-point suppression and the internal-rate limit needed for 8×. Oversampling, Auto Gain and Mix intentionally affect the response; these tests do not establish an exact match with another commercial plugin.
+This local update uses canonical root DSP 0.2.4 (source SHA-256 8de1be7ed587027b1a3bdaaaf58b375cc8b8641b9a28ba2f8c24ce0529b8c056) with the unchanged 0.2.8 wrapper and approved assets from 25c14e9. sync_core.py --check verifies the generated self-contained core, math helper and notices. CORE-SHARING.md documents the only adaptations: class rename, entry-point suppression and the internal-rate limit needed for 8×. Oversampling, Auto Gain and Mix intentionally affect the response; these tests do not establish an exact match with another commercial plugin.
 
 ## Build and validation
 
@@ -19,12 +19,14 @@ Use the MPC Plugin SDK Python environment from this directory:
       --output /fresh/evidence/directory --tests core_sync core_parity features autogain skin
     python -B /absolute/path/to/mpc-plugin-builder-sdk/tools/package.py plugins/Fatstack --out dist
 
-BUILD-REPORT.md, BUILD-SNAPSHOT.json and integration-v028/ record this build's validation. The preset-host suite tests 70 Output-preserving factory/reselection operations at five levels and saved-state restoration, plus distinct program audio and cached-screen refresh. Asset checks cover every knob frame's transparency, native bounds/touch targets and equal-spaced Output marks. Core parity and feature tests exercise the reconciled processor separately from the UI.
+BUILD-REPORT.md, BUILD-SNAPSHOT.json and integration-v029/ record this build's validation. The preset-host suite tests 70 Output-preserving factory/reselection operations at five levels and saved-state restoration, plus distinct program audio and cached-screen refresh. Asset checks cover every knob frame's transparency, native bounds/touch targets and equal-spaced Output marks. Core parity and feature tests exercise the reconciled processor separately from the UI.
 
 ## Installation and hardware status
 
-Package: dist/fatstack-0.2.8-mpc.zip, containing both ARM architectures, the complete skin and notices. Requires MPC OS 3.10.1+, Enable Enhancements and External Plugin Support. Copy the complete plugin folder to VST2 Plugins on the chosen drive, save the project, then restart the MPC app to rescan. Open External Plugins → FATSTACK.
+Package: dist/fatstack-0.2.9-mpc.zip, containing both ARM architectures, the complete skin and notices. The frozen 0.2.8 ZIP is retained separately. Requires MPC OS 3.10.1+, Enable Enhancements and External Plugin Support. Copy the complete plugin folder to VST2 Plugins on the chosen drive, save the project, then restart the MPC app to rescan. Open External Plugins → FATSTACK.
 
 The previous 0.2.5 build was user-confirmed working. Following explicit approval, 0.2.8 was installed on Samsung USB, all 28 copied file sizes verified, its installed version checked, and the MPC app restarted successfully. The new layout's hardware feedback remains pending; see integration-v028/deployment.json. Native tests do not measure MPC CPU or confirm touch-screen rendering.
+
+Version 0.2.9 has been built and verified locally only. No installation or MPC restart was performed for this core update.
 
 MPC Sample: effect/Knob FX on firmware 1.4.0+ with Dev Enhancements (Beta) and Custom Plug-In Support, installed through microSD SD Card Access. Knobs: Fatness/Color/Gain; SHIFT: Output/AutoGain/Mix. The Sample does not display this skin.

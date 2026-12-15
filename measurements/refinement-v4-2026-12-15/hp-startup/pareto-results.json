@@ -1,0 +1,92 @@
+{
+  "acceptance": {
+    "canonical_source_sha256": "c9f234b0e621c664c11dc7223240d03d2006b8fa0e8242e31ed413c0544c5201",
+    "beta_values": [
+      0.125,
+      0.25,
+      0.5,
+      0.75
+    ],
+    "blend": "Linear interpolation of initial Nyquist offset/Q and target f1/Q1/f2/Q2 between canonical and gain-fixed physical fit. Gain remains canonical.",
+    "acceptance": [
+      "Original279audio-case mean raw RMS strictly decreases.",
+      "Original279audio-case raw maximum strictly decreases.",
+      "Original279audio-case mean post500ms RMS does not increase."
+    ],
+    "selection_scope": "Original279audio cases plus77new-file cases have been reused during development. These are selection data, not an independent final holdout.",
+    "comparison": "Complete unaligned unnormalized renders, separate named silence controls excluded from audio means."
+  },
+  "baseline": {
+    "audio_cases": 279,
+    "max_abs_error": 0.06325167417526245,
+    "mean_rmse": 0.00027313639448059044,
+    "settled_mean_rmse": 0.00010094090183256433
+  },
+  "results": [
+    {
+      "beta": 0.125,
+      "model": "beta_0125",
+      "audio_cases": 279,
+      "max_abs_error": 0.056199848651885986,
+      "mean_rmse": 0.00024645091847466075,
+      "settled_mean_rmse": 9.853573066845714e-05,
+      "accepted": true,
+      "mean_rmse_change_percent": -9.770018402958014,
+      "settled_mean_rmse_change_percent": -2.382751808673922,
+      "fresh_selection_f100": {
+        "max_abs_error": 0.05700117349624634,
+        "mean_rmse": 0.0011742253691417004
+      }
+    },
+    {
+      "beta": 0.25,
+      "model": "beta_0250",
+      "audio_cases": 279,
+      "max_abs_error": 0.04914116859436035,
+      "mean_rmse": 0.00022107757489558098,
+      "settled_mean_rmse": 9.795644118020117e-05,
+      "accepted": true,
+      "mean_rmse_change_percent": -19.059642228933672,
+      "settled_mean_rmse_change_percent": -2.956641557763806,
+      "fresh_selection_f100": {
+        "max_abs_error": 0.04921293258666992,
+        "mean_rmse": 0.0010143706123613163
+      }
+    },
+    {
+      "beta": 0.5,
+      "model": "beta_0500",
+      "audio_cases": 279,
+      "max_abs_error": 0.03503638505935669,
+      "mean_rmse": 0.00017606954665167388,
+      "settled_mean_rmse": 0.00010222935765858828,
+      "accepted": false,
+      "mean_rmse_change_percent": -35.53786671801963,
+      "settled_mean_rmse_change_percent": 1.27644572480754,
+      "fresh_selection_f100": {
+        "max_abs_error": 0.033682167530059814,
+        "mean_rmse": 0.0006985821862115841
+      }
+    },
+    {
+      "beta": 0.75,
+      "model": "beta_0750",
+      "audio_cases": 279,
+      "max_abs_error": 0.030658841133117676,
+      "mean_rmse": 0.00014377469109620435,
+      "settled_mean_rmse": 0.00011162697817088548,
+      "accepted": false,
+      "mean_rmse_change_percent": -47.36157685261484,
+      "settled_mean_rmse_change_percent": 10.586468066281673,
+      "fresh_selection_f100": {
+        "max_abs_error": 0.01821976900100708,
+        "mean_rmse": 0.00039437470114659566
+      }
+    }
+  ],
+  "accepted_models": [
+    "beta_0125",
+    "beta_0250"
+  ],
+  "recommendation": "Only a model passing all predeclared criteria may proceed to independent fresh validation; otherwise keep these blends experimental."
+}

@@ -1,0 +1,41 @@
+{
+  "verdict": "REJECT",
+  "reason": "Warm residual is preserved, but original full-recording raw maximum and mean RMS both regress.",
+  "phase_rule": "Fitted initial/startup-target coefficients only at phases0..31; at32 snap to unchanged canonical target. Canonical gain always; other sample rates unchanged.",
+  "baseline": {
+    "audio_cases": 279,
+    "silence_controls": 31,
+    "max_abs_error": 0.06325167417526245,
+    "mean_rmse": 0.00027313639448059044,
+    "after_500ms_mean_rmse": 0.00010094090183256433,
+    "original_worst_case": {
+      "model": "baseline",
+      "run": "grid-44100-b128",
+      "setting": "F100_C25_G0",
+      "probe": "loud_multitone_imd.wav",
+      "max_abs_error": 0.06325167417526245,
+      "rmse": 0.0009131389855722799,
+      "after_500ms_max_abs_error": 0.0017275214195251465,
+      "after_500ms_rmse": 0.0003193512514934364,
+      "vs_frozen_compiled_max_abs_error": 0.0
+    }
+  },
+  "hybrid": {
+    "audio_cases": 279,
+    "silence_controls": 31,
+    "max_abs_error": 0.0633285641670227,
+    "mean_rmse": 0.0002734885496321727,
+    "after_500ms_mean_rmse": 0.00010094090175538685,
+    "original_worst_case": {
+      "model": "hybrid_32",
+      "run": "grid-44100-b128",
+      "setting": "F100_C25_G0",
+      "probe": "loud_multitone_imd.wav",
+      "max_abs_error": 0.0633285641670227,
+      "rmse": 0.0009146303516787146,
+      "after_500ms_max_abs_error": 0.0017275214195251465,
+      "after_500ms_rmse": 0.00031935125152633497
+    }
+  },
+  "prototype_sha256": "8559453ac57e705da58304b585ead3b8c13def8ca5a5f69099d444e7a1f5e843"
+}

@@ -1,0 +1,751 @@
+{
+  "plugin": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/dist/0.2.3/FATSTACK.vst3",
+  "plugin_name": "FATSTACK",
+  "plugin_version": "0.2.3",
+  "host": "JUCE 8.0.12",
+  "sample_rate": 44100.0,
+  "buffer_size": 128,
+  "warmup_cycles": 0,
+  "normalized_parameters": {
+    "Output": 0.8,
+    "Fatness": 1,
+    "Color": 0,
+    "Gain": 0.5
+  },
+  "automation_events": [],
+  "actual_parameters": [
+    {
+      "id": "1141971201",
+      "index": 0,
+      "name": "Output",
+      "normalized": 0.800000011920929,
+      "text": "0.0000004",
+      "label": "dB",
+      "default_normalized": 0.800000011920929,
+      "is_discrete": false,
+      "text_at_normalized": {
+        "0": "-24.0000000",
+        "0.1": "-21.0000000",
+        "0.25": "-16.5000000",
+        "0.5": "-9.0000000",
+        "0.75": "-1.5000000",
+        "0.9": "2.9999993",
+        "1": "6.0000000"
+      }
+    },
+    {
+      "id": "1071112432",
+      "index": 1,
+      "name": "Fatness",
+      "normalized": 1.0,
+      "text": "100.0000000",
+      "label": "%",
+      "default_normalized": 0.0,
+      "is_discrete": false,
+      "text_at_normalized": {
+        "0": "0.0000000",
+        "0.1": "10.0000000",
+        "0.25": "25.0000000",
+        "0.5": "50.0000000",
+        "0.75": "75.0000000",
+        "0.9": "90.0000000",
+        "1": "100.0000000"
+      }
+    },
+    {
+      "id": "94842723",
+      "index": 2,
+      "name": "Color",
+      "normalized": 0.0,
+      "text": "0.0000000",
+      "label": "%",
+      "default_normalized": 0.0,
+      "is_discrete": false,
+      "text_at_normalized": {
+        "0": "0.0000000",
+        "0.1": "10.0000000",
+        "0.25": "25.0000000",
+        "0.5": "50.0000000",
+        "0.75": "75.0000000",
+        "0.9": "90.0000000",
+        "1": "100.0000000"
+      }
+    },
+    {
+      "id": "3165055",
+      "index": 3,
+      "name": "Gain",
+      "normalized": 0.5,
+      "text": "0.0000000",
+      "label": "dB",
+      "default_normalized": 0.5,
+      "is_discrete": false,
+      "text_at_normalized": {
+        "0": "-24.0000000",
+        "0.1": "-19.2000008",
+        "0.25": "-12.0000000",
+        "0.5": "0.0000000",
+        "0.75": "12.0000000",
+        "0.9": "19.1999989",
+        "1": "24.0000000"
+      }
+    },
+    {
+      "id": "1652125811",
+      "index": 4,
+      "name": "Bypass",
+      "normalized": 0.0,
+      "text": "Off",
+      "label": "",
+      "default_normalized": 0.0,
+      "is_discrete": true,
+      "text_at_normalized": {
+        "0": "Off",
+        "0.1": "Off",
+        "0.25": "Off",
+        "0.5": "On",
+        "0.75": "On",
+        "0.9": "On",
+        "1": "On"
+      }
+    },
+    {
+      "id": "1886548852",
+      "index": 5,
+      "name": "Program",
+      "normalized": 0.0,
+      "text": "Init",
+      "label": "",
+      "default_normalized": 0.0,
+      "is_discrete": true,
+      "text_at_normalized": {
+        "0": "Init",
+        "0.1": "House Bass",
+        "0.25": "Drum Bus",
+        "0.5": "Supersaw",
+        "0.75": "Festival Drop",
+        "0.9": "Warm Vocals",
+        "1": "Master Glue"
+      }
+    }
+  ],
+  "latency_compensation": false,
+  "files": [
+    {
+      "file": "impulse_00.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v4-2026-12-15/hp-startup/input/impulse_00.wav",
+      "frames": 8192,
+      "latency_samples": 0,
+      "peak": 0.988552153110504,
+      "rms": 0.373086934804943
+    },
+    {
+      "file": "impulse_01.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v4-2026-12-15/hp-startup/input/impulse_01.wav",
+      "frames": 8192,
+      "latency_samples": 0,
+      "peak": 0.988552153110504,
+      "rms": 0.358066441824641
+    },
+    {
+      "file": "impulse_02.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v4-2026-12-15/hp-startup/input/impulse_02.wav",
+      "frames": 8192,
+      "latency_samples": 0,
+      "peak": 0.988552153110504,
+      "rms": 0.353154450243609
+    },
+    {
+      "file": "impulse_03.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v4-2026-12-15/hp-startup/input/impulse_03.wav",
+      "frames": 8192,
+      "latency_samples": 0,
+      "peak": 0.988552153110504,
+      "rms": 0.348610902160295
+    },
+    {
+      "file": "impulse_04.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v4-2026-12-15/hp-startup/input/impulse_04.wav",
+      "frames": 8192,
+      "latency_samples": 0,
+      "peak": 0.988552153110504,
+      "rms": 0.338337434469697
+    },
+    {
+      "file": "impulse_05.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v4-2026-12-15/hp-startup/input/impulse_05.wav",
+      "frames": 8192,
+      "latency_samples": 0,
+      "peak": 0.988552153110504,
+      "rms": 0.397219985343898
+    },
+    {
+      "file": "impulse_06.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v4-2026-12-15/hp-startup/input/impulse_06.wav",
+      "frames": 8192,
+      "latency_samples": 0,
+      "peak": 0.988552153110504,
+      "rms": 0.355485035837221
+    },
+    {
+      "file": "impulse_07.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v4-2026-12-15/hp-startup/input/impulse_07.wav",
+      "frames": 8192,
+      "latency_samples": 0,
+      "peak": 0.988552153110504,
+      "rms": 0.344622555360241
+    },
+    {
+      "file": "impulse_08.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v4-2026-12-15/hp-startup/input/impulse_08.wav",
+      "frames": 8192,
+      "latency_samples": 0,
+      "peak": 0.988552153110504,
+      "rms": 0.457821741242269
+    },
+    {
+      "file": "impulse_09.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v4-2026-12-15/hp-startup/input/impulse_09.wav",
+      "frames": 8192,
+      "latency_samples": 0,
+      "peak": 0.988552153110504,
+      "rms": 0.355308848683181
+    },
+    {
+      "file": "impulse_10.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v4-2026-12-15/hp-startup/input/impulse_10.wav",
+      "frames": 8192,
+      "latency_samples": 0,
+      "peak": 0.988552153110504,
+      "rms": 0.337487486279524
+    },
+    {
+      "file": "impulse_11.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v4-2026-12-15/hp-startup/input/impulse_11.wav",
+      "frames": 8192,
+      "latency_samples": 0,
+      "peak": 0.988552153110504,
+      "rms": 0.369091316984235
+    },
+    {
+      "file": "impulse_12.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v4-2026-12-15/hp-startup/input/impulse_12.wav",
+      "frames": 8192,
+      "latency_samples": 0,
+      "peak": 0.988552153110504,
+      "rms": 0.346026179627685
+    },
+    {
+      "file": "impulse_13.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v4-2026-12-15/hp-startup/input/impulse_13.wav",
+      "frames": 8192,
+      "latency_samples": 0,
+      "peak": 0.988552153110504,
+      "rms": 0.414261466329685
+    },
+    {
+      "file": "impulse_14.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v4-2026-12-15/hp-startup/input/impulse_14.wav",
+      "frames": 8192,
+      "latency_samples": 0,
+      "peak": 0.988552153110504,
+      "rms": 0.348990475766357
+    },
+    {
+      "file": "impulse_15.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v4-2026-12-15/hp-startup/input/impulse_15.wav",
+      "frames": 8192,
+      "latency_samples": 0,
+      "peak": 0.988552153110504,
+      "rms": 0.465334055887181
+    },
+    {
+      "file": "impulse_16.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v4-2026-12-15/hp-startup/input/impulse_16.wav",
+      "frames": 8192,
+      "latency_samples": 0,
+      "peak": 0.988552153110504,
+      "rms": 0.348055533357037
+    },
+    {
+      "file": "impulse_17.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v4-2026-12-15/hp-startup/input/impulse_17.wav",
+      "frames": 8192,
+      "latency_samples": 0,
+      "peak": 0.988552153110504,
+      "rms": 0.426602218846192
+    },
+    {
+      "file": "impulse_18.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v4-2026-12-15/hp-startup/input/impulse_18.wav",
+      "frames": 8192,
+      "latency_samples": 0,
+      "peak": 0.988552153110504,
+      "rms": 0.341314576552749
+    },
+    {
+      "file": "impulse_19.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v4-2026-12-15/hp-startup/input/impulse_19.wav",
+      "frames": 8192,
+      "latency_samples": 0,
+      "peak": 0.988552153110504,
+      "rms": 0.385079242506992
+    },
+    {
+      "file": "impulse_20.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v4-2026-12-15/hp-startup/input/impulse_20.wav",
+      "frames": 8192,
+      "latency_samples": 0,
+      "peak": 0.988552153110504,
+      "rms": 0.324258499704248
+    },
+    {
+      "file": "impulse_21.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v4-2026-12-15/hp-startup/input/impulse_21.wav",
+      "frames": 8192,
+      "latency_samples": 0,
+      "peak": 0.988552153110504,
+      "rms": 0.357599552748135
+    },
+    {
+      "file": "impulse_22.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v4-2026-12-15/hp-startup/input/impulse_22.wav",
+      "frames": 8192,
+      "latency_samples": 0,
+      "peak": 0.988552153110504,
+      "rms": 0.435622826808731
+    },
+    {
+      "file": "impulse_23.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v4-2026-12-15/hp-startup/input/impulse_23.wav",
+      "frames": 8192,
+      "latency_samples": 0,
+      "peak": 0.988552153110504,
+      "rms": 0.324806187784783
+    },
+    {
+      "file": "impulse_24.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v4-2026-12-15/hp-startup/input/impulse_24.wav",
+      "frames": 8192,
+      "latency_samples": 0,
+      "peak": 0.988552153110504,
+      "rms": 0.366028625830432
+    },
+    {
+      "file": "impulse_25.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v4-2026-12-15/hp-startup/input/impulse_25.wav",
+      "frames": 8192,
+      "latency_samples": 0,
+      "peak": 0.988552153110504,
+      "rms": 0.434393026039903
+    },
+    {
+      "file": "impulse_26.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v4-2026-12-15/hp-startup/input/impulse_26.wav",
+      "frames": 8192,
+      "latency_samples": 0,
+      "peak": 0.988552153110504,
+      "rms": 0.326258949750888
+    },
+    {
+      "file": "impulse_27.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v4-2026-12-15/hp-startup/input/impulse_27.wav",
+      "frames": 8192,
+      "latency_samples": 0,
+      "peak": 0.988552153110504,
+      "rms": 0.319610451593453
+    },
+    {
+      "file": "impulse_28.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v4-2026-12-15/hp-startup/input/impulse_28.wav",
+      "frames": 8192,
+      "latency_samples": 0,
+      "peak": 0.988552153110504,
+      "rms": 0.402778960468252
+    },
+    {
+      "file": "impulse_29.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v4-2026-12-15/hp-startup/input/impulse_29.wav",
+      "frames": 8192,
+      "latency_samples": 0,
+      "peak": 0.988552153110504,
+      "rms": 0.384753398518692
+    },
+    {
+      "file": "impulse_30.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v4-2026-12-15/hp-startup/input/impulse_30.wav",
+      "frames": 8192,
+      "latency_samples": 0,
+      "peak": 0.988552153110504,
+      "rms": 0.34715123039777
+    },
+    {
+      "file": "impulse_31.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v4-2026-12-15/hp-startup/input/impulse_31.wav",
+      "frames": 8192,
+      "latency_samples": 0,
+      "peak": 0.524817585945129,
+      "rms": 0.132890046576482
+    },
+    {
+      "file": "impulse_32.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v4-2026-12-15/hp-startup/input/impulse_32.wav",
+      "frames": 8192,
+      "latency_samples": 0,
+      "peak": 0.015429174527526,
+      "rms": 0.000163315156262
+    },
+    {
+      "file": "impulse_33.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v4-2026-12-15/hp-startup/input/impulse_33.wav",
+      "frames": 8192,
+      "latency_samples": 0,
+      "peak": 0.015575490891933,
+      "rms": 0.000164653284284
+    },
+    {
+      "file": "impulse_34.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v4-2026-12-15/hp-startup/input/impulse_34.wav",
+      "frames": 8192,
+      "latency_samples": 0,
+      "peak": 0.015722870826721,
+      "rms": 0.000166002046025
+    },
+    {
+      "file": "impulse_35.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v4-2026-12-15/hp-startup/input/impulse_35.wav",
+      "frames": 8192,
+      "latency_samples": 0,
+      "peak": 0.015871312469244,
+      "rms": 0.000167361425694
+    },
+    {
+      "file": "impulse_36.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v4-2026-12-15/hp-startup/input/impulse_36.wav",
+      "frames": 8192,
+      "latency_samples": 0,
+      "peak": 0.016020817682147,
+      "rms": 0.000168731447836
+    },
+    {
+      "file": "impulse_37.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v4-2026-12-15/hp-startup/input/impulse_37.wav",
+      "frames": 8192,
+      "latency_samples": 0,
+      "peak": 0.016171308234334,
+      "rms": 0.000170111437693
+    },
+    {
+      "file": "impulse_38.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v4-2026-12-15/hp-startup/input/impulse_38.wav",
+      "frames": 8192,
+      "latency_samples": 0,
+      "peak": 0.016322938725352,
+      "rms": 0.000171502728307
+    },
+    {
+      "file": "impulse_39.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v4-2026-12-15/hp-startup/input/impulse_39.wav",
+      "frames": 8192,
+      "latency_samples": 0,
+      "peak": 0.016475630924106,
+      "rms": 0.000172904648968
+    },
+    {
+      "file": "impulse_40.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v4-2026-12-15/hp-startup/input/impulse_40.wav",
+      "frames": 8192,
+      "latency_samples": 0,
+      "peak": 0.016629308462143,
+      "rms": 0.000174316543917
+    },
+    {
+      "file": "impulse_41.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v4-2026-12-15/hp-startup/input/impulse_41.wav",
+      "frames": 8192,
+      "latency_samples": 0,
+      "peak": 0.016784125939012,
+      "rms": 0.000175739742924
+    },
+    {
+      "file": "impulse_42.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v4-2026-12-15/hp-startup/input/impulse_42.wav",
+      "frames": 8192,
+      "latency_samples": 0,
+      "peak": 0.016940081492066,
+      "rms": 0.000177174242158
+    },
+    {
+      "file": "impulse_43.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v4-2026-12-15/hp-startup/input/impulse_43.wav",
+      "frames": 8192,
+      "latency_samples": 0,
+      "peak": 0.017097098752856,
+      "rms": 0.000178619381596
+    },
+    {
+      "file": "impulse_44.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v4-2026-12-15/hp-startup/input/impulse_44.wav",
+      "frames": 8192,
+      "latency_samples": 0,
+      "peak": 0.017255179584026,
+      "rms": 0.000180075169075
+    },
+    {
+      "file": "impulse_45.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v4-2026-12-15/hp-startup/input/impulse_45.wav",
+      "frames": 8192,
+      "latency_samples": 0,
+      "peak": 0.017414396628737,
+      "rms": 0.000181542251759
+    },
+    {
+      "file": "impulse_46.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v4-2026-12-15/hp-startup/input/impulse_46.wav",
+      "frames": 8192,
+      "latency_samples": 0,
+      "peak": 0.01757475361228,
+      "rms": 0.000183020650221
+    },
+    {
+      "file": "impulse_47.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v4-2026-12-15/hp-startup/input/impulse_47.wav",
+      "frames": 8192,
+      "latency_samples": 0,
+      "peak": 0.017736250534654,
+      "rms": 0.000184510370492
+    },
+    {
+      "file": "impulse_48.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v4-2026-12-15/hp-startup/input/impulse_48.wav",
+      "frames": 8192,
+      "latency_samples": 0,
+      "peak": 0.017898807302117,
+      "rms": 0.000186010722213
+    },
+    {
+      "file": "impulse_49.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v4-2026-12-15/hp-startup/input/impulse_49.wav",
+      "frames": 8192,
+      "latency_samples": 0,
+      "peak": 0.018062427639961,
+      "rms": 0.000187521734914
+    },
+    {
+      "file": "impulse_50.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v4-2026-12-15/hp-startup/input/impulse_50.wav",
+      "frames": 8192,
+      "latency_samples": 0,
+      "peak": 0.018227262422442,
+      "rms": 0.000189044721985
+    },
+    {
+      "file": "impulse_51.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v4-2026-12-15/hp-startup/input/impulse_51.wav",
+      "frames": 8192,
+      "latency_samples": 0,
+      "peak": 0.01839323528111,
+      "rms": 0.000190579029643
+    },
+    {
+      "file": "impulse_52.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v4-2026-12-15/hp-startup/input/impulse_52.wav",
+      "frames": 8192,
+      "latency_samples": 0,
+      "peak": 0.018560346215963,
+      "rms": 0.00019212465154
+    },
+    {
+      "file": "impulse_53.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v4-2026-12-15/hp-startup/input/impulse_53.wav",
+      "frames": 8192,
+      "latency_samples": 0,
+      "peak": 0.018728595227003,
+      "rms": 0.000193681588838
+    },
+    {
+      "file": "impulse_54.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v4-2026-12-15/hp-startup/input/impulse_54.wav",
+      "frames": 8192,
+      "latency_samples": 0,
+      "peak": 0.01889805868268,
+      "rms": 0.00019525052092
+    },
+    {
+      "file": "impulse_55.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v4-2026-12-15/hp-startup/input/impulse_55.wav",
+      "frames": 8192,
+      "latency_samples": 0,
+      "peak": 0.019068585708737,
+      "rms": 0.000196830107262
+    },
+    {
+      "file": "impulse_56.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v4-2026-12-15/hp-startup/input/impulse_56.wav",
+      "frames": 8192,
+      "latency_samples": 0,
+      "peak": 0.019240325316787,
+      "rms": 0.000198421680089
+    },
+    {
+      "file": "impulse_57.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v4-2026-12-15/hp-startup/input/impulse_57.wav",
+      "frames": 8192,
+      "latency_samples": 0,
+      "peak": 0.019413204863667,
+      "rms": 0.000200024583586
+    },
+    {
+      "file": "impulse_58.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v4-2026-12-15/hp-startup/input/impulse_58.wav",
+      "frames": 8192,
+      "latency_samples": 0,
+      "peak": 0.019587373360991,
+      "rms": 0.000201640145916
+    },
+    {
+      "file": "impulse_59.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v4-2026-12-15/hp-startup/input/impulse_59.wav",
+      "frames": 8192,
+      "latency_samples": 0,
+      "peak": 0.019762529060245,
+      "rms": 0.000203265694501
+    },
+    {
+      "file": "impulse_60.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v4-2026-12-15/hp-startup/input/impulse_60.wav",
+      "frames": 8192,
+      "latency_samples": 0,
+      "peak": 0.019938595592976,
+      "rms": 0.000204900555746
+    },
+    {
+      "file": "impulse_61.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v4-2026-12-15/hp-startup/input/impulse_61.wav",
+      "frames": 8192,
+      "latency_samples": 0,
+      "peak": 0.020115876570344,
+      "rms": 0.000206547408969
+    },
+    {
+      "file": "impulse_62.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v4-2026-12-15/hp-startup/input/impulse_62.wav",
+      "frames": 8192,
+      "latency_samples": 0,
+      "peak": 0.02029437199235,
+      "rms": 0.000208206263379
+    },
+    {
+      "file": "impulse_63.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v4-2026-12-15/hp-startup/input/impulse_63.wav",
+      "frames": 8192,
+      "latency_samples": 0,
+      "peak": 0.020474079996347,
+      "rms": 0.000209877097672
+    },
+    {
+      "file": "loud_noise_000.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v4-2026-12-15/hp-startup/input/loud_noise_000.wav",
+      "frames": 8192,
+      "latency_samples": 0,
+      "peak": 0.988552153110504,
+      "rms": 0.411625617392448
+    },
+    {
+      "file": "loud_noise_019.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v4-2026-12-15/hp-startup/input/loud_noise_019.wav",
+      "frames": 8192,
+      "latency_samples": 0,
+      "peak": 0.988552153110504,
+      "rms": 0.572521375094117
+    },
+    {
+      "file": "loud_noise_047.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v4-2026-12-15/hp-startup/input/loud_noise_047.wav",
+      "frames": 8192,
+      "latency_samples": 0,
+      "peak": 0.988552153110504,
+      "rms": 0.783946834823642
+    },
+    {
+      "file": "loud_noise_067.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v4-2026-12-15/hp-startup/input/loud_noise_067.wav",
+      "frames": 8192,
+      "latency_samples": 0,
+      "peak": 0.988552153110504,
+      "rms": 0.311803968070082
+    },
+    {
+      "file": "loud_noise_151.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v4-2026-12-15/hp-startup/input/loud_noise_151.wav",
+      "frames": 8192,
+      "latency_samples": 0,
+      "peak": 0.988552153110504,
+      "rms": 0.592779466234948
+    },
+    {
+      "file": "quiet_noise_000.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v4-2026-12-15/hp-startup/input/quiet_noise_000.wav",
+      "frames": 8192,
+      "latency_samples": 0,
+      "peak": 0.988552153110504,
+      "rms": 0.272305895129234
+    },
+    {
+      "file": "quiet_noise_007.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v4-2026-12-15/hp-startup/input/quiet_noise_007.wav",
+      "frames": 8192,
+      "latency_samples": 0,
+      "peak": 0.988552153110504,
+      "rms": 0.285075510757811
+    },
+    {
+      "file": "quiet_noise_029.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v4-2026-12-15/hp-startup/input/quiet_noise_029.wav",
+      "frames": 8192,
+      "latency_samples": 0,
+      "peak": 0.078564666211605,
+      "rms": 0.019326085659125
+    },
+    {
+      "file": "quiet_noise_033.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v4-2026-12-15/hp-startup/input/quiet_noise_033.wav",
+      "frames": 8192,
+      "latency_samples": 0,
+      "peak": 0.055243473500013,
+      "rms": 0.013698602519652
+    },
+    {
+      "file": "quiet_noise_063.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v4-2026-12-15/hp-startup/input/quiet_noise_063.wav",
+      "frames": 8192,
+      "latency_samples": 0,
+      "peak": 0.064012914896011,
+      "rms": 0.013833611007241
+    },
+    {
+      "file": "quiet_noise_065.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v4-2026-12-15/hp-startup/input/quiet_noise_065.wav",
+      "frames": 8192,
+      "latency_samples": 0,
+      "peak": 0.988552153110504,
+      "rms": 0.267965299406107
+    },
+    {
+      "file": "quiet_noise_157.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v4-2026-12-15/hp-startup/input/quiet_noise_157.wav",
+      "frames": 8192,
+      "latency_samples": 0,
+      "peak": 0.071463957428932,
+      "rms": 0.018017072426925
+    },
+    {
+      "file": "quiet_noise_523.wav",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v4-2026-12-15/hp-startup/input/quiet_noise_523.wav",
+      "frames": 8192,
+      "latency_samples": 0,
+      "peak": 0.988552153110504,
+      "rms": 0.318659093206999
+    }
+  ]
+}
