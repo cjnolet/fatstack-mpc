@@ -14,13 +14,15 @@ public:
  void reset(float f,float c,float g,float o) {
   env=0; low[0]=low[1]=0;
   for(int k=0;k<2;++k){prev[k]=0; for(int j=0;j<33;++j) history[k][j]=0;}
-  cursor=0;
+  cursor=0; mix=1; for(int k=0;k<2;++k){powerIn[k]=powerWet[k]=0; compensation[k]=1;}
   fat=f*.01f; color=c*.01f; gain=db(g); output=db(o);
  }
- void process(const float* const* inputs, float* const* outputs, int ni,int no,int frames,float f,float col,float g,float o) {
+ void process(const float* const* inputs, float* const* outputs, int ni,int no,int frames,float f,float col,float g,float o,float mixPercent=100.f,bool autoGain=false) {
   if(ni<1 || no<1) return;
   const float tf=f*.01f,tc=col*.01f,tg=db(g),to=db(o);
+  for(int k=0;k<4;++k) peaks[k]=0;
   for(int n=0;n<frames;++n) {
+   mix+=smooth*(std::clamp(mixPercent*.01f,0.f,1.f)-mix);
    fat+=smooth*(tf-fat); color+=smooth*(tc-color);
    gain+=smooth*(tg-gain); output+=smooth*(to-output);
    float x[2]={inputs[0][n]*gain,inputs[ni>1?1:0][n]*gain};
@@ -34,13 +36,22 @@ public:
     float z=(x[k]+fat*(color-.5f)*1.6f*(x[k]-low[k]))*comp*drive;
     for(int p=0;p<4;++p){float u=prev[k]+(z-prev[k])*(p+1)*.25f; history[k][(cursor+p)%33]=u/(1.f+std::abs(u));}
     prev[k]=z; float wet=0; for(int j=0;j<33;++j) wet+=taps[j]*history[k][(cursor+3-j+33)%33];
-    float y=(x[k]+fat*(wet-x[k]))*output;
+    float dry=inputs[ni>1?k:0][n];
+    float processed=x[k]+fat*(wet-x[k]);
+    powerIn[k]+=release*(x[k]*x[k]-powerIn[k]);
+    powerWet[k]+=release*(processed*processed-powerWet[k]);
+    float target=autoGain?std::clamp(std::sqrt((powerIn[k]+1e-6f)/(powerWet[k]+1e-6f)),.25f,4.f):1.f;
+    compensation[k]+=smooth*(target-compensation[k]);
+    float y=(dry+mix*(processed*compensation[k]-dry))*output;
+    peaks[k]=std::max(peaks[k],std::abs(dry)); peaks[k+2]=std::max(peaks[k+2],std::abs(y));
     if(k<no) outputs[k][n]=y;
    }
    cursor=(cursor+4)%33;
   }
  }
+ float peaks[4]={};
 private:
+ float mix=1,powerIn[2]={},powerWet[2]={},compensation[2]={1,1};
  static float db(float x){return std::pow(10.f,x*.05f);}
  float prev[2]={},history[2][33]={},taps[33]={}; int cursor=0;
  float env=0,low[2]={},fat=0,color=.5f,gain=1,output=1;
