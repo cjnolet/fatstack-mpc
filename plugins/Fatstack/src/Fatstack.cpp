@@ -16,13 +16,14 @@ public:
   addParam(floatParam("mix","Mix",0.f,100.f,100.f,"%",0));
   addParam(boolParam("auto_gain","Auto Gain",false));
   for(const char* id: {"in_l","in_r","out_l","out_r"}) addParam(floatParam(id,id,-60.f,0.f,-60.f,"dB",1));
-  addProgram("Init",{0,0,50,0,100,0,-60,-60,-60,-60});
-  addProgram("House Bass",{-3,55,35,0,100,0,-60,-60,-60,-60});
-  addProgram("Drum Bus",{-3,35,55,0,100,0,-60,-60,-60,-60});
-  addProgram("Supersaw",{-4,50,65,0,100,0,-60,-60,-60,-60});
-  addProgram("Festival Drop",{-5,80,65,0,100,0,-60,-60,-60,-60});
-  addProgram("Warm Vocals",{-2,20,35,0,100,0,-60,-60,-60,-60});
-  addProgram("Master Glue",{-1,12,50,0,100,0,-60,-60,-60,-60});
+  addParam(choiceParam("oversampling","Oversampling",{"1x","2x","4x"},2));
+  addProgram("Init",{0,0,50,0,100,0,-60,-60,-60,-60,2});
+  addProgram("House Bass",{-3,55,35,0,100,0,-60,-60,-60,-60,2});
+  addProgram("Drum Bus",{-3,35,55,0,100,0,-60,-60,-60,-60,2});
+  addProgram("Supersaw",{-4,50,65,0,100,0,-60,-60,-60,-60,2});
+  addProgram("Festival Drop",{-5,80,65,0,100,0,-60,-60,-60,-60,2});
+  addProgram("Warm Vocals",{-2,20,35,0,100,0,-60,-60,-60,-60,2});
+  addProgram("Master Glue",{-1,12,50,0,100,0,-60,-60,-60,-60,2});
  }
  void prepare(double sr,int) override { dsp.prepare(sr,get(1),get(2),get(3),get(0)); }
  void reset() override { dsp.reset(get(1),get(2),get(3),get(0)); }
@@ -30,7 +31,7 @@ public:
   if(c.numInputs<1 || c.numOutputs<1) return;
   const float* in[2]={c.inputs[0],c.inputs[c.numInputs>1?1:0]};
   float* out[2]={c.outputs[0],c.outputs[c.numOutputs>1?1:0]};
-  dsp.process(in,out,c.numInputs,c.numOutputs,c.numFrames,get(1),get(2),get(3),get(0),get(4),getBool(5));
+  dsp.process(in,out,c.numInputs,c.numOutputs,c.numFrames,get(1),get(2),get(3),get(0),get(4),getBool(5),getInt(10));
   for(int k=0;k<4;++k) set(6+k,std::clamp(20.f*std::log10(std::max(1e-3f,dsp.peaks[k])),-60.f,0.f));
  }
 private:
