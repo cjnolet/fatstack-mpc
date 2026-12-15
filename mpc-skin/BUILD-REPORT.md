@@ -1,3 +1,16 @@
+# FATSTACK 0.2.5 validation
+
+- preset-baseline-0.2.4.log: reproduced missing screen notifications using the actual compiled previous build.
+- preset-host-0.2.5.log: seven unique program states and names, distinct audio, all seven controls refreshed before display update, same-preset reset, saved-state UI refresh, invalid loads ignored.
+- preset-asan-0.2.5.log: the preset host and loaded plugin both instrumented with ASan/UBSan; same suite passes.
+- build-0.2.5.log: native/ARM32/ARM64; 0 errors, 0 warnings.
+- host-sim-0.2.5.log: 19 passed, 0 warnings, 0 failures, same four volatile-meter state exclusions.
+- feature-tests-0.2.5.log: sanitizer feature regressions, including 72 output-level cases and 36 dry-path cases, pass.
+- control-host-0.2.5.log: prior chunks retain output dB and saved Auto Gain On; nine 30 Hz meter cases pass.
+- skin-tests-0.2.5.log and skin-match-0.2.4.json: structure/layout valid; all 22 skin files match hardware-confirmed 0.2.4 byte-for-byte.
+
+0.2.5 preset selection on MPC remains pending confirmation. Shared SDK and frozen FatstackCore.h are unchanged. The dispatcher adapter operates only after program/chunk loads on the host lifecycle thread; no callback work was added to audio process().
+
 # FATSTACK 0.2.4 validation
 
 - build-0.2.4.log: native + ARM32 + ARM64; 0 validator errors/warnings.

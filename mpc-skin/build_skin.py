@@ -213,7 +213,7 @@ def main():
         preview.alpha_composite(Image.open(SKINS/"value-box.png"),(x+61,465));draw=ImageDraw.Draw(preview)
         draw.text((x+139,483),text,font=font(28),anchor="mm",fill="#ffed00")
     for x,level in ((39,.78),(64,.7),(1170,.73),(1195,.68)):preview.alpha_composite(meter_frame(level),(x,181))
-    preview.alpha_composite(Image.open(SKINS/"auto-on.png"),(562,531));preview.alpha_composite(fader_frame(1),(800,530))
+    preview.alpha_composite(Image.open(SKINS/"auto-off.png"),(562,531));preview.alpha_composite(fader_frame(1),(800,530))
     draw=ImageDraw.Draw(preview);draw.rectangle((126,545,331,586),fill=(3,3,5,255))
     for index,text in enumerate(("1x","2x","4x","8x")):
         x=126+index*52

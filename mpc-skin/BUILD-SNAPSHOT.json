@@ -1,18 +1,17 @@
 {
-  "version": "0.2.4",
-  "base_skin_commit": "2e26cf1",
-  "reconciliation_commit": "52d67c9",
-  "root_dsp_commit": "b33e6d4",
+  "version": "0.2.5",
+  "base_repair_commit": "006ff5e",
+  "reconciliation_commit": "c519968",
+  "root_dsp_commit": "f40021a",
   "changes": [
-    "remove malformed empty custom component",
-    "reuse working FilmStrip Knob for Output fader",
-    "extend Output to -24..+10 dB with seven labelled ticks",
-    "verify actual prior-version state chunks retain dB"
+    "publish seven control values and display update after valid factory program or state load",
+    "Auto Gain Off for new instances/factory programs; saved states preserved"
   ],
-  "hardware_validation": "pending",
+  "skin_matches_hardware_confirmed_0_2_4": true,
+  "preset_hardware_validation": "pending",
   "files": {
-    "build_skin.py": "ae526f9a0b15b8690e4eea8336542f2c62837421654ecbfc4bed9f40da7cd393",
-    "plugins/Fatstack/plugin.json": "ae6cea13a6c3501d9b332d9fbd604ccfc247194080a324287e5d1050dd135fa6",
+    "build_skin.py": "d819126d340b73b24f2a1c81da367a60e43b0d641f2ed13e64aef75f79734039",
+    "plugins/Fatstack/plugin.json": "924232464944c6ed17693d1a475d3ad1bd6b2fc9d48fd42fe5e9bc711d0c665a",
     "plugins/Fatstack/skins/Q-Links.json": "2c6f94105d0aa867aaa4da91029da0c811f6b3273c727ffb76d126b791487ba1",
     "plugins/Fatstack/skins/TUI.json": "452960ba16c1fe6ad82ab59d40e83734c3b2dc0a26eabd8fc3c0a9613ac06cff",
     "plugins/Fatstack/skins/approved-content.png": "3153b596d5c645df4ca6b8f77e7941f6a54cf1668a46352d3360c8cabe470c00",
@@ -35,10 +34,11 @@
     "plugins/Fatstack/skins/output-live.png": "9d2b33cc500dec9fb274f4df9bd5a46e98eb877dfe9b44b689bbee5539230d25",
     "plugins/Fatstack/skins/output-value.png": "b79a5de3977ec1cd4f9836eda51218d1b2756a2114e3d60a75b589d96e929c16",
     "plugins/Fatstack/skins/value-box.png": "44399b3e9df572d52270e04faf4855bcb008997cb4d5d828ddf5efe9ec7e372f",
-    "plugins/Fatstack/src/Fatstack.cpp": "c2e730162bbf8e5c74ea9017cfce6f134ac73003bb74fef0913b8ba689d4eb80",
+    "plugins/Fatstack/src/Fatstack.cpp": "7c762d21f212ae7cbd4baf25abe3df41dbaa1f5b67dbc4aa4aae02b4cd7d0a01",
     "plugins/Fatstack/src/FatstackCore.h": "9f14f845f16bc24e8719f297a27cdb601541368bbc321262fcd80d12284c989f",
     "tests/features.cpp": "07818105a926738a14f19487e7fcafb8e82c7c576ba48591aba4a0420fcd29ed",
-    "tests/meter_notifications.cpp": "3a8e4ac01567379691560808bb8b8ecbc12b02fa7c3cda8b827007beee30f935",
+    "tests/meter_notifications.cpp": "eec41b2ad4c7440ddf60e378ba64929aac47aa538a1ecdd88aa90b4cad2ba0b0",
+    "tests/preset_host.cpp": "60d59cf2cdabf6e33aa0e724c0bcffd98e0fda4262a9d2bc3fe59b3cb9687446",
     "tests/skin_regressions.py": "60d697bcdd85f8f982900c00b5520e87f0a097ffa7645070f901cf6278a494e8"
   }
 }

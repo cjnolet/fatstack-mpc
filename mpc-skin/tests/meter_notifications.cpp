@@ -53,6 +53,8 @@ int main(int argc, char** argv) {
                 newEffect->dispatcher(newEffect, effSetChunk, 0, size, bytes, 0);
                 require(std::abs(newEffect->getParameter(newEffect, 0) - (db + 24) / 34) < 1e-6,
                         "Expanded Output range changed an existing project's dB setting");
+                require(newEffect->getParameter(newEffect, 5) == 1,
+                        "New Auto Gain default overwrote an existing project's saved On setting");
                 newEffect->dispatcher(newEffect, effClose, 0, 0, nullptr, 0);
                 oldEffect->dispatcher(oldEffect, effClose, 0, 0, nullptr, 0);
             }

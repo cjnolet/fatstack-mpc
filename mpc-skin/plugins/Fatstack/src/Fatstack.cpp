@@ -92,7 +92,7 @@ class FatstackSkin final : public mpc::Plugin {
     };
 public:
     static mpc::PluginInfo makeInfo() {
-        auto info = FatstackCore::makeInfo(); info.version = 204; info.latencySamples = latency;
+        auto info = FatstackCore::makeInfo(); info.version = 205; info.latencySamples = latency;
         return info;
     }
     FatstackSkin() : mpc::Plugin(makeInfo()) {
@@ -104,7 +104,7 @@ public:
         // Editable like the knobs and Mix: all engines are prepared in advance
         // and mode changes are crossfaded without allocation.
         addParam(choiceParam("oversampling", "Oversampling", {"1x", "2x", "4x", "8x"}, 2));
-        addParam(boolParam("auto_gain", "Auto Gain", true));
+        addParam(boolParam("auto_gain", "Auto Gain", false));
         addParam(floatParam("mix", "Mix", 0, 100, 100, "%", 0));
         const char* ids[] = {"meter_in_l", "meter_in_r", "meter_out_l", "meter_out_r"};
         const char* names[] = {"In L", "In R", "Out L", "Out R"};
@@ -112,13 +112,14 @@ public:
             auto meter = floatParam(ids[i], names[i], -60, 0, -60, "dBFS", 1);
             meter.automatable = false; addParam(meter);
         }
-        addProgram("Init", {0, 0, 0, 0, 2, 1, 100, -60, -60, -60, -60});
-        addProgram("House Bass", {-3, 55, 35, 0, 2, 1, 100, -60, -60, -60, -60});
-        addProgram("Drum Bus", {-3, 35, 55, 0, 2, 1, 100, -60, -60, -60, -60});
-        addProgram("Supersaw", {-4, 50, 65, 0, 2, 1, 100, -60, -60, -60, -60});
-        addProgram("Festival Drop", {-5, 80, 65, 0, 2, 1, 100, -60, -60, -60, -60});
-        addProgram("Warm Vocals", {-2, 20, 35, 0, 2, 1, 100, -60, -60, -60, -60});
-        addProgram("Master Glue", {-1, 12, 50, 0, 2, 1, 100, -60, -60, -60, -60});
+        // Output, Fatness, Color, Gain, Oversampling, Auto Gain, Mix, meters.
+        addProgram("Init", {0, 0, 0, 0, 2, 0, 100, -60, -60, -60, -60});
+        addProgram("House Bass", {-3, 55, 35, 0, 2, 0, 100, -60, -60, -60, -60});
+        addProgram("Drum Bus", {-3, 35, 55, 0, 2, 0, 100, -60, -60, -60, -60});
+        addProgram("Supersaw", {-4, 50, 65, 0, 2, 0, 100, -60, -60, -60, -60});
+        addProgram("Festival Drop", {-5, 80, 65, 0, 2, 0, 100, -60, -60, -60, -60});
+        addProgram("Warm Vocals", {-2, 20, 35, 0, 2, 0, 100, -60, -60, -60, -60});
+        addProgram("Master Glue", {-1, 12, 50, 0, 2, 0, 100, -60, -60, -60, -60});
     }
     void prepare(double rate, int maxFrames) override {
         sampleRate = std::isfinite(rate) ? std::clamp(rate, 8000.0, 384000.0) : 44100;
@@ -222,4 +223,34 @@ private:
     double sampleRate = 44100, smooth = .001, energySmooth = .0001, meterRelease = .999;
     double inputEnergy = 0, wetEnergy = 0, autoLevel = 1, autoBlend = 1, mix = 1, outputLevel = 1;
 };
+
+namespace {
+VstIntPtr fatstackSkinDispatcher(AEffect* effect, VstInt32 opcode, VstInt32 index,
+                                VstIntPtr value, void* data, float option) {
+    const auto result = mpc::detail::dispatcher(effect, opcode, index, value, data, option);
+    // The SDK loads programs/chunks internally without refreshing cached host
+    // controls. Publish all seven values only after the whole state has loaded.
+    // These lifecycle calls run on the host/UI thread, outside audio process().
+    if (opcode == effSetProgram || (opcode == effSetChunk && result != 0)) {
+        auto* plugin = mpc::detail::self(effect);
+        if (plugin && (opcode != effSetProgram || (value >= 0 && value < plugin->numPrograms()))) {
+            for (int parameter = 0; parameter < 7; ++parameter)
+                plugin->notifyHostParameterChanged(parameter);
+            plugin->requestDisplayUpdate();
+        }
+    }
+    return result;
+}
+}
+
+// Keep the SDK's ABI and exported entry names; customize only this plugin's
+// dispatcher so the shared SDK and the independently evolving core stay intact.
+#undef MPC_PLUGIN_ENTRY_BODY
+#define MPC_PLUGIN_ENTRY_BODY(PluginClass) \
+    { \
+        if (host && host(nullptr, audioMasterVersion, 0, 0, nullptr, 0) == 0) return nullptr; \
+        auto* effect = mpc::detail::createEffect(new PluginClass(), host); \
+        if (effect) effect->dispatcher = &fatstackSkinDispatcher; \
+        return effect; \
+    }
 MPC_PLUGIN_ENTRY(FatstackSkin)

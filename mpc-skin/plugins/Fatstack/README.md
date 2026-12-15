@@ -1,13 +1,15 @@
-# FATSTACK 0.2.4
+# FATSTACK 0.2.5
 
 Stereo saturation and peak compression for MPC hardware.
 
-LEVEL beside the OUT meters adjusts final output from -24 to +10 dB, after Auto Gain and Mix. Drag vertically. The scale labels +10/+6/0/-6/-12/-18/-24 dB; 0 is highlighted, with the current value below. Default 0 dB. +10 dB can clip a hot signal. Existing saved state chunks preserve their dB setting; normalized Output automation uses the expanded range.
+Factory presets: Init, House Bass, Drum Bus, Supersaw, Festival Drop, Warm Vocals and Master Glue. Selecting a preset now publishes all seven parameter values and refreshes the cached host controls. Saved-state loading does the same. Every non-Init program produces different audio on the test probe; hardware preset refresh still requires confirmation.
 
-Oversampling: directly bound 1x/2x/4x/8x touch buttons, default 4x. Fatness and Color shape saturation/tone; Gain sets input drive. Auto Gain matches average input RMS and removes the added loudness boost, default on. Mix is latency-aligned dry/wet, default 100%. Four peak meters notify the host at 30 Hz.
+Auto Gain defaults to Off for new instances and factory presets. Existing saved projects retain their setting. Turn it on to compare processed audio against bypass at matched average RMS.
 
-This repairs the malformed skin component associated with the completely blank 0.2.3 editor. The Output fader uses the existing film-strip control format. Local build, simulator, sanitizer, old-state and structural checks pass; 0.2.4 still requires hardware rendering/touch confirmation.
+LEVEL spans -24 to +10 dB, after Auto Gain/Mix, with labelled ticks and 0 dB highlighted. Drag vertically; default 0 dB. Hot signals can clip with positive trim. Oversampling: 1x/2x/4x/8x, default 4x. Mix defaults to 100% wet. Four meters notify at 30 Hz.
 
-Requires MPC OS 3.10.1+, Enable Enhancements and External Plugin Support. Copy the complete plugin folder into VST2 Plugins on the selected drive. Save the project, restart the MPC app to rescan, and open External Plugins → FATSTACK.
+The skin files are unchanged from working 0.2.4, which the user confirmed on hardware. UID, parameter IDs/order, factory program order and 32-sample latency remain stable. Local build, host, state, audio and ASan/UBSan checks pass.
 
-MPC Sample: effect/Knob FX, firmware 1.4.0+ with Dev Enhancements (Beta) and Custom Plug-In Support; install via microSD SD Card Access. Knobs: Fatness/Color/Gain; SHIFT: Output/AutoGain/Mix.
+Requires MPC OS 3.10.1+, Enable Enhancements and External Plugin Support. Put the complete folder in VST2 Plugins on the selected drive. Save and restart the MPC app to rescan; open External Plugins → FATSTACK.
+
+MPC Sample: Knob FX on firmware 1.4.0+, via microSD SD Card Access with Dev Enhancements (Beta)/Custom Plug-In Support. Knobs: Fatness/Color/Gain; SHIFT: Output/AutoGain/Mix.

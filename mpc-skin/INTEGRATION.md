@@ -32,3 +32,7 @@ Root DSP checkpoint `f40021a` (version 0.2.2) is merged into the isolated skin b
 On December 15 the user confirmed: “The skin is visible and both controls work” for installed 0.2.4, including LEVEL and Oversampling. Its artifact SHA remains `2813431cffa47ca42a526660b61fdf3ddf2c5393332265f418bf3ccae8b90bbf`.
 
 The tuning conversation owns a separate follow-up to synchronize the frozen wrapper core and test wrapper/core parity, including helper headers and licenses. That work does not authorize a device deployment. The skin conversation continues to own UI, hardware feedback and the newly reported factory-preset refresh issue. This merge reconciles history while keeping the currently tested 0.2.4 core intact.
+
+## Preset follow-up
+
+Version 0.2.5 adds host value/display notifications after factory program or saved-state loading and defaults Auto Gain to Off for new instances/factory programs. Its skin files match working 0.2.4 exactly. Local tests, including sanitizer-instrumented host/plugin lifecycle and actual old-state compatibility, pass; MPC preset confirmation is pending. The tuning chat reserved 0.2.6 or later for a separate core sync and has agreed not to modify this wrapper/UI follow-up while it is prepared.

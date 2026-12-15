@@ -1,41 +1,39 @@
-# FATSTACK 0.2.4 — skin repair and calibrated Output fader
+# FATSTACK 0.2.5 — preset refresh and Auto Gain default
 
-This update repairs the blank editor reported on MPC after 0.2.3 and adds the requested +10 dB maximum and labelled Output scale.
+This update addresses the report that selecting factory presets did not move the controls. It also makes Auto Gain default to Off for new instances and all seven factory presets, as requested.
 
-## Controls and repair
+## Preset loading
 
-- Drag LEVEL beside the OUT meters for -24 to +10 dB output trim, after Auto Gain and Mix. The default is 0 dB. Labels mark +10, +6, 0, -6, -12, -18 and -24 dB, with 0 highlighted. The fader is wider, and the current dB value appears below it.
-- A new empty background component in 0.2.3 omitted the required custom-component handle field. The MPC received that exact file and then displayed a blank editor. The malformed component is removed. A regular PNG covers the static oversampling background instead.
-- Output now uses the same film-strip Knob format as the working main knobs/Mix, with vertical dragging, replacing the newly introduced native TrackAndThumb entry.
-- Oversampling retains the directly bound, focusable 1x/2x/4x/8x buttons and editable/automatable metadata introduced in 0.2.3. Captions are baked into the buttons so there is no separate caption widget above a touch target.
+The shared SDK's program loader changes its internal parameter values without notifying a host that caches screen values. A new local dispatcher adapter delegates normal VST behavior to the unchanged SDK, then publishes all seven user controls and requests a display refresh after a valid program selection or successful saved-state load. Invalid selections/chunks produce no false refresh. Reselecting the current preset resets edited values too. The audio process() and frozen DSP core are unchanged.
 
-The approved artwork, frozen DSP core, UID CnFs, eleven parameter IDs/order, seven persistent controls, 32-sample latency and 30 Hz meter notifications are retained. The Output range is extended; saved 0.2.3 state chunks preserve their plain dB setting. Recorded host automation using normalized Output values follows the expanded range.
+Factory programs remain in their original order: Init, House Bass, Drum Bus, Supersaw, Festival Drop, Warm Vocals, Master Glue. Each non-Init program produces distinct audio in the test probe. Existing projects retain their saved Auto Gain setting; the new default applies to new instances and selecting factory presets.
+
+## Existing controls
+
+LEVEL beside OUT meters spans -24 to +10 dB after Auto Gain/Mix, default 0 dB, with seven labelled ticks and highlighted unity. Oversampling has direct 1x/2x/4x/8x buttons, default 4x. Mix defaults to 100% wet. Four meters notify the host at 30 Hz. All 22 skin files are byte-identical to the user-confirmed working 0.2.4 package. The preview now shows Auto Gain Off.
+
+The eleven parameter IDs/order, UID CnFs, preset order and 32-sample latency are retained. The skin variant remains on its frozen 0.2.0-derived core. Root DSP checkpoint f40021a/version 0.2.2 and its measured evidence are reconciled in c519968. The tuning conversation owns a separate follow-up core synchronization; it must not overwrite the tested device build without approval. See INTEGRATION.md.
 
 ## Validation
 
-- Native/ARM32/ARM64 builds; validator 0 errors, 0 warnings.
-- Meter-aware SDK simulator: 19 passed, 0 warnings, 0 failures. Only four volatile meter outputs are excluded from persistent-state equality.
-- ASan/UBSan: 72 stereo Output trim combinations across all modes and 0/50/100% Mix, with Auto Gain, from -24 through +10 dB; smooth live changes. The existing 36 rate/block/mode dry-path, aliasing, state, meter, channel-isolation and in-place regressions pass.
-- Actual compiled v0.2.3 chunks at -24/-12/0/+6 dB retain their dB setting when loaded in v0.2.4.
-- Nine built-plugin host cases: all seven user controls editable/automatable, all four oversampling choices map correctly, four meter notifications at 30 Hz, silence release; maximum measured notification gap 42.67 ms.
-- A new strict custom-component check catches missing Data handles, including a rejected fixture representing the 0.2.3 omission. Layout/image tests cover all 127 Mix frames, uncovered button hit targets, fader frame opacity/bounds/orientation, seven tick captions, and parameter-0 fader/readout binding.
-
-0.2.3 passed the previous local validator and still failed on the actual MPC. These checks therefore do not establish that 0.2.4 renders or responds correctly on hardware. Hardware confirmation is pending. The preview is generated from the assets/layout.
+- The cached-host test fails against the actual compiled 0.2.4 library: preset selection publishes no screen controls. It passes against 0.2.5 for all seven program states, distinct audio, same-program reset, saved-state refresh and invalid-load handling.
+- Both that host and the plugin are also built with ASan/UBSan; the complete program/state/lifecycle test passes under sanitizers.
+- Native/ARM32/ARM64 builds; SDK validator 0 errors, 0 warnings. Meter-aware SDK simulator: 19 passed, 0 warnings, 0 failures (only four volatile-meter state exclusions).
+- Existing sanitizer feature tests pass: 72 Output gain cases through +10 dB; smooth live output; 36 rate/block/mode dry cases; state, aliasing, meters, stereo isolation and in-place operation.
+- Actual previous-version state chunks preserve output dB and a saved Auto Gain On setting despite the new Off default. All seven factory presets start Off.
+- Nine built-plugin rate/block cases retain 30 Hz meter notifications, four oversampling choices and seven editable user controls.
+- Structural/layout checks pass, and skin-match-0.2.4.json records identical skin files. The user confirmed 0.2.4 renders and both LEVEL/Oversampling work. The 0.2.5 preset refresh still needs a hardware check.
 
 ## Build/install
 
-From this directory, using the MPC Plugin SDK Python environment:
+From this directory, use the MPC Plugin SDK's Python environment:
 
     python -B build_skin.py --sdk /absolute/path/to/mpc-plugin-builder-sdk
     python -B /absolute/path/to/mpc-plugin-builder-sdk/tools/build.py plugins/Fatstack
     python -B /absolute/path/to/mpc-plugin-builder-sdk/tools/package.py plugins/Fatstack --out dist
 
-The package is dist/fatstack-0.2.4-mpc.zip. Install its complete folder in the chosen drive's VST2 Plugins directory. Requires MPC OS 3.10.1+ with Enable Enhancements and External Plugin Support enabled. Save the project and restart the MPC app to rescan; open External Plugins → FATSTACK. Device writes and restarts require the user's agreement.
+Package: dist/fatstack-0.2.5-mpc.zip. Requires MPC OS 3.10.1+, Enable Enhancements and External Plugin Support. Install the complete folder under VST2 Plugins on the chosen drive, save the project and restart the MPC app to rescan. FATSTACK appears under External Plugins. Device writes/restarts require agreement.
 
 MPC Sample: effect/Knob FX, firmware 1.4.0+ with Dev Enhancements (Beta) and Custom Plug-In Support, installed through microSD SD Card Access. Knobs: Fatness/Color/Gain; SHIFT: Output/AutoGain/Mix.
 
-## Reconciliation with the tuning conversation
-
-Both histories are merged in commit 52d67c9. The root project contains DSP checkpoint b33e6d4 (version 0.2.1). This skin variant preserves its frozen 0.2.0-derived core and adds oversampling/Auto Gain/Mix/meters; its version number describes a separate source line. No source from the newer root DSP was overwritten. See INTEGRATION.md and INTEGRATION.json.
-
-Previous Auto Gain test results in autogain-tests.log are retained for the unchanged compensation algorithm. See BUILD-REPORT.md, BUILD-SNAPSHOT.json, blank-screen-0.2.3-diagnostic.json and tests/ for provenance and validation.
+See BUILD-REPORT.md, BUILD-SNAPSHOT.json and tests/ for source/provenance/results. Native rendering probes do not establish hardware CPU or perceptual identity with another plugin.
