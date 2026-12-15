@@ -1,0 +1,66 @@
+{
+  "jobs": [
+    {
+      "suite": "silent",
+      "rate": 48000,
+      "block": 128,
+      "name": "silent-48000",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/high-color-silent-first/input-silent-48000",
+      "reference_plan": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/high-color-silent-first/plan-silent-reference.json",
+      "fatstack_plan": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/high-color-silent-first/plan-silent-fatstack.json",
+      "actual_roles": [
+        "fatstack",
+        "reference"
+      ],
+      "native": true
+    },
+    {
+      "suite": "cold",
+      "rate": 48000,
+      "block": 128,
+      "name": "cold-48000",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/high-color-silent-first/input-cold-48000",
+      "reference_plan": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/high-color-silent-first/plan-cold-reference.json",
+      "fatstack_plan": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/high-color-silent-first/plan-cold-fatstack.json",
+      "actual_roles": [
+        "reference"
+      ],
+      "native": true
+    },
+    {
+      "suite": "silent",
+      "rate": 96000,
+      "block": 128,
+      "name": "silent-96000",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/high-color-silent-first/input-silent-96000",
+      "reference_plan": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/high-color-silent-first/plan-silent-reference.json",
+      "fatstack_plan": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/high-color-silent-first/plan-silent-fatstack.json",
+      "actual_roles": [
+        "fatstack",
+        "reference"
+      ],
+      "native": true
+    },
+    {
+      "suite": "cold",
+      "rate": 96000,
+      "block": 128,
+      "name": "cold-96000",
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/high-color-silent-first/input-cold-96000",
+      "reference_plan": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/high-color-silent-first/plan-cold-reference.json",
+      "fatstack_plan": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/high-color-silent-first/plan-cold-fatstack.json",
+      "actual_roles": [
+        "reference"
+      ],
+      "native": true
+    }
+  ],
+  "expected_actual": {
+    "fatstack": 16,
+    "reference": 28
+  },
+  "expected_native": 28,
+  "actual_total": 44,
+  "reused_reference_C0cold": 4,
+  "cold_native_scope": "12positiveColor native-only predictions. No new actualbaselinecold or nativecoldC0; no nativecoldtransferfit."
+}

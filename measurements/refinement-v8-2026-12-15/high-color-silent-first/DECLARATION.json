@@ -1,0 +1,49 @@
+{
+  "scope": "Bounded high-Color identification:32silent-firstactual+12referenceimmediatepositiveColor,4frozenreferenceC0cold reused. No source candidate, LUT, target lookup or promotion.",
+  "rates": [
+    48000,
+    96000
+  ],
+  "block": 128,
+  "warmup_cycles": 0,
+  "colors": [
+    0.0,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "levels": [
+    "full",
+    "half"
+  ],
+  "parameters": "F0/Gainnorm.5 frombeforeprepare; baselineOutput.8 exact0dB anchor; noevents/resets atonset.",
+  "inputs": "Exact8s literalstereopositivezero thenexisting22s dense bytes; coldreference usesexactunprefixed22s bytes. No earlier rightguard or audio; full/half exactinputpower2. Prefix has even3000/6000calls andsame32/128phase.",
+  "actual_outputs": 44,
+  "actual_silent_outputs": 32,
+  "actual_reference_cold_positive_outputs": 12,
+  "reused_reference_cold_C0_outputs": 4,
+  "native_outputs": 28,
+  "native_silent": 16,
+  "native_cold_positive": 12,
+  "phase_order": [
+    "Freeze allsources/inputs/plans/fitter/bindings. Stop forrootreview beforeallaudio.",
+    "Publish/hash all28native predictions beforeanyactual.",
+    "Render16actualraw208silentfirst and requirebitwise nativeagreement before reference.",
+    "Render28referenceactual (16silent+12cold); reuse4pinnedC0cold; analyzecomplete raw."
+  ],
+  "primary": "16complete30s actualraw208versusreference comparisons.12complete22s nativecoldpositiveversusreference scores separatelylabellednative-only. No alignment/scaling/gainfit/latencyshift/warmup/startupdeletion.",
+  "history": "Reference silent live suffix versusmatchedcold atdeclaredinput-onsetcorrespondence; historyintervention, notalignedaccuracy. Retainallfullrawprefix/startup/tails separately.",
+  "guards": [
+    "Exactinputmetadata/prefix/suffix/full-half bytes andpinnedreference/hostequivalence forreusedC0.",
+    "Alloutputs finitefloat32stereo/exactframes/rate, requestedpublicnormalizedfloatwords, exacteventkeysets/warmup0/uncompensatedlatency0; exactsavedpeakfloatword metadata.",
+    "All16actualbaseline outputs bitwise matchfrozennative; preserveeverynativeoractualfailure.",
+    "Reportcomplete/live/first128/4096/held2-4,10-12,14-22 full-versus2half rawbits/max/RMS. Knownreferenceprefixfloor canfailcompletepower2; retainfailurewithoutdeletingprefix.",
+    "Broadlivefull-halfnonlinearityguard ismaximumresidual<=1e-6FS; exactbitwisepower2 flagsarestricterdiagnostics. NeitherpassingguardprovesLTIoruniquefloatwords.",
+    "Fixedcompletepeakheadroom<.5FS and64frameperchannel/stereoactivity>0x1.4f8bp-17 afterlive.25s; reporteveryfailedchunk. Theseareinterpretationguards,notpermissiontoomitrawscores.",
+    "ComparefreshreferenceC0silentlivewithreusedC0cold and priorreferenceC0silent forrepeatability/timingcontext; noforcedequality.",
+    "Heldnonlinearity/bounds/stability/rank failures preventliteralcoefficientidentification; retainconditionaltonewisetransfersandrawscores. No probe/boundsretuning orautometrixexpansion."
+  ],
+  "fit": "Genericfree5parameters logfp/logzeta/n0/n1/n2; no b1=a1 constraint. Fixedfp5..min18000,.45Fs,zeta.05..5,n0[-2,4],n1[-20,20],n2[.5,1.5]. Originalnominalinitialization/maxnfev2000/ftolxtolgtol1e-13. Primaryleft/full/live14-22; otherchannel/time/half diagnostics; sixcorrelatedfullfits. NoC0fit. DC extrapolated; sparsehighbandtoneslimitconditioning.",
+  "interpretation": "Cold/silent endpoints conditional, notintendedproprietarytargets. Waiting8s canallowasleepupdates orfirstwakesnapping. Fitcovariance/correlatedspread do notproveoriginalwords/LTI. Anyfuturegenerator mustjointlyexplainsharedmath+runtimehistory,notper-settingoffsets. Noreserved.067 orimpulsecomplementunderthislock.",
+  "no_output_audio_or_candidate_yet": true
+}

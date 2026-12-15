@@ -1,0 +1,41 @@
+{
+  "status": "FIXED_HIGH_COLOR_FITTER_BEFORE_ANY_EXPERIMENT_AUDIO_OR_SAVED_AUDIO_FIT",
+  "source": "fit_high_color.py",
+  "source_sha256": "cccf529388ec778454df2333d759c97d33610abd194d1f7d24b0168f8d429849",
+  "owned_math_source": "../dense-lf/analysis.py",
+  "owned_math_source_sha256": "d8b272c1541897ef66371f1e57d9c33ac9020b70041d37f36133fc04fe549337",
+  "owned_frequency_source": "../dense-lf/run.py",
+  "owned_frequency_source_sha256": "2f1fa8188ff7fa66906af8522694440ee85289b2fc710654bac42a069aa606d6",
+  "function_lineage": "tones and complex_rows are exact source copies. coefficients and response are the unchanged unrestricted five-parameter equations with the restricted alternative removed. fit retains the one nominal RBJ initialization, residual, optimizer, diagnostics and covariance arithmetic; only the approved pole-frequency bound expands. Source-function hashes are retained in fit_high_color.LINEAGE.",
+  "api": ["FREQ", "tones(data,rate,start,end)", "complex_rows(value)", "coefficients(theta,rate)", "response(theta,rate,frequencies=FREQ)", "fit(color,target,rate) -> theta,row"],
+  "rates": [48000, 96000],
+  "frequencies_hz": [6, 9, 13, 17, 21, 25, 29, 33, 37, 41, 45, 49, 55, 63, 75, 91, 115, 149, 199, 271, 383, 607, 997, 1999, 4093, 8191, 12289, 17519],
+  "parameters": ["log(pole_natural_frequency_hz)", "log(zeta)", "n0", "n1", "n2"],
+  "physical_bounds": {
+    "pole_natural_frequency_hz": "5 through min(18000,.45*rate)",
+    "zeta": [0.05, 5.0],
+    "n0": [-2.0, 4.0],
+    "n1": [-20.0, 20.0],
+    "n2": [0.5, 1.5]
+  },
+  "initialization": "One nominal RBJ initialization: frequency=40+6680*Color^3.219, gain=10^(8*Color/40), w=2*pi*frequency/rate, zeta=sinh(log(2)/2*1.893*w/sin(w))/gain, theta=[log(frequency),log(zeta),1,2*zeta*gain^2,1]. No restart or initialization search.",
+  "optimizer": {
+    "implementation": "scipy.optimize.least_squares",
+    "residual": "Unweighted concatenated real then imaginary differences at the 28 fixed tones.",
+    "x_scale": "jac",
+    "max_nfev": 2000,
+    "ftol": 1e-13,
+    "xtol": 1e-13,
+    "gtol": 1e-13
+  },
+  "constraints": "Five free coefficients only. No b1=a1 constrained fit, C0 fit, fitted output gain, added tones, changed amplitude, adaptive bounds or per-setting coefficient targets. C0 is the separately paired measured transfer control. The caller freezes histories, windows and operand paths.",
+  "diagnostics": "Retain success, evaluations, every active bound, complex/amplitude/phase residuals, pole radius, all five coefficients, cancellation sums, local covariance/correlation, float ULP sigma/offsets and nearest words. Add Jacobian singular values, numerical rank with max(shape)*eps*smax threshold and 2-norm condition. No unique-word claim; rank/conditioning failures remain failures rather than selecting another instrument.",
+  "uncertainty_limits": "The covariance remains the original residual-scaled pseudoinverse of J^T J propagated by a 1e-20 complex-step coefficient derivative. Local covariance and correlated time/channel/level spread are descriptive conditional diagnostics, not independent-trial confidence bounds. A fitted effective transfer is not an intended proprietary coefficient target or a unique internal kernel.",
+  "coefficient_only_preflight": {
+    "saved_audio_read_or_fit": false,
+    "cases": "Positive Colors .5/.75/1 at 48/96k, six synthetic five-parameter coefficient responses with independently perturbed n0/n1/n2 and pole parameters.",
+    "checks": "Direct digital polynomial response agrees with the physical parameterization within 1e-10; fitter outputs and all inherited row fields exactly match the prior owned unrestricted fitter with only the approved frequency bound expanded; six fits have rank5, no active bounds and complex RMS below 1.5e-16. C0 fitting is refused. No audio waveform was generated."
+  },
+  "no_DSP_plugin_native_renderer_or_audio_execution": true,
+  "scope": "Conditional high-Color/history identification only. No target-generation law, runtime state mechanism, output correction or production candidate is selected. Prior failed-word knowledge and reused inputs must remain disclosed by the experiment declaration."
+}
