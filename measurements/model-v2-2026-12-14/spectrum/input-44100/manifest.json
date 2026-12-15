@@ -1,0 +1,31 @@
+{
+  "generator": "tools/spectrum_validation.py",
+  "sample_rate": 44100,
+  "duration_seconds": 4.0,
+  "tail_samples": 17,
+  "channels": 2,
+  "chirp_start_hz": 20,
+  "chirp_end_hz": 21609.0,
+  "noise_spectrum": "Independent stereo white noise up to Nyquist",
+  "seed": 2026121407,
+  "files": [
+    {
+      "file": "quiet_fullband_noise.wav",
+      "frames": 176417,
+      "peak": 0.0010000000474974513,
+      "sha256": "981e8e1896d69bac78733bf619fdba32d4519ef535203d6308523f3f704118c5"
+    },
+    {
+      "file": "quiet_logchirp.wav",
+      "frames": 176417,
+      "peak": 0.0010000000474974513,
+      "sha256": "127706a5e6a2f7b62b8413cb8cbee9652a4a3d8e6bb452f0c4d917ca9123c546"
+    },
+    {
+      "file": "moderate_logchirp.wav",
+      "frames": 176417,
+      "peak": 0.20000000298023224,
+      "sha256": "04f30ef78683e9ac6e13a6ceebce68914937e0c8bec34f9cbb21e7fc9c18c351"
+    }
+  ]
+}

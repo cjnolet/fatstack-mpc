@@ -1,10 +1,20 @@
 # FATSTACK
 
-Experimental original stereo saturation effect for MPC XL and Live III, targeting MPC OS 3.10.1. Not affiliated with Dada Life. No claim of sonic equivalence. Manufacturer: Corey Nolet (provisional).
+Stereo saturation, compression, and tone shaping for MPC hardware and macOS VST3. Manufacturer: Corey Nolet. FATSTACK is independently written and is not affiliated with Dada Life.
 
-Clone the [Akai SDK](https://github.com/inmusic-software/mpc-plugin-builder-sdk), copy `plugins/Fatstack` into its `plugins/` directory, then run `python tools/build.py plugins/Fatstack` from the SDK root. Run the SDK host simulator before installing. Copy the resulting plugin folder into `VST2 Plugins` on your drive and enable External Plugin Support in Preferences > Enhancements (Beta). Initial source is not compiled or hardware tested. Custom art and reference matching remain pending.
+Version 0.2.0 replaces the initial approximation with a response model identified from locally rendered reference audio. It includes measured high-pass and Color EQ responses, drive, linked peak compression, makeup gain, soft limiting, and control/startup behavior. **It is not an exact or certified perceptual match to Sausage Fattener.** See the [latest measurements](measurements/model-v2-2026-12-14/README.md), including remaining waveform and startup differences.
 
-## Developer documentation
-- [Build, installation and on-device limitations](docs/BUILD.md)
-- [Sausage Fattener reference comparison](docs/COMPARISON.md)
-- [Premium skin integration](plugins/Fatstack/SKIN.md)
+The four parameter IDs, order, ranges, plugin UID, and seven preset names remain compatible. Color 0 is now the neutral EQ setting; the Init preset and default Color have changed from 50 to 0. Saved projects retain their explicit parameter values and will use the revised DSP.
+
+## Build and use
+
+- [MPC build and installation](docs/BUILD.md)
+- [macOS VST3 build and offline host](desktop/README.md)
+- [Measured DSP architecture and validation limits](docs/MODEL-V2.md)
+- [Reference measurement workflow](docs/COMPARISON.md)
+
+Local versioned builds are saved under `dist/0.2.0/`. Generated audio and binaries remain local; source, probe definitions, metrics, and reports can be versioned.
+
+MPC hardware requires MPC OS **3.10.1 or later**, with **Enable Enhancements** and **External Plugin Support** enabled under Preferences > Enhancements (Beta). Copy the complete `Corey Nolet - VST - FATSTACK` package folder into `VST2 Plugins` on the selected drive, save your project, and restart the MPC app to rescan. Effects also support MPC Sample Knob FX on firmware **1.4.0+**, installed through its microSD card in SD Card Access mode with MIDI Config > Dev Enhancements (Beta) > Custom Plug-In Support enabled.
+
+No firmware modification is needed. The new version has been cross-compiled and tested in local hosts; installation and real-device audio checks are separate from those tests.

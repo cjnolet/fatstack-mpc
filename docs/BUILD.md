@@ -21,4 +21,4 @@ Copy the entire generated folder plugins/Fatstack/build/Corey Nolet - VST - FATS
 ## Compiling directly on the MPC
 The SDK does not document a supported on-device compilation workflow. The firmware is not a general-purpose development distribution; compiler, headers, Python and build dependencies cannot be assumed. Do not root, remount or modify firmware. Build on a computer (or ARM64 Linux development machine) and install the resulting binary on the MPC. The SDK's ARM64 target is aarch64-linux-gnu.2.31, cortex_a55. On-device native compilation is unverified and not supported by this project.
 ## Premium skin
-See plugins/Fatstack/SKIN.md. The background PNG must be supplied before activating the premium layout. No build or hardware test has yet been confirmed.
+See plugins/Fatstack/SKIN.md. The project includes the background PNG used by its active layout. Version 0.2.0 has been cross-compiled on macOS and passed local package, simulator, VST3, and sanitizer checks. Real-device audio testing remains separate.

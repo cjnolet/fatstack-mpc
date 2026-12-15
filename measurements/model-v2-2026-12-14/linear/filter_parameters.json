@@ -1,0 +1,70 @@
+{
+  "method": "Independently fitted linear filters from black-box warmed reference input/output impulses; no implementation inspection",
+  "reference_gain_normalized": 0.5,
+  "fatness_gain_db": "39*fatness_normalized, separate from +~1dB baseline",
+  "recommended_color": {
+    "frequency_hz": "40.0781314+6679.16488*pow(color_normalized,3.21940381)",
+    "bandwidth_octaves": 1.893,
+    "gain_db": "8*color_normalized",
+    "frequency_law_max_error_hz_for_color_25_to_100": 0.901,
+    "low_color_note": "Frequency fit extrapolated monotonically below25%; direct lowfrequency fits were poorly conditioned/amplitude sensitive."
+  },
+  "recommended_nominal_highpass": {
+    "sample_rate_fit": 44100,
+    "sections": [
+      {
+        "frequency_hz": 19.52900643,
+        "q": 0.64804732
+      },
+      {
+        "frequency_hz": 29.15547897,
+        "q": 0.65506374
+      }
+    ],
+    "gain_db": 0.99971431,
+    "weighted_complex_rmse": 0.00012847458503414816
+  },
+  "measured_highpass_by_rate": [
+    {
+      "sample_rate": 44100,
+      "parameters": [
+        19.52900643,
+        0.64804732,
+        29.15547897,
+        0.65506374,
+        0.99971431
+      ],
+      "weighted_complex_rmse": 0.00012847458503414816,
+      "impulse_amplitude": 0.001
+    },
+    {
+      "sample_rate": 48000,
+      "parameters": [
+        20.30013566,
+        0.66095368,
+        29.54860867,
+        0.67167765,
+        0.99936164
+      ],
+      "weighted_complex_rmse": 0.0004262153036259418,
+      "impulse_amplitude": 0.1
+    },
+    {
+      "sample_rate": 96000,
+      "parameters": [
+        17.7753621,
+        0.50593149,
+        29.25008099,
+        0.76024463,
+        1.02735395
+      ],
+      "weighted_complex_rmse": 0.009542296574910692,
+      "impulse_amplitude": 0.1
+    }
+  ],
+  "limits": [
+    "An isolated ultraquiet impulse/noise before sufficient excitation is passed through unchanged; warm activation is required.",
+    "Normalized impulse responses vary with amplitude by up to5.5e-6/1.24e-5/5.28e-5 at44.1/48/96kHz, consistent with numerical sensitivity in near-unit poles; exact arithmetic topology is not identified.",
+    "These are compact approximation filters, not a claim of exact sample equivalence."
+  ]
+}

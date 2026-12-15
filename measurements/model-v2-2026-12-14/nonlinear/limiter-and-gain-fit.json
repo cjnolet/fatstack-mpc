@@ -1,0 +1,50 @@
+{
+  "independent_black_box_fit": true,
+  "limiter": {
+    "threshold": 0.8896968635191511,
+    "knee_span": 0.09885522713284023,
+    "ceiling": 0.9885520906519913,
+    "equation": "sign(z) * (abs(z) if abs(z)<=threshold else threshold+knee_span*tanh((abs(z)-threshold)/knee_span))",
+    "fit_rms_error": 4.5449192953964465e-08,
+    "fit_samples": 14081,
+    "recommended_ceiling": 0.9885520935058594,
+    "recommended_threshold_fraction": 0.9,
+    "recommended_knee_fraction": 0.1
+  },
+  "fatness_gain": [
+    {
+      "fatness": 0.0,
+      "measured_linear_gain": 1.0,
+      "gain_db": 0.0,
+      "residual_rms": 0.0
+    },
+    {
+      "fatness": 0.25,
+      "measured_linear_gain": 3.0726108099929945,
+      "gain_db": 9.75015108292389,
+      "residual_rms": 1.5731072604469662e-10
+    },
+    {
+      "fatness": 0.5,
+      "measured_linear_gain": 9.441064023293107,
+      "gain_db": 19.500418855037978,
+      "residual_rms": 4.210433391516978e-10
+    },
+    {
+      "fatness": 0.75,
+      "measured_linear_gain": 29.007548077901223,
+      "gain_db": 29.25022041456355,
+      "residual_rms": 1.4646779475754626e-09
+    },
+    {
+      "fatness": 1.0,
+      "measured_linear_gain": 89.12858830086016,
+      "gain_db": 39.00034055658526,
+      "residual_rms": 4.580501886589518e-09
+    }
+  ],
+  "recommended_topology": "EQ -> predrive34dB*f -> RMS-like10:1compressor -> makeup5dB*f -> fixedsoftlimiter",
+  "release_gain_log_slope_per_second": 25.79,
+  "release_energy_time_constant_ms_if_ratio10": 17.45,
+  "compression_law_caveat": "apparentsteady997Hzpeakthreshold1.125; actualdetectorRMSthreshold mustbeidentified"
+}

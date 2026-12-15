@@ -140,6 +140,7 @@ int main(int argc, char** argv)
         juce::String pluginPath, inputPath, outputPath, parameterPath, planPath;
         double sampleRate = 44100.0;
         int blockSize = 128;
+        int warmupCycles = 0;
         bool list = false, overwrite = false;
         for (int index = 1; index < argc; ++index)
         {
@@ -157,6 +158,11 @@ int main(int argc, char** argv)
                 else if (argument == "--plan") planPath = value;
                 else if (argument == "--sample-rate") sampleRate = parseSampleRate(value);
                 else if (argument == "--block-size") blockSize = parseBlockSize(value);
+                else if (argument == "--warmup-cycles")
+                {
+                    warmupCycles = parseBlockSize(value);
+                    require(warmupCycles <= 16, "--warmup-cycles must be 1..16 when supplied");
+                }
                 else throw std::runtime_error("Unknown argument: " + argument.toStdString());
             }
         }
@@ -267,6 +273,19 @@ int main(int argc, char** argv)
                 require(writer != nullptr, "Cannot create float WAV writer");
                 juce::AudioBuffer<float> block(2, blockSize);
                 juce::MidiBuffer midi;
+                // Repeat the same probe before recording, without resetting the
+                // processor. Keep cold-start and settled measurements distinct.
+                for (int cycle = 0; cycle < warmupCycles; ++cycle)
+                    for (int offset = 0; offset < input.samples.getNumSamples(); offset += blockSize)
+                    {
+                        const int count = std::min(blockSize, input.samples.getNumSamples() - offset);
+                        block.setSize(2, count, false, false, true);
+                        for (int channel = 0; channel < 2; ++channel)
+                            block.copyFrom(channel, 0, input.samples, channel, offset, count);
+                        midi.clear();
+                        juce::ScopedNoDenormals noDenormals;
+                        plugin->processBlock(block, midi);
+                    }
                 double energy = 0.0, peak = 0.0;
                 for (int offset = 0; offset < input.samples.getNumSamples(); offset += blockSize)
                 {
@@ -308,6 +327,7 @@ int main(int argc, char** argv)
             set(manifest, "host", "JUCE " JUCE_STRINGIFY(JUCE_MAJOR_VERSION) "." JUCE_STRINGIFY(JUCE_MINOR_VERSION) "." JUCE_STRINGIFY(JUCE_BUILDNUMBER));
             set(manifest, "sample_rate", sampleRate);
             set(manifest, "buffer_size", blockSize);
+            set(manifest, "warmup_cycles", warmupCycles);
             set(manifest, "normalized_parameters", renderCase.parameters);
             set(manifest, "actual_parameters", actualParameters);
             set(manifest, "latency_compensation", false);

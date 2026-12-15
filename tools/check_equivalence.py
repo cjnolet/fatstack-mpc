@@ -163,7 +163,7 @@ def markdown(report):
     controls = report["controls"]
     lines = [
         "# Actual VST3 equivalence and consistency tests", "",
-        "These tests compare the actual built FATSTACK VST3 with the locally installed Sausage Fattener VST3. The fitted Python coefficients remain unapplied; this report does not describe a compiled tuned build.",
+        "These tests compare the actual built FATSTACK VST3 with the locally installed Sausage Fattener VST3. " + report["candidate_scope"],
         "",
         f"Across {comparison['cases']} cross-plugin cases, {comparison.get('numerical_agreement_cases', 0)} met the raw maximum absolute sample-error tolerance of {report['maximum_absolute_sample_tolerance']:g}; {comparison.get('exact_equal_cases', 0)} were exactly sample-equal.",
         "",
@@ -282,7 +282,7 @@ def main():
     controls = [row for row in rows if not row["cross_plugin"]]
     report = {
         "index": str(args.index.resolve()),
-        "candidate_scope": "Actual built FATSTACK VST3; fitted Python coefficients remain unapplied",
+        "candidate_scope": plan.get("candidate_identity", "Actual built FATSTACK VST3; fitted Python coefficients remain unapplied"),
         "maximum_absolute_sample_tolerance": args.tolerance,
         "diagnostic_max_lag_samples": args.max_lag,
         "acceptance_uses_raw_outputs": True,

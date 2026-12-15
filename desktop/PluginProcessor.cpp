@@ -24,12 +24,19 @@ public:
             addParameter(parameter);
             parameters[static_cast<size_t>(i)] = parameter;
         }
+        Fatstack factory;
+        for (size_t program = 0; program < factoryValues.size(); ++program)
+        {
+            factory.setProgram(static_cast<int>(program));
+            for (size_t parameter = 0; parameter < parameters.size(); ++parameter)
+                factoryValues[program][parameter] = factory.get(static_cast<int>(parameter));
+        }
     }
 
     const juce::String getName() const override { return "FATSTACK"; }
     bool acceptsMidi() const override { return false; }
     bool producesMidi() const override { return false; }
-    double getTailLengthSeconds() const override { return 0.01; }
+    double getTailLengthSeconds() const override { return 0.5; }
     void prepareToPlay(double sampleRate, int blockSize) override
     {
         syncParameters();
@@ -73,10 +80,8 @@ public:
     void setCurrentProgram(int index) override
     {
         if (index < 0 || index >= dsp.numPrograms()) return;
-        Fatstack preset;
-        preset.setProgram(index);
         for (size_t i = 0; i < parameters.size(); ++i)
-            parameters[i]->setValueNotifyingHost(parameters[i]->convertTo0to1(preset.get(static_cast<int>(i))));
+            parameters[i]->setValueNotifyingHost(parameters[i]->convertTo0to1(factoryValues[static_cast<size_t>(index)][i]));
         currentProgram.store(index);
         resetPending.store(true);
     }
@@ -110,6 +115,7 @@ private:
     }
     Fatstack dsp;
     std::array<juce::AudioParameterFloat*, 4> parameters{};
+    std::array<std::array<float, 4>, 7> factoryValues{};
     std::atomic<int> currentProgram{0};
     std::atomic<bool> resetPending{false};
 };

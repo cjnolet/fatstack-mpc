@@ -59,3 +59,11 @@ The December 14, 2026 run uses 19 three-second, 44.1 kHz stereo probes at nine f
 ## Additional actual-plugin checks
 
 `measurements/equivalence-2026-12-14/README.md` records a 25-setting actual-VST3 grid, sample-rate/block-size matrix, ten additional generated probe scenarios, and repeatability controls. All 441 non-silence comparisons failed numerical agreement; the mean absolute RMS level error was 8.66 dB. The 310 host/plugin repeat and block-consistency controls passed tolerance. The current plugins do not match exactly. The saved coefficients also improve, but do not eliminate, error on the additional probes; the fitted model is reported separately from the unchanged built/deployed plugin.
+
+## Version 0.2 model redesign
+
+The earlier reports above describe version 0.1. Version 0.2 replaces its topology with a measured filter/drive/compressor/limiter model and builds actual new MPC and VST3 binaries. Its results and remaining discrepancies are in `measurements/model-v2-2026-12-14/README.md`; do not confuse its compiled results with the earlier seven-coefficient Python prediction.
+
+`tools/spectrum_validation.py` generates quiet broadband noise and quiet/moderate logarithmic chirps up to 0.49 times the sample rate, renders fixed normalized knob positions, and compares 16 audible bands, ultrasonic bands, near-Nyquist bands, and 96 fine frequency cells. Boundary-padded spectral windows include the ends of the sweeps. Reference bands below -120 dBFS are flagged and excluded from level aggregates, while all raw values and spurious candidate energy flags remain available. Final coverage at 44.1/48/96 kHz reaches 21.609/23.520/47.040 kHz respectively.
+
+`tools/test_model_v2.py` compiles the actual DSP under address/undefined-behavior sanitizers and checks numerical lookup accuracy, parameter/audio extremes, resets, state recovery, sample rates, and identical-input in-place/out-of-place processing. The SDK simulator's separate level comparison uses persistent input phase/RNG across its two passes; the dedicated identical-input test resolves that diagnostic independently.
