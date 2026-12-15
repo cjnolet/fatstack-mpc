@@ -1,0 +1,13 @@
+# Shared calculation law: proposal-level constraints
+
+This study adds two useful canonical silent-first low-Color constraints while retaining the earlier immediate-audio observations as distinct activation histories. No new law or candidate is selected, and no bandwidth/normalization grid is proposed or executed.
+
+For one declared calculation graph, the .11 silent-first cancellation sums must be evaluated jointly near592/593 at 48 kHz and149/149 at 96 kHz, with the full covariance, observed time/channel spread and LTI/state limitations in `RESULTS.json`. The corresponding immediate-audio pairs586/618 and114/84 must not silently be treated as the same intended static targets. The byte-identical C0 live controls and persistent held Color contrast make that distinction experimentally material.
+
+The existing independent high-Color constraint remains the conditional C1/96 kHz vector in `../../refinement-v6-2026-12-15/color-isolation/float-kernel/SUPPORTED-C1.json`, supported on98,304 fresh excited samples under its declared chained float-FMA kernel. Its tiny zero-history mismatch and known first-wake/closed-loop endpoint variation remain limitations; its canonical endpoint is not automatically an intended target either.
+
+A useful feasibility test would freeze exactly one complete public calculation graph, including current-setting frequency/gain maps, scalar precision, operation order, transcendental approximations and normalization. If a shared bandwidth is the only remaining unknown, use a single analytic/interval equation constraint rather than adjacent audio retunes. Test whether its jointly predicted numerator, denominator and high-Color constraints have any common feasible region. Empty intersection rejects that graph. A nonempty intersection establishes feasibility, not exact original words or production readiness.
+
+The existing rejected float-target model is informative: its silent-first sums592/594 and148/147 differ from the measured nearby lattice pairs by only a few units, while its broad audio and static-contract failures remain. This motivates an equation-level feasibility question, not another normalization/BW grid or per-setting offset. A proposed graph may not assign arbitrary Color/rate corrections or round empirical fits into targets.
+
+The desired history contract remains a separate decision. Reproducing every measured startup-conditioned reference response conflicts with enforcing one universal settled response at the same current settings. Until that contract is resolved, no startup/history-bias implementation, accumulated endpoint policy, previous-knob modifier, or LUT follows from this evidence. All known raw histories and controls remain available for a future explicitly frozen general source.

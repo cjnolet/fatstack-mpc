@@ -1,0 +1,51 @@
+{
+  "before_any_native_audio": true,
+  "builds": {
+    "H0": {
+      "command": [
+        "clang++",
+        "-std=c++17",
+        "-O3",
+        "-shared",
+        "-dynamiclib",
+        "-fvisibility=hidden",
+        "-isystem",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+        "-I/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/scalar-audio-graph/sdk",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/scalar-audio-graph/native-build/H0/bridge.cpp",
+        "-o",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/scalar-audio-graph/native-build/H0/render.dylib"
+      ],
+      "files": {
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/scalar-audio-graph/native-build/H0/FastApproxMath.h": "045045860b5fbb610c57577b8781e4450ddf5c80eace18657dce2f45b2df6ed4",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/scalar-audio-graph/native-build/H0/render.dylib": "d93ac2c35ff2db0f3ac55c9447bb191b8585e043fbe22eec44f99109d8aa51b5",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/scalar-audio-graph/native-build/H0/compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/scalar-audio-graph/native-build/H0/bridge.cpp": "86214018523e9ad651fe5c338f4869562f7fc71e1da0f76af1361775288f79f0",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/scalar-audio-graph/native-build/H0/model.cpp": "ced2fbc53d2e99fdeddacf2992fad0de21e7e36ca637c7840bc34cf210213857"
+      }
+    },
+    "H1": {
+      "command": [
+        "clang++",
+        "-std=c++17",
+        "-O3",
+        "-shared",
+        "-dynamiclib",
+        "-fvisibility=hidden",
+        "-isystem",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+        "-I/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/scalar-audio-graph/sdk",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/scalar-audio-graph/native-build/H1/bridge.cpp",
+        "-o",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/scalar-audio-graph/native-build/H1/render.dylib"
+      ],
+      "files": {
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/scalar-audio-graph/native-build/H1/FastApproxMath.h": "045045860b5fbb610c57577b8781e4450ddf5c80eace18657dce2f45b2df6ed4",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/scalar-audio-graph/native-build/H1/render.dylib": "694dc742faf905a341802e1dd7b91ad6cedbd65c3d25ffe41ae7ea90becaf9d3",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/scalar-audio-graph/native-build/H1/compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/scalar-audio-graph/native-build/H1/bridge.cpp": "86214018523e9ad651fe5c338f4869562f7fc71e1da0f76af1361775288f79f0",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/scalar-audio-graph/native-build/H1/model.cpp": "85e1f00f6324dedfb102a526fba66e20ba0af4d209dd8bc8e95a0043002b3408"
+      }
+    }
+  }
+}

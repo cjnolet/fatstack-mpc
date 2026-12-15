@@ -1,0 +1,11 @@
+--- frozen-driver.py
++++ metadata-only-in-memory-driver.py
+@@ -193,7 +193,7 @@
+         audio = load_audio(folder / row['file'], job['rate'])
+         peak = float(np.max(np.abs(audio)))
+         rms = float(np.sqrt(np.mean(audio.astype(np.float64) ** 2)))
+-        assert np.isclose(row['peak'], peak, rtol=1e-12, atol=1e-18)
++        assert bits(row['peak']) == bits(peak), (row['peak'], peak)
+         # Host accumulates serially; numpy may reduce in a different order.
+         assert np.isclose(row['rms'], rms, rtol=1e-10, atol=1e-18), (row['rms'], rms)
+     return {'manifest': str(path.relative_to(OUT)), 'manifest_sha256': sha(path),

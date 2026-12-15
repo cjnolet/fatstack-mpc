@@ -1,0 +1,203 @@
+{
+  "status": "PREPARATION_ONLY_STOP_BEFORE_ANY_NATIVE_OR_ACTUAL_AUDIO",
+  "seed": 2026121589,
+  "rates": [
+    44100,
+    48000,
+    96000
+  ],
+  "frames": "round(2.65*rate)+29",
+  "roles": [
+    "reference",
+    "old-arm64",
+    "new-arm64",
+    "new-x86_64"
+  ],
+  "cases": [
+    [
+      "F0_C0_G0",
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      "F0_C0_Gn1137",
+      0.0,
+      0.0,
+      -11.37
+    ],
+    [
+      "F0_C0_Gp583",
+      0.0,
+      0.0,
+      5.83
+    ],
+    [
+      "F317_C0_Gn279",
+      0.317,
+      0.0,
+      -2.79
+    ],
+    [
+      "F863_C0_Gp237",
+      0.863,
+      0.0,
+      2.37
+    ],
+    [
+      "F271_C083_Gn419",
+      0.271,
+      0.083,
+      -4.19
+    ],
+    [
+      "F613_C59_Gp171",
+      0.613,
+      0.59,
+      1.71
+    ],
+    [
+      "combined_events",
+      0.283,
+      0.43,
+      -1.91
+    ]
+  ],
+  "event_values": [
+    [
+      0.749,
+      0.023,
+      6.47
+    ],
+    [
+      0.107,
+      0.67,
+      -9.23
+    ],
+    [
+      0.919,
+      0.47,
+      3.41
+    ],
+    [
+      0.043,
+      0.097,
+      -12.61
+    ],
+    [
+      0.587,
+      0.31,
+      5.17
+    ],
+    [
+      0.359,
+      0.041,
+      -6.83
+    ],
+    [
+      0.827,
+      0.79,
+      8.53
+    ],
+    [
+      0.127,
+      0.21,
+      -4.73
+    ],
+    [
+      0.493,
+      0.113,
+      2.93
+    ]
+  ],
+  "event_frames": {
+    "44100": [
+      1,
+      31,
+      63,
+      64,
+      65,
+      21137,
+      74416,
+      76448,
+      99124
+    ],
+    "48000": [
+      1,
+      31,
+      63,
+      64,
+      65,
+      23005,
+      80995,
+      83207,
+      107887
+    ],
+    "96000": [
+      1,
+      31,
+      63,
+      64,
+      65,
+      45997,
+      161971,
+      166391,
+      215743
+    ]
+  },
+  "probes": [
+    "digital_silence",
+    "quiet_periodic_multitone",
+    "stepped_full_band_white",
+    "bus_chirp_impulses"
+  ],
+  "main": {
+    "cases": 8,
+    "probes": 4,
+    "rates": 3,
+    "block": 128,
+    "outputs_per_role": 96,
+    "audio_conditions": 72,
+    "silence_controls": 24
+  },
+  "odd": {
+    "case": "combined_events",
+    "probe": "bus_chirp_impulses",
+    "blocks": [
+      63,
+      65
+    ],
+    "outputs_per_role": 6,
+    "reuse": "Same input and combined plan as main; not six new independent waveforms."
+  },
+  "output_count_per_role": 102,
+  "render_order_after_review": [
+    "native208_predictions_then_freeze_all102",
+    "reference",
+    "old-arm64",
+    "new-arm64",
+    "new-x86_64"
+  ],
+  "comparison": "Complete raw unaligned/unscaled float32 stereo samples. No startup removal, warmup, latency shift, gain fitting or discarded regressions.",
+  "summary_cohorts": [
+    "main audio",
+    "main silence",
+    "reused odd audio",
+    "main+odd audio (clearly labelled reused)"
+  ],
+  "gates": [
+    "All outputs finite; exact declared frame count, sample rate, float32 stereo, event and normalized parameter metadata; warmup_cycles=0.",
+    "All own-product digital-silence controls are numerically exactly zero; report sign-bit equality separately.",
+    "Each of three main F0_C0_G0 quiet_periodic_multitone new-arm64 recordings is bitwise exact against reference.",
+    "All102 new-arm64 actual recordings bitwise equal the frozen native208 predictions.",
+    "All102 new-x86_64 actual recordings have maximum absolute difference <=1e-6 FS against new-arm64.",
+    "At each rate, main audio mean recording RMS error strictly decreases against reference versus old-arm64.",
+    "At each rate, main audio worst raw maximum error does not exceed old-arm64 by more than1e-6 FS.",
+    "At each rate, main C0 audio tolerance-pass count (max<=1e-6 FS) does not decrease versus old-arm64.",
+    "Report the same aggregates for reused odd and main+odd; retain every per-case regression, including worse RMS/max/equal-count."
+  ],
+  "reference_behavior_goal": "Reproduce all measured reference behavior, including measured persistent state; no history-independent self-equality acceptance gate.",
+  "constraints": "No LUT, per-setting correction, audio fitting or wholesale smoothing changes. This study changes no source, SDK, UI or installed/device artifact.",
+  "limitations": "Finite fresh signals, parameters and sample rates cannot establish whole-plugin sample identity. White is unfiltered full-sample-band noise; chirp reaches min(.475Fs,23kHz).",
+  "preparation_only": true
+}

@@ -1,0 +1,12 @@
+--- frozen-driver.py
++++ host-cache-metadata-only-in-memory-driver.py
+@@ -149,8 +149,7 @@
+         matches = [item for item in actual if item['id'] == name or item['name'] == name]
+         assert len(matches) == 1, (role, name, matches)
+         item = matches[0]
+-        expected = (np.float32(normalized) if role == 'reference' else
+-                    expected_public_normalized(normalized, NAMES.index(name)))
++        expected = np.float32(normalized)
+         assert bits(item['normalized']) == bits(expected), (role, name, item['normalized'], float(expected))
+         matched[name] = {'index': item['index'], 'id': item['id'], 'name': item['name'],
+                          'actual_normalized_bits': bits(item['normalized']),

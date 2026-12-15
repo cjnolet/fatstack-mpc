@@ -1,0 +1,19 @@
+{
+  "command": [
+    "clang++",
+    "-std=c++17",
+    "-O1",
+    "-g",
+    "-fno-omit-frame-pointer",
+    "-fsanitize=address,undefined,float-cast-overflow",
+    "-fno-sanitize-recover=all",
+    "-isystem",
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+    "-I/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/scalar-audio-graph/sdk",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/scalar-audio-graph/safety/sanitizer.cpp",
+    "-o",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/scalar-audio-graph/safety/sanitizer"
+  ],
+  "returncode": 0,
+  "binary_sha256": "3be15a5b45f5cbedda006db5c4588296bcda92f8d51e367f9109de632cc78be3"
+}

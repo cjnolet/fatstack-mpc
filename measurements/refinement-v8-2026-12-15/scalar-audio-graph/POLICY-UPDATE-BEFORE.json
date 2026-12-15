@@ -1,0 +1,13 @@
+{
+  "before_any_native_audio": true,
+  "original_frozen_before_sha256": "1b2756bb208d213381aadc159e5307630c3cef518760cf92482f218635789098",
+  "user_preference": "Reproduce all measured reference behavior.",
+  "effect": "This explicit preference supersedes the earlier requirement that settled controls be independent of prior control history. No existing frozen source, declaration, runner, result or report is rewritten.",
+  "self_static_windows": "The 234 already declared comparisons of H1 histories against H1 cold/static history remain useful continuity diagnostics. They do not independently establish or reject faithful reference history behavior. A self-static failure alone is no longer a product rejection criterion under the new preference.",
+  "reference_history_requirement": "Any subsequent history-dependent model must compare FATSTACK against the corresponding measured reference histories, preserving full raw timing and level. Natural measured coefficient state/ramp behavior is permitted; no endpoint patch, history lookup correction or parameter fit is introduced by this update.",
+  "unchanged_gates": "All 1056 H0 ARM-golden checks, H1 finiteness checks, nine corpus/rate raw mean and worst-error gates, C0 raw pass counts and exact F0 witness criteria remain as frozen. A failure of any raw-error, witness or safety gate still rejects this scalar candidate.",
+  "runner_interpretation": "The frozen runner retains its old decision formula for reproducibility. REPORT.md must disclose this policy update and derive the applicable decision from separate raw/witness/safety results; the old self-static flag is reported as a diagnostic.",
+  "source_change": false,
+  "native_audio_produced": false,
+  "product_source_Git_device_changes": false
+}

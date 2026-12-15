@@ -1,0 +1,244 @@
+{
+  "scope": "Existing raw diagnostics; no new recording or coefficient-target claim. Failed generic impulse fits retained in RESULTS.",
+  "colored_raw_model_summary": [
+    {
+      "model": "H0",
+      "family": "never_active",
+      "colored_cases": 4,
+      "mean_full_raw_rms": 1.5377619432407575e-06,
+      "worst_full_raw_max": 1.25090591609478e-05
+    },
+    {
+      "model": "H0",
+      "family": "active_gap",
+      "colored_cases": 4,
+      "mean_full_raw_rms": 8.298539239028932e-06,
+      "worst_full_raw_max": 0.00010765343904495239
+    },
+    {
+      "model": "H0",
+      "family": "continuous",
+      "colored_cases": 4,
+      "mean_full_raw_rms": 9.643218756841301e-06,
+      "worst_full_raw_max": 0.00010765343904495239
+    },
+    {
+      "model": "H1",
+      "family": "never_active",
+      "colored_cases": 4,
+      "mean_full_raw_rms": 1.8682078811650383e-06,
+      "worst_full_raw_max": 1.6634119674563408e-05
+    },
+    {
+      "model": "H1",
+      "family": "active_gap",
+      "colored_cases": 4,
+      "mean_full_raw_rms": 7.943031109192786e-06,
+      "worst_full_raw_max": 0.00011023320257663727
+    },
+    {
+      "model": "H1",
+      "family": "continuous",
+      "colored_cases": 4,
+      "mean_full_raw_rms": 8.892827500613485e-06,
+      "worst_full_raw_max": 0.00011023320257663727
+    },
+    {
+      "model": "OLD-RAMP",
+      "family": "never_active",
+      "colored_cases": 4,
+      "mean_full_raw_rms": 2.052166062901815e-06,
+      "worst_full_raw_max": 1.8164515495300293e-05
+    },
+    {
+      "model": "OLD-RAMP",
+      "family": "active_gap",
+      "colored_cases": 4,
+      "mean_full_raw_rms": 7.010950950885783e-06,
+      "worst_full_raw_max": 9.101582691073418e-05
+    },
+    {
+      "model": "OLD-RAMP",
+      "family": "continuous",
+      "colored_cases": 4,
+      "mean_full_raw_rms": 9.31718219012178e-06,
+      "worst_full_raw_max": 9.101582691073418e-05
+    }
+  ],
+  "reference_family_contrasts": [
+    {
+      "timeline": "short",
+      "case": "C0_noop_p0",
+      "paired_diagnostic_never_active_vs_prior_active": {
+        "max_abs_error": 2.881003122557391e-16,
+        "rms": 1.9412523576450421e-16,
+        "first_sample_difference": [
+          5.551115123125783e-17,
+          6.938893903907228e-17
+        ],
+        "numeric_exact": false
+      }
+    },
+    {
+      "timeline": "short",
+      "case": "static_noop_p0",
+      "paired_diagnostic_never_active_vs_prior_active": {
+        "max_abs_error": 5.993962985964606e-06,
+        "rms": 5.572824200639565e-07,
+        "first_sample_difference": [
+          -1.7881393424290515e-07,
+          9.685754785715428e-08
+        ],
+        "numeric_exact": false
+      }
+    },
+    {
+      "timeline": "long",
+      "case": "C0_noop_p0",
+      "paired_diagnostic_never_active_vs_prior_active": {
+        "max_abs_error": 0.0,
+        "rms": 0.0,
+        "first_sample_difference": [
+          0.0,
+          0.0
+        ],
+        "numeric_exact": true
+      }
+    },
+    {
+      "timeline": "long",
+      "case": "static_noop_p0",
+      "paired_diagnostic_never_active_vs_prior_active": {
+        "max_abs_error": 5.993962986394763e-06,
+        "rms": 5.572824200639769e-07,
+        "first_sample_difference": [
+          -1.7881393432617188e-07,
+          9.685754776000977e-08
+        ],
+        "numeric_exact": false
+      }
+    }
+  ],
+  "previous_direct_feedthrough_rows": [
+    {
+      "timeline": "short",
+      "family": "never_active",
+      "phase": 0,
+      "history": "static",
+      "resend": "noop",
+      "pulse_increment": [
+        0.20986637473106384,
+        -0.12242206186056137
+      ],
+      "C0_increment": [
+        0.20985209941864014,
+        -0.12241372466087341
+      ],
+      "ratio_to_C0": [
+        1.0000680255878462,
+        1.0000681067397552
+      ],
+      "pre_pulse_output_peak": 1.000000045813705e-18
+    },
+    {
+      "timeline": "short",
+      "family": "active_gap",
+      "phase": 0,
+      "history": "static",
+      "resend": "noop",
+      "pulse_increment": [
+        0.20986655354499809,
+        -0.12242215871810923
+      ],
+      "C0_increment": [
+        0.20985209941864008,
+        -0.12241372466087348
+      ],
+      "ratio_to_C0": [
+        1.000068877682892,
+        1.0000688979708698
+      ],
+      "pre_pulse_output_peak": 4.3319697495330315e-16
+    },
+    {
+      "timeline": "short",
+      "family": "continuous",
+      "phase": 0,
+      "history": "static",
+      "resend": "noop",
+      "pulse_increment": [
+        0.2098665526136756,
+        -0.122422119602561
+      ],
+      "C0_increment": [
+        0.20985208731144667,
+        -0.12241370230913162
+      ],
+      "ratio_to_C0": [
+        1.0000689309428095,
+        1.000068761039578
+      ],
+      "pre_pulse_output_peak": 0.03457588329911232
+    },
+    {
+      "timeline": "long",
+      "family": "never_active",
+      "phase": 0,
+      "history": "static",
+      "resend": "noop",
+      "pulse_increment": [
+        0.20986637473106384,
+        -0.12242206186056137
+      ],
+      "C0_increment": [
+        0.20985209941864014,
+        -0.12241372466087341
+      ],
+      "ratio_to_C0": [
+        1.0000680255878462,
+        1.0000681067397552
+      ],
+      "pre_pulse_output_peak": 1.000000045813705e-18
+    },
+    {
+      "timeline": "long",
+      "family": "active_gap",
+      "phase": 0,
+      "history": "static",
+      "resend": "noop",
+      "pulse_increment": [
+        0.20986655354499817,
+        -0.12242215871810913
+      ],
+      "C0_increment": [
+        0.20985209941864014,
+        -0.12241372466087341
+      ],
+      "ratio_to_C0": [
+        1.0000688776828923,
+        1.0000688979708696
+      ],
+      "pre_pulse_output_peak": 1.000000045813705e-18
+    },
+    {
+      "timeline": "long",
+      "family": "continuous",
+      "phase": 0,
+      "history": "static",
+      "resend": "noop",
+      "pulse_increment": [
+        0.20986656285822392,
+        -0.12242214125581086
+      ],
+      "C0_increment": [
+        0.20985211990773678,
+        -0.12241370673291385
+      ],
+      "ratio_to_C0": [
+        1.000068824420232,
+        1.0000689017849562
+      ],
+      "pre_pulse_output_peak": 0.04002848267555237
+    }
+  ]
+}

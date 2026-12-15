@@ -1,0 +1,11 @@
+{
+  "scope": "One platform-only retry; original attempt aborts before checks because macOS ASan does not support leak detection.",
+  "only_change": "ASAN_OPTIONS detect_leaks=1 -> detect_leaks=0; address,undefined,float-cast-overflow instrumentation and every test/source/input recipe unchanged.",
+  "files": {
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/scalar-audio-graph/safety/FROZEN-BEFORE.json": "84bcdad6337e99eba8d7339251b38f2a4cbea04b3416fbd1bbdfbd87d151e372",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/scalar-audio-graph/safety/sanitizer.stderr.log": "972f771492365f42d01733de596b5f46623e34510d18026ae44796c97034c0d8",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/scalar-audio-graph/safety/SANITIZER-RUN.json": "b443f06d95f424d938fc9e80e776dab6854cf19e275d194a7b05a5314a37c0a9",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/scalar-audio-graph/safety/run.py": "9084dfb824e28071ac6008c60e2ad0d0c0c2922669ba7f8bf3b3c069292e93ae"
+  },
+  "before_retry_output": true
+}

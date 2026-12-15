@@ -1,0 +1,11 @@
+{
+  "command": [
+    "../mpc-plugin-builder-sdk/.sdk-tools/zigenv/bin/python",
+    "measurements/refinement-v8-2026-12-15/dense-lf/analysis.py",
+    "native"
+  ],
+  "returncode": 1,
+  "error": "ModuleNotFoundError: No module named render_candidate_matrix, while importing tools/validate_idle_gate_regression_v5.py",
+  "stage": "Before native-audio directory creation or any native output.",
+  "recovery": "Rerun exact frozen script with PYTHONPATH set to the repository tools directory. No source, plan, input, artifact or locked dependency change."
+}

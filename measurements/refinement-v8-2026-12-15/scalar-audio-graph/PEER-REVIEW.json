@@ -1,0 +1,13 @@
+{
+  "recorded_after_selection": true,
+  "source_review": {
+    "reviewers": ["/root", "/root/exact_linear"],
+    "timing": "Both source/plan reviews were delivered before the first witness or broad native output. This summary file is recorded afterward.",
+    "scope": "Minimal diff is helper plus measured-rate compressor/limiter audio branches. Color, controls, clocks, detector, Tables::limit and fallback expressions are unchanged. Double products of float operands preserve the declared normal single-multiply rounding. Safety saturation is limited to measured scalar boundaries. Nine gate formulas and 162+72 history-window counts match the declaration."
+  },
+  "independent_result_review": {
+    "reviewer": "/root/exact_linear",
+    "scope": "Read all 1056 retained H1 arrays and verified their hashes and finiteness. Independently read all 943 reference WAVs and recomputed every H1 per-case full raw maximum and RMS exactly. Recomputed all nine corpus/rate H1 mean, worst, pass-count and C0-pass-count summaries and matched RESULTS.json exactly.",
+    "limitations": "Did not independently rerender or recompute H0 ARM-golden parity. Did not independently rerender witness audio; its H1 output arrays were not retained. Did not independently run safety checks. No peer writes or renders were performed."
+  }
+}

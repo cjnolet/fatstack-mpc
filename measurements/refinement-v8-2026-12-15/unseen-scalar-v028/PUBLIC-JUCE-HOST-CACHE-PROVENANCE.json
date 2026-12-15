@@ -1,0 +1,19 @@
+{
+  "scope": "Public JUCE8.0.12 VST3 host source with copyright headers and original JUCE license retained.",
+  "source": "/Users/cnolet/Documents/New project 2/FATSTACK-build/JUCE/modules/juce_audio_processors_headless/format_types/juce_VST3PluginFormatImpl.h",
+  "source_sha256": "dc03c6bd92e1373c3ee0b183847b867fd1a5a131df6a7c46fcea0dfe2bfdad64",
+  "snapshot": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/public-juce-host-cache/juce_VST3PluginFormatImpl.h",
+  "semantics": {
+    "getValue": "return pluginInstance.cachedParamValues.get(vstParamIndex)",
+    "setValue": "cachedParamValues.set(vstParamIndex,newValue), then parameterDispatcher.push"
+  },
+  "coordinate": "Host/controller requested normalized float32 read-back, not core SDK parameter roundtrip.",
+  "validation": "Compare every public actual_parameters normalized word with requested float32 word for every role; actual ARM/native byte equality independently validates the DSP mapping.",
+  "unchanged": [
+    "native bridge JUCE FMA+SDK roundtrip",
+    "all audio",
+    "source/bundles/plans",
+    "raw metrics",
+    "acceptance gates"
+  ]
+}

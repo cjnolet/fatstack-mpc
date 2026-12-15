@@ -1,0 +1,71 @@
+{
+  "scope": "Functional safety only after scalar known-data selection; no reference or fitting.",
+  "sanitizer": "Reuse entire established baseline table/stress/alias/nonfinite harness unchanged except source include; add exact float multiply/saturation and 0/63/64/65/127/128/129/1024-frame buffer-edge checks.",
+  "scalar_multiply": "Finite float corner-word Cartesian product plus deterministic random float words, under default and ScopedDenormalsOff modes. Compare bitwise against volatile direct float multiply when finite; require signed float-max saturation on overflow.",
+  "fallback": {
+    "rates": [
+      8000.0,
+      16000.0,
+      32000.0,
+      44099.4,
+      44100.6,
+      47999.4,
+      48000.6,
+      88200.0,
+      95999.4,
+      96000.6,
+      192000.0,
+      384000.0
+    ],
+    "blocks": [
+      1,
+      63,
+      65,
+      157
+    ],
+    "cases": [
+      {
+        "Output": 0.8,
+        "Fatness": 0.0,
+        "Color": 0.0,
+        "Gain": 0.5
+      },
+      {
+        "Output": 1.0,
+        "Fatness": 1.0,
+        "Color": 1.0,
+        "Gain": 1.0
+      },
+      {
+        "Output": 0.0,
+        "Fatness": 0.173,
+        "Color": 0.117,
+        "Gain": 0.071
+      }
+    ],
+    "input": "32771 stereo frames from PCG64 seed 20261215 uniform(-2,2), then declared finite-extreme/nonfinite/subnormal prefix.",
+    "events": [
+      {
+        "frame": 8192,
+        "parameters": {
+          "Output": 0.317,
+          "Fatness": 0.791,
+          "Color": 0.111,
+          "Gain": 0.911
+        }
+      },
+      {
+        "frame": 16384,
+        "parameters": {
+          "Output": 0.8,
+          "Fatness": 0.0,
+          "Color": 0.0,
+          "Gain": 0.5
+        }
+      }
+    ],
+    "gate": "Every H1 output sample finite and every complete H1 output byte equal to H0; all these rates have identifiedHpPair=0."
+  },
+  "source_sha256": "85e1f00f6324dedfb102a526fba66e20ba0af4d209dd8bc8e95a0043002b3408",
+  "no_source_or_model_change": true
+}

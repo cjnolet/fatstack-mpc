@@ -1,0 +1,2225 @@
+{
+  "scope": "Post-measurement synthesis of existing frozen five-parameter fits. Reports cancellation-aware combinations in coefficient float-lattice units, not rounded target words. No new fitting, quantization, candidate, audio, or changed guard. Local residual covariance is conditional; correlated channel/time variability is not an independent-trial confidence interval. Fractional lattice offsets can reflect effective-LTI/model/state error and must not be forced onto float words.",
+  "script_sha256": "3896d1410d0db2da470db49587f31398ab0ef18afa90aa92bd73fbb60f11381a",
+  "transfer_id_sha256": "1fc584f74ca438a3a5be2787722eff3e6b5204bdd60cea339cb112317f44d27b",
+  "rows": [
+    {
+      "rate": 44100,
+      "color": 0.04,
+      "probe": "dense_left_full14_22",
+      "guard_status": "Held full/half windows exact; full-record44.1k startup clips. Effective transfer only; not coefficient-target recovery.",
+      "coefficient_order": [
+        "b0",
+        "b1",
+        "b2",
+        "a1",
+        "a2"
+      ],
+      "coefficients": [
+        1.0001456941520892,
+        -1.99208117474716,
+        0.9919698558053479,
+        -1.9920883506426925,
+        0.9921207049276582
+      ],
+      "nearest_float_words": [
+        1065354438,
+        3221159044,
+        1065218493,
+        3221159104,
+        1065221023
+      ],
+      "fit_minus_nearest_float_ULPs": [
+        0.17112976871430874,
+        -0.07913342490792274,
+        -0.4636648241430521,
+        -0.2749080955982208,
+        0.3646435867995024
+      ],
+      "local_linearized_sigma_float_ULPs": [
+        48.423538094234885,
+        99.32861288745201,
+        111.85422861335601,
+        33.52262536795586,
+        66.5626126754226
+      ],
+      "fit_active_bounds": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "training_complex_rms": 2.7633958367527696e-05,
+      "combinations": [
+        {
+          "name": "DC_denominator_1_plus_a1_plus_a2",
+          "value": 3.2354284965729896e-05,
+          "float_coefficient_lattice_unit": 5.960464477539063e-08,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": -0.18517260439693928,
+          "local_linearized_sigma_in_units": 0.5343585444257112,
+          "observed_correlated_six_fit_sigma_in_units": 1.1340700303587483
+        },
+        {
+          "name": "DC_numerator_b0_plus_b1_plus_b2",
+          "value": 3.4375210276937906e-05,
+          "float_coefficient_lattice_unit": 5.960464477539063e-08,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": -0.27967213839292526,
+          "local_linearized_sigma_in_units": 0.5703784642636729,
+          "observed_correlated_six_fit_sigma_in_units": 1.2192241645309152
+        },
+        {
+          "name": "Nyquist_denominator_1_minus_a1_plus_a2",
+          "value": 3.984209055570351,
+          "float_coefficient_lattice_unit": 5.960464477539063e-08,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": -0.08554022014141083,
+          "local_linearized_sigma_in_units": 133.6076665681472,
+          "observed_correlated_six_fit_sigma_in_units": 352.16032025708967
+        },
+        {
+          "name": "Nyquist_numerator_b0_minus_b1_plus_b2",
+          "value": 3.984196724704597,
+          "float_coefficient_lattice_unit": 5.960464477539063e-08,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": 0.03686156123876572,
+          "local_linearized_sigma_in_units": 397.30279010934345,
+          "observed_correlated_six_fit_sigma_in_units": 168.8784034794647
+        },
+        {
+          "name": "damping_1_minus_a2",
+          "value": 0.007879295072341752,
+          "float_coefficient_lattice_unit": 5.960464477539063e-08,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": -0.3646435867995024,
+          "local_linearized_sigma_in_units": 66.5626126754226,
+          "observed_correlated_six_fit_sigma_in_units": 175.5271472323766
+        },
+        {
+          "name": "middle_numerator_minus_denominator_b1_minus_a1",
+          "value": 7.175895532451904e-06,
+          "float_coefficient_lattice_unit": 1.1920928955078125e-07,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": 0.19577467069029808,
+          "local_linearized_sigma_in_units": 97.22278094031948,
+          "observed_correlated_six_fit_sigma_in_units": 75.26329297571219
+        }
+      ],
+      "unique_original_float_words_identified": false,
+      "observed_correlated_six_fit_sigma_float_ULPs": [
+        37.43271109503257,
+        42.335412290441184,
+        114.88340312062873,
+        88.31663097014693,
+        175.5271472323766
+      ]
+    },
+    {
+      "rate": 44100,
+      "color": 0.04,
+      "probe": "guarded_impulse_full",
+      "guard_status": "FAILED exact pre-impulse zero and strict right-stationarity guards;44.1k also clips startup. These formal fit combinations are descriptive and do not identify a literal zero-state reference filter.",
+      "coefficient_order": [
+        "b0",
+        "b1",
+        "b2",
+        "a1",
+        "a2"
+      ],
+      "coefficients": [
+        0.9984866067549008,
+        -1.9901296528490968,
+        0.9916730045201029,
+        -1.9934194010687467,
+        0.9934479339071949
+      ],
+      "nearest_float_words": [
+        1065327825,
+        3221142674,
+        1065213512,
+        3221170270,
+        1065243291
+      ],
+      "fit_minus_nearest_float_ULPs": [
+        0.4746340289711952,
+        0.47307284362614155,
+        0.19820274226367474,
+        0.06483950279653072,
+        -0.4280852675437927
+      ],
+      "local_linearized_sigma_float_ULPs": [
+        53071.36964957626,
+        55169.49985211305,
+        59103.90378545339,
+        10607.607312995422,
+        21077.742157271125
+      ],
+      "fit_active_bounds": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "training_complex_rms": 0.015594371436423124,
+      "combinations": [
+        {
+          "name": "DC_denominator_1_plus_a1_plus_a2",
+          "value": 2.8532838448169784e-05,
+          "float_coefficient_lattice_unit": 5.960464477539063e-08,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": -0.2984062619507313,
+          "local_linearized_sigma_in_units": 189.67720634160304
+        },
+        {
+          "name": "DC_numerator_b0_plus_b1_plus_b2",
+          "value": 2.995842590691744e-05,
+          "float_coefficient_lattice_unit": 5.960464477539063e-08,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": -0.3810175396502018,
+          "local_linearized_sigma_in_units": 200.55585744526275
+        },
+        {
+          "name": "Nyquist_denominator_1_minus_a1_plus_a2",
+          "value": 3.9868673349759414,
+          "float_coefficient_lattice_unit": 5.960464477539063e-08,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": 0.44223572313785553,
+          "local_linearized_sigma_in_units": 42292.75487253006
+        },
+        {
+          "name": "Nyquist_numerator_b0_minus_b1_plus_b2",
+          "value": 3.9802892641241003,
+          "float_coefficient_lattice_unit": 5.960464477539063e-08,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": -0.2733089178800583,
+          "local_linearized_sigma_in_units": 220698.63904249438
+        },
+        {
+          "name": "damping_1_minus_a2",
+          "value": 0.00655206609280512,
+          "float_coefficient_lattice_unit": 5.960464477539063e-08,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": 0.4280852675437927,
+          "local_linearized_sigma_in_units": 21077.742157271125
+        },
+        {
+          "name": "middle_numerator_minus_denominator_b1_minus_a1",
+          "value": 0.0032897482196498906,
+          "float_coefficient_lattice_unit": 1.1920928955078125e-07,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": 0.4082333408296108,
+          "local_linearized_sigma_in_units": 53241.65700669164
+        }
+      ],
+      "unique_original_float_words_identified": false
+    },
+    {
+      "rate": 44100,
+      "color": 0.04,
+      "probe": "guarded_impulse_half",
+      "guard_status": "FAILED exact pre-impulse zero and strict right-stationarity guards;44.1k also clips startup. These formal fit combinations are descriptive and do not identify a literal zero-state reference filter.",
+      "coefficient_order": [
+        "b0",
+        "b1",
+        "b2",
+        "a1",
+        "a2"
+      ],
+      "coefficients": [
+        0.9984866627116775,
+        -1.990129688380411,
+        0.99167298471937,
+        -1.9934193236901288,
+        0.9934478571118549
+      ],
+      "nearest_float_words": [
+        1065327826,
+        3221142674,
+        1065213512,
+        3221170269,
+        1065243289
+      ],
+      "fit_minus_nearest_float_ULPs": [
+        0.4134329594671726,
+        0.17501457780599594,
+        -0.133998429402709,
+        -0.2860616035759449,
+        0.28350272588431835
+      ],
+      "local_linearized_sigma_float_ULPs": [
+        53070.91360876969,
+        55168.976335296684,
+        59103.4139656691,
+        10607.843859662124,
+        21078.209470788915
+      ],
+      "fit_active_bounds": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "training_complex_rms": 0.015594209698263514,
+      "combinations": [
+        {
+          "name": "DC_denominator_1_plus_a1_plus_a2",
+          "value": 2.8533421726151253e-05,
+          "float_coefficient_lattice_unit": 5.960464477539063e-08,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": -0.28862048126757145,
+          "local_linearized_sigma_in_units": 189.6814059306107
+        },
+        {
+          "name": "DC_numerator_b0_plus_b1_plus_b2",
+          "value": 2.995905063674087e-05,
+          "float_coefficient_lattice_unit": 5.960464477539063e-08,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": -0.37053631246089935,
+          "local_linearized_sigma_in_units": 200.56034269090964
+        },
+        {
+          "name": "Nyquist_denominator_1_minus_a1_plus_a2",
+          "value": 3.9868671808019838,
+          "float_coefficient_lattice_unit": 5.960464477539063e-08,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": -0.1443740651011467,
+          "local_linearized_sigma_in_units": 42293.69528382365
+        },
+        {
+          "name": "Nyquist_numerator_b0_minus_b1_plus_b2",
+          "value": 3.9802893358114586,
+          "float_coefficient_lattice_unit": 5.960464477539063e-08,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": -0.07059462368488312,
+          "local_linearized_sigma_in_units": 220696.54468774266
+        },
+        {
+          "name": "damping_1_minus_a2",
+          "value": 0.006552142888145096,
+          "float_coefficient_lattice_unit": 5.960464477539063e-08,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": -0.28350272588431835,
+          "local_linearized_sigma_in_units": 21078.209470788915
+        },
+        {
+          "name": "middle_numerator_minus_denominator_b1_minus_a1",
+          "value": 0.00328963530971782,
+          "float_coefficient_lattice_unit": 1.1920928955078125e-07,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": 0.46107618138194084,
+          "local_linearized_sigma_in_units": 53241.201721155696
+        }
+      ],
+      "unique_original_float_words_identified": false
+    },
+    {
+      "rate": 44100,
+      "color": 0.11,
+      "probe": "dense_left_full14_22",
+      "guard_status": "Held full/half windows exact; full-record44.1k startup clips. Effective transfer only; not coefficient-target recovery.",
+      "coefficient_order": [
+        "b0",
+        "b1",
+        "b2",
+        "a1",
+        "a2"
+      ],
+      "coefficients": [
+        1.00045384891531,
+        -1.9913084593070975,
+        0.9908947694311676,
+        -1.9913181976441001,
+        0.991360265996925
+      ],
+      "nearest_float_words": [
+        1065357023,
+        3221152562,
+        1065200456,
+        3221152644,
+        1065208265
+      ],
+      "fit_minus_nearest_float_ULPs": [
+        0.1606417614966631,
+        -0.07221119292080402,
+        -0.4199831038713455,
+        0.2366971205919981,
+        0.3164478652179241
+      ],
+      "local_linearized_sigma_float_ULPs": [
+        59.92272224370733,
+        125.9652262349665,
+        133.28368344865947,
+        13.043270562323674,
+        26.038619160229448
+      ],
+      "fit_active_bounds": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "training_complex_rms": 3.374838102920428e-05,
+      "combinations": [
+        {
+          "name": "DC_denominator_1_plus_a1_plus_a2",
+          "value": 4.206835282483112e-05,
+          "float_coefficient_lattice_unit": 5.960464477539063e-08,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": -0.21015789359807968,
+          "local_linearized_sigma_in_units": 0.09008131530382094,
+          "observed_correlated_six_fit_sigma_in_units": 0.1680358176229586
+        },
+        {
+          "name": "DC_numerator_b0_plus_b1_plus_b2",
+          "value": 4.0159039380149864e-05,
+          "float_coefficient_lattice_unit": 5.960464477539063e-08,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": -0.24312196671962738,
+          "local_linearized_sigma_in_units": 0.08945069904179415,
+          "observed_correlated_six_fit_sigma_in_units": 0.18365870046023547
+        },
+        {
+          "name": "Nyquist_denominator_1_minus_a1_plus_a2",
+          "value": 3.982678463641025,
+          "float_coefficient_lattice_unit": 5.960464477539063e-08,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": -0.15694637596607208,
+          "local_linearized_sigma_in_units": 52.12510447563059,
+          "observed_correlated_six_fit_sigma_in_units": 35.203083733209205
+        },
+        {
+          "name": "Nyquist_numerator_b0_minus_b1_plus_b2",
+          "value": 3.9826570776535752,
+          "float_coefficient_lattice_unit": 5.960464477539063e-08,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": 0.045722804963588715,
+          "local_linearized_sigma_in_units": 503.8244325389701,
+          "observed_correlated_six_fit_sigma_in_units": 228.6302286205386
+        },
+        {
+          "name": "damping_1_minus_a2",
+          "value": 0.00863973400307505,
+          "float_coefficient_lattice_unit": 5.960464477539063e-08,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": -0.3164478652179241,
+          "local_linearized_sigma_in_units": 26.038619160229448,
+          "observed_correlated_six_fit_sigma_in_units": 17.580450329192228
+        },
+        {
+          "name": "middle_numerator_minus_denominator_b1_minus_a1",
+          "value": 9.738337002573871e-06,
+          "float_coefficient_lattice_unit": 1.1920928955078125e-07,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": -0.3089083135128021,
+          "local_linearized_sigma_in_units": 120.35747418939314,
+          "observed_correlated_six_fit_sigma_in_units": 59.27217849305573
+        }
+      ],
+      "unique_original_float_words_identified": false,
+      "observed_correlated_six_fit_sigma_float_ULPs": [
+        30.10645257833589,
+        57.120028489271625,
+        55.81532701207732,
+        8.81150436084095,
+        17.580450329192228
+      ]
+    },
+    {
+      "rate": 44100,
+      "color": 0.11,
+      "probe": "guarded_impulse_full",
+      "guard_status": "FAILED exact pre-impulse zero and strict right-stationarity guards;44.1k also clips startup. These formal fit combinations are descriptive and do not identify a literal zero-state reference filter.",
+      "coefficient_order": [
+        "b0",
+        "b1",
+        "b2",
+        "a1",
+        "a2"
+      ],
+      "coefficients": [
+        1.0008169471797197,
+        -1.9920165439982183,
+        0.991240433163124,
+        -1.991308779830086,
+        0.9913514362566408
+      ],
+      "nearest_float_words": [
+        1065360069,
+        3221158502,
+        1065206255,
+        3221152565,
+        1065208117
+      ],
+      "fit_minus_nearest_float_ULPs": [
+        0.0496473740786314,
+        0.08288419432938099,
+        -0.14488870464265347,
+        0.2390471026301384,
+        0.17798789404332638
+      ],
+      "local_linearized_sigma_float_ULPs": [
+        6762.713402424829,
+        14218.984247228565,
+        15048.758603916183,
+        1477.161190981509,
+        2948.934825404557
+      ],
+      "fit_active_bounds": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "training_complex_rms": 0.0038084799139924542,
+      "combinations": [
+        {
+          "name": "DC_denominator_1_plus_a1_plus_a2",
+          "value": 4.265642655487678e-05,
+          "float_coefficient_lattice_unit": 5.960464477539063e-08,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": -0.3439179006963968,
+          "local_linearized_sigma_in_units": 10.311154004692053
+        },
+        {
+          "name": "DC_numerator_b0_plus_b1_plus_b2",
+          "value": 4.083634462559438e-05,
+          "float_coefficient_lattice_unit": 5.960464477539063e-08,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": 0.12017443403601646,
+          "local_linearized_sigma_in_units": 10.27051729827701
+        },
+        {
+          "name": "Nyquist_denominator_1_minus_a1_plus_a2",
+          "value": 3.982660216086727,
+          "float_coefficient_lattice_unit": 5.960464477539063e-08,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": -0.30010630935430527,
+          "local_linearized_sigma_in_units": 5903.25066062809
+        },
+        {
+          "name": "Nyquist_numerator_b0_minus_b1_plus_b2",
+          "value": 3.984073924341062,
+          "float_coefficient_lattice_unit": 5.960464477539063e-08,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": -0.2113623470067978,
+          "local_linearized_sigma_in_units": 56871.78553766447
+        },
+        {
+          "name": "damping_1_minus_a2",
+          "value": 0.008648563743359206,
+          "float_coefficient_lattice_unit": 5.960464477539063e-08,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": -0.17798789404332638,
+          "local_linearized_sigma_in_units": 2948.934825404557
+        },
+        {
+          "name": "middle_numerator_minus_denominator_b1_minus_a1",
+          "value": -0.000707764168132341,
+          "float_coefficient_lattice_unit": 1.1920928955078125e-07,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": -0.1561629083007574,
+          "local_linearized_sigma_in_units": 13583.476248431618
+        }
+      ],
+      "unique_original_float_words_identified": false
+    },
+    {
+      "rate": 44100,
+      "color": 0.11,
+      "probe": "guarded_impulse_half",
+      "guard_status": "FAILED exact pre-impulse zero and strict right-stationarity guards;44.1k also clips startup. These formal fit combinations are descriptive and do not identify a literal zero-state reference filter.",
+      "coefficient_order": [
+        "b0",
+        "b1",
+        "b2",
+        "a1",
+        "a2"
+      ],
+      "coefficients": [
+        1.0008169383589391,
+        -1.9920165252012367,
+        0.9912404231700662,
+        -1.9913087786156305,
+        0.9913514350276936
+      ],
+      "nearest_float_words": [
+        1065360069,
+        3221158502,
+        1065206255,
+        3221152565,
+        1065208117
+      ],
+      "fit_minus_nearest_float_ULPs": [
+        -0.024346696212887764,
+        0.24056470394134521,
+        -0.31254439428448677,
+        0.24923469312489033,
+        0.1573695819824934
+      ],
+      "local_linearized_sigma_float_ULPs": [
+        6762.583385740453,
+        14218.71110796182,
+        15048.469730415447,
+        1477.1328692170073,
+        2948.878284344886
+      ],
+      "fit_active_bounds": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "training_complex_rms": 0.0038084064484594027,
+      "combinations": [
+        {
+          "name": "DC_denominator_1_plus_a1_plus_a2",
+          "value": 4.265641206313564e-05,
+          "float_coefficient_lattice_unit": 5.960464477539063e-08,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": -0.34416103176772594,
+          "local_linearized_sigma_in_units": 10.310952334245913
+        },
+        {
+          "name": "DC_numerator_b0_plus_b1_plus_b2",
+          "value": 4.0836327768634106e-05,
+          "float_coefficient_lattice_unit": 5.960464477539063e-08,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": 0.11989162117242813,
+          "local_linearized_sigma_in_units": 10.270315601029791
+        },
+        {
+          "name": "Nyquist_denominator_1_minus_a1_plus_a2",
+          "value": 3.982660213643324,
+          "float_coefficient_lattice_unit": 5.960464477539063e-08,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": -0.3410998061299324,
+          "local_linearized_sigma_in_units": 5903.137476172632
+        },
+        {
+          "name": "Nyquist_numerator_b0_minus_b1_plus_b2",
+          "value": 3.984073886730242,
+          "float_coefficient_lattice_unit": 5.960464477539063e-08,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": 0.15763280540704727,
+          "local_linearized_sigma_in_units": 56870.69306117873
+        },
+        {
+          "name": "damping_1_minus_a2",
+          "value": 0.008648564972306372,
+          "float_coefficient_lattice_unit": 5.960464477539063e-08,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": -0.1573695819824934,
+          "local_linearized_sigma_in_units": 2948.878284344886
+        },
+        {
+          "name": "middle_numerator_minus_denominator_b1_minus_a1",
+          "value": -0.0007077465856062393,
+          "float_coefficient_lattice_unit": 1.1920928955078125e-07,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": -0.008669989183545113,
+          "local_linearized_sigma_in_units": 13583.215112987855
+        }
+      ],
+      "unique_original_float_words_identified": false
+    },
+    {
+      "rate": 44100,
+      "color": 0.23,
+      "probe": "dense_left_full14_22",
+      "guard_status": "Held full/half windows exact; full-record44.1k startup clips. Effective transfer only; not coefficient-target recovery.",
+      "coefficient_order": [
+        "b0",
+        "b1",
+        "b2",
+        "a1",
+        "a2"
+      ],
+      "coefficients": [
+        1.0020843910624884,
+        -1.9821097428444512,
+        0.9802219257998646,
+        -1.982110431858227,
+        0.9823089138777206
+      ],
+      "nearest_float_words": [
+        1065370701,
+        3221075398,
+        1065021395,
+        3221075403,
+        1065056409
+      ],
+      "fit_minus_nearest_float_ULPs": [
+        0.13954191841185093,
+        0.35429709404706955,
+        -0.022919699549674988,
+        -0.4255693778395653,
+        -0.17314808443188667
+      ],
+      "local_linearized_sigma_float_ULPs": [
+        11.34390214700985,
+        24.033996823066214,
+        25.657112991307653,
+        2.604312818373637,
+        5.189055426475409
+      ],
+      "fit_active_bounds": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "training_complex_rms": 5.714173630995192e-06,
+      "combinations": [
+        {
+          "name": "DC_denominator_1_plus_a1_plus_a2",
+          "value": 0.00019848201949357325,
+          "float_coefficient_lattice_unit": 5.960464477539063e-08,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": -0.024286840111017227,
+          "local_linearized_sigma_in_units": 0.04066025147332312,
+          "observed_correlated_six_fit_sigma_in_units": 0.045058210107487146
+        },
+        {
+          "name": "DC_numerator_b0_plus_b1_plus_b2",
+          "value": 0.00019657401790174056,
+          "float_coefficient_lattice_unit": 5.960464477539063e-08,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": -0.03524167463183403,
+          "local_linearized_sigma_in_units": 0.04203355680435909,
+          "observed_correlated_six_fit_sigma_in_units": 0.04883955746317511
+        },
+        {
+          "name": "Nyquist_denominator_1_minus_a1_plus_a2",
+          "value": 3.964419345735948,
+          "float_coefficient_lattice_unit": 5.960464477539063e-08,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": -0.3220093250274658,
+          "local_linearized_sigma_in_units": 10.397619979090397,
+          "observed_correlated_six_fit_sigma_in_units": 15.234786480899672
+        },
+        {
+          "name": "Nyquist_numerator_b0_minus_b1_plus_b2",
+          "value": 3.964416059706804,
+          "float_coefficient_lattice_unit": 5.960464477539063e-08,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": -0.4524300545454025,
+          "local_linearized_sigma_in_units": 96.12007500872691,
+          "observed_correlated_six_fit_sigma_in_units": 58.045127196705536
+        },
+        {
+          "name": "damping_1_minus_a2",
+          "value": 0.01769108612227943,
+          "float_coefficient_lattice_unit": 5.960464477539063e-08,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": 0.17314808443188667,
+          "local_linearized_sigma_in_units": 5.189055426475409,
+          "observed_correlated_six_fit_sigma_in_units": 7.610809910160078
+        },
+        {
+          "name": "middle_numerator_minus_denominator_b1_minus_a1",
+          "value": 6.890137758119863e-07,
+          "float_coefficient_lattice_unit": 1.1920928955078125e-07,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": -0.22013352811336517,
+          "local_linearized_sigma_in_units": 22.884464344720683,
+          "observed_correlated_six_fit_sigma_in_units": 10.790021748066653
+        }
+      ],
+      "unique_original_float_words_identified": false,
+      "observed_correlated_six_fit_sigma_float_ULPs": [
+        5.186802985447664,
+        14.510391437809018,
+        18.70867656132155,
+        3.812018730012351,
+        7.610809910160078
+      ]
+    },
+    {
+      "rate": 48000,
+      "color": 0.04,
+      "probe": "dense_left_full14_22",
+      "guard_status": "Held full/half windows exact; full-record44.1k startup clips. Effective transfer only; not coefficient-target recovery.",
+      "coefficient_order": [
+        "b0",
+        "b1",
+        "b2",
+        "a1",
+        "a2"
+      ],
+      "coefficients": [
+        1.0001354183115534,
+        -1.992726815701472,
+        0.9926205374240172,
+        -1.992731239956084,
+        0.9927585965889261
+      ],
+      "nearest_float_words": [
+        1065354352,
+        3221164460,
+        1065229409,
+        3221164497,
+        1065231725
+      ],
+      "fit_minus_nearest_float_ULPs": [
+        -0.028868356719613075,
+        -0.10800789296627045,
+        0.16239882074296474,
+        -0.22134552523493767,
+        0.4108292758464813
+      ],
+      "local_linearized_sigma_float_ULPs": [
+        43.027620058521826,
+        87.27679732862657,
+        96.2144646391555,
+        27.250602674501405,
+        54.14881521277987
+      ],
+      "fit_active_bounds": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "training_complex_rms": 2.4539277268685893e-05,
+      "combinations": [
+        {
+          "name": "DC_denominator_1_plus_a1_plus_a2",
+          "value": 2.7356632842145956e-05,
+          "float_coefficient_lattice_unit": 5.960464477539063e-08,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": -0.03186177462339401,
+          "local_linearized_sigma_in_units": 0.38728515758056403,
+          "observed_correlated_six_fit_sigma_in_units": 1.3243853986062137
+        },
+        {
+          "name": "DC_numerator_b0_plus_b1_plus_b2",
+          "value": 2.914003409859589e-05,
+          "float_coefficient_lattice_unit": 5.960464477539063e-08,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": -0.11135368049144745,
+          "local_linearized_sigma_in_units": 0.4144768027586245,
+          "observed_correlated_six_fit_sigma_in_units": 1.435509707395108
+        },
+        {
+          "name": "Nyquist_denominator_1_minus_a1_plus_a2",
+          "value": 3.98548983654501,
+          "float_coefficient_lattice_unit": 5.960464477539063e-08,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": -0.14647967368364334,
+          "local_linearized_sigma_in_units": 108.64990178132065,
+          "observed_correlated_six_fit_sigma_in_units": 485.5671025632478
+        },
+        {
+          "name": "Nyquist_numerator_b0_minus_b1_plus_b2",
+          "value": 3.9854827714370424,
+          "float_coefficient_lattice_unit": 5.960464477539063e-08,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": 0.32067789137363434,
+          "local_linearized_sigma_in_units": 349.1112620770902,
+          "observed_correlated_six_fit_sigma_in_units": 196.6863830767416
+        },
+        {
+          "name": "damping_1_minus_a2",
+          "value": 0.007241403411073932,
+          "float_coefficient_lattice_unit": 5.960464477539063e-08,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": -0.4108292758464813,
+          "local_linearized_sigma_in_units": 54.14881521277987,
+          "observed_correlated_six_fit_sigma_in_units": 242.1233759004542
+        },
+        {
+          "name": "middle_numerator_minus_denominator_b1_minus_a1",
+          "value": 4.424254612001022e-06,
+          "float_coefficient_lattice_unit": 1.1920928955078125e-07,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": 0.11333763226866722,
+          "local_linearized_sigma_in_units": 86.36238257346317,
+          "observed_correlated_six_fit_sigma_in_units": 91.67045675262433
+        }
+      ],
+      "unique_original_float_words_identified": false,
+      "observed_correlated_six_fit_sigma_float_ULPs": [
+        45.586730911958476,
+        49.43850165758012,
+        159.51061924277303,
+        121.72186881035714,
+        242.1233759004542
+      ]
+    },
+    {
+      "rate": 48000,
+      "color": 0.04,
+      "probe": "guarded_impulse_full",
+      "guard_status": "FAILED exact pre-impulse zero and strict right-stationarity guards;44.1k also clips startup. These formal fit combinations are descriptive and do not identify a literal zero-state reference filter.",
+      "coefficient_order": [
+        "b0",
+        "b1",
+        "b2",
+        "a1",
+        "a2"
+      ],
+      "coefficients": [
+        1.0126401111601644,
+        -2.024712086237276,
+        1.0120722901852741,
+        -1.999521091097984,
+        0.9995215193637322
+      ],
+      "nearest_float_words": [
+        1065459249,
+        3221329122,
+        1065454486,
+        3221221455,
+        1065345188
+      ],
+      "fit_minus_nearest_float_ULPs": [
+        -0.06240095570683479,
+        -0.002153351902961731,
+        -0.2899734880775213,
+        0.3790467232465744,
+        0.4270135182887316
+      ],
+      "local_linearized_sigma_float_ULPs": [
+        37312.50435602741,
+        37433.01566525562,
+        37557.9126266071,
+        707.4284537504196,
+        1415.4319794757805
+      ],
+      "fit_active_bounds": [
+        -1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "training_complex_rms": 0.02831484935677107,
+      "combinations": [
+        {
+          "name": "DC_denominator_1_plus_a1_plus_a2",
+          "value": 4.282657483090091e-07,
+          "float_coefficient_lattice_unit": 5.960464477539063e-08,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": 0.18510696478188038,
+          "local_linearized_sigma_in_units": 1.2334830760231146
+        },
+        {
+          "name": "DC_numerator_b0_plus_b1_plus_b2",
+          "value": 3.151081626739938e-07,
+          "float_coefficient_lattice_unit": 1.1920928955078125e-07,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": -0.35668114572763443,
+          "local_linearized_sigma_in_units": 0.8286319836206992
+        },
+        {
+          "name": "Nyquist_denominator_1_minus_a1_plus_a2",
+          "value": 3.999042610461716,
+          "float_coefficient_lattice_unit": 5.960464477539063e-08,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": -0.3310799300670624,
+          "local_linearized_sigma_in_units": 2830.288676614213
+        },
+        {
+          "name": "Nyquist_numerator_b0_minus_b1_plus_b2",
+          "value": 4.049424487582715,
+          "float_coefficient_lattice_unit": 1.1920928955078125e-07,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": -0.3480677381157875,
+          "local_linearized_sigma_in_units": 149732.3506910217
+        },
+        {
+          "name": "damping_1_minus_a2",
+          "value": 0.00047848063626776405,
+          "float_coefficient_lattice_unit": 5.960464477539063e-08,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": -0.4270135182887316,
+          "local_linearized_sigma_in_units": 1415.4319794757805
+        },
+        {
+          "name": "middle_numerator_minus_denominator_b1_minus_a1",
+          "value": -0.025190995139292127,
+          "float_coefficient_lattice_unit": 1.1920928955078125e-07,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": -0.38335342705249786,
+          "local_linearized_sigma_in_units": 74645.36899452971
+        }
+      ],
+      "unique_original_float_words_identified": false
+    },
+    {
+      "rate": 48000,
+      "color": 0.04,
+      "probe": "guarded_impulse_half",
+      "guard_status": "FAILED exact pre-impulse zero and strict right-stationarity guards;44.1k also clips startup. These formal fit combinations are descriptive and do not identify a literal zero-state reference filter.",
+      "coefficient_order": [
+        "b0",
+        "b1",
+        "b2",
+        "a1",
+        "a2"
+      ],
+      "coefficients": [
+        1.0126391932638663,
+        -2.0247101107752505,
+        1.0120712326099603,
+        -1.9995209687321522,
+        0.9995213969978745
+      ],
+      "nearest_float_words": [
+        1065459241,
+        3221329114,
+        1065454477,
+        3221221454,
+        1065345186
+      ],
+      "fit_minus_nearest_float_ULPs": [
+        0.2377268150448799,
+        0.28353492356836796,
+        -0.16155822575092316,
+        0.40552571788430214,
+        0.37405509129166603
+      ],
+      "local_linearized_sigma_float_ULPs": [
+        37312.293479527005,
+        37432.83442313252,
+        37557.76248787211,
+        707.5704985097658,
+        1415.7161240429396
+      ],
+      "fit_active_bounds": [
+        -1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "training_complex_rms": 0.028314502020278312,
+      "combinations": [
+        {
+          "name": "DC_denominator_1_plus_a1_plus_a2",
+          "value": 4.28265722218768e-07,
+          "float_coefficient_lattice_unit": 5.960464477539063e-08,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": 0.1851065270602703,
+          "local_linearized_sigma_in_units": 1.2336620720516502
+        },
+        {
+          "name": "DC_numerator_b0_plus_b1_plus_b2",
+          "value": 3.1509857612022074e-07,
+          "float_coefficient_lattice_unit": 1.1920928955078125e-07,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": -0.3567615635693073,
+          "local_linearized_sigma_in_units": 0.8287267837609708
+        },
+        {
+          "name": "Nyquist_denominator_1_minus_a1_plus_a2",
+          "value": 3.999042365730027,
+          "float_coefficient_lattice_unit": 5.960464477539063e-08,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": -0.43699634075164795,
+          "local_linearized_sigma_in_units": 2830.856910675474
+        },
+        {
+          "name": "Nyquist_numerator_b0_minus_b1_plus_b2",
+          "value": 4.049420536649077,
+          "float_coefficient_lattice_unit": 1.1920928955078125e-07,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": -0.49090126156806946,
+          "local_linearized_sigma_in_units": 149731.6257446037
+        },
+        {
+          "name": "damping_1_minus_a2",
+          "value": 0.00047860300212554385,
+          "float_coefficient_lattice_unit": 5.960464477539063e-08,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": -0.37405509129166603,
+          "local_linearized_sigma_in_units": 1415.7161240429396
+        },
+        {
+          "name": "middle_numerator_minus_denominator_b1_minus_a1",
+          "value": -0.0251891420430983,
+          "float_coefficient_lattice_unit": 1.1920928955078125e-07,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": 0.16154412925243378,
+          "local_linearized_sigma_in_units": 74644.95215940024
+        }
+      ],
+      "unique_original_float_words_identified": false
+    },
+    {
+      "rate": 48000,
+      "color": 0.11,
+      "probe": "dense_left_full14_22",
+      "guard_status": "Held full/half windows exact; full-record44.1k startup clips. Effective transfer only; not coefficient-target recovery.",
+      "coefficient_order": [
+        "b0",
+        "b1",
+        "b2",
+        "a1",
+        "a2"
+      ],
+      "coefficients": [
+        1.0004249940285157,
+        -1.9920288981038872,
+        0.9916407400534524,
+        -1.99202709537758,
+        0.9920620244491626
+      ],
+      "nearest_float_words": [
+        1065356781,
+        3221158606,
+        1065212971,
+        3221158590,
+        1065220039
+      ],
+      "fit_minus_nearest_float_ULPs": [
+        0.10830755904316902,
+        0.44913454726338387,
+        -0.10972337797284126,
+        -0.4285011310130358,
+        -0.13041911832988262
+      ],
+      "local_linearized_sigma_float_ULPs": [
+        32.20801309749194,
+        67.88869571604266,
+        71.89877896826044,
+        6.535249745443974,
+        13.070998580018326
+      ],
+      "fit_active_bounds": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "training_complex_rms": 1.812575474235514e-05,
+      "combinations": [
+        {
+          "name": "DC_denominator_1_plus_a1_plus_a2",
+          "value": 3.4929071582534554e-05,
+          "float_coefficient_lattice_unit": 5.960464477539063e-08,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": 0.01257861964404583,
+          "local_linearized_sigma_in_units": 0.0809264923186172,
+          "observed_correlated_six_fit_sigma_in_units": 0.3398242287112189
+        },
+        {
+          "name": "DC_numerator_b0_plus_b1_plus_b2",
+          "value": 3.6835978080906884e-05,
+          "float_coefficient_lattice_unit": 5.960464477539063e-08,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": 0.005160834640264511,
+          "local_linearized_sigma_in_units": 0.08787108967802328,
+          "observed_correlated_six_fit_sigma_in_units": 0.385315169810794
+        },
+        {
+          "name": "Nyquist_denominator_1_minus_a1_plus_a2",
+          "value": 3.9840891198267427,
+          "float_coefficient_lattice_unit": 5.960464477539063e-08,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": -0.2734168544411659,
+          "local_linearized_sigma_in_units": 26.141372812901913,
+          "observed_correlated_six_fit_sigma_in_units": 29.61289838886179
+        },
+        {
+          "name": "Nyquist_numerator_b0_minus_b1_plus_b2",
+          "value": 3.9840946321858555,
+          "float_coefficient_lattice_unit": 5.960464477539063e-08,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": 0.20862264931201935,
+          "local_linearized_sigma_in_units": 271.55406540549325,
+          "observed_correlated_six_fit_sigma_in_units": 360.81421373872786
+        },
+        {
+          "name": "damping_1_minus_a2",
+          "value": 0.007937975550837417,
+          "float_coefficient_lattice_unit": 5.960464477539063e-08,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": 0.13041911832988262,
+          "local_linearized_sigma_in_units": 13.070998580018326,
+          "observed_correlated_six_fit_sigma_in_units": 14.769147662156538
+        },
+        {
+          "name": "middle_numerator_minus_denominator_b1_minus_a1",
+          "value": -1.80272630712075e-06,
+          "float_coefficient_lattice_unit": 1.1920928955078125e-07,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": -0.12236432172358036,
+          "local_linearized_sigma_in_units": 64.66935676031743,
+          "observed_correlated_six_fit_sigma_in_units": 91.65662298409103
+        }
+      ],
+      "unique_original_float_words_identified": false,
+      "observed_correlated_six_fit_sigma_float_ULPs": [
+        45.703861013791695,
+        90.1113521438994,
+        89.88909359379178,
+        7.422800904664497,
+        14.769147662156538
+      ]
+    },
+    {
+      "rate": 48000,
+      "color": 0.11,
+      "probe": "guarded_impulse_full",
+      "guard_status": "FAILED exact pre-impulse zero and strict right-stationarity guards;44.1k also clips startup. These formal fit combinations are descriptive and do not identify a literal zero-state reference filter.",
+      "coefficient_order": [
+        "b0",
+        "b1",
+        "b2",
+        "a1",
+        "a2"
+      ],
+      "coefficients": [
+        0.9997195436611596,
+        -1.990750938716196,
+        0.9910656725877763,
+        -1.9921526093045028,
+        0.9921852914605929
+      ],
+      "nearest_float_words": [
+        1065348511,
+        3221147885,
+        1065203323,
+        3221159643,
+        1065222107
+      ],
+      "fit_minus_nearest_float_ULPs": [
+        -0.2765752952545881,
+        -0.25052219070494175,
+        -0.14080959744751453,
+        -0.315632626414299,
+        -0.05314267799258232
+      ],
+      "local_linearized_sigma_float_ULPs": [
+        18415.480374154475,
+        19396.57713452494,
+        20527.812667041664,
+        1849.1085565001918,
+        3698.3589100037084
+      ],
+      "fit_active_bounds": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "training_complex_rms": 0.005192694774505494,
+      "combinations": [
+        {
+          "name": "DC_denominator_1_plus_a1_plus_a2",
+          "value": 3.2682156090091397e-05,
+          "float_coefficient_lattice_unit": 5.960464477539063e-08,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": 0.31559206917881966,
+          "local_linearized_sigma_in_units": 20.576114025813155
+        },
+        {
+          "name": "DC_numerator_b0_plus_b1_plus_b2",
+          "value": 3.4277532739990235e-05,
+          "float_coefficient_lattice_unit": 5.960464477539063e-08,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": 0.08157072588801384,
+          "local_linearized_sigma_in_units": 22.280630461544927
+        },
+        {
+          "name": "Nyquist_denominator_1_minus_a1_plus_a2",
+          "value": 3.9843379007650954,
+          "float_coefficient_lattice_unit": 5.960464477539063e-08,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": -0.4218774288892746,
+          "local_linearized_sigma_in_units": 7396.547404547409
+        },
+        {
+          "name": "Nyquist_numerator_b0_minus_b1_plus_b2",
+          "value": 3.9815361549651316,
+          "float_coefficient_lattice_unit": 5.960464477539063e-08,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": 0.08365948498249054,
+          "local_linearized_sigma_in_units": 77585.65531194147
+        },
+        {
+          "name": "damping_1_minus_a2",
+          "value": 0.007814708539407134,
+          "float_coefficient_lattice_unit": 5.960464477539063e-08,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": 0.05314267799258232,
+          "local_linearized_sigma_in_units": 3698.3589100037084
+        },
+        {
+          "name": "middle_numerator_minus_denominator_b1_minus_a1",
+          "value": 0.0014016705883068692,
+          "float_coefficient_lattice_unit": 1.1920928955078125e-07,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": 0.06511043570935726,
+          "local_linearized_sigma_in_units": 18486.210912841285
+        }
+      ],
+      "unique_original_float_words_identified": false
+    },
+    {
+      "rate": 48000,
+      "color": 0.11,
+      "probe": "guarded_impulse_half",
+      "guard_status": "FAILED exact pre-impulse zero and strict right-stationarity guards;44.1k also clips startup. These formal fit combinations are descriptive and do not identify a literal zero-state reference filter.",
+      "coefficient_order": [
+        "b0",
+        "b1",
+        "b2",
+        "a1",
+        "a2"
+      ],
+      "coefficients": [
+        0.999719451912001,
+        -1.9907507600675005,
+        0.9910655852836029,
+        -1.9921526147107635,
+        0.9921852965052501
+      ],
+      "nearest_float_words": [
+        1065348509,
+        3221147884,
+        1065203321,
+        3221159643,
+        1065222107
+      ],
+      "fit_minus_nearest_float_ULPs": [
+        0.1841292530298233,
+        0.24809168465435505,
+        0.3944694269448519,
+        -0.36098362877964973,
+        0.031492626294493675
+      ],
+      "local_linearized_sigma_float_ULPs": [
+        18417.50532570921,
+        19398.709299551952,
+        20530.068240741883,
+        1849.3104142045972,
+        3698.7626286121176
+      ],
+      "fit_active_bounds": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "training_complex_rms": 0.005193265601720368,
+      "combinations": [
+        {
+          "name": "DC_denominator_1_plus_a1_plus_a2",
+          "value": 3.2681794486566496e-05,
+          "float_coefficient_lattice_unit": 5.960464477539063e-08,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": 0.3095253687351942,
+          "local_linearized_sigma_in_units": 20.57803392000904
+        },
+        {
+          "name": "DC_numerator_b0_plus_b1_plus_b2",
+          "value": 3.42771281032217e-05,
+          "float_coefficient_lattice_unit": 5.960464477539063e-08,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": 0.07478204742074013,
+          "local_linearized_sigma_in_units": 22.282701780738147
+        },
+        {
+          "name": "Nyquist_denominator_1_minus_a1_plus_a2",
+          "value": 3.9843379112160138,
+          "float_coefficient_lattice_unit": 5.960464477539063e-08,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": -0.2465401142835617,
+          "local_linearized_sigma_in_units": 7397.354836347913
+        },
+        {
+          "name": "Nyquist_numerator_b0_minus_b1_plus_b2",
+          "value": 3.9815357972631045,
+          "float_coefficient_lattice_unit": 5.960464477539063e-08,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": 0.08241531252861023,
+          "local_linearized_sigma_in_units": 77594.18384638966
+        },
+        {
+          "name": "damping_1_minus_a2",
+          "value": 0.007814703494749886,
+          "float_coefficient_lattice_unit": 5.960464477539063e-08,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": -0.031492626294493675,
+          "local_linearized_sigma_in_units": 3698.7626286121176
+        },
+        {
+          "name": "middle_numerator_minus_denominator_b1_minus_a1",
+          "value": 0.001401854643263034,
+          "float_coefficient_lattice_unit": 1.1920928955078125e-07,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": -0.3909246865659952,
+          "local_linearized_sigma_in_units": 18488.243539374682
+        }
+      ],
+      "unique_original_float_words_identified": false
+    },
+    {
+      "rate": 48000,
+      "color": 0.23,
+      "probe": "dense_left_full14_22",
+      "guard_status": "Held full/half windows exact; full-record44.1k startup clips. Effective transfer only; not coefficient-target recovery.",
+      "coefficient_order": [
+        "b0",
+        "b1",
+        "b2",
+        "a1",
+        "a2"
+      ],
+      "coefficients": [
+        1.0019162914231228,
+        -1.9835670856333472,
+        0.9818174476533411,
+        -1.9835677916792398,
+        0.9837344453007885
+      ],
+      "nearest_float_words": [
+        1065369291,
+        3221087623,
+        1065048163,
+        3221087629,
+        1065080325
+      ],
+      "fit_minus_nearest_float_ULPs": [
+        0.017562339082360268,
+        0.27691941894590855,
+        0.3918487969785929,
+        0.35417719557881355,
+        0.2754515130072832
+      ],
+      "local_linearized_sigma_float_ULPs": [
+        11.36059769220273,
+        23.96890831852283,
+        25.457053346316158,
+        2.4152548056915317,
+        4.814867964004173
+      ],
+      "fit_active_bounds": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "training_complex_rms": 5.714527021456085e-06,
+      "combinations": [
+        {
+          "name": "DC_denominator_1_plus_a1_plus_a2",
+          "value": 0.00016665362154866248,
+          "float_coefficient_lattice_unit": 5.960464477539063e-08,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": -0.016194095835089684,
+          "local_linearized_sigma_in_units": 0.03467442042482143,
+          "observed_correlated_six_fit_sigma_in_units": 0.04187784836984249
+        },
+        {
+          "name": "DC_numerator_b0_plus_b1_plus_b2",
+          "value": 0.0001666534431168376,
+          "float_coefficient_lattice_unit": 5.960464477539063e-08,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": -0.01918768510222435,
+          "local_linearized_sigma_in_units": 0.036242676300519576,
+          "observed_correlated_six_fit_sigma_in_units": 0.047730689916125585
+        },
+        {
+          "name": "Nyquist_denominator_1_minus_a1_plus_a2",
+          "value": 3.967302236980028,
+          "float_coefficient_lattice_unit": 5.960464477539063e-08,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": -0.43290288001298904,
+          "local_linearized_sigma_in_units": 9.645327932086284,
+          "observed_correlated_six_fit_sigma_in_units": 5.059318453685004
+        },
+        {
+          "name": "Nyquist_numerator_b0_minus_b1_plus_b2",
+          "value": 3.9673008247098114,
+          "float_coefficient_lattice_unit": 5.960464477539063e-08,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": -0.12686535716056824,
+          "local_linearized_sigma_in_units": 95.86251160890862,
+          "observed_correlated_six_fit_sigma_in_units": 37.36869165078306
+        },
+        {
+          "name": "damping_1_minus_a2",
+          "value": 0.016265554699211537,
+          "float_coefficient_lattice_unit": 5.960464477539063e-08,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": -0.2754515130072832,
+          "local_linearized_sigma_in_units": 4.814867964004173,
+          "observed_correlated_six_fit_sigma_in_units": 2.5421512354918345
+        },
+        {
+          "name": "middle_numerator_minus_denominator_b1_minus_a1",
+          "value": 7.060458926400059e-07,
+          "float_coefficient_lattice_unit": 1.1920928955078125e-07,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": -0.077257776632905,
+          "local_linearized_sigma_in_units": 22.902621562153314,
+          "observed_correlated_six_fit_sigma_in_units": 8.339351314779268
+        }
+      ],
+      "unique_original_float_words_identified": false,
+      "observed_correlated_six_fit_sigma_float_ULPs": [
+        4.168861843941307,
+        9.331377506160479,
+        10.474876285151737,
+        1.2586397003191776,
+        2.5421512354918345
+      ]
+    },
+    {
+      "rate": 96000,
+      "color": 0.04,
+      "probe": "dense_left_full14_22",
+      "guard_status": "Held full/half windows exact; full-record44.1k startup clips. Effective transfer only; not coefficient-target recovery.",
+      "coefficient_order": [
+        "b0",
+        "b1",
+        "b2",
+        "a1",
+        "a2"
+      ],
+      "coefficients": [
+        1.000062230869711,
+        -1.9963546321047096,
+        0.9962973822893085,
+        -1.9963679583999918,
+        0.9963728214172552
+      ],
+      "nearest_float_words": [
+        1065353738,
+        3221194892,
+        1065291096,
+        3221195004,
+        1065292362
+      ],
+      "fit_minus_nearest_float_ULPs": [
+        0.03037150390446186,
+        -0.43771062418818474,
+        0.38290230371057987,
+        -0.22677783854305744,
+        0.04144671745598316
+      ],
+      "local_linearized_sigma_float_ULPs": [
+        137.88060881737968,
+        293.2581461391152,
+        313.6548719027586,
+        33.766948512423724,
+        67.51693716423824
+      ],
+      "fit_active_bounds": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "training_complex_rms": 7.820996742251999e-05,
+      "combinations": [
+        {
+          "name": "DC_denominator_1_plus_a1_plus_a2",
+          "value": 4.8630172634345215e-06,
+          "float_coefficient_lattice_unit": 5.960464477539063e-08,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": -0.4121089596301317,
+          "local_linearized_sigma_in_units": 0.21352893949088328,
+          "observed_correlated_six_fit_sigma_in_units": 1.2665451915056114
+        },
+        {
+          "name": "DC_numerator_b0_plus_b1_plus_b2",
+          "value": 4.98105430990492e-06,
+          "float_coefficient_lattice_unit": 5.960464477539063e-08,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": -0.43177593499422073,
+          "local_linearized_sigma_in_units": 0.22068806455506076,
+          "observed_correlated_six_fit_sigma_in_units": 1.3198108379796756
+        },
+        {
+          "name": "Nyquist_denominator_1_minus_a1_plus_a2",
+          "value": 3.992740779817247,
+          "float_coefficient_lattice_unit": 5.960464477539063e-08,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": 0.4950023964047432,
+          "local_linearized_sigma_in_units": 135.05066644854733,
+          "observed_correlated_six_fit_sigma_in_units": 340.44250588429753
+        },
+        {
+          "name": "Nyquist_numerator_b0_minus_b1_plus_b2",
+          "value": 3.992714245263729,
+          "float_coefficient_lattice_unit": 5.960464477539063e-08,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": 0.3190665617585182,
+          "local_linearized_sigma_in_units": 1173.0447296386194,
+          "observed_correlated_six_fit_sigma_in_units": 1637.9106930723449
+        },
+        {
+          "name": "damping_1_minus_a2",
+          "value": 0.00362717858274475,
+          "float_coefficient_lattice_unit": 5.960464477539063e-08,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": -0.04144671745598316,
+          "local_linearized_sigma_in_units": 67.51693716423824,
+          "observed_correlated_six_fit_sigma_in_units": 169.64652045048985
+        },
+        {
+          "name": "middle_numerator_minus_denominator_b1_minus_a1",
+          "value": 1.3326295282167777e-05,
+          "float_coefficient_lattice_unit": 1.1920928955078125e-07,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": -0.2109327856451273,
+          "local_linearized_sigma_in_units": 276.259323665119,
+          "observed_correlated_six_fit_sigma_in_units": 491.28169690801667
+        }
+      ],
+      "unique_original_float_words_identified": false,
+      "observed_correlated_six_fit_sigma_float_ULPs": [
+        245.94601772428666,
+        409.19947701938014,
+        329.164673731285,
+        85.39819973774708,
+        169.64652045048985
+      ]
+    },
+    {
+      "rate": 96000,
+      "color": 0.04,
+      "probe": "guarded_impulse_full",
+      "guard_status": "FAILED exact pre-impulse zero and strict right-stationarity guards;44.1k also clips startup. These formal fit combinations are descriptive and do not identify a literal zero-state reference filter.",
+      "coefficient_order": [
+        "b0",
+        "b1",
+        "b2",
+        "a1",
+        "a2"
+      ],
+      "coefficients": [
+        1.0129138154118391,
+        -2.025752563703107,
+        1.0128388842417024,
+        -1.9999219096436625,
+        0.9999220590681108
+      ],
+      "nearest_float_words": [
+        1065461545,
+        3221333486,
+        1065460916,
+        3221224817,
+        1065351908
+      ],
+      "fit_minus_nearest_float_ULPs": [
+        -0.06472572311758995,
+        -0.08095019683241844,
+        0.3670610189437866,
+        0.0693878959864378,
+        0.3681504540145397
+      ],
+      "local_linearized_sigma_float_ULPs": [
+        24958.303107699023,
+        24982.6201214507,
+        25007.133871117672,
+        133.544181955459,
+        267.0860640909908
+      ],
+      "fit_active_bounds": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "training_complex_rms": 0.019496087031545966,
+      "combinations": [
+        {
+          "name": "DC_denominator_1_plus_a1_plus_a2",
+          "value": 1.4942444837018343e-07,
+          "float_coefficient_lattice_unit": 5.960464477539063e-08,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": -0.4930737540125847,
+          "local_linearized_sigma_in_units": 0.054452155561588125
+        },
+        {
+          "name": "DC_numerator_b0_plus_b1_plus_b2",
+          "value": 1.3595043446557042e-07,
+          "float_coefficient_lattice_unit": 1.1920928955078125e-07,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": 0.1404349021613598,
+          "local_linearized_sigma_in_units": 0.03859893393353842
+        },
+        {
+          "name": "Nyquist_denominator_1_minus_a1_plus_a2",
+          "value": 3.9998439687117733,
+          "float_coefficient_lattice_unit": 5.960464477539063e-08,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": 0.22937466204166412,
+          "local_linearized_sigma_in_units": 534.1744252315141
+        },
+        {
+          "name": "Nyquist_numerator_b0_minus_b1_plus_b2",
+          "value": 4.051505263356649,
+          "float_coefficient_lattice_unit": 1.1920928955078125e-07,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": 0.46423569321632385,
+          "local_linearized_sigma_in_units": 99930.49282878605
+        },
+        {
+          "name": "damping_1_minus_a2",
+          "value": 7.79409318891755e-05,
+          "float_coefficient_lattice_unit": 5.960464477539063e-08,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": -0.3681504540145397,
+          "local_linearized_sigma_in_units": 267.0860640909908
+        },
+        {
+          "name": "middle_numerator_minus_denominator_b1_minus_a1",
+          "value": -0.025830654059444624,
+          "float_coefficient_lattice_unit": 1.1920928955078125e-07,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": -0.23128828965127468,
+          "local_linearized_sigma_in_units": 49919.1212539154
+        }
+      ],
+      "unique_original_float_words_identified": false
+    },
+    {
+      "rate": 96000,
+      "color": 0.04,
+      "probe": "guarded_impulse_half",
+      "guard_status": "FAILED exact pre-impulse zero and strict right-stationarity guards;44.1k also clips startup. These formal fit combinations are descriptive and do not identify a literal zero-state reference filter.",
+      "coefficient_order": [
+        "b0",
+        "b1",
+        "b2",
+        "a1",
+        "a2"
+      ],
+      "coefficients": [
+        1.012913542545568,
+        -2.0257520038793086,
+        1.0128385972837692,
+        -1.9999218950495723,
+        0.9999220444748419
+      ],
+      "nearest_float_words": [
+        1065461543,
+        3221333484,
+        1065460914,
+        3221224817,
+        1065351908
+      ],
+      "fit_minus_nearest_float_ULPs": [
+        -0.35369390808045864,
+        0.2671210002154112,
+        -0.04011659510433674,
+        0.19181199744343758,
+        0.12331602908670902
+      ],
+      "local_linearized_sigma_float_ULPs": [
+        24958.473122589174,
+        24982.793194499445,
+        25007.310041799556,
+        133.56117756283814,
+        267.1200491541735
+      ],
+      "fit_active_bounds": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "training_complex_rms": 0.019496214504918122,
+      "combinations": [
+        {
+          "name": "DC_denominator_1_plus_a1_plus_a2",
+          "value": 1.4942526960215474e-07,
+          "float_coefficient_lattice_unit": 5.960464477539063e-08,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": -0.4930599760264158,
+          "local_linearized_sigma_in_units": 0.05445928057489247
+        },
+        {
+          "name": "DC_numerator_b0_plus_b1_plus_b2",
+          "value": 1.3595002856803262e-07,
+          "float_coefficient_lattice_unit": 1.1920928955078125e-07,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": 0.140431497246027,
+          "local_linearized_sigma_in_units": 0.038606654183617334
+        },
+        {
+          "name": "Nyquist_denominator_1_minus_a1_plus_a2",
+          "value": 3.999843939524414,
+          "float_coefficient_lattice_unit": 5.960464477539063e-08,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": -0.2603079676628113,
+          "local_linearized_sigma_in_units": 534.2424015091078
+        },
+        {
+          "name": "Nyquist_numerator_b0_minus_b1_plus_b2",
+          "value": 4.051504143708646,
+          "float_coefficient_lattice_unit": 1.1920928955078125e-07,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": 0.07194750010967255,
+          "local_linearized_sigma_in_units": 99931.18511973653
+        },
+        {
+          "name": "damping_1_minus_a2",
+          "value": 7.795552515810211e-05,
+          "float_coefficient_lattice_unit": 5.960464477539063e-08,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": -0.12331602908670902,
+          "local_linearized_sigma_in_units": 267.1200491541735
+        },
+        {
+          "name": "middle_numerator_minus_denominator_b1_minus_a1",
+          "value": -0.025830108829736353,
+          "float_coefficient_lattice_unit": 1.1920928955078125e-07,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": 0.3424300029873848,
+          "local_linearized_sigma_in_units": 49919.4617211629
+        }
+      ],
+      "unique_original_float_words_identified": false
+    },
+    {
+      "rate": 96000,
+      "color": 0.11,
+      "probe": "dense_left_full14_22",
+      "guard_status": "Held full/half windows exact; full-record44.1k startup clips. Effective transfer only; not coefficient-target recovery.",
+      "coefficient_order": [
+        "b0",
+        "b1",
+        "b2",
+        "a1",
+        "a2"
+      ],
+      "coefficients": [
+        1.0002009722629652,
+        -1.9959959945863865,
+        0.9958000275873535,
+        -1.9960141528008302,
+        0.9960209467093596
+      ],
+      "nearest_float_words": [
+        1065354902,
+        3221191884,
+        1065282752,
+        3221192036,
+        1065286459
+      ],
+      "fit_minus_nearest_float_ULPs": [
+        -0.12246711179614067,
+        0.03184468112885952,
+        0.15563898906111717,
+        -0.29029826633632183,
+        -0.4365325849503279
+      ],
+      "local_linearized_sigma_float_ULPs": [
+        133.54860038044185,
+        270.66900797928446,
+        274.4873042486257,
+        7.954026840104025,
+        15.889339013763301
+      ],
+      "fit_active_bounds": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "training_complex_rms": 7.473104550854549e-05,
+      "combinations": [
+        {
+          "name": "DC_denominator_1_plus_a1_plus_a2",
+          "value": 6.793908529423298e-06,
+          "float_coefficient_lattice_unit": 5.960464477539063e-08,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": -0.017129117622971535,
+          "local_linearized_sigma_in_units": 0.02249227315557256,
+          "observed_correlated_six_fit_sigma_in_units": 0.013082992903673542
+        },
+        {
+          "name": "DC_numerator_b0_plus_b1_plus_b2",
+          "value": 5.00526393221179e-06,
+          "float_coefficient_lattice_unit": 5.960464477539063e-08,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": -0.02560587227344513,
+          "local_linearized_sigma_in_units": 0.017067635530748672,
+          "observed_correlated_six_fit_sigma_in_units": 0.01947695330006535
+        },
+        {
+          "name": "Nyquist_denominator_1_minus_a1_plus_a2",
+          "value": 3.99203509951019,
+          "float_coefficient_lattice_unit": 5.960464477539063e-08,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": 0.14406394958496094,
+          "local_linearized_sigma_in_units": 31.797390246229504,
+          "observed_correlated_six_fit_sigma_in_units": 43.391760607853385
+        },
+        {
+          "name": "Nyquist_numerator_b0_minus_b1_plus_b2",
+          "value": 3.9919969944367053,
+          "float_coefficient_lattice_unit": 5.960464477539063e-08,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": -0.1529845967888832,
+          "local_linearized_sigma_in_units": 1082.668729429849,
+          "observed_correlated_six_fit_sigma_in_units": 810.6296470678587
+        },
+        {
+          "name": "damping_1_minus_a2",
+          "value": 0.003979053290640411,
+          "float_coefficient_lattice_unit": 5.960464477539063e-08,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": 0.4365325849503279,
+          "local_linearized_sigma_in_units": 15.889339013763301,
+          "observed_correlated_six_fit_sigma_in_units": 21.69924667620106
+        },
+        {
+          "name": "middle_numerator_minus_denominator_b1_minus_a1",
+          "value": 1.815821444361987e-05,
+          "float_coefficient_lattice_unit": 1.1920928955078125e-07,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": 0.32214294746518135,
+          "local_linearized_sigma_in_units": 267.62567443241613,
+          "observed_correlated_six_fit_sigma_in_units": 192.98228233474927
+        }
+      ],
+      "unique_original_float_words_identified": false,
+      "observed_correlated_six_fit_sigma_float_ULPs": [
+        96.39437454315146,
+        202.6539557861859,
+        212.68410315200708,
+        10.846257690931438,
+        21.69924667620106
+      ]
+    },
+    {
+      "rate": 96000,
+      "color": 0.11,
+      "probe": "guarded_impulse_full",
+      "guard_status": "FAILED exact pre-impulse zero and strict right-stationarity guards;44.1k also clips startup. These formal fit combinations are descriptive and do not identify a literal zero-state reference filter.",
+      "coefficient_order": [
+        "b0",
+        "b1",
+        "b2",
+        "a1",
+        "a2"
+      ],
+      "coefficients": [
+        1.0089115303822351,
+        -2.014911960234493,
+        1.0060052473852072,
+        -1.9973416966136541,
+        0.9973477576603491
+      ],
+      "nearest_float_words": [
+        1065427971,
+        3221288017,
+        1065403592,
+        3221203173,
+        1065308719
+      ],
+      "fit_minus_nearest_float_ULPs": [
+        0.33505666069686413,
+        -0.2944593746215105,
+        -0.3337424714118242,
+        0.4650531280785799,
+        -0.242616668343544
+      ],
+      "local_linearized_sigma_float_ULPs": [
+        180564.50421029277,
+        181914.33816642204,
+        183338.08942455973,
+        6991.974983455168,
+        13965.7067446843
+      ],
+      "fit_active_bounds": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "training_complex_rms": 0.10803259098588794,
+      "combinations": [
+        {
+          "name": "DC_denominator_1_plus_a1_plus_a2",
+          "value": 6.061046694982863e-06,
+          "float_coefficient_lattice_unit": 5.960464477539063e-08,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": -0.3125104121863842,
+          "local_linearized_sigma_in_units": 24.13280815675251
+        },
+        {
+          "name": "DC_numerator_b0_plus_b1_plus_b2",
+          "value": 4.817532949452641e-06,
+          "float_coefficient_lattice_unit": 1.1920928955078125e-07,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": 0.4123954400420189,
+          "local_linearized_sigma_in_units": 9.763692191542175
+        },
+        {
+          "name": "Nyquist_denominator_1_minus_a1_plus_a2",
+          "value": 3.9946894542740035,
+          "float_coefficient_lattice_unit": 5.960464477539063e-08,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": -0.1727229207754135,
+          "local_linearized_sigma_in_units": 27949.65224682974
+        },
+        {
+          "name": "Nyquist_numerator_b0_minus_b1_plus_b2",
+          "value": 4.029828738001935,
+          "float_coefficient_lattice_unit": 1.1920928955078125e-07,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": -0.4097670614719391,
+          "local_linearized_sigma_in_units": 727653.3556011252
+        },
+        {
+          "name": "damping_1_minus_a2",
+          "value": 0.00265224233965089,
+          "float_coefficient_lattice_unit": 5.960464477539063e-08,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": 0.242616668343544,
+          "local_linearized_sigma_in_units": 13965.7067446843
+        },
+        {
+          "name": "middle_numerator_minus_denominator_b1_minus_a1",
+          "value": -0.0175702636208388,
+          "float_coefficient_lattice_unit": 1.1920928955078125e-07,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": -0.053971877321600914,
+          "local_linearized_sigma_in_units": 361624.30217735673
+        }
+      ],
+      "unique_original_float_words_identified": false
+    },
+    {
+      "rate": 96000,
+      "color": 0.11,
+      "probe": "guarded_impulse_half",
+      "guard_status": "FAILED exact pre-impulse zero and strict right-stationarity guards;44.1k also clips startup. These formal fit combinations are descriptive and do not identify a literal zero-state reference filter.",
+      "coefficient_order": [
+        "b0",
+        "b1",
+        "b2",
+        "a1",
+        "a2"
+      ],
+      "coefficients": [
+        1.0089114039214644,
+        -2.014911689033926,
+        1.0060051026588526,
+        -1.9973416811365605,
+        0.9973477422027105
+      ],
+      "nearest_float_words": [
+        1065427970,
+        3221288016,
+        1065403590,
+        3221203172,
+        1065308718
+      ],
+      "fit_minus_nearest_float_ULPs": [
+        0.27422682754695415,
+        -0.15696175210177898,
+        0.4522048719227314,
+        -0.40511560067534447,
+        0.4980471897870302
+      ],
+      "local_linearized_sigma_float_ULPs": [
+        180559.9604499093,
+        181909.77206882686,
+        183333.49996766297,
+        6991.840356719207,
+        13965.437858394642
+      ],
+      "fit_active_bounds": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "training_complex_rms": 0.1080297693266263,
+      "combinations": [
+        {
+          "name": "DC_denominator_1_plus_a1_plus_a2",
+          "value": 6.0610661499760354e-06,
+          "float_coefficient_lattice_unit": 5.960464477539063e-08,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": -0.3121840115636587,
+          "local_linearized_sigma_in_units": 24.13229816860572
+        },
+        {
+          "name": "DC_numerator_b0_plus_b1_plus_b2",
+          "value": 4.817546390700755e-06,
+          "float_coefficient_lattice_unit": 1.1920928955078125e-07,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": 0.41250819340348244,
+          "local_linearized_sigma_in_units": 9.763484921757334
+        },
+        {
+          "name": "Nyquist_denominator_1_minus_a1_plus_a2",
+          "value": 3.994689423339271,
+          "float_coefficient_lattice_unit": 5.960464477539063e-08,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": 0.308278389275074,
+          "local_linearized_sigma_in_units": 27949.114107182875
+        },
+        {
+          "name": "Nyquist_numerator_b0_minus_b1_plus_b2",
+          "value": 4.029828195614243,
+          "float_coefficient_lattice_unit": 1.1920928955078125e-07,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": 0.04035520553588867,
+          "local_linearized_sigma_in_units": 727635.0912928714
+        },
+        {
+          "name": "damping_1_minus_a2",
+          "value": 0.0026522577972895034,
+          "float_coefficient_lattice_unit": 5.960464477539063e-08,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": -0.4980471897870302,
+          "local_linearized_sigma_in_units": 13965.437858394642
+        },
+        {
+          "name": "middle_numerator_minus_denominator_b1_minus_a1",
+          "value": -0.017570007897365514,
+          "float_coefficient_lattice_unit": 1.1920928955078125e-07,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": 0.0911920964717865,
+          "local_linearized_sigma_in_units": 361615.2048344736
+        }
+      ],
+      "unique_original_float_words_identified": false
+    },
+    {
+      "rate": 96000,
+      "color": 0.23,
+      "probe": "dense_left_full14_22",
+      "guard_status": "Held full/half windows exact; full-record44.1k startup clips. Effective transfer only; not coefficient-target recovery.",
+      "coefficient_order": [
+        "b0",
+        "b1",
+        "b2",
+        "a1",
+        "a2"
+      ],
+      "coefficients": [
+        1.000962189599524,
+        -1.9917927230274135,
+        0.9908714243192405,
+        -1.9917914035815818,
+        0.9918344398916374
+      ],
+      "nearest_float_words": [
+        1065361287,
+        3221156624,
+        1065200064,
+        3221156613,
+        1065216221
+      ],
+      "fit_minus_nearest_float_ULPs": [
+        0.4313720837235451,
+        -0.3707295451313257,
+        -0.08596844971179962,
+        -0.30241568572819233,
+        -0.3656989820301533
+      ],
+      "local_linearized_sigma_float_ULPs": [
+        31.742503325304504,
+        65.02601410968494,
+        66.73422583204604,
+        3.1958957596405124,
+        6.377982903010284
+      ],
+      "fit_active_bounds": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "training_complex_rms": 1.5838673271961565e-05,
+      "combinations": [
+        {
+          "name": "DC_denominator_1_plus_a1_plus_a2",
+          "value": 4.303631005564412e-05,
+          "float_coefficient_lattice_unit": 5.960464477539063e-08,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": 0.029469646513462067,
+          "local_linearized_sigma_in_units": 0.023378857401622096,
+          "observed_correlated_six_fit_sigma_in_units": 0.02303953865484376
+        },
+        {
+          "name": "DC_numerator_b0_plus_b1_plus_b2",
+          "value": 4.089089135095314e-05,
+          "float_coefficient_lattice_unit": 5.960464477539063e-08,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": 0.035316627472639084,
+          "local_linearized_sigma_in_units": 0.023021503904357244,
+          "observed_correlated_six_fit_sigma_in_units": 0.028304700543180964
+        },
+        {
+          "name": "Nyquist_denominator_1_minus_a1_plus_a2",
+          "value": 3.9836258434732192,
+          "float_coefficient_lattice_unit": 5.960464477539063e-08,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": 0.23913238942623138,
+          "local_linearized_sigma_in_units": 12.769760487304184,
+          "observed_correlated_six_fit_sigma_in_units": 10.215593827991194
+        },
+        {
+          "name": "Nyquist_numerator_b0_minus_b1_plus_b2",
+          "value": 3.9836263369461777,
+          "float_coefficient_lattice_unit": 5.960464477539063e-08,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": -0.4817651957273483,
+          "local_linearized_sigma_in_units": 260.094731087767,
+          "observed_correlated_six_fit_sigma_in_units": 107.4444575469752
+        },
+        {
+          "name": "damping_1_minus_a2",
+          "value": 0.008165560108362557,
+          "float_coefficient_lattice_unit": 5.960464477539063e-08,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": 0.3656989820301533,
+          "local_linearized_sigma_in_units": 6.377982903010284,
+          "observed_correlated_six_fit_sigma_in_units": 5.105872834151456
+        },
+        {
+          "name": "middle_numerator_minus_denominator_b1_minus_a1",
+          "value": -1.3194458317045132e-06,
+          "float_coefficient_lattice_unit": 1.1920928955078125e-07,
+          "unit_definition": "Smallest participating coefficient float ULP; all participating steps are powers of two, so their signed-sum lattice has this spacing. Not the ULP of the small canceled sum.",
+          "offset_from_nearest_sum_lattice_in_units": -0.06831385940313339,
+          "local_linearized_sigma_in_units": 63.741728747505576,
+          "observed_correlated_six_fit_sigma_in_units": 25.110398976459365
+        }
+      ],
+      "unique_original_float_words_identified": false,
+      "observed_correlated_six_fit_sigma_float_ULPs": [
+        12.580504039346815,
+        26.85831361154358,
+        28.752980478460497,
+        2.5548731201808628,
+        5.105872834151456
+      ]
+    }
+  ],
+  "reserved_outputs": 0
+}

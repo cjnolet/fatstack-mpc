@@ -1,0 +1,11 @@
+# Dense low-frequency and guarded impulse identification
+
+This separate study measures the public reference plugin and unchanged actual FATSTACK 0.2.7 at 44.1, 48, and 96 kHz. It adds 28 tones from 6 Hz to 17,519 Hz, including 15 below 80 Hz, and a late left-channel impulse while a quiet right-channel guard continuously wakes the graph. All settings are requested before first processing and held fixed.
+
+The first phase contains 84 actual recordings: each plugin receives four dense-LF Color settings (0, .04, .11, .23) and three guarded impulse settings (0, .04, .11), at three rates and exact full/half input. A separate C=.067 dense input uses new phases and is reserved: its 12 possible actual outputs remain unrendered until a general current-setting source law is frozen.
+
+`DECLARATION.json` specifies every frequency, phase, level, input weight, sample count, event-free parameter map, analysis window, and diagnostic gate. `FROZEN-BEFORE.json` pins these plans and literal float32 input bytes, the exact actual baseline/reference artifacts and host, source snapshots, and reusable native mechanism artifacts before new outputs. No new native source is compiled in this study. Historical frozen native build commands and SDK headers are retained; current compiler metadata does not prove an unrecorded historical compiler version.
+
+Complete raw audio at its original level and sample positions is the primary reference score, including startup and the entire guarded impulse recording. There is no output fitting, gain adjustment, time alignment, latency shift, or startup deletion. The transfer fits are separate descriptive diagnostics. They do not turn measured coefficients into per-setting targets, a lookup table, or prior-knob modifiers.
+
+The left impulse occurs at exactly 8 seconds, after exact zero left input; its tail is retained through 16 seconds. The right guard is continuously periodic. Exact pre-impulse left output, full/half scaling, right-cycle differences around the impulse, activity, and low peaks are checked before making a conditional linear interpretation. Failures are preserved under the same frozen waveform. A generic biquad fit does not prove unique proprietary float coefficients; DC remains extrapolated because the high-pass zeros prevent direct DC observation.

@@ -1,0 +1,41 @@
+{
+  "status": "PRIVATE_CANDIDATE_NOT_YET_INDEPENDENTLY_VALIDATED",
+  "source_sha256": "6bd2c88957a42fce6d155fd3069ef574a9cfae05f980886b9f2de4dbe5c138cd",
+  "version_only_containment_pass": true,
+  "version": 208,
+  "source_lock_unchanged": true,
+  "sdk_build": {
+    "tool_chunk_id": "b85095",
+    "targets": [
+      "native",
+      "arm32",
+      "arm64"
+    ],
+    "exit_code": 0,
+    "validator_errors": 0,
+    "validator_warnings": 0,
+    "compiler_warnings": "Two pre-existing unused constants kneeStart/kneeSpan on each target; unchanged from baseline."
+  },
+  "host_sim": {
+    "tool_chunk_id": "804b07",
+    "seconds": 3,
+    "rate": 44100,
+    "block": 128,
+    "checks_passed": 19,
+    "warnings": 0,
+    "failures": 0,
+    "other_checked_blocks": [
+      32,
+      512
+    ],
+    "state_roundtrip": true,
+    "alias_memory_safety": "Same-history exact alias verified separately by the scalar safety study; host simulator uses differing prior states.",
+    "desktop_average_cpu_percent": 0.4
+  },
+  "artifact_sha256": {
+    "project/plugins/Fatstack/build/native/fatstack.dylib": "3ace2edd85047e5bd84409ef2e876f0bbc3e21c2fe4caff12c0c62a7c6d8f0d8",
+    "project/plugins/Fatstack/build/Corey Nolet - VST - FATSTACK/VST/fatstack-arm32.so": "eac6c49991c5fe1fcf92502a488c37d435710ccbcae3f3358564cd581c75f2b4",
+    "project/plugins/Fatstack/build/Corey Nolet - VST - FATSTACK/VST/fatstack-arm64.so": "f8c1c3b6262e0007c50fbad06e40989e89e446343bef0fa45b4cf54516e3075a"
+  },
+  "no_install_restart_or_publication": true
+}

@@ -1,0 +1,31 @@
+{
+  "scope": "ONE new private scalar-audio graph on canonical H0. Existing data are selection only. Prepared and built before any native audio; stop for parent source/plan review.",
+  "measured_rate_gate": "All new audio expressions apply only when identifiedHpPair!=0 (44.1/48/96k). The original fallback expressions are literally retained for other rates and sleeping/bypass branches.",
+  "audio_changes": [
+    "Compressor input X rounds through float; float X times float reduction rounds float; result times float rawMakeup rounds float.",
+    "Limiter input times float 1.011566162109375 rounds float. Existing Tables::limit receives double(driven)*ceiling in its original output coordinates.",
+    "Existing limiter result rounds through float before independent Output trim; Tables::limit itself is unchanged."
+  ],
+  "extreme_finite_policy": "At measured compressor and limiter scalar boundaries only, clamp finite double to +/-float max before float conversion. Float-operand products use exact double product then clamped float conversion: identical normal scalar rounding, declared saturation outside float range. Existing raw nonfinite-input sanitization remains unchanged; no new NaN rule or unrelated protection.",
+  "unchanged": [
+    "All Color source bytes, internal state, coefficients, targets, controls and clocks.",
+    "Every threshold/detector/envelope/reduction calculation and linearGain calibration.",
+    "Every parameter map, idle-gate rule, output trim and Tables::limit law."
+  ],
+  "prohibited": "No fitting/retuning, endpoint accumulation, prior-control target modifier, LUT/history correction, reserved .067 scoring, new reference recording, product/source/Git/device mutation.",
+  "broad_gate": [
+    "All 1056 whole H0 native recordings must reproduce prior ARM golden bytes exactly; all H1 samples finite.",
+    "At each rate in each of legacy616/v6fresh243/v7ref84, audio-only mean full raw RMS must strictly improve H0.",
+    "No corpus/rate worst full raw maximum may grow by >1e-6 FS; static C0 full raw 1e-6 pass count may not decrease.",
+    "All 162 meaningful four-control plus 72 meaningful Color matched-time windows must stay within 1e-6 FS of H1 own cold/static history."
+  ],
+  "witness_gate": "On three complete 96k F0 precision witnesses, H0 must reproduce actual FATSTACK bytes; H1 left channel must equal all 288051 reference float words. Report stereo and left raw differences without alignment, normalization or gain fit.",
+  "reporting": "Retain every per-case/rate/cohort raw max/RMS regression and raw 1e-6 pass/fail, including startup/events/tails. No source adjustment after any scores.",
+  "safety_followup": "After source review, sanitizer and extreme finite/nonfinite-input checks at measured and fallback rates. Verify no measuredAudioFloat change to normal/subnormal multiplication and literal fallback output equality.",
+  "decision": "Any failed broad/witness/safety gate rejects promotion. Passing reused data remains selection only; independently frozen new full-plugin validation and artifact checks required before any promotion.",
+  "sources": {
+    "H0.cpp": "ced2fbc53d2e99fdeddacf2992fad0de21e7e36ca637c7840bc34cf210213857",
+    "H1.cpp": "85e1f00f6324dedfb102a526fba66e20ba0af4d209dd8bc8e95a0043002b3408"
+  },
+  "cases": 1056
+}

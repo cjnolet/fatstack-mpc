@@ -1,0 +1,28 @@
+{
+  "scope": "Approved sixteen-output silent-first observational extension. No new target model, coefficient law, LUT, endpoint policy, previous-knob modifier, production source or deployment.",
+  "rates": [
+    48000,
+    96000
+  ],
+  "block": 128,
+  "warmup_cycles": 0,
+  "colors": [
+    0.0,
+    0.11
+  ],
+  "parameters": "Fixed fromtime0: F0, normalizedGain.5, Color0/.11; baselineOutput.8 anchored0dB; no events.",
+  "input": "Exactly8s stereo positive digitalzero then exact22s live bytes from frozen dense input. Full/half suffixes unchanged;8s divisibleby128and32 atbothrates. No rightguard or any audio before8s.",
+  "actual_outputs": 16,
+  "products": [
+    "public reference",
+    "unchanged actual FATSTACK0.2.7"
+  ],
+  "reserved_outputs": 0,
+  "primary": "Complete raw30-second baseline/reference stereo scores including prefix, firstwake, every residual and tail, same original positions/levels. No alignment, normalization, fitted gain, shift or deletion.",
+  "history_intervention_diagnostic": "Separately compare planned live suffix at8..30s against already pinned immediate-audio0..22s output within each product. Known input-onset correspondence is a declared history intervention, not fitted alignment of accuracy scores. Compare C0 controls and Color/C0 transfer jointly; do not claim intended targets or exact internal nodes.",
+  "diagnostics": "Prefix floor; complete and live full-vs2*half; first128/first4096 afteronset; same relative2-4/10-12/14-22s dense windows, peaks and64frame activity; per-tone transfer and full five-coefficient covariance; six correlated time/channel fits, cancellation sums/lattice offsets; no unique word assumption. All failed gates preserved.",
+  "fit_method": "Reuse unchanged frozen dense analysis.fit, bounds/tolerances and frequencies. Primary fit: left/full atlive14-22s (absolute22-30s); otherchannel/time/half held out from thatfit. Effective relative transfer only;DC extrapolated.",
+  "native_predictions": "Before new actual outputs, reuse exact frozen H0/H1/OLD-RAMP libraries for8conditions\u00d73=24own-source mechanism predictions. No H2 or other candidate. Freeze audio hashes and preserve all errors. All8H0 outputs must byte-match the new actual baseline. RejectedH1/OLD-RAMP stay ineligible for promotion regardless of this narrow outcome.",
+  "interpretation": "A changed first-wake response can distinguish activation/control-history mechanisms, but firstwake aftersilence is not automatically an intended coefficient-target observation. Unchanged output can reflect updates duringsilence or another initialization law. Full/half exactness does not prove LTI;C0 proxy and finite-state/hosteffects remain limitations.",
+  "no_expansion": "No reservedC.067 output, parameter excursion, waveformretune or newactual condition underthislock."
+}

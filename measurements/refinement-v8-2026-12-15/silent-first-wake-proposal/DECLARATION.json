@@ -1,0 +1,23 @@
+{
+  "scope": "Existing-data reuse/prior audit only. No new actual reference/baseline recordings, input generation, candidate source, coefficient target, LUT, endpoint rule, or device/Git operation.",
+  "prior_findings": "v6/color-history contains genuine never-active fixedC.04/96k at1.75/2.75s; no earlier audio/warmup. Static Color remains .04 throughout, with only Fatness0 no-ops. Thus silent-first wake has a partial precedent. v7/first-color-wake starts right audio atframe0 and does not cover it.",
+  "prior_native_search": "The v6 driver/render/report performs reference-history comparisons only. Text/source search found no earlier H0/H1/OLD-RAMP native scoring of these exact never_active inputs; source models already remain frozen and rejected where applicable.",
+  "native_mechanisms": [
+    "H0 frozen207",
+    "H1 rejected float target/double state/absolute interpolation",
+    "OLD-RAMP rejected float target/float state/accumulation"
+  ],
+  "cases": 24,
+  "native_outputs": 72,
+  "actual_new_outputs": 0,
+  "primary": "Complete raw stereo model/reference scores at original positions and levels, including silence/noise/startup. No gain fit, alignment, shift, startup deletion, or normalization.",
+  "diagnostic_windows": [
+    "first128 afterpulse",
+    "first4096 afterpulse",
+    "clean32768 afterpulse",
+    "following32768 noise"
+  ],
+  "transfer_diagnostic": "For never_active/active_gap only, subtract each separately recorded no-pulse output from pulse output as a labeled diagnostic; take the32768-frame clean tail and direct complex Fourier sums at the same28 dense frequencies. Divide C.04/C0 per channel; apply the unchanged dense generic stable fit and covariance. C0 is independently rounded and paired subtraction does not establish exact internal nodes/words. Compare descriptive sums to existing audio-at0 dense fits, with input/history/state differences explicit.",
+  "fit_bounds_and_method": "Exactly reuse frozen dense-lf/analysis.py fit(), including 5..300Hz and all other unchanged bounds/tolerances. No bandwidth fit or quantization.",
+  "limitations": "Short paired impulse-derived transfer cannot establish target calculation or remove unknown finite-state/host-split effects. These are existing-data mechanism diagnostics, not fresh model validation."
+}

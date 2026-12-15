@@ -1,0 +1,90 @@
+{
+  "status": "FINAL_METADATA_THEN_SIGNED_BEFORE_ANY_AUDIO",
+  "new_bundle": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/scalar-candidate/project/build-mac/FATSTACK_artefacts/Release/VST3/FATSTACK.vst3",
+  "old_bundle": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/dist/0.2.7/FATSTACK.vst3",
+  "new_binary_sha256": "bed9574769e7ef22e95f203239bdd1c37bc6d3a1a9cfb7a598337f71bba28493",
+  "old_binary_sha256": "56b19f3d84766a15e8809a541e651f0acbbf3c98674226fd660adcd4adb6ad12",
+  "candidate_source_sha256": "6bd2c88957a42fce6d155fd3069ef574a9cfae05f980886b9f2de4dbe5c138cd",
+  "selected_metadata_only_delta": true,
+  "candidate_bundle_files": {
+    "Contents/Info.plist": "5c9bc25439d645c0c82fefc500b4105382b580ef9927b4ac153da265bd71e96b",
+    "Contents/MacOS/FATSTACK": "bed9574769e7ef22e95f203239bdd1c37bc6d3a1a9cfb7a598337f71bba28493",
+    "Contents/PkgInfo": "d06a80ba92de0833d0ed03de1b02b7c8913f126d9e8c8931b190765dd5d83b11",
+    "Contents/Resources/Content/LICENSE.txt": "c0b6de314037f114f69e8ab36d80e78ab50eb6c0a5f77e60ce028a2f6f188349",
+    "Contents/Resources/Content/THIRD_PARTY_NOTICES.txt": "cc96faa40cc54a694603c171edc3b19fa973acc4de3c2f012aec41227c037592",
+    "Contents/Resources/moduleinfo.json": "1f59dc32bb643114a5d5907c7c7d026f268bff06c32938053356da662f9cd8e6",
+    "Contents/_CodeSignature/CodeResources": "60c951acf6ca5fad9bd9d783c33b3fc74fe25999d8de7b7937963f603f6e6722"
+  },
+  "old_bundle_files": {
+    "Contents/Info.plist": "8315f103939f8dde7553a50419ca29db9331e26d108c472cbcf97d0261905157",
+    "Contents/MacOS/FATSTACK": "56b19f3d84766a15e8809a541e651f0acbbf3c98674226fd660adcd4adb6ad12",
+    "Contents/PkgInfo": "d06a80ba92de0833d0ed03de1b02b7c8913f126d9e8c8931b190765dd5d83b11",
+    "Contents/Resources/Content/LICENSE.txt": "c0b6de314037f114f69e8ab36d80e78ab50eb6c0a5f77e60ce028a2f6f188349",
+    "Contents/Resources/Content/THIRD_PARTY_NOTICES.txt": "cc96faa40cc54a694603c171edc3b19fa973acc4de3c2f012aec41227c037592",
+    "Contents/Resources/moduleinfo.json": "e94f12e7d3cd3f32c3268bbeb0289c90ff5f835004182f64ac6839c870660419",
+    "Contents/_CodeSignature/CodeResources": "8f6788f9ff42fe053c9cc585b14c0d2ba78d2cd04e35fa5b3e29cd496c7c3131"
+  },
+  "signed_changed_paths_only": [
+    "Contents/MacOS/FATSTACK",
+    "Contents/_CodeSignature/CodeResources"
+  ],
+  "moduleinfo_sha256": "1f59dc32bb643114a5d5907c7c7d026f268bff06c32938053356da662f9cd8e6",
+  "signature_and_architecture_checks": [
+    {
+      "command": [
+        "/usr/bin/codesign",
+        "--verify",
+        "--deep",
+        "--strict",
+        "--verbose=2",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/scalar-candidate/project/build-mac/FATSTACK_artefacts/Release/VST3/FATSTACK.vst3"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/scalar-candidate/project/build-mac/FATSTACK_artefacts/Release/VST3/FATSTACK.vst3: valid on disk\n/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/scalar-candidate/project/build-mac/FATSTACK_artefacts/Release/VST3/FATSTACK.vst3: satisfies its Designated Requirement\n"
+    },
+    {
+      "command": [
+        "/usr/bin/codesign",
+        "-d",
+        "--verbose=4",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/scalar-candidate/project/build-mac/FATSTACK_artefacts/Release/VST3/FATSTACK.vst3"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "Executable=/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/scalar-candidate/project/build-mac/FATSTACK_artefacts/Release/VST3/FATSTACK.vst3/Contents/MacOS/FATSTACK\nIdentifier=com.coreynolet.fatstack\nFormat=bundle with Mach-O universal (x86_64 arm64)\nCodeDirectory v=20400 size=17264 flags=0x2(adhoc) hashes=533+3 location=embedded\nVersionPlatform=1\nVersionMin=720896\nVersionSDK=1769472\nHash type=sha256 size=32\nCandidateCDHash sha256=44f1ed48f7ee2f4d43bdb4c1f68102acce0a0499\nCandidateCDHashFull sha256=44f1ed48f7ee2f4d43bdb4c1f68102acce0a0499500c6db3f013426f5a79a511\nHash choices=sha256\nCMSDigest=44f1ed48f7ee2f4d43bdb4c1f68102acce0a0499500c6db3f013426f5a79a511\nCMSDigestType=2\nExecutable Segment base=0\nExecutable Segment limit=5816320\nExecutable Segment flags=0x0\nPage size=16384\nCDHash=44f1ed48f7ee2f4d43bdb4c1f68102acce0a0499\nSignature=adhoc\nInfo.plist entries=11\nTeamIdentifier=not set\nSealed Resources version=2 rules=13 files=3\nInternal requirements count=0 size=12\n"
+    },
+    {
+      "command": [
+        "/usr/bin/lipo",
+        "-archs",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/scalar-candidate/project/build-mac/FATSTACK_artefacts/Release/VST3/FATSTACK.vst3/Contents/MacOS/FATSTACK"
+      ],
+      "returncode": 0,
+      "stdout": "x86_64 arm64\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/codesign",
+        "--verify",
+        "--deep",
+        "--strict",
+        "--verbose=2",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/dist/0.2.7/FATSTACK.vst3"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/dist/0.2.7/FATSTACK.vst3: valid on disk\n/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/dist/0.2.7/FATSTACK.vst3: satisfies its Designated Requirement\n"
+    }
+  ],
+  "sign_command": [
+    "/usr/bin/codesign",
+    "--force",
+    "--deep",
+    "--sign",
+    "-",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/scalar-candidate/project/build-mac/FATSTACK_artefacts/Release/VST3/FATSTACK.vst3"
+  ],
+  "no_source_changes_or_audio_outputs": true
+}

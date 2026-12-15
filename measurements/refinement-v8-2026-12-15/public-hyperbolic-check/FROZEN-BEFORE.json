@@ -1,0 +1,28 @@
+{
+  "before_public_math_output": true,
+  "question": "Does nominal RBJ bandwidth1.9 combined with either published scalar fastapprox sinh function mathematically reduce to the existing coarse effective bandwidth1.893?",
+  "scope": "Three declared math functions, one nominal bandwidth, three rates/four frequencies. No parameter fit, audio render, plugin inspection, DSP source or setting change.",
+  "limits": "The existing1.893 is a coarse model parameter, not a directly observed reference internal constant. This cannot reject arbitrary joint gain/trig/control models or identify the reference implementation.",
+  "files": {
+    "run.py": "c60fe3745129b78ad8cafb501691ae6ebd8b98fd1163b49eac5611c738af5235",
+    "check.cpp": "bd6980b442447c153ca8cbd0a329889007f55334903e1ab1de01b7ba4addc2d6",
+    "PUBLIC-PROVENANCE.json": "07e4876f461bf8948201cc55035077ca529d6a71d5060506b728930cf576e130",
+    "public/cast.h": "f6399c2b62dfa22a71e234ef7496f9c9ffa9f35c8c41849bbbbe52d1733a3585",
+    "public/fastexp.h": "2291d6318f048151654cd633c1dd00c461570274c802f6e9552760d759226d44",
+    "public/fasthyperbolic.h": "40963b679847ebbb420f73f6613be5d53b8fcef6584b8a73e52730f2646c4d6e",
+    "public/sse.h": "7396daa1a9abef8b652541cc192375c4a252c82ae2659d5b4f15c20921ed3f56"
+  },
+  "command": [
+    "clang++",
+    "-std=c++17",
+    "-O3",
+    "-ffp-contract=off",
+    "-fno-fast-math",
+    "-isystem",
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/public-hyperbolic-check/check.cpp",
+    "-o",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/public-hyperbolic-check/check"
+  ],
+  "compiler_version": "Apple clang version 21.0.0 (clang-2100.3.34.2)\nTarget: arm64-apple-darwin25.6.0\nThread model: posix\nInstalledDir: /Library/Developer/CommandLineTools/usr/bin\n"
+}

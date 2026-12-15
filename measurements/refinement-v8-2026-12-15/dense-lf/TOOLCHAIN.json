@@ -1,0 +1,77 @@
+{
+  "scope": "Current execution environment and exact reused native artifacts. No compiler is invoked to create a new model in this study; original build commands and frozen SDK/header copies are separately pinned. Current compiler version is not asserted to prove an unrecorded historical compiler version.",
+  "python": "3.13.5 (main, Jun 11 2025, 15:36:57) [Clang 17.0.0 (clang-1700.0.13.3)]",
+  "python_executable": "/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/.sdk-tools/zigenv/bin/python",
+  "platform": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "clang": {
+    "command": [
+      "/Library/Developer/CommandLineTools/usr/bin/clang++",
+      "--version"
+    ],
+    "output": "Apple clang version 21.0.0 (clang-2100.3.34.2)\nTarget: arm64-apple-darwin25.6.0\nThread model: posix\nInstalledDir: /Library/Developer/CommandLineTools/usr/bin\n"
+  },
+  "sdk_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+  "sdk_version": {
+    "command": [
+      "xcrun",
+      "--show-sdk-version"
+    ],
+    "output": "27.0\n"
+  },
+  "reused_native_build_commands": {
+    "H0": {
+      "command": [
+        "clang++",
+        "-std=c++17",
+        "-O3",
+        "-shared",
+        "-dynamiclib",
+        "-fvisibility=hidden",
+        "-isystem",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+        "-I/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/static-color-id/arithmetic-comparison/sdk",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/static-color-id/arithmetic-comparison/native-build/H0/bridge.cpp",
+        "-o",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/static-color-id/arithmetic-comparison/native-build/H0/render.dylib"
+      ],
+      "returncode": 0
+    },
+    "H1": {
+      "command": [
+        "clang++",
+        "-std=c++17",
+        "-O3",
+        "-shared",
+        "-dynamiclib",
+        "-fvisibility=hidden",
+        "-isystem",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+        "-I/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/static-color-id/arithmetic-comparison/sdk",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/static-color-id/arithmetic-comparison/native-build/H1/bridge.cpp",
+        "-o",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/static-color-id/arithmetic-comparison/native-build/H1/render.dylib"
+      ],
+      "returncode": 0
+    },
+    "OLD-RAMP": {
+      "command": [
+        "clang++",
+        "-std=c++17",
+        "-O3",
+        "-shared",
+        "-dynamiclib",
+        "-fvisibility=hidden",
+        "-isystem",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+        "-I/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/static-color-id/arithmetic-comparison/sdk",
+        "-DOLD_RAMP=1",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/static-color-id/arithmetic-comparison/native-build/OLD-RAMP/bridge.cpp",
+        "-o",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/static-color-id/arithmetic-comparison/native-build/OLD-RAMP/render.dylib"
+      ],
+      "returncode": 0
+    }
+  }
+}
