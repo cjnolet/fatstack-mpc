@@ -26,11 +26,15 @@ int main() {
     for (int rate : {44100, 48000, 96000, 192000, 384000}) for (int channels : {1, 2}) {
         void* canonical = canonical_create();
         FatstackSkin skin;
-        require(skin.numParams() == 15, "Skin parameter count changed");
+        require(skin.numParams() == 17, "Skin parameter count changed");
         const char* ids[] = {"output", "fatness", "color", "gain", "oversampling", "auto_gain", "mix",
                              "meter_in_l", "meter_in_r", "meter_out_l", "meter_out_r",
                              "clip_in_l", "clip_in_r", "clip_out_l", "clip_out_r"};
         for (int i = 0; i < 15; ++i) require(skin.param(i).id == ids[i], "Skin parameter order changed");
+        require(skin.param(15).id == "ui_oversampling_menu" && !skin.param(15).automatable,
+                "Appended popup state identity/automation changed");
+        require(skin.param(16).id == "ui_mix_popup" && !skin.param(16).automatable,
+                "Appended Mix popup identity/automation changed");
         require(skin.param(0).min == -24 && skin.param(0).max == 12, "Skin Output range changed");
         skin.set(0, 0); skin.set(4, 0); skin.set(5, 0); skin.set(6, 100);
         canonical_set(canonical, 0, 0);

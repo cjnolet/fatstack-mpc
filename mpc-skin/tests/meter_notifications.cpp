@@ -67,7 +67,7 @@ int main(int argc, char** argv) {
             Host host;
             active = &host;
             AEffect* effect = entry(callback);
-            require(effect != nullptr && effect->numParams == 15, "Plugin identity changed");
+            require(effect != nullptr && effect->numParams == 17, "Plugin identity changed");
             effect->dispatcher(effect, effOpen, 0, 0, nullptr, 0);
             effect->dispatcher(effect, effSetSampleRate, 0, 0, nullptr, float(rate));
             effect->dispatcher(effect, effSetBlockSize, 0, block, nullptr, 0);

@@ -56,21 +56,72 @@ for name, parameter in controls.items():
     x,y,w,h = bounds(e)
     assert x>=0 and y>=0 and x+w<=1280 and y+h<=628
     for later in root_entries[root_entries.index(e)+1:]:
+        if later['componentData']['name'] in ('Oversampling popup','Mix popup'):
+            continue  # separately checked conditional modal; hidden by default
         assert not intersects(bounds(e), bounds(later)), f'A later widget covers {name}'
 for name, e in children.items():
     x,y,w,h = bounds(e)
     assert x>=0 and y>=0 and w>0 and h>0 and x+w<=1280 and y+h<=628, name
 
-# A native MenuOverlay enumerates the VST's choices. ComboBox has no VST list.
+# External VST2 native menu labels are blank on real MPC firmware. The fix
+# must contain actual captioned Buttons, not just a declared option list.
 os = children['Oversampling']
 osdef = defs[os['componentData']['type']]
 replacements = {x['key']: x['value'] for x in page['replacementStrings']}
 assert replacements['Parameter 4'] == ['1x', '2x', '4x', '8x']
-assert any(a['onAction']=='Mouse Down' and a['handler']=='Show Overlay' and a['additionalData']=='menu overlay' for a in osdef['actions'])
-assert any(a['onAction']=='Enter Pressed' and a['handler']=='Show Overlay' for a in osdef['actions'])
-assert defs['menu overlay']['componentsData'][0]['componentData']['type']=='MenuOverlay'
-assert not any(e['componentData']['type']=='ComboBox' for d in defs.values() for e in d['componentsData'])
+assert replacements['Parameter 15'] == ['Closed','Open']
+assert not any(e['componentData']['type'] in ('ComboBox','MenuOverlay') for d in defs.values() for e in d['componentsData'])
 assert any(e['componentData']['data'].get('type')=='Value' for e in osdef['componentsData'])
+opener = osdef['componentsData'][-1]
+assert opener['componentData']['type']=='Button' and binding(opener)=={'Data':'Parameter 15'}
+assert opener['componentData']['data']['buttonId']==1 and opener['componentData']['data']['numButtonsInGroup']==2
+assert opener['bounds']['acceptsHWFocus']=='No'
+assert bounds(opener)[2:]==bounds(os)[2:]
+assert Image.open(skins/'popup-field.png').getchannel('A').getextrema()==(0,0)
+assert any(a['onAction']=='Enter Pressed' and a['handler']=='Toggle Switch' and a['handleName']=='Parameter 15' for a in osdef['actions'])
+popup = children['Oversampling popup']
+assert root_entries[-2] is popup and root_entries[-1]['componentData']['name']=='Mix popup', 'Modals must be above every ordinary control'
+assert popup['bounds']['showWhenDataModelInvalid']=='Hide'
+assert popup['bounds']['additionalInvalidatingHandles']==['IndexedEnabling/1/2/Parameter 15']
+assert binding(popup)=={'Data':'Parameter 4'} and bounds(popup)==(0,0,1280,628)
+items = defs[popup['componentData']['type']]['componentsData']
+backdrop = items[0]
+assert backdrop['componentData']['type']=='Button' and bounds(backdrop)==(0,0,1280,628)
+assert binding(backdrop)=={'Data':'Parameter 15'}
+assert backdrop['componentData']['data']['buttonId']==0 and backdrop['componentData']['data']['numButtonsInGroup']==2
+rows=[e for e in items if e['componentData']['name'].startswith('choose ')]
+assert [e['componentData']['name'] for e in rows]==['choose 1x','choose 2x','choose 4x','choose 8x']
+assert [e['componentData']['data']['buttonId'] for e in rows]==[0,1,2,3]
+for e in rows:
+    assert e['componentData']['type']=='Button' and not binding(e), 'Rows must inherit the Oversampling binding'
+    assert e['componentData']['data']['numButtonsInGroup']==4 and e['bounds']['acceptsHWFocus']=='No'
+    for key in ('onImage','offImage'):
+        im=Image.open(skins/e['componentData']['data'][key]).convert('RGBA')
+        assert im.size==bounds(e)[2:]==(184,44)
+        pixels=np.asarray(im)
+        # The right-hand caption region must contain baked bright text.
+        assert np.count_nonzero((pixels[8:36,42:96,:3].min(axis=2)>220))>10 if key=='offImage' else np.count_nonzero((pixels[8:36,42:96,0]>220)&(pixels[8:36,42:96,1]>190))>10
+    for later in items[items.index(e)+1:]:
+        if later['componentData']['name']=='close selected '+e['componentData']['name'][7:]:
+            continue  # selected radio rows emit no event; a conditional close target is required
+        assert not intersects(bounds(e),bounds(later)), 'A later widget swallows a choice-row tap'
+assert not (skins/'popup-close.png').exists(), 'Close-X asset returned'
+assert len(items)==10 and all('close popup'!=e['componentData']['name'] for e in items)
+selected=[e for e in items if e['componentData']['name'].startswith('close selected ')]
+assert len(selected)==4
+for index,(row,target) in enumerate(zip(rows,selected)):
+    assert bounds(target)==bounds(row) and binding(target)=={'Data':'Parameter 15'}
+    assert target['componentData']['type']=='Button'
+    assert target['componentData']['data']['buttonId']==0 and target['componentData']['data']['numButtonsInGroup']==2
+    assert target['bounds']['acceptsHWFocus']=='No' and target['bounds']['showWhenDataModelInvalid']=='Hide'
+    assert target['bounds']['additionalInvalidatingHandles']==[f'IndexedEnabling/{index}/4/Parameter 4']
+    for key in ('onImage','offImage'):
+        im=Image.open(skins/target['componentData']['data'][key])
+        assert im.size==bounds(target)[2:] and im.getchannel('A').getextrema()==(0,0)
+# All four choices have distinct static captions on both selected/unselected assets.
+for key in ('onImage','offImage'):
+    assert len({(skins/e['componentData']['data'][key]).read_bytes() for e in rows})==4
+
 auto = children['Auto Gain']
 assert auto['componentData']['type']=='Button'
 button = auto['componentData']['data']
@@ -163,14 +214,39 @@ for parameter in range(7,11):
 for name in ('meter scale 31','meter scale 999'):
     assert bounds(children[name])[2:]==Image.open(skins/'meter-scale.png').size==(43,240)
 
-# Mix is a live draggable numeric pill, with no fixed number in its sprite.
+# Tapping MIX opens its own large horizontal slider; no close-X controls.
 mix = defs[children['Mix']['componentData']['type']]
-assert mix['componentsData'][0]['componentData']['type']=='Knob'
-assert mix['componentsData'][0]['componentData']['data']['dragOrientation']=='Horizontal'
-assert mix['componentsData'][1]['componentData']['data']['type']=='Value'
-assert Image.open(skins/'mix-live.png').getchannel('A').getextrema()==(0,0)
+assert mix['componentsData'][0]['componentData']['data']['type']=='Value'
+trigger=mix['componentsData'][-1]
+assert trigger['componentData']['type']=='Button' and binding(trigger)=={'Data':'Parameter 16'}
+assert Image.open(skins/'mix-popup-field.png').getchannel('A').getextrema()==(0,0)
+assert replacements['Parameter 16']==['Closed','Open']
+assert any(a['onAction']=='Enter Pressed' and a['handler']=='Toggle Switch' and a['handleName']=='Parameter 16' for a in mix['actions'])
+mp=children['Mix popup']
+assert binding(mp)=={'Data':'Parameter 6'}
+assert mp['bounds']['showWhenDataModelInvalid']=='Hide' and mp['bounds']['additionalInvalidatingHandles']==['IndexedEnabling/1/2/Parameter 16']
+mc=defs[mp['componentData']['type']]['componentsData']
+assert len(mc)==4 and binding(mc[0])=={'Data':'Parameter 16'}
+assert mc[0]['componentData']['type']=='Button' and mc[0]['componentData']['data']['buttonId']==0
+slider=mc[-1]
+assert slider['componentData']['name']=='Mix slider' and slider['componentData']['type']=='Knob' and not binding(slider)
+assert slider['componentData']['data']['dragOrientation']=='Horizontal'
+assert mc[-2]['componentData']['data']['type']=='Value' and not intersects(bounds(mc[-2]),bounds(slider)), 'Mix value swallows slider touches'
+sw,sh=bounds(slider)[2:]
+frames=slider['componentData']['data']['numFrames']
+image=Image.open(skins/slider['componentData']['data']['filmStrip']).convert('RGBA')
+assert image.size==(sw,sh*frames)==(372,44*127)
+pixels=np.asarray(image).reshape(frames,sh,sw,4)
+centres=[]
+for frame in range(frames):
+    ys,xs=np.where((pixels[frame,:,:,:3]==(255,237,0)).all(axis=2)&(np.indices((sh,sw))[0]>=11)&(np.indices((sh,sw))[0]<=18))
+    assert len(xs)>10 and xs.min()>0 and xs.max()<sw-1, 'Mix thumb clips at an endpoint'
+    centres.append(xs.mean())
+assert np.all(np.diff(centres)>=0) and centres[-1]-centres[0]>345, 'Mix slider fails to span dry to wet'
+assert not any('close' in e['componentData']['name'].lower() for e in mc), 'A close-X widget returned to Mix'
 for name in ('value-box.png','output-value.png','mix-value.png'):
     assert Image.open(skins/name).getchannel('A').getextrema()==(0,0)
+
 qlinks = json.loads((skins/'Q-Links.json').read_text())
 mapping = qlinks['Screen Mode Q-Links']['map'][0]
 assert mapping['Bank Direction']=='RowTopDown'
@@ -187,4 +263,4 @@ for row,percent in enumerate((0,25,50,75,100)):
     ImageDraw.Draw(crop).text((192,39),f'{percent}%',font=f,anchor='mm',fill='#ffed00')
     contact.alpha_composite(crop,(0,row*70))
 contact.save(root/'mix-regression-preview.png')
-print('PASS FreqHeads live controls, 4-choice tap menu, dark-metal animated knobs, meter-aligned unnumbered fader marks, +6 dB peak-only red overlays, Q-Links and original branding')
+print('PASS FreqHeads live controls, 4 captioned choices and live Mix slider, no close-X controls, dark-metal animated knobs, meter-aligned unnumbered fader marks, +6 dB peak-only red overlays, Q-Links and original branding')

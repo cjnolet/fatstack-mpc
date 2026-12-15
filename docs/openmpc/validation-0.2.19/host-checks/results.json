@@ -1,0 +1,299 @@
+{
+  "status": "PASS",
+  "error": null,
+  "source_changed_during_checks": false,
+  "source_files_sha256": {
+    "plugins/Fatstack/src/Fatstack.cpp": "cd222a15fb8958be849d248eec19171361c945f36261cad92431e91d5a3331ce",
+    "plugins/Fatstack/src/FatstackCore.h": "4be0cfdf9e69ac453e87504245d8b495bb21cc2a8922a1b2728228c51ded78d2",
+    "plugins/Fatstack/src/FastApproxMath.h": "045045860b5fbb610c57577b8781e4450ddf5c80eace18657dce2f45b2df6ed4",
+    "CORE-SYNC.json": "d2b5fea7a10bd5c6fb5a391083613a8909b4a83668441481fdc4f81e0625975c",
+    "tests/preset_host.cpp": "f2e46051bb0661ed455f36144d6bd12741adde33afa4052a83829b847481d8a9",
+    "tests/meter_notifications.cpp": "c5697e2fd1700f9b68f372ac81b01f5fb1cf7765dd474295a7df5079a04d64de",
+    "tests/meter_idle.cpp": "dd9f49fb7ab15fdfed88171e288831811d87e4263017b42cdee7b5668bfaae35",
+    "tests/meter_aware_host.py": "4ec5839faa46c2661cdcd30da67104e0677f642cd258c983d8bfb48854bb7092",
+    "tests/run_plugin_hosts.py": "b7aeabfbfe7c212ae84d3579b829c06466de8d0134da9b13552d830d6611bfa2"
+  },
+  "built_native_sha256": "358e24b9668f05f75169498b06ed1e43e8a6e7f95516fc9e024d79d73d0d62d4",
+  "audio_baseline": "[repository]/mpc-skin/integration-v0213/output12-audio-control/fatstack-v0210-core206.dylib",
+  "audio_baseline_sha256": "0de1e0ac58e2ab2bcb1f1931b67a3ebd499538dbf68c99747cffe939ce85b983",
+  "audio_baseline_source_sha256": {
+    "Fatstack.cpp": "7f8097d2d1dbfc59e19ba2b83fdebfc4aaa6ee2587701489cbab3abf49bb4bc0",
+    "FatstackCore.h": "7f22d850643119147db289adc8eeef4f5602421f89d7e5c564e39fe8907fabc9",
+    "FastApproxMath.h": "045045860b5fbb610c57577b8781e4450ddf5c80eace18657dce2f45b2df6ed4"
+  },
+  "legacy_binary_sha256": {
+    "v023": "a4554bcbc1de0b8d11f99c7043696a2aa7e343a5192392d03bfb1c773521f389",
+    "v024": "ff4552e528beac22a51826b492e3cb850d315afcb5cf5b9b9dbc222343eda58d",
+    "meter_baseline": "1ed9f661eda645599a1402d09b31a029b245a01ef64b33ebed6e6120c68b163e"
+  },
+  "checks": [
+    {
+      "check": "meter-aware-host",
+      "command": [
+        "[mpc-sdk]/.sdk-tools/zigenv/bin/python",
+        "[repository]/mpc-skin/tests/meter_aware_host.py",
+        "--sdk",
+        "[mpc-sdk]",
+        "--python",
+        "[mpc-sdk]/.sdk-tools/zigenv/bin/python",
+        "--plugin",
+        "[repository]/mpc-skin/plugins/Fatstack/build/native/fatstack.dylib"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "expected_error_contains": null,
+      "status": "PASS"
+    },
+    {
+      "check": "compile-preset-host",
+      "command": [
+        "clang++",
+        "-std=c++17",
+        "-O2",
+        "-ffp-contract=off",
+        "-fno-omit-frame-pointer",
+        "-isystem",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+        "-I[mpc-sdk]/framework",
+        "[repository]/mpc-skin/tests/preset_host.cpp",
+        "-o",
+        "[temporary]"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "expected_error_contains": null,
+      "status": "PASS"
+    },
+    {
+      "check": "negative-control-v024-preset-refresh",
+      "command": [
+        "[temporary]",
+        "[historical-fixtures]/mpc-skin/plugins/Fatstack/build/native/fatstack-v0.2.4.dylib"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "expected_error_contains": "Preset selection did not publish all seven screen controls",
+      "status": "PASS"
+    },
+    {
+      "check": "preset-host-native",
+      "command": [
+        "[temporary]",
+        "[repository]/mpc-skin/plugins/Fatstack/build/native/fatstack.dylib"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "expected_error_contains": null,
+      "status": "PASS"
+    },
+    {
+      "check": "compile-meter-host",
+      "command": [
+        "clang++",
+        "-std=c++17",
+        "-O2",
+        "-ffp-contract=off",
+        "-fno-omit-frame-pointer",
+        "-isystem",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+        "-I[mpc-sdk]/framework",
+        "[repository]/mpc-skin/tests/meter_notifications.cpp",
+        "-o",
+        "[temporary]"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "expected_error_contains": null,
+      "status": "PASS"
+    },
+    {
+      "check": "meter-host-native-and-legacy-state",
+      "command": [
+        "[temporary]",
+        "[repository]/mpc-skin/plugins/Fatstack/build/native/fatstack.dylib",
+        "[historical-fixtures]/mpc-skin/plugins/Fatstack/build/native/fatstack-v0.2.3.dylib"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "expected_error_contains": null,
+      "status": "PASS"
+    },
+    {
+      "check": "compile-meter-idle-host",
+      "command": [
+        "clang++",
+        "-std=c++17",
+        "-O2",
+        "-ffp-contract=off",
+        "-fno-omit-frame-pointer",
+        "-isystem",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+        "-I[mpc-sdk]/framework",
+        "[repository]/mpc-skin/tests/meter_idle.cpp",
+        "-o",
+        "[temporary]"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "expected_error_contains": null,
+      "status": "PASS"
+    },
+    {
+      "check": "negative-control-v0210-meter-wake",
+      "command": [
+        "[temporary]",
+        "[historical-fixtures]/mpc-skin/plugins/Fatstack/build/native/fatstack-v0.2.10.dylib"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "expected_error_contains": "Meters did not recover after idle without reopening the editor",
+      "status": "PASS"
+    },
+    {
+      "check": "negative-control-same-core-meter-wake",
+      "command": [
+        "[temporary]",
+        "[repository]/mpc-skin/integration-v0213/output12-audio-control/fatstack-v0210-core206.dylib"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "expected_error_contains": "Meters did not recover after idle without reopening the editor",
+      "status": "PASS"
+    },
+    {
+      "check": "expected-historical-core-audio-mismatch",
+      "command": [
+        "[temporary]",
+        "[repository]/mpc-skin/plugins/Fatstack/build/native/fatstack.dylib",
+        "[historical-fixtures]/mpc-skin/plugins/Fatstack/build/native/fatstack-v0.2.10.dylib"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "expected_error_contains": "Meter changes altered audio",
+      "status": "PASS"
+    },
+    {
+      "check": "meter-idle-host-and-exact-audio",
+      "command": [
+        "[temporary]",
+        "[repository]/mpc-skin/plugins/Fatstack/build/native/fatstack.dylib",
+        "[repository]/mpc-skin/integration-v0213/output12-audio-control/fatstack-v0210-core206.dylib"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "expected_error_contains": null,
+      "status": "PASS"
+    },
+    {
+      "check": "compile-sanitized-plugin",
+      "command": [
+        "clang++",
+        "-std=c++17",
+        "-O2",
+        "-ffp-contract=off",
+        "-fno-omit-frame-pointer",
+        "-isystem",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+        "-I[mpc-sdk]/framework",
+        "-fsanitize=address,undefined",
+        "-shared",
+        "-dynamiclib",
+        "[repository]/mpc-skin/plugins/Fatstack/src/Fatstack.cpp",
+        "-o",
+        "[temporary]"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "expected_error_contains": null,
+      "status": "PASS"
+    },
+    {
+      "check": "compile-sanitized-preset-host",
+      "command": [
+        "clang++",
+        "-std=c++17",
+        "-O2",
+        "-ffp-contract=off",
+        "-fno-omit-frame-pointer",
+        "-isystem",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+        "-I[mpc-sdk]/framework",
+        "-fsanitize=address,undefined",
+        "[repository]/mpc-skin/tests/preset_host.cpp",
+        "-o",
+        "[temporary]"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "expected_error_contains": null,
+      "status": "PASS"
+    },
+    {
+      "check": "preset-host-sanitized",
+      "command": [
+        "[temporary]",
+        "[temporary]"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "expected_error_contains": null,
+      "status": "PASS"
+    },
+    {
+      "check": "compile-sanitized-meter-idle-host",
+      "command": [
+        "clang++",
+        "-std=c++17",
+        "-O2",
+        "-ffp-contract=off",
+        "-fno-omit-frame-pointer",
+        "-isystem",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+        "-I[mpc-sdk]/framework",
+        "-fsanitize=address,undefined",
+        "[repository]/mpc-skin/tests/meter_idle.cpp",
+        "-o",
+        "[temporary]"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "expected_error_contains": null,
+      "status": "PASS"
+    },
+    {
+      "check": "compile-sanitized-audio-baseline",
+      "command": [
+        "clang++",
+        "-std=c++17",
+        "-O2",
+        "-ffp-contract=off",
+        "-fno-omit-frame-pointer",
+        "-isystem",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+        "-I[mpc-sdk]/framework",
+        "-fsanitize=address,undefined",
+        "-shared",
+        "-dynamiclib",
+        "[temporary]",
+        "-o",
+        "[temporary]"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "expected_error_contains": null,
+      "status": "PASS"
+    },
+    {
+      "check": "meter-idle-host-sanitized",
+      "command": [
+        "[temporary]",
+        "[temporary]",
+        "[temporary]"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "expected_error_contains": null,
+      "status": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,169 @@
+{
+  "status": "PASS",
+  "error": null,
+  "source_changed_during_checks": false,
+  "source_files_sha256": {
+    "[repository]/mpc-skin/plugins/Fatstack/src/Fatstack.cpp": "cd222a15fb8958be849d248eec19171361c945f36261cad92431e91d5a3331ce",
+    "[repository]/mpc-skin/plugins/Fatstack/src/FatstackCore.h": "4be0cfdf9e69ac453e87504245d8b495bb21cc2a8922a1b2728228c51ded78d2",
+    "[repository]/mpc-skin/plugins/Fatstack/src/FastApproxMath.h": "045045860b5fbb610c57577b8781e4450ddf5c80eace18657dce2f45b2df6ed4",
+    "[repository]/mpc-skin/tests/oversampling_menu_host.cpp": "73e7471f5a4aab39b219eb634ab7637689ee1c94b734c7b2a2909d1913f8504f",
+    "[repository]/mpc-skin/tests/run_menu_checks.py": "f80dc73ce5970127d0196574c2d8a4604a485dceb441f0758854671c137f0e9d",
+    "integration-v0215/baseline-v0213/src/FastApproxMath.h": "045045860b5fbb610c57577b8781e4450ddf5c80eace18657dce2f45b2df6ed4",
+    "integration-v0215/baseline-v0213/src/FatstackCore.h": "7f22d850643119147db289adc8eeef4f5602421f89d7e5c564e39fe8907fabc9",
+    "integration-v0215/baseline-v0213/src/Fatstack.cpp": "5c4b5589840012dd738faad6942731880bf215fe25ffc9c0a54200bcdbf50a15"
+  },
+  "native_sha256": "358e24b9668f05f75169498b06ed1e43e8a6e7f95516fc9e024d79d73d0d62d4",
+  "approved_v0213_sha256": "c0636cfe5579229ff0fd04a269846b0aa19a72c5d23e49f7efce52bad2ea4224",
+  "prior_v0215_sha256": "1a444c7329ded4b1987f89f0b1bf54067358bd4433499610d2995f6e8d31907c",
+  "failing_v0216_sha256": "94d3b3212c5ddd71e1a9560de1ef682f45c86d311ef6b9196c2eee48b3cbac8a",
+  "checks": [
+    {
+      "check": "compile-native-host",
+      "command": [
+        "clang++",
+        "-std=c++17",
+        "-O2",
+        "-ffp-contract=off",
+        "-fno-omit-frame-pointer",
+        "-isystem",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+        "-I[mpc-sdk]/framework",
+        "[repository]/mpc-skin/tests/oversampling_menu_host.cpp",
+        "-o",
+        "[temporary]"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "required_error": null,
+      "status": "PASS"
+    },
+    {
+      "check": "negative-control-v0213",
+      "command": [
+        "[temporary]",
+        "plugins/Fatstack/build/native/fatstack-v0.2.13.dylib"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "required_error": "Missing appended popup state parameter",
+      "status": "PASS"
+    },
+    {
+      "check": "negative-control-v0215-mix",
+      "command": [
+        "[temporary]",
+        "plugins/Fatstack/build/native/fatstack-v0.2.15.dylib"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "required_error": "Missing Mix popup state parameter",
+      "status": "PASS"
+    },
+    {
+      "check": "negative-control-v0216-no-idle",
+      "command": [
+        "[temporary]",
+        "plugins/Fatstack/build/native/fatstack-v0.2.16.dylib"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "required_error": "Popup did not visibly close without host idle callbacks",
+      "status": "PASS"
+    },
+    {
+      "check": "native-menu-and-audio",
+      "command": [
+        "[temporary]",
+        "[repository]/mpc-skin/plugins/Fatstack/build/native/fatstack.dylib",
+        "plugins/Fatstack/build/native/fatstack-v0.2.13.dylib",
+        "plugins/Fatstack/build/native/fatstack-v0.2.15.dylib",
+        "plugins/Fatstack/build/native/fatstack-v0.2.16.dylib"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "required_error": null,
+      "status": "PASS"
+    },
+    {
+      "check": "compile-sanitized-current",
+      "command": [
+        "clang++",
+        "-std=c++17",
+        "-O2",
+        "-ffp-contract=off",
+        "-fno-omit-frame-pointer",
+        "-isystem",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+        "-I[mpc-sdk]/framework",
+        "-fsanitize=address,undefined",
+        "-shared",
+        "-dynamiclib",
+        "[repository]/mpc-skin/plugins/Fatstack/src/Fatstack.cpp",
+        "-o",
+        "[temporary]"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "required_error": null,
+      "status": "PASS"
+    },
+    {
+      "check": "compile-sanitized-baseline",
+      "command": [
+        "clang++",
+        "-std=c++17",
+        "-O2",
+        "-ffp-contract=off",
+        "-fno-omit-frame-pointer",
+        "-isystem",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+        "-I[mpc-sdk]/framework",
+        "-fsanitize=address,undefined",
+        "-shared",
+        "-dynamiclib",
+        "integration-v0215/baseline-v0213/src/Fatstack.cpp",
+        "-o",
+        "[temporary]"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "required_error": null,
+      "status": "PASS"
+    },
+    {
+      "check": "compile-sanitized-host",
+      "command": [
+        "clang++",
+        "-std=c++17",
+        "-O2",
+        "-ffp-contract=off",
+        "-fno-omit-frame-pointer",
+        "-isystem",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+        "-I[mpc-sdk]/framework",
+        "-fsanitize=address,undefined",
+        "[repository]/mpc-skin/tests/oversampling_menu_host.cpp",
+        "-o",
+        "[temporary]"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "required_error": null,
+      "status": "PASS"
+    },
+    {
+      "check": "sanitized-menu-and-audio",
+      "command": [
+        "[temporary]",
+        "[temporary]",
+        "[temporary]",
+        "plugins/Fatstack/build/native/fatstack-v0.2.15.dylib",
+        "plugins/Fatstack/build/native/fatstack-v0.2.16.dylib"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "required_error": null,
+      "status": "PASS"
+    }
+  ]
+}

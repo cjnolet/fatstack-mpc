@@ -1,15 +1,18 @@
-FATSTACK 0.2.13 is an initial MPC preview under the MIT license.
+Fatstack 0.2.19 by FreqHeads is an MPC effect under the MIT license.
 
-- Supplied FreqHeads skin with live dark-metal knobs/pointers and purple/gold rings, stereo meters, Output fader, Oversampling tap menu, Auto Gain toggle and draggable numeric Mix.
-- Meters cover −60…+6 dBFS; only reached zero/positive cells become red, with a 750 ms overload-peak hold.
-- Output remains −24…+12 dB, with an actual-gain readout and unlabeled marks aligned with the meter. Factory presets preserve Output; saved chunks restore their saved dB.
-- Default 4× oversampling, Auto Gain Off, Mix 100%; 15 stable parameter IDs/order and 32-frame latency.
-- Reconciled measured raw 0.2.6 core and existing idle/wake meter repair.
+Make your leads bigger, your bass hit harder, and your drums demand attention. Fatstack adds body, punch, and attitude to put your sound front and center.
 
-Requires MPC OS 3.10.1 or later with Enable Enhancements and External Plugin Support. MPC Sample effects/Knob FX require firmware 1.4.0+ with Dev Enhancements and Custom Plug-In Support, installed through microSD SD Card Access; the Sample does not display this skin.
+Fatstack adds weight, warmth, and punch to drums, bass, synths, and full mixes through saturation and peak compression. Shape the tone with Fatness and Color, blend the effect with Mix, and manage levels with Auto Gain, a dedicated output fader, and stereo peak meters. Oversampling helps keep higher frequencies clean as you push the effect harder.
 
-Validation: native/ARM32/ARM64, SDK validator, ASan/UBSan, canonical parity (2,293,095 samples/max0 after 32 frames), features, 42 clipping cases, 54 Auto Gain comparisons, native/instrumented preset/state/idle tests, 84 Output-preserving selections and 54 recoveries per host. Per-CPU portable catalog checks pass with five filmstrips taller than the suggested 16384px. Full evidence and hashes are in docs/openmpc and mpc-skin/integration-v0213/freqheads-final.
+- Plugin display name is Fatstack, with FreqHeads as manufacturer.
+- Oversampling opens a labeled popup and closes after selecting any row, including the current choice.
+- MIX opens a horizontal slider and closes about 400 ms after changes stop; both popups also close on an outside tap.
+- Popup dismissal works without host idle callbacks or active audio processing.
+- Output spans -24 to +12 dB; stereo meters span -60 to +6 dBFS with upper clipping bars. Factory presets preserve Output.
+- Defaults: 4x oversampling, Auto Gain Off, Mix 100%; unchanged CnFs UID, 17 parameter IDs and 32-frame latency.
 
-Offline only for this release: skin rendering/touch/menu behavior, extended hardware idle recovery and MPC CPU need confirmation. Screenshot is a build-time composition; knob lighting/rings, meter density and fader finish are native approximations, not pixel-identical. No hardware Verified or exact commercial-reference claim. Device operations remain paused for the user's OS update.
+Requires MPC OS 3.10.1 or later with Enable Enhancements and External Plugin Support. MPC Sample Knob FX require firmware 1.4.0+ and microSD installation; the Sample does not show this skin.
 
-Original FATSTACK code is MIT. Complete BSD fastapprox, inMusic SDK MIT and OpenMPC installer/tool MIT notices are retained. No bundled audio samples or proprietary firmware.
+The 0.2.18 skin and popup repair were confirmed by the user on an MPC XL running OS 3.11.0.12 on December 15, 2026. Version 0.2.19 changes only the display-name/tab caption and descriptive metadata; this exact version has not been installed. It is published as a prerelease, without a new tested.json or Verified claim. Gen1 hardware and device CPU remain unmeasured. The screenshot is an offline composition of native assets.
+
+Native, ARM32 and ARM64 builds, canonical parity, saved-state/preset, no-idle popup, audio, clipping, Auto Gain and sanitizer checks cover the release. Per-CPU OpenMPC archives use current upstream installer templates, preserve the SDK paths and include MIT/BSD notices. Five established filmstrips exceed the recommended 16384-pixel height; the checker warnings are disclosed. No bundled audio, ROMs or proprietary firmware is included.

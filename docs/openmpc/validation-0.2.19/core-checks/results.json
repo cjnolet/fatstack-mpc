@@ -1,0 +1,173 @@
+{
+  "status": "PASS",
+  "source_changed_during_checks": false,
+  "source_files_sha256": {
+    "plugins/Fatstack/src/Fatstack.cpp": "9c72481e63c43d46464f505d1c66c8c77d53a969e8f23e757bda0c4c999a6812",
+    "plugins/Fatstack/src/FastApproxMath.h": "045045860b5fbb610c57577b8781e4450ddf5c80eace18657dce2f45b2df6ed4",
+    "mpc-skin/plugins/Fatstack/src/Fatstack.cpp": "cd222a15fb8958be849d248eec19171361c945f36261cad92431e91d5a3331ce",
+    "mpc-skin/plugins/Fatstack/src/FatstackCore.h": "4be0cfdf9e69ac453e87504245d8b495bb21cc2a8922a1b2728228c51ded78d2",
+    "mpc-skin/plugins/Fatstack/src/FastApproxMath.h": "045045860b5fbb610c57577b8781e4450ddf5c80eace18657dce2f45b2df6ed4",
+    "mpc-skin/plugins/Fatstack/plugin.json": "fce950d2bec2778da995a817fc2ae3cfc38471cf0ff75bda549783ff6d1981e1",
+    "mpc-skin/CORE-SYNC.json": "d2b5fea7a10bd5c6fb5a391083613a8909b4a83668441481fdc4f81e0625975c",
+    "mpc-skin/sync_core.py": "5774793409bfafae924ada8d493cdf5e91b931b6a805f6424298d8d6d890dc98",
+    "mpc-skin/tests/autogain.cpp": "905e38a33911f98780f2b0c836fd58b13db96e548b62182206b3e28b5678c815",
+    "mpc-skin/tests/canonical_bridge.cpp": "220d200f9a83753298a99aa624f93a31cf00206dcb45172deb1ce36a6f4bb530",
+    "mpc-skin/tests/core_parity.cpp": "7f771e648a7a8bcbed3aa832d4704e86974154542fa8eec0ac0d8f1817453785",
+    "mpc-skin/tests/features.cpp": "a9233abce84b096cf2ff134198e9bc8e9388836aaa55732aff596a7cae73277d",
+    "mpc-skin/tests/meter_clipping.cpp": "7bfb4bdc13f3cc80c43d7835fcea827fd74cf76fc3de6f219178402122a8f5e4",
+    "mpc-skin/tests/meter_idle.cpp": "dd9f49fb7ab15fdfed88171e288831811d87e4263017b42cdee7b5668bfaae35",
+    "mpc-skin/tests/meter_notifications.cpp": "c5697e2fd1700f9b68f372ac81b01f5fb1cf7765dd474295a7df5079a04d64de",
+    "mpc-skin/tests/oversampling_menu_host.cpp": "73e7471f5a4aab39b219eb634ab7637689ee1c94b734c7b2a2909d1913f8504f",
+    "mpc-skin/tests/preset_host.cpp": "f2e46051bb0661ed455f36144d6bd12741adde33afa4052a83829b847481d8a9",
+    "mpc-skin/tests/core_sync.py": "17dc464b4db50c245dcf99c6d488f424c1a120fae4932fd5bdbfca2cf8ce6075",
+    "mpc-skin/tests/meter_aware_host.py": "4ec5839faa46c2661cdcd30da67104e0677f642cd258c983d8bfb48854bb7092",
+    "mpc-skin/tests/run_core_checks.py": "f8f69f1cc9b1c37e6f1384b09a2decc50b8f02dccf26333fc6a4774b03286d3f",
+    "mpc-skin/tests/run_menu_checks.py": "f80dc73ce5970127d0196574c2d8a4604a485dceb441f0758854671c137f0e9d",
+    "mpc-skin/tests/run_plugin_hosts.py": "b7aeabfbfe7c212ae84d3579b829c06466de8d0134da9b13552d830d6611bfa2",
+    "mpc-skin/tests/skin_regressions.py": "60c452a2700edff94e9ec25da9f4034e01d7459220761deb4044483fd4080888"
+  },
+  "wrapper_package_version": "0.2.19",
+  "checks": [
+    {
+      "test": "core_sync",
+      "commands": [
+        [
+          "[mpc-sdk]/.sdk-tools/zigenv/bin/python",
+          "[repository]/mpc-skin/tests/core_sync.py"
+        ]
+      ],
+      "exit_codes": [
+        0
+      ],
+      "elapsed_seconds": 0.1946051249979064,
+      "status": "PASS"
+    },
+    {
+      "test": "core_parity",
+      "commands": [
+        [
+          "clang++",
+          "-std=c++17",
+          "-O2",
+          "-ffp-contract=off",
+          "-fsanitize=address,undefined",
+          "-fno-omit-frame-pointer",
+          "-isystem",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+          "-I[mpc-sdk]/framework",
+          "[repository]/mpc-skin/tests/core_parity.cpp",
+          "[repository]/mpc-skin/tests/canonical_bridge.cpp",
+          "-o",
+          "[temporary]"
+        ],
+        [
+          "[temporary]"
+        ]
+      ],
+      "exit_codes": [
+        0,
+        0
+      ],
+      "elapsed_seconds": 5.155958417002694,
+      "status": "PASS"
+    },
+    {
+      "test": "features",
+      "commands": [
+        [
+          "clang++",
+          "-std=c++17",
+          "-O2",
+          "-ffp-contract=off",
+          "-fsanitize=address,undefined",
+          "-fno-omit-frame-pointer",
+          "-isystem",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+          "-I[mpc-sdk]/framework",
+          "[repository]/mpc-skin/tests/features.cpp",
+          "-o",
+          "[temporary]"
+        ],
+        [
+          "[temporary]"
+        ]
+      ],
+      "exit_codes": [
+        0,
+        0
+      ],
+      "elapsed_seconds": 7.45822158298688,
+      "status": "PASS"
+    },
+    {
+      "test": "meter_clipping",
+      "commands": [
+        [
+          "clang++",
+          "-std=c++17",
+          "-O2",
+          "-ffp-contract=off",
+          "-fsanitize=address,undefined",
+          "-fno-omit-frame-pointer",
+          "-isystem",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+          "-I[mpc-sdk]/framework",
+          "[repository]/mpc-skin/tests/meter_clipping.cpp",
+          "-o",
+          "[temporary]"
+        ],
+        [
+          "[temporary]"
+        ]
+      ],
+      "exit_codes": [
+        0,
+        0
+      ],
+      "elapsed_seconds": 3.5422523749875836,
+      "status": "PASS"
+    },
+    {
+      "test": "autogain",
+      "commands": [
+        [
+          "clang++",
+          "-std=c++17",
+          "-O2",
+          "-ffp-contract=off",
+          "-fsanitize=address,undefined",
+          "-fno-omit-frame-pointer",
+          "-isystem",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+          "-I[mpc-sdk]/framework",
+          "[repository]/mpc-skin/tests/autogain.cpp",
+          "-o",
+          "[temporary]"
+        ],
+        [
+          "[temporary]"
+        ]
+      ],
+      "exit_codes": [
+        0,
+        0
+      ],
+      "elapsed_seconds": 131.6225187920063,
+      "status": "PASS"
+    },
+    {
+      "test": "skin",
+      "commands": [
+        [
+          "[mpc-sdk]/.sdk-tools/zigenv/bin/python",
+          "[repository]/mpc-skin/tests/skin_regressions.py"
+        ]
+      ],
+      "exit_codes": [
+        0
+      ],
+      "elapsed_seconds": 0.7594349580031121,
+      "status": "PASS"
+    }
+  ]
+}

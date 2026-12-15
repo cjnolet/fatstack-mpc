@@ -1,38 +1,15 @@
-# FATSTACK 0.2.13 — FreqHeads skin
+# Fatstack 0.2.19
 
-This MPC build follows the user-supplied FreqHeads design: the original FATSTACK header, sausage mascot and logo; purple/black textured panel; dark brushed-metal knobs with live white pointers and purple/gold rings; green/yellow stereo meters; Output fader; and bottom Oversampling, Auto Gain and numeric Mix pills. The controls and values are live. `skin-preview.png` is a build-time preview, not a hardware screenshot. Live values use the MPC's supported Roboto Bold font; preview values use the available local Arial Bold approximation. `UI-LAYOUT.md` and `artwork-input/freqheads/PROVENANCE.json` document geometry, original artwork and built-in imagegen prompts.
+Make your leads bigger, your bass hit harder, and your drums demand attention. Fatstack adds body, punch, and attitude to put your sound front and center.
 
-Output spans −24 to +12 dB after Mix and Auto Gain and defaults to 0 dB. Following the user's latest correction, there is no extra OUTPUT heading or numbered fader scale. Unlabeled marks on both sides align with the OUT meter rows alongside the rail, exactly 27 pixels apart. They are visual guides; the value pill shows actual Output gain. The user explicitly confirmed keeping −24…+12 dB gain while matching only the meter's marks. Factory preset selection preserves current Output, including reselecting Init. Saved chunks restore saved Output in dB across the range expansion; normalized host automation follows the new range.
+Fatstack is a stereo saturation and peak-compression effect by FreqHeads. This build includes the hardware-confirmed 0.2.18 popup repair and changes the plugin display name from FATSTACK to Fatstack. Original code is MIT licensed; third-party notices are retained.
 
-Factory programs: Init, House Bass, Drum Bus, Supersaw, Festival Drop, Warm Vocals and Master Glue. Program/state loading publishes all seven user controls before refreshing the display. Auto Gain defaults Off; saved states retain their setting. Oversampling defaults to 4×; tapping its value opens a native menu with 1×, 2×, 4× and 8×. It also accepts hardware Enter. Mix defaults to 100% wet and can be dragged horizontally in its value pill, adjusted with Q-Link, or double-tapped for its adjustment overlay.
+Oversampling opens a labeled 1x/2x/4x/8x popup. Choosing any row closes it, including the current selection. MIX opens a horizontal slider and closes about 400 ms after edits stop. Tapping outside cancels either popup. There are no X controls. Popup timing and screen refresh do not require host idle callbacks or audio processing.
 
-Four stereo peak meters publish at 30 Hz over −60…+6 dBFS. Actual samples with magnitude at least 1 trigger the corresponding channel's clipping indication. Only the zero/positive upper cells turn red, up to the measured overload height; lower cells keep their green/yellow colors. A 750 ms peak hold makes brief overloads visible, then permits a smaller continuing overload to replace the peak. Output detection follows Mix, Auto Gain and Output trim. If audio callbacks stop, idle service clears the monitor outputs and keeps the host timer registered; on resumed audio it requests one UI-thread refresh and republishes values. The long-idle repair still needs extended hardware confirmation. See `METER-RECOVERY.md`.
+The approved artwork, all 17 parameter IDs/order, 32-frame latency, four-times oversampling default, Auto Gain Off, MIX 100%, -24 to +12 dB Output and -60 to +6 dBFS meters are retained. Factory presets preserve Output; saved chunks restore their own values. The current row in the Oversampling menu has a conditional transparent close target because native radio buttons emit no value-change event when reselected.
 
-UID CnFs, manufacturer Corey Nolet, name FATSTACK, all 15 parameter IDs/order, seven factory-program names/order, Q-Link mapping, and 32-frame latency remain stable. The original eleven parameters retain their indices; non-automatable clip flags are indices 11–14. FreqHeads is the supplied skin branding; plugin identity remains stable so existing projects find the skin.
+The release is pinned to the tested raw 0.2.6 DSP, with display-name/manufacturer metadata changes only. It does not incorporate separate later DSP research. Internal canonical parity does not establish an exact match to any commercial plugin.
 
-The core is canonical raw DSP 0.2.6, source SHA-256 `c6f67baa4009195b02f52ef749c23173df394e5e8076b35b53e7954ca5ac9167`, reconciled from e7dd745/750dd1c. `sync_core.py --check` verifies generated core/helper/notices. `CORE-SHARING.md` documents the class/entry-point/internal-rate adaptations. Oversampling, Auto Gain, Mix and Output intentionally change the response; exact parity with the canonical FATSTACK core does not establish identity with another commercial plugin.
+The 0.2.18 build was installed on an MPC XL, OS 3.11.0.12, on December 15, 2026; the user confirmed that the skin, controls and both popup closures work. Version 0.2.19 adds only case-sensitive display-name metadata and a matching tab label; it is locally validated and has not been installed. CPU and Gen1 hardware remain unmeasured. The image is an offline native-asset preview, not a device capture.
 
-## Build and validation
-
-From this directory, using the MPC SDK Python environment:
-
-    python -B sync_core.py --check
-    python -B build_skin.py --sdk /absolute/path/to/mpc-plugin-builder-sdk
-    python -B /absolute/path/to/mpc-plugin-builder-sdk/tools/build.py plugins/Fatstack
-    python -B tests/run_core_checks.py --sdk /absolute/path/to/mpc-plugin-builder-sdk \
-      --output /fresh/evidence/directory --tests core_sync core_parity features meter_clipping autogain skin
-    python -B /absolute/path/to/mpc-plugin-builder-sdk/tools/package.py plugins/Fatstack --out dist
-
-`integration-v0213/freqheads-final/`, `BUILD-REPORT.md` and `BUILD-SNAPSHOT.json` record the final design's checks. Native/ARM32/ARM64 builds and SDK validation pass. Sanitizer/core parity checks retain 2,293,095 samples with maximum error zero against canonical FATSTACK at 1×, Auto Gain Off and Mix 100 after 32 frames. Feature checks include 84 Output cases through +12 dB and smooth live trim. Preset tests cover 84 Output-preserving selections/reselections at six levels. Native and sanitized recovery hosts each pass 54 recoveries and compare 11,624,580 same-core/same-range audio samples exactly. Historical binaries remain explicit negative controls. Skin checks cover required handles, uncovered targets, native frame sizes, live menu choices, animated rings/pointers, meter clipping heights, meter-aligned unnumbered Output marks, absent title/captions and exact original header pixels.
-
-## Installation and hardware status
-
-Package: `dist/fatstack-0.2.13-mpc.zip`, with both ARM architectures, complete skin and notices. Requires MPC OS 3.10.1 or later, Enable Enhancements and External Plugin Support. Copy the complete `Corey Nolet - VST - FATSTACK` folder into `VST2 Plugins` on the selected drive, save the project, and restart the MPC app to rescan. Load External Plugins → FATSTACK.
-
-Version 0.2.11 was installed with approval and the app restarted. The user then paused device operations for an OS update. This new 0.2.13 skin has not been installed or tested on hardware. Local checks do not establish MPC touch rendering or CPU. OpenMPC registration uses an initial prerelease with no Verified claim.
-
-MPC Sample: effect/Knob FX on firmware 1.4.0+, with Dev Enhancements (Beta) and Custom Plug-In Support; install through microSD SD Card Access. Knobs: Fatness/Color/Gain; SHIFT: Output/AutoGain/Mix. The Sample does not display this skin.
-
-## License
-
-Original FATSTACK code is MIT licensed (`../LICENSE`, packaged `Content/LICENSE.txt`). The BSD-3-Clause fastapprox notice remains in `Content/THIRD_PARTY_NOTICES.txt`. Packaged MIT notices also retain the inMusic SDK and OpenMPC installer/tool authors' attribution.
+Build with the Akai MPC Plugin SDK using `tools/build.py mpc-skin/plugins/Fatstack`, then package using its package tool or the OpenMPC tools described in docs/openmpc. The SDK folder is `FreqHeads - VST - Fatstack`. Requires MPC OS 3.10.1+, Enable Enhancements and External Plugin Support. MPC Sample Knob FX require firmware 1.4.0+ and microSD installation; the Sample does not show this skin.

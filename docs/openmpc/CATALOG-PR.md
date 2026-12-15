@@ -1,12 +1,18 @@
 ## What and why
 
-Add FATSTACK, an MIT-licensed stereo saturation and peak-compression effect by Corey Nolet, from cjnolet/fatstack-mpc. This is a one-file catalog entry from a topic branch. Requires MPC OS 3.10.1 or later; MPC Sample Knob FX needs firmware 1.4.0+.
+Add **Fatstack** by **FreqHeads**, an MIT-licensed stereo saturation and peak-compression effect. The public plugin name uses Fatstack casing; the author/manufacturer is the user-approved FreqHeads brand. The stable catalog id remains `fatstack` and plugin UID remains `CnFs`.
 
-Release: https://github.com/cjnolet/fatstack-mpc/releases/tag/fatstack-mpc-v0.2.13 (prerelease, offline only for this version). Source/tag: `0469c9dccfd9d091b3ef253facfac3f8b35b9f6a`. The root LICENSE and packaged LICENSE.txt are MIT; the BSD fastapprox and MIT SDK/OpenMPC-tool notices are retained. No bundled audio samples, proprietary firmware or Steinberg SDK are included.
+Make your leads bigger, your bass hit harder, and your drums demand attention. Fatstack adds body, punch, and attitude to put your sound front and center.
 
-The screenshot is pinned to that commit and is an offline composition of the shipped native control assets, **not a device capture**. FATSTACK/FreqHeads is the supplied plugin branding; the skin does not use the modeled commercial product's wordmark/logo. Native knob/ring lighting, LED density and fader finish approximate the reference artwork. New skin/touch/menu behavior, extended meter-idle recovery and MPC CPU remain unconfirmed on hardware. No `tested.json` or Verified claim is added for this preview; prerelease classification should remain Experimental.
+Shape the tone with Fatness and Color, blend the effect with Mix, and manage levels with Auto Gain, a dedicated output fader, and stereo peak meters. Oversampling helps keep higher frequencies clean as you push the effect harder.
 
-Both per-CPU archives pass the current-main portable catalog checker. Output for armv7 (aarch64 has the same five warnings):
+Release: https://github.com/cjnolet/fatstack-mpc/releases/tag/fatstack-mpc-v0.2.19 (prerelease). Source and offline screenshot are pinned to that tag. Requires MPC OS 3.10.1+, Enable Enhancements and External Plugin Support. MPC Sample Knob FX needs firmware 1.4.0+ and microSD installation.
+
+The new Oversampling and MIX popups have real captioned choices/slider and dismiss without host idle callbacks; repeated current-value selections also close. The 0.2.18 skin and popup repair were confirmed by the user on MPC XL / OS 3.11.0.12 on December 15, 2026. Version 0.2.19 changes display-name/tab-caption and descriptive metadata only. **This exact version is locally validated and not installed**; no new `tested.json` or Verified claim is added. Gen1 hardware and on-device CPU remain unmeasured. The screenshot is an offline composition of the shipped native assets, not a device capture.
+
+Both per-CPU archives pass the portable checker from upstream main `24c57ae5eac5abbbe706adedfb024c8e63b7052d`. They use current canonical installer templates, with guarded retirement of prior folder names and case-insensitive-volume protection. No upstream tools are modified. The original SDK package and combined SDK alternative retain the exact tested ARM binaries, UI and MIT/BSD notices. No ROMs, audio samples or proprietary firmware is bundled.
+
+Checker output (aarch64 has the same five warnings):
 
 ```text
 warning: Plugin Skins/main-bi.png is 30988 px tall; keep skin images under 16384 px (fewer or smaller filmstrip frames)
@@ -14,39 +20,35 @@ warning: Plugin Skins/main-uni.png is 30988 px tall; keep skin images under 1638
 warning: Plugin Skins/meter-clip.png is 28702 px tall; keep skin images under 16384 px (fewer or smaller filmstrip frames)
 warning: Plugin Skins/meter-live.png is 28702 px tall; keep skin images under 16384 px (fewer or smaller filmstrip frames)
 warning: Plugin Skins/output-live.png is 29210 px tall; keep skin images under 16384 px (fewer or smaller filmstrip frames)
-OK: fatstack 0.2.13 (5 warnings)
+OK: fatstack 0.2.19 (5 warnings)
 ```
 
-The 127-frame filmstrips are retained; those height warnings are disclosed. The Akai SDK native/ARM32/ARM64 builds and validator pass with zero errors/warnings. Actual public release import:
+The five established 127-frame filmstrips exceed 16384 pixels. Their height warnings are disclosed; the approved artwork is retained. Registry check: 559 entries, 19 closed-source, 13 collections, 105 listings, 0 problems.
+
+SHA-256 of all uploaded assets:
 
 ```text
-python3 tools/catalog_build.py --require-portable fatstack
-1 entries checked for the portable layout (0 more built for their dependencies), 0 problems
-
-python3 tools/catalog_build.py --check-registry
-559 entries, 18 closed-source, 13 collections, 105 listings, 0 problems
+1071f77ff7c1fb4821abeb450f39127809640c75d10960c662d8fab3e126eb3b  Fatstack-0.2.19-mpc-aarch64.zip
+936758bf5e0db33147c275de2081840ccc55e3bec03917538dc02b4cbe97d121  Fatstack-0.2.19-mpc-armv7.zip
+9345d6f8e4b00e9ecb7e23537c88a6f40a4ca229a90a043c7c90308a95726a24  Fatstack-0.2.19-mpc-sdk.zip
+786a8e26f495267e56424afd307ff8521d97bd6d8e7655a8ddc75829903b89ec  Fatstack-0.2.19-mpc.zip
+ebcaa847d977378f10b57f7c78f06f8b47df03c60be325f95fed1f248df90413  RELEASE-CHECKS.json
+be0a9b08dca6bb0fbac4c9492e35e4633ca23dbe0557179970105125ed8fe273  mix-popup-preview.png
+4f14a3a9619c23ea9f70db014d25173e650506268e5e44a57f8407a411bc68cf  oversampling-popup-preview.png
+077129e1252f2324e1cb0718f3d0b9ce78a8e827433da4b865e5948c64f3e1e4  skin-preview.png
 ```
 
-SHA-256 (verified against GitHub's uploaded-asset digests):
+Source evidence: `docs/openmpc/validation-0.2.19`. Native/ARM32/ARM64 builds and SDK host simulation, ASan/UBSan, no-idle cached-screen popup tests, legacy chunks/presets, 42 clip cases, 54 Auto Gain cases, 2,293,095 exact internal parity samples and native/instrumented recovery hosts (54 recoveries and 11,624,580 exact samples each) pass. Popup hosts compare 379,696 samples each against the approved earlier binary. Metadata tests verify Fatstack/FreqHeads with 17 stable parameters. All 29 PNGs are byte-identical to 0.2.18.
 
-```text
-FATSTACK-0.2.13-mpc-aarch64.zip  46552a93fe4ce789f6a438445363ff18c45bdaa4f201da6d4248723713cba2b3
-FATSTACK-0.2.13-mpc-armv7.zip  59500605432cad482b26ef02f96adb5fe1dddae1ecc14cd2b75d5f06971dbfde
-FATSTACK-0.2.13-mpc-sdk.zip  093912a258d4d23d38c2fdfbe363c899f91f13998c178d14ebe76f99079f196c
-```
-
-Source validation is committed under `mpc-skin/integration-v0213/freqheads-final`: ASan/UBSan, native/ARM32/ARM64, canonical FATSTACK parity (2,293,095 samples/max0 after 32 frames), 84 Output trim cases, 42 clip cases, 54 Auto Gain cases, 84 Output-preserving preset/reselection cases, and native/instrumented idle hosts with 54 recoveries and 11,624,580 exact same-core audio samples each. These are internal FATSTACK checks, not a claim of sample identity with another commercial plugin.
-
-The upstream `tools/test_catalog.py` suite was also attempted unchanged on macOS: 328 tests, 24 failures, 38 errors, 1 skip. These are host-environment fixture failures: installer tests assume Linux `/proc/mounts`, and sandboxed local HTTP/git fixtures were denied. The relevant registry, package and real public-import checks above pass. This PR changes no upstream tools or tests; Linux CI remains the full-suite check.
+Three unchanged upstream installer tests were attempted on macOS; they stop at the canonical Linux `/proc/mounts` check, absent on macOS. The trace and limitation are recorded. Archive and registry checks pass; Linux CI remains the full upstream test environment.
 
 ## Checks
 
-- [x] Offline first: native host simulator, ASan/UBSan and UI previews completed; registry, per-CPU portable package checks and actual public catalog import pass (upstream macOS fixture limits noted above).
-- [x] Marked **offline only** for 0.2.13 here, in release notes and source records; no hardware/CPU claim.
-- [x] Catalog-conformant: both CPU archives pass `catalog_check.py --catalog --require-portable`; five height warnings disclosed.
-- [x] No other manufacturer's names/logos in skin artwork, screenshot or plugin name; plugin's supplied FATSTACK/FreqHeads branding only.
-- [x] Initial prerelease: no Verified claim or new `tested.json` record.
-- [x] Style/tags use current vocabulary: distortion; saturation, compressor, metering.
-- [x] One catalog entry, topic branch, per-archive hashes/output above, screenshot pinned to source commit.
-- [x] Source/release/build/license/validation docs synced in the plugin repo; no upstream docs needed for this one-file entry.
-- [x] Catalog change is device-generic; no IPs, serials, stock skin files or Steinberg SDK.
+- [x] Offline plugin, sanitizer, compatibility, popup and package checks pass; environment-specific installer-test limit documented.
+- [x] Exact 0.2.19 is marked locally validated, without a new hardware-verification claim; earlier 0.2.18 feedback is version-specific.
+- [x] Both CPU archives pass `catalog_check.py --catalog --require-portable`; five filmstrip-height warnings disclosed.
+- [x] Plugin/skin/screenshot use the supplied Fatstack/FreqHeads branding; descriptive copy covers the effect itself.
+- [x] MIT source and all third-party notices are included; no bundled third-party audio/ROM/firmware.
+- [x] Stable id, appropriate distortion style and saturation/compressor/metering tags; pinned screenshot; hashes above.
+- [x] One catalog entry on a topic branch. No upstream docs/tools changes are needed for this entry.
+- [x] Submission files are device-generic and contain no private device address or serial.
