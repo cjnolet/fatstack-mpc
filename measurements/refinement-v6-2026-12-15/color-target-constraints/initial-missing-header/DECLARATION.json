@@ -1,0 +1,42 @@
+{
+  "scope": "No new renders, no waveform/target fitting, no arbitrary bandwidth constant. Algebraic bounds and only newly discriminating public target identities.",
+  "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v6-2026-12-15/color-isolation/float-kernel/MODEL-LOCK.json",
+  "input_sha256": "4b59291108cb98fee1d0b9532d302df0f52e1cca6eb7c2935a8beccd4f4b67ae",
+  "C1_coefficients": [
+    1.2481098175048828,
+    -1.5126705169677734,
+    0.42367255687713623,
+    -1.5126705169677734,
+    0.6717815399169922
+  ],
+  "C1_b2_candidates": [
+    0.42367255687713623,
+    0.4236725866794586
+  ],
+  "measurement_status": "C1 nested-FMA impulse hypotheses pinned b0/a1/a2; two adjacent b2 candidates tie before fresh arbitrary-wave validation. They are held endpoints, not intended target bits.",
+  "identities": [
+    "cos(w)=-a1/(1+a2)",
+    "A^2=1+2*(b0-1)/(1-a2)",
+    "alpha=A*(1-a2)/(1+a2)",
+    "b0+b2=1+a2 in exact normalized RBJ"
+  ],
+  "stagnation_bound": "Conditional32-step additive coefficient smoother: if rounded delta=(T-held)/32 cannot advance a held float, |T-held|<=16ULP (same binade). Enumerate all coefficient-box corners, using17ULP for conservative normalized-real-RBJ bounds to include1ULP coefficient-generation rounding. Report16 and17 separately. This is a conditional arithmetic bound, not a measured hidden target.",
+  "control_states": "At measured96k decay, compare nominal target and deterministic no-snap FMA hold reached from reset. No new control-state fit. Report monotone upward control-stagnation bounds separately.",
+  "public_amplitude_tests": [
+    "standard10^(gain/40) control",
+    "public_db(gain/2)",
+    "sqrt(public_db(gain))"
+  ],
+  "public_hyperbolic_tests": [
+    "standard sinh",
+    "public fastsinh",
+    "public fastersinh"
+  ],
+  "public_bandwidth": 1.9,
+  "legacy_BW1_893": "Report only as old effective fit; never optimize or search a new BW.",
+  "frequency_targets": [
+    "nominal6720",
+    "40+6680*public_pow(1,3.219)"
+  ],
+  "stopping": "Report excluded/compatible/conditional identities against coefficient-derived ranges. No production change or broad formula cross-product."
+}

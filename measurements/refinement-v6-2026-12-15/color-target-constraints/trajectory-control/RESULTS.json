@@ -1,0 +1,245 @@
+{
+  "rows": [
+    {
+      "trajectory": "target_minus_current",
+      "endpoint": "C1",
+      "coefficients": [
+        1.2481060028076172,
+        -1.512674331665039,
+        0.42367804050445557,
+        -1.512674331665039,
+        0.671783447265625
+      ],
+      "bits": [
+        1067434480,
+        3217137488,
+        1054403668,
+        3217137488,
+        1059846656
+      ],
+      "measured_conditional_bits": [
+        1067434512,
+        3217137456,
+        1054403484,
+        3217137456,
+        1059846624
+      ],
+      "all5_bits_equal": false,
+      "b0_bits_equal": false,
+      "bit_differences": [
+        -32,
+        32,
+        184,
+        32,
+        32
+      ],
+      "frequency_state": 6720.05078125,
+      "gain_state": 8.0,
+      "comparison_status": "ExactC1heldbits"
+    },
+    {
+      "trajectory": "target_minus_current",
+      "endpoint": "C004",
+      "coefficients": [
+        1.0000667572021484,
+        -1.9963626861572266,
+        0.996300220489502,
+        -1.9963626861572266,
+        0.996368408203125
+      ],
+      "bits": [
+        1065353776,
+        3221194960,
+        1065291144,
+        3221194960,
+        1065292288
+      ],
+      "measured_conditional_bits": [
+        1065353776,
+        3221194961,
+        1065291152,
+        3221194961,
+        1065292290
+      ],
+      "all5_bits_equal": false,
+      "b0_bits_equal": true,
+      "bit_differences": [
+        0,
+        -1,
+        -8,
+        -1,
+        -2
+      ],
+      "frequency_state": 40.21122741699219,
+      "gain_state": 0.3199999928474426,
+      "comparison_status": "C1heldbits independently validated;C004/C0 nonexact estimate centers only"
+    },
+    {
+      "trajectory": "target_minus_current",
+      "endpoint": "C0",
+      "coefficients": [
+        1.0000019073486328,
+        -1.9963130950927734,
+        0.9963204860687256,
+        -1.9963130950927734,
+        0.9963207244873047
+      ],
+      "bits": [
+        1065353232,
+        3221194544,
+        1065291484,
+        3221194544,
+        1065291488
+      ],
+      "measured_conditional_bits": [
+        1065353232,
+        3221194540,
+        1065291462,
+        3221194540,
+        1065291480
+      ],
+      "all5_bits_equal": false,
+      "b0_bits_equal": true,
+      "bit_differences": [
+        0,
+        4,
+        22,
+        4,
+        8
+      ],
+      "frequency_state": 40.0,
+      "gain_state": 1.2080177136386538e-10,
+      "comparison_status": "C1heldbits independently validated;C004/C0 nonexact estimate centers only"
+    },
+    {
+      "trajectory": "new_target_minus_previous_target",
+      "endpoint": "C1",
+      "coefficients": [
+        1.248067855834961,
+        -1.512686014175415,
+        0.4236867427825928,
+        -1.512686014175415,
+        0.6718006134033203
+      ],
+      "bits": [
+        1067434160,
+        3217137586,
+        1054403960,
+        3217137586,
+        1059846944
+      ],
+      "measured_conditional_bits": [
+        1067434512,
+        3217137456,
+        1054403484,
+        3217137456,
+        1059846624
+      ],
+      "all5_bits_equal": false,
+      "b0_bits_equal": false,
+      "bit_differences": [
+        -352,
+        130,
+        476,
+        130,
+        320
+      ],
+      "frequency_state": 6720.05078125,
+      "gain_state": 8.0,
+      "comparison_status": "ExactC1heldbits"
+    },
+    {
+      "trajectory": "new_target_minus_previous_target",
+      "endpoint": "C004",
+      "coefficients": [
+        1.0000667572021484,
+        -1.996328592300415,
+        0.9962804317474365,
+        -1.996328592300415,
+        0.9963569641113281
+      ],
+      "bits": [
+        1065353776,
+        3221194674,
+        1065290812,
+        3221194674,
+        1065292096
+      ],
+      "measured_conditional_bits": [
+        1065353776,
+        3221194961,
+        1065291152,
+        3221194961,
+        1065292290
+      ],
+      "all5_bits_equal": false,
+      "b0_bits_equal": true,
+      "bit_differences": [
+        0,
+        -287,
+        -340,
+        -287,
+        -194
+      ],
+      "frequency_state": 40.21122741699219,
+      "gain_state": 0.3199999928474426,
+      "comparison_status": "C1heldbits independently validated;C004/C0 nonexact estimate centers only"
+    },
+    {
+      "trajectory": "new_target_minus_previous_target",
+      "endpoint": "C0",
+      "coefficients": [
+        0.9999704360961914,
+        -1.9962904453277588,
+        0.9963136911392212,
+        -1.9962904453277588,
+        0.9963092803955078
+      ],
+      "bits": [
+        1065352720,
+        3221194354,
+        1065291370,
+        3221194354,
+        1065291296
+      ],
+      "measured_conditional_bits": [
+        1065353232,
+        3221194540,
+        1065291462,
+        3221194540,
+        1065291480
+      ],
+      "all5_bits_equal": false,
+      "b0_bits_equal": false,
+      "bit_differences": [
+        -512,
+        -186,
+        -92,
+        -186,
+        -184
+      ],
+      "frequency_state": 40.0,
+      "gain_state": 1.2080177136386538e-10,
+      "comparison_status": "C1heldbits independently validated;C004/C0 nonexact estimate centers only"
+    }
+  ],
+  "compile_command": [
+    "clang++",
+    "-std=c++17",
+    "-O3",
+    "-ffp-contract=off",
+    "-fno-fast-math",
+    "-shared",
+    "-dynamiclib",
+    "-fvisibility=hidden",
+    "-isystem",
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v6-2026-12-15/color-target-constraints/trajectory-control/bridge.cpp",
+    "-o",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v6-2026-12-15/color-target-constraints/trajectory-control/libtrajectory.dylib"
+  ],
+  "library_sha256": "7a4f4366090095ac8f842008c14f5e352fd6ca72d3cd7d029acc017f36570750",
+  "literal_BW_unchanged": true,
+  "new_reference_renders": false,
+  "source_snapshot_sha256": "77b7cb7933a0aadae805129543094d2873930d913af6a4910c1bcad85c8086e6"
+}

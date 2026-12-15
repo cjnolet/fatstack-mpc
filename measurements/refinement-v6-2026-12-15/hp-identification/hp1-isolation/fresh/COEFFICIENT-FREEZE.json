@@ -1,0 +1,44 @@
+{
+  "models": {
+    "48000": {
+      "coefficients": [
+        0.9980483651161194,
+        -1.9960967302322388,
+        0.9980483651161194,
+        -1.9960932731628418,
+        0.9961001873016357
+      ],
+      "a1_bits": 3221192700,
+      "a2_bits": 1065287788,
+      "mode": 1
+    },
+    "96000": {
+      "coefficients": [
+        0.9990236759185791,
+        -1.9980473518371582,
+        0.9990236759185791,
+        -1.9980465173721313,
+        0.9980481863021851
+      ],
+      "a1_bits": 3221209085,
+      "a2_bits": 1065320470,
+      "mode": 1
+    }
+  },
+  "kernel_sha256": "e99afe53d0c70bbaec35b1b576237fff9b8f6af86534884be73f299805281392",
+  "library_sha256": "f586b066917d7a34a9c8267710e6353149d0d7ae3ce1261ddc71797c0409de8b",
+  "fresh_seed": 2026121539,
+  "frames": 8192,
+  "scope": "Freeze supported HP1 signal arithmetic; zero-history bias remains unresolved and its full raw errors are retained. Fresh nonzero left signals check whether arithmetic predicts complete waveforms without that silent-history confound.",
+  "fresh_probes": [
+    "nonzero uniform random",
+    "nonzero DC plus sparse binary impulses",
+    "alternating binary plus sparse impulses",
+    "positive offset plus chirp"
+  ],
+  "guards": [
+    "constant",
+    "slow2^-30"
+  ],
+  "metric": "Every raw stereo sample, no trim/mask/alignment/gain fitting. No refit or product change."
+}

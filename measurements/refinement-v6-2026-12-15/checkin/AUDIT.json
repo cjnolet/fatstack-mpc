@@ -1,0 +1,95 @@
+{
+  "scope": "Selected UTF8 source/text under v6 plus new/modified tool text versus original. No original worktree/index/config writes; no force-add.",
+  "original_repository": "/Users/cnolet/fatstack-mpc",
+  "original_git_metadata_unchanged": true,
+  "original_git_metadata_sha256": {
+    ".git/index": "3fc65b5bd4ff35c8264d8c6368c76a08411293199fadbcc2e167c829a8f9de3a",
+    ".git/HEAD": "38f3126b3a8bd07c055725657469bc168d5adf59f61324b431cb9cd07eba1446",
+    ".git/config": "b45f45eb6c80899c18cc88b52f2c650e7e7ce5c755b8a253bbc40c311d1f724f",
+    ".gitignore": "ecff3610fb5ec60e0bb7c58f05aa8301e22a52ed19ee051c2376cad7033fd2f8"
+  },
+  "selected_files": 742,
+  "selected_bytes": 28917293,
+  "excluded_counts": {
+    "audit output excluded from recursive selection": 1,
+    "debug symbol bundle": 2,
+    "native executable/library magic": 3,
+    "hidden or binary/audio/intermediate extension": 2399,
+    "symlink": 114,
+    "generated build/host/render tree": 4,
+    "hidden/cache directory": 1
+  },
+  "selected_credential_findings": 0,
+  "credential_review_paths": 0,
+  "all_symlinks_excluded": true,
+  "absolute_symlinks_found": 114,
+  "deferred_changing_files": [],
+  "critical_final_reports": [
+    {
+      "path": "measurements/refinement-v6-2026-12-15/unseen-full-plugin/actual-vst/PROOF.json",
+      "exists": true,
+      "selected": true
+    },
+    {
+      "path": "measurements/refinement-v6-2026-12-15/unseen-full-plugin/actual-vst/README.md",
+      "exists": true,
+      "selected": true
+    },
+    {
+      "path": "measurements/refinement-v6-2026-12-15/spectrum/comparison.json",
+      "exists": true,
+      "selected": true
+    },
+    {
+      "path": "measurements/refinement-v6-2026-12-15/spectrum/README.md",
+      "exists": true,
+      "selected": true
+    },
+    {
+      "path": "measurements/refinement-v6-2026-12-15/spectrum/analysis-v026-44100/REPORT.md",
+      "exists": true,
+      "selected": true
+    },
+    {
+      "path": "measurements/refinement-v6-2026-12-15/spectrum/analysis-v026-48000/REPORT.md",
+      "exists": true,
+      "selected": true
+    },
+    {
+      "path": "measurements/refinement-v6-2026-12-15/spectrum/analysis-v026-96000/REPORT.md",
+      "exists": true,
+      "selected": true
+    },
+    {
+      "path": "measurements/refinement-v6-2026-12-15/release-0.2.6/ARTIFACTS.json",
+      "exists": true,
+      "selected": true
+    },
+    {
+      "path": "measurements/refinement-v6-2026-12-15/candidate/sanitizer/results/SUMMARY.json",
+      "exists": true,
+      "selected": true
+    }
+  ],
+  "git_ignore_check": {
+    "command": [
+      "git",
+      "--no-optional-locks",
+      "-C",
+      "/Users/cnolet/fatstack-mpc",
+      "check-ignore",
+      "--no-index",
+      "-v",
+      "-z",
+      "--stdin"
+    ],
+    "exit_code": 1,
+    "ignored_selected_candidates": []
+  },
+  "notes": [
+    "Reference plugin paths in provenance are metadata; no plugin binary or rendered audio is selected.",
+    "All generated-native-build/frozen-host/build/generated-renders/debug/cache trees are excluded. Failure descriptions/locks/logs/sources outside those trees remain selected.",
+    "Only selected manifest paths should be copied; do not copy the v6 tree wholesale. Recheck each source hash at copy time. Later Color/residual diagnostics can form a second evidence commit.",
+    "Audit output JSON/TXT/MD files under checkin are support artifacts; the selected-text manifest excludes its own generated output to avoid recursive hashes."
+  ]
+}

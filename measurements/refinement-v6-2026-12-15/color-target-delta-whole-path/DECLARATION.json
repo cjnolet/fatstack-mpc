@@ -1,0 +1,21 @@
+{
+  "scope": "Old-data diagnostic of a new accumulation law; no new target fit or production change.",
+  "models": [
+    "baseline",
+    "paired_hp",
+    "paired_hp_colour_target_delta"
+  ],
+  "hypothesis": "Delta from newTarget\u2212previousTarget, accumulate current32floatsteps without endpoint snapping. This allows cumulative history drift beyond16ULP; unlike rejected target\u2212current self-correction.",
+  "unchanged": "Measured HP pair, signal FMA kernel, BW1.893/public sqrt amplitude, zero-gain identity target, parameter smoothing and first Color wake.",
+  "selection": "Retain original strict rate/cohort raw+settled RMS and raw-max gates; new independent complete plugin validation required.",
+  "dependencies": {
+    "tools/trial_color_target_delta_v6.py": "5565fa8c58f100d0347b66558899ea65161a7565355b435cf842fa8fa693757f",
+    "tools/trial_identified_hp1_v6.py": "689e570cdb16020806542fecc5788d795f2f087956cfdf56f9ffd14d60752c0e",
+    "plugins/Fatstack/src/FastApproxMath.h": "045045860b5fbb610c57577b8781e4450ddf5c80eace18657dce2f45b2df6ed4"
+  },
+  "sources": {
+    "baseline.cpp": "6fd286c1f4768fdfc87805a5164559564360b8c59b7d6a594540f39715e1b1ee",
+    "paired_hp.cpp": "431d5f4838e39edb8b8137c0a046578de25eb4c29bc081546eb34538cc753dca",
+    "paired_hp_colour_target_delta.cpp": "01d5aac2fdeeb3d95deaeb8fccc6af06af42e239594a455b36f96fbc78cd6ef7"
+  }
+}

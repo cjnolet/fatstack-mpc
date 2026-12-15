@@ -1,0 +1,28 @@
+{
+  "scope": "Existing-data hypothesis selection, not production or recovered general Color law.",
+  "models": [
+    "baseline",
+    "paired_hp",
+    "paired_hp_colour_ramp"
+  ],
+  "new_constraints": [
+    "Both HP sections independently match fresh recordings with float DFI/FMA.",
+    "Conditional C1 Color kernel also matches98304 fresh left samples with float DFI/FMA.",
+    "C1 marginal target constraints favor sqrt(public_db(gain)) over excluded public_db(gain/2); literalBW1.893 remains a coarse existing parameter, not recovered exact target math.",
+    "Cold Color0 numerical agreement supports identity when smoothed gain is exactly0; prior high-to-zero history remains nontransparent."
+  ],
+  "hypothesis": "BW1.893, known parameter-domain smoothing, float coefficient target/ramp32, zero-gain identity target, own first Color wake snap and float DFI/FMA. No rawColor-change reset or output fit.",
+  "prior_rejection_context": "V4 float coefficient trial retained double signal state and inaccurate HPs. This joint hypothesis is new, not an unchanged revival.",
+  "selection": "Retain original strict rate/cohort raw+settled RMS and raw-max gates; new independent complete plugin validation required.",
+  "dependencies": {
+    "tools/trial_color_ramp_v6.py": "77b7cb7933a0aadae805129543094d2873930d913af6a4910c1bcad85c8086e6",
+    "tools/trial_identified_hp1_v6.py": "689e570cdb16020806542fecc5788d795f2f087956cfdf56f9ffd14d60752c0e",
+    "plugins/Fatstack/src/FastApproxMath.h": "045045860b5fbb610c57577b8781e4450ddf5c80eace18657dce2f45b2df6ed4",
+    "measurements/refinement-v6-2026-12-15/hp-pair-own-wake/hp_pair_own_public_gain.cpp": "431d5f4838e39edb8b8137c0a046578de25eb4c29bc081546eb34538cc753dca"
+  },
+  "sources": {
+    "baseline.cpp": "6fd286c1f4768fdfc87805a5164559564360b8c59b7d6a594540f39715e1b1ee",
+    "paired_hp.cpp": "431d5f4838e39edb8b8137c0a046578de25eb4c29bc081546eb34538cc753dca",
+    "paired_hp_colour_ramp.cpp": "3d5e852e5994944d3307d44ba8de03ee5f21d170c8abce1b2c75ed9d810f9fcc"
+  }
+}

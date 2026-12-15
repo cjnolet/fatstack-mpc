@@ -1,0 +1,43 @@
+{
+  "scope": "Private full-processor scheduling integration; independently measured kernels/constants unchanged. No product edits or fitting.",
+  "baseline_sha256": "6fd286c1f4768fdfc87805a5164559564360b8c59b7d6a594540f39715e1b1ee",
+  "models": [
+    "baseline",
+    "hp_pair_global_public_gain",
+    "hp_pair_own_keep_gain",
+    "hp_pair_own_public_gain"
+  ],
+  "normalization_alternatives": "Keep prior fitted scalar versus public fast_db(1)*P, a predeclared physical normalization from independent isolation; no fitted scalar.",
+  "selection": "Require lower mean complete and post500ms RMS at every rate, and no cohort/rate raw-maximum regression above1e-6. Retain every strict per-case regression. Otherwise preserve as research until HP2 is identified.",
+  "scheduling": "Prepare each HP stage after its own gate.begin. Advance only while that HP is awake; both channels share identical per-frame coefficients.48/96k coefficients constant. Original fallback rates unchanged.",
+  "source_containment": {
+    "keep_gain": {
+      "original_sha256": "246e637dddd94a318f46cb9b22e019ea3d60ba3201ec1e62b4b15358767a4765",
+      "new_sha256": "0b13c392f27ed45231ed01df3ad677b13634eb5d0f0d84ce1890f15500df850d",
+      "measured_float_kernel_unchanged": true,
+      "stage_coefficients_prepared_before_both_channels": true
+    },
+    "public_gain": {
+      "original_sha256": "947b46704d05a01efe67815f788d3703db8e5825835516f14b06eaafa855f834",
+      "new_sha256": "431d5f4838e39edb8b8137c0a046578de25eb4c29bc081546eb34538cc753dca",
+      "measured_float_kernel_unchanged": true,
+      "stage_coefficients_prepared_before_both_channels": true
+    }
+  },
+  "sources": {
+    "hp_pair_own_keep_gain.cpp": "0b13c392f27ed45231ed01df3ad677b13634eb5d0f0d84ce1890f15500df850d",
+    "baseline.cpp": "6fd286c1f4768fdfc87805a5164559564360b8c59b7d6a594540f39715e1b1ee",
+    "hp_pair_global_public_gain.cpp": "947b46704d05a01efe67815f788d3703db8e5825835516f14b06eaafa855f834",
+    "hp_pair_own_public_gain.cpp": "431d5f4838e39edb8b8137c0a046578de25eb4c29bc081546eb34538cc753dca"
+  },
+  "dependencies": {
+    "tools/trial_hp_pair_own_wake_v6.py": "dcba082fb80db8355a1ee8f5cc54bc822f5d88bf798ac6ab3f25e965ee2458aa",
+    "tools/trial_identified_hp1_v6.py": "689e570cdb16020806542fecc5788d795f2f087956cfdf56f9ffd14d60752c0e",
+    "tools/trial_identified_hp_pair_v6.py": "383e590493ff5fbf017c41f312e99e677f3d463202e763e5755f466cfb13665f",
+    "tools/validate_idle_gate_regression_v5.py": "5ebb6ccf0a1c97691719a3bdb1648f1e3fda0c597455e9d94be8eea541422567",
+    "plugins/Fatstack/src/FastApproxMath.h": "045045860b5fbb610c57577b8781e4450ddf5c80eace18657dce2f45b2df6ed4",
+    "measurements/refinement-v6-2026-12-15/startup/hp-stage-wake/existing-block1-discriminator.json": "5ec617137e1448588af0159756256744cbd2e42416d8da3373e71af5af008565",
+    "measurements/refinement-v6-2026-12-15/startup/hp44100-discriminator/HP1-FULL-MODEL-LOCK.json": "bc89bf396b1821bd9b6f957c816f8676413c292fe6bccae31f77b5ed6b96b2f8",
+    "measurements/refinement-v6-2026-12-15/startup/hp2-cold44100/CASCADE-MODEL-LOCK.json": "ad50d9c9626e7dec21fb93a8cade1673784161f8be25fc4ef8c34392ea0b4c2b"
+  }
+}

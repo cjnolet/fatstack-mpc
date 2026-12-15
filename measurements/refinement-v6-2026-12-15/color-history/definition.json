@@ -1,0 +1,202 @@
+{
+  "scope": "New bounded reference-only Color history discriminator; no coefficient fit, production lookup, ramp, source/model change or audio alignment/normalization.",
+  "seed": 2026121563,
+  "rate": 96000,
+  "host_block": 128,
+  "warmup_cycles": 0,
+  "initial_colors": {
+    "static": 0.04,
+    "up": 0.0,
+    "down": 0.86
+  },
+  "final_color": 0.04,
+  "fatness": 0.0,
+  "gain_normalized": 0.5,
+  "gap_begin": 96000,
+  "color_change": 120000,
+  "pulse_amplitudes": [
+    0.1875,
+    -0.109375
+  ],
+  "timelines": {
+    "short": {
+      "onset": 168000,
+      "active_clean_gap_seconds": 0.75,
+      "control_to_pulse_seconds": 0.5,
+      "resends": {
+        "0": {
+          "frame": 159808,
+          "global_mod32": 0,
+          "global_mod64": 0
+        },
+        "7": {
+          "frame": 159815,
+          "global_mod32": 7,
+          "global_mod64": 7
+        },
+        "31": {
+          "frame": 159839,
+          "global_mod32": 31,
+          "global_mod64": 31
+        }
+      }
+    },
+    "long": {
+      "onset": 264000,
+      "active_clean_gap_seconds": 1.75,
+      "control_to_pulse_seconds": 1.5,
+      "resends": {
+        "0": {
+          "frame": 255808,
+          "global_mod32": 0,
+          "global_mod64": 0
+        },
+        "7": {
+          "frame": 255815,
+          "global_mod32": 7,
+          "global_mod64": 7
+        },
+        "31": {
+          "frame": 255839,
+          "global_mod32": 31,
+          "global_mod64": 31
+        }
+      }
+    }
+  },
+  "clean_paired_tail_frames": 32768,
+  "following_noise_frames": 32768,
+  "trailing_zero_frames": 37,
+  "histories": "Static control stays at .04; up/down change while input is already silent in never_active/active_gap files. Continuous files retain noise at matched times.",
+  "same_value_control": "Color=.04 resend versus Fatness=0 no-op at identical frames controls host splitting. Public event metadata proves request intent, not proprietary duplicate-event delivery.",
+  "hypotheses": [
+    "A difference surviving never-active and >1s gaps cannot be attributed solely to retained audio tails.",
+    "Short/long active-gap versus time-matched never-active controls separate additional settling time from idle reactivation behavior.",
+    "A same-value-resend effect beyond phase-matched no-op behavior supports parameter-event-sensitive state; no effect alone cannot rule out duplicate filtering by host/plugin.",
+    "No-op phase controls distinguish event-split/update-phase effects from same-value Color-event effects."
+  ],
+  "C0_limitation": "C0 differential output is an independently rounded diagnostic proxy; feedthrough ratios are not exact internal coefficient bits.",
+  "acceptance": "Reference-history differences only; no general law or candidate selected. Any later law needs a separate lock before fresh validation.",
+  "inputs": [
+    {
+      "file": "input-short/never_active-no-pulse.wav",
+      "sha256": "c8f730a3d8445a04c11d4e85059f17442ae66c1eb162b5b18536bf047fe1d78f",
+      "timeline": "short",
+      "family": "never_active",
+      "pulse": false,
+      "frames": 233573,
+      "peak": 0.038626021585109624,
+      "onset_frame": 168000
+    },
+    {
+      "file": "input-short/never_active-pulse.wav",
+      "sha256": "70afffa091bece8de37abd393e7b21051977a11dedc748b07b97093546a993ee",
+      "timeline": "short",
+      "family": "never_active",
+      "pulse": true,
+      "frames": 233573,
+      "peak": 0.1875,
+      "onset_frame": 168000
+    },
+    {
+      "file": "input-short/active_gap-no-pulse.wav",
+      "sha256": "f842463c863c1d7c64574eb44c55d3679d57804e369deacb857918b505abbc8e",
+      "timeline": "short",
+      "family": "active_gap",
+      "pulse": false,
+      "frames": 233573,
+      "peak": 0.03919720798362828,
+      "onset_frame": 168000
+    },
+    {
+      "file": "input-short/active_gap-pulse.wav",
+      "sha256": "a308bfdbb4821c788fc333e5c66fad26251a3cda083d096909d42e45c9c86b92",
+      "timeline": "short",
+      "family": "active_gap",
+      "pulse": true,
+      "frames": 233573,
+      "peak": 0.1875,
+      "onset_frame": 168000
+    },
+    {
+      "file": "input-short/continuous-no-pulse.wav",
+      "sha256": "1f6be9bf4f232d57ce5b0944b8e88ba216941106ead146cd88efa56c6f762e29",
+      "timeline": "short",
+      "family": "continuous",
+      "pulse": false,
+      "frames": 233573,
+      "peak": 0.04,
+      "onset_frame": 168000
+    },
+    {
+      "file": "input-short/continuous-pulse.wav",
+      "sha256": "ccc5e53bd82d14e25bddc0c33ac9a7ef0a87dc46f4b24572f06097528c501854",
+      "timeline": "short",
+      "family": "continuous",
+      "pulse": true,
+      "frames": 233573,
+      "peak": 0.17530882233807538,
+      "onset_frame": 168000
+    },
+    {
+      "file": "input-long/never_active-no-pulse.wav",
+      "sha256": "7247144d61b2feba8734c23b0df60d50034bd9fb96a9476abb4f2d25bb63d682",
+      "timeline": "long",
+      "family": "never_active",
+      "pulse": false,
+      "frames": 329573,
+      "peak": 0.039441604167342555,
+      "onset_frame": 264000
+    },
+    {
+      "file": "input-long/never_active-pulse.wav",
+      "sha256": "01ae74042d68a187f607ec2356ad2b8b54188a9b41f31a592e27c092f392c39e",
+      "timeline": "long",
+      "family": "never_active",
+      "pulse": true,
+      "frames": 329573,
+      "peak": 0.1875,
+      "onset_frame": 264000
+    },
+    {
+      "file": "input-long/active_gap-no-pulse.wav",
+      "sha256": "95139c23cf8a444c74a52ee436d7470b2bd8f002201bb065375bf2fef1aedc9b",
+      "timeline": "long",
+      "family": "active_gap",
+      "pulse": false,
+      "frames": 329573,
+      "peak": 0.039441604167342555,
+      "onset_frame": 264000
+    },
+    {
+      "file": "input-long/active_gap-pulse.wav",
+      "sha256": "b15357ca2764e9e5da4868e5fd2aecd30df09aa85704c475e479dcc11e1a55c8",
+      "timeline": "long",
+      "family": "active_gap",
+      "pulse": true,
+      "frames": 329573,
+      "peak": 0.1875,
+      "onset_frame": 264000
+    },
+    {
+      "file": "input-long/continuous-no-pulse.wav",
+      "sha256": "a5d64834b742f6f3ec5ee18d2bfca11e7835702d3079fab0e413e9d4037be6c5",
+      "timeline": "long",
+      "family": "continuous",
+      "pulse": false,
+      "frames": 329573,
+      "peak": 0.04,
+      "onset_frame": 264000
+    },
+    {
+      "file": "input-long/continuous-pulse.wav",
+      "sha256": "f4767ac76c2b5b8e168bee928e580c26bb630bfeee11efef720a1b74a72da4ff",
+      "timeline": "long",
+      "family": "continuous",
+      "pulse": true,
+      "frames": 329573,
+      "peak": 0.2014071281603559,
+      "onset_frame": 264000
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "purpose": "Marginal inverse ranges alone do not establish a coherent target. Intersect all five normalized-real-RBJ coefficient inequalities for fixed surviving amplitude and known frequency targets.",
+  "coefficient_radii": [
+    16,
+    17
+  ],
+  "A": "sqrt(public_db(8)), the only tested amplitude compatible at a snapped gain8 under the17ULP marginal bound.",
+  "frequencies": [
+    "nominal6720",
+    "public_pow_C1=6720.05078125"
+  ],
+  "linear_reduction": "For C=A^2-1 and t=a2, b0=1+C*(1-t)/2; b2=t*(1+C/2)-C/2; a1=b1=-cos(w)*(1+t). Every box constraint is linear in t. The interval intersection is exact for the assumed ideal normalized RBJ form.",
+  "BW": "Invert alpha=A*(1-t)/(1+t) at the resulting interval endpoints to bound admissible effective standard-sinh BW. This is an algebraic feasible interval, not a fitted replacement constant.",
+  "legacy_witness": "Evaluate only the unchanged legacyBW1.893 standard-sinh target with the surviving snapped amplitude at the two named frequencies; report exact target differences in held-coefficient ULP. No new BW optimized or adopted."
+}

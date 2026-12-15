@@ -1,0 +1,18 @@
+[
+  {
+    "command": "codesign --verify --deep --strict dist/0.2.6/FATSTACK.vst3",
+    "chunk_id": "1f0add",
+    "wall_time_seconds": 0.00001375,
+    "exit_code": 0,
+    "original_token_count": 0,
+    "output": ""
+  },
+  {
+    "command": "lipo -archs dist/0.2.6/FATSTACK.vst3/Contents/MacOS/FATSTACK",
+    "chunk_id": "e96c4c",
+    "wall_time_seconds": 0.000013334,
+    "exit_code": 0,
+    "original_token_count": 4,
+    "output": "x86_64 arm64\n"
+  }
+]

@@ -1,0 +1,52 @@
+{
+  "model_lock_sha256": "120fc2f5e1dda69af4d77e4200c776bad9dd670b009ad08331f802d434225a01",
+  "prediction": "HP1 holds accumulated b0 endpoint0x3f7f74cb after first activation and three-second inactivity; no second startup ramp.",
+  "conditional_guard_requirement": "All right-channel reactivation output samples must remain below wake threshold to isolate HP1 from HP2/makeup.",
+  "constant_guard_bits": "0x3727c581",
+  "cases": [
+    {
+      "file": "reactivation_phase00.wav",
+      "activation": 132313,
+      "probe_phase": 0,
+      "impulse": 5.960464477539063e-08
+    },
+    {
+      "file": "reactivation_phase01.wav",
+      "activation": 132313,
+      "probe_phase": 1,
+      "impulse": 5.960464477539063e-08
+    },
+    {
+      "file": "reactivation_phase17.wav",
+      "activation": 132313,
+      "probe_phase": 17,
+      "impulse": 5.960464477539063e-08
+    },
+    {
+      "file": "reactivation_phase31.wav",
+      "activation": 132313,
+      "probe_phase": 31,
+      "impulse": 5.960464477539063e-08
+    },
+    {
+      "file": "reactivation_phase32.wav",
+      "activation": 132313,
+      "probe_phase": 32,
+      "impulse": 5.960464477539063e-08
+    },
+    {
+      "file": "reactivation_phase65.wav",
+      "activation": 132313,
+      "probe_phase": 65,
+      "impulse": 5.960464477539063e-08
+    }
+  ],
+  "inputs": {
+    "reactivation/reactivation_phase00.wav": "3226909c2316133ee635fb0e883a766b6d29f382afa497a9b6bc553e07470df1",
+    "reactivation/reactivation_phase01.wav": "fd1be53fceb2558d909140a69da92cb4490d60c5b6a550720dc2cb88d6990207",
+    "reactivation/reactivation_phase17.wav": "0e84c160bddbf5cde2517cb9eecc396afbf3ff1dc8d939e2608f1afb9a5e2b6a",
+    "reactivation/reactivation_phase31.wav": "27a61c9ce1f60dc7a73660349ca5ea638bed80a64998c9a093fad4f4c3e7dd5e",
+    "reactivation/reactivation_phase32.wav": "3ef18ad0cd2129c8e5927b70e949ce681f6728663817d93155cfa9c477b47ac7",
+    "reactivation/reactivation_phase65.wav": "532b35ccd98e57341b8f6195f1d6c4f98826418342f64d51c82354f96a2ea79a"
+  }
+}

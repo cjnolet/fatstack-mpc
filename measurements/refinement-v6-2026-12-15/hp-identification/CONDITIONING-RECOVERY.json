@@ -1,0 +1,6 @@
+{
+  "reason": "High-frequency q**6 powers exceed1e17; column scaling alone produced unstable high-residual initial local minima, invalid as coefficient inference.",
+  "algebraic_repair": "Divide every numerator and denominator basis function by common(1+q)**order. Model coefficient variables and direct complex-residual objective are unchanged; only the linear initializer row weighting/numerical conditioning changes.",
+  "original_results_preserved": "identification-initial-conditioning/",
+  "scope_unchanged": "Same reference audio, nested rational orders, coefficient variables, ULP gate and acceptance criteria; no new probes or candidate fitting parameters."
+}

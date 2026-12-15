@@ -1,0 +1,129 @@
+{
+  "a1_adjacent_impulse_arithmetic_discriminator": [
+    {
+      "phase": 30,
+      "fma_a1_candidate_bits": [
+        "0xbfdfa8e0"
+      ],
+      "separate_a1_candidate_bits": [
+        "0xbfdfa8e0"
+      ]
+    },
+    {
+      "phase": 31,
+      "fma_a1_candidate_bits": [
+        "0xbfef8ec5"
+      ],
+      "separate_a1_candidate_bits": []
+    },
+    {
+      "phase": 32,
+      "fma_a1_candidate_bits": [
+        "0xbfff74aa"
+      ],
+      "separate_a1_candidate_bits": []
+    },
+    {
+      "phase": 33,
+      "fma_a1_candidate_bits": [
+        "0xbfff74aa"
+      ],
+      "separate_a1_candidate_bits": []
+    },
+    {
+      "phase": 40,
+      "fma_a1_candidate_bits": [
+        "0xbfff74aa"
+      ],
+      "separate_a1_candidate_bits": []
+    }
+  ],
+  "bounded_a1_search": {
+    "start_seed_bits": "0x3ffd47f6",
+    "step_seed_bits": "0xbdfe5e50",
+    "each_range_ulp": [
+      -32,
+      32
+    ],
+    "candidates": 4225,
+    "unique_exact_model": {
+      "initial_bits": "0x3ffd47f6",
+      "step_bits": "0xbdfe5e50",
+      "mismatches": 0,
+      "maximum_scaled_error": 0.0
+    },
+    "top10": [
+      {
+        "initial_bits": "0x3ffd47f6",
+        "step_bits": "0xbdfe5e50",
+        "mismatches": 0,
+        "maximum_scaled_error": 0.0
+      },
+      {
+        "initial_bits": "0x3ffd47f7",
+        "step_bits": "0xbdfe5e52",
+        "mismatches": 11,
+        "maximum_scaled_error": 5.960464477539063e-08
+      },
+      {
+        "initial_bits": "0x3ffd47f4",
+        "step_bits": "0xbdfe5e4c",
+        "mismatches": 11,
+        "maximum_scaled_error": 1.1920928955078125e-07
+      },
+      {
+        "initial_bits": "0x3ffd47f6",
+        "step_bits": "0xbdfe5e51",
+        "mismatches": 11,
+        "maximum_scaled_error": 1.1920928955078125e-07
+      },
+      {
+        "initial_bits": "0x3ffd47f4",
+        "step_bits": "0xbdfe5e4d",
+        "mismatches": 12,
+        "maximum_scaled_error": 1.1920928955078125e-07
+      },
+      {
+        "initial_bits": "0x3ffd47f5",
+        "step_bits": "0xbdfe5e4e",
+        "mismatches": 13,
+        "maximum_scaled_error": 5.960464477539063e-08
+      },
+      {
+        "initial_bits": "0x3ffd47f5",
+        "step_bits": "0xbdfe5e4f",
+        "mismatches": 13,
+        "maximum_scaled_error": 5.960464477539063e-08
+      },
+      {
+        "initial_bits": "0x3ffd47f8",
+        "step_bits": "0xbdfe5e54",
+        "mismatches": 13,
+        "maximum_scaled_error": 5.960464477539063e-08
+      },
+      {
+        "initial_bits": "0x3ffd47f8",
+        "step_bits": "0xbdfe5e53",
+        "mismatches": 14,
+        "maximum_scaled_error": 5.960464477539063e-08
+      },
+      {
+        "initial_bits": "0x3ffd47f6",
+        "step_bits": "0xbdfe5e4e",
+        "mismatches": 14,
+        "maximum_scaled_error": 1.1920928955078125e-07
+      }
+    ]
+  },
+  "a2_start_bits": "0x3f7a9d15",
+  "a2_observed_bit_increment": "0x2266",
+  "a2_phase31_bits": "0x3f7ec76f",
+  "a2_phase32_bits": "0x3f7ee9d5",
+  "two_step_39_samples_exact_by_evaluation_order": {
+    "fma_a1_then_a2": 39,
+    "fma_a2_then_a1": 22,
+    "double": 22,
+    "separate": 20
+  },
+  "limitation": "Denominator identification conditions on public DF1 numerator shape b1=\u22122b0,b2=b0 and tested float operation orders. The frozen full model then receives fresh complete-waveform validation."
+}

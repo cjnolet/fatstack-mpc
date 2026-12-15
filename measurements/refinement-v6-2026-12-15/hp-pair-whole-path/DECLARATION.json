@@ -1,0 +1,24 @@
+{
+  "scope": "Existing 616-render regression selection. Both measured HP sections together; no coefficient fitting.",
+  "baseline_sha256": "6fd286c1f4768fdfc87805a5164559564360b8c59b7d6a594540f39715e1b1ee",
+  "models": [
+    "baseline",
+    "hp_pair_keep_gain",
+    "hp_pair_public_gain"
+  ],
+  "normalization_alternatives": "Keep prior fitted scalar versus public fast_db(1)*P, a predeclared physical normalization from independent isolation; no fitted scalar.",
+  "selection": "Require lower mean complete and post500ms RMS at every rate, and no cohort/rate raw-maximum regression above1e-6. Retain every strict per-case regression. Otherwise preserve as research until HP2 is identified.",
+  "dependencies": {
+    "tools/trial_identified_hp_pair_v6.py": "383e590493ff5fbf017c41f312e99e677f3d463202e763e5755f466cfb13665f",
+    "tools/trial_identified_hp1_v6.py": "689e570cdb16020806542fecc5788d795f2f087956cfdf56f9ffd14d60752c0e",
+    "plugins/Fatstack/src/FastApproxMath.h": "045045860b5fbb610c57577b8781e4450ddf5c80eace18657dce2f45b2df6ed4",
+    "measurements/refinement-v6-2026-12-15/startup/hp2-cold44100/HP-cascade-model.cpp": "9dd247cb9e0f895cc368ef845ba281c5854f86329f6810108f3872fe2ff33a47",
+    "measurements/refinement-v6-2026-12-15/startup/hp2-cold44100/CASCADE-MODEL-LOCK.json": "ad50d9c9626e7dec21fb93a8cade1673784161f8be25fc4ef8c34392ea0b4c2b",
+    "measurements/refinement-v6-2026-12-15/hp-identification/hp2-isolation/fresh/COEFFICIENT-FREEZE.json": "139c154775953999ea6d24e92c0891dfe4b45b63e68e87d8b0c80abd71589185"
+  },
+  "sources": {
+    "hp_pair_public_gain.cpp": "947b46704d05a01efe67815f788d3703db8e5825835516f14b06eaafa855f834",
+    "baseline.cpp": "6fd286c1f4768fdfc87805a5164559564360b8c59b7d6a594540f39715e1b1ee",
+    "hp_pair_keep_gain.cpp": "246e637dddd94a318f46cb9b22e019ea3d60ba3201ec1e62b4b15358767a4765"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "scope": "Stage-order/isolation gate before any direct Color coefficient attempt. Public reference audio only; no candidate/source changes or coefficient fit.",
+  "rate": 96000,
+  "block": 128,
+  "warmup_cycles": 0,
+  "prime_end": 24000,
+  "raw_guard_peak_requested": 9.8e-06,
+  "activity_boundary": 9.999959729611874e-06,
+  "late_gain_event": 168000,
+  "check_window": [
+    336000,
+    432000
+  ],
+  "dc_step": {
+    "begin": 374400,
+    "end": 412800,
+    "amplitude": 3.814697265625e-06,
+    "settled_check": [
+      379200,
+      408000
+    ]
+  },
+  "selected_public_gain_bins": {
+    "0.25": {
+      "bits": 1051352957,
+      "normalized": 0.3327597677707672,
+      "plain_fma": -12.04129695892334,
+      "run_first": 1051352953,
+      "run_last": 1051352962,
+      "run_length": 10,
+      "rule": "Middle of first longest contiguous public-helper exact-output run; no reference audio selection."
+    },
+    "0.125": {
+      "bits": 1048518316,
+      "normalized": 0.2491404414176941,
+      "plain_fma": -18.061887741088867,
+      "run_first": 1048518300,
+      "run_last": 1048518333,
+      "run_length": 34,
+      "rule": "Middle of first longest contiguous public-helper exact-output run; no reference audio selection."
+    }
+  },
+  "required_checks": [
+    "C0/HF and C1/LF negative controls return raw input after timeout within2e-18.",
+    "C1/quarter/HF remains colored/attenuated rather than returning raw, with final guard output below activity boundary.",
+    "C1/midpoint/HF stays above activity boundary, providing the later-stage-active control.",
+    "C1/quarter/HF equals exactly2*C1/eighth/HF on right samples in the late window.",
+    "Late midpoint-to-quarter Gain converges to constant-quarter right output with identical audio bits.",
+    "Late left DC response is within16 floatULP of input*quarter, rejecting HP DC removal and the known14ppm limiter normalization."
+  ],
+  "stop_rule": "If any required check fails, do not proceed to claimed isolated coefficients. Preserve all observations and report failed isolation."
+}

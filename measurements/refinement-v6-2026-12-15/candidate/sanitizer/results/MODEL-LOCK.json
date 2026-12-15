@@ -1,0 +1,30 @@
+{
+  "source": "measurements/refinement-v6-2026-12-15/candidate/Fatstack-v026.cpp",
+  "source_sha256": "c6f67baa4009195b02f52ef749c23173df394e5e8076b35b53e7954ca5ac9167",
+  "parent_source": "measurements/refinement-v6-2026-12-15/hp-pair-own-wake/hp_pair_own_public_gain.cpp",
+  "parent_source_sha256": "431d5f4838e39edb8b8137c0a046578de25eb4c29bc081546eb34538cc753dca",
+  "changes_from_parent": [
+    "version205to206",
+    "comments only"
+  ],
+  "selection_status": "Engineering candidate for NEW independent validation; not accepted by prior strict no-rate-maximum-regression gate.",
+  "known_tradeoff": {
+    "existing549": {
+      "mean_rmse_before": 0.00028749813629452484,
+      "mean_rmse_candidate": 0.00011192154477508133,
+      "candidate_raw_passes_1e_6": 73
+    },
+    "existing441": {
+      "mean_rmse_before": 0.00021429125192054237,
+      "mean_rmse_candidate": 2.300093983757587e-05,
+      "candidate_raw_passes_1e_6": 72
+    },
+    "existing48k": {
+      "worst_before": 0.05266869068145752,
+      "worst_candidate": 0.053340017795562744
+    },
+    "strict_case_regressions": 30
+  },
+  "rationale": "Both HP stages independently reproduce fresh isolated raw audio; replacing one alone regressed, joint pair strongly improves mean error at all three rates and many complete recordings. All old regressions remain explicit. A new frozen full-plugin suite will assess net generalization before any product check-in. Color, makeup/limiter precision and other stages remain approximate.",
+  "new_validation_criteria": "Mean complete-render RMS must improve at each tested rate and overall worst error must not increase; retain every per-rate/per-case regression. No output fitting or refitting after validation."
+}

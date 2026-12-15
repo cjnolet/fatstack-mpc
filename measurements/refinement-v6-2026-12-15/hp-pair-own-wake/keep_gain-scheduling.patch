@@ -1,0 +1,74 @@
+--- /Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v6-2026-12-15/hp-pair-whole-path/hp_pair_keep_gain.cpp
++++ /Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v6-2026-12-15/hp-pair-own-wake/hp_pair_own_keep_gain.cpp
+@@ -244,6 +244,7 @@
+             measuredSecondA2=fatstackMath::fromBits(0x3f7f4039);
+         }
+ 
++        measuredHpPhase[0]=measuredHpPhase[1]=0;
+         idleGates = {};
+         envelope = 0; thresholdState = 1.f;
+         activated = false; frameCount = 0; startupPhase = 0;
+@@ -306,24 +307,6 @@
+                                              activated?std::min(startupPhase/32.,1.):0.);
+                 }
+ 
+-                if(identifiedHpPair) {
+-                    p[n].hp[0]={measuredB0,-2.f*measuredB0,measuredB0,measuredA1,measuredA2};
+-                    if(identifiedHpPair==1 && activated && startupPhase<32) {
+-                        measuredB0+=fatstackMath::fromBits(0x3cff7183);
+-                        measuredA1+=fatstackMath::fromBits(0xbdfe5e50);
+-                        measuredA2+=.00052487850189208984375f;
+-                    }
+-                }
+-
+-
+-                if(identifiedHpPair) {
+-                    p[n].hp[1]={measuredSecondB0,-2.f*measuredSecondB0,measuredSecondB0,measuredSecondA1,measuredSecondA2};
+-                    if(identifiedHpPair==1 && activated && startupPhase<32) {
+-                        measuredSecondB0+=fatstackMath::fromBits(0x3cff2c09);
+-                        measuredSecondA1+=fatstackMath::fromBits(0xbdfe3b7e);
+-                        measuredSecondA2+=.000458776950836181640625f;
+-                    }
+-                }
+ 
+                 if(activated && startupPhase<=32)++startupPhase;
+                 p[n].inGain=fatstackMath::decibels(inputGainState);
+@@ -336,6 +319,30 @@
+             for(int stage=0;stage<3;++stage) {
+                 const bool awake=idleGates[stage].begin(a[0],a[1],count);
+                 if(stage<2)hpAwake=hpAwake||awake;
++
++                // The stage's own wake starts its measured coefficient ramp.
++                // Prepare once, before either channel consumes this frame set.
++                if(stage<2 && identifiedHpPair) {
++                    float& b0=stage==0?measuredB0:measuredSecondB0;
++                    float& a1=stage==0?measuredA1:measuredSecondA1;
++                    float& a2=stage==0?measuredA2:measuredSecondA2;
++                    for(int n=0;n<count;++n) {
++                        p[n].hp[stage]={b0,-2.f*b0,b0,a1,a2};
++                        if(awake && identifiedHpPair==1 && measuredHpPhase[stage]<32) {
++                            if(stage==0) {
++                                b0+=fatstackMath::fromBits(0x3cff7183);
++                                a1+=fatstackMath::fromBits(0xbdfe5e50);
++                                a2+=.00052487850189208984375f;
++                            } else {
++                                b0+=fatstackMath::fromBits(0x3cff2c09);
++                                a1+=fatstackMath::fromBits(0xbdfe3b7e);
++                                a2+=.000458776950836181640625f;
++                            }
++                            ++measuredHpPhase[stage];
++                        }
++                    }
++                }
++
+                 for(int ch=0;ch<2;++ch)for(int n=0;n<count;++n) {
+                     filters[ch][stage].c=stage<2?p[n].hp[stage]:p[n].eq;
+                     b[ch][n]=!awake?a[ch][n]:(stage<2 && identifiedHpPair)
+@@ -386,6 +393,7 @@
+     }
+     // HP1, HP2, Color, Input Gain, compressor/makeup, limiter.
+     std::array<IdleGate,6> idleGates{};
++    int measuredHpPhase[2]={};
+     int identifiedHpPair=0;
+     float measuredB0=1,measuredA1=0,measuredA2=0;
+     float measuredSecondB0=1,measuredSecondA1=0,measuredSecondA2=0;

@@ -1,0 +1,22 @@
+[
+  {
+    "status": "fulfilled",
+    "value": {
+      "chunk_id": "19a3a7",
+      "wall_time_seconds": 0.0000125,
+      "exit_code": 0,
+      "original_token_count": 641,
+      "output": "host_sim: testing ../fatstack-mpc/plugins/Fatstack/build/native/fatstack.dylib\n          3.00 s at 44100 Hz, process block 128 frames, notes 60, transport stopped\n\n== Load (MPC sequence) ==\nPASS  load: library opened and VSTPluginMain found\nPASS  AEffect: magic 'VstP', resvd2 == 0, object != NULL\nINFO  uid 'CnFs' (1131300467)  version 206  flags 0x30  effect  2 in / 2 out  4 params  7 programs  chunks\nPASS  MPC load sequence: \"FATSTACK\" by \"Corey Nolet\", effect, 7 program(s), first program \"Init\"\n\n== Prepare ==\nPASS  prepare: speaker arrangement, sample rate 44100, block size 128, resume, parameter-0 toggle quirk, start\n\n== Render ==\nINFO  main pass: 1034 blocks, peak -3.08 dBFS, rms -13.94 dBFS\nPASS  effect produced output from the test signal\nPASS  main pass: no NaN/Inf in the output\n\n== Check 1: block sizes 32 and 512 (re-prepare like the MPC) ==\nPASS  block size 32 (told 128): 690 blocks ok, peak -3.08 dBFS\nPASS  block size 512 (told 512): 44 blocks ok, peak -3.08 dBFS\n\n== Check 2: random parameter sweep (200 setParameter calls between blocks) ==\nINFO  parameter sweep: 5690 samples above 0 dBFS (peak 4.00 dBFS) - expected with random parameter values\nPASS  parameter sweep: 200 random setParameter calls round-trip through getParameter\nPASS  parameter sweep: audio stayed finite while parameters changed\n\n== Check 3: state round-trip (effGetChunk -> randomise -> effSetChunk) ==\nINFO  state chunk is 74 bytes\nPASS  state round-trip: all 4 parameters restored from the chunk\nPASS  state round-trip: re-saved chunk is byte-identical\nPASS  effSetChunk tolerated invalid data without crashing (returned 0)\n\n== Check: in-place processing (input and output share memory) ==\nINFO  in-place output level differs from out-of-place by 2.3 dB (fine if your plugin has randomness or carries state)\n\n== Check 4: all-notes-off and 0.5 s of silence ==\nPASS  effect passes silence (peak -200.0 dBFS in the last 100 ms)\n\n== Check 5: output sanity (all passes) ==\nPASS  no NaN/Inf anywhere in the main pass\nPASS  no clipping in the main pass (peak -3.08 dBFS)\nPASS  no denormals in the main pass\n\n== Check 6: timing ==\nINFO  block of 128 frames = 2.90 ms; processReplacing took on average 0.32% of that, worst block 0.71% (desktop CPU, for orientation only)\nPASS  timing: average 0.32% CPU per block\n\n== Host callbacks seen ==\nINFO  audioMasterGetTime 2168, Automate 0, UpdateDisplay 0, IOChanged 0, ProcessEvents 0 calls (0 MIDI events out)\n\n== Teardown ==\nPASS  effStopProcess, effMainsChanged(0), effClose\n\nResult: PASS  (19 passed, 0 warnings, 0 failures)\n"
+    }
+  },
+  {
+    "status": "fulfilled",
+    "value": {
+      "chunk_id": "c0dba5",
+      "wall_time_seconds": 0.000012042,
+      "exit_code": 0,
+      "original_token_count": 33,
+      "output": "ZIP CRC and built bytes 12\nZIP SHA256 7cc5f4e2a2bd8b7a2a76a4c49f63102e627928535c54fc91f4f2df1e7e8579f2\nUniversal VST bytes 17893968\n"
+    }
+  }
+]

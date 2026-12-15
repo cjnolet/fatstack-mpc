@@ -1,0 +1,18 @@
+{
+  "root_authorized_alternative": "A32frame delta may use newTarget minus previousTarget, while current accumulates float additions without resetting to previousTarget. This preserves cumulative rounding drift and invalidates a16ULP held-target bound.",
+  "source": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/tools/trial_color_ramp_v6.py",
+  "source_sha256": "77b7cb7933a0aadae805129543094d2873930d913af6a4910c1bcad85c8086e6",
+  "COLOUR_sha256": "4d483fee68c8711b3a676782a4ec0a36bf6c5548619e0026516a9d97be41c2a7",
+  "models": [
+    "Unchanged provisional target-minus-current correction",
+    "Previous-target delta with unchanged literalBW1.893 and all other math identical"
+  ],
+  "controls": "96k known decay0.99896240234375, floatFMA parameter smoothing with stagnation snap, frequency40+6680*public_pow(Color,3.219), sqrt(public_db(gain)), gain8*Color; reset frequency40/gain0; firstwakeframe0 snaps.",
+  "histories": [
+    "C1heldfromframe0, inspectframe240000(2.5s)",
+    "C1\u2192.04atframe384000, inspectframe408000",
+    "C1\u21920atframe384000, inspectframe408000"
+  ],
+  "criteria": "Require all5C1heldbits exact. Compare C.04/C0 direct feedthrough and full independently estimated endpoint vectors with status retained; no BW refinement before this control.",
+  "no_fitting": "No free constant/trajectory fit, no grid, no new reference renders, no production change. Bandwidth remains literal1.893 in both models."
+}

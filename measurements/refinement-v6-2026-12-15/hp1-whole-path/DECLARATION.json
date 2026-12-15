@@ -1,0 +1,23 @@
+{
+  "scope": "Existing regression data selection only. New full-plugin reference validation required before accepting a source change.",
+  "baseline_sha256": "6fd286c1f4768fdfc87805a5164559564360b8c59b7d6a594540f39715e1b1ee",
+  "models": [
+    "baseline",
+    "hp1_keep_gain",
+    "hp1_public_gain"
+  ],
+  "numerics": "Measured HP1 constants and float DFI/FMA at three identified rates; stable original path elsewhere. Guard resets only on numerical overflow.",
+  "normalization_alternative": "Keep prior fitted scalar versus public fast_db(1)*P, a predeclared physical normalization from independent isolation; no fitted scalar.",
+  "selection": "Require lower mean complete and post500ms RMS at every rate, and no cohort/rate raw-maximum regression above1e-6. Retain every strict per-case regression. Otherwise preserve as research until HP2 is identified.",
+  "dependencies": {
+    "tools/trial_identified_hp1_v6.py": "689e570cdb16020806542fecc5788d795f2f087956cfdf56f9ffd14d60752c0e",
+    "plugins/Fatstack/src/FastApproxMath.h": "045045860b5fbb610c57577b8781e4450ddf5c80eace18657dce2f45b2df6ed4",
+    "measurements/refinement-v6-2026-12-15/startup/hp44100-discriminator/HP1-model.cpp": "6a17d7458921df80f98ffcb861d6a5b35a4f5c6b2217d8a05044698b04247f1e",
+    "measurements/refinement-v6-2026-12-15/hp-identification/hp1-isolation/fresh/COEFFICIENT-FREEZE.json": "bbf107d0e9679d46c95611885720993b236d1204e1ab614a59c1cd62c55f4986"
+  },
+  "sources": {
+    "hp1_keep_gain.cpp": "31ab41a1e10d6f81dc47623fe417ed0208445fa9777bd819f7c30615ac1d15b2",
+    "baseline.cpp": "6fd286c1f4768fdfc87805a5164559564360b8c59b7d6a594540f39715e1b1ee",
+    "hp1_public_gain.cpp": "56c9a1577bca68139632debaf063be17d5b9e33893b2013b37af7de0e930ab12"
+  }
+}
