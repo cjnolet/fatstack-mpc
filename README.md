@@ -22,6 +22,7 @@ The image is a generated build-time preview; live readout font metrics can diffe
 
 ## Build and use
 
+- [User guide](docs/USER_GUIDE.md)
 - [MPC build and installation](docs/BUILD.md)
 - [macOS VST3 build and offline host](desktop/README.md)
 - [Measured DSP architecture and validation limits](docs/MODEL-V2.md)

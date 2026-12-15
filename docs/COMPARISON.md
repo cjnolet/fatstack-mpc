@@ -75,3 +75,20 @@ The [v4 validation](../measurements/refinement-v4-2026-12-15/README.md) separate
 ## Version 0.2.5 activity model
 
 The [v5 results](../measurements/refinement-v5-2026-12-15/README.md) add exact float-neighbor activation probes, separate stage timers, and a nominal Output-unity correction. A new seed with 72 complete idle/re-entry recordings is separated from reused data; 63/65-frame and odd-event host checks test scheduling. Broad matrix, fresh targeted tests, warmed full-spectrum diagnostics, and sanitizer/adapter parity establish different properties and remain separate. Neither the lower targeted RMS error nor the exact boundary proves complete sample accuracy.
+
+## Oversampling and alias fingerprint comparison
+
+Use the compiled desktop FATSTACK VST3 and your licensed reference. First discover exact exposed parameter names, values and units:
+```sh
+python tools/compare_oversampling.py "$REF" "$CAND" --list
+```
+Example only: if discovery confirms the oversampling values are strings "1x", "2x", "4x", and fixed controls accept these units, run:
+```sh
+python tools/compare_oversampling.py "$REF" "$CAND" \
+  --oversampling-values '{"1x":"1x","2x":"2x","4x":"4x"}' \
+  --candidate-fixed '{"mix":100,"auto_gain":false,"output":0}' \
+  --rates 44100 --frequencies 10007 --levels -6 --fatness 75 --color 75
+```
+Adjust mappings to actual discovered values; gain must be in dB and mix must be fully wet. Remove the rate/frequency/level/fatness/color overrides for the full grid (216 reference probes and 648 candidate renders with three factors). Optional --reference-params and --candidate-params map Fatness, Color, Gain in that order; --reference-scale and --candidate-scale select percentage units. --reference-fixed supports additional reference controls. Use --out to retain separate reports.
+
+The script measures steady-state coherent FFT amplitudes at integer-Hz fundamentals, harmonics and folded harmonic frequencies through order 20, excluding collisions with in-band harmonics. Alias and harmonic errors are in dB relative to the fundamental with a -140 dBc floor; fundamental error is separately reported. Ranking uses RMS alias-bin error, not minimum alias energy. Inspect harmonic and fundamental errors before choosing a factor. Quiet bins and the noise floor can dominate this metric; inspect individual rows and listen to real material. A matching alias fingerprint does not prove the reference's internal oversampling factor. The existing numerical tuning model remains fixed at its documented 4x configuration; this sweep does not modify DSP defaults or fit coefficients. This historical sweep defaults to three modes; the current MPC skin also supports 8x. Actual plugin execution and hardware CPU measurements remain unverified.
