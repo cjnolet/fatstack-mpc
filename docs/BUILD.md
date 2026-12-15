@@ -22,3 +22,11 @@ Copy the entire generated folder plugins/Fatstack/build/Corey Nolet - VST - FATS
 The SDK does not document a supported on-device compilation workflow. The firmware is not a general-purpose development distribution; compiler, headers, Python and build dependencies cannot be assumed. Do not root, remount or modify firmware. Build on a computer (or ARM64 Linux development machine) and install the resulting binary on the MPC. The SDK's ARM64 target is aarch64-linux-gnu.2.31, cortex_a55. On-device native compilation is unverified and not supported by this project.
 ## Premium skin
 See plugins/Fatstack/SKIN.md. The background PNG must be supplied before activating the premium layout. No build or hardware test has yet been confirmed.
+
+## Desktop VST3 for automated comparison
+From the FATSTACK repository root (not the MPC SDK root), run:
+```sh
+cmake -S . -B build-desktop -DCMAKE_BUILD_TYPE=Release
+cmake --build build-desktop --config Release --target Fatstack_VST3
+```
+See [desktop prerequisites and output paths](../desktop/README.md) and [rendering and tuning](COMPARISON.md). The SDK desktop VST2 target above cannot be hosted by Pedalboard; use the JUCE VST3 target instead. Both adapters share FatstackDSP.h. Neither build has been verified yet.
