@@ -1,0 +1,413 @@
+{
+  "status": "INDEPENDENT_AUDIT_PASS_NATIVE_INSTRUMENT_REJECTED",
+  "stage": "native-h2 only",
+  "auditor_reconstruction_pass": true,
+  "instrument_all_pass": false,
+  "gates": {
+    "postprime_raw_inputs_below_HP_boundary": true,
+    "main_complete_right_invariance": true,
+    "main_probe_right_quarter_twice_eighth_words": true,
+    "main_probe_common_real_and_Float_family": false,
+    "main_quarter_probe_stereo_below_boundary": true,
+    "main_conditional_preGain_activity": true,
+    "main_quarter_downstream_quiet_timeout": true,
+    "negative_probe_quarter_eighth_words_equal": true,
+    "negative_probe_stereo_below_boundary": true,
+    "negative_bypass_model": true
+  },
+  "paired_stereo_positions": 327680,
+  "incompatible_positions": 1564,
+  "unique_incompatible_word_pairs": 782,
+  "all_incompatibilities_left_channel": true,
+  "every_incompatibility_has_nonempty_recorded_FTZ_real_alternative": true,
+  "no_incompatible_pair_both_normal": true,
+  "per_history_probe": [
+    {
+      "job": "main-cold",
+      "probe": "zero.wav",
+      "incompatible_positions": 0,
+      "first": []
+    },
+    {
+      "job": "main-cold",
+      "probe": "positive_full.wav",
+      "incompatible_positions": 186,
+      "first": [
+        [
+          13315,
+          0,
+          "80ca84c6/80000000"
+        ]
+      ]
+    },
+    {
+      "job": "main-cold",
+      "probe": "negative_full.wav",
+      "incompatible_positions": 186,
+      "first": [
+        [
+          13315,
+          0,
+          "00ca84c6/00000000"
+        ]
+      ]
+    },
+    {
+      "job": "main-cold",
+      "probe": "positive_half.wav",
+      "incompatible_positions": 205,
+      "first": [
+        [
+          11738,
+          0,
+          "80873291/80000000"
+        ]
+      ]
+    },
+    {
+      "job": "main-cold",
+      "probe": "negative_half.wav",
+      "incompatible_positions": 205,
+      "first": [
+        [
+          11738,
+          0,
+          "00873291/00000000"
+        ]
+      ]
+    },
+    {
+      "job": "main-silent-first",
+      "probe": "zero.wav",
+      "incompatible_positions": 0,
+      "first": []
+    },
+    {
+      "job": "main-silent-first",
+      "probe": "positive_full.wav",
+      "incompatible_positions": 186,
+      "first": [
+        [
+          13315,
+          0,
+          "80ca84c6/80000000"
+        ]
+      ]
+    },
+    {
+      "job": "main-silent-first",
+      "probe": "negative_full.wav",
+      "incompatible_positions": 186,
+      "first": [
+        [
+          13315,
+          0,
+          "00ca84c6/00000000"
+        ]
+      ]
+    },
+    {
+      "job": "main-silent-first",
+      "probe": "positive_half.wav",
+      "incompatible_positions": 205,
+      "first": [
+        [
+          11738,
+          0,
+          "80873291/80000000"
+        ]
+      ]
+    },
+    {
+      "job": "main-silent-first",
+      "probe": "negative_half.wav",
+      "incompatible_positions": 205,
+      "first": [
+        [
+          11738,
+          0,
+          "00873291/00000000"
+        ]
+      ]
+    }
+  ],
+  "activity": [
+    {
+      "job": "main-cold",
+      "scalar": "quarter",
+      "longest_quiet_frames": 384,
+      "observed_stereo_trailing_strictquiet_frames": 211648
+    },
+    {
+      "job": "main-cold",
+      "scalar": "eighth",
+      "longest_quiet_frames": 384,
+      "observed_stereo_trailing_strictquiet_frames": 212096
+    },
+    {
+      "job": "main-silent-first",
+      "scalar": "quarter",
+      "longest_quiet_frames": 384,
+      "observed_stereo_trailing_strictquiet_frames": 211648
+    },
+    {
+      "job": "main-silent-first",
+      "scalar": "eighth",
+      "longest_quiet_frames": 384,
+      "observed_stereo_trailing_strictquiet_frames": 212096
+    }
+  ],
+  "conservative_activity_non_gating": [
+    {
+      "job": "main-cold",
+      "incompatible_samples": 448,
+      "threshold_ambiguous_samples": 0,
+      "longest_chunk_run_without_definite_hot_frames": 448
+    },
+    {
+      "job": "main-silent-first",
+      "incompatible_samples": 448,
+      "threshold_ambiguous_samples": 0,
+      "longest_chunk_run_without_definite_hot_frames": 448
+    }
+  ],
+  "raw_even_companion_chronology": "Source created and declared after native output. It is a separate non-gating diagnostic, never a pre-output freeze. Primary auditor unchanged.",
+  "raw_even_diagnostics": [
+    {
+      "job": "main-cold",
+      "scalar": "quarter",
+      "diagnostic": "raw_sign",
+      "samples": 16384,
+      "max_FS": 0.0,
+      "RMS_FS": 0.0,
+      "max_location": 0,
+      "old2e_minus17_diagnostic_only": true,
+      "not_an_eligibility_gate": true
+    },
+    {
+      "job": "main-cold",
+      "scalar": "quarter",
+      "diagnostic": "raw_even",
+      "samples": 16384,
+      "max_FS": 0.0,
+      "RMS_FS": 0.0,
+      "max_location": 0,
+      "old2e_minus17_diagnostic_only": true,
+      "not_an_eligibility_gate": true
+    },
+    {
+      "job": "main-cold",
+      "scalar": "quarter",
+      "diagnostic": "raw_positive_full_half",
+      "samples": 16384,
+      "max_FS": 9.397793016970971e-38,
+      "RMS_FS": 7.729209640621043e-39,
+      "max_location": 14086,
+      "old2e_minus17_diagnostic_only": true,
+      "not_an_eligibility_gate": true
+    },
+    {
+      "job": "main-cold",
+      "scalar": "quarter",
+      "diagnostic": "raw_negative_full_half",
+      "samples": 16384,
+      "max_FS": 9.397793016970971e-38,
+      "RMS_FS": 7.729209640621043e-39,
+      "max_location": 14086,
+      "old2e_minus17_diagnostic_only": true,
+      "not_an_eligibility_gate": true
+    },
+    {
+      "job": "main-cold",
+      "scalar": "quarter",
+      "diagnostic": "normalized_zero",
+      "samples": 16384,
+      "max_FS": 0.0,
+      "RMS_FS": 0.0,
+      "max_location": 0,
+      "old2e_minus17_diagnostic_only": true,
+      "not_an_eligibility_gate": true
+    },
+    {
+      "job": "main-cold",
+      "scalar": "eighth",
+      "diagnostic": "raw_sign",
+      "samples": 16384,
+      "max_FS": 0.0,
+      "RMS_FS": 0.0,
+      "max_location": 0,
+      "old2e_minus17_diagnostic_only": true,
+      "not_an_eligibility_gate": true
+    },
+    {
+      "job": "main-cold",
+      "scalar": "eighth",
+      "diagnostic": "raw_even",
+      "samples": 16384,
+      "max_FS": 0.0,
+      "RMS_FS": 0.0,
+      "max_location": 0,
+      "old2e_minus17_diagnostic_only": true,
+      "not_an_eligibility_gate": true
+    },
+    {
+      "job": "main-cold",
+      "scalar": "eighth",
+      "diagnostic": "raw_positive_full_half",
+      "samples": 16384,
+      "max_FS": 1.8731607230215957e-37,
+      "RMS_FS": 1.2923020354050693e-38,
+      "max_location": 13770,
+      "old2e_minus17_diagnostic_only": true,
+      "not_an_eligibility_gate": true
+    },
+    {
+      "job": "main-cold",
+      "scalar": "eighth",
+      "diagnostic": "raw_negative_full_half",
+      "samples": 16384,
+      "max_FS": 1.8731607230215957e-37,
+      "RMS_FS": 1.2923020354050693e-38,
+      "max_location": 13770,
+      "old2e_minus17_diagnostic_only": true,
+      "not_an_eligibility_gate": true
+    },
+    {
+      "job": "main-cold",
+      "scalar": "eighth",
+      "diagnostic": "normalized_zero",
+      "samples": 16384,
+      "max_FS": 0.0,
+      "RMS_FS": 0.0,
+      "max_location": 0,
+      "old2e_minus17_diagnostic_only": true,
+      "not_an_eligibility_gate": true
+    },
+    {
+      "job": "main-silent-first",
+      "scalar": "quarter",
+      "diagnostic": "raw_sign",
+      "samples": 16384,
+      "max_FS": 0.0,
+      "RMS_FS": 0.0,
+      "max_location": 0,
+      "old2e_minus17_diagnostic_only": true,
+      "not_an_eligibility_gate": true
+    },
+    {
+      "job": "main-silent-first",
+      "scalar": "quarter",
+      "diagnostic": "raw_even",
+      "samples": 16384,
+      "max_FS": 0.0,
+      "RMS_FS": 0.0,
+      "max_location": 0,
+      "old2e_minus17_diagnostic_only": true,
+      "not_an_eligibility_gate": true
+    },
+    {
+      "job": "main-silent-first",
+      "scalar": "quarter",
+      "diagnostic": "raw_positive_full_half",
+      "samples": 16384,
+      "max_FS": 9.397793016970971e-38,
+      "RMS_FS": 7.729209640621043e-39,
+      "max_location": 14086,
+      "old2e_minus17_diagnostic_only": true,
+      "not_an_eligibility_gate": true
+    },
+    {
+      "job": "main-silent-first",
+      "scalar": "quarter",
+      "diagnostic": "raw_negative_full_half",
+      "samples": 16384,
+      "max_FS": 9.397793016970971e-38,
+      "RMS_FS": 7.729209640621043e-39,
+      "max_location": 14086,
+      "old2e_minus17_diagnostic_only": true,
+      "not_an_eligibility_gate": true
+    },
+    {
+      "job": "main-silent-first",
+      "scalar": "quarter",
+      "diagnostic": "normalized_zero",
+      "samples": 16384,
+      "max_FS": 0.0,
+      "RMS_FS": 0.0,
+      "max_location": 0,
+      "old2e_minus17_diagnostic_only": true,
+      "not_an_eligibility_gate": true
+    },
+    {
+      "job": "main-silent-first",
+      "scalar": "eighth",
+      "diagnostic": "raw_sign",
+      "samples": 16384,
+      "max_FS": 0.0,
+      "RMS_FS": 0.0,
+      "max_location": 0,
+      "old2e_minus17_diagnostic_only": true,
+      "not_an_eligibility_gate": true
+    },
+    {
+      "job": "main-silent-first",
+      "scalar": "eighth",
+      "diagnostic": "raw_even",
+      "samples": 16384,
+      "max_FS": 0.0,
+      "RMS_FS": 0.0,
+      "max_location": 0,
+      "old2e_minus17_diagnostic_only": true,
+      "not_an_eligibility_gate": true
+    },
+    {
+      "job": "main-silent-first",
+      "scalar": "eighth",
+      "diagnostic": "raw_positive_full_half",
+      "samples": 16384,
+      "max_FS": 1.8731607230215957e-37,
+      "RMS_FS": 1.2923020354050693e-38,
+      "max_location": 13770,
+      "old2e_minus17_diagnostic_only": true,
+      "not_an_eligibility_gate": true
+    },
+    {
+      "job": "main-silent-first",
+      "scalar": "eighth",
+      "diagnostic": "raw_negative_full_half",
+      "samples": 16384,
+      "max_FS": 1.8731607230215957e-37,
+      "RMS_FS": 1.2923020354050693e-38,
+      "max_location": 13770,
+      "old2e_minus17_diagnostic_only": true,
+      "not_an_eligibility_gate": true
+    },
+    {
+      "job": "main-silent-first",
+      "scalar": "eighth",
+      "diagnostic": "normalized_zero",
+      "samples": 16384,
+      "max_FS": 0.0,
+      "RMS_FS": 0.0,
+      "max_location": 0,
+      "old2e_minus17_diagnostic_only": true,
+      "not_an_eligibility_gate": true
+    }
+  ],
+  "actual_H2_outputs_absent": true,
+  "reference_outputs_absent": true,
+  "no_predicate_relaxation_or_trace_correction": true,
+  "coefficient_extraction_authorized": false,
+  "legacy_V11_C1_eligibility_remains_false": true,
+  "files": {
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v12-2026-12-16/color25-direct-audit/AUDITOR-FROZEN-BEFORE-OUTPUT.json": "0a93c77e50ba417f8e205ac9b4c91705347f125a9d36f58bfba0e62407c16e15",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v12-2026-12-16/color25-direct-audit/audit.py": "e2fe3dac48cada8e20eef8f056ca61821efc7fe13786f3f0fc71e341d077676b",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v12-2026-12-16/color25-direct-audit/exact_cells.py": "64892816b6b6f89f6c5f3bf5a0be1a3e3dc8df90f2bbdba56f8570580a0a653b",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v12-2026-12-16/color25-direct-audit/AUDIT-native-h2.json": "dd98379b2904ce0d542b999fa9fccbbbea5baf21451fb0878a7a5edee6b0ff27",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v12-2026-12-16/color25-direct-audit/RAW-EVEN-DECLARED-AFTER-NATIVE.json": "c0b37e5eccebb70cd59611a7e6a56f1fea08d5f76683a226ab39a74d30f34435",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v12-2026-12-16/color25-direct-audit/RAW-EVEN-native-h2.json": "8814f6d3c4ee17d43cc18300640af7986f46607f68e08156e01e40f586d4c377",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v12-2026-12-16/color25-direct-audit/raw_even.py": "266fd43962fb61a912dcc1bd33e76fcefbaff41b85ec291699b5cb7e8d8f10da",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v12-2026-12-16/color25-direct/NATIVE-PREDICTIONS-FROZEN.json": "f6a7409fa0e23b96ef63647a615dbea1d4bb7c8ce92d14b8006aa9c53ed0e9eb",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v12-2026-12-16/color25-direct/NATIVE-FAILURE.json": "cc483e9681d303cb90de480fcd0ba1702215d175a6427368d908576be467e737"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "status": "OWN_SOURCE_FP_CONTROL_TRACE",
+  "pins": {
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v12-2026-12-16/color25-direct/source-snapshot/bridge.cpp": "cb6e63770045f65b4cbe4b551c151840b9006af7799c85cfddd9302585e734f9",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v12-2026-12-16/color25-direct/source-snapshot/framework/mpc_plugin.h": "d77aaf02e97d1e25ca852e4577c22f1a3edbae06d7c597fcb3c69ea296e27492",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-parameter-candidate/native209-build/bridge.cpp": "cb6e63770045f65b4cbe4b551c151840b9006af7799c85cfddd9302585e734f9",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-parameter-candidate/native209-build/render.dylib": "4af1d673e8f003e7adc243eaef0119b3a8123c9a8f79d1cddf5a3a109bab02fc",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-parameter-candidate/project/desktop/PluginProcessor.cpp": "6cf6cec2f32e39aac59e4e125699416a0bbf02c18512730a2cf57688b92ad5c0",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/JUCE/modules/juce_audio_basics/buffers/juce_FloatVectorOperations.cpp": "c655680618268d2970d4275180f791c87565721500aec6f8b0167c0e882880df"
+  },
+  "native_bridge": {
+    "line": 24,
+    "scope": "mpc::ScopedDenormalsOff over entire render_schedule",
+    "arm64_source_effect": "save FPCR; set FZ bit24; restore previous FPCR on scope exit",
+    "accepted_library_SHA256": "4af1d673e8f003e7adc243eaef0119b3a8123c9a8f79d1cddf5a3a109bab02fc",
+    "file_metadata": "Mach-O 64-bit dynamically linked shared library arm64"
+  },
+  "SDK_VST_entry": {
+    "line": 445,
+    "scope": "internalProcess uses same ScopedDenormalsOff"
+  },
+  "own_actual_H2_desktop": {
+    "line": 82,
+    "scope": "juce::ScopedNoDenormals in processBlock",
+    "public_JUCE_implementation_line": 1550,
+    "arm_source_effect": "set bit24 FZ, restore saved register on scope exit"
+  },
+  "limits": [
+    "No runtime FPCR or private reference FP mode was observed.",
+    "Source establishes intended FP-control path, not a proof that ARM FZ equals mathematical RN32-then-FZ at rounding boundaries.",
+    "RN32-then-FZ, input-DAZ alternatives and tininess-before/after rounding need separate declarations and exact boundary review.",
+    "Old instrument gate/failure unchanged; no DSP load or audio rendering performed by auditor."
+  ]
+}

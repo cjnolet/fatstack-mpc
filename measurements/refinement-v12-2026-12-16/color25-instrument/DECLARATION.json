@@ -1,0 +1,99 @@
+{
+  "status": "NEW_MATH_FEASIBILITY_NOT_A_V11_GATE_AMENDMENT",
+  "legacy_C1_eligibility": false,
+  "old_sign_limit_unchanged_FS": 2e-17,
+  "domain": "IEEEbinary32 finiteobserved outputs abs<=1; gradualRNE exactcells, separatelylabeledFTZ alternatives; nooverflowclaims.",
+  "normal_predicate": "4*C(q) intersect8*C(e) nonempty and Floatcandidateword exactforwardmapping; commonnormalFloatlift isnotpreGainprecisionproof.",
+  "signed_zero": "One-sided realcells; separatesignedword compatibility; zero/subnormal/FTZ/DAZdomain remainsunresolved foruniqueFloatnodeclaims.",
+  "synthetic_length": 256,
+  "floor_exponents": [
+    null,
+    -80,
+    -60,
+    -54
+  ],
+  "floor_sign_period": 7,
+  "toy_coefficients": [
+    "1.25",
+    "-.5",
+    ".25",
+    "-.75",
+    ".125"
+  ],
+  "known_C1_coefficients_bits": [
+    1067434512,
+    3217137456,
+    1054403484,
+    3217137456,
+    1059846624
+  ],
+  "synthetic_inputs": [
+    "zero",
+    "positive_full",
+    "negative_full",
+    "positive_half",
+    "negative_half",
+    "binary_words"
+  ],
+  "synthetic_binary_seed": 2026121603,
+  "synthetic_requirements": [
+    "ExactRNties/one-sidedzerocells/power2/subnormalcases pass.",
+    "Everyvalid commonFloatDFI+preGainfloor pair hasnonemptyrealcell andexactFloatpreimage.",
+    "Oldmatchedzero signlimit fails at leastonesyntheticvalidgraph withfloor; oldgate remainsfailed.",
+    "Declaredpostterminalfloor zerocounterexample failscommoncoordinate; nonlinearcommoncoordinatepasses withoutlinearityclaim.",
+    "NonFloatbinary64interior pointproducessameq/e andremainsinexactcell.",
+    "FTZzeroalternativesretained; no uniquefloat claimforsubnormal/zeroobservations."
+  ],
+  "retained_C1_selection": [
+    {
+      "history": "cold",
+      "root": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v6-2026-12-15/color-isolation/impulse-study/reference",
+      "onset": 240000,
+      "frames": 424421
+    },
+    {
+      "history": "silent-first",
+      "root": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v11-2026-12-15/color-silent-first/renders/reference",
+      "onset": 1008000,
+      "frames": 1024421
+    }
+  ],
+  "retained_use": "Knownselectiondata scalarfeasibilityonly; no coefficient/kernel extraction or reclassificationofoldgate.",
+  "full_raw_preservation": "No sourceaudio/result changed; oldcompleterawprimarymetrics stayprimary; reportallwordpairincompatibility/unresolved indices.",
+  "proposed_guard": {
+    "rate": 96000,
+    "Color": 0.25,
+    "Fatness": 0,
+    "frequency_expression": "fmaf(6680.f,public_pow(.25f,3.219f),40.f)",
+    "helper": "canonicalFastApproxMath.h explicitfloatgraph, softwareemulatedafterfreeze",
+    "prime_amplitude": 0.03125,
+    "prime_frames": 24000,
+    "raw_guard_amplitude": 9.8e-06,
+    "phase_radians": 0.37,
+    "prefix_frames": [
+      0,
+      768000
+    ],
+    "relative_probe_frame": 240000,
+    "response_frames": 16384,
+    "extra_frames": 37,
+    "same_Gain_noop_frame": 168000,
+    "no_Color_event": true,
+    "main_conditions": 20,
+    "no_physical_WAV_input_preparation_yet": true
+  },
+  "stop": "Anyfailedsynthetic requirement stopsclaimedpredicatevalidation; retainfailure, no bound/criterionretuning.",
+  "root_review_required_before": [
+    "anynativeDSPprediction",
+    "actualbaselinepluginrender",
+    "referencepluginrender",
+    "coefficientextraction",
+    "physicalinstrumentinputWAVpreparation"
+  ],
+  "excluded": [
+    "32offgridbenchmarkholdout",
+    "reservedC.067outputs",
+    "model/endpoint/LUT/outputcorrection",
+    "production/Git/UI/devicewrites"
+  ]
+}

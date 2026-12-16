@@ -1,0 +1,49 @@
+{
+  "status": "PREPARED_ONLY_NO_BUILD_OR_AUDIO",
+  "hypothesis": "ONLY Color target-update and interpolation phase changes from global frameCount mod32 to sample offset within each actual process callback mod32. Coefficient start/end state persists across callbacks.",
+  "diff": "Exactly two frameCount&31u tokens become unsigned(offset+n)&31u; no other canonical DSP text changes.",
+  "prior": "Contextual revisit, not novel math. research_sample_color_schedule.py compared precisely this clock in an older96k Color-only/C0-proxy prototype; per-host full RMS was slightly worse on all3 odd-event DF1double probes. New question is complete current209 behavior under44.1k delayed rapid callbacks and joint controls.",
+  "control_model": "refactor label retained by verified v11 executor, but this library contains byte-identical canonical209 source, not a scheduling refactor.",
+  "unchanged": [
+    "All sample/control arithmetic, double Color targets/audio and absolute interpolation",
+    "Original raw first-activation snap",
+    "All other clocks and states, HP ownwake, scalar/compressor/limiter graph",
+    "Public IDs/ranges, Gain inverse, accepted H2 bridge and lifecycle",
+    "All822 retained inputs/settings/events and complete raw stereo scoring"
+  ],
+  "selection": {
+    "records": 822,
+    "main_grid_and_automation": 786,
+    "odd_block_automation": 36,
+    "holdout": 0,
+    "repeat": 0
+  },
+  "primary": "Complete raw stereo originalpositions/levels includingprefix/startup/events/tails; nofit/alignment/scale/latencyshift/normalization/trim.",
+  "baseline_gate": "Freshly compiled canonical209 and pinned native209 must each match all822 retained actual H2 golden recordings exactly before candidate output.",
+  "candidate_gates": {
+    "per_record_max_increase_at_most_FS": 1e-06,
+    "per_record_RMS_increase_at_most_FS": 1e-06,
+    "no_old_1e_minus6_peak_pass_loss": true,
+    "overall822_mean_RMS_nonincrease": true,
+    "each_kind_family_rate_history_block_cohort_mean_RMS_nonincrease": true,
+    "strict_complete_peak_AND_RMS_improvement_for": "main-r44100-delayed/automation_jumps/probe.wav"
+  },
+  "metrics": [
+    "rawmax/RMS",
+    "relativeRMSdB",
+    "exactwordcounts",
+    "1e-6peak/combinedgates",
+    "allstrictmax/RMSregressionsandties",
+    "rate/history/family/blockcohorts",
+    "first100ms/post100msdiagnostics"
+  ],
+  "phase_diagnostics": "first100ms afterliveonset versus allremainingaudio; never replacescompleteprimary.",
+  "retention": "Allactualgolden/referenceWAVs pinned. Exactbaseline/refactor outputs mayaliasretainedgolden rawwords afterequalityproof; failedbaseline/refactor outputs savedcomplete. All822variantWAVs kept.",
+  "stop": "Retain all failures/ties; no clock variants, parameter changes or gate adjustment after outputs. Any pass is an existing-data selection result requiring independent validation.",
+  "excluded": [
+    "32 off-grid benchmark settings",
+    "reserved C.067 dense recordings",
+    "new reference outputs",
+    "production/Git/UI/device changes"
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "status": "PASS",
+  "audit_sha256": "338b6732052a7d5164915fba64babaca6d7d38f292775b5ec70d59db662608f5",
+  "reference_instrument_all_gates_pass": true,
+  "role_global_models": {
+    "native-h2": [
+      "fz_after_rne",
+      "fz_before_rne"
+    ],
+    "h2-arm64": [
+      "fz_after_rne",
+      "fz_before_rne"
+    ],
+    "reference": [
+      "fz_after_rne",
+      "fz_before_rne",
+      "gradual"
+    ]
+  },
+  "metadata_manifests": {
+    "h2-arm64": 8,
+    "reference": 8
+  },
+  "complete_raw_rows": 24,
+  "complete_raw_words": 30740208,
+  "all_complete_raw_rows_pass_1e_minus6": false,
+  "worst_complete_max_row": "main-cold/quarter/zero.wav",
+  "worst_complete_max_FS": 0.00026293090922990814,
+  "worst_complete_RMS_row": "main-cold/quarter/positive_full.wav",
+  "worst_complete_RMS_FS": 3.3034286356763445e-05,
+  "reference_global_C0_b_interval": {
+    "low_exact": "19342813/19342813113834066795298816",
+    "high_exact": "19342815/19342813113834066795298816",
+    "low_closed": false,
+    "high_closed": false
+  },
+  "reference_main_pairs": 327680,
+  "reference_incompatible_positions": 0,
+  "reference_boundary_or_underflow_positions": 0,
+  "cold_silent_interventions": 12,
+  "native_actual24_byte_exact": true,
+  "reference_activity": [
+    {
+      "job": "main-cold",
+      "scalar": "quarter",
+      "longest_quiet_frames": 384,
+      "observed_stereo_trailing_strictquiet_frames": 211648
+    },
+    {
+      "job": "main-cold",
+      "scalar": "eighth",
+      "longest_quiet_frames": 384,
+      "observed_stereo_trailing_strictquiet_frames": 212096
+    },
+    {
+      "job": "main-silent-first",
+      "scalar": "quarter",
+      "longest_quiet_frames": 384,
+      "observed_stereo_trailing_strictquiet_frames": 211648
+    },
+    {
+      "job": "main-silent-first",
+      "scalar": "eighth",
+      "longest_quiet_frames": 384,
+      "observed_stereo_trailing_strictquiet_frames": 212096
+    }
+  ],
+  "coefficient_extraction_authorized": false,
+  "no_bias_selected_or_applied": true,
+  "original_failed_study_unchanged": true,
+  "metadata_failure_and_adapter_preserved": true
+}

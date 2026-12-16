@@ -1,0 +1,14 @@
+{
+  "status": "HANDDECLARED_BEFORE_EXECUTOR_BUILD_OR_MATH",
+  "coefficient_order": ["b0", "b1", "b2", "a1", "a2"],
+  "cases": [
+    {"name": "repeated-stable-pole-generic-numerator", "coefficients_hex": ["3f900000", "bff00000", "3f600000", "bffe0000", "3f7c0400"], "state_y_hex": ["1f000000", "9e800000"]},
+    {"name": "complex-stable-pole-distinct-numerator", "coefficients_hex": ["3f700000", "bfe00000", "3f500000", "bffe0000", "3f7c0800"], "state_y_hex": ["9e800000", "1f000000"]}
+  ],
+  "amplitudes_hex": ["37000000", "b7000000", "36800000", "b6800000"],
+  "early_frames": 512,
+  "full_probe_frames": 16384,
+  "extra_tail_frames": 37,
+  "positive_control": "Exact Fraction render and C++ render/scalar words agree; true five-coefficient tuple belongs to complete early family or resource-cap stop reported without widening.",
+  "negative_controls": ["invalid-stability", "empty-halfplane", "known-true-tuple-rejected-after-one-early-word-corruption-no-claim-entire-corrupted-family-empty", "zero-state-versus-conditioned-state-distinguished", "FTZ-boundaries-and-signed-zeros", "b1-independent-of-a1"]
+}

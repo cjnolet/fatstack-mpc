@@ -1,0 +1,18 @@
+--- canonical209
++++ callback-phase
+@@ -319,13 +319,13 @@
+                 outputGain=std::fma(smooth,targetOutput-outputGain,outputGain);
+                 // Absolute coefficient targets follow current controls.
+                 // Settled targets do not accumulate a knob-path-dependent endpoint.
+-                if((frameCount&31u)==0) {
++                if((unsigned(offset+n)&31u)==0) {
+                     colorStart=colorEnd;
+                     colorEnd=colorFilter(sampleRate,colorFrequencyState,colorGainState);
+                 }
+                 if(newActivation && n==0)
+                     colorStart=colorEnd=colorFilter(sampleRate,colorFrequencyState,colorGainState);
+-                p[n].eq=interpolate(colorStart,colorEnd,double(frameCount&31u)/32);
++                p[n].eq=interpolate(colorStart,colorEnd,double(unsigned(offset+n)&31u)/32);
+                 for(int k=0;k<2;++k) {
+                     p[n].hp[k]=highpassTarget[k];
+                     if(highpassStartup && (!activated || startupPhase<=32))

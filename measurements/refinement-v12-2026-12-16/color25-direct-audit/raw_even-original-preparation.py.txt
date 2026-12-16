@@ -1,0 +1,42 @@
+#!/usr/bin/env python3
+"""Non-gating raw/even companion; never alters or corrects an audio trace."""
+import argparse,hashlib,json,math,sys
+from pathlib import Path
+import numpy as np
+from scipy.io import wavfile
+sys.dont_write_bytecode=True
+OUT=Path(__file__).resolve().parent;STUDY=OUT.parent/'color25-direct'
+def sha(q):return hashlib.sha256(q.read_bytes()).hexdigest()
+def read(q):return json.loads(q.read_text())
+def dump(q,v):
+ with q.open('x') as f:f.write(json.dumps(v,indent=2,allow_nan=False)+'\n')
+def freeze():
+ assert not (STUDY/'renders').exists()
+ dump(OUT/'RAW-EVEN-FROZEN-BEFORE-OUTPUT.json',{'status':'NON_GATING_COMPANION_BEFORE_ANY_DSP_OUTPUT',
+  'files':{str(q):sha(q) for q in [Path(__file__),OUT/'AUDITOR-FROZEN-BEFORE-OUTPUT.json',STUDY/'FROZEN-BEFORE.json',STUDY/'JOBS.json']},
+  'definitions':'ForunmodifiedleftprobesP,N,H+,H−,Zandpublicgain g:raw_sign=(P+N)/g;raw_even=(P+N)/(2g);raw_positive_half=(P−2H+)/g;raw_negative_half=(N−2H−)/g;normalized_zero=Z/g. Matchedzero diagnostics remain inprimaryauditor.',
+  'window':'Entire16384sampleprobewindowpermainhistory/scalar/role, alloffsetsretainedbyrawWAVprovenance.',
+  'metrics':'max/RMS; old2e-17flagdiagnosticonly,nopredicateamendment; noaudiooutputcorrection/biasselection/kernelclaim.'})
+ print('RAW_EVEN_FREEZE',sha(OUT/'RAW-EVEN-FROZEN-BEFORE-OUTPUT.json'))
+def audit(role):
+ frozen=read(OUT/'RAW-EVEN-FROZEN-BEFORE-OUTPUT.json')
+ for q,h in frozen['files'].items():assert sha(Path(q))==h,q
+ rows=[];pins={}
+ for j in read(STUDY/'JOBS.json')['jobs']:
+  if j['kind']!='main':continue
+  for scalar,gain in [('quarter',.25),('eighth',.125)]:
+   arrays={}
+   for probe in j['probes']:
+    path=STUDY/'renders'/role/j['name']/scalar/probe;rate,a=wavfile.read(path)
+    assert rate==96000 and a.dtype==np.float32 and a.shape==(j['frames'],2) and np.isfinite(a).all()
+    arrays[probe]=a[j['onset']:j['window_end'],0].astype(np.float64);pins[str(path)]=sha(path)
+   P=arrays['positive_full.wav'];N=arrays['negative_full.wav'];H=arrays['positive_half.wav'];K=arrays['negative_half.wav'];Z=arrays['zero.wav']
+   for label,d in [('raw_sign',(P+N)/gain),('raw_even',(P+N)/(2*gain)),('raw_positive_full_half',(P-2*H)/gain),('raw_negative_full_half',(N-2*K)/gain),('normalized_zero',Z/gain)]:
+    e=math.fsum(float(np.einsum('i,i->',d[k:k+4096],d[k:k+4096])) for k in range(0,len(d),4096))
+    rows.append({'job':j['name'],'scalar':scalar,'diagnostic':label,'samples':len(d),'max_FS':float(abs(d).max()),'RMS_FS':math.sqrt(e/len(d)),
+     'max_location':int(abs(d).argmax()),'old2e_minus17_diagnostic_only':bool(abs(d).max()<=2e-17),'not_an_eligibility_gate':True})
+ dump(OUT/('RAW-EVEN-'+role+'.json'),{'rows':rows,'input_output_WAV_hashes':pins,'no_audio_or_predicate_changes':True})
+if __name__=='__main__':
+ p=argparse.ArgumentParser();p.add_argument('stage',choices=['freeze','audit']);p.add_argument('--role',choices=['native-h2','h2-arm64','reference']);a=p.parse_args()
+ if a.stage=='freeze':assert a.role is None;freeze()
+ else:assert a.role is not None;audit(a.role)

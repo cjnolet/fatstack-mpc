@@ -1,0 +1,9 @@
+{
+  "status": "DEPENDENCY_DISCOVERY_FAILURE_BEFORE_EXECUTOR_SOURCE_FREEZE_OR_EXECUTION",
+  "operation": "read-only compiler/interpreter/package metadata pinning",
+  "reason": "Default shell python3 has no NumPy package spec; find_spec('numpy').origin failed before new executor imports or preparation manifest creation.",
+  "correction": "Use the existing SDK zigenv Python3.13 with pinned NumPy/SciPy, matching the established research environment.",
+  "new_executor_imported_or_calculated": false,
+  "build_or_audio_or_reference_output": false,
+  "source_bounds_or_synthetics_changed_from_data": false
+}

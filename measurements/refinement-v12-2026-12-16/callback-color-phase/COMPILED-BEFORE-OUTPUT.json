@@ -1,0 +1,71 @@
+{
+  "source_freeze_sha256": "f662d467b7d6b821bb6d0c28ee013dcbc5f791f858457443e0257141de565b0e",
+  "libraries": {
+    "refactor": {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v12-2026-12-16/callback-color-phase/models/refactor/render.dylib",
+      "sha256": "62cb48fa061451b0f3e3e4069385a06c65eb7b1968073f27bc275a2ff41097ec",
+      "source_sha256": "094ab6adf4a71f3d5a1e1dfc22bfb137eb2d880c4c1735dfb26636ef736d7b5b"
+    },
+    "callback-phase": {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v12-2026-12-16/callback-color-phase/models/callback-phase/render.dylib",
+      "sha256": "62ab6599540711aa0f9e649b7c5a224f42aba0fd7ac8fe696630d68d79bac32f",
+      "source_sha256": "a671c43b489472f0f47bb6fe659b371bfa5c7425a5924a156936105235178b12"
+    }
+  },
+  "compiler_version": "Apple clang version 21.0.0 (clang-2100.3.34.2)\nTarget: arm64-apple-darwin25.6.0\nThread model: posix\nInstalledDir: /Library/Developer/CommandLineTools/usr/bin\n",
+  "commands": [
+    {
+      "model": "refactor",
+      "command": [
+        "/usr/bin/clang++",
+        "-std=c++17",
+        "-O3",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-dynamiclib",
+        "-isysroot",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+        "-isystem",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+        "-I",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v12-2026-12-16/callback-color-phase/source209",
+        "-I",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v12-2026-12-16/callback-color-phase/source209/framework",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v12-2026-12-16/callback-color-phase/models/refactor/bridge.cpp",
+        "-o",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v12-2026-12-16/callback-color-phase/models/refactor/render.dylib"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "model": "callback-phase",
+      "command": [
+        "/usr/bin/clang++",
+        "-std=c++17",
+        "-O3",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-dynamiclib",
+        "-isysroot",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+        "-isystem",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+        "-I",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v12-2026-12-16/callback-color-phase/source209",
+        "-I",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v12-2026-12-16/callback-color-phase/source209/framework",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v12-2026-12-16/callback-color-phase/models/callback-phase/bridge.cpp",
+        "-o",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v12-2026-12-16/callback-color-phase/models/callback-phase/render.dylib"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "no_library_loaded_yet": true,
+  "baseline_library": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-parameter-candidate/native209-build/render.dylib",
+  "baseline_library_sha256": "4af1d673e8f003e7adc243eaef0119b3a8123c9a8f79d1cddf5a3a109bab02fc"
+}

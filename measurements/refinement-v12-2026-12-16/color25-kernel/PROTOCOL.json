@@ -1,0 +1,80 @@
+{
+  "status": "PREDECLARATION_ONLY_NO_EXECUTION_UNTIL_ROOT_GO_AFTER_FRESH_CAUSAL_GATES",
+  "family": "generic-five-independent-finite-binary32-DFI-chained-FMA-RNE-gradual",
+  "coefficient_order": [
+    "b0",
+    "b1",
+    "b2",
+    "a1",
+    "a2"
+  ],
+  "one_vector_per_history_common_across_sign_level_and_scalars": true,
+  "cross_history_equality_required": false,
+  "physical_instrument_only_necessary": true,
+  "literal_input_and_unforced_stationarity_are_hypotheses": true,
+  "measured_output_floor_is_not_forcing_bound_or_rounding_slack": true,
+  "conditioned_preprobe_state_does_not_prove_zero_state": true,
+  "denominator_fixed_indices": {
+    "first": 3,
+    "last_inclusive": 511
+  },
+  "early_unique_normal_lift_indices": {
+    "first": -2,
+    "last_inclusive": 511
+  },
+  "identification_probes": [
+    "positive_full",
+    "negative_full",
+    "positive_half",
+    "negative_half"
+  ],
+  "raw_zero_never_subtracted_and_is_required_for_exact_conditional_survival": true,
+  "stable_domain": [
+    "-1<a2<1",
+    "1+a1+a2>0",
+    "1-a1+a2>0"
+  ],
+  "necessary_strip": "-U-(2^-23*abs(y[n-1])+2^-150) <= a1*y[n-1]+a2*y[n-2] <= -L+(2^-23*abs(y[n-1])+2^-150)",
+  "bound_arithmetic": "exact rational clipping; closed conservative RNE-cell hulls; all points",
+  "numerator_search": "complete monotone Float preimages over all finite binary32 words, no local coefficient widths",
+  "caps": {
+    "denominator_bounding_rectangle_pairs_per_history": 1048576,
+    "words_per_single_numerator_inverse": 4096,
+    "complete_tuples_per_history": 1048576,
+    "scalar_map_evaluations_per_history": 134217728
+  },
+  "cap_action": "STOP_failure_no_truncation_or_widening",
+  "exact_checks": "full graph all signed early words then all five raw probe/tails at both scalars; preserve every candidate/tie/edge/failure",
+  "full_probe_frames": 16384,
+  "extra_tail_frames": 37,
+  "complete_raw_zero_state_limited_hypothesis_scores_required": true,
+  "select_best_failed_candidate": false,
+  "validation_after_model_and_tie_lock": {
+    "new_seed_by_independent_actor": true,
+    "types": [
+      "continuous",
+      "binary",
+      "chirp"
+    ],
+    "histories": [
+      "cold",
+      "silent-first"
+    ],
+    "scalars": [
+      0.25,
+      0.125
+    ],
+    "main_recordings_per_role": 12,
+    "active_frames": 16384,
+    "literal_zero_tail_frames": 16384,
+    "extra_tail_frames": 37,
+    "amplitude": 7.62939453125e-06,
+    "right_guard_and_prime": "unchanged frozen instrument; all fresh causal gates required"
+  },
+  "old_V11_eligible_for_extraction_unchanged": false,
+  "coefficient_extraction_authorized": false,
+  "execution_authorized": false,
+  "no_plugin_build_or_audio_reference_outputs": true,
+  "no_product_git_ui_device_changes": true,
+  "canonical_source_sha256": "094ab6adf4a71f3d5a1e1dfc22bfb137eb2d880c4c1735dfb26636ef736d7b5b"
+}

@@ -1,0 +1,174 @@
+{
+  "status": "REVIEW_ASSERTION_FAILURE_PRESERVED",
+  "declaration_sha256": "018be851ffec13a83e2dbf5c976202cd9306c5246f54b5fa3d31807ad0dbab42",
+  "error": "AssertionError at review_math.py:34 comparing whole dictionaries for common_real_cell and real_interval",
+  "own_zero": {
+    "models": {
+      "gradual": {
+        "real_compatible": true,
+        "common_real_cell": {
+          "low_exact": "0",
+          "high_exact": "1/356811923176489970264571492362373784095686656",
+          "low_closed": true,
+          "high_closed": true
+        },
+        "Float_preimage": {
+          "count": 3,
+          "first_word": "00000000",
+          "last_word": "00000002",
+          "first_rank": 2147483648,
+          "last_rank": 2147483650
+        },
+        "Float_compatible": true,
+        "survives": true
+      },
+      "fz_after_rne": {
+        "real_compatible": true,
+        "common_real_cell": {
+          "low_exact": "0",
+          "high_exact": "16777215/356811923176489970264571492362373784095686656",
+          "low_closed": true,
+          "high_closed": false
+        },
+        "Float_preimage": {
+          "count": 25165823,
+          "first_word": "00000000",
+          "last_word": "017ffffe",
+          "first_rank": 2147483648,
+          "last_rank": 2172649470
+        },
+        "Float_compatible": true,
+        "survives": true
+      },
+      "fz_before_rne": {
+        "real_compatible": true,
+        "common_real_cell": {
+          "low_exact": "0",
+          "high_exact": "1/21267647932558653966460912964485513216",
+          "low_closed": true,
+          "high_closed": false
+        },
+        "Float_preimage": {
+          "count": 25165824,
+          "first_word": "00000000",
+          "last_word": "017fffff",
+          "first_rank": 2147483648,
+          "last_rank": 2172649471
+        },
+        "Float_compatible": true,
+        "survives": true
+      }
+    },
+    "surviving_models": [
+      "gradual",
+      "fz_after_rne",
+      "fz_before_rne"
+    ],
+    "boundary_or_underflow_ambiguity": true,
+    "no_private_state_or_LTI_claim": true
+  },
+  "producer_zero": {
+    "both_IEEE_normal": false,
+    "strict_normal_pair": false,
+    "strict_normal_word_compatible": null,
+    "boundary_or_underflow_ambiguity": true,
+    "models": {
+      "gradual": {
+        "real_compatible": true,
+        "real_interval": {
+          "low_exact": "0",
+          "high_exact": "1/356811923176489970264571492362373784095686656",
+          "low_closed": true,
+          "high_closed": true,
+          "low_float64": 0.0,
+          "high_float64": 2.802596928649634e-45
+        },
+        "float_compatible": true,
+        "float_rank_intervals": [
+          [
+            2147483648,
+            2147483650
+          ]
+        ],
+        "float_word_count": 3,
+        "float_interval_endpoint_bits": [
+          [
+            0,
+            2
+          ]
+        ],
+        "zero_sign_if_present": 0,
+        "daz32_options_equivalent": false,
+        "DAZ_scope": "ForFloatoperands andnormalpositive2^-k multipliers,k>=0, optionalinputDAZdoesnotchangetheseoutput-FZpreimages. ItdoesnotestablishanactualFloatnode.",
+        "no_interval_member_selected": true
+      },
+      "fz_after_rne": {
+        "real_compatible": true,
+        "real_interval": {
+          "low_exact": "0",
+          "high_exact": "16777215/356811923176489970264571492362373784095686656",
+          "low_closed": true,
+          "high_closed": false,
+          "low_float64": 0.0,
+          "high_float64": 4.701977123029457e-38
+        },
+        "float_compatible": true,
+        "float_rank_intervals": [
+          [
+            2147483648,
+            2172649470
+          ]
+        ],
+        "float_word_count": 25165823,
+        "float_interval_endpoint_bits": [
+          [
+            0,
+            25165822
+          ]
+        ],
+        "zero_sign_if_present": 0,
+        "daz32_options_equivalent": true,
+        "DAZ_scope": "ForFloatoperands andnormalpositive2^-k multipliers,k>=0, optionalinputDAZdoesnotchangetheseoutput-FZpreimages. ItdoesnotestablishanactualFloatnode.",
+        "no_interval_member_selected": true
+      },
+      "fz_before_rne": {
+        "real_compatible": true,
+        "real_interval": {
+          "low_exact": "0",
+          "high_exact": "1/21267647932558653966460912964485513216",
+          "low_closed": true,
+          "high_closed": false,
+          "low_float64": 0.0,
+          "high_float64": 4.70197740328915e-38
+        },
+        "float_compatible": true,
+        "float_rank_intervals": [
+          [
+            2147483648,
+            2172649471
+          ]
+        ],
+        "float_word_count": 25165824,
+        "float_interval_endpoint_bits": [
+          [
+            0,
+            25165823
+          ]
+        ],
+        "zero_sign_if_present": 0,
+        "daz32_options_equivalent": true,
+        "DAZ_scope": "ForFloatoperands andnormalpositive2^-k multipliers,k>=0, optionalinputDAZdoesnotchangetheseoutput-FZpreimages. ItdoesnotestablishanactualFloatnode.",
+        "no_interval_member_selected": true
+      }
+    },
+    "surviving_models": [
+      "gradual",
+      "fz_after_rne",
+      "fz_before_rne"
+    ],
+    "mode_not_uniquely_identified": true,
+    "requires_ONE_global_model_across_ALL_pairs_and_conditions": true,
+    "no_preGain_precision_state_linearity_or_coefficient_claim": true
+  },
+  "no_DSP_or_audio": true
+}

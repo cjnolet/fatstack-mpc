@@ -1,0 +1,93 @@
+{
+  "status": "PASS",
+  "producer_math_freeze_sha256": "30642a66dfe887e3d9319790e8af036caa2484007eeb5a8910c4aac319ad525c",
+  "declaration_sha256": "076595425ce1a06166ec45abec12b7c9ae1e8ef16bc4f838a75a7bca3ed170fd",
+  "independent_cell_comparisons": 2496,
+  "distinct_pair_three_model_comparisons": 757,
+  "all_exact_cells_survivors_and_complete_Float_rank_endpoints_counts_match": true,
+  "generic_symbolic_zero_preimages_125_126_shifts": {
+    "gradual": {
+      "count": 855638017,
+      "first_word": "00000000",
+      "last_word": "33000000",
+      "first_rank": 2147483648,
+      "last_rank": 3003121664
+    },
+    "fz_after_rne": {
+      "count": 1056964607,
+      "first_word": "00000000",
+      "last_word": "3efffffe",
+      "first_rank": 2147483648,
+      "last_rank": 3204448254
+    },
+    "fz_before_rne": {
+      "count": 1056964608,
+      "first_word": "00000000",
+      "last_word": "3effffff",
+      "first_rank": 2147483648,
+      "last_rank": 3204448255
+    }
+  },
+  "minimum_normal_counterexample_retained": {
+    "models": {
+      "gradual": {
+        "real_compatible": true,
+        "common_real_cell": {
+          "low_exact": "16777215/178405961588244985132285746181186892047843328",
+          "high_exact": "33554431/356811923176489970264571492362373784095686656",
+          "low_closed": true,
+          "high_closed": false
+        },
+        "Float_preimage": {
+          "count": 1,
+          "first_word": "01ffffff",
+          "last_word": "01ffffff",
+          "first_rank": 2181038079,
+          "last_rank": 2181038079
+        },
+        "Float_compatible": true,
+        "survives": true
+      },
+      "fz_after_rne": {
+        "real_compatible": true,
+        "common_real_cell": {
+          "low_exact": "16777215/178405961588244985132285746181186892047843328",
+          "high_exact": "33554431/356811923176489970264571492362373784095686656",
+          "low_closed": true,
+          "high_closed": false
+        },
+        "Float_preimage": {
+          "count": 1,
+          "first_word": "01ffffff",
+          "last_word": "01ffffff",
+          "first_rank": 2181038079,
+          "last_rank": 2181038079
+        },
+        "Float_compatible": true,
+        "survives": true
+      },
+      "fz_before_rne": {
+        "real_compatible": false,
+        "common_real_cell": null,
+        "Float_preimage": {
+          "count": 0,
+          "first_word": null,
+          "last_word": null,
+          "first_rank": null,
+          "last_rank": null
+        },
+        "Float_compatible": false,
+        "survives": false
+      }
+    },
+    "surviving_models": [
+      "gradual",
+      "fz_after_rne"
+    ],
+    "boundary_or_underflow_ambiguity": true,
+    "no_private_state_or_LTI_claim": true
+  },
+  "known_native_WAVs_not_classified_by_this_review": true,
+  "no_DSP_plugin_reference_library_load_or_audio": true,
+  "strict_interior_normal_and_global_model_controls_pass": true
+}

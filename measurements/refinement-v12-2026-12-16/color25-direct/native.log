@@ -1,0 +1,35 @@
+native-h2 main-cold/quarter/zero.wav
+native-h2 main-cold/quarter/positive_full.wav
+native-h2 main-cold/quarter/negative_full.wav
+native-h2 main-cold/quarter/positive_half.wav
+native-h2 main-cold/quarter/negative_half.wav
+native-h2 main-cold/eighth/zero.wav
+native-h2 main-cold/eighth/positive_full.wav
+native-h2 main-cold/eighth/negative_full.wav
+native-h2 main-cold/eighth/positive_half.wav
+native-h2 main-cold/eighth/negative_half.wav
+native-h2 negative-cold/quarter/zero.wav
+native-h2 negative-cold/eighth/zero.wav
+native-h2 main-silent-first/quarter/zero.wav
+native-h2 main-silent-first/quarter/positive_full.wav
+native-h2 main-silent-first/quarter/negative_full.wav
+native-h2 main-silent-first/quarter/positive_half.wav
+native-h2 main-silent-first/quarter/negative_half.wav
+native-h2 main-silent-first/eighth/zero.wav
+native-h2 main-silent-first/eighth/positive_full.wav
+native-h2 main-silent-first/eighth/negative_full.wav
+native-h2 main-silent-first/eighth/positive_half.wav
+native-h2 main-silent-first/eighth/negative_half.wav
+native-h2 negative-silent-first/quarter/zero.wav
+native-h2 negative-silent-first/eighth/zero.wav
+Traceback (most recent call last):
+  File "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v12-2026-12-16/color25-direct/driver.py", line 195, in <module>
+    elif a.stage=='native':assert a.role is None;native()
+                                                 ~~~~~~^^
+  File "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v12-2026-12-16/color25-direct/driver.py", line 95, in native
+    verify_native()
+    ~~~~~~~~~~~~~^^
+  File "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v12-2026-12-16/color25-direct/driver.py", line 71, in verify_native
+    assert gates('native-h2')==n['gates'] and n['gates']['all_pass'],'Nativeinstrumentfailure; stopbeforeactual.'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Nativeinstrumentfailure; stopbeforeactual.

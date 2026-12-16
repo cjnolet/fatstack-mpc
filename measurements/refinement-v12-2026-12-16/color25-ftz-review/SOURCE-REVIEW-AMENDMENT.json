@@ -1,0 +1,15 @@
+{
+  "status": "BEFORE_FIRST_INDEPENDENT_EXECUTION_SOURCE_BINDING_CORRECTION",
+  "reason": "Producer independent source review caught minnormal output rounding-up counterexample before any producer/independent math stage; strict normal shortcut now restricted to interiornormal. Initial producer attempt1 and our initial unexecuted audit freeze preserved.",
+  "counterexample": {
+    "input_word": "0x01ffffff",
+    "quarter": "0x00ffffff",
+    "eighth": "0x00800000",
+    "implication": "both outputs IEEE normal, but eighth minnormal has reduced-precision inverse; use exact cells, not identical lifted center shortcut"
+  },
+  "preliminary_source_review_had_not_detected_this_boundary": true,
+  "independent_checks_source_unchanged": true,
+  "independent_check_already_contains_input_0x01ffffff_neighborhood": true,
+  "no_old_math_execution_or_result": true,
+  "root_GO": "Independent pure exact math authorized after refreeze; no native/DSP/reference output"
+}

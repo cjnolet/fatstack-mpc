@@ -1,0 +1,9 @@
+# Independent exact FTZ scalar-math audit
+
+PASS: 24,693 independent synthetic checks on the corrected producer freeze. The audit uses a separate exact-rational nearest-neighbour RNE oracle for forward truth, rather than reusing the producer/instrument rounding or cell implementation. It tests signed zeros, both signs, real-cell endpoints/ties, Float inverse endpoints and adjacent exclusions, DAZ equivalence, global-model contradictions, and symbolic preimages up to1,065,353,216 words. No inverse plateau is enumerated or truncated.
+
+The source review initially missed the minimum-normal output shortcut issue found independently by the compressor auditor. That initial review and unexecuted test freeze are preserved. The producer corrected only the strict-normal shortcut before either implementation executed; exact min-normal cells already represented reduced precision. The unchanged independent test source includes input0x01ffffff and its neighbours and passes on the corrected, refrozen producer.
+
+The code retains gradual, FZ-after-RNE and FZ-before-RNE modes. Both zero signs remain distinct. Float DAZ set equivalence is limited to these output-FZ maps with positive nonamplifying normal power-of-two scalars. A global surviving-model intersection is required; samplewise mode mosaics are rejected.
+
+This is scalar mathematical feasibility only. It does not determine the reference plugin's underflow mode, Float precision/state, stationary kernel, zero state, stage isolation, forcing placement or coefficients. No old native/ref audio was read, no new DSP/plugin/native/reference output was generated, and no coefficient search or production change occurred. Original physical/V11 failures remain unchanged. A successor must retain all original raw data, tails, ambiguity labels, failure provenance and separate primary scores.

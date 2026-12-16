@@ -1,0 +1,101 @@
+{
+  "status": "MIN_NORMAL_BOUNDARY_CORRECTION_BEFORE_SUCCESSOR_FREEZE",
+  "witness": {
+    "Float_input_word": "01ffffff",
+    "quarter_output_word": "00ffffff",
+    "eighth_output_word": "00800000",
+    "models": [
+      "gradual",
+      "fz_after_rne"
+    ],
+    "both_outputs_IEEE_normal": true,
+    "strict_lift_equality": false,
+    "valid_Float_preimage": true
+  },
+  "independent_exact_model_result": {
+    "models": {
+      "gradual": {
+        "real_compatible": true,
+        "common_real_cell": {
+          "low_exact": "16777215/178405961588244985132285746181186892047843328",
+          "high_exact": "33554431/356811923176489970264571492362373784095686656",
+          "low_closed": true,
+          "high_closed": false
+        },
+        "Float_preimage": {
+          "count": 1,
+          "first_word": "01ffffff",
+          "last_word": "01ffffff",
+          "first_rank": 2181038079,
+          "last_rank": 2181038079
+        },
+        "Float_compatible": true,
+        "survives": true
+      },
+      "fz_after_rne": {
+        "real_compatible": true,
+        "common_real_cell": {
+          "low_exact": "16777215/178405961588244985132285746181186892047843328",
+          "high_exact": "33554431/356811923176489970264571492362373784095686656",
+          "low_closed": true,
+          "high_closed": false
+        },
+        "Float_preimage": {
+          "count": 1,
+          "first_word": "01ffffff",
+          "last_word": "01ffffff",
+          "first_rank": 2181038079,
+          "last_rank": 2181038079
+        },
+        "Float_compatible": true,
+        "survives": true
+      },
+      "fz_before_rne": {
+        "real_compatible": false,
+        "common_real_cell": null,
+        "Float_preimage": {
+          "count": 0,
+          "first_word": null,
+          "last_word": null,
+          "first_rank": null,
+          "last_rank": null
+        },
+        "Float_compatible": false,
+        "survives": false
+      }
+    },
+    "surviving_models": [
+      "gradual",
+      "fz_after_rne"
+    ],
+    "boundary_or_underflow_ambiguity": true,
+    "no_private_state_or_LTI_claim": true
+  },
+  "old_frozen_math_result": {
+    "real_compatible": true,
+    "common_real_cell": {
+      "low_exact": "16777215/178405961588244985132285746181186892047843328",
+      "high_exact": "33554431/356811923176489970264571492362373784095686656",
+      "low_closed": true,
+      "high_closed": false
+    },
+    "Float_words": [],
+    "Float_family_compatible": false,
+    "zero_subnormal_ambiguous": false,
+    "FTZ_real_cell_alternative": {
+      "low_exact": "16777215/178405961588244985132285746181186892047843328",
+      "high_exact": "33554431/356811923176489970264571492362373784095686656",
+      "low_closed": true,
+      "high_closed": false
+    }
+  },
+  "meaning": "Minimum normal is a rounding boundary despite IEEE normal classification. Strict interior-normal inverse equality requires both absword>00800000. Exact intervals preserve boundary witnesses. Old native gate failure and its audit/data remain unchanged.",
+  "development_selfcheck": "An attempted unqualified both-normal invariant failed on this synthetic pair before successor freeze; corrected to strict interior normal.",
+  "previous_synthetic_check_math_version": {
+    "original_path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v12-2026-12-16/color25-ftz-audit/independent_ftz.py",
+    "snapshot": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v12-2026-12-16/color25-ftz-audit/independent_ftz-synthetic-check-version.py.txt",
+    "sha256": "493266d05bbd2d2922cd389b34b7855dbf025435b5ef7abb1658c16f7074cb18"
+  },
+  "current_independent_math_sha256": "cc5916137ce78848de1cfd85a5ea1901dd0c33cb711cea9770a64434e2caa118",
+  "no_DSP_plugin_or_audio": true
+}

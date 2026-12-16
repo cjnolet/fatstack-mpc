@@ -1,0 +1,14 @@
+{
+  "scope": "Source/prior audit only; no new scalar, target, control, coefficient, audio or model output.",
+  "same_algebra_with_retained_double_previous_target_found": false,
+  "bounded_scan_source_count": 224,
+  "literal_nearby_occurrences": [],
+  "manual_prior_distinctions": [
+    "v3 normalization grids form raw1+alpha*A /1-alpha*A numerators then divide/multiply; double formula is rounded to float target/delta before accumulation.",
+    "v6 joint bounds use C=A*A-1 and real identities b0=1+C*(1-a2)/2 for interval constraints, then evaluate the legacy target. They do not execute this sharedK operation graph or a retained-double previous-target runtime.",
+    "v3/v5 conditioned effective coefficient fits have independent boost and numerator residue. These are fitted identification parameters, not K derived from alpha/A and amplitude in one target generator.",
+    "Closed V12 previous-double trial uses original independent normalized numerators; its C1b0 loop walk remains a failed result."
+  ],
+  "limits": "Bounded token scan plus semantic review of named generators does not prove absence of all equivalent programs.",
+  "prior_study_and_all_failures_unchanged": true
+}

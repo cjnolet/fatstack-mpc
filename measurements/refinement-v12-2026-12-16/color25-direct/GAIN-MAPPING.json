@@ -1,0 +1,37 @@
+{
+  "method": "Pure publicbinary32 arithmetic, no DSPload/outputselection.",
+  "formula": "fmaf(72.f,n,-36.f), then unchangedH2 gainNormalised neighboringpreimage selection.",
+  "public_bins_evidence": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v6-2026-12-15/color-isolation/PREFLIGHT.json",
+  "rows": [
+    {
+      "case": "quarter",
+      "known_scalar": 0.25,
+      "requested_normalized": 0.3327597677707672,
+      "requested_bits": 1051352957,
+      "gain_plain_db": -12.04129695892334,
+      "gain_plain_bits": 3242240295,
+      "H2_internal_normalized_bits": 1051352957,
+      "same_72dB_range": [
+        -36.0,
+        36.0
+      ],
+      "mapping_source": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-parameter-candidate/native209-build/FloatGainMapping.h",
+      "roundtrip_plain_exact": true
+    },
+    {
+      "case": "eighth",
+      "known_scalar": 0.125,
+      "requested_normalized": 0.2491404414176941,
+      "requested_bits": 1048518316,
+      "gain_plain_db": -18.061887741088867,
+      "gain_plain_bits": 3247472319,
+      "H2_internal_normalized_bits": 1048518316,
+      "same_72dB_range": [
+        -36.0,
+        36.0
+      ],
+      "mapping_source": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-parameter-candidate/native209-build/FloatGainMapping.h",
+      "roundtrip_plain_exact": true
+    }
+  ]
+}

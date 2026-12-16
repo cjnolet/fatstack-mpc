@@ -1,0 +1,10 @@
+{
+  "status": "FIRST_BUILD_FAILED_NO_MATH_OR_ARTIFACT",
+  "freeze_sha256": "f77a4e7f4bb21ae3f78a79adb0ca84ebad0d2968e9bf121cc0a3802479466b1a",
+  "build_receipt_sha256": "4571fd0d1d75c0a18247697c350f14eb828e6c9061341d73d0f3b57b6f9f09ac",
+  "reason": "Clang search metadata confirms duplicate SDK/CLT C++ wrappers with no SDK C header sysroot",
+  "correction_prepared": "Explicit -nostdinc++ and -isysroot; separate new build directory so failed output is untouched. No family/algorithm/bounds/caps/scoring/synthetic-vector change.",
+  "no_synthetic_or_actual_math_executed": true,
+  "no_actual_H2_SF_recording_or_gate_result_read": true,
+  "additional_pre_math_guard_hardening": "Bind synthetic results to exact current source/BUILD/library; require explicit actualGO pins for all three. Source review only; no numeric behavior change."
+}

@@ -1,0 +1,25 @@
+# Pre-reference amendment: early conditional family versus forcing falsification
+
+This amendment is declared before any new C25 reference output is rendered or read. The initial proposal, protocol and freeze are preserved byte-for-byte. It supersedes only their implication that a failed raw zero/tail no-forcing test must erase the conditional early family or forbid its independent excited-input validation. All graph, family, bounds, fixed observations, cap failures and no-execution rules remain unchanged.
+
+The old C1 recordings already exhibit an ongoing periodic 256-frame zero-input floor while a conditional excited Float kernel can agree very closely. Thus a literal-zero-input/no-forcing model can fail the raw zero condition even if its early excited recurrence supplies useful **conditional constraints**. A measured output floor neither bounds private input forcing nor justifies adding the recorded trace, subtracting it, enlarging the RNE strips or ignoring mismatch scores. The unknown-forcing barrier remains explicit.
+
+## Immutable early family
+
+After all new physical causal/metadata/parity gates, independent audit and explicit root extraction GO, define the early family as **every** generic five-Float tuple matching all four raw signed/full-half lifted streams for that history at fixed samples 0..511, common across quarter/eighth scalars. The denominator test still includes every n=3..511; the complete graph at all early samples and all feedthrough constraints is mandatory. One vector per history is allowed; history equality is tested rather than imposed. Empty early set, ambiguous required early lifts, invalid inverse, nonfinite, unjustified bounds or resource caps stop this proposal with failure. No approximate winner is selected among tuples failing the early constraints.
+
+Lock the entire early candidate/tie/edge set and all early failures before tail scoring. A survivor is only a **conditional early recurrence member**. Conditioned observed preprobe states, literal input and stationarity are hypotheses; this is not proof of an isolated kernel, original coefficient words, zero state or absence of forcing.
+
+## Mandatory independent falsification scores
+
+For every early member, still predict and score all five raw probes, including recorded zero, both scalars and every one of the 16384 probe plus37 extra tail frames. The prediction may use only the declared two-sample conditioned preprobe state; it never adds any later recorded zero/residual/forcing trace, modifies any sample, or refreshes state from observations. Keep all raw sign, level, zero and scalar cases and complete word/metric scores. Also keep the separately declared complete-recording literal-zero-state/literal-input predictions and all of their full stereo scores. Nothing is trimmed or normalized.
+
+Report these flags independently: `early_excited_family_nonempty`, `full_excited_probe_exact`, `raw_zero_condition_exact`, `conditioned_all_probe_exact`, `complete_raw_zero_state_hypothesis_exact`, and `unknown_forcing_unresolved`. A failed zero or tail score stays failed and does not erase the immutable early set; no tail/zero score chooses a different early member or authorizes full-plugin claims. All early ties remain in the subsequent independent validation. A complete raw mismatch still rejects adequacy as a full raw/plugin model and authorizes no production change.
+
+## New-seed validation and claim limit
+
+The initial predeclared independent validation remains mandatory: after model/all-tie lock, an independent actor supplies a new nonzero seed; continuous, binary and chirp inputs each have16384 active frames,16384 literal-zero tail frames and37 extra frames, at both histories and both scalar gains. Continuous xorshift32 values are nonzero for a nonzero state. Freeze the exact new WAVs, source/math dependencies and all predictions for **every** early member before any new reference output; require root GO and all fresh causal/parity gates. Compare every active/tail/raw stereo frame. No new fit, coefficient movement, forcing slack, seed replacement, amplitude reduction, history change or candidate expansion is permitted.
+
+A member can be called a conditionally supported excited-input kernel only if its frozen predictions exactly match all declared new excited continuous/binary/chirp recordings (including the full16384-frame zero tails and37 extra frames) at both scalars for its history. Report ties/indistinguishability and all failed members; predictive tie elimination is disclosed, not a parameter retune. Any zero-input or complete-recording failure still remains an independent forcing/full-model limitation. Finite exact validation never establishes original coefficient identity or complete sonic identity.
+
+This amendment adds no arithmetic family or target algebra, performs no calculation/search/build/render, and changes no production, Git, UI or device state. The initial freeze remains a historical record; this pre-reference amendment controls the conditional-family versus full-model distinction.

@@ -1,0 +1,42 @@
+{
+  "status": "SOURCE_AND_HANDDECLARED_SYNTHETICS_ONLY_BEFORE_FIRST_EXECUTOR_IMPORT_BUILD_OR_MATH",
+  "utc": "2026-12-16T13:43:13.844711+00:00",
+  "canonical_source_sha256": "094ab6adf4a71f3d5a1e1dfc22bfb137eb2d880c4c1735dfb26636ef736d7b5b",
+  "pre_reference_plan_sha256": "5ed7dc48324129d1856a16c1560e75992affa4ff45027b0246f9f1bbdf2c2aa4",
+  "fresh_reference_recording_existence_known_from_root": true,
+  "actual_H2_or_reference_audio_or_gate_results_read": false,
+  "implementation_freeze_is_pre_own_execution_not_claimed_pre_reference_recording": true,
+  "compiler": "/Library/Developer/CommandLineTools/usr/bin/clang",
+  "compiler_version": "Apple clang version 21.0.0 (clang-2100.3.34.2); Target arm64-apple-darwin25.6.0",
+  "compile_flags": [
+    "-std=c++17",
+    "-O2",
+    "-ffp-contract=off",
+    "-fno-fast-math",
+    "-fno-associative-math",
+    "-shared",
+    "-dynamiclib",
+    "-isystem",
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1"
+  ],
+  "python": "/opt/homebrew/Cellar/python@3.13/3.13.5/Frameworks/Python.framework/Versions/3.13/bin/python3.13",
+  "python_launcher": "/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/.sdk-tools/zigenv/bin/python",
+  "python_version": "3.13.5 (main, Jun 11 2025, 15:36:57) [Clang 17.0.0 (clang-1700.0.13.3)]",
+  "architecture": "arm64",
+  "caps": {
+    "denominator_rectangle": 1048576,
+    "single_inverse_words": 4096,
+    "full_tuples_per_history": 1048576,
+    "scalar_map_evaluations_per_history": 134217728,
+    "whole_family_scalar_score_comparisons": 2147483648
+  },
+  "actual_extraction_requires_separate_GO_and_complete_synthetic_family_success": true,
+  "no_product_git_ui_device_changes": true,
+  "initial_source_freeze_preserved_unexecuted": "390fbec9e06eacea4a8149bce8dd6c83aeb96e2b24b9285435539f25380d6c64",
+  "source_review_corrections_before_first_build": [
+    "exact unique probe names and amplitude guards",
+    "fenv access and memory barriers plus ARM ISB",
+    "compiled ambient-FZ-on/gradual/restore probe",
+    "synthetic duplicate-name and wrong-amplitude guards"
+  ]
+}

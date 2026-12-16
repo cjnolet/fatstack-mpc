@@ -1,0 +1,105 @@
+{
+  "status": "PREPARATION_ONLY_REQUIRES_AUDIT_FREEZE_AND_ROOT_GO_BEFORE_DSP_OUTPUT",
+  "purpose": "New24conditionColor25instrument withfreshC0negativecontrols; noLTI/Floatstate/coefficients/targetclaim.",
+  "conditions": {
+    "rate": 96000,
+    "block": 128,
+    "warmup": 0,
+    "main": 20,
+    "negative": 4,
+    "native": 24,
+    "actual_per_role": 24,
+    "histories": [
+      "cold",
+      "silent-first"
+    ],
+    "prefix_frames": [
+      0,
+      768000
+    ],
+    "main_Color": 0.25,
+    "negative_Color": 0.0,
+    "Fatness": 0.0
+  },
+  "inputs": {
+    "guard_frequency_Hz": 117.04457092285156,
+    "guard_frequency_word": 1122637522,
+    "frequency_source": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v12-2026-12-16/color25-instrument/PUBLIC-GUARD-MATH.json",
+    "prime_amplitude": 0.03125,
+    "prime_frames": 24000,
+    "postprime_amplitude": 9.8e-06,
+    "phase_radians": 0.37,
+    "probe_relative_frame": 240000,
+    "probe_frames": 16384,
+    "extra_tail_frames": 37,
+    "suffix_frames": 256421,
+    "same_Gain_noop_relative_frame": 168000,
+    "Color_events": 0,
+    "left_amplitudes": {
+      "zero.wav": 0.0,
+      "positive_full.wav": 7.62939453125e-06,
+      "negative_full.wav": -7.62939453125e-06,
+      "positive_half.wav": 3.814697265625e-06,
+      "negative_half.wav": -3.814697265625e-06
+    },
+    "copy_rules": "Cold/silent decoded suffix words identical; negativezeroWAV exactcopyofmainzero. Rightguard unchangedacrossallprobes."
+  },
+  "primary": "Complete raw float32 stereo, original levels/samplepositions includingprefix/prime/startup/events/tails. Nofit/alignment/normalization/latencyshift/trim/floorcorrection.",
+  "main_predicates": {
+    "right_all_complete_probes_equal_matched_zero_words": true,
+    "probe_right_quarter_equals_float32_twice_eighth_words": true,
+    "probe_all_stereo_raw_pairs_common_real_cell_and_Float_family_inverse": true,
+    "Float_precision_limit": "Necessarycommoncoordinateonly; exactrealcells/doublealternativeandzero/subnormalFTZambiguityretained. NoFloatstate/LTIproof.",
+    "quarter_probe_stereo_peak_strict_below_idle": true,
+    "conditional_preGain_right_each_scalar_64chunk_longest_quiet_frames_strictly_below": 96000,
+    "quarter_zero_left_stereo_trailing_strictquiet_beforeprobe_atleast_frames": 96000
+  },
+  "negative_predicates": {
+    "probe_quarter_equals_eighth_words_stereo": true,
+    "probe_stereo_peak_strict_below_idle": true,
+    "native_and_actualH2": "EntireC0stereoprobewindowrawinputwordexact, equivalentb=0.",
+    "reference": "ExistenceofONEcommonunsignedb inthepriorinterval satisfyingRN32(raw+s_call*b) forALLfourC0stereoprobewindowsjointly; intersection/tiesretained, novalueselected.",
+    "floor_prior": {
+      "low_exact": "19342813*2^-84",
+      "high_exact": "19342815*2^-84",
+      "low_closed": false,
+      "high_closed": false,
+      "old_positive_word": "0x219392ef",
+      "old_negative_word": "0xa19392ef",
+      "source_report": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/reference-floor-identification/REPORT.md",
+      "node": "InactiveC0bypassoutputafterGainhasgoneasleep:roundraw+s*b. NotpreGainactivecoordinate; no4/8rescalingofthiscell.",
+      "limit": "Acausalbypasshypothesisonly. Earliernonzerosignalbiasplacementfailuresremainfailed; nogeneralforcinglaworproductioncorrection."
+    },
+    "call_phase": "0basedactualhostprocesscall; call0negative, alternatingeverycall. Offset+min128 iscutatGainnoopevent; nextcallstartsatevent. Prefix6000evencalls. Nootherwarmup/probe-event split."
+  },
+  "common_predicates": {
+    "postprime_input_stereo_peak_strict_below_idle": true,
+    "idle_boundary_FS": 9.999959729611874e-06,
+    "all24_requested_words_ids_events_shapes_finite_metadata": true,
+    "all24actualH2_native_byteexact_before_reference": true
+  },
+  "legacy_sign_half": "Retainmatchedzerosignandhalfstatisticsatunchanged2e-17 asdiagnostics, notnewLTIgate. Zerofloors/rawsignedaudio remainincompleteprimaryscores; independentauditor mayaddraw/even diagnostics. OriginalV11extractionfalseunchanged.",
+  "activity_rounding_limit": "DriveractivityusescompatibleliftedFloatrepresentative conditionally; independentfrozenauditorretainsrealcellthresholdmargins/ambiguity. ActualprivatepreGainvalueisnotassumedFloat.",
+  "causal_interpretation": "NewC0q=e/rawfloorcorroboration plusmainC25q=2e/activeguard/quietdownstreamsupportsHPsleepandstageorderunderinheritedtopology. ItdoesnotuniquelyobserveprivateHP/Gainstate.",
+  "metrics": [
+    "complete/perchannelmax/RMS/relativeRMS",
+    "exactwordcounts/orderedfloatdistanceinclzeros",
+    "count>1e-6",
+    "prefix/prime/preprobe/probe/tailwindows",
+    "allfloorcells/endpointties/unresolved/incompatibleindices",
+    "global64chunktimeouts",
+    "cold/silentplannedcommonsuffixintervention"
+  ],
+  "eligibility": "Exactconjunctionofmetadata/parity+allmain/common/negativepredicates; falseonanyfailure. Necessaryinstrumentfeasibilityonly; coefficient_extraction_authorized=false.",
+  "stages": [
+    "freezeinputs/source/plans/artifacts/math/predictions",
+    "independentauditfreeze",
+    "rootGO",
+    "native24+predictionlock+gates",
+    "actualH2_24+metadata/nativeparity+gates",
+    "reference24+allraw/gates",
+    "independentscore"
+  ],
+  "stop": "Nativenewinstrumentfailurestopsbeforeactual; actualH2failurestopsbeforeref; reffailurespreserved/nomoreextraction. Noretune/rerender/gaterelaxation.",
+  "scope": "Nooffgridholdout/reserved.067; nocandidateDSP/formula/LUT/production/Git/UI/devicechanges."
+}

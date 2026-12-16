@@ -1,0 +1,41 @@
+{
+  "status": "NEW_MATH_HYPOTHESES_ORIGINAL_NATIVE_INSTRUMENT_FAILURE_UNCHANGED",
+  "models": [
+    "gradual",
+    "fz_after_rne",
+    "fz_before_rne"
+  ],
+  "scalar_shifts": [
+    2,
+    3
+  ],
+  "observed_output_domain": "finitebinary32abs<=1",
+  "optional_Float32_DAZ": "SetequivalentunderoutputFZandnormalpositive2^-k,k>=0; provenancealternative, notactualFloatnodeclaim.",
+  "zero_minNormal_boundary": "Signed0gradualhalfminsubclosed;after-RNEzeroedgeM-halfminsubopen;before-RNEzeroedgeMopen. Before-RNEminnormalcellclippedtoM.",
+  "synthetic_tests": [
+    "bothsigns:strictnormalrepresentatives+oneULPcorruption+allmodelagreement",
+    "bothsigns:zeros/subnormals+minnormalmidpointandneighbors across3models",
+    "exhaustiveFloatwordwindows \u00b116words around0,minnormal,2M,4M,8M forbothgains+allmodels+optionalDAZ",
+    "inverseintervalendpointsandadjacentwordrejecttests forgeneratedobservations",
+    "symbolicpositivezero preimages:gradual3,after25,165,823,before25,165,824 under2/3shifts",
+    "generic125/126shiftspositivezero set>1billionrepresentedbyintervalnotenumerated",
+    "oneglobalmodelcontrol:onegradual-onlypoint+oneFZ-onlypoint individuallycompatiblebutglobalintersectionempty"
+  ],
+  "known_before_freeze": "OldnativeinstrumentfailureandpeerownedFPmodehelperboundaryfindingsknownselectioncontext; nooldnativeWAVclassificationdonebythisextensionbeforefreeze/tests.",
+  "known_native_scope": "ALLmainq/e pairs:2histories*5probes*16384frames*2channels; noexcludedtails/zeros/subnormals. Preserveoriginalincompatibleindicesandallnewmodelcontradictions.",
+  "global_gate": "ONEglobalmodelset intersectionacrossEVERYmainpair/channel/history/probe; perpointmodelchoiceforbidden.",
+  "normal_criteria": "StrictINTERIORnormalabsword>00800000Floatliftrelationunchanged. Minnormaloutputmayroundupfromtinyproduct; usesexactcells/ambiguity. NoFZmodelrescuesinteriornormalwordmismatch.",
+  "minnormal_review_counterexample": {
+    "input": "0x01ffffff",
+    "quarter_gradual": "0x00ffffff",
+    "eighth_gradual": "0x00800000",
+    "strict_interior_normal": false
+  },
+  "stop": "Syntheticfailurestopsclassification; retainreceipts/noretune. Originalphysicalstudyfailedimmutably; noactual/refnewoutput.",
+  "not_authorized": [
+    "newnativeDSP/audio/plugin/referenceoutputs",
+    "coefficientextraction",
+    "outputcorrection",
+    "production/Git/UI/devicechanges"
+  ]
+}

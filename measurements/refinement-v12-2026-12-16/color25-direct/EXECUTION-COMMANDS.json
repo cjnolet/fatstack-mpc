@@ -1,0 +1,58 @@
+{
+  "commands": {
+    "check": [
+      "/opt/homebrew/Cellar/python@3.13/3.13.5/Frameworks/Python.framework/Versions/3.13/bin/python3.13",
+      "-B",
+      "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v12-2026-12-16/color25-direct/driver.py",
+      "check"
+    ],
+    "native_after_audit_and_rootGO": [
+      "/opt/homebrew/Cellar/python@3.13/3.13.5/Frameworks/Python.framework/Versions/3.13/bin/python3.13",
+      "-B",
+      "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v12-2026-12-16/color25-direct/driver.py",
+      "native"
+    ],
+    "H2_after_native24": [
+      "/opt/homebrew/Cellar/python@3.13/3.13.5/Frameworks/Python.framework/Versions/3.13/bin/python3.13",
+      "-B",
+      "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v12-2026-12-16/color25-direct/driver.py",
+      "render",
+      "--role",
+      "h2-arm64"
+    ],
+    "reference_after_H2parity_rootGO_and_kerneldeclaration": [
+      "/opt/homebrew/Cellar/python@3.13/3.13.5/Frameworks/Python.framework/Versions/3.13/bin/python3.13",
+      "-B",
+      "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v12-2026-12-16/color25-direct/driver.py",
+      "render",
+      "--role",
+      "reference"
+    ],
+    "complete_readonly_scores": [
+      "/opt/homebrew/Cellar/python@3.13/3.13.5/Frameworks/Python.framework/Versions/3.13/bin/python3.13",
+      "-B",
+      "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v12-2026-12-16/color25-direct/driver.py",
+      "analyze"
+    ]
+  },
+  "not_executed": true,
+  "root_GO_schema": {
+    "frozen_before_sha256": "SHA256ofFROZEN-BEFORE.json",
+    "stages": [
+      "native",
+      "h2-arm64",
+      "reference"
+    ]
+  },
+  "review_prerequisites": "Independentauditfreeze beforeanyDSP/hostoutput; rootreviewsseparatekernelpredeclarationbeforenewreferenceoutput. Maineligibilitydoesnotauthorizeextraction.",
+  "fresh_instance": "Eachnativecallandactualinputfilestartsafreshinstance; nohiddenwarmup/latencycompensation.",
+  "native_symbol": "render_schedule",
+  "native_signature": "int(int,const float*inputStereo,float*outputStereo,const float*initial4,int,const int32_t*eventFrames,const float*eventValues4rowmajor,int,double)",
+  "native_parameter_order": [
+    "Output",
+    "Fatness",
+    "Color",
+    "Gain"
+  ],
+  "event_count": 1
+}

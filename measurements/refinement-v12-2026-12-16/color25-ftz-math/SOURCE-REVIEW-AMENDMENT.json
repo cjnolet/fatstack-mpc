@@ -1,0 +1,13 @@
+{
+  "status": "PRE_CALCULATION_MATH_REVIEW_FAILURE_PRESERVED",
+  "source_freeze_sha256": "a2ebfd0b62d0c5b75d8732758288010c89779514d0b0f7916878accaedb8b290",
+  "reason": "BothIEEE-normal includes minimum-normal output that can round up from tiny exactproduct; a direct Floatlift mismatch there is not a contradiction.",
+  "exact_counterexample": {
+    "Float_input_word": "0x01ffffff",
+    "quarter_gradual_word": "0x00ffffff",
+    "eighth_gradual_word": "0x00800000"
+  },
+  "authorized_fix": "Strictcommonlift only when BOTH outputs are interiornormal absword>0x00800000. All minimum-normal outputs keep exactcell handling and ambiguity; no tolerance/no raw omissions.",
+  "no_math_stage_or_knownnative_classification_output_before_fix": true,
+  "original_physical_failed_study_untouched": true
+}

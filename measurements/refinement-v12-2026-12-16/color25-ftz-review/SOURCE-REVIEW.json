@@ -1,0 +1,29 @@
+{
+  "status": "PRELIMINARY_SOURCE_REVIEW_ONLY_NOT_MATH_TEST_OR_NATIVE_CLASSIFICATION",
+  "files_sha256": {
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v12-2026-12-16/color25-ftz-math/PROPOSAL.md": "9a562fe999fe15f6bac8ae651d3389f0fa937fa1cacf4ae72d92e9c32256012d",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v12-2026-12-16/color25-ftz-math/ftz_math.py": "7bd3c31fde8138a82c343237715c1f89a39a71ec809c650c791343db544218b7",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v12-2026-12-16/color25-instrument/instrument_math.py": "dab44a2e19038b415d1ffb442641ab5a7d1488fc1c729bc5e5e24efa02aaeea8",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/framework/mpc_plugin.h": "d77aaf02e97d1e25ca852e4577c22f1a3edbae06d7c597fcb3c69ea296e27492"
+  },
+  "review": {
+    "three_named_modes_retained": true,
+    "before_rounding_zero_cell_open_at_min_normal": true,
+    "after_RNE_zero_cell_open_at_min_normal_minus_half_min_subnormal": true,
+    "before_RNE_min_normal_cell_clipped_to_min_normal": true,
+    "negative_cells_mirror_with_signed_zero_branch": true,
+    "opposite_observed_zero_signs_incompatible": true,
+    "Float_inverse_is_complete_finite_rank_intervals_no_cap_or_enumeration": true,
+    "both_zero_words_retained_in_domain_and_sign_filtered_explicitly": true,
+    "normal_normal_pairs_do_not_gain_a_permissive_underflow_escape": true,
+    "optional_DAZ_set_identity_scoped_to_output_FZ_and_positive_nonamplifying_scalars": true,
+    "one_global_model_required_not_per_sample_choice": true,
+    "real_alternative_not_Float_state_proof": true
+  },
+  "issues_found": [],
+  "independent_synthetic_tests": "NOT_RUN_AWAIT_FREEZE_AND_ROOT_REVIEW_GO",
+  "no_import_or_calculation": true,
+  "no_audio_or_reference_outputs_read": true,
+  "no_native_data_classified": true,
+  "scope_limit": "Source-level mathematical review does not prove a CPU/reference-plugin underflow mode."
+}

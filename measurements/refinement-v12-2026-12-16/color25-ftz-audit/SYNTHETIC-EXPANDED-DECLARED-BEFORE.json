@@ -1,0 +1,27 @@
+{
+  "status": "EXPANDED_OWN_ARITHMETIC_DECLARATION_BEFORE_ANY_HELPER_BUILD_EXECUTION",
+  "known_native_C25_failure_already_observed": true,
+  "source_pins": {
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v12-2026-12-16/color25-ftz-audit/synthetic_fp_mode.cpp": "669fa5ec137fe2dc628fc85c2158cbfd95069e38e6168b3735c54fc6d60180c5",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v12-2026-12-16/color25-direct/source-snapshot/framework/mpc_plugin.h": "d77aaf02e97d1e25ca852e4577c22f1a3edbae06d7c597fcb3c69ea296e27492",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v12-2026-12-16/color25-direct/source-snapshot/framework/mpc_vst2_abi.h": "470da1cf9b615b26d6752876e2097c14106fa1a6f665c0fb11a5035f24a1ac07",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v12-2026-12-16/color25-direct/source-snapshot/framework/mpc_resources.h": "335f07fadc43bce2210a18b7c77cc841d89ad072c3efb18f7ee1702cecaecd6c"
+  },
+  "platform": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+  "compile_argv": [
+    "/usr/bin/clang++",
+    "-std=c++17",
+    "-O0",
+    "-ffp-contract=off",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v12-2026-12-16/color25-ftz-audit/synthetic_fp_mode.cpp",
+    "-o",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v12-2026-12-16/color25-ftz-audit/synthetic_fp_mode"
+  ],
+  "scope": "Twelve synthetic binary32 multiplications plus eleven double-product-to-binary32 conversions under cleared FPCR.FZ versus SDK ScopedDenormalsOff. Includes both signs, midpoint/neighbors, Float-input DAZ and subnormal-output handling, FPCR save/restore; no DSP/plugin/reference/audio.",
+  "boundary_question": "For normal 00800000*3f7fffff and scaled equivalent, exact product is midpoint below min-normal. Gradual RN32 rounds to00800000. RN32-then-FZ predicts00800000; exact-tiny-before-rounding FZ predicts signed zero. No architecture outcome assumed.",
+  "DAZ_question": "Subnormal-input products would be normal without input zeroing; result distinguishes input handling in this local mode.",
+  "no_instrument_predicate_amendment": true,
+  "previous_unexecuted_declaration_sha256": "9b7bfe2f83ceff3c699e689b83201804a5bcf00e99b7cf4823830b95d59db490",
+  "double_topology": "Own model.cpp:385 uses double b=a*inGain; :422 casts double b*outGain to float. Synthetic helper uses volatile double product then float cast, plus midpoint neighbor Double values. No actual model code called.",
+  "exact_midpoint_confirmed": "2^-126\u22122^-150; 380fffffe0000000 Double and quarter/eighth variants are exact."
+}

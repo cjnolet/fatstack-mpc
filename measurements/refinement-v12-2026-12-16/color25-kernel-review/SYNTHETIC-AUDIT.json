@@ -1,0 +1,38 @@
+{
+  "status": "PASS_OWN_SYNTHETIC_IMPLEMENTATION_AUDIT",
+  "source_freeze_sha256": "94b395398931411e6b85724c0fb0e41710314f322c3e684d9c0dfe9cfe7b1c7a",
+  "source_pins_verified": 59,
+  "build_receipt_sha256": "49d8d446647682ac373c9ef5e18b7b8ca3ea4f251b575c725c05d656c0c29738",
+  "library_sha256": "90c8f40ee8435548be2baf9cd8d6ba95f89b822bcc53c63aab38d540ee8107e9",
+  "synthetic_results_sha256": "67eca79b2d1ae239d25053875589645e1ba370b0b4d8363ed52195043244ac0e",
+  "declaration_sha256": "ea95cc1684d9f872b5abcb8316bc0af39778bfcd763a6fc552a76e087aa6108b",
+  "cases": [
+    {
+      "case": "repeated-stable-pole-generic-numerator",
+      "members": 3,
+      "known_truth_present": true,
+      "all_members_independently_exact_early": true,
+      "complete_denominator_rectangle": 338,
+      "strips": 2036,
+      "resource_stop": false
+    },
+    {
+      "case": "complex-stable-pole-distinct-numerator",
+      "members": 3,
+      "known_truth_present": true,
+      "all_members_independently_exact_early": true,
+      "complete_denominator_rectangle": 1,
+      "strips": 2036,
+      "resource_stop": false
+    }
+  ],
+  "independent_early_output_words_checked": 12288,
+  "independent_exact_strips_checked": 4072,
+  "independent_denominator_dispositions_checked": 339,
+  "independent_numerator_endpoint_neighbor_checks": 160,
+  "compiled_FZ_control_report_verified": true,
+  "all860_recorded_environments_gradual_and_no_error": true,
+  "full_tail_CPU_exact_equality": "Producer receipt/source assertions verified; no second native library execution performed by reviewer.",
+  "limits": "Owned declared synthetic vectors only; actual reference data/kernel outputs not opened. No actual coefficient search/extraction, DSP/plugin loading, rerender, source changes, or changed family bounds/caps. Root owns any later actual-data GO; success is conditional implementation evidence, not actual-model identity.",
+  "actual_reference_extraction_authorized_by_reviewer": false
+}
