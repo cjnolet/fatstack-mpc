@@ -1,0 +1,31 @@
+{
+  "event": "continue_after_external_exec_timeout_only",
+  "original_exec_timeout_observed": true,
+  "original_reference_process_and_host_stopped": true,
+  "acknowledge_new_post_timeout_output_anchors_not_prior_hash_proofs": true,
+  "source_freeze_sha256": "a22a3456126f4b0ab81eb4bc9fe912b2e70e55967116fcee367a75ddefe99865",
+  "helper_sha256": "663d0c12aeb21c6d5f1886ebccabbf62380e5d9f015289c822754176bf55265d",
+  "authorization_reference_sha256": "3c7bcd297bd65a724d4fd6da949a47bca4ad55e9495f581f760b52916ffbfb3c",
+  "operational_attempt_id": "exec-timeout-01",
+  "interrupted_jobs": [
+    "b128-repeat-b"
+  ],
+  "interrupted_preflight": false,
+  "original_timeout_evidence": [
+    {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v17-2026-12-16/reference-operational-continuation/TIMEOUT-EVIDENCE.json",
+      "bytes": 1118,
+      "sha256": "cb0efb2f4d4ac8f2fc0c74ba8e6bbf00ab5d50ea505ec672f2649cca80c66932"
+    },
+    {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v17-2026-12-16/reference-operational-continuation/PROCESS-STOP-CHECK.json",
+      "bytes": 1416,
+      "sha256": "609c829493cfe099b3e573054e3ef112b5032dce7b80ab21760b947f2fbcc543"
+    }
+  ],
+  "independent_source_review": {
+    "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v17-2026-12-16/reference-operational-continuation/INDEPENDENT-SOURCE-REVIEW.json",
+    "sha256": "66ff508840429b47c14f52cdbfd05326773b079fb13cdafd4c05ec4c5e6803db"
+  },
+  "root_review": "Root reviewed helper source, final source pins, independent PASS, original timeout124 and scoped stopped-process proof. Preserve entire partial sixth job with exact manifest before move; retain firstfive completeoriginaljobs and newposttimeoutbyteanchors. Authorize only samefrozenwholejobfreshprocesscontinuation and unchanged final referencecontrols. No scientific gate/model/source change, no partial-case/mixedoutputs, no optionalH1. Original failure retained."
+}

@@ -28,3 +28,7 @@ Old saved dB values are retained within measured float quantization; normalized 
 ## Latest reference investigation
 
 Iteration 16 measures an unchanged held Color response across two pulse ages in one guarded history; a tiny long-memory difference remains. It rejects a raw-six coefficient model for instability and a normalized coefficient-ramp candidate under all nine broad audio gates across 930 complete recordings. No DSP update is accepted. The 72 fresh validation conditions remain sealed and unrendered. Onset, peak timing and EQ phase stay separate, with complete primary recordings unaligned. The next investigation measures Color transition motion directly across host buffer sizes. See [what Color does](docs/COLOR-BEHAVIOR.md), [latency measurements](docs/LATENCY-MEASUREMENTS.md), and [the complete iteration](measurements/refinement-v16-2026-12-16/README.md).
+
+Color transition research now includes [iteration 17](measurements/refinement-v17-2026-12-16/README.md): tested first-output trajectories agree across buffers 64/127/128, but reference/FATSTACK first-output step patterns still differ. Measured audio onsets remain zero with unaligned full-recording scores. Accepted raw/Desktop 0.2.9 and MPC 0.2.21 are unchanged; exact sonic identity is not established.
+
+[Measured spectrum gallery](measurements/refinement-v17-2026-12-16/spectrum-charts/README.md): six Color settings across 44.1/48/96 kHz, startup histories and input levels, with reference/FATSTACK overlays, signed magnitude errors and separate phase comparison.

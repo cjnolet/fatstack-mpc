@@ -1,0 +1,11 @@
+# V17 native-H0 independent data audit
+
+**PASS: no blocker to the actual-H0 stage.** Native receipt `575a9fb915c4d20138db2c59ac4b7774cd4237b44ee78f6d5a34167fcfc142b4` is linked to freeze `a22a3456126f4b0ab81eb4bc9fe912b2e70e55967116fcee367a75ddefe99865`, the independent source pass, fixed synthetic controls and the six authorized worker jobs. All 1,776 output hashes, 125 non-input frozen pins, seven preflight files, worker receipts and logs were checked. The 149 frozen WAV input pins were not reopened.
+
+An independent decode of every completed native output reproduced all 888 exact repeats, 1,764 exact pre-pulse stereo prefixes, RIGHT invariance, zero-offset combined/LEFT onsets, timing/peak fields and first-word/proxy/dyadic diagnostics. The maximum full peak is 0.0221257284283638 FS; the maximum from frame 239999 through EOF is 3.0549513212463353e-6 FS. The minimum declared quiet interval is a conservative 211647 frames; literal samplewise quiet is at least 211679. All eight declared gates pass.
+
+All 1,764 first-sample stereo quarter/eighth pairs also have exact normal power-of-two lifts. The three underflow alternatives remain globally eligible. Stored activity/cell certificates, actual chunk boundaries and retention arithmetic were reviewed; the largest retention gap is 32703 frames and the largest quiet counter is 36773, both below 96000. Earlier incompatible scalar spans remain disclosed as activity uncertainty. This audit does not claim a second complete inverse-cell CSV rederivation or a private-state proof.
+
+Invariant RIGHT has no onset. Its zero-amplitude difference has an `argmax` placeholder at frame zero, producing a negative peak offset; that field is not latency or early audio. Native repeat/prefix metrics are instrument controls, not a Sausage Fattener match score. Actual-H0 must still pass full native parity before reference recording.
+
+Exact receipt, source, library, worker and log hashes are in [DATA-AUDIT-NATIVE.json](DATA-AUDIT-NATIVE.json), SHA-256 `28f9464734c0de6a00c70405dbd4b9d8382e08d0c1f6efab282133b4b8d1fc4a`. Only these two new review documents were written; frozen source, production, Git, UI and device state were untouched. No new render or DSP execution occurred.

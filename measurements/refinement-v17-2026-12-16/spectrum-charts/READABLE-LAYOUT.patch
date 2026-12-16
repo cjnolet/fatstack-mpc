@@ -1,0 +1,65 @@
+--- make_charts.py
++++ make_charts_readable.py
+@@ -10,6 +10,8 @@
+ from matplotlib.backends.backend_pdf import PdfPages
+ from matplotlib.lines import Line2D
+ HERE=Path(__file__).resolve().parent
++OUTPUT=HERE/'readable'
++OUTPUT.mkdir(exist_ok=False)
+ SOURCE=HERE.parents[1]/'refinement-v14-2026-12-16/color-eq-lowlevel'
+ # HERE parents[1] is measurements/; the source is an already completed experiment.
+ sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+@@ -74,7 +76,7 @@
+        paired.append(row);out.append(row)
+       errors[k]=out
+ assert len(paired)==27648
+-with (HERE/'spectral-errors-all-settings.csv').open('x',newline='') as f:
++with (OUTPUT/'spectral-errors-all-settings.csv').open('x',newline='') as f:
+  w=csv.DictWriter(f,fieldnames=list(paired[0]));w.writeheader();w.writerows(paired)
+ summary=[]
+ for rate in RATES:
+@@ -89,7 +91,7 @@
+      max_absolute_phase_error_degrees=abs(p['phase_error_degrees']),phase_error_frequency_hz=p['frequency_hz'],
+      complete_stereo_peak_error_FS=orig['metrics']['all']['max_FS'],complete_stereo_RMS_error_FS=orig['metrics']['all']['RMS_FS'],
+      whole_record_byte_exact=orig['metrics']['all']['byte_exact']))
+-with (HERE/'settings-summary.csv').open('x',newline='') as f:
++with (OUTPUT/'settings-summary.csv').open('x',newline='') as f:
+  w=csv.DictWriter(f,fieldnames=list(summary[0]));w.writeheader();w.writerows(summary)
+ mag_max=max(abs(r['magnitude_error_db']) for r in paired)
+ phase_max=max(abs(r['phase_error_degrees']) for r in paired)
+@@ -98,7 +100,7 @@
+ yhi=math.ceil(max(float(r['magnitude_db']) for r in absolute)/5)*5
+ plt.rcParams.update({'font.size':9,'axes.titlesize':11,'axes.labelsize':9,'figure.facecolor':'white','axes.spines.top':False,'axes.spines.right':False,'savefig.facecolor':'white','svg.fonttype':'none'})
+ SF='#087f8c';FAT='#8d3ec0';ERR='#b44418';FLAG='#e39400'
+-figdir=HERE/'figures';figdir.mkdir(exist_ok=False)
++figdir=OUTPUT/'figures';figdir.mkdir(exist_ok=False)
+ figures=[]
+ def axis(ax):
+  ax.set_xscale('log');ax.set_xlim(20,20000)
+@@ -109,12 +111,12 @@
+   p=figdir/(name+'.'+ext);fig.savefig(p,dpi=150)
+   figures.append(dict(path=str(p),sha256=sha(p),bytes=p.stat().st_size))
+  pdf.savefig(fig);plt.close(fig)
+-with PdfPages(HERE/'FATSTACK-versus-Sausage-Fattener-spectra.pdf',metadata={'Title':'Measured FATSTACK and Sausage Fattener spectra','Subject':'Frozen V14 measured data; post-hoc visualization, no fits or audio alignment'}) as pdf:
++with PdfPages(OUTPUT/'FATSTACK-versus-Sausage-Fattener-spectra.pdf',metadata={'Title':'Measured FATSTACK and Sausage Fattener spectra','Subject':'Frozen V14 measured data; post-hoc visualization, no fits or audio alignment'}) as pdf:
+  for rate in RATES:
+   for history in HISTORIES:
+    for level in LEVELS:
+     fig=plt.figure(figsize=(15,11))
+-    grid=fig.add_gridspec(2,3,left=.065,right=.98,bottom=.11,top=.86,hspace=.37,wspace=.25)
++    grid=fig.add_gridspec(2,3,left=.065,right=.98,bottom=.17,top=.86,hspace=.30,wspace=.25)
+     for index,color in enumerate(COLORS):
+      sub=grid[index//3,index%3].subgridspec(2,1,height_ratios=(3,1.25),hspace=.05)
+      top=fig.add_subplot(sub[0]);bottom=fig.add_subplot(sub[1],sharex=top)
+@@ -186,7 +188,7 @@
+  max_absolute_whole_plugin_magnitude_error_db=mag_max,max_absolute_phase_error_degrees=phase_max,
+  no_new_audio_model_fit_gain_normalization_alignment_or_delay_compensation=True,
+  primary_raw_scores_unchanged=True,original_whole_record_exact_count=raw['whole_record_byte_exact'],
+- figures=figures,pdf=dict(path=str(HERE/'FATSTACK-versus-Sausage-Fattener-spectra.pdf'),sha256=sha(HERE/'FATSTACK-versus-Sausage-Fattener-spectra.pdf')),
+- exports={name:sha(HERE/name) for name in ('spectral-errors-all-settings.csv','settings-summary.csv')})
+-with (HERE/'CHARTS-COMPLETE.json').open('x') as f:json.dump(receipt,f,indent=2);f.write('\n')
+-print(json.dumps(dict(pages=14,figures=len(figures),settings=len(summary),magnitude_error_max_db=mag_max,phase_error_max_degrees=phase_max,receipt_sha256=sha(HERE/'CHARTS-COMPLETE.json'))))
++ figures=figures,pdf=dict(path=str(OUTPUT/'FATSTACK-versus-Sausage-Fattener-spectra.pdf'),sha256=sha(OUTPUT/'FATSTACK-versus-Sausage-Fattener-spectra.pdf')),
++ exports={name:sha(OUTPUT/name) for name in ('spectral-errors-all-settings.csv','settings-summary.csv')})
++with (OUTPUT/'CHARTS-COMPLETE.json').open('x') as f:json.dump(receipt,f,indent=2);f.write('\n')
++print(json.dumps(dict(pages=14,figures=len(figures),settings=len(summary),magnitude_error_max_db=mag_max,phase_error_max_degrees=phase_max,receipt_sha256=sha(OUTPUT/'CHARTS-COMPLETE.json'))))

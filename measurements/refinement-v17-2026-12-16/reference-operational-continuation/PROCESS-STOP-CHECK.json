@@ -1,0 +1,25 @@
+{
+  "status": "SCOPED_READ_ONLY_PROCESS_CHECK_NO_MATCHING_WRITERS",
+  "recorded_UTC": "2026-12-16T19:14:31.199305+00:00",
+  "after_original_exec_timeout": true,
+  "command": "/bin/ps -axo pid=,ppid=,command= | /usr/bin/awk 'index($0,\"/bin/ps -axo\")==0 && index($0,\"/usr/bin/awk\")==0 && (/ -B run[.]py reference$/ || (index($0,\"/frozen-host/FatstackRender\") && index($0,\"--output /Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v17-2026-12-16/color-transient-feedthrough/renders/reference/\"))) {print}'",
+  "working_directory": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v17-2026-12-16/color-transient-feedthrough",
+  "permission_mode": "require_escalated_read_only_command_lines",
+  "raw_exec_tool_result": {
+    "chunk_id": "62f075",
+    "wall_time_seconds": 1.5708e-05,
+    "exit_code": 0,
+    "original_token_count": 0,
+    "output": ""
+  },
+  "original_reference_runner_or_host_matching_rows": 0,
+  "all_original_reference_writers_confirmed_stopped": true,
+  "captured_columns": [
+    "PID",
+    "PPID",
+    "command"
+  ],
+  "no_signals_or_binary_inspection": true,
+  "no_output_inventory_hash_or_move_before_this_check": true,
+  "matching_scope": "Original runner suffix -B run.py reference; frozen-host FatstackRender plus exact V17 renders/reference output-tree prefix. Excludes the checking ps/awk command."
+}

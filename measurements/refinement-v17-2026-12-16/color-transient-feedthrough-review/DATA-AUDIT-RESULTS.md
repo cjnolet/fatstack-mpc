@@ -1,0 +1,13 @@
+# V17 independent reference and analysis audit
+
+**PASS. Every saved numerical result and all eight reference controls reproduce.** Reference receipt 7fa30742600cdbc0b5fb6a35c5a1fe1aa182ae8113bd9a1b3279752860f8239a and immutable analysis results ee33827bc973dd58f79db2c5e365f1a89b5edfc26ab47b4f047fc399a385fcff are bound to the unchanged source freeze. All 1788 reference leaf hashes, 12 host manifests, six commands/logs and operational continuation evidence pass.
+
+Every reference recording was decoded: all 888 repeats are word-exact; all 1764 excited prefixes, FIRST words/proxies/dyadic differences and combined/LEFT onset-zero/per-channel timing fields reproduce. All 1517400 common-RIGHT scalar-cell CSV rows were independently rederived from raw words, then every chunk bound, quiet counter and pulse-retention record. The 1764 stereo FIRST cells and 882 separate zero-LEFT floor cells also reproduce. Three arithmetic alternatives remain compatible; this is not private-state or unique underflow-mode proof.
+
+All 1776 complete/per-channel/fixed-window primary records reproduce exactly: 15948 metric dictionaries, plus 2652 prefix/repeat dictionaries. All 36 curves, 252 increment windows and 24 cross-block tables (3528 age pairs) reproduce. The worst complete unshifted waveform difference remains **0.00026293090922990814 FS**; maximum complete RMS is 3.178924609774684e-05 FS. Worst post-step maximum is 3.365744305483531e-08 FS. These are nonzero errors, not a sample-accurate match.
+
+Reference FIRST proxy curves are word-identical across the tested Gain bins, repeats and 64/127/128-frame buffers. This observation concerns first samples, not every full-record sample. Both reference and H0 retain the preceding proxy word at age zero; reference changes at age one, while significant audio onsets remain zero. The largest unshifted H0/reference proxy difference is 5.0067901611328125e-06 at declared age 1024. No coefficient, precision or clock graph is identified.
+
+Five original complete jobs still match explicitly post-timeout anchors. The interrupted sixth tree preserves 142 files and two directories with exact bytes/modes; the sixth job reran whole in a fresh process with frozen command/order. Original invocation failure, attempts/logs, timeout and stopped-process evidence remain. Post-timeout anchors cannot prove earlier byte history.
+
+The optional chart stage failed because matplotlib was unavailable; raw results were saved first and remain intact. Exact hashes, counts, witnesses and caveats are in [DATA-AUDIT-RESULTS.json](DATA-AUDIT-RESULTS.json), SHA-256 cf27e22e6d7f1251499d93a880b03c7a962803acecbde98ee25619c125116a96. Only these two new documents were written; no sealed inputs, source/model, Git, UI or device action occurred.

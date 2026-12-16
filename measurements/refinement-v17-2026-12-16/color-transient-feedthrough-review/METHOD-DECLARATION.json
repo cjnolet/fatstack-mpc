@@ -1,0 +1,40 @@
+{
+  "status": "PROSPECTIVE_SOURCE_METHOD_DECLARATION_NO_EXECUTION",
+  "experiment": "V17 color-transient-feedthrough",
+  "reviewer": "/root/v12_storage_verify",
+  "scope": "Independent source/input/method review only until final freeze-bound review and Root GO.",
+  "timeline": {
+    "rate": 96000,
+    "frames": 276900,
+    "prime_end_exclusive": 24000,
+    "Gain_noop_frame": 168000,
+    "Color_025_to_100_frame": 240000,
+    "intervention_ages": "-1; 0..127; 128,129,255,256,257,511,512,1023,1024,2047,2048,4095,4096,8191,8192,16383,16384,32767",
+    "shared_inputs": 148,
+    "interventions": 147,
+    "blocks": [64, 127, 128],
+    "Gain_scalars": [0.25, 0.125],
+    "full_repeats": 2,
+    "outputs_per_role": 1776
+  },
+  "required_control_scope": [
+    "Complete native-H0/actual-H0 stereo word parity before reference",
+    "Every complete repeat pair, every intervention's pre-pulse stereo prefix and full RIGHT invariance versus zero",
+    "Complete raw unaligned stereo H0/reference scores including startup/events/tails/floors/signed zeros",
+    "Exact scalar compatibility at all147 first intervention samples in both channels and common zero RIGHT from239999 throughEOF",
+    "Separate matched-zero LEFT onset floor/normality diagnostic",
+    "Observed output/headroom/quiet and interval-aware conditional Color/Gain retention using actual event-cut <=64 host subchunks",
+    "Full raw word/scaled proxy, separate zero word/exact dyadic difference, eligibility reasons and no discarded ages",
+    "Known-time exact/significant/prefix/peak diagnostics without fitted transport",
+    "Descriptive dense word increments at fixed32/64/128 windows, with RNE tie caveat and common-bin condition"
+  ],
+  "not_established": [
+    "Literal private coefficient, state, graph, precision or independent process globals per input",
+    "A Float internal node merely from scalar compatibility",
+    "Sleep merely from quiet output",
+    "General fixed-delta incompatibility merely from nonuniform word increments",
+    "Full sonic identity or a promoted candidate"
+  ],
+  "forbidden_changes": "No model/DSP variant, fit, shift, normalization, correction, failed-gate relabeling, production/Git/UI/device/storage/publication action.",
+  "execution_authorization": "None. Producer must freeze reviewed source/inputs; Root must issue separate stage-bound GO."
+}

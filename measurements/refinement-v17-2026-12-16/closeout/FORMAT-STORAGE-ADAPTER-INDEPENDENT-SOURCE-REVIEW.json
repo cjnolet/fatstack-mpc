@@ -1,0 +1,62 @@
+{
+  "status": "PASS_INDEPENDENT_SOURCE_ONLY_V17_FORMAT_STORAGE_SIZE_ADAPTER",
+  "all_required_source_controls_pass": true,
+  "reviewed_hashes": {
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v17-2026-12-16/closeout/common.py": "4f560d0c6341a4fd134e6124ed738e61614d954d1e51d38554f6963496d653f5",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v17-2026-12-16/closeout/select_archive.py": "4d45b55c59ce004a9f70c2a271812475dd474740148b0e27c7bf96d253fafc24",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v17-2026-12-16/closeout/restore_archives.py": "c5f63fef2302ba87c8901f3088f674e282229e969cac58a8c78d13c17fa68df7",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v17-2026-12-16/closeout/FORMAT-STORAGE-ADAPTER.patch": "9361d6139c5bd6e43a3a0a52361b0b86b6a4fa7ae363ea464f8f1e4791a7c11c",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v17-2026-12-16/closeout/FORMAT-STORAGE-ADAPTER-SOURCE-REVIEW.json": "1ed66947e0153f64563546bf5f6e8d72e6753eb637e5ead70ef05bf5043e6ae6",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v17-2026-12-16/closeout/audit_index.py": "f82319ff0958acead22f4bc0fe87f86e1a053d2b7df8f8fb3579601a5d39f098",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v17-2026-12-16/closeout/transfer.py": "9fec9c1937017275d1079e3d129ea3c9296d6d6e4e3200f54633988dbcf96585",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v17-2026-12-16/closeout/runtime_audit.py": "2137e108b15a91a900f2d2bc3259d27df83c096ddfd34c2122ba2dce803bc0fb"
+  },
+  "before_source_snapshot_sha256": "f6c06c79b4ad972cae97496822163db912e42a853922f7be35ef1cc5802a2356",
+  "AST_parse_files": 6,
+  "unchanged_functions": {
+    "common.py": [
+      "formatting_record",
+      "runtime_audit",
+      "protected",
+      "scientific_csv_gzip_record",
+      "source_inventory",
+      "safe_relative",
+      "verify_rows",
+      "json_bytes",
+      "digest",
+      "create"
+    ],
+    "select_archive.py": [
+      "HashSink",
+      "encode",
+      "verify_archive",
+      "archive",
+      "add_record"
+    ]
+  },
+  "whole_files_unchanged": [
+    "audit_index.py",
+    "transfer.py",
+    "runtime_audit.py"
+  ],
+  "unchanged_2MiB_guard": true,
+  "old_example_exact_SHA256": "4373031e4987fd53295be09ab1dcb9a40f67cf82656f4345123bf35cfe3b1c8a",
+  "new_example_semantically_adds_only_prior_manifest_binding": true,
+  "checks": [
+    "Entire original json_bytes(value) with all named diagnostic lines is retained; formatting extraction and staged checks unchanged.",
+    "Typed pointer loads only the expected fixed archive/alias and verifies compressed bytes/SHA/header, full-stream CRC, uncompressed bytes/SHA, UTF8/JSON/canonical serialization and named-file count before returning full object.",
+    "Pointer size and gzip roundtrip/header checked before outputs; exclusive new files or exact-byte existing reuse, no differing overwrite.",
+    "Full gzip and pointer both explicitly selected; formatting_report_storage and pointer retain full bytes/hash/alias.",
+    "Amended readiness pins existing ARCHIVE-MANIFEST at fixed original path; previous archives verified, old manifest preserved and selected. Retry writes distinct ARCHIVE-MANIFEST-size-adapter.json.",
+    "Generic archive/verify/second-encoding functions unchanged, so exact old archives are verified and reused without rewrite.",
+    "Verification uses new manifest and common.read expansion before unchanged audit_index named-line checks.",
+    "Generic restore follows new manifest with existing safe-path/no-overwrite/digest checks. Special formatting JSON is available via common.read or hash-bound gzip; generic restore does not overwrite its pointer."
+  ],
+  "limitations": [
+    "Source-only pass; actual sizes/roundtrips/diagnostic counts remain checked by authorized runtime.",
+    "Root alone amends readiness and executes finalization/transfer."
+  ],
+  "no_helper_import_inventory_archive_data_read_compression_decompression_finalization_runtime_audit_transfer_index_Git_or_experimental_execution": true,
+  "no_remaining_source_blocker": true,
+  "authorization": "None. Root controls the reviewed retry; only two new review documents created."
+}

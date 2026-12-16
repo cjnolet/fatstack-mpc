@@ -1,0 +1,433 @@
+--- v16/common.py
++++ v17/common.py
+@@ -1 +1 @@
+-"""Shared V16 closeout helpers. No Git mutation, DSP load or experiment work."""
++"""Shared V17 closeout helpers. No Git mutation, DSP load or experiment work."""
+@@ -2,0 +3 @@
++import ast
+@@ -6,0 +8 @@
++import io
+@@ -16,2 +18,2 @@
+-V16 = OUT.parent
+-SOURCE = V16.parents[1]
++V17 = OUT.parent
++SOURCE = V17.parents[1]
+@@ -19,2 +21,2 @@
+-PREFIX = Path('measurements/refinement-v16-2026-12-16')
+-BASE = 'b2138cb7b82fa6d339c9c4dabdfe927cffc7c76b'
++PREFIX = Path('measurements/refinement-v17-2026-12-16')
++BASE = '5186f37aeee009e80b7b70077dd3f98fd4d6f950'
+@@ -37 +39,2 @@
+-    'ARCHIVE-MANIFEST.json', 'FORMAT-EXCEPTIONS.json', 'FINALIZATION-VERIFICATION.json',
++    'ARCHIVE-MANIFEST.json', 'ARCHIVE-MANIFEST-size-adapter.json',
++    'FORMAT-EXCEPTIONS.json', 'FINALIZATION-VERIFICATION.json',
+@@ -39,13 +42,25 @@
+-SCIENTIFIC_CSV_HEADER = ['frame_or_offset', 'channel', 'plus_a_word', 'minus_b_word',
+-    'minus_c_word', 'plus_d_word', 'residual_ticks_2^-150', 'cell_sum_lower_ticks',
+-    'cell_sum_upper_ticks', 'lower_closed', 'upper_closed', 'zero_in_output_envelope',
+-    'positive_nearest_zero_gap_ticks', 'tie_boundary_only_exclusion',
+-    'any_zero_subnormal_or_minimum_normal_term']
+-REQUIRED_RECEIPTS = {
+-    'color-time-history': 'color-time-history/FINAL-RECEIPT.json',
+-    'timehistory-review': 'color-time-history-review/DATA-AUDIT-RECEIPT.json',
+-    'mechanism-review': 'color-mechanism-review/FINAL-RECEIPT-CORRECTED.json',
+-    'raw6': 'color-raw-six/RESULTS-RECEIPT.json',
+-    'currentcorrector-safety': 'current-corrector-safety/FINAL-RECEIPT.json',
+-    'currentcorrector-broad': 'current-corrector-broad-checks/REPORT-RECEIPT.json',
+-    'fresh-validation': 'fresh-validation/INPUTS-PLANS-LOCK.json',
++ARCHIVE_MANIFEST_NAME = 'ARCHIVE-MANIFEST-size-adapter.json'
++FORMAT_STORAGE_TYPE = 'V17_FORMAT_EXCEPTIONS_FULL_JSON_GZIP_V1'
++SCIENTIFIC_CSV_HEADER = ['frame', 'quarter_word', 'eighth_word', 'required_scalar_pair',
++    'surviving_models', 'common_cells_ticks_2^-150', 'normal_power2_certificate', 'underflow_ambiguity']
++STUDY = 'color-transient-feedthrough'
++SOURCE_FREEZE_SHA = 'a22a3456126f4b0ab81eb4bc9fe912b2e70e55967116fcee367a75ddefe99865'
++CSV_FIRST_FRAME, CSV_END_FRAME, CSV_REQUIRED_FROM = 24000, 276900, 239999
++CSV_MODELS = ('gradual', 'fz_after_rne', 'fz_before_rne')
++ROLE_RECEIPTS = {'native-h0': 'NATIVE-h0.json', 'h0-arm64': 'RENDER-h0-arm64.json',
++    'reference': 'RENDER-reference.json'}
++EXPECTED_SCIENTIFIC_CSV = {
++    str(Path(STUDY) / 'preflight' / role / f'b{block:03d}-{repeat}-zero-right-cells.csv.gz')
++    for role in ROLE_RECEIPTS for block in (64, 127, 128) for repeat in ('repeat-a', 'repeat-b')}
++# Semantic requirements are fixed; Root binds exact final receipt paths in its
++# hashed ROOT-READY.json only after every writer has finished. Proposals are not
++# completion claims and are not accessed by this preparation source.
++REQUIRED_RECEIPT_KEYS = {'native-h0', 'actual-h0', 'reference', 'analysis',
++    'independent-audit', 'interpretation'}
++PROPOSED_RECEIPTS = {
++    'native-h0': STUDY + '/NATIVE-h0.json',
++    'actual-h0': STUDY + '/RENDER-h0-arm64.json',
++    'reference': STUDY + '/RENDER-reference.json',
++    'analysis': STUDY + '/analysis/ANALYSIS-COMPLETE.json',
++    'independent-audit': 'color-transient-feedthrough-review/DATA-AUDIT-RESULTS.json',
++    'interpretation': 'color-transient-interpretation-review/FINAL-RECEIPT.json',
+@@ -56,3 +71 @@
+-    parts = Path(relative).parts
+-    return (len(parts) == 3 and parts[:2] == ('color-time-history', 'analysis')
+-        and re.fullmatch(r'(native-h2|h2-arm64|reference)-(repeat-a|repeat-b)-(closure|translation)\.csv\.gz', parts[2]) is not None)
++    return str(Path(relative)) in EXPECTED_SCIENTIFIC_CSV
+@@ -62,5 +75,9 @@
+-    """Validate only this frozen runner's exact gzip/CSV format; never rewrite it."""
+-    assert scientific_csv_gzip_path(Path(path).relative_to(V16)), path
+-    assert Path(path).is_file() and not Path(path).is_symlink()
+-    before = Path(path).stat()
+-    with Path(path).open('rb') as stream:
++    """Validate frozen 8-column storage structure; never accept/reject its science."""
++    path = Path(path)
++    relative = path.relative_to(V17)
++    assert scientific_csv_gzip_path(relative), path
++    assert path.is_file() and not path.is_symlink()
++    role = relative.parts[2]
++    job = path.name.removesuffix('-zero-right-cells.csv.gz')
++    before = path.stat()
++    with path.open('rb') as stream:
+@@ -70,2 +87,2 @@
+-        # gzip.open(...,compresslevel=6) keeps its original timestamp/filename.
+-        # These are observed metadata, NOT a deterministic encoding claim.
++        # The frozen producer uses gzip.open(..., compresslevel=6). Preserve its
++        # existing filename/timestamp bytes; deterministic encoding is not claimed.
+@@ -82,2 +99,2 @@
+-        assert bytes(filename) == Path(path).name[:-3].encode('ascii'), path
+-    hasher, total, rows = hashlib.sha256(), 0, 0
++        assert bytes(filename) == path.name[:-3].encode('ascii'), path
++    hasher, total, rows, required_count = hashlib.sha256(), 0, 0, 0
+@@ -97,11 +114,23 @@
+-            else:
+-                assert len(row) == 15 and all(row), path
+-                assert re.fullmatch(r'\d+', row[0]) and row[1] in {'0', '1'}, path
+-                assert int(row[0]) == rows // 2 and int(row[1]) == rows % 2, ('Unexpected row order', path, rows)
+-                assert all(re.fullmatch(r'[0-9a-f]{8}', value) for value in row[2:6]), path
+-                assert all(re.fullmatch(r'-?\d+', row[j]) for j in (6, 7, 8)), path
+-                assert re.fullmatch(r'\d+', row[12]), path
+-                assert all(row[j] in {'0', '1'} for j in (9, 10, 11, 13, 14)), path
+-                rows += 1
+-    assert decoder.decode(b'', final=True) == '' and header is not None and rows > 0
+-    after = Path(path).stat()
++                continue
++            assert len(row) == 8, path
++            assert re.fullmatch(r'\d+', row[0]) and int(row[0]) == CSV_FIRST_FRAME + rows, ('Unexpected row order', path, rows)
++            frame = int(row[0])
++            assert frame < CSV_END_FRAME
++            assert all(re.fullmatch(r'[0-9a-f]{8}', word) for word in row[1:3]), path
++            assert row[3] == ('1' if frame >= CSV_REQUIRED_FROM else '0'), path
++            assert row[6] in {'0', '1'} and row[7] in {'0', '1'}, path
++            surviving = row[4].split(';') if row[4] else []
++            assert len(surviving) == len(set(surviving)) and set(surviving) <= set(CSV_MODELS), path
++            cells = ast.literal_eval(row[5])
++            assert type(cells) is dict and set(cells) == set(surviving), path
++            for cell in cells.values():
++                assert type(cell) is tuple and len(cell) == 4, path
++                assert type(cell[0]) is int and type(cell[1]) is int, path
++                assert type(cell[2]) is bool and type(cell[3]) is bool, path
++            # Empty/incompatible model sets and every result flag are retained.
++            # No numerical cell bound, model survival, or scientific pass is required.
++            rows += 1; required_count += int(row[3])
++    assert decoder.decode(b'', final=True) == '' and header is not None
++    assert rows == CSV_END_FRAME - CSV_FIRST_FRAME
++    assert required_count == CSV_END_FRAME - CSV_REQUIRED_FROM
++    after = path.stat()
+@@ -109,12 +138,53 @@
+-    match = re.fullmatch(r'(native-h2|h2-arm64|reference)-(repeat-a|repeat-b)-(closure|translation)\.csv\.gz', Path(path).name)
+-    role, job, kind = match.groups()
+-    # Bind counts/bytes to the already completed producer receipt, without
+-    # interpreting or filtering any scientific result/envelope flag.
+-    results = read(V16 / 'color-time-history/analysis/RESULTS.json')
+-    selected = [item for item in results['secondary'] if item['role'] == role]
+-    assert len(selected) == 1
+-    batches = [item for item in selected[0]['batches'] if item['job'] == job]
+-    assert len(batches) == 1
+-    producer = batches[0][kind]
+-    assert Path(producer['file']) == Path(path) and producer['sha256'] == sha(path)
+-    assert producer['samples'] == rows and rows % 2 == 0, ('Producer row count mismatch', path)
++    compressed_sha = sha(path)
++    producer_path = V17 / STUDY / 'preflight' / role / 'RESULTS.json'
++    receipt_path = V17 / STUDY / ROLE_RECEIPTS[role]
++    receipt = read(receipt_path)
++    assert receipt['source_freeze_sha256'] == SOURCE_FREEZE_SHA
++    if role == 'native-h0':
++        assert receipt['role'] == role
++    else:
++        # Frozen run.py render() does not write a top-level role key. Bind
++        # actual/reference identity through the exact expected receipt path,
++        # pinned host metadata/plugin identity, and preflight producer role.
++        freeze = V17 / STUDY / 'FROZEN-BEFORE.json'
++        assert sha(freeze) == SOURCE_FREEZE_SHA
++        bindings = read(freeze)['bindings']
++        expected_plugin = bindings['reference_bundle' if role == 'reference' else 'h2_bundle']
++        expected_name = 'SausageFattener' if role == 'reference' else 'Fatstack'
++        expected_version = '1.4.1.0' if role == 'reference' else '0.2.9'
++        expected_pairs = {(f'b{block:03d}-{repeat}', scalar) for block in (64, 127, 128)
++            for repeat in ('repeat-a', 'repeat-b') for scalar in ('quarter', 'eighth')}
++        assert len(receipt['metadata']) == 12
++        assert {(item['job'], item['case']) for item in receipt['metadata']} == expected_pairs
++        for item in receipt['metadata']:
++            manifest = V17 / STUDY / 'renders' / role / item['job'] / item['case'] / 'manifest.json'
++            assert Path(item['manifest_file']) == manifest and item['sha256'] == sha(manifest)
++            assert item['all_metadata_checks_pass'] is True
++            metadata = read(manifest)
++            assert Path(metadata['plugin']).resolve() == Path(expected_plugin).resolve()
++            assert metadata['plugin_name'] == expected_name and metadata['plugin_version'] == expected_version
++            assert metadata['host'] == 'JUCE 8.0.12' and metadata['sample_rate'] == 96000
++            assert metadata['buffer_size'] == int(item['job'][1:4])
++    preflight = receipt['preflight']
++    assert preflight['role'] == role
++    assert Path(preflight['details_file']) == producer_path
++    assert preflight['details_sha256'] == sha(producer_path)
++    assert preflight['files'][str(path.resolve())] == compressed_sha
++    assert preflight['files'][str(producer_path.resolve())] == sha(producer_path)
++    details = read(producer_path)
++    assert details['role'] == role
++    matches = [item for item in details['activity'] if item['job'] == job]
++    assert len(matches) == 1
++    producer = matches[0]
++    assert Path(producer['common_cell_csv']) == path and producer['common_cell_csv_sha256'] == compressed_sha
++    cursor, producer_rows = CSV_FIRST_FRAME, 0
++    for chunk in producer['chunks']:
++        begin, end = chunk['begin'], chunk['end']
++        assert type(begin) is int and type(end) is int and 0 < end - begin <= 64
++        if end <= CSV_FIRST_FRAME:
++            continue
++        start = max(begin, CSV_FIRST_FRAME)
++        assert start == cursor and end <= CSV_END_FRAME, ('Producer chunk coverage mismatch', path)
++        producer_rows += end - start; cursor = end
++    assert cursor == CSV_END_FRAME and producer_rows == rows
++    assert producer['required_scalar_pairs'] == required_count
+@@ -123,4 +193,7 @@
+-        'CSV_all_rows_match_frozen_structure': True, 'gzip_stream_CRC_verified': True,
+-        'producer_receipt': str(V16 / 'color-time-history/analysis/RESULTS.json'),
+-        'producer_receipt_sha256': sha(V16 / 'color-time-history/analysis/RESULTS.json'),
+-        'producer_samples_equals_data_rows': True,
++        'CSV_first_frame': CSV_FIRST_FRAME, 'CSV_end_frame_exclusive': CSV_END_FRAME,
++        'CSV_required_scalar_pairs': required_count, 'CSV_all_rows_match_frozen_structure': True,
++        'gzip_stream_CRC_verified': True, 'producer_receipt': str(producer_path),
++        'producer_receipt_sha256': sha(producer_path), 'producer_role_receipt': str(receipt_path),
++        'producer_role_receipt_sha256': sha(receipt_path), 'source_freeze_sha256': SOURCE_FREEZE_SHA,
++        'producer_chunk_coverage_equals_data_rows': True,
++        'producer_required_scalar_pairs_equals_flag_count': True,
+@@ -131 +204,2 @@
+-        'exact_original_gzip_bytes_selected_separately': True, 'no_semantic_reencoding': True}
++        'exact_original_gzip_bytes_selected_separately': True, 'no_semantic_reencoding': True,
++        'no_scientific_pass_flag_required_or_reclassified': True}
+@@ -147 +221,5 @@
+-    return json.loads(Path(path).read_text())
++    path = Path(path)
++    value = json.loads(path.read_text())
++    if path.name == 'FORMAT-EXCEPTIONS.json' and value.get('storage_type') == FORMAT_STORAGE_TYPE:
++        return load_formatting_report(path, value)
++    return value
+@@ -160,0 +239,65 @@
++
++
++def load_formatting_report(path, pointer):
++    """Read every original named diagnostic with verified lossless storage."""
++    path = Path(path)
++    assert path.resolve() == (OUT / 'FORMAT-EXCEPTIONS.json').resolve()
++    row = pointer['full_exact_json']
++    assert safe_relative(row['original_repo_relative_alias']) == Path(reporel(path))
++    archive = SOURCE / safe_relative(row['archive_repo_relative_path'])
++    assert archive.resolve() == (OUT / 'archives/FORMAT-EXCEPTIONS.full.json.gz').resolve()
++    assert archive.is_file() and not archive.is_symlink()
++    assert digest(archive) == (row['archive_bytes'], row['archive_sha256'])
++    with archive.open('rb') as stream:
++        assert stream.read(10) == bytes([31, 139, 8, 0, 0, 0, 0, 0, 2, 255])
++    hasher, count, parts = hashlib.sha256(), 0, []
++    with gzip.open(archive, 'rb') as stream:
++        for block in iter(lambda: stream.read(CHUNK), b''):
++            hasher.update(block); count += len(block); parts.append(block)
++    assert (count, hasher.hexdigest()) == (row['original_bytes'], row['original_sha256'])
++    raw = b''.join(parts)
++    assert b'\0' not in raw
++    value = json.loads(raw.decode('utf-8'))
++    assert json_bytes(value) == raw, 'Exact original JSON serialization must roundtrip'
++    assert isinstance(value['files'], dict) and len(value['files']) == pointer['named_file_count']
++    return value
++
++
++def create_formatting_report(path, value):
++    """Store full exact JSON plus a bounded pointer; never omit diagnostics."""
++    path = Path(path)
++    assert path == OUT / 'FORMAT-EXCEPTIONS.json'
++    raw = json_bytes(value)
++    buffer = io.BytesIO()
++    with gzip.GzipFile(filename='', mode='wb', compresslevel=9, fileobj=buffer, mtime=0) as stream:
++        stream.write(raw)
++    encoded = buffer.getvalue()
++    assert gzip.decompress(encoded) == raw
++    assert encoded[:10] == bytes([31, 139, 8, 0, 0, 0, 0, 0, 2, 255])
++    archive = OUT / 'archives/FORMAT-EXCEPTIONS.full.json.gz'
++    row = {'archive_repo_relative_path': reporel(archive), 'archive_bytes': len(encoded),
++        'archive_sha256': hashlib.sha256(encoded).hexdigest(),
++        'original_repo_relative_alias': reporel(path), 'original_bytes': len(raw),
++        'original_sha256': hashlib.sha256(raw).hexdigest(),
++        'full_exact_JSON_all_named_diagnostics_retained': True,
++        'gzip_roundtrip_byte_exact': True, 'deterministic_header': True}
++    pointer = {'storage_type': FORMAT_STORAGE_TYPE, 'scope': value['scope'],
++        'named_file_count': len(value['files']), 'full_exact_json': row,
++        'load_via': 'common.read expands and verifies the exact full report before any consumer check.',
++        'all_original_study_bytes_preserved': value['all_original_study_bytes_preserved'],
++        'global_Git_configuration_unchanged': value['global_Git_configuration_unchanged'],
++        'live_documentation_rule': value['live_documentation_rule']}
++    pointer_bytes = json_bytes(pointer)
++    assert len(pointer_bytes) <= THRESHOLD, 'Bound the pointer before opening either output'
++    if archive.exists():
++        assert archive.read_bytes() == encoded, 'Never overwrite an existing differing full report archive'
++    else:
++        archive.parent.mkdir(parents=True, exist_ok=True)
++        with archive.open('xb') as stream:
++            stream.write(encoded)
++    if path.exists():
++        assert path.read_bytes() == pointer_bytes, 'Never overwrite an existing differing report pointer'
++    else:
++        create(path, pointer)
++    assert json_bytes(read(path)) == raw
++    return row
+@@ -223 +366 @@
+-    for base, directories, files in os.walk(V16, followlinks=False):
++    for base, directories, files in os.walk(V17, followlinks=False):
+@@ -256 +399 @@
+-    relative = path.relative_to(V16)
++    relative = path.relative_to(V17)
+@@ -275,0 +419,12 @@
++
++
++DIRECT_SOURCE_SUFFIXES = {'.py', '.h', '.hpp', '.hh', '.c', '.cc', '.cpp', '.cxx', '.inc',
++    '.patch', '.diff', '.sh', '.cmake', '.zig', '.toml', '.yml', '.yaml', '.xml', '.html',
++    '.svg', '.css', '.js', '.map', '.def', '.ini', '.cfg'}
++
++
++def directly_usable_source_or_license(path):
++    path = Path(path)
++    return (bool(path.stat().st_mode & 0o111) or path.suffix.lower() in DIRECT_SOURCE_SUFFIXES
++        or path.name in TEXT_NAMES or path.name in {'AGENTS.md', 'SKILL.md'}
++        or path.name.upper().startswith(('LICENSE', 'COPYING', 'NOTICE', 'AUTHORS')))
+@@ -346,4 +501,15 @@
+-    assert set(value['completed_studies']) >= set(REQUIRED_RECEIPTS)
+-    for name, relative in REQUIRED_RECEIPTS.items():
+-        assert safe_relative(value['completed_studies'][name]['repo_relative_receipt']) == PREFIX / relative
+-    for name, record in value['completed_studies'].items():
++    assert value['all_writers_finished'] is True
++    assert value['source_freeze_sha256'] == SOURCE_FREEZE_SHA
++    partial = value['preserved_partial_archive_manifest']
++    partial_path = SOURCE / safe_relative(partial['repo_relative_path'])
++    assert partial_path == OUT / 'ARCHIVE-MANIFEST.json'
++    assert partial_path.is_file() and not partial_path.is_symlink()
++    assert digest(partial_path) == (partial['bytes'], partial['sha256'])
++    bindings = value['receipt_bindings']
++    completed = value['completed_studies']
++    assert set(bindings) >= REQUIRED_RECEIPT_KEYS and set(completed) >= REQUIRED_RECEIPT_KEYS
++    for name in REQUIRED_RECEIPT_KEYS:
++        bound = safe_relative(bindings[name])
++        bound.relative_to(PREFIX)
++        assert safe_relative(completed[name]['repo_relative_receipt']) == bound, name
++    for name, record in completed.items():
+@@ -351,7 +517,6 @@
+-        receipt.relative_to(V16)
+-        assert receipt.is_file() and sha(receipt) == record['sha256'], (name, receipt)
+-    assert (V16 / 'README.md').is_file() and sha(V16 / 'README.md') == value['v16_readme_sha256']
+-    fresh = value['completed_studies']['fresh-validation']
+-    assert safe_relative(fresh['repo_relative_receipt']) == PREFIX / 'fresh-validation/INPUTS-PLANS-LOCK.json'
+-    assert fresh['sha256'] == '4d6302bc42caa9a78fb76c0ad5e12ca1bec055db28ac193c7e9ae407cd71b9d1'
+-    assert not (V16 / 'fresh-validation/renders').exists(), 'The72 holdouts must remain sealed/unrendered.'
++        receipt.relative_to(V17)
++        assert receipt.is_file() and not receipt.is_symlink() and sha(receipt) == record['sha256'], (name, receipt)
++    assert (V17 / 'README.md').is_file() and sha(V17 / 'README.md') == value['v17_readme_sha256']
++    # Root binds completion, not a scientific success condition. In particular,
++    # reference causal failure and an optional H1 branch that was never run do
++    # not discard evidence or require a nonexistent optional receipt/key.
+--- v16/select_archive.py
++++ v17/select_archive.py
+@@ -2 +2 @@
+-"""Finalize V16 source/text selection and additive lossless JSON/JSONL/CSV storage only."""
++"""Finalize V17 source/text selection and additive lossless large-text storage only."""
+@@ -63 +63 @@
+-    relative = source.relative_to(c.V16)
++    relative = source.relative_to(c.V17)
+@@ -73 +73 @@
+-        'original_repo_relative_path': c.reporel(source), 'original_relative_to_V16': str(relative),
++        'original_repo_relative_path': c.reporel(source), 'original_relative_to_V17': str(relative),
+@@ -99,0 +100,5 @@
++    partial = ready['preserved_partial_archive_manifest']
++    partial_path = c.SOURCE / c.safe_relative(partial['repo_relative_path'])
++    prior_archive_manifest = c.read(partial_path)
++    for row in prior_archive_manifest['archives']:
++        verify_archive(row, compare_original=True)
+@@ -102 +107 @@
+-    assert c.reporel(c.V16 / 'README.md') in original
++    assert c.reporel(c.V17 / 'README.md') in original
+@@ -108 +113 @@
+-    assert len(precompressed) == 12, ('Expected all12 completed V16 cell tables', len(precompressed))
++    assert {str(Path(relative).relative_to(c.PREFIX)) for relative in precompressed} == c.EXPECTED_SCIENTIFIC_CSV, ('Expected exactly all18 V17 preflight cell tables', sorted(precompressed))
+@@ -116 +121,2 @@
+-        if source.suffix.lower() in {'.json', '.jsonl', '.csv'} and record['bytes'] > c.THRESHOLD:
++        if (record['kind'] in {'source_or_text', 'other_utf8_text'} and record['bytes'] > c.THRESHOLD
++                and not c.directly_usable_source_or_license(source)):
+@@ -119 +125 @@
+-            add_record(rows, c.SOURCE / row['archive_repo_relative_path'], 'verified_lossless_JSON_JSONL_CSV_gzip')
++            add_record(rows, c.SOURCE / row['archive_repo_relative_path'], 'verified_lossless_text_gzip')
+@@ -127,0 +134,2 @@
++        'preserved_previous_partial_archive_manifest': partial,
++        'direct_source_executable_license_files_remain_uncompressed_at_original_paths': True,
+@@ -129,2 +137,4 @@
+-    c.create(c.OUT / 'ARCHIVE-MANIFEST.json', archive_manifest)
+-    add_record(rows, c.OUT / 'ARCHIVE-MANIFEST.json', 'archive_alias_manifest')
++    archive_manifest_path = c.OUT / c.ARCHIVE_MANIFEST_NAME
++    c.create(archive_manifest_path, archive_manifest)
++    add_record(rows, archive_manifest_path, 'archive_alias_manifest')
++    add_record(rows, partial_path, 'preserved_partial_archive_alias_manifest')
+@@ -141 +151 @@
+-    c.create(c.OUT / 'FORMAT-EXCEPTIONS.json', {'scope': 'Exact named source/evidence bytes with whitespace diagnostics; no blanket exemption.',
++    formatting_storage = c.create_formatting_report(c.OUT / 'FORMAT-EXCEPTIONS.json', {'scope': 'Exact named source/evidence bytes with whitespace diagnostics; no blanket exemption.',
+@@ -145,0 +156 @@
++    add_record(rows, c.SOURCE / formatting_storage['archive_repo_relative_path'], 'full_exact_named_formatting_JSON_gzip')
+@@ -153 +164 @@
+-    manifest = {'status': 'COMPLETED_V16_SELECTIVE_TRANSFER_READY_FOR_ROOT_COPY',
++    manifest = {'status': 'COMPLETED_V17_SELECTIVE_TRANSFER_READY_FOR_ROOT_COPY',
+@@ -161,2 +172,5 @@
+-        'archive_manifest_sha256': c.sha(c.OUT / 'ARCHIVE-MANIFEST.json'),
+-        'original_JSON_JSONL_CSV_storage_aliases': archives,
++        'archive_manifest_repo_relative_path': c.reporel(archive_manifest_path),
++        'archive_manifest_sha256': c.sha(archive_manifest_path),
++        'preserved_previous_partial_archive_manifest': partial,
++        'formatting_report_storage': formatting_storage,
++        'original_large_text_storage_aliases': archives,
+@@ -201,2 +215,9 @@
+-    assert c.sha(c.OUT / 'ARCHIVE-MANIFEST.json') == manifest['archive_manifest_sha256']
+-    for row in manifest['original_JSON_JSONL_CSV_storage_aliases']:
++    archive_manifest_path = c.SOURCE / c.safe_relative(manifest['archive_manifest_repo_relative_path'])
++    assert archive_manifest_path == c.OUT / c.ARCHIVE_MANIFEST_NAME
++    assert c.sha(archive_manifest_path) == manifest['archive_manifest_sha256']
++    partial = manifest['preserved_previous_partial_archive_manifest']
++    assert c.digest(c.SOURCE / c.safe_relative(partial['repo_relative_path'])) == (partial['bytes'], partial['sha256'])
++    # common.read verifies/expands the full exact report. Named diagnostic checks
++    # in audit_index remain byte-for-byte unchanged.
++    assert isinstance(c.read(c.OUT / 'FORMAT-EXCEPTIONS.json')['files'], dict)
++    for row in manifest['original_large_text_storage_aliases']:
+--- v16/transfer.py
++++ v17/transfer.py
+@@ -43 +43 @@
+-    receipt = {'status': 'EXACT_SELECTIVE_V16_COPY_VERIFIED_NO_GIT_MUTATION', 'base_commit': c.BASE,
++    receipt = {'status': 'EXACT_SELECTIVE_V17_COPY_VERIFIED_NO_GIT_MUTATION', 'base_commit': c.BASE,
+@@ -47 +47 @@
+-        'original_large_text_storage_aliases': manifest['original_JSON_JSONL_CSV_storage_aliases'],
++        'original_large_text_storage_aliases': manifest['original_large_text_storage_aliases'],
+@@ -49 +49 @@
+-        'source_libraries_audio_arrays_and_original_JSON_retained_locally': True,
++        'source_libraries_audio_arrays_and_original_text_retained_locally': True,
+--- v16/restore_archives.py
++++ v17/restore_archives.py
+@@ -2 +2 @@
+-"""Explicit optional restore of exact original JSON/JSONL/CSV bytes under a named root."""
++"""Explicit optional restore of exact original large-text bytes under a named root."""
+@@ -12 +12 @@
+-    manifest = c.read(c.OUT / 'ARCHIVE-MANIFEST.json')
++    manifest = c.read(c.OUT / c.ARCHIVE_MANIFEST_NAME)
+--- v16/audit_index.py
++++ v17/audit_index.py
+@@ -17 +17 @@
+-    """V15-tested storage adapter, installed BEFORE the first V16 audit.
++    """V15-tested storage adapter, installed BEFORE the first V17 audit.
+@@ -43 +43 @@
+-        'installed_before_first_V16_audit': True, 'only_receipt_storage_changes': True,
++        'installed_before_first_V17_audit': True, 'only_receipt_storage_changes': True,
+@@ -143 +143 @@
+-    value = {'status': 'V16_STAGED_BLOB_HASH_AND_NAMED_FORMATTING_AUDIT_PASS',
++    value = {'status': 'V17_STAGED_BLOB_HASH_AND_NAMED_FORMATTING_AUDIT_PASS',

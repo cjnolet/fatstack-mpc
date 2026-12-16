@@ -105,3 +105,33 @@ The next measurement targets the first-output trajectory immediately after a
 Color change, including host buffer sizes 64/127/128. Identifying transition
 motion takes priority over another endpoint guess. See the
 [complete iteration and limits](../measurements/refinement-v16-2026-12-16/README.md).
+
+## Direct transition measurements
+
+Iteration 17 measures the first output from tiny pulses at 147 ages around a
+96 kHz Color 25-to-100% change, with two gains, repeats and host blocks
+64/127/128. Accepted native, actual FATSTACK and reference all pass the original
+instrument controls; actual FATSTACK matches native exactly. The public
+first-output proxy agrees across all tested buffers/gains/repeats within each
+role. This is bounded sample-age invariance, not proof of global independence;
+tiny matched-zero backgrounds still vary across host segmentations.
+
+The reference advances in fixed raw Float word steps within the measured
+32-sample spans, where FATSTACK sometimes alternates adjacent steps. Both evolve
+for thousands of samples. Every sampled first-output proxy still differs between
+FATSTACK and reference. This narrows the arithmetic discrepancy but does not
+identify a full replacement coefficient/audio graph or rescue the previously
+rejected Float-current ramp. No sonic improvement is accepted. An off-grid
+Color-event phase with matched callback cuts is the next discriminator.
+
+All measured significant pulse onsets remain zero, independently of the control
+transition. Full original stereo scores use no fitted lag or delay. See the
+[complete measurements, operational records and limits](../measurements/refinement-v17-2026-12-16/README.md).
+
+The [all-setting spectrum gallery](../measurements/refinement-v17-2026-12-16/spectrum-charts/README.md)
+shows the retained 20 Hz–20 kHz measurements at all six Color positions, three
+sample rates, two histories and two quiet probe levels, including explicit
+magnitude-error panels and separate phase errors. All 96 measured tones per
+curve, both periods and the original stationarity failures remain visible or
+exported. This is a visualization of the earlier accepted-core recordings, not
+a new algorithm or validation pass.

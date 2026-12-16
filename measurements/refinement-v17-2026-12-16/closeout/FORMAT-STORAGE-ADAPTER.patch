@@ -1,0 +1,184 @@
+--- before-size-adapter/common.py
++++ after-size-adapter/common.py
+@@ -7,0 +8 @@
++import io
+@@ -38 +39,2 @@
+-    'ARCHIVE-MANIFEST.json', 'FORMAT-EXCEPTIONS.json', 'FINALIZATION-VERIFICATION.json',
++    'ARCHIVE-MANIFEST.json', 'ARCHIVE-MANIFEST-size-adapter.json',
++    'FORMAT-EXCEPTIONS.json', 'FINALIZATION-VERIFICATION.json',
+@@ -39,0 +42,2 @@
++ARCHIVE_MANIFEST_NAME = 'ARCHIVE-MANIFEST-size-adapter.json'
++FORMAT_STORAGE_TYPE = 'V17_FORMAT_EXCEPTIONS_FULL_JSON_GZIP_V1'
+@@ -217 +221,5 @@
+-    return json.loads(Path(path).read_text())
++    path = Path(path)
++    value = json.loads(path.read_text())
++    if path.name == 'FORMAT-EXCEPTIONS.json' and value.get('storage_type') == FORMAT_STORAGE_TYPE:
++        return load_formatting_report(path, value)
++    return value
+@@ -230,0 +239,65 @@
++
++
++def load_formatting_report(path, pointer):
++    """Read every original named diagnostic with verified lossless storage."""
++    path = Path(path)
++    assert path.resolve() == (OUT / 'FORMAT-EXCEPTIONS.json').resolve()
++    row = pointer['full_exact_json']
++    assert safe_relative(row['original_repo_relative_alias']) == Path(reporel(path))
++    archive = SOURCE / safe_relative(row['archive_repo_relative_path'])
++    assert archive.resolve() == (OUT / 'archives/FORMAT-EXCEPTIONS.full.json.gz').resolve()
++    assert archive.is_file() and not archive.is_symlink()
++    assert digest(archive) == (row['archive_bytes'], row['archive_sha256'])
++    with archive.open('rb') as stream:
++        assert stream.read(10) == bytes([31, 139, 8, 0, 0, 0, 0, 0, 2, 255])
++    hasher, count, parts = hashlib.sha256(), 0, []
++    with gzip.open(archive, 'rb') as stream:
++        for block in iter(lambda: stream.read(CHUNK), b''):
++            hasher.update(block); count += len(block); parts.append(block)
++    assert (count, hasher.hexdigest()) == (row['original_bytes'], row['original_sha256'])
++    raw = b''.join(parts)
++    assert b'\0' not in raw
++    value = json.loads(raw.decode('utf-8'))
++    assert json_bytes(value) == raw, 'Exact original JSON serialization must roundtrip'
++    assert isinstance(value['files'], dict) and len(value['files']) == pointer['named_file_count']
++    return value
++
++
++def create_formatting_report(path, value):
++    """Store full exact JSON plus a bounded pointer; never omit diagnostics."""
++    path = Path(path)
++    assert path == OUT / 'FORMAT-EXCEPTIONS.json'
++    raw = json_bytes(value)
++    buffer = io.BytesIO()
++    with gzip.GzipFile(filename='', mode='wb', compresslevel=9, fileobj=buffer, mtime=0) as stream:
++        stream.write(raw)
++    encoded = buffer.getvalue()
++    assert gzip.decompress(encoded) == raw
++    assert encoded[:10] == bytes([31, 139, 8, 0, 0, 0, 0, 0, 2, 255])
++    archive = OUT / 'archives/FORMAT-EXCEPTIONS.full.json.gz'
++    row = {'archive_repo_relative_path': reporel(archive), 'archive_bytes': len(encoded),
++        'archive_sha256': hashlib.sha256(encoded).hexdigest(),
++        'original_repo_relative_alias': reporel(path), 'original_bytes': len(raw),
++        'original_sha256': hashlib.sha256(raw).hexdigest(),
++        'full_exact_JSON_all_named_diagnostics_retained': True,
++        'gzip_roundtrip_byte_exact': True, 'deterministic_header': True}
++    pointer = {'storage_type': FORMAT_STORAGE_TYPE, 'scope': value['scope'],
++        'named_file_count': len(value['files']), 'full_exact_json': row,
++        'load_via': 'common.read expands and verifies the exact full report before any consumer check.',
++        'all_original_study_bytes_preserved': value['all_original_study_bytes_preserved'],
++        'global_Git_configuration_unchanged': value['global_Git_configuration_unchanged'],
++        'live_documentation_rule': value['live_documentation_rule']}
++    pointer_bytes = json_bytes(pointer)
++    assert len(pointer_bytes) <= THRESHOLD, 'Bound the pointer before opening either output'
++    if archive.exists():
++        assert archive.read_bytes() == encoded, 'Never overwrite an existing differing full report archive'
++    else:
++        archive.parent.mkdir(parents=True, exist_ok=True)
++        with archive.open('xb') as stream:
++            stream.write(encoded)
++    if path.exists():
++        assert path.read_bytes() == pointer_bytes, 'Never overwrite an existing differing report pointer'
++    else:
++        create(path, pointer)
++    assert json_bytes(read(path)) == raw
++    return row
+@@ -429,0 +503,5 @@
++    partial = value['preserved_partial_archive_manifest']
++    partial_path = SOURCE / safe_relative(partial['repo_relative_path'])
++    assert partial_path == OUT / 'ARCHIVE-MANIFEST.json'
++    assert partial_path.is_file() and not partial_path.is_symlink()
++    assert digest(partial_path) == (partial['bytes'], partial['sha256'])
+--- before-size-adapter/select_archive.py
++++ after-size-adapter/select_archive.py
+@@ -99,0 +100,5 @@
++    partial = ready['preserved_partial_archive_manifest']
++    partial_path = c.SOURCE / c.safe_relative(partial['repo_relative_path'])
++    prior_archive_manifest = c.read(partial_path)
++    for row in prior_archive_manifest['archives']:
++        verify_archive(row, compare_original=True)
+@@ -128,0 +134 @@
++        'preserved_previous_partial_archive_manifest': partial,
+@@ -131,2 +137,4 @@
+-    c.create(c.OUT / 'ARCHIVE-MANIFEST.json', archive_manifest)
+-    add_record(rows, c.OUT / 'ARCHIVE-MANIFEST.json', 'archive_alias_manifest')
++    archive_manifest_path = c.OUT / c.ARCHIVE_MANIFEST_NAME
++    c.create(archive_manifest_path, archive_manifest)
++    add_record(rows, archive_manifest_path, 'archive_alias_manifest')
++    add_record(rows, partial_path, 'preserved_partial_archive_alias_manifest')
+@@ -143 +151 @@
+-    c.create(c.OUT / 'FORMAT-EXCEPTIONS.json', {'scope': 'Exact named source/evidence bytes with whitespace diagnostics; no blanket exemption.',
++    formatting_storage = c.create_formatting_report(c.OUT / 'FORMAT-EXCEPTIONS.json', {'scope': 'Exact named source/evidence bytes with whitespace diagnostics; no blanket exemption.',
+@@ -147,0 +156 @@
++    add_record(rows, c.SOURCE / formatting_storage['archive_repo_relative_path'], 'full_exact_named_formatting_JSON_gzip')
+@@ -163 +172,4 @@
+-        'archive_manifest_sha256': c.sha(c.OUT / 'ARCHIVE-MANIFEST.json'),
++        'archive_manifest_repo_relative_path': c.reporel(archive_manifest_path),
++        'archive_manifest_sha256': c.sha(archive_manifest_path),
++        'preserved_previous_partial_archive_manifest': partial,
++        'formatting_report_storage': formatting_storage,
+@@ -203 +215,8 @@
+-    assert c.sha(c.OUT / 'ARCHIVE-MANIFEST.json') == manifest['archive_manifest_sha256']
++    archive_manifest_path = c.SOURCE / c.safe_relative(manifest['archive_manifest_repo_relative_path'])
++    assert archive_manifest_path == c.OUT / c.ARCHIVE_MANIFEST_NAME
++    assert c.sha(archive_manifest_path) == manifest['archive_manifest_sha256']
++    partial = manifest['preserved_previous_partial_archive_manifest']
++    assert c.digest(c.SOURCE / c.safe_relative(partial['repo_relative_path'])) == (partial['bytes'], partial['sha256'])
++    # common.read verifies/expands the full exact report. Named diagnostic checks
++    # in audit_index remain byte-for-byte unchanged.
++    assert isinstance(c.read(c.OUT / 'FORMAT-EXCEPTIONS.json')['files'], dict)
+--- before-size-adapter/restore_archives.py
++++ after-size-adapter/restore_archives.py
+@@ -12 +12 @@
+-    manifest = c.read(c.OUT / 'ARCHIVE-MANIFEST.json')
++    manifest = c.read(c.OUT / c.ARCHIVE_MANIFEST_NAME)
+--- before-size-adapter/README.md
++++ after-size-adapter/README.md
+@@ -119,0 +120,40 @@
++
++## Formatting-report storage-size adapter
++
++Root's first finalization stopped before opening `FORMAT-EXCEPTIONS.json`:
++its exact JSON serialization was 2,575,886 bytes, above the unchanged 2 MiB
++control guard. The named SVG whitespace diagnostics caused the larger report.
++No SVG, source, failure or diagnostic line is omitted or rewritten to reduce it.
++Root preserves the original tool failure separately. The eleven known current
++helper/source/readiness files were copied byte-for-byte into
++`before-size-adapter/` before this source-only correction.
++
++`create_formatting_report` now stores the complete exact report as deterministic
++gzip at `archives/FORMAT-EXCEPTIONS.full.json.gz` and puts a bounded typed pointer
++at `FORMAT-EXCEPTIONS.json`. Both pointer size and gzip roundtrip/header are
++checked before opening an output. Existing identical pointer/archive bytes may
++be verified and reused; differing existing bytes stop without overwrite.
++
++`common.read(FORMAT-EXCEPTIONS.json)` transparently verifies compressed size/SHA,
++canonical gzip header, full-stream CRC, uncompressed size/SHA, UTF-8/JSON and
++exact original JSON serialization before returning every original named file
++and line number. The staged auditor therefore keeps the same checks unchanged;
++no caller receives a truncated diagnostic list. `select_archive.verify` explicitly
++loads this full report. The pointer and its full archive are both selected.
++Use `common.read` or inspect/decompress the hash-bound full archive when reading
++this one typed report; plain `json.load` on the pointer does not expand it.
++
++The failed attempt's `ARCHIVE-MANIFEST.json` stays exact at its original path.
++Root's amended readiness must pin its repository-relative path, byte count and
++SHA under `preserved_partial_archive_manifest`. The retry verifies its existing
++archive entries before proceeding, and the original manifest itself is selected.
++The final storage manifest uses the distinct
++`ARCHIVE-MANIFEST-size-adapter.json` name; transfer verification and restore use
++that name. Existing large-text gzip files remain unchanged and are reused only
++after the existing full-byte roundtrip and second-encoding checks.
++
++The threshold, scientific/formatting checks, raw data, all named diagnostic
++lines and original SVGs are unchanged. This source correction performs no
++inventory, compression, finalization, archive read/rewrite, transfer, Git,
++runtime, experiment or device action. Root must review the source adapter and
++issue amended readiness before executing it.
+--- before-size-adapter/ROOT-READY.example.json
++++ after-size-adapter/ROOT-READY.example.json
+@@ -7,0 +8,5 @@
++  "preserved_partial_archive_manifest": {
++    "repo_relative_path": "measurements/refinement-v17-2026-12-16/closeout/ARCHIVE-MANIFEST.json",
++    "bytes": 0,
++    "sha256": "ROOT_PINS_EXISTING_PARTIAL_ARCHIVE_MANIFEST_SHA256"
++  },

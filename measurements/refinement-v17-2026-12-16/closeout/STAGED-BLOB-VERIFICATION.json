@@ -1,0 +1,60 @@
+{
+  "status": "V17_STAGED_BLOB_HASH_AND_NAMED_FORMATTING_AUDIT_PASS",
+  "base_commit": "5186f37aeee009e80b7b70077dd3f98fd4d6f950",
+  "staged_blob_count": 248,
+  "every_staged_blob_SHA256_equals_reviewed_bytes": true,
+  "runtime_all57_exact_base": true,
+  "live_documentation_whitespace_clean": true,
+  "no_file_index_config_or_Git_mutation": true,
+  "report_self_excluded_from_audited_index_until_root_explicitly_stages_and_reverifies": true,
+  "whitespace_checks": {
+    "whitespace_original": {
+      "command": [
+        "git",
+        "-c",
+        "core.whitespace=blank-at-eol,blank-at-eof,space-before-tab",
+        "diff",
+        "--cached",
+        "--check"
+      ],
+      "returncode": 2,
+      "diagnostic_count": 184232,
+      "types": {
+        "trailing whitespace.": 184232
+      }
+    },
+    "whitespace_CRLF_aware": {
+      "command": [
+        "git",
+        "-c",
+        "core.whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol",
+        "diff",
+        "--cached",
+        "--check"
+      ],
+      "returncode": 2,
+      "diagnostic_count": 152838,
+      "types": {
+        "trailing whitespace.": 152838
+      }
+    }
+  },
+  "full_exact_audit_report": {
+    "archive_repo_relative_path": "measurements/refinement-v17-2026-12-16/closeout/archives/STAGED-BLOB-VERIFICATION.json.gz",
+    "archive_sha256": "1f83013c4581c1ad2ffb4bf2bd113f89ded359b22826bb45f3d4c1f599e1965f",
+    "archive_bytes": 1138006,
+    "original_repo_relative_alias": "measurements/refinement-v17-2026-12-16/closeout/STAGED-BLOB-VERIFICATION.json",
+    "original_bytes": 96648621,
+    "original_sha256": "bc07902394d7e8a33aad821915190265726e4f8dc65ed758cf3a48ab651c41ba",
+    "all_diagnostics_preserved": true,
+    "gzip_roundtrip_byte_exact": true,
+    "deterministic_header": true
+  },
+  "receipt_storage": {
+    "full_default_and_CRLF_aware_diagnostics_preserved": true,
+    "installed_before_first_V17_audit": true,
+    "only_receipt_storage_changes": true,
+    "auditor_source_sha256": "f82319ff0958acead22f4bc0fe87f86e1a053d2b7df8f8fb3579601a5d39f098",
+    "common_source_sha256": "4f560d0c6341a4fd134e6124ed738e61614d954d1e51d38554f6963496d653f5"
+  }
+}

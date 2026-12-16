@@ -55,3 +55,18 @@ promoted or built as an actual VST3/MPC update. Its fresh actual-artifact and
 latency validation therefore remained blocked. The measured zero offsets above
 apply to the unchanged current implementations, not that rejected candidate.
 See the [local report](../measurements/refinement-v16-2026-12-16/color-time-history/REPORT.md).
+
+## Color-transition follow-up
+
+Iteration 17 places pulses at 147 ages around a 96 kHz Color change and repeats
+across blocks 64/127/128 and two Gain settings. All 1764 excited impulse/control
+pairs per role have zero combined and LEFT significant onset offset at the
+fixed 1e-12 FS threshold, with exact full stereo prefixes; native, actual
+FATSTACK and reference pass the declared controls. Invariant RIGHT has no
+onset: its zero-difference argmax placeholder is not negative latency.
+
+The reference first-output proxy is unchanged from age −1 to age 0, then begins
+to change at age 1. That public control-update ordering is separate from causal
+audio onset. It does not authorize a one-sample audio delay. No fitted shift,
+alignment, trimming or compensation enters the complete stereo comparisons.
+No new runtime is promoted. See the [transition study](../measurements/refinement-v17-2026-12-16/README.md).
