@@ -1,0 +1,37 @@
+{
+  "scope": "Predeclared algebra-only comparison requested by parent. All measurements and scalar calls were already observed; this is not unseen evidence.",
+  "files": {
+    "cold_C1_supported": {
+      "path": "/Users/cnolet/.codex/worktrees/fatstack-scalar-028/FATSTACK/measurements/refinement-v6-2026-12-15/color-isolation/float-kernel/SUPPORTED-C1.json",
+      "sha256": "f2b3b1e8b33d6c5bb32dcb32bceccda2cf0cf218ce8e8e5441d553a1991df887"
+    },
+    "saved_public_nodes": {
+      "path": "/Users/cnolet/.codex/worktrees/fatstack-scalar-028/FATSTACK/measurements/refinement-v8-2026-12-15/posthoc-high-color-public-nodes/RESULTS.json",
+      "sha256": "a854bebe15170b1b78fdcf5fd7ca86de544efabe499318eff8947aadd2f2f053"
+    },
+    "saved_v6_constraints": {
+      "path": "/Users/cnolet/.codex/worktrees/fatstack-scalar-028/FATSTACK/measurements/refinement-v6-2026-12-15/color-target-constraints/RESULTS.json",
+      "sha256": "32be1cea2e7159ae16053ae5abbd90db0dcf1e8197b92115f3f8b7a84b80d1d1"
+    },
+    "v8_silent_first_declaration": {
+      "path": "/Users/cnolet/.codex/worktrees/fatstack-scalar-028/FATSTACK/measurements/refinement-v8-2026-12-15/high-color-silent-first/DECLARATION.json",
+      "sha256": "777c0ee4d6d5aa740863ca8ff6f9ba5f4c72f48877e8c955d2d699c05fb09a1e"
+    },
+    "source": {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v11-2026-12-15/color-mechanism/parameter_comparison.py",
+      "sha256": "14d870f238bc38fd2178c7f84898890add40dff8116e95e557f9e1e0aab47368"
+    }
+  },
+  "comparison_nodes": [
+    "saved standard_double_pow10",
+    "saved adapted_FMA_pow10",
+    "saved upstream_strict_pow10",
+    "saved adapted_db_half_gain"
+  ],
+  "calculations": [
+    "A_eff=sqrt(1+2*(b0-1)/(1-a2)) from known cold C1 vector, conditional on normalized RBJ identities.",
+    "40*log10(A_eff); saved_node_A-A_eff; same fixed node differences against saved reference C1 cold/silent free-fit projections.",
+    "Read prior sqrt_public_db_full_gain amplitude only as historical context, not a newly added tested function."
+  ],
+  "stop_rule": "Do not select target math, recover new coefficient words, generate target coefficients, change bandwidth or execute a graph. Cold endpoint is not target. No fit, audio read/write, compiler, library load, native/reference render, product or device action."
+}

@@ -1,0 +1,65 @@
+{
+  "symbol": "render_schedule",
+  "signature": "int(int count,const float*interleaved_input,float*interleaved_output,const float*initial4,int eventCount,const int32_t*eventFrames,const float*eventValues4rowmajor,int block,double rate)",
+  "names_order": [
+    "Output",
+    "Fatness",
+    "Color",
+    "Gain"
+  ],
+  "fresh_instance_per_call": true,
+  "bridge": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-parameter-candidate/native209-build/bridge.cpp",
+  "library": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-parameter-candidate/native209-build/render.dylib",
+  "calls": [
+    {
+      "case": "quarter",
+      "initial_float32": [
+        0.800000011920929,
+        0.0,
+        1.0,
+        0.3327597677707672
+      ],
+      "event_frames_int32": [
+        936000
+      ],
+      "event_values_float32_rowmajor": [
+        [
+          0.800000011920929,
+          0.0,
+          1.0,
+          0.3327597677707672
+        ]
+      ],
+      "event_count": 1,
+      "block": 128,
+      "rate": 96000,
+      "count": 1024421
+    },
+    {
+      "case": "eighth",
+      "initial_float32": [
+        0.800000011920929,
+        0.0,
+        1.0,
+        0.2491404414176941
+      ],
+      "event_frames_int32": [
+        936000
+      ],
+      "event_values_float32_rowmajor": [
+        [
+          0.800000011920929,
+          0.0,
+          1.0,
+          0.2491404414176941
+        ]
+      ],
+      "event_count": 1,
+      "block": 128,
+      "rate": 96000,
+      "count": 1024421
+    }
+  ],
+  "array_requirements": "Ccontiguous float32 inputs/outputs/initial/eventsvalues, int32 eventframes; output initializedNaN; return0 andfiniteoutput required.",
+  "same_gain_noop_preserved": "Eventfullstate equalsinitial; event stillsplits hostcalls at936000."
+}

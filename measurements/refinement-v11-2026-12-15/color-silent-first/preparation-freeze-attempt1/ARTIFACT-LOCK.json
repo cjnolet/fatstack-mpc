@@ -1,0 +1,145 @@
+{
+  "bindings": {
+    "host": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v6-2026-12-15/unseen-full-plugin/frozen-host/FatstackRender",
+    "reference_bundle": "/Library/Audio/Plug-Ins/VST3/SausageFattener.vst3",
+    "h2_bundle": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-parameter-candidate/project/build-mac/FATSTACK_artefacts/Release/VST3/Fatstack.vst3",
+    "native_h2": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-parameter-candidate/native209-build/render.dylib"
+  },
+  "pins": {
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v6-2026-12-15/unseen-full-plugin/frozen-host/FatstackRender": "245ccd388752bd79bbe64f10119592878f562d112175e264897fb1668b3ab341",
+    "/Library/Audio/Plug-Ins/VST3/SausageFattener.vst3/Contents/MacOS/SausageFattener": "0d71d09dc70f47df0932d73c9d23a4ca288f9b08789ffede5262801e6dadc93f",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-parameter-candidate/project/build-mac/FATSTACK_artefacts/Release/VST3/Fatstack.vst3/Contents/MacOS/Fatstack": "60dca9648164b7601dc1b03803ab8b590214eafc6c70cbbbcbbd2c8afd071eaa",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-parameter-candidate/native209-build/render.dylib": "4af1d673e8f003e7adc243eaef0119b3a8123c9a8f79d1cddf5a3a109bab02fc"
+  },
+  "public_parameter_ids": {
+    "h2-arm64": [
+      "1141971201",
+      "1071112432",
+      "94842723",
+      "3165055",
+      "1652125811",
+      "1886548852"
+    ],
+    "reference": [
+      "0",
+      "1",
+      "2"
+    ]
+  },
+  "canonical_source": "/Users/cnolet/.codex/worktrees/fatstack-scalar-028/FATSTACK/plugins/Fatstack/src/Fatstack.cpp",
+  "raw_source_sha256": "094ab6adf4a71f3d5a1e1dfc22bfb137eb2d880c4c1735dfb26636ef736d7b5b",
+  "native_predictor_original_source": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-parameter-candidate/native209-build",
+  "native_abi": {
+    "symbol": "render_schedule",
+    "signature": "int(int count,const float*interleaved_input,float*interleaved_output,const float*initial4,int eventCount,const int32_t*eventFrames,const float*eventValues4rowmajor,int block,double rate)",
+    "names_order": [
+      "Output",
+      "Fatness",
+      "Color",
+      "Gain"
+    ],
+    "fresh_instance_per_call": true,
+    "bridge": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-parameter-candidate/native209-build/bridge.cpp",
+    "library": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-parameter-candidate/native209-build/render.dylib",
+    "calls": [
+      {
+        "case": "quarter",
+        "initial_float32": [
+          0.800000011920929,
+          0.0,
+          1.0,
+          0.3327597677707672
+        ],
+        "event_frames_int32": [
+          936000
+        ],
+        "event_values_float32_rowmajor": [
+          [
+            0.800000011920929,
+            0.0,
+            1.0,
+            0.3327597677707672
+          ]
+        ],
+        "event_count": 1,
+        "block": 128,
+        "rate": 96000,
+        "count": 1024421
+      },
+      {
+        "case": "eighth",
+        "initial_float32": [
+          0.800000011920929,
+          0.0,
+          1.0,
+          0.2491404414176941
+        ],
+        "event_frames_int32": [
+          936000
+        ],
+        "event_values_float32_rowmajor": [
+          [
+            0.800000011920929,
+            0.0,
+            1.0,
+            0.2491404414176941
+          ]
+        ],
+        "event_count": 1,
+        "block": 128,
+        "rate": 96000,
+        "count": 1024421
+      }
+    ],
+    "array_requirements": "Ccontiguous float32 inputs/outputs/initial/eventsvalues, int32 eventframes; output initializedNaN; return0 andfiniteoutput required.",
+    "same_gain_noop_preserved": "Eventfullstate equalsinitial; event stillsplits hostcalls at936000."
+  },
+  "H2_Gain_mapping": {
+    "method": "Pure publicbinary32 arithmetic, no DSPload/outputselection.",
+    "formula": "fmaf(72.f,n,-36.f), then unchangedH2 gainNormalised neighboringpreimage selection.",
+    "public_bins_evidence": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v6-2026-12-15/color-isolation/PREFLIGHT.json",
+    "rows": [
+      {
+        "case": "quarter",
+        "known_scalar": 0.25,
+        "requested_normalized": 0.3327597677707672,
+        "requested_bits": 1051352957,
+        "gain_plain_db": -12.04129695892334,
+        "gain_plain_bits": 3242240295,
+        "H2_internal_normalized_bits": 1051352957,
+        "same_72dB_range": [
+          -36.0,
+          36.0
+        ],
+        "mapping_source": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-parameter-candidate/native209-build/FloatGainMapping.h",
+        "roundtrip_plain_exact": true
+      },
+      {
+        "case": "eighth",
+        "known_scalar": 0.125,
+        "requested_normalized": 0.2491404414176941,
+        "requested_bits": 1048518316,
+        "gain_plain_db": -18.061887741088867,
+        "gain_plain_bits": 3247472319,
+        "H2_internal_normalized_bits": 1048518316,
+        "same_72dB_range": [
+          -36.0,
+          36.0
+        ],
+        "mapping_source": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-parameter-candidate/native209-build/FloatGainMapping.h",
+        "roundtrip_plain_exact": true
+      }
+    ]
+  },
+  "old_cold_host_sha256_equals_current": true,
+  "old_reference_binary_sha256_equals_current": true,
+  "historical_build_provenance": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-parameter-candidate/SOURCE-FROZEN-BEFORE-BUILD.json",
+  "environment": {
+    "python": "3.13.5 (main, Jun 11 2025, 15:36:57) [Clang 17.0.0 (clang-1700.0.13.3)]",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "platform": "macOS-26.7.3-arm64-arm-64bit-Mach-O"
+  },
+  "no_new_build_no_DSP_plugin_or_host_load": true,
+  "stale_staging_root_source_not_used": true
+}

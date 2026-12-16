@@ -1,0 +1,94 @@
+{
+  "purpose": "Coarse causal localization from retained grid/automation only; not DSP fitting or proof of mechanism.",
+  "benchmark_commit_as_handed_off": "bd746486e69636740600146e968adc0b4ec8069c",
+  "training_selection": "All existing grid/automation main scores; no offgrid holdout row or WAV is used in calculations.",
+  "fixed_raw_cases": [
+    "grid_F4_C1_G4",
+    "grid_F4_C1_G3",
+    "grid_F4_C0_G4",
+    "grid_F4_C2_G4",
+    "grid_F0_C1_G4",
+    "grid_F2_C1_G4",
+    "grid_F4_C1_G2",
+    "grid_F0_C0_G2",
+    "automation_jumps",
+    "automation_extremes_return",
+    "automation_interaction_loop"
+  ],
+  "raw_contexts": "All3rates\u00d72histories main; three selected automation cases also at block63.",
+  "all_primary_scores_preserved": "Existing complete raw primary metrics remain primary; new time partitions are diagnostics only.",
+  "cohort_summaries": [
+    "family/rate/history",
+    "gridFatness",
+    "gridColor",
+    "gridGain",
+    "gridF0_vspositive",
+    "gridC0_vspositive"
+  ],
+  "raw_partition_live_seconds": [
+    [
+      "startup",
+      0,
+      0.1
+    ],
+    [
+      "quiet_sweep_after_startup",
+      0.1,
+      1.5
+    ],
+    [
+      "level_steps",
+      1.5,
+      2.5
+    ],
+    [
+      "right_key",
+      2.5,
+      3.25
+    ],
+    [
+      "key_gap",
+      3.25,
+      3.4
+    ],
+    [
+      "left_key",
+      3.4,
+      4.15
+    ],
+    [
+      "pre_hot_gap",
+      4.15,
+      4.3
+    ],
+    [
+      "hot_fullband",
+      4.3,
+      5.45
+    ],
+    [
+      "release_and_tail",
+      5.45,
+      6.5
+    ]
+  ],
+  "raw_diagnostics": [
+    "Complete scores reproduced",
+    "nonoverlapping partition errorenergy shares/max/RMS",
+    "first/last/number errors>1e-6,1e-3,.01,.1,.5FS",
+    "first100ms and later score separately",
+    "peak liveframe/input/output/currentrequestedcontrols/nearestprecedingevent",
+    "nineframe neighborhood",
+    "output abs>=.98FS counts as saturationproximity diagnostic, not clippingproof",
+    "withinproduct immediate/delayed suffix intervention",
+    "withinproduct block128/63 whole comparisons"
+  ],
+  "rules": [
+    "No audio alignment/scaling/normalization/output fit or omitted startup/tails.",
+    "No new model/source/audio/host/plugin/Git/device work.",
+    "No bound/level/event retuning based onholdout.",
+    "Read/report all public control and manifest context; do not infer proprietary internalstate from waveform alone.",
+    "Freeze script/protocol/source/retained data before any derived computations."
+  ],
+  "exposure_note": "Parent supplied existing REPORT/PROTOCOL and largestfailures. Their published holdout aggregates/selectedrow text were visible; no holdout values enter thisscript analysis or candidate selection."
+}

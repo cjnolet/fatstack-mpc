@@ -1,0 +1,82 @@
+{
+  "status": "PROPOSED_ONLY_NOT_RUN",
+  "commands": {
+    "review_only_check": [
+      "/opt/homebrew/Cellar/python@3.13/3.13.5/Frameworks/Python.framework/Versions/3.13/bin/python3.13",
+      "-B",
+      "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v11-2026-12-15/color-silent-first/driver.py",
+      "check"
+    ],
+    "native_after_root_GO": [
+      "/opt/homebrew/Cellar/python@3.13/3.13.5/Frameworks/Python.framework/Versions/3.13/bin/python3.13",
+      "-B",
+      "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v11-2026-12-15/color-silent-first/driver.py",
+      "native"
+    ],
+    "H2_after_native_lock_and_root_GO": [
+      "/opt/homebrew/Cellar/python@3.13/3.13.5/Frameworks/Python.framework/Versions/3.13/bin/python3.13",
+      "-B",
+      "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v11-2026-12-15/color-silent-first/driver.py",
+      "render",
+      "--role",
+      "h2-arm64"
+    ],
+    "reference_after_H2_exactparity_and_root_GO": [
+      "/opt/homebrew/Cellar/python@3.13/3.13.5/Frameworks/Python.framework/Versions/3.13/bin/python3.13",
+      "-B",
+      "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v11-2026-12-15/color-silent-first/driver.py",
+      "render",
+      "--role",
+      "reference"
+    ]
+  },
+  "underlying_actual_host_argv_for_review_only": {
+    "h2-arm64": [
+      "/usr/bin/arch",
+      "-arm64",
+      "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v6-2026-12-15/unseen-full-plugin/frozen-host/FatstackRender",
+      "--plugin",
+      "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-parameter-candidate/project/build-mac/FATSTACK_artefacts/Release/VST3/Fatstack.vst3",
+      "--input",
+      "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v11-2026-12-15/color-silent-first/input",
+      "--output",
+      "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v11-2026-12-15/color-silent-first/renders/h2-arm64",
+      "--plan",
+      "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v11-2026-12-15/color-silent-first/plan-own.json",
+      "--sample-rate",
+      "96000",
+      "--block-size",
+      "128"
+    ],
+    "reference": [
+      "/usr/bin/arch",
+      "-arm64",
+      "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v6-2026-12-15/unseen-full-plugin/frozen-host/FatstackRender",
+      "--plugin",
+      "/Library/Audio/Plug-Ins/VST3/SausageFattener.vst3",
+      "--input",
+      "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v11-2026-12-15/color-silent-first/input",
+      "--output",
+      "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v11-2026-12-15/color-silent-first/renders/reference",
+      "--plan",
+      "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v11-2026-12-15/color-silent-first/plan-reference.json",
+      "--sample-rate",
+      "96000",
+      "--block-size",
+      "128"
+    ]
+  },
+  "root_GO_schema": {
+    "frozen_before_sha256": "SHA256ofFROZEN-BEFORE.json",
+    "stages": [
+      "native",
+      "h2-arm64",
+      "reference"
+    ]
+  },
+  "additional_review_prerequisites": "Independent audit and kernel/extraction declarations mustbe frozenbeforeoutput; rootownsGO/execution.",
+  "native_symbol_and_arrays": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v11-2026-12-15/color-silent-first/NATIVE-CALLS.json",
+  "source_native_bridge": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-parameter-candidate/native209-build/bridge.cpp",
+  "no_hidden_warmup": "No --warmup argument; pinnedhostdefaultzero is checkedinactualmetadata; no latencycompensation.",
+  "staged_order": "Native10publication thenactualH2_10exactparityandguards thenreference10; retainalllogs/manifests/failures."
+}

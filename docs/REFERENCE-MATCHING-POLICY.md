@@ -53,3 +53,14 @@ diagnostic improvement alone. The new all-float reduction constraints remain
 conditional on their documented reference graph, not observations of private
 reference state. Complete raw scoring, all failed gates and lossless evidence
 storage remain mandatory. See measurements/refinement-v10-2026-12-15/README.md.
+
+Iteration11 reconciles the independently recorded three-knob benchmark and
+rejects an isolated first-Color-wake change under its original 822-record gates.
+All 822 baseline/refactor recordings first reproduce the current actual VST3
+exactly. Preserve the broad joint-control failures alongside isolated-path
+successes. A silent-first Color instrument fails its declared matched-zero
+sign predicate; its small floor explanation does not retroactively pass that
+gate or authorize coefficient extraction. A new current209 trace replay also
+preserves the conditional same-rounded-ratio/different-reference-reduction
+conflict, so a helper-only retune cannot solve that fixed graph. No new DSP is
+accepted. See measurements/refinement-v11-2026-12-15/README.md.

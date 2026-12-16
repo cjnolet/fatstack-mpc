@@ -1,0 +1,53 @@
+{
+  "status": "REJECTED_COMPLETE_NO_RETUNE_OR_PRODUCTION_PROMOTION",
+  "all822_training_records_complete": true,
+  "holdout_records_used": 0,
+  "source_and_existing_data_hashes_reverified": 3370,
+  "all822_variant_output_file_hashes_reverified": true,
+  "compiled_sources_and_libraries_match_receipts": true,
+  "baseline_refactor_actual_goldens_all822_exact": true,
+  "existing_data_gate_passed": false,
+  "gates": {
+    "all822_record_max_RMS_and_passloss": true,
+    "overall_mean_RMS_nonincrease": false,
+    "all18_cohort_mean_RMS_nonincrease": false,
+    "macro441_delayed_jumps_complete_max_strictly_improved": false,
+    "macro441_delayed_jumps_complete_RMS_strictly_improved": false
+  },
+  "failed_gate_count": 4,
+  "raw_variant_equal_to_baseline_records": 819,
+  "raw_variant_changed_records": [
+    "main-r44100-immediate/automation_jumps/probe.wav",
+    "odd-block-r44100-immediate/automation_jumps/probe.wav",
+    "main-r44100-delayed/automation_jumps/probe.wav"
+  ],
+  "all822_peak_metric_ties": true,
+  "RMS_metric_ties": 819,
+  "strict_RMS_improvements": 2,
+  "strict_RMS_regressions": 1,
+  "peak_passes_before_and_after": 78,
+  "combined_numeric_passes_before_and_after": 73,
+  "reference_bitexact_before_and_after": 0,
+  "channel_words_per_model_scored": 1082388776,
+  "independent_audit_status": "PASS",
+  "independent_audit_issues": 0,
+  "baseline_refactor_retention_limit": "Exactbaseline/refactor PCM is aliasedtoactualgolden under frozen retentionrule; auditor independently checks each recordedrawhash/equalityproof but doesnotrerender unretainedarrays.",
+  "native_only_candidate": true,
+  "new_actual_candidate_or_reference_recordings": 0,
+  "canonical_source_still_sha256": "094ab6adf4a71f3d5a1e1dfc22bfb137eb2d880c4c1735dfb26636ef736d7b5b",
+  "no_production_Git_UI_device_changes_by_experiment": true,
+  "evidence_sha256": {
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v11-2026-12-15/color-own-wake/FROZEN-BEFORE-BUILD.json": "bd02f7e881b1be4ee11554108fd4b8130347314f645c70d5e71d113e1798fa6c",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v11-2026-12-15/color-own-wake/COMPILED-BEFORE-OUTPUT.json": "bd95f54fedef733996de380ad2a2f9b334c63c23d89b162993238fad36b07e60",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v11-2026-12-15/color-own-wake/BASELINE-REFACTOR-PARITY.json": "2cdc7d4bc9092de132afe434f8c2516765a6e8b083ff257a8011405ee29c8b3c",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v11-2026-12-15/color-own-wake/OUTPUTS-FROZEN.json": "7d5c41cfadfe99992073c463299ff7bb30d604003eec47352907933fb5e5e312",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v11-2026-12-15/color-own-wake/RESULTS.json": "9c5af108d7c4389bda6853ff15a6421b74470e9f27713852662fef0d05361ad1",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v11-2026-12-15/color-own-wake/POST-FREEZE-REVIEW.md": "1019a128a558d4a521de9829f21325ed87c12a27475c2e001f559b11be409fb5",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v11-2026-12-15/color-own-wake/REPORT.md": "dadef17caaf6d9cddda9ba3c865c005a50cb4d7c4cfbff3c613be889dcc7322f",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v11-2026-12-15/color-own-wake-audit/audit.py": "0a2fb823f121483a964eb1d3fbb2e58ccdf45c8815a2dbe227f55d2a0f80d68c",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v11-2026-12-15/color-own-wake-audit/AUDITOR-FROZEN-BEFORE-VARIANT.json": "414fe94aceb58bb19be7311c6b2f4ebac996f6fb77cf78383a3e7483ef329f71",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v11-2026-12-15/color-own-wake-audit/AUDIT-EXECUTION-BEFORE.json": "132b8f226fc998c29b491c35d5fe50bf5f5077406f81307596a13c787f1b3885",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v11-2026-12-15/color-own-wake-audit/RECOMPUTED-RESULTS.json": "2e863f6127bace18250ff3a49872641597453cbd09cf32c917cc42d39abff06e",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v11-2026-12-15/color-own-wake-audit/INDEPENDENT-AUDIT.json": "7ce933cc67c871cc8c6af48507bff3c76fb62f7cb32506453e412237cbb93fb5"
+  }
+}

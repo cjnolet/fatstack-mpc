@@ -1,0 +1,23 @@
+{
+  "rate": 96000,
+  "block": 128,
+  "frames": 1024421,
+  "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v11-2026-12-15/color-silent-first/input",
+  "own_plan": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v11-2026-12-15/color-silent-first/plan-own.json",
+  "reference_plan": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v11-2026-12-15/color-silent-first/plan-reference.json",
+  "probes": [
+    "zero.wav",
+    "positive_full.wav",
+    "negative_full.wav",
+    "positive_half.wav",
+    "negative_half.wav"
+  ],
+  "cases": [
+    "quarter",
+    "eighth"
+  ],
+  "conditions_per_role": 10,
+  "native_outputs": 10,
+  "actual_outputs": 20,
+  "output_layout": "renders/{native-h2,h2-arm64,reference}/{quarter,eighth}/{probe}.wav"
+}

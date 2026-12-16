@@ -1,0 +1,21 @@
+{
+  "purpose": "Conditional C1 silent-first identification only; no candidate DSP, target-law claim or endpoint table.",
+  "prerequisite": "Fresh independent scope-limited guard receipt must set eligible_for_extraction true.",
+  "first_comparator": [
+    1.2481098175048828,
+    -1.5126705169677734,
+    0.42367255687713623,
+    -1.5126705169677734,
+    0.6717815399169922
+  ],
+  "family": "Existing chained Float DFI/FMA, Float state/input/coefficient, literal zero state, b1=a1.",
+  "bounds": "b0 paired-odd full/half feedthrough words must agree; a1 +/-4 ULP around median y1/(amplitude-y0). For each a1, a2 +/-8 ULP around median (float(-a1*y2)-y3)/y1. For each pair b2 +/-2 ULP around median (y2+a2*y0+a1*y1)/amplitude. Strictly stable only. No widening.",
+  "scoring": "All16384 paired-odd samples at full/half; rank max, RMS, candidate index. Retain every score and all ties/edges. Complete raw probe windows separately include zero/sign/full/half/both scalars. Primary whole-file scores are separate independent audit.",
+  "failure": "Any failed gate, inconsistent b0 or no exact fit remains failure. No alternate family or injected zero bias.",
+  "validation": "Selected/tied family must freeze before later independent seeded waveforms; this same impulse cannot validate its own selection.",
+  "files": {
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v11-2026-12-15/color-silent-first-kernel/extract.py": "d4224dc5e1012bb44b15c9e8c1cb97051c6c4e93885de9415053a59a934b0bcf",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v6-2026-12-15/color-isolation/float-kernel/kernel.cpp": "9b75b003805a3083dfe3072e95300413371079c7cbf8904d1dec976d6148f7d7",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v6-2026-12-15/color-isolation/float-kernel/kernel.dylib": "06ace9e89590e7bdad15a49c464c82a870b4116f6e9849edcf4d59f0786a2a35"
+  }
+}

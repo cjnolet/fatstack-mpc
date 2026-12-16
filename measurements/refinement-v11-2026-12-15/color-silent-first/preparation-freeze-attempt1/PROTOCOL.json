@@ -1,0 +1,184 @@
+{
+  "status": "PREPARED_ONLY_NO_DSP_NATIVE_PLUGIN_OR_REFERENCE_OUTPUT",
+  "purpose": "Missing C1 silent-first direct-isolation history, not a target-law/production claim.",
+  "conditions": {
+    "rate": 96000,
+    "block": 128,
+    "warmup_cycles": 0,
+    "color": 1.0,
+    "fatness": 0.0,
+    "known_scalars": [
+      0.25,
+      0.125
+    ],
+    "probes": [
+      "zero.wav",
+      "positive_full.wav",
+      "negative_full.wav",
+      "positive_half.wav",
+      "negative_half.wav"
+    ],
+    "per_role": 10,
+    "roles": [
+      "native-h2",
+      "h2-arm64",
+      "reference"
+    ],
+    "actual_outputs": 20
+  },
+  "history": {
+    "prefix_frames": 768000,
+    "prefix_input": "literal float32 positive stereo zero",
+    "suffix_frames": 256421,
+    "frames": 1024421,
+    "suffix_origin": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v6-2026-12-15/color-isolation/impulse-study/input",
+    "suffix_rule": "Exact first256421 decoded float32 frames of each original input, copied without resynthesis.",
+    "guard_prime_frames": [
+      768000,
+      792000
+    ],
+    "same_gain_noop_frame": 936000,
+    "left_probe_frame": 1008000,
+    "probe_window_frames": [
+      1008000,
+      1024384
+    ],
+    "post_probe_extra_frames": 37,
+    "fresh_instance": "Each native API call and each actual input file starts a fresh instance.",
+    "prefix_alignment": "6000 complete128-frame calls; even call parity; multiple32/64/128.",
+    "later_color_event": "Absent: original frame384000 is outside the declared256421-frame suffix."
+  },
+  "inputs": {
+    "right": "Retained6720Hz float32 guard, requested .03125FS for .25s then9.8e-6FS; identical among allfive files.",
+    "left_amplitudes": {
+      "zero.wav": 0.0,
+      "positive_full.wav": 7.62939453125e-06,
+      "negative_full.wav": -7.62939453125e-06,
+      "positive_half.wav": 3.814697265625e-06,
+      "negative_half.wav": -3.814697265625e-06
+    },
+    "half_definition": "Only left probe halves; right guard remains unchanged.",
+    "no_new_seed_or_waveform": true
+  },
+  "primary": "Each complete1024421-frame raw float32 stereo H2/reference pair at original levels/positions. Include prefix, prime, idle, probe and alltail. No fit/gain/normalization/alignment/latencyshift/startupdeletion/outputcorrection.",
+  "metrics": {
+    "required": [
+      "max_abs_error_fs",
+      "rmse_fs",
+      "relative_rms_to_reference",
+      "different_words",
+      "equal_words",
+      "channel_words",
+      "byte_exact",
+      "count_above_1e_minus6",
+      "passes_1e_minus6",
+      "maximum_frame_channel",
+      "max_ordered_float_word_distance_including_zeros",
+      "per_channel_max_and_rms",
+      "output_peak_fs",
+      "prefix_floor_peak_fs"
+    ],
+    "float_distance": "Order finite IEEE binary32 by negative->positive numeric lattice; distinguish signedzero aswords; keep nearzero/tail values. Also retain rawmax/RMS because worddistance nearzero can be large.",
+    "relative_rms_zero_denominator": "null when reference RMS is zero; retain absolute errors.",
+    "diagnostic_windows": {
+      "prefix": [
+        0,
+        768000
+      ],
+      "prime": [
+        768000,
+        792000
+      ],
+      "postprime_before_gainnoop": [
+        792000,
+        936000
+      ],
+      "after_gainnoop_before_probe": [
+        936000,
+        1008000
+      ],
+      "probe": [
+        1008000,
+        1024384
+      ],
+      "extra_tail": [
+        1024384,
+        1024421
+      ]
+    },
+    "quiet_1e_minus6_caveat": "Quiet identity already passes1e-6; only complete excited exactness can establish tested kernel/word equality."
+  },
+  "gates": {
+    "idle_threshold_fs": 9.999959729611874e-06,
+    "probe_frames": [
+      1008000,
+      1024384
+    ],
+    "quarter_probe_stereo_peak_strictly_below_idle": true,
+    "right_quarter_equals_float32_twice_eighth_bits_in_probe": true,
+    "right_all_complete_probe_files_equal_matched_zero_bits": true,
+    "known_scalar_differential_max_error_fs": 2e-17,
+    "sign_and_left_half_differential_max_error_fs": 2e-17,
+    "preGain_right_activity_rule": "Infer diagnosticColorcoordinate right=4*quarter=8*eighth only after scalarcorroboration; report every64-frame chunk and longestbothchannelquietrun; require longestquietrun<96000 fromprimeend throughprobeend.",
+    "downstream_quiet_rule": "Observedquarterstereo continuous quietrun endingatprobe must be>=96000frames; retainexactquietrun andallthresholdcrossings.",
+    "metadata_and_current_native_actual_parity_required": true,
+    "failure_rule": "Retain allcomplete outputs andfailures; markineligible_for_extraction ifanydeclaredgatefails. No retune/rerender/boundrelaxation."
+  },
+  "causal_limits": [
+    "Old seven successfulpreflight predicates are context, notall freshlyrerun by C1-only.",
+    "Threshold/timeout order is a measuredcausalmodel; quietoutput alone doesnot proveisolation.",
+    "Tiny referencezero floor isretained; no literalzerostate or recoveredforcing claim.",
+    "Samefixed currentcontrols canhave different measuredhistory; ownstaticequality isdiagnostic, not rejection.",
+    "Silentfirst observedwords are notautomatically intendedtargets; controls mayupdate/freeze asleep orfirstwake may snap."
+  ],
+  "old_fixed_C1": {
+    "coefficients_b0_b1_b2_a1_a2": [
+      1.2481098175048828,
+      -1.5126705169677734,
+      0.42367255687713623,
+      -1.5126705169677734,
+      0.6717815399169922
+    ],
+    "bits": [
+      1067434512,
+      3217137456,
+      1054403484,
+      3217137456,
+      1059846624
+    ],
+    "kernel": "Float DFI chained FMAs; b0*x rounded float first, then b1*x1,b2*x2,-a1*y1,-a2*y2.",
+    "support": "98304 fresh excitedsamples, cold/primed C1/96k only; zero_history_exact=false.",
+    "rule": "Fixed comparator only; no selection/refit or additivezero correction in preparation."
+  },
+  "intervention": {
+    "old_reference": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v6-2026-12-15/color-isolation/impulse-study/reference",
+    "cases": [
+      "quarter",
+      "eighth"
+    ],
+    "old_frames": [
+      0,
+      256421
+    ],
+    "new_frames": [
+      768000,
+      1024421
+    ],
+    "rule": "Known suffixcorrespondence is a separate inputhistory intervention, not fittedaligned accuracy. Retainfullcommonsuffix andprobe/zero/even contrasts."
+  },
+  "execution_order": [
+    "prepare+freeze",
+    "independent audit+kernel freezes",
+    "root GO boundtoallfreezes",
+    "native10+publishpredictionhashes",
+    "actualH2_10+exactnativeparity+metadata",
+    "reference10",
+    "complete_raw_scores_and_exact_eligibility_conjunction"
+  ],
+  "not_in_scope": [
+    "C.5/.75, otherColor/rates, reservedC.067 outputs",
+    "production/Git/UI/device/build changes",
+    "selected coefficienttarget/update law",
+    "newaudio before root GO"
+  ]
+}

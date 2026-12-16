@@ -1,0 +1,48 @@
+{
+  "status": "SOURCE_AND_HARNESS_PREPARATION_ONLY_NO_BUILD_OR_AUDIO",
+  "hypothesis": "ONLY firstColor coefficient snap follows ownstage firstawake instead ofrawactivation; doubletargets/absoluteinterpolation/audio unchanged.",
+  "refactor": "Alwayscapture originalsample smoothedColorfrequency/gain,global32phase,rawInitial; alwaysprepare unchangedcoeffschedule instage2 beforeeitherchannel, includingasleep.",
+  "variant": "Only firstsnap predicate changes; firstColorWake=awake&&!colorHasRun; onceever untilDSPreset; noordinaryreactivationreset, noframeclockreset.",
+  "unchanged": [
+    "targetformula/BW1.893",
+    "allfloating arithmetic/types/FMA order",
+    "control smoothing every sample",
+    "HPcoefficients/kernel/ownwake",
+    "allIdleGateboundaries/chunking",
+    "unityawareColoraudio",
+    "scalar/compressor/limitergraph",
+    "publicparameterID/range/Gainencoding/bridge",
+    "alloriginalcontrols/events/inputlevels/samples/timing"
+  ],
+  "selection": {
+    "records": 822,
+    "main_grid_and_automation": 786,
+    "odd_block_automation": 36,
+    "holdout": 0,
+    "repeat": 0
+  },
+  "primary": "Complete raw stereo originalpositions/levels includingprefix/startup/events/tails; nofit/alignment/scale/latencyshift/normalization/trim.",
+  "phase_diagnostics": "first100ms afterliveonset versus allremainingaudio; never replacescompleteprimary.",
+  "baseline_gate": "Pinnedcurrent209native must bitmatch actualH2golden onall822; refactor must bitmatch pinnednative onall822 beforevariant. Failure stopsvariant; retainfailedfullraw.",
+  "candidate_gates": {
+    "per_record_max_increase_at_most_FS": 1e-06,
+    "per_record_RMS_increase_at_most_FS": 1e-06,
+    "no_old_1e_minus6_peak_pass_loss": true,
+    "overall822_mean_RMS_nonincrease": true,
+    "each_kind_family_rate_history_block_cohort_mean_RMS_nonincrease": true,
+    "strict_complete_peak_AND_RMS_improvement_for": "main-r44100-delayed/automation_jumps/probe.wav"
+  },
+  "metrics": [
+    "rawmax/RMS",
+    "relativeRMSdB",
+    "exactwordcounts",
+    "1e-6peak/combinedgates",
+    "allstrictmax/RMSregressionsandties",
+    "rate/history/family/blockcohorts",
+    "first100ms/post100msdiagnostics"
+  ],
+  "data_retention": "Allactualgolden/referenceWAVs pinned. Exactbaseline/refactor outputs mayaliasretainedgolden rawwords afterequalityproof; failedbaseline/refactor outputs savedcomplete. All822variantWAVs kept.",
+  "stop_rule": "Anyrefactorfailure invalidatesvariantinterpretation. Rejectedvariant isretainedwithoutretune. Noholdoutscoring/tuning or productionpromotion.",
+  "execution": "Rootreviews sources+params+freeze beforebuild. RootGO bindsfinalfreeze andallowedbuild/parity/variant stages.",
+  "mechanism_limit": "Absoluteinterpolation later overwritesinitialcoeffsnap; canchange startup/audio-state history, notexplainretainedconstantcoefficientendpoints alone."
+}

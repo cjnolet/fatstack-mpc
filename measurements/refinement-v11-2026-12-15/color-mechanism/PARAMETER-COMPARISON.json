@@ -1,0 +1,102 @@
+{
+  "scope": "Algebraic projections and copied saved scalar nodes only, not an intended target or new DSP prediction.",
+  "declaration_sha256": "498ad5338dde3ff9cff6807876fe5c9d64179aac785feb9a3e407e5cca71ae3e",
+  "known_cold_C1_coefficients": [
+    1.2481098175048828,
+    -1.5126705169677734,
+    0.42367255687713623,
+    -1.5126705169677734,
+    0.6717815399169922
+  ],
+  "cold_conditional_RBJ_amplitude": 1.5848841559881306,
+  "cold_conditional_RBJ_gain_db": 7.999900952277187,
+  "requested_comparisons": [
+    {
+      "node": "standard_double_pow10",
+      "saved_amplitude": 1.5848931924611136,
+      "saved_amplitude_minus_cold_RBJ_projection": 9.036472983003918e-06
+    },
+    {
+      "node": "adapted_FMA_pow10",
+      "saved_amplitude": 1.5848617553710938,
+      "saved_amplitude_minus_cold_RBJ_projection": -2.240061703684404e-05
+    },
+    {
+      "node": "upstream_strict_pow10",
+      "saved_amplitude": 1.5848617553710938,
+      "saved_amplitude_minus_cold_RBJ_projection": -2.240061703684404e-05
+    },
+    {
+      "node": "adapted_db_half_gain",
+      "saved_amplitude": 1.584869384765625,
+      "saved_amplitude_minus_cold_RBJ_projection": -1.477122250559404e-05
+    }
+  ],
+  "saved_reference_fit_comparisons": [
+    {
+      "suite": "silent",
+      "rate": 48000,
+      "saved_conditional_RBJ_amplitude": 1.5848846520500033,
+      "saved_conditional_gain_db": 7.999906389567969,
+      "saved_n0_minus1": 8.238776127988956e-08,
+      "saved_n2_minus1": 1.9541236850884047e-08,
+      "node_minus_fit_amplitude": {
+        "standard_double_pow10": 8.540411110313784e-06,
+        "adapted_FMA_pow10": -2.2896678909534174e-05,
+        "upstream_strict_pow10": -2.2896678909534174e-05,
+        "adapted_db_half_gain": -1.5267284378284174e-05
+      }
+    },
+    {
+      "suite": "silent",
+      "rate": 96000,
+      "saved_conditional_RBJ_amplitude": 1.5848846800472491,
+      "saved_conditional_gain_db": 7.999906696443279,
+      "saved_n0_minus1": -2.492250850139044e-10,
+      "saved_n2_minus1": -8.858153099922106e-10,
+      "node_minus_fit_amplitude": {
+        "standard_double_pow10": 8.512413864458779e-06,
+        "adapted_FMA_pow10": -2.292467615538918e-05,
+        "upstream_strict_pow10": -2.292467615538918e-05,
+        "adapted_db_half_gain": -1.529528162413918e-05
+      }
+    },
+    {
+      "suite": "cold",
+      "rate": 48000,
+      "saved_conditional_RBJ_amplitude": 1.5848845101507611,
+      "saved_conditional_gain_db": 7.999904834222965,
+      "saved_n0_minus1": 6.025893077854505e-07,
+      "saved_n2_minus1": 1.3333356285727405e-07,
+      "node_minus_fit_amplitude": {
+        "standard_double_pow10": 8.682310352448042e-06,
+        "adapted_FMA_pow10": -2.2754779667399916e-05,
+        "upstream_strict_pow10": -2.2754779667399916e-05,
+        "adapted_db_half_gain": -1.5125385136149916e-05
+      }
+    },
+    {
+      "suite": "cold",
+      "rate": 96000,
+      "saved_conditional_RBJ_amplitude": 1.5848833536775482,
+      "saved_conditional_gain_db": 7.999892158217493,
+      "saved_n0_minus1": 5.243282074518518e-06,
+      "saved_n2_minus1": 2.6264658137264973e-07,
+      "node_minus_fit_amplitude": {
+        "standard_double_pow10": 9.838783565419007e-06,
+        "adapted_FMA_pow10": -2.159830645442895e-05,
+        "upstream_strict_pow10": -2.159830645442895e-05,
+        "adapted_db_half_gain": -1.396891192317895e-05
+      }
+    }
+  ],
+  "historical_sqrt_public_db_at_gain8": 1.5848788022994995,
+  "identifiability": {
+    "C1_adapted_and_upstream_strict_nodes_identical": true,
+    "C075_saved_strict_minus_adapted": 7.62939453125e-06,
+    "cold_A_is_target": false,
+    "new_silent_first_impulse_endpoint_would_be_target_without_runtime_proof": false,
+    "selection": "No function selected. New C1 isolation can discriminate endpoint/kernel behavior, but cannot distinguish adapted from upstream strict power at C1. A later predeclared C.75 intervention is useful only after C1 passes gates."
+  },
+  "all_inputs_unchanged": true
+}

@@ -1,0 +1,80 @@
+--- canonical209
++++ refactor
+@@ -298,6 +298,7 @@
+         struct Controls {
+             double inGain, fatGain, rawMakeup, outGain;
+             float threshold,knee;
++            float colorFrequency,colorGain;unsigned colorPhase;bool rawInitial;
+             Coefficients hp[2],eq;
+         };
+         for (int offset=0;offset<context.numFrames;offset+=64) {
+@@ -317,15 +318,10 @@
+                 inputGainState=smoothFloat(inputGainState,static_cast<float>(targetInputGain),controlDecay);
+                 thresholdState=smoothFloat(thresholdState,targetThreshold,controlDecay);
+                 outputGain=std::fma(smooth,targetOutput-outputGain,outputGain);
+-                // Absolute coefficient targets follow current controls.
+-                // Settled targets do not accumulate a knob-path-dependent endpoint.
+-                if((frameCount&31u)==0) {
+-                    colorStart=colorEnd;
+-                    colorEnd=colorFilter(sampleRate,colorFrequencyState,colorGainState);
+-                }
+-                if(newActivation && n==0)
+-                    colorStart=colorEnd=colorFilter(sampleRate,colorFrequencyState,colorGainState);
+-                p[n].eq=interpolate(colorStart,colorEnd,double(frameCount&31u)/32);
++                p[n].colorFrequency=colorFrequencyState;
++                p[n].colorGain=colorGainState;
++                p[n].colorPhase=unsigned(frameCount&31u);
++                p[n].rawInitial=newActivation && n==0;
+                 for(int k=0;k<2;++k) {
+                     p[n].hp[k]=highpassTarget[k];
+                     if(highpassStartup && (!activated || startupPhase<=32))
+@@ -366,6 +362,18 @@
+                             }
+                             ++measuredHpPhase[stage];
+                         }
++                    }
++                }
++
++                if(stage==2) {
++                    for(int n=0;n<count;++n) {
++                        if(p[n].colorPhase==0) {
++                            colorStart=colorEnd;
++                            colorEnd=colorFilter(sampleRate,p[n].colorFrequency,p[n].colorGain);
++                        }
++                        if(p[n].rawInitial)
++                            colorStart=colorEnd=colorFilter(sampleRate,p[n].colorFrequency,p[n].colorGain);
++                        p[n].eq=interpolate(colorStart,colorEnd,double(p[n].colorPhase)/32);
+                     }
+                 }
+ 
+--- refactor
++++ own-wake
+@@ -271,7 +271,7 @@
+         measuredHpPhase[0]=measuredHpPhase[1]=0;
+         idleGates = {};
+         envelope = 0; thresholdState = 1.f;
+-        activated = false; frameCount = 0; startupPhase = 0;
++        activated = false; colorHasRun=false; frameCount = 0; startupPhase = 0;
+         for (auto& channel : filters) for (auto& filter : channel) filter.reset();
+         colorStart = colorEnd = {};
+         for (auto& channel : filters) {
+@@ -371,8 +371,10 @@
+                             colorStart=colorEnd;
+                             colorEnd=colorFilter(sampleRate,p[n].colorFrequency,p[n].colorGain);
+                         }
+-                        if(p[n].rawInitial)
++                        const bool firstColorWake=awake && !colorHasRun;
++                        if(firstColorWake)
+                             colorStart=colorEnd=colorFilter(sampleRate,p[n].colorFrequency,p[n].colorGain);
++                        if(firstColorWake)colorHasRun=true;
+                         p[n].eq=interpolate(colorStart,colorEnd,double(p[n].colorPhase)/32);
+                     }
+                 }
+@@ -464,6 +466,7 @@
+     uint64_t frameCount = 0;
+     int startupPhase = 0;
+     bool activated = false;
++    bool colorHasRun = false;
+     bool highpassStartup = true;
+ };
+ MPC_PLUGIN_ENTRY(Fatstack)
