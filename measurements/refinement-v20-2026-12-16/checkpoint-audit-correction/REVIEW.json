@@ -1,0 +1,96 @@
+{
+  "status": "INDEPENDENT_SOURCE_AND_NAMED_LEDGER_REVIEW_PASS_NO_WHOLE_AUDIT_RUN",
+  "reviewer": "v13_floor_prepare",
+  "scope": "Supplemental V20 source review outside immutable V19; explicitly stage separately with helper as extra, not part of V19 immutable manifest.",
+  "old_frozen_auditor": {
+    "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v19-2026-12-16/closeout/audit_index.py",
+    "sha256": "5ea80786de8191d4a31c4c8516a9cfc5f25718c19a39c4d615b24115cb853add"
+  },
+  "corrected_standalone_auditor": {
+    "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/tools/audit_measurement_index_v19.py",
+    "sha256": "eb60f02ba5b2ed55ee4824847a02bd0b524bc88cc027a232d0d887a59547317c"
+  },
+  "reviewed_diff": {
+    "path": "/private/tmp/fatstack-v19-index-audit-fix.patch",
+    "sha256": "a71c4cba89f68fdd84891db9860fa1bdeb71653aa45309a48eb93afc01fe0e3e"
+  },
+  "changed_function_ASTs": [
+    "write_receipt",
+    "whitespace_check"
+  ],
+  "all_other_function_ASTs_identical": true,
+  "added_top_level_support": "import sys; insert standalone helper repository closeout directory on import path",
+  "write_receipt_change": "Record executing Path(__file__) SHA, rather than incorrectly crediting the old immutable auditor source. Existing receipt-storage adapter and diagnostics are unchanged.",
+  "whitespace_mapping_change": "For Git new blank line at EOF diagnostics only, accept an originally named literal-trailing line when the exact source hash matches and every line from that location through EOF contains only spaces/tabs/CR. Existing terminal-blank classification remains allowed.",
+  "exact_named_source": {
+    "path": "/Users/cnolet/.codex/worktrees/fatstack-scalar-028/FATSTACK/measurements/refinement-v19-2026-12-16/automation-factorial/SOURCE-ADAPTATION.patch",
+    "sha256": "a884b7bb045ec7b3ba586e5aa169005d25b6225d0132afb89fb949a32118dc52",
+    "original_ledger_record": {
+      "sha256": "a884b7bb045ec7b3ba586e5aa169005d25b6225d0132afb89fb949a32118dc52",
+      "CRLF_line_numbers": [],
+      "literal_trailing_space_or_tab_lines": [
+        28,
+        29,
+        77,
+        78,
+        193,
+        194
+      ],
+      "terminal_blank_line_numbers": [],
+      "space_before_tab_in_indent_lines": [],
+      "preservation": "Named original research bytes retained; no global whitespace setting changed."
+    },
+    "independent_source_line_checks": [
+      {
+        "line": 192,
+        "source_line_hex": "202020202020202020202020202020202020207261775f726573756c74735f66696c653d7374722864657374696e6174696f6e292c207261775f726573756c74735f7368613235363d632e7368612864657374696e6174696f6e292c206368617274735f72756e3d46616c736529",
+        "original_named_literal_trailing_line": false,
+        "all_remaining_lines_only_whitespace": false,
+        "corrected_EOF_classification_allowed": false
+      },
+      {
+        "line": 193,
+        "source_line_hex": "20",
+        "original_named_literal_trailing_line": true,
+        "all_remaining_lines_only_whitespace": true,
+        "corrected_EOF_classification_allowed": true
+      },
+      {
+        "line": 194,
+        "source_line_hex": "20",
+        "original_named_literal_trailing_line": true,
+        "all_remaining_lines_only_whitespace": true,
+        "corrected_EOF_classification_allowed": true
+      }
+    ]
+  },
+  "original_ledger_storage": {
+    "compact_path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v19-2026-12-16/closeout/FORMAT-EXCEPTIONS.json",
+    "compact_sha256": "3a607ab94bc6355330c8e4e3e2ccc158aa4a64594676f45b041a408a077cbd36",
+    "archive_path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v19-2026-12-16/closeout/archives/FORMAT-EXCEPTIONS.full.json.gz",
+    "archive_sha256": "b4cecca1c818d1159bb7418d1618840094cd7a4d644f48a125baa411c81e76ff",
+    "full_original_sha256": "c2592a9048bb13c32c08ffbdc6da6d30cabfe14a04ee0b9d2593086b6ecceab6"
+  },
+  "guards_unchanged_by_source_review": [
+    "exact manifest/storage/runtime checks",
+    "exact staged path set, stage0 and modes",
+    "every staged blob length and SHA256 and worktree identity",
+    "unknown diagnostic, unnamed file, out-of-prefix/live-documentation rejection",
+    "both default and CRLF-aware Git whitespace diagnostics retained",
+    "full structured diagnostics retained in deterministic exact-roundtrip receipt archive",
+    "no global Git configuration mutation or scientific source/result byte change"
+  ],
+  "preserved_first_failure": {
+    "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/checkpoint-audit-correction/ROOT-REPORTED-FAILURE.txt",
+    "sha256": "620d2f7fe745e090e5983d1991d12c624c98355e6d236442d2569418349d1225",
+    "provenance": "Root-transcribed tool response g2:417, explicitly not captured original process log; no independent execution claim",
+    "original_auditor_stopped_before_receipt": "Unclassified formatting exception at SOURCE-ADAPTATION.patch line193, new blank line at EOF.",
+    "source_sequence_verified": "Old main performs full manifest/runtime/staged path/blob/worktree verification before whitespace_check; reaching reported line105 is consistent with those checks having passed.",
+    "execution_observation_origin": "Root-reported transcript; this review did not rerun original or complete new auditor.",
+    "scientific_failure": false,
+    "classification_error": "Ledger already named lines193/194 as literal trailing spaces; Git additionally describes their whitespace-only suffix as blankEOF, while terminal_blank_line_numbers was empty."
+  },
+  "no_study_or_V19_or_helper_source_edit_by_review": true,
+  "no_Git_command_config_change_DSP_compile_audio_PCM_or_numerical_model": true,
+  "whole_corrected_audit_and_explicit_extra_staging_remain_Root_owned": true
+}

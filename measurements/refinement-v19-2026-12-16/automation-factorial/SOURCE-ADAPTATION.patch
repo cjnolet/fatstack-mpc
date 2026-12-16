@@ -1,0 +1,194 @@
+--- original/common.py
++++ factorial/common.py
+@@ -14,7 +14,7 @@
+ CHANNELS = 2
+ BLOCK = 128
+ REPEATS = ("A", "B")
+-ARMS = ("original", "color_held_0", "gain_held_0dB", "fatness_held_0")
++ARMS = ("original", "fatness_color_held", "fatness_gain_held", "color_gain_held", "all_controls_held")
+ ROLES = ("native", "actual", "reference")
+ STAGES = ("synthetic", "native", "actual", "reference", "analyze")
+ TIMEOUT_SECONDS = 1200
+@@ -55,6 +55,18 @@
+     # Cardinality AND insertion order are relevant to this fixed setter study.
+     assert list(actual) == list(expected), (list(actual), list(expected))
+     assert all(word(actual[k]) == word(expected[k]) for k in expected)
++
++
++def referenced(name):
++    return Path(read(OUT / "REFERENCES.json")[name]["path"])
++
++
++def input_path():
++    return referenced("input_file")
++
++
++def artifacts():
++    return read(referenced("artifact_lock"))
+ 
+ 
+ def proposal():
+@@ -122,12 +134,13 @@
+     lock_path = OUT / "SOURCE-INPUT-PLAN-LOCK.json"
+     lock = read(lock_path)
+     verify(lock["files"])
+-    assert {p.name for p in (OUT / "inputs").iterdir()} == {"probe.wav"}
+-    artifacts = read(OUT / "ARTIFACT-LOCK.json")
++    verify(read(OUT / "REFERENCES.json")["file_pins"])
++    assert {p.name for p in input_path().parent.iterdir()} == {"probe.wav"}
++    artifacts = read(referenced("artifact_lock"))
+     verify(artifacts["pins"])
+     for bundle, files in artifacts["bundle_inventories"].items():
+         assert inventory(bundle) == files, bundle
+-    runtime = read(OUT / "PYTHON-RUNTIME.json")
++    runtime = read(referenced("python_runtime"))
+     verify(runtime["files"])
+     assert runtime_identity() == runtime["identity"]
+     for folder, expected_files in runtime["package_file_sets"].items():
+@@ -138,7 +151,7 @@
+     assert not sys.flags.optimize, "Run without Python -O; assertions are required."
+     frozen = read(OUT / "FROZEN-BEFORE.json")
+     assert frozen["source_input_plan_lock_sha256"] == sha(lock_path)
+-    assert frozen["records_per_role"] == 8 and frozen["shared_inputs"] == 1
++    assert frozen["records_per_role"] == 10 and frozen["shared_inputs"] == 1
+     review = frozen["independent_source_review"]
+     assert sha(review["path"]) == review["sha256"]
+     review_data = read(review["path"])
+@@ -159,7 +172,7 @@
+     assert data["source_input_plan_lock_sha256"] == sha(OUT / "SOURCE-INPUT-PLAN-LOCK.json")
+     verify(data["files"])
+     if stage in ROLES:
+-        assert data["outputs"] == 8
++        assert data["outputs"] == 10
+         assert inventory(OUT / "renders" / stage) == data["output_inventory"]
+     if require_pass:
+         assert data["all_pass"] is True, (stage, "failed controls block dependent stage")
+@@ -181,9 +194,9 @@
+     assert list(auth["dependency_receipt_sha256"]) == required
+     for previous in required:
+         assert auth["dependency_receipt_sha256"][previous] == sha(receipt(previous))
+-        # Reference control failures retain descriptive full results for analysis,
+-        # while native/parity failures prevent reference execution altogether.
+-        verify_receipt(previous, require_pass=not (stage == "analyze" and previous == "reference"))
++        # This extension requires every reference control before analysis too.
++        # Failed role receipts/outputs remain evidence without advancing stages.
++        verify_receipt(previous, require_pass=True)
+     return frozen, auth
+ 
+ 
+--- original/run.py
++++ factorial/run.py
+@@ -70,7 +70,7 @@
+     import numpy as np
+     from scipy.io import wavfile
+     import metrics as m
+-    artifact = c.read(c.OUT / "ARTIFACT-LOCK.json")
++    artifact = c.artifacts()
+     libpath = artifact["bindings"]["native_h0"]
+     destination = c.OUT / "renders" / "native" / repeat
+     destination.mkdir(parents=True, exist_ok=False)
+@@ -82,7 +82,7 @@
+     fn.argtypes = [ctypes.c_int, floats, floats, floats, ctypes.c_int,
+                    ints, floats, ctypes.c_int, ctypes.c_double]
+     fn.restype = ctypes.c_int
+-    input_values = m.load(c.OUT / "inputs" / "probe.wav")
++    input_values = m.load(c.input_path())
+     results = []
+     for case in c.plans()["native"]["cases"]:
+         values = np.full_like(input_values, np.nan)
+@@ -156,7 +156,7 @@
+                   for repeat in c.REPEATS]
+     passed = all(row["raw"]["pooled_stereo"]["word_exact"] for row in cache_rows)
+     write_receipt("native", authorization, passed, role_files("native"),
+-                  outputs=8, attempts=attempts, original_cache_comparisons=cache_rows,
++                  outputs=10, attempts=attempts, original_cache_comparisons=cache_rows,
+                   native_A_B_descriptive_pairs=repeat_pairs("native"),
+                   output_inventory=c.inventory(c.OUT / "renders" / "native"),
+                   baseline_full_word_exact=passed)
+@@ -166,7 +166,7 @@
+ def metadata(role):
+     import metrics as m
+     ps = c.plans()[role]["cases"]
+-    artifact = c.read(c.OUT / "ARTIFACT-LOCK.json")
++    artifact = c.artifacts()
+     bundle_key = "actual_h0_bundle" if role == "actual" else "reference_bundle"
+     plugin_name, version = ("Fatstack", "0.2.9") if role == "actual" else ("SausageFattener", "1.4.1.0")
+     public_ids = artifact["public_parameter_ids"][role]
+@@ -197,7 +197,7 @@
+             item = manifest["files"][0]
+             assert item["file"] == "probe.wav" and item["frames"] == c.FRAMES
+             assert item["latency_samples"] == 0
+-            assert Path(item["input"]).resolve() == (c.OUT / "inputs" / "probe.wav").resolve()
++            assert Path(item["input"]).resolve() == (c.input_path()).resolve()
+             assert {p.name for p in folder.iterdir()} == {"probe.wav", "manifest.json"}
+             values = m.load(folder / "probe.wav")
+             # Host peak is a double serialization of the maximum finite Float32 magnitude.
+@@ -214,13 +214,13 @@
+     c.authorize(role)
+     authorization = c.authorization_snapshot(role)
+     assert not (c.OUT / "renders" / role).exists()
+-    artifact = c.read(c.OUT / "ARTIFACT-LOCK.json")
++    artifact = c.artifacts()
+     key = "actual_h0_bundle" if role == "actual" else "reference_bundle"
+     attempts = []
+     for repeat in c.REPEATS:
+         command = ["/usr/bin/arch", "-arm64", artifact["bindings"]["host"],
+                    "--plugin", artifact["bindings"][key],
+-                   "--input", str(c.OUT / "inputs"),
++                   "--input", str(c.input_path().parent),
+                    "--output", str(c.OUT / "renders" / role / repeat),
+                    "--plan", str(c.OUT / f"{role}-plan.json"),
+                    "--sample-rate", str(c.RATE), "--block-size", str(c.BLOCK)]
+@@ -236,8 +236,8 @@
+                 controls.append({"repeat": repeat, "arm": arm, "raw": raw,
+                                  "pass": raw["pooled_stereo"]["word_exact"]})
+         passed = all(row["pass"] for row in controls)
+-        fields = {"all_eight_actual_native_parity": controls,
+-                  "all_eight_actual_native_full_word_exact": passed}
++        fields = {"all_ten_actual_native_parity": controls,
++                  "all_ten_actual_native_full_word_exact": passed}
+     else:
+         repeated = repeat_pairs(role)
+         cached = m.load(c.proposal()["original_record"]["cached_reference"]["path"])
+@@ -248,10 +248,10 @@
+         repeats_pass = all(row["raw"]["pooled_stereo"]["word_exact"] for row in repeated)
+         cache_pass = all(row["pass"] for row in cache_rows)
+         passed = repeats_pass and cache_pass
+-        fields = {"reference_A_B_word_comparisons": repeated, "all_four_reference_repeat_pairs_exact": repeats_pass,
++        fields = {"reference_A_B_word_comparisons": repeated, "all_five_reference_repeat_pairs_exact": repeats_pass,
+                   "reference_original_cache_comparisons": cache_rows,
+                   "both_reference_original_cache_maxdiff_at_most_1e_minus9": cache_pass}
+-    write_receipt(role, authorization, passed, role_files(role), outputs=8, attempts=attempts,
++    write_receipt(role, authorization, passed, role_files(role), outputs=10, attempts=attempts,
+                   metadata=meta, output_inventory=c.inventory(c.OUT / "renders" / role),
+                   A_B_descriptive_pairs=repeat_pairs(role), **fields)
+     assert passed, f"{role} controls failed; raw receipt/outputs retained, no automatic retry."
+@@ -261,7 +261,7 @@
+     c.authorize("analyze")
+     authorization = c.authorization_snapshot("analyze")
+     import metrics as m
+-    input_values = m.load(c.OUT / "inputs" / "probe.wav")
++    input_values = m.load(c.input_path())
+     primary = []
+     for repeat in c.REPEATS:
+         for arm in c.ARMS:
+@@ -271,7 +271,7 @@
+                                              input_values, c.source_arm(arm))})
+     folder = c.OUT / "analysis"
+     folder.mkdir(exist_ok=False)
+-    reference = c.verify_receipt("reference", require_pass=False)
++    reference = c.verify_receipt("reference", require_pass=True)
+     result = {**c.receipt_header("analyze", authorization), "primary_pairs": primary,
+               "native_controls": c.verify_receipt("native"),
+               "actual_controls": c.verify_receipt("actual"), "reference_controls": reference,
+@@ -285,8 +285,8 @@
+     c.dump(destination, result)
+     # This runner has no chart step; raw RESULTS is the immutable first artifact.
+     write_receipt("analyze", authorization, reference["all_pass"],
+-                  {str(destination): c.sha(destination)}, primary_pairs=8,
+-                  descriptive_results_preserved_when_reference_controls_fail=True,
++                  {str(destination): c.sha(destination)}, primary_pairs=10,
++                  requires_all_reference_controls_pass=True,
+                   raw_results_file=str(destination), raw_results_sha256=c.sha(destination), charts_run=False)
+ 
+ 

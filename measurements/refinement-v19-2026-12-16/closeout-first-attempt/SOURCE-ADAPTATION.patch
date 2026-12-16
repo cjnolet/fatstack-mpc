@@ -1,0 +1,597 @@
+--- V18-closeout/common.py
++++ V19-closeout/common.py
+@@ -1,4 +1,4 @@
+-"""Shared V18 closeout helpers. No Git mutation, DSP load or experiment work."""
++"""Shared V19 closeout helpers. No Git mutation, DSP load or experiment work."""
+ from collections import Counter
+ import ast
+ import codecs
+@@ -15,11 +15,11 @@
+ import subprocess
+ 
+ OUT = Path(__file__).resolve().parent
+-V18 = OUT.parent
+-SOURCE = V18.parents[1]
++V19 = OUT.parent
++SOURCE = V19.parents[1]
+ TARGET = Path('/Users/cnolet/.codex/worktrees/fatstack-scalar-028/FATSTACK')
+-PREFIX = Path('measurements/refinement-v18-2026-12-16')
+-BASE = '5557e36c7b81f717ee36af64e4f67c6d03305629'
++PREFIX = Path('measurements/refinement-v19-2026-12-16')
++BASE = '9fe375a8c4d4d34d391cd5bb570cbea3421fcae0'
+ THRESHOLD = 2 * 1024 * 1024
+ CHUNK = 1024 * 1024
+ CACHE_PARTS = {'.git', '__pycache__', '.cache', 'CMakeFiles', 'node_modules', '.pytest_cache'}
+@@ -40,39 +40,26 @@
+     'FORMAT-EXCEPTIONS.json', 'FINALIZATION-VERIFICATION.json',
+     'COPY-RECEIPT.json', 'STAGED-BLOB-VERIFICATION.json'}
+ ARCHIVE_MANIFEST_NAME = 'ARCHIVE-MANIFEST.json'
+-FORMAT_STORAGE_TYPE = 'V18_FORMAT_EXCEPTIONS_FULL_JSON_GZIP_V1'
+-SOURCE_FREEZE_SHA = '38855b2c426b1ce769fec312bae2f5213ae9ff05ed9ef53326b241208b2f61d1'
+-# V18 has no precompressed scientific CSV tables. Ordinary CSV text can use
+-# the separate deterministic large-text storage adapter after selection.
++FORMAT_STORAGE_TYPE = 'V19_FORMAT_EXCEPTIONS_FULL_JSON_GZIP_V1'
++# Readiness binds final semantic receipts after every active V19 writer finishes.
++# No scientific success predicate is a prerequisite for preserving failed work.
+ EXPECTED_SCIENTIFIC_CSV = set()
+ REQUIRED_RECEIPT_KEYS = {
+-    'broad-data-review',
+-    'broad-report',
+-    'broad-results',
+-    'compile',
+-    'composition-sourcefreeze',
+-    'phase-proposal',
+-    'phase-review',
+-    'phase-stage-A',
+-    'waveform-charts',
+-    'waveform-review',
+-    'waveform-selection',
++    'original-automation-results', 'original-automation-datareview',
++    'factorial-results', 'factorial-datareview',
++    'static-results', 'static-datareview',
++    'candidate-sourcefreeze', 'refactor-compile', 'candidate-compile',
++    'refactor-parity', 'candidate-results', 'candidate-datareview',
+ }
+ PROPOSED_RECEIPTS = {
+-    'composition-sourcefreeze': 'coefficient-audio-composition/SOURCE-FROZEN.json',
+-    'compile': 'coefficient-audio-composition/COMPILE-composition.json',
+-    'broad-results': 'coefficient-audio-broad-checks/RAW-RESULTS.json',
+-    'broad-data-review': 'ROOT_BINDS_BROAD_DATA_REVIEW_RECEIPT.json',
+-    'phase-proposal': 'color-event-phase/SOURCE-PROPOSAL-RECEIPT.json',
+-    'phase-stage-A': 'color-event-phase/owned-host-build/stage-a/STAGE-A-RECEIPT.json',
+-    'phase-review': 'ROOT_BINDS_PHASE_REVIEW_RECEIPT.json',
+-    'waveform-selection': 'waveform-chart-selection/SELECTION-RECEIPT.json',
+-    'waveform-charts': 'ROOT_BINDS_WAVEFORM_CHART_RECEIPT.json',
+-    'waveform-review': 'ROOT_BINDS_WAVEFORM_REVIEW_RECEIPT.json',
+-    'broad-report': 'coefficient-audio-broad-checks/REPORT-RECEIPT.json',
++    key: str(PREFIX / ('ROOT_BINDS_' + key.upper().replace('-', '_') + '_RECEIPT.json'))
++    for key in sorted(REQUIRED_RECEIPT_KEYS)
+ }
+-PHASE_UNRUN_FIELDS = ('input_preparation_run', 'executor_preparation_run',
+-    'configure_run', 'build_run', 'host_or_plugin_run', 'audio_rendered')
++REQUIRED_WRITER_ROLES = {'root-runtime-and-experiments', 'v12-reviews', 'v13-data-audits', 'v19-overview', 'closeout-sources'}
++REQUIRED_FALSE_SCOPE_FIELDS = (
++    'fresh72_accessed', 'offgrid32_accessed', 'C067_accessed',
++    'device_install_or_restart_performed', 'release_or_catalog_publication_performed',
++)
+ 
+ 
+ def scientific_csv_gzip_path(relative):
+@@ -81,7 +68,7 @@
+ 
+ 
+ def scientific_csv_gzip_record(path):
+-    raise AssertionError(('V18 expects ZERO precompressed scientific CSV tables; do not silently exclude one', str(path)))
++    raise AssertionError(('V19 expects ZERO precompressed scientific CSV tables; do not silently exclude one', str(path)))
+ 
+ 
+ def digest(path):
+@@ -242,7 +229,7 @@
+ 
+ def walk_files():
+     """Keep each lexical path; never dereference symlink files/directories."""
+-    for base, directories, files in os.walk(V18, followlinks=False):
++    for base, directories, files in os.walk(V19, followlinks=False):
+         base = Path(base)
+         for name in list(directories):
+             path = base / name
+@@ -275,7 +262,7 @@
+ 
+ 
+ def classify(path, marker):
+-    relative = path.relative_to(V18)
++    relative = path.relative_to(V19)
+     if marker:
+         return marker
+     if str(relative) in LOCAL_ONLY_PUBLIC_PAGES:
+@@ -379,26 +366,38 @@
+     value = read(path)
+     assert value['base_commit'] == BASE and value['all_studies_finished'] is True
+     assert value['all_writers_finished'] is True
+-    assert value['source_freeze_sha256'] == SOURCE_FREEZE_SHA
+-    phase = value['phase_execution']
+-    assert all(phase.get(name) is False for name in PHASE_UNRUN_FIELDS), 'Phase proposal/Stage A only; no preparation, configure, build or audio execution'
+-    assert not (V18 / 'color-event-phase/owned-host-build/output').exists(), 'Phase host build remains unrun'
+-    bindings = value['receipt_bindings']
+-    completed = value['completed_studies']
++    writers = value['writer_completion']
++    assert set(writers) >= REQUIRED_WRITER_ROLES
++    assert all(status == 'finished' for status in writers.values()), 'Wait until every V19 writer is finished'
++    certification = value['scope_certification']
++    assert all(certification.get(name) is False for name in REQUIRED_FALSE_SCOPE_FIELDS), 'Root certifies reserved data/device/publication untouched'
++    bindings, completed = value['receipt_bindings'], value['completed_studies']
+     assert set(bindings) >= REQUIRED_RECEIPT_KEYS and set(completed) >= REQUIRED_RECEIPT_KEYS
+-    assert completed['composition-sourcefreeze']['sha256'] == SOURCE_FREEZE_SHA
+     for name in REQUIRED_RECEIPT_KEYS:
+-        bound = safe_relative(bindings[name])
+-        bound.relative_to(PREFIX)
++        bound = safe_relative(bindings[name]); bound.relative_to(PREFIX)
+         assert safe_relative(completed[name]['repo_relative_receipt']) == bound, name
+     for name, record in completed.items():
+         receipt = SOURCE / safe_relative(record['repo_relative_receipt'])
+-        receipt.relative_to(V18)
++        receipt.relative_to(V19)
+         assert receipt.is_file() and not receipt.is_symlink() and sha(receipt) == record['sha256'], (name, receipt)
+-    assert (V18 / 'README.md').is_file() and sha(V18 / 'README.md') == value['v18_readme_sha256']
+-    # Root binds completion, never a scientific success condition. The failed
+-    # composition and unrun phase branch stay preserved without invented audio
+-    # receipts or a requirement that any candidate pass its gates.
++    assert completed['candidate-sourcefreeze']['sha256'] == value['candidate_source_freeze_sha256']
++    assert (V19 / 'README.md').is_file() and sha(V19 / 'README.md') == value['v19_readme_sha256']
++    # Completion, failed or blocked study receipts are eligible regardless of outcome.
++    # This checks explicit Root state accounting, not a scientific acceptance gate.
++    outcome = value['candidate_initial_outcome']
++    assert outcome in {'initial_gates_passed', 'initial_gates_failed', 'blocked_by_refactor_failure', 'not_run_with_retained_reason'}
++    extras = value['extra_guards']
++    assert isinstance(extras['executed'], bool) and isinstance(extras['reason'], str) and extras['reason'].strip()
++    if outcome != 'initial_gates_passed':
++        assert extras['executed'] is False
++        assert extras['status'] in {'not_run_initial_candidate_failed', 'pending_not_run_initial_candidate_failed',
++            'not_run_refactor_failed', 'not_run_with_retained_reason'}, 'Do not invent extra-guard execution after a failed/blocked initial trial'
++    else:
++        assert extras['status'] in {'pending_not_run_after_initial_pass', 'completed_with_bound_receipt'}
++        if extras['status'] == 'pending_not_run_after_initial_pass':
++            assert extras['executed'] is False
++        else:
++            assert extras['executed'] is True and extras['receipt_key'] in completed
+     for relative, expected in value.get('live_documentation', {}).items():
+         p = safe_relative(relative)
+         assert not protected(str(p)), 'Runtime changes are outside evidence closeout'
+--- V18-closeout/select_archive.py
++++ V19-closeout/select_archive.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""Finalize V18 source/text selection and additive lossless large-text storage only."""
++"""Finalize V19 source/text selection and additive lossless large-text storage only."""
+ from collections import Counter
+ import argparse
+ import gzip
+@@ -60,7 +60,7 @@
+ 
+ 
+ def archive(source, record):
+-    relative = source.relative_to(c.V18)
++    relative = source.relative_to(c.V19)
+     destination = c.OUT / 'archives' / Path(str(relative) + '.gz')
+     destination.parent.mkdir(parents=True, exist_ok=True)
+     before = source.stat()
+@@ -70,7 +70,7 @@
+             encode(source, stream)
+     size, digest = c.digest(destination)
+     row = {'original_absolute_path': str(source),
+-        'original_repo_relative_path': c.reporel(source), 'original_relative_to_V18': str(relative),
++        'original_repo_relative_path': c.reporel(source), 'original_relative_to_V19': str(relative),
+         'original_bytes': record['bytes'], 'original_sha256': record['sha256'],
+         'archive_absolute_path': str(destination), 'archive_repo_relative_path': c.reporel(destination),
+         'archive_relative_to_closeout': str(destination.relative_to(c.OUT)),
+@@ -97,16 +97,16 @@
+ def finalize(ready_path, ready_sha):
+     assert not (c.OUT / 'TRANSFER-MANIFEST.json').exists(), 'Final selection is append-only; do not overwrite'
+     ready = c.readiness(ready_path, ready_sha)
+-    assert not (c.OUT / c.ARCHIVE_MANIFEST_NAME).exists(), 'Fresh V18 finalization must not overwrite an existing archive manifest'
++    assert not (c.OUT / c.ARCHIVE_MANIFEST_NAME).exists(), 'Fresh V19 finalization must not overwrite an existing archive manifest'
+     runtime = c.runtime_audit()
+     original, excluded = c.source_inventory()
+-    assert c.reporel(c.V18 / 'README.md') in original
++    assert c.reporel(c.V19 / 'README.md') in original
+     assert all(record['bytes'] <= c.THRESHOLD for relative, record in original.items()
+                if Path(relative).is_relative_to(c.PREFIX / 'closeout')), 'Keep closeout control documents below2MiB'
+     rows, archives = dict(original), []
+     precompressed = {relative: row['precompressed_scientific_csv']
+         for relative, row in original.items() if row['kind'] == 'precompressed_scientific_csv'}
+-    assert {str(Path(relative).relative_to(c.PREFIX)) for relative in precompressed} == c.EXPECTED_SCIENTIFIC_CSV, ('Expected ZERO precompressed V18 scientific CSV tables', sorted(precompressed))
++    assert {str(Path(relative).relative_to(c.PREFIX)) for relative in precompressed} == c.EXPECTED_SCIENTIFIC_CSV, ('Expected ZERO precompressed V19 scientific CSV tables', sorted(precompressed))
+     # Full descriptor remains once in the original snapshot and in the named
+     # compressed-content map; selected blob rows need only exact bytes/hash.
+     for relative in precompressed:
+@@ -126,7 +126,7 @@
+         'archives': archives, 'original_bytes_total': sum(r['original_bytes'] for r in archives),
+         'archive_bytes_total': sum(r['archive_bytes'] for r in archives),
+         'precompressed_scientific_csv': precompressed,
+-        'precompressed_source_policy': 'Exactly ZERO precompressed scientific CSV tables in V18. Ordinary CSV is losslessly archived under the same text policy when large.',
++        'precompressed_source_policy': 'Exactly ZERO precompressed scientific CSV tables in V19. Ordinary CSV is losslessly archived under the same text policy when large.',
+         'direct_source_executable_license_files_remain_uncompressed_at_original_paths': True,
+         'no_original_modified_or_removed': True, 'no_records_filtered_or_semantically_reencoded': True}
+     archive_manifest_path = c.OUT / c.ARCHIVE_MANIFEST_NAME
+@@ -155,7 +155,7 @@
+     paths = sorted(set(rows) | set(metadata))
+     with (c.OUT / 'TRANSFER-PATHS.txt').open('x') as stream:
+         stream.write(''.join(relative + '\n' for relative in paths))
+-    manifest = {'status': 'COMPLETED_V18_SELECTIVE_TRANSFER_READY_FOR_ROOT_COPY',
++    manifest = {'status': 'COMPLETED_V19_SELECTIVE_TRANSFER_READY_FOR_ROOT_COPY',
+         'source_repository': str(c.SOURCE), 'target_repository': str(c.TARGET), 'scope': str(c.PREFIX),
+         'base_commit': c.BASE, 'root_ready_path': str(Path(ready_path).resolve()), 'root_ready_sha256': ready_sha,
+         'selected_files': rows, 'selected_file_count_without_self_metadata': len(rows),
+--- V18-closeout/transfer.py
++++ V19-closeout/transfer.py
+@@ -40,7 +40,7 @@
+     assert before == after
+     for relative, expected in ready.get('live_documentation', {}).items():
+         assert c.sha(c.TARGET / relative) == expected
+-    receipt = {'status': 'EXACT_SELECTIVE_V18_COPY_VERIFIED_NO_GIT_MUTATION', 'base_commit': c.BASE,
++    receipt = {'status': 'EXACT_SELECTIVE_V19_COPY_VERIFIED_NO_GIT_MUTATION', 'base_commit': c.BASE,
+         'source_manifest_sha256': manifest_sha, 'copied_files': rows, 'copied_file_count': len(rows),
+         'copied_bytes': sum(row['bytes'] for row in rows.values()), 'runtime_all57_unchanged': True,
+         'live_documentation': ready.get('live_documentation', {}),
+--- V18-closeout/audit_index.py
++++ V19-closeout/audit_index.py
+@@ -14,7 +14,7 @@
+ 
+ 
+ def write_receipt(destination, value):
+-    """V15-tested storage adapter, installed BEFORE the first V18 audit.
++    """V15-tested storage adapter, installed BEFORE the first V19 audit.
+ 
+     Every exact default/CRLF-aware diagnostic remains in the full JSON gzip;
+     the named receipt is a bounded pointer plus the original summary fields.
+@@ -40,7 +40,7 @@
+         'gzip_roundtrip_byte_exact': True, 'deterministic_header': True}
+     compact['receipt_storage'] = {
+         'full_default_and_CRLF_aware_diagnostics_preserved': True,
+-        'installed_before_first_V18_audit': True, 'only_receipt_storage_changes': True,
++        'installed_before_first_V19_audit': True, 'only_receipt_storage_changes': True,
+         'auditor_source_sha256': c.sha(c.OUT / 'audit_index.py'),
+         'common_source_sha256': c.sha(c.OUT / 'common.py')}
+     # Avoid creating even a partial output when a compact-control size guard
+@@ -140,7 +140,7 @@
+     assert offset == len(payload)
+     exceptions = c.read(c.OUT / 'FORMAT-EXCEPTIONS.json')['files']
+     original, aware = whitespace_check(False, exceptions), whitespace_check(True, exceptions)
+-    value = {'status': 'V18_STAGED_BLOB_HASH_AND_NAMED_FORMATTING_AUDIT_PASS',
++    value = {'status': 'V19_STAGED_BLOB_HASH_AND_NAMED_FORMATTING_AUDIT_PASS',
+         'base_commit': c.BASE, 'staged_blob_count': len(rows), 'every_staged_blob_SHA256_equals_reviewed_bytes': True,
+         'runtime_all57_exact_base': True, 'live_documentation_whitespace_clean': True,
+         'whitespace_original': original, 'whitespace_CRLF_aware': aware,
+--- V18-closeout/README.md
++++ V19-closeout/README.md
+@@ -1,99 +1,102 @@
+-# Iteration 18 evidence closeout — source preparation only
++# Iteration 19 evidence closeout — source preparation only
+ 
+ The canonical checkout is `/Users/cnolet/.codex/worktrees/fatstack-scalar-028/FATSTACK`
+-with base `5557e36c7b81f717ee36af64e4f67c6d03305629`. Research staging is not a Git
+-checkout or an accepted runtime source. These helpers are scoped exclusively to
+-`measurements/refinement-v18-2026-12-16/`; new iteration19 work is outside that
+-prefix and must not be inventoried. All 57 protected runtime bytes/modes must
+-match the base. No helper, inventory, archive, runtime audit, transfer or Git
+-operation was executed during this preparation. Only these helper sources and
+-review metadata were written and statically parsed.
++at base `9fe375a8c4d4d34d391cd5bb570cbea3421fcae0`. Research staging is not the
++accepted runtime source or a Git checkout. These helper sources are scoped only
++to `measurements/refinement-v19-2026-12-16/`; other study prefixes are not walked.
++All57 protected current committed/worktree runtime bytes and modes must match
++that base. No helper, inventory, archive, audit, transfer or Git operation ran
++during preparation. Only the known helper sources/docs/template/diff/check files
++were written and statically parsed. Root owns every later operation.
+ 
+-This is fresh finalization. Its manifest is `ARCHIVE-MANIFEST.json`; no previous
+-partial archive, retry or size-adapter manifest is a prerequisite. Existing
+-outputs are not silently overwritten. All study sources, failed trials, raw
+-scores, regressions, review records, superseded drafts, source/dependency/SDK
+-metadata and licenses stay eligible independently of any scientific outcome.
++All V19 writers are still active. This packet does not finalize their work and
++contains no current artifact-integrity or runtime audit result. Candidate and
++static outcomes do not decide whether evidence is retained. Failed gates,
++serialization attempts, incomplete/superseded source proposals, old preparation
++metadata, reviews, sources and licenses remain eligible. No scientific pass is
++required for check-in, and no output or scientific result is invented by archival.
+ 
+-## Storage policy
++## Readiness waits for completed work
+ 
+-All original files remain local and unchanged. Source, executable text,
+-configuration, patches, licenses/notices and SVGs remain directly usable at their
+-original paths. Other valid UTF-8 text above 2 MiB, including ordinary CSV, may be
+-stored additively with deterministic gzip: empty filename, mtime 0, level 9,
+-OS byte 255. Manifest aliases retain absolute, repository-relative and
+-iteration-relative paths, original/archive byte counts, hashes and modes. Each
+-new encoding must compare every decompressed byte to the original and match a
+-second same-environment encoding. The restore helper rejects mismatches,
+-overwrite and symlink parents.
++Root alone may write final `ROOT-READY.json`. The example is deliberately
++incomplete and is not authorization. Root must bind all final receipt paths and
++SHA256s, the candidate source-freeze SHA, final V19 overview hash and the full
++base commit. Receipt bindings must remain inside V19; no placeholder is accepted
++in place of an existing exact receipt. Required semantic keys are:
+ 
+-Exactly ZERO precompressed scientific CSV files are expected in iteration18.
+-An unexpected original `.csv.gz` stops selection explicitly; it is never silently
+-classified as a local binary. Ordinary CSV is source text, and generated large
+-CSV archives under `closeout/archives/` are handled by the separate verified text
+-storage policy. No scientific CSV producer/result schema or pass gate is needed.
++- `original-automation-results` and `original-automation-datareview`
++- `factorial-results` and `factorial-datareview`
++- `static-results` and `static-datareview`
++- `candidate-sourcefreeze`
++- `refactor-compile` and `candidate-compile`
++- `refactor-parity`
++- `candidate-results` and `candidate-datareview`
+ 
+-Audio, libraries, arrays, PDF, PNG and other binary/cache artifacts remain local.
+-Every excluded local file encountered by the bounded prefix walk retains exact
+-byte count and SHA256; symlinks retain their literal targets and are not followed.
+-Skipped cache directories remain explicitly named rather than recursively read.
+-This preserves local artifact bindings without copying binary payloads into Git.
++These keys certify completed evidence accounting, regardless of scientific
++outcome. A failed/blocked status receipt may document an unrun downstream stage;
++it must not claim the stage executed. Exact paths are supplied by Root later.
++No currently active writer or receipt is presumed complete.
+ 
+-## Root readiness
++Both `all_studies_finished` and `all_writers_finished` must be true, and every
++named writer role must be `finished`: Root runtime/experiments, v12 reviews,
++v13 data audits, V19 overview and closeout sources. Extra writer roles are
++allowed, but each must also be finished. The initial candidate outcome and
++extra-guard status must be explicit. If initial gates fail or execution is
++blocked, extra guards must be pending/not run with a retained reason; no guard
++pass or run is inferred. If initial gates pass, extras may still be explicitly
++pending or completed with their own bound receipt. No outcome is required to
++be successful for source/text preservation.
+ 
+-Root alone writes final `ROOT-READY.json` after every writer, including the
+-iteration18 overview, has finished. The incomplete example is not authorization.
+-Root must bind the exact full base hash, composition source-freeze SHA256
+-`38855b2c426b1ce769fec312bae2f5213ae9ff05ed9ef53326b241208b2f61d1`,
+-`v18_readme_sha256`, and all eleven semantic receipt keys below. Each key has an
+-exact repository-relative path in `receipt_bindings` and the same path plus final
+-SHA256 in `completed_studies`. All receipts must stay within the iteration18
+-prefix. Additional completed receipts are allowed; no scientific pass is required.
++Root separately certifies no fresh72/offgrid32/C.067 access, no MPC install or
++restart, and no release/catalog publication during V19. V19's actual permitted
++reference measurements are not mislabeled unrun. There are no inherited V18
++phase-branch fields, host-output requirements or fixed old source-freeze hash.
++Optional live documentation paths are hash-bound, exclude runtime paths, and
++must pass whitespace checks without research exceptions.
+ 
+-- `composition-sourcefreeze`
+-- `compile`
+-- `broad-results`
+-- `broad-data-review`
+-- `phase-proposal`
+-- `phase-stage-A`
+-- `phase-review`
+-- `waveform-selection`
+-- `waveform-charts`
+-- `waveform-review`
+-- `broad-report`
++## Lossless storage, with source and licenses directly usable
+ 
+-Placeholder proposed paths must be replaced with actual final receipt paths.
+-The failed composition remains failed. The phase work is only its source proposal
+-and completed Stage A metadata pins: Root certifies all `phase_execution` fields
+-false (`input_preparation_run`, `executor_preparation_run`, `configure_run`,
+-`build_run`, `host_or_plugin_run`, `audio_rendered`). Its owned-host output directory
+-must remain absent. No phase preparation, host build or audio receipt is invented
+-or required. Archival never executes or repairs the unrun branch. Sealed fresh
+-inputs and other study prefixes are not inventoried.
++Original files remain local and unchanged. Source, executable text, patches,
++configuration, licenses/notices and SVGs remain at their original paths.
++Other valid UTF-8 text above2MiB, including ordinary CSV/JSON, may receive an
++additive deterministic gzip alias: empty filename, mtime0, level9, OS byte255.
++Aliases preserve original/archive paths, byte counts, SHA256s and modes.
++Every decompressed byte must equal the original, and a second same-environment
++encoding must produce identical compressed bytes. Restore rejects mismatches,
++symlink parents and overwrites. No scientific records are filtered or reencoded.
+ 
+-Optional Root-reviewed `live_documentation` paths carry exact hashes, reject
+-runtime paths and must pass whitespace checks without research exceptions.
+-Runtime files are compared to the full protected base set, never to staging.
++Exactly zero original precompressed scientific CSV files are expected. An
++unexpected original `.csv.gz` stops selection explicitly. Large ordinary CSV
++archives generated under `closeout/archives/` use the separate verified text
++storage policy; they are not original scientific CSV producer output.
+ 
+-## Complete formatting and staged-audit diagnostics
++Audio, libraries, ZIPs, arrays, images, PDFs, other binaries and cache payloads
++remain local. Excluded files encountered within the bounded V19 walk retain
++exact byte counts/hashes; symlinks retain literal targets and are not followed.
++Skipped cache directories remain named. Other study prefixes and reserved inputs
++are never pulled in merely because a JSON source references them.
+ 
+-The vetted full-format and staged-audit gzip-pointer adapters are installed from
+-the start. `FORMAT-EXCEPTIONS.json` is a bounded typed pointer to the complete,
+-exact `archives/FORMAT-EXCEPTIONS.full.json.gz`. Both pointer and full archive
+-are selected. `common.read` validates compressed size/hash, canonical gzip header,
+-full CRC stream, original size/hash, UTF-8/JSON and original exact serialization
+-before returning every named diagnostic. No line or SVG is omitted or rewritten
+-to shrink the report. Compact controls remain bounded at 2 MiB before output opens.
++## Full formatting and staged diagnostics are built in
+ 
+-The first staged audit likewise preserves complete default and CRLF-aware Git
+-whitespace diagnostics in a deterministic gzip report, with a bounded named
+-pointer and exact counts/hashes. All original audit checks remain. Root must
+-copy/hash-check and explicitly stage both pieces, then verify their index bytes.
+-The report is self-excluded from its own first audit; later audits use separate
+-names rather than overwriting it. No Git setting is changed.
++The vetted storage adapters are installed before the first V19 operation.
++`FORMAT-EXCEPTIONS.json` is a bounded typed pointer to the complete exact
++`archives/FORMAT-EXCEPTIONS.full.json.gz`, and both are selected. `common.read`
++validates the archive hash/size, canonical gzip header, full CRC stream,
++decompressed hash/size, UTF-8/JSON and original exact serialization before
++returning every named diagnostic. No line/SVG is dropped or rewritten to reduce
++size. Compact controls must fit2MiB before their output is opened.
+ 
+-Root owns later `runtime_audit.py`, `select_archive.py finalize/verify`, copy,
+-restore, staging, `audit_index.py`, commit and push. Transfer refuses an existing
+-target evidence tree and never stages or commits. None of these helpers loads DSP,
+-builds software, reruns science or controls a device. This source handoff authorizes
+-none of those operations and makes no current artifact-integrity/runtime claim.
++The first staged audit also stores every default and CRLF-aware Git whitespace
++diagnostic in deterministic gzip, with a bounded named pointer and exact counts
++and hashes. Runtime, path-set, staged-byte/mode and named-formatting checks remain
++unchanged. Root must copy/hash-check and explicitly stage both pieces, then
++verify their index bytes. Reports are self-excluded from their own first audit;
++later audits use different names. No Git configuration is changed.
++
++Root later owns `runtime_audit.py`, `select_archive.py finalize/verify`, selective
++copy, optional restore, staging, `audit_index.py`, commit and push. Fresh
++finalization refuses existing manifests; transfer refuses an existing/partial
++V19 target evidence tree, never stages and never commits. Full source/text and
++binary-exclusion snapshots must remain unchanged through finalization and copy.
++These helpers never build/load DSP, run experiments, tune gates, publish a
++release or contact the MPC. Preparation authorizes none of those operations.
+--- V18-closeout/ROOT-READY.example.json
++++ V19-closeout/ROOT-READY.example.json
+@@ -1,79 +1,97 @@
+ {
+   "status": "SOURCE_ONLY_INCOMPLETE_TEMPLATE_NOT_AUTHORIZATION",
+-  "base_commit": "5557e36c7b81f717ee36af64e4f67c6d03305629",
++  "base_commit": "9fe375a8c4d4d34d391cd5bb570cbea3421fcae0",
+   "all_studies_finished": false,
+   "all_writers_finished": false,
+-  "source_freeze_sha256": "38855b2c426b1ce769fec312bae2f5213ae9ff05ed9ef53326b241208b2f61d1",
+-  "v18_readme_sha256": "ROOT_BINDS_FINAL_SHA256",
+-  "phase_execution": {
+-    "input_preparation_run": false,
+-    "executor_preparation_run": false,
+-    "configure_run": false,
+-    "build_run": false,
+-    "host_or_plugin_run": false,
+-    "audio_rendered": false
++  "writer_completion": {
++    "root-runtime-and-experiments": "ACTIVE_OR_PENDING_ROOT_CERTIFICATION",
++    "v12-reviews": "ACTIVE_OR_PENDING_ROOT_CERTIFICATION",
++    "v13-data-audits": "ACTIVE_OR_PENDING_ROOT_CERTIFICATION",
++    "v19-overview": "ACTIVE_OR_PENDING_ROOT_CERTIFICATION",
++    "closeout-sources": "ACTIVE_OR_PENDING_ROOT_CERTIFICATION"
++  },
++  "candidate_source_freeze_sha256": "ROOT_BINDS_FINAL_SHA256",
++  "v19_readme_sha256": "ROOT_BINDS_FINAL_SHA256",
++  "scope_certification": {
++    "fresh72_accessed": false,
++    "offgrid32_accessed": false,
++    "C067_accessed": false,
++    "device_install_or_restart_performed": false,
++    "release_or_catalog_publication_performed": false
+   },
+   "receipt_bindings": {
+-    "composition-sourcefreeze": "measurements/refinement-v18-2026-12-16/coefficient-audio-composition/SOURCE-FROZEN.json",
+-    "compile": "measurements/refinement-v18-2026-12-16/coefficient-audio-composition/COMPILE-composition.json",
+-    "broad-results": "measurements/refinement-v18-2026-12-16/coefficient-audio-broad-checks/RAW-RESULTS.json",
+-    "broad-data-review": "measurements/refinement-v18-2026-12-16/ROOT_BINDS_BROAD_DATA_REVIEW_RECEIPT.json",
+-    "phase-proposal": "measurements/refinement-v18-2026-12-16/color-event-phase/SOURCE-PROPOSAL-RECEIPT.json",
+-    "phase-stage-A": "measurements/refinement-v18-2026-12-16/color-event-phase/owned-host-build/stage-a/STAGE-A-RECEIPT.json",
+-    "phase-review": "measurements/refinement-v18-2026-12-16/ROOT_BINDS_PHASE_REVIEW_RECEIPT.json",
+-    "waveform-selection": "measurements/refinement-v18-2026-12-16/waveform-chart-selection/SELECTION-RECEIPT.json",
+-    "waveform-charts": "measurements/refinement-v18-2026-12-16/ROOT_BINDS_WAVEFORM_CHART_RECEIPT.json",
+-    "waveform-review": "measurements/refinement-v18-2026-12-16/ROOT_BINDS_WAVEFORM_REVIEW_RECEIPT.json",
+-    "broad-report": "measurements/refinement-v18-2026-12-16/coefficient-audio-broad-checks/REPORT-RECEIPT.json"
++    "original-automation-results": "measurements/refinement-v19-2026-12-16/ROOT_BINDS_ORIGINAL_AUTOMATION_RESULTS_RECEIPT.json",
++    "original-automation-datareview": "measurements/refinement-v19-2026-12-16/ROOT_BINDS_ORIGINAL_AUTOMATION_DATAREVIEW_RECEIPT.json",
++    "factorial-results": "measurements/refinement-v19-2026-12-16/ROOT_BINDS_FACTORIAL_RESULTS_RECEIPT.json",
++    "factorial-datareview": "measurements/refinement-v19-2026-12-16/ROOT_BINDS_FACTORIAL_DATAREVIEW_RECEIPT.json",
++    "static-results": "measurements/refinement-v19-2026-12-16/ROOT_BINDS_STATIC_RESULTS_RECEIPT.json",
++    "static-datareview": "measurements/refinement-v19-2026-12-16/ROOT_BINDS_STATIC_DATAREVIEW_RECEIPT.json",
++    "candidate-sourcefreeze": "measurements/refinement-v19-2026-12-16/ROOT_BINDS_CANDIDATE_SOURCEFREEZE_RECEIPT.json",
++    "refactor-compile": "measurements/refinement-v19-2026-12-16/ROOT_BINDS_REFACTOR_COMPILE_RECEIPT.json",
++    "candidate-compile": "measurements/refinement-v19-2026-12-16/ROOT_BINDS_CANDIDATE_COMPILE_RECEIPT.json",
++    "refactor-parity": "measurements/refinement-v19-2026-12-16/ROOT_BINDS_REFACTOR_PARITY_RECEIPT.json",
++    "candidate-results": "measurements/refinement-v19-2026-12-16/ROOT_BINDS_CANDIDATE_RESULTS_RECEIPT.json",
++    "candidate-datareview": "measurements/refinement-v19-2026-12-16/ROOT_BINDS_CANDIDATE_DATAREVIEW_RECEIPT.json"
+   },
+   "completed_studies": {
+-    "composition-sourcefreeze": {
+-      "repo_relative_receipt": "measurements/refinement-v18-2026-12-16/coefficient-audio-composition/SOURCE-FROZEN.json",
++    "original-automation-results": {
++      "repo_relative_receipt": "measurements/refinement-v19-2026-12-16/ROOT_BINDS_ORIGINAL_AUTOMATION_RESULTS_RECEIPT.json",
+       "sha256": "ROOT_BINDS_FINAL_SHA256"
+     },
+-    "compile": {
+-      "repo_relative_receipt": "measurements/refinement-v18-2026-12-16/coefficient-audio-composition/COMPILE-composition.json",
++    "original-automation-datareview": {
++      "repo_relative_receipt": "measurements/refinement-v19-2026-12-16/ROOT_BINDS_ORIGINAL_AUTOMATION_DATAREVIEW_RECEIPT.json",
+       "sha256": "ROOT_BINDS_FINAL_SHA256"
+     },
+-    "broad-results": {
+-      "repo_relative_receipt": "measurements/refinement-v18-2026-12-16/coefficient-audio-broad-checks/RAW-RESULTS.json",
++    "factorial-results": {
++      "repo_relative_receipt": "measurements/refinement-v19-2026-12-16/ROOT_BINDS_FACTORIAL_RESULTS_RECEIPT.json",
+       "sha256": "ROOT_BINDS_FINAL_SHA256"
+     },
+-    "broad-data-review": {
+-      "repo_relative_receipt": "measurements/refinement-v18-2026-12-16/ROOT_BINDS_BROAD_DATA_REVIEW_RECEIPT.json",
++    "factorial-datareview": {
++      "repo_relative_receipt": "measurements/refinement-v19-2026-12-16/ROOT_BINDS_FACTORIAL_DATAREVIEW_RECEIPT.json",
+       "sha256": "ROOT_BINDS_FINAL_SHA256"
+     },
+-    "phase-proposal": {
+-      "repo_relative_receipt": "measurements/refinement-v18-2026-12-16/color-event-phase/SOURCE-PROPOSAL-RECEIPT.json",
++    "static-results": {
++      "repo_relative_receipt": "measurements/refinement-v19-2026-12-16/ROOT_BINDS_STATIC_RESULTS_RECEIPT.json",
+       "sha256": "ROOT_BINDS_FINAL_SHA256"
+     },
+-    "phase-stage-A": {
+-      "repo_relative_receipt": "measurements/refinement-v18-2026-12-16/color-event-phase/owned-host-build/stage-a/STAGE-A-RECEIPT.json",
++    "static-datareview": {
++      "repo_relative_receipt": "measurements/refinement-v19-2026-12-16/ROOT_BINDS_STATIC_DATAREVIEW_RECEIPT.json",
+       "sha256": "ROOT_BINDS_FINAL_SHA256"
+     },
+-    "phase-review": {
+-      "repo_relative_receipt": "measurements/refinement-v18-2026-12-16/ROOT_BINDS_PHASE_REVIEW_RECEIPT.json",
++    "candidate-sourcefreeze": {
++      "repo_relative_receipt": "measurements/refinement-v19-2026-12-16/ROOT_BINDS_CANDIDATE_SOURCEFREEZE_RECEIPT.json",
+       "sha256": "ROOT_BINDS_FINAL_SHA256"
+     },
+-    "waveform-selection": {
+-      "repo_relative_receipt": "measurements/refinement-v18-2026-12-16/waveform-chart-selection/SELECTION-RECEIPT.json",
++    "refactor-compile": {
++      "repo_relative_receipt": "measurements/refinement-v19-2026-12-16/ROOT_BINDS_REFACTOR_COMPILE_RECEIPT.json",
+       "sha256": "ROOT_BINDS_FINAL_SHA256"
+     },
+-    "waveform-charts": {
+-      "repo_relative_receipt": "measurements/refinement-v18-2026-12-16/ROOT_BINDS_WAVEFORM_CHART_RECEIPT.json",
++    "candidate-compile": {
++      "repo_relative_receipt": "measurements/refinement-v19-2026-12-16/ROOT_BINDS_CANDIDATE_COMPILE_RECEIPT.json",
+       "sha256": "ROOT_BINDS_FINAL_SHA256"
+     },
+-    "waveform-review": {
+-      "repo_relative_receipt": "measurements/refinement-v18-2026-12-16/ROOT_BINDS_WAVEFORM_REVIEW_RECEIPT.json",
++    "refactor-parity": {
++      "repo_relative_receipt": "measurements/refinement-v19-2026-12-16/ROOT_BINDS_REFACTOR_PARITY_RECEIPT.json",
+       "sha256": "ROOT_BINDS_FINAL_SHA256"
+     },
+-    "broad-report": {
+-      "repo_relative_receipt": "measurements/refinement-v18-2026-12-16/coefficient-audio-broad-checks/REPORT-RECEIPT.json",
++    "candidate-results": {
++      "repo_relative_receipt": "measurements/refinement-v19-2026-12-16/ROOT_BINDS_CANDIDATE_RESULTS_RECEIPT.json",
++      "sha256": "ROOT_BINDS_FINAL_SHA256"
++    },
++    "candidate-datareview": {
++      "repo_relative_receipt": "measurements/refinement-v19-2026-12-16/ROOT_BINDS_CANDIDATE_DATAREVIEW_RECEIPT.json",
+       "sha256": "ROOT_BINDS_FINAL_SHA256"
+     }
+   },
++  "candidate_initial_outcome": "ROOT_BINDS_FINAL_COMPLETED_OR_BLOCKED_STATE",
++  "extra_guards": {
++    "status": "ROOT_BINDS_EXPLICIT_PENDING_NOT_RUN_OR_COMPLETED_STATUS",
++    "executed": false,
++    "reason": "ROOT_BINDS_FINAL_REASON; no pass or run is inferred."
++  },
+   "live_documentation": {},
+-  "phase_context": "Source proposal and Stage A source/toolchain metadata only. No phase input/executor preparation, configure/build, host/plugin run or audio exists or is required for this closeout.",
+   "zero_precompressed_scientific_CSV_expected": true,
+-  "prior_partial_archive_not_required": true
++  "prior_partial_archive_not_required": true,
++  "scientific_success_required_for_checkin": false,
++  "all_failed_sources_attempts_proposals_metadata_remain_eligible": true
+ }

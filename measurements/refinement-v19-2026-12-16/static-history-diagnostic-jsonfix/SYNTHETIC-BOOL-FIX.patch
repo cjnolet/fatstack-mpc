@@ -1,0 +1,11 @@
+--- /Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v19-2026-12-16/static-history-diagnostic-prep/reduce.py
++++ /Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v19-2026-12-16/static-history-diagnostic-jsonfix/reduce.py
+@@ -196,7 +196,7 @@
+         "peak_witness_preserves_channel_position": r["first_maximum_error"]["absolute_frame"] == 4 and r["first_maximum_error"]["channel"] == 1,
+         "background_change_does_not_change_D_fixture": all(not NP.any(d["history_delta_D/"+p]) for p in PROBES[1:]),
+         "known_signed_half_closure_fixture": all(not NP.any(a) for name, a in d.items() if "closure" in name),
+-        "late_response_difference_retained": changed_d["history_delta_D/positive_full.wav"][7, 1] == .125,
++        "late_response_difference_retained": bool(changed_d["history_delta_D/positive_full.wav"][7, 1] == .125),
+         "zero_dB_is_explicit": db(0) == {"value": None, "undefined_reason": "zero_linear_value"},
+         "metadata_counts": len(records()) == 20 and len({r["input"]["path"] for r in records()}) == 10}
+     dump(OUT / "SYNTHETIC-RESULTS.json", {**header(), "checks": checks, "all_pass": all(checks.values()),

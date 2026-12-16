@@ -1,0 +1,54 @@
+--- superseded/run.py
++++ corrected/run.py
+@@ -3,6 +3,7 @@
+ from pathlib import Path
+ import argparse
+ import ctypes
++import hashlib
+ import json
+ import subprocess
+ import sys
+@@ -35,6 +36,32 @@
+     write_receipt("synthetic", authorization, result["all_pass"],
+                   {str(result_file): c.sha(result_file)}, controls=result)
+     assert result["all_pass"], "Synthetic analysis controls failed; no DSP execution allowed."
++
++
++def preserve_native_failure(repeat, arm, status, values):
++    """Retain obtained failed-buffer evidence before the status/finite guard raises."""
++    import numpy as np
++    folder = c.OUT / "failure-evidence" / "native" / repeat / arm
++    folder.mkdir(parents=True, exist_ok=False)
++    path = folder / "returned-buffer.npy"
++    # NPY writes the original Float32 words, including NaN payloads/sign and zeros.
++    # This diagnostic never substitutes for a render or a passing finite-output gate.
++    with path.open("xb") as stream:
++        np.save(stream, values, allow_pickle=False)
++    metadata_path = folder / "RETURNED-BUFFER.json"
++    c.dump(metadata_path, {
++        "source_freeze_sha256": c.sha(c.OUT / "FROZEN-BEFORE.json"),
++        "role": "native", "repeat": repeat, "arm": arm, "returned_status": int(status),
++        "dtype": values.dtype.str, "shape": list(values.shape), "memory_order": "C",
++        "raw_buffer_bytes": int(values.nbytes),
++        "raw_float32_word_sha256": hashlib.sha256(values.tobytes(order="C")).hexdigest(),
++        "returned_buffer_file": str(path), "returned_buffer_file_sha256": c.sha(path),
++        "nonfinite_sample_word_count": int(np.count_nonzero(~np.isfinite(values))),
++        "buffer_initial_fill": "NaN; a failed native status may leave initial filler words",
++        "failed_diagnostic_not_a_successful_render": True,
++        "preserved_before_status_or_finite_guard_raises": True,
++        "no_sample_replacement_correction_or_retry": True})
++    return metadata_path
+ 
+ 
+ def native_worker(repeat):
+@@ -63,7 +90,9 @@
+         frames = np.ascontiguousarray(case["event_frames"], dtype=np.int32)
+         params = np.ascontiguousarray(case["event_values"], dtype=np.float32)
+         status = fn(c.FRAMES, input_values, values, initial, 11, frames, params, c.BLOCK, float(c.RATE))
+-        assert status == 0 and np.isfinite(values).all(), (case["name"], status)
++        if status != 0 or not np.isfinite(values).all():
++            diagnostic = preserve_native_failure(repeat, case["name"], status, values)
++            raise AssertionError(("Native status/finite guard failed", case["name"], status, str(diagnostic)))
+         output = c.output("native", repeat, case["name"])
+         output.parent.mkdir(exist_ok=False)
+         wavfile.write(output, c.RATE, values)

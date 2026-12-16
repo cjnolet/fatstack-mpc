@@ -1,0 +1,26 @@
+{
+  "status": "ROOT_AUTHORIZED_SOURCE_PREPARATION_ONLY",
+  "five_arms": [
+    "original",
+    "Fatness0+Color0",
+    "Fatness0+Gain0dB",
+    "Color0+Gain0dB",
+    "all3held"
+  ],
+  "repeats": 2,
+  "outputs_per_role": 10,
+  "input_and_artifact_runtime_maps": "reuse original frozen by reference; no duplicate inventories",
+  "required_before_analysis": [
+    "native original cache wordexact",
+    "10actual/native wordexact",
+    "5reference repeat pairs wordexact",
+    "both original reference/cache max<=1e-9"
+  ],
+  "not_authorized": [
+    "numerical/synthetic/audio/native/actual/reference execution",
+    "sourcefreeze",
+    "build",
+    "runtime/Git/device"
+  ],
+  "review_before_GO": "v13 and Root"
+}

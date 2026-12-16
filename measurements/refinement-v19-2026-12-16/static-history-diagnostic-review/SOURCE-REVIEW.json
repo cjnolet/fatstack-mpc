@@ -1,0 +1,84 @@
+{
+  "status": "PASS_INDEPENDENT_BOUNDED_STATIC_HISTORY_SOURCE_REVIEW_ONLY",
+  "all_required_source_controls_pass": true,
+  "source_lock_sha256": "975059af6813332f52766d77b1c7c8f2505562a952365f6624965c2bfe1020e1",
+  "source_lock_file": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v19-2026-12-16/static-history-diagnostic-prep/SOURCE-LOCK.json",
+  "prepared_handoff_sha256": "4d063575fa4b61d09994a95a85066074f3f7a5895474d07882ee3b2123dceb9a",
+  "reducer_source_sha256": "444857732d0ba61e6776892a8e3217c952e5607c6333fa13181f48c8c9040c47",
+  "proposal_sha256": "702c0f5f02e8362a996ccc90a341852300ac64af18777a8549d38fe302616198",
+  "human_report_sha256": "dca8150ea06985e6c524b024975844940eab515711b2bb40396ec7f83f8c7dd4",
+  "source_checks": {
+    "all13_source_metadata_and23_historical_metadata_hashes_exact": true,
+    "exact20pairs_40outputs_10inputs_2histories_2gains_5probes": true,
+    "all_original_frames_channels_prefix_noop_response_and37tail_retained": true,
+    "all_audio_pins_before_future_decode": true,
+    "full_primary_RESULTS_before_diagnostic_derivation": true,
+    "raw_metrics_words_signed_zero_counts_levels_and_original_coordinate_witnesses": true,
+    "B_T_D_deltaD_odd_even_half_Float64_residuals_separate_descriptive": true,
+    "all16421local_tail_arrays_lossless_with_source_word_provenance": true,
+    "failed_controls_preserved_interpretation_disabled": true,
+    "exact_cell_and_private_model_layer_fully_deferred": true,
+    "no_normalization_correction_fit_or_threshold_selection": true,
+    "one_acquisition_rounding_state_forcing_context_limits_explicit": true,
+    "reused_runtime_manifest_no_new_inventory": true,
+    "freeze_review_and_separate_stage_GOs_before_scientific_import": true
+  },
+  "future_stage_commands": {
+    "synthetic": {
+      "cwd": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v19-2026-12-16/static-history-diagnostic-prep",
+      "argv": [
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/.sdk-tools/zigenv/bin/python",
+        "-B",
+        "reduce.py",
+        "synthetic"
+      ]
+    },
+    "analyze": {
+      "cwd": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v19-2026-12-16/static-history-diagnostic-prep",
+      "argv": [
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/.sdk-tools/zigenv/bin/python",
+        "-B",
+        "reduce.py",
+        "analyze"
+      ]
+    }
+  },
+  "freeze_schema": {
+    "source_lock_sha256": "975059af6813332f52766d77b1c7c8f2505562a952365f6624965c2bfe1020e1",
+    "independent_source_review": {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v19-2026-12-16/static-history-diagnostic-review/SOURCE-REVIEW.json",
+      "sha256": "Root binds this review file final SHA256"
+    }
+  },
+  "stage_GO_schema": {
+    "shared": [
+      "stage",
+      "authorized:true",
+      "source_freeze_sha256",
+      "source_lock_sha256",
+      "independent_source_review identical to freeze"
+    ],
+    "analyze_additional": [
+      "synthetic_results_sha256; result all_pass true and same source/freeze"
+    ]
+  },
+  "files": {
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v19-2026-12-16/static-history-diagnostic-prep/SOURCE-LOCK.json": "975059af6813332f52766d77b1c7c8f2505562a952365f6624965c2bfe1020e1",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v19-2026-12-16/static-history-diagnostic-prep/reduce.py": "444857732d0ba61e6776892a8e3217c952e5607c6333fa13181f48c8c9040c47",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v19-2026-12-16/static-history-diagnostic-prep/PROPOSAL.json": "702c0f5f02e8362a996ccc90a341852300ac64af18777a8549d38fe302616198",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v19-2026-12-16/static-history-diagnostic-prep/STAGE-CONTRACT.md": "f848b15089a921291f2fd3b4b7f877f866390f51b0c4db6355f469058820cfbd",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v19-2026-12-16/static-history-diagnostic-prep/RECORDS-METADATA.json": "6c490c7110baae238344c123cb4f6584816bde4d77fbd339112c99e1f9c0eefa",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v19-2026-12-16/static-history-diagnostic-prep/HISTORY-PAIRS.json": "acb1ed35c02f8ee20abe864dd8af416aaadb5c19defc076a1c846f901c16aa3b",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v19-2026-12-16/static-history-diagnostic-prep/PREPARED-FOR-REVIEW.json": "4d063575fa4b61d09994a95a85066074f3f7a5895474d07882ee3b2123dceb9a"
+  },
+  "not_executed": [
+    "prepared imports",
+    "static PCM hash/decode",
+    "synthetic/numerical calculation",
+    "model/native/DSP/host",
+    "new runtime inventory",
+    "freeze/GO creation",
+    "Git/device/V18 edits"
+  ],
+  "no_execution_authority": true
+}

@@ -1,0 +1,69 @@
+{
+  "common.py": {
+    "sha256": "99493a10cc481bfa44d8448b33641dacdb1c5fe6c195802ea0325233a1a411d9",
+    "AST_parse_pass": true,
+    "top_level_imports": [
+      "from pathlib import Path",
+      "import hashlib",
+      "import importlib.metadata",
+      "import json",
+      "import platform",
+      "import struct",
+      "import sys"
+    ],
+    "lines": 210
+  },
+  "metrics.py": {
+    "sha256": "ca34017d3dcd95b835813a4426b229570875ccd160376d7cc3e318543e2e7f92",
+    "AST_parse_pass": true,
+    "top_level_imports": [
+      "from pathlib import Path",
+      "import math",
+      "import numpy as np",
+      "from scipy.io import wavfile",
+      "import common as c"
+    ],
+    "lines": 130
+  },
+  "synthetic_controls.py": {
+    "sha256": "7d3dd50affcf768b8babafb29ff437567acffe763bfe57bd6d5ad0f1bd602b43",
+    "AST_parse_pass": true,
+    "top_level_imports": [
+      "import numpy as np",
+      "import common as c",
+      "import metrics as m"
+    ],
+    "lines": 91
+  },
+  "run.py": {
+    "sha256": "d15450c334ccca0c0d1fa3de7eed8ec1a74abed05b1d159e59bfda7ac2c7135c",
+    "AST_parse_pass": true,
+    "top_level_imports": [
+      "from pathlib import Path",
+      "import argparse",
+      "import ctypes",
+      "import hashlib",
+      "import json",
+      "import subprocess",
+      "import sys",
+      "import common as c"
+    ],
+    "lines": 309
+  },
+  "exact_metadata_words_orders_and_all11cuts_verified_without_prepared_import": true,
+  "one_input_file_only": true,
+  "old_proposal_and_questions_immutable": true,
+  "no_prepared_code_imported": true,
+  "no_synthetic_numerical_or_DSP_execution": true,
+  "no_host_configure_build_or_audio_decode": true,
+  "no_Git_or_device_operations": true,
+  "failure_buffer_correction": {
+    "old_unfrozen_lock_sha256": "9f471bc546c90022634a119d679c43a77447271d6e91cfc74662731efba6cba3",
+    "complete_preservation_receipt_sha256": "8f9843d704f07770cae6cfec80ee4f711d18285ae31556dd3e982643b59bc05e",
+    "source_diff_sha256": "4762d496284b2349192140778421ffa3738f5a306c745eb32401c84b29be4fc0",
+    "static_AST_retention_call_precedes_guard_raise": true,
+    "static_source_NPY_write_precedes_metadata_dump": true,
+    "successful_path_and_prospective_scientific_gates_unchanged": true,
+    "no_helper_execution_or_roundtrip_test": true
+  }
+}

@@ -1,0 +1,16 @@
+Root-reported transcript of tool execution g2:417. This text is retained from the tool response, not a captured original process log.
+
+{"verified_selected_files": 455, "manifest_sha256": "c9eaa46c4c63b7d8f20b45b0c7450e481b502ec6e09fdcdc810a64751f654132"}
+Traceback (most recent call last):
+  File "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v19-2026-12-16/closeout/audit_index.py", line 159, in <module>
+    args = parser.parse_args(); main(args.manifest_sha, args.extra, args.output)
+                                ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v19-2026-12-16/closeout/audit_index.py", line 142, in main
+    original, aware = whitespace_check(False, exceptions), whitespace_check(True, exceptions)
+                      ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v19-2026-12-16/closeout/audit_index.py", line 105, in whitespace_check
+    assert allowed, ('Unclassified formatting exception', relative, number, issue)
+           ^^^^^^^
+AssertionError: ('Unclassified formatting exception', 'measurements/refinement-v19-2026-12-16/automation-factorial/SOURCE-ADAPTATION.patch', 193, 'new blank line at EOF.')
+
+The original helper source, named formatting ledger and exact research patch remain unchanged. The corrected read-only helper retains all structured Git whitespace diagnostics; it recognizes the exact named whitespace-only EOF suffix without rewriting research bytes or changing Git settings. The failed source attempt did not produce an audit receipt.

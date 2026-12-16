@@ -1,0 +1,1661 @@
+{
+  "study": "V19 automation public-control localization",
+  "status": "SOURCE-ONLY PROPOSAL; awaiting Root design GO; not frozen or executable",
+  "purpose": "Diagnose one user-shown failure using the original accepted H0/reference automation record; no candidate fix or private-stage identification.",
+  "authorization_boundary": {
+    "current": "Write proposal and questions, inspect JSON/owned source metadata only. No WAV opened or hashed in this source stage.",
+    "next_requires": "Explicit Root design GO before input copy, executor preparation, synthetic test, freeze, model/native/host/reference invocation.",
+    "out_of_scope": [
+      "production/model changes",
+      "new model variants or fits",
+      "new host configure/build",
+      "phase-owned host configure",
+      "sealed fresh72/offgrid32/C.067 input or lock access",
+      "Git/commit/push",
+      "MPC/device operations",
+      "reference private source/disassembly"
+    ]
+  },
+  "original_record": {
+    "key": "main-r44100-delayed/automation_jumps/probe.wav",
+    "metadata_index": 262,
+    "input": {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-three-knob-benchmark-20261215-01a27bbe/inputs/r44100/delayed/probe.wav",
+      "declared_sha256": "8fcd250d4e31aacbd3119e3c36f4fbe73308df6be68a2e308d9d2c464f667bbb",
+      "hash_origin": "Inherited from both V18 EXPECTED-INPUTS and DATA-PINS; not remeasured in source proposal"
+    },
+    "cached_h0": {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-three-knob-benchmark-20261215-01a27bbe/renders/fatstack/main-r44100-delayed/automation_jumps/probe.wav",
+      "declared_sha256": "2ff6075e8150ff8797e5d56210ad5db173966130e8371ff6c4f0fe557b4e61f2"
+    },
+    "cached_reference": {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-three-knob-benchmark-20261215-01a27bbe/renders/reference/main-r44100-delayed/automation_jumps/probe.wav",
+      "declared_sha256": "cb6d4390041479e41e2156c29089e23ea90e9d4782b242abf1de76f913d37d9d"
+    },
+    "rate": 44100,
+    "channels": 2,
+    "frames": 639674,
+    "block": 128,
+    "warmup_cycles": 0,
+    "declared_prefix_frames": 353024,
+    "latency_compensation": false,
+    "reported_latency_samples": {
+      "h0": 0,
+      "reference": 0
+    },
+    "measured_causal_onset_claim": false
+  },
+  "metadata_source_pins": {
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v18-2026-12-16/coefficient-audio-broad-checks/RECORDS.json": "47f914be980db26f0ff030c1abbc03daaaf5f51b9af3fa6b29b33c5c3bf36848",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v18-2026-12-16/coefficient-audio-broad-checks/EXPECTED-INPUTS.json": "2351e93056f10dce3e0dc9e0af3eb1f6e717a6b2e8850358f32d319252aa8a94",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v18-2026-12-16/coefficient-audio-broad-checks/DATA-PINS.json": "4f34f0112ab7f4f75ad925cdbdd9f1e96103d1739ac37866a630fa563f72a55d",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v17-2026-12-16/color-transient-feedthrough/ARTIFACT-LOCK.json": "39ffdb44ef2176e36a4426206121a2b90c16950051dc9c5952ba0b50e37cfb8b",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-three-knob-benchmark-20261215-01a27bbe/renders/fatstack/main-r44100-delayed/automation_jumps/manifest.json": "ae71f4be4fba437402d49dd1c937eb3d2da1747efdcac09a8b8b0b353e6e0452",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-three-knob-benchmark-20261215-01a27bbe/renders/reference/main-r44100-delayed/automation_jumps/manifest.json": "41abce1420002da3c7d18226f720b7135b8e77517dd6af4bdc198165b93e451d"
+  },
+  "accepted_artifacts": {
+    "inherited_lock_path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v17-2026-12-16/color-transient-feedthrough/ARTIFACT-LOCK.json",
+    "inherited_lock_sha256": "39ffdb44ef2176e36a4426206121a2b90c16950051dc9c5952ba0b50e37cfb8b",
+    "canonical_raw209_source_sha256": "094ab6adf4a71f3d5a1e1dfc22bfb137eb2d880c4c1735dfb26636ef736d7b5b",
+    "native_bridge_sha256": "cb6e63770045f65b4cbe4b551c151840b9006af7799c85cfddd9302585e734f9",
+    "bindings": {
+      "host": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v6-2026-12-15/unseen-full-plugin/frozen-host/FatstackRender",
+      "native_h0": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-parameter-candidate/native209-build/render.dylib",
+      "actual_h0_bundle": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-parameter-candidate/project/build-mac/FATSTACK_artefacts/Release/VST3/Fatstack.vst3",
+      "reference_bundle": "/Library/Audio/Plug-Ins/VST3/SausageFattener.vst3"
+    },
+    "key_declared_pins": {
+      "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v6-2026-12-15/unseen-full-plugin/frozen-host/FatstackRender": "245ccd388752bd79bbe64f10119592878f562d112175e264897fb1668b3ab341",
+      "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-parameter-candidate/native209-build/render.dylib": "4af1d673e8f003e7adc243eaef0119b3a8123c9a8f79d1cddf5a3a109bab02fc",
+      "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-parameter-candidate/project/build-mac/FATSTACK_artefacts/Release/VST3/Fatstack.vst3/Contents/MacOS/Fatstack": "60dca9648164b7601dc1b03803ab8b590214eafc6c70cbbbcbbd2c8afd071eaa",
+      "/Library/Audio/Plug-Ins/VST3/SausageFattener.vst3/Contents/MacOS/SausageFattener": "0d71d09dc70f47df0932d73c9d23a4ca288f9b08789ffede5262801e6dadc93f",
+      "/Library/Audio/Plug-Ins/VST3/SausageFattener.vst3/Contents/Resources/Loader.dat/Contents/MacOS/SausageFattener": "6834959630e02cd0f80acd6dedca8359d9f838550c83cabab29634ea38ee43e1"
+    },
+    "all_bundle_and_native_dependency_pins_policy": "Before execution verify all relevant inherited lock entries for these bundle/native artifacts, not only the key pins; use existing accepted dependencies, no rebuild.",
+    "host_provenance_limit": "Frozen host exact original source-at-compile provenance is unresolved. Root explicitly approved reuse only for this previously exercised nonempty-event API with cache/native/parity/metadata gates; no claim about empty-event semantics.",
+    "expected_plugin_metadata": {
+      "h0": {
+        "name": "Fatstack",
+        "version": "0.2.9",
+        "public_parameter_ids": [
+          "1141971201",
+          "1071112432",
+          "94842723",
+          "3165055",
+          "1652125811",
+          "1886548852"
+        ],
+        "bypass_normalized": 0.0,
+        "program_normalized": 0.0
+      },
+      "reference": {
+        "name": "SausageFattener",
+        "version": "1.4.1.0",
+        "public_parameter_ids": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "host": "JUCE 8.0.12"
+    }
+  },
+  "schedule": {
+    "original_event_count": 11,
+    "event_frames": [
+      353025,
+      353055,
+      353087,
+      353088,
+      353089,
+      369341,
+      393155,
+      429317,
+      477827,
+      545741,
+      582785
+    ],
+    "native_value_order": [
+      "Output",
+      "Fatness",
+      "Color",
+      "Gain"
+    ],
+    "h0_initial_and_event_object_order": [
+      "Output",
+      "Fatness",
+      "Color",
+      "Gain"
+    ],
+    "reference_initial_and_event_object_order": [
+      "0",
+      "1",
+      "2"
+    ],
+    "reference_id_meanings": {
+      "0": "Fatness (plugin display name Fattness)",
+      "1": "Color",
+      "2": "Gain"
+    },
+    "schema_resolution": "Root approved preserving exact original per-role schema. H0 includes constant Output 0.800000011920929 first, then all three shared setters; reference includes exactly all three shared setters; native retains all four ordered values. Do not add Output to reference or remove constant/no-op setters.",
+    "prototype_copy_rule": "Preserve original object insertion order when cloning initial/event objects. Override only the held value; preserve every other Float32 word, all eleven cuts, and setter count/order within each role.",
+    "native_note": "Native render_schedule receives ordered four-value initial/event vectors and fresh DSP per call; this is not a claim that its parameter API issues setters identically to the VST3 wrapper.",
+    "callback_rule": "Preserve existing event-cut rendering with nominal maximum block128: at offset apply due event, end=min(offset+128,frames,next_event), process [offset,end), advance. Do not impose a new global128/64 alignment. First five events are declared-live+1,+31,+63,+64,+65.",
+    "callback_evidence": "Retain event cuts, deterministic chunk schedule and provenance. A source-derived chunk schedule is not an instrumented frozen-host callback trace. No host modification is proposed.",
+    "arms_fixed_order": [
+      {
+        "id": "original",
+        "hold": null,
+        "native_initial_values": [
+          0.800000011920929,
+          0.17299999296665192,
+          0.4189999997615814,
+          0.5809999704360962
+        ],
+        "initial_float32_words": [
+          "0x3f4ccccd",
+          "0x3e3126e9",
+          "0x3ed6872b",
+          "0x3f14bc6a"
+        ],
+        "h0_initial_parameters": {
+          "Output": 0.800000011920929,
+          "Fatness": 0.17299999296665192,
+          "Color": 0.4189999997615814,
+          "Gain": 0.5809999704360962
+        },
+        "reference_initial_parameters": {
+          "0": 0.17299999296665192,
+          "1": 0.4189999997615814,
+          "2": 0.5809999704360962
+        },
+        "events": [
+          {
+            "frame": 353025,
+            "offset_from_declared_live": 1,
+            "native_values": [
+              0.800000011920929,
+              0.0,
+              1.0,
+              0.0
+            ],
+            "float32_words": [
+              "0x3f4ccccd",
+              "0x00000000",
+              "0x3f800000",
+              "0x00000000"
+            ],
+            "h0_parameters": {
+              "Output": 0.800000011920929,
+              "Fatness": 0.0,
+              "Color": 1.0,
+              "Gain": 0.0
+            },
+            "reference_parameters": {
+              "0": 0.0,
+              "1": 1.0,
+              "2": 0.0
+            }
+          },
+          {
+            "frame": 353055,
+            "offset_from_declared_live": 31,
+            "native_values": [
+              0.800000011920929,
+              1.0,
+              0.0,
+              1.0
+            ],
+            "float32_words": [
+              "0x3f4ccccd",
+              "0x3f800000",
+              "0x00000000",
+              "0x3f800000"
+            ],
+            "h0_parameters": {
+              "Output": 0.800000011920929,
+              "Fatness": 1.0,
+              "Color": 0.0,
+              "Gain": 1.0
+            },
+            "reference_parameters": {
+              "0": 1.0,
+              "1": 0.0,
+              "2": 1.0
+            }
+          },
+          {
+            "frame": 353087,
+            "offset_from_declared_live": 63,
+            "native_values": [
+              0.800000011920929,
+              0.13699999451637268,
+              0.6190000176429749,
+              0.28299999237060547
+            ],
+            "float32_words": [
+              "0x3f4ccccd",
+              "0x3e0c49ba",
+              "0x3f1e76c9",
+              "0x3e90e560"
+            ],
+            "h0_parameters": {
+              "Output": 0.800000011920929,
+              "Fatness": 0.13699999451637268,
+              "Color": 0.6190000176429749,
+              "Gain": 0.28299999237060547
+            },
+            "reference_parameters": {
+              "0": 0.13699999451637268,
+              "1": 0.6190000176429749,
+              "2": 0.28299999237060547
+            }
+          },
+          {
+            "frame": 353088,
+            "offset_from_declared_live": 64,
+            "native_values": [
+              0.800000011920929,
+              0.8629999756813049,
+              0.07100000232458115,
+              0.7310000061988831
+            ],
+            "float32_words": [
+              "0x3f4ccccd",
+              "0x3f5ced91",
+              "0x3d916873",
+              "0x3f3b22d1"
+            ],
+            "h0_parameters": {
+              "Output": 0.800000011920929,
+              "Fatness": 0.8629999756813049,
+              "Color": 0.07100000232458115,
+              "Gain": 0.7310000061988831
+            },
+            "reference_parameters": {
+              "0": 0.8629999756813049,
+              "1": 0.07100000232458115,
+              "2": 0.7310000061988831
+            }
+          },
+          {
+            "frame": 353089,
+            "offset_from_declared_live": 65,
+            "native_values": [
+              0.800000011920929,
+              0.5,
+              0.5,
+              0.5
+            ],
+            "float32_words": [
+              "0x3f4ccccd",
+              "0x3f000000",
+              "0x3f000000",
+              "0x3f000000"
+            ],
+            "h0_parameters": {
+              "Output": 0.800000011920929,
+              "Fatness": 0.5,
+              "Color": 0.5,
+              "Gain": 0.5
+            },
+            "reference_parameters": {
+              "0": 0.5,
+              "1": 0.5,
+              "2": 0.5
+            }
+          },
+          {
+            "frame": 369341,
+            "offset_from_declared_live": 16317,
+            "native_values": [
+              0.800000011920929,
+              0.017000000923871994,
+              0.9129999876022339,
+              0.04699999839067459
+            ],
+            "float32_words": [
+              "0x3f4ccccd",
+              "0x3c8b4396",
+              "0x3f69ba5e",
+              "0x3d408312"
+            ],
+            "h0_parameters": {
+              "Output": 0.800000011920929,
+              "Fatness": 0.017000000923871994,
+              "Color": 0.9129999876022339,
+              "Gain": 0.04699999839067459
+            },
+            "reference_parameters": {
+              "0": 0.017000000923871994,
+              "1": 0.9129999876022339,
+              "2": 0.04699999839067459
+            }
+          },
+          {
+            "frame": 393155,
+            "offset_from_declared_live": 40131,
+            "native_values": [
+              0.800000011920929,
+              0.9369999766349792,
+              0.22699999809265137,
+              0.953000009059906
+            ],
+            "float32_words": [
+              "0x3f4ccccd",
+              "0x3f6fdf3b",
+              "0x3e6872b0",
+              "0x3f73f7cf"
+            ],
+            "h0_parameters": {
+              "Output": 0.800000011920929,
+              "Fatness": 0.9369999766349792,
+              "Color": 0.22699999809265137,
+              "Gain": 0.953000009059906
+            },
+            "reference_parameters": {
+              "0": 0.9369999766349792,
+              "1": 0.22699999809265137,
+              "2": 0.953000009059906
+            }
+          },
+          {
+            "frame": 429317,
+            "offset_from_declared_live": 76293,
+            "native_values": [
+              0.800000011920929,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "float32_words": [
+              "0x3f4ccccd",
+              "0x3f800000",
+              "0x3f800000",
+              "0x3f800000"
+            ],
+            "h0_parameters": {
+              "Output": 0.800000011920929,
+              "Fatness": 1.0,
+              "Color": 1.0,
+              "Gain": 1.0
+            },
+            "reference_parameters": {
+              "0": 1.0,
+              "1": 1.0,
+              "2": 1.0
+            }
+          },
+          {
+            "frame": 477827,
+            "offset_from_declared_live": 124803,
+            "native_values": [
+              0.800000011920929,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "float32_words": [
+              "0x3f4ccccd",
+              "0x00000000",
+              "0x00000000",
+              "0x00000000"
+            ],
+            "h0_parameters": {
+              "Output": 0.800000011920929,
+              "Fatness": 0.0,
+              "Color": 0.0,
+              "Gain": 0.0
+            },
+            "reference_parameters": {
+              "0": 0.0,
+              "1": 0.0,
+              "2": 0.0
+            }
+          },
+          {
+            "frame": 545741,
+            "offset_from_declared_live": 192717,
+            "native_values": [
+              0.800000011920929,
+              0.6190000176429749,
+              0.34700000286102295,
+              0.8270000219345093
+            ],
+            "float32_words": [
+              "0x3f4ccccd",
+              "0x3f1e76c9",
+              "0x3eb1a9fc",
+              "0x3f53b646"
+            ],
+            "h0_parameters": {
+              "Output": 0.800000011920929,
+              "Fatness": 0.6190000176429749,
+              "Color": 0.34700000286102295,
+              "Gain": 0.8270000219345093
+            },
+            "reference_parameters": {
+              "0": 0.6190000176429749,
+              "1": 0.34700000286102295,
+              "2": 0.8270000219345093
+            }
+          },
+          {
+            "frame": 582785,
+            "offset_from_declared_live": 229761,
+            "native_values": [
+              0.800000011920929,
+              0.17299999296665192,
+              0.4189999997615814,
+              0.5809999704360962
+            ],
+            "float32_words": [
+              "0x3f4ccccd",
+              "0x3e3126e9",
+              "0x3ed6872b",
+              "0x3f14bc6a"
+            ],
+            "h0_parameters": {
+              "Output": 0.800000011920929,
+              "Fatness": 0.17299999296665192,
+              "Color": 0.4189999997615814,
+              "Gain": 0.5809999704360962
+            },
+            "reference_parameters": {
+              "0": 0.17299999296665192,
+              "1": 0.4189999997615814,
+              "2": 0.5809999704360962
+            }
+          }
+        ]
+      },
+      {
+        "id": "color_held_0",
+        "hold": {
+          "parameter": "Color",
+          "normalized_value": 0.0,
+          "float32_word": "0x00000000",
+          "applies_to": "initial and all eleven events"
+        },
+        "native_initial_values": [
+          0.800000011920929,
+          0.17299999296665192,
+          0.0,
+          0.5809999704360962
+        ],
+        "initial_float32_words": [
+          "0x3f4ccccd",
+          "0x3e3126e9",
+          "0x00000000",
+          "0x3f14bc6a"
+        ],
+        "h0_initial_parameters": {
+          "Output": 0.800000011920929,
+          "Fatness": 0.17299999296665192,
+          "Color": 0.0,
+          "Gain": 0.5809999704360962
+        },
+        "reference_initial_parameters": {
+          "0": 0.17299999296665192,
+          "1": 0.0,
+          "2": 0.5809999704360962
+        },
+        "events": [
+          {
+            "frame": 353025,
+            "offset_from_declared_live": 1,
+            "native_values": [
+              0.800000011920929,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "float32_words": [
+              "0x3f4ccccd",
+              "0x00000000",
+              "0x00000000",
+              "0x00000000"
+            ],
+            "h0_parameters": {
+              "Output": 0.800000011920929,
+              "Fatness": 0.0,
+              "Color": 0.0,
+              "Gain": 0.0
+            },
+            "reference_parameters": {
+              "0": 0.0,
+              "1": 0.0,
+              "2": 0.0
+            }
+          },
+          {
+            "frame": 353055,
+            "offset_from_declared_live": 31,
+            "native_values": [
+              0.800000011920929,
+              1.0,
+              0.0,
+              1.0
+            ],
+            "float32_words": [
+              "0x3f4ccccd",
+              "0x3f800000",
+              "0x00000000",
+              "0x3f800000"
+            ],
+            "h0_parameters": {
+              "Output": 0.800000011920929,
+              "Fatness": 1.0,
+              "Color": 0.0,
+              "Gain": 1.0
+            },
+            "reference_parameters": {
+              "0": 1.0,
+              "1": 0.0,
+              "2": 1.0
+            }
+          },
+          {
+            "frame": 353087,
+            "offset_from_declared_live": 63,
+            "native_values": [
+              0.800000011920929,
+              0.13699999451637268,
+              0.0,
+              0.28299999237060547
+            ],
+            "float32_words": [
+              "0x3f4ccccd",
+              "0x3e0c49ba",
+              "0x00000000",
+              "0x3e90e560"
+            ],
+            "h0_parameters": {
+              "Output": 0.800000011920929,
+              "Fatness": 0.13699999451637268,
+              "Color": 0.0,
+              "Gain": 0.28299999237060547
+            },
+            "reference_parameters": {
+              "0": 0.13699999451637268,
+              "1": 0.0,
+              "2": 0.28299999237060547
+            }
+          },
+          {
+            "frame": 353088,
+            "offset_from_declared_live": 64,
+            "native_values": [
+              0.800000011920929,
+              0.8629999756813049,
+              0.0,
+              0.7310000061988831
+            ],
+            "float32_words": [
+              "0x3f4ccccd",
+              "0x3f5ced91",
+              "0x00000000",
+              "0x3f3b22d1"
+            ],
+            "h0_parameters": {
+              "Output": 0.800000011920929,
+              "Fatness": 0.8629999756813049,
+              "Color": 0.0,
+              "Gain": 0.7310000061988831
+            },
+            "reference_parameters": {
+              "0": 0.8629999756813049,
+              "1": 0.0,
+              "2": 0.7310000061988831
+            }
+          },
+          {
+            "frame": 353089,
+            "offset_from_declared_live": 65,
+            "native_values": [
+              0.800000011920929,
+              0.5,
+              0.0,
+              0.5
+            ],
+            "float32_words": [
+              "0x3f4ccccd",
+              "0x3f000000",
+              "0x00000000",
+              "0x3f000000"
+            ],
+            "h0_parameters": {
+              "Output": 0.800000011920929,
+              "Fatness": 0.5,
+              "Color": 0.0,
+              "Gain": 0.5
+            },
+            "reference_parameters": {
+              "0": 0.5,
+              "1": 0.0,
+              "2": 0.5
+            }
+          },
+          {
+            "frame": 369341,
+            "offset_from_declared_live": 16317,
+            "native_values": [
+              0.800000011920929,
+              0.017000000923871994,
+              0.0,
+              0.04699999839067459
+            ],
+            "float32_words": [
+              "0x3f4ccccd",
+              "0x3c8b4396",
+              "0x00000000",
+              "0x3d408312"
+            ],
+            "h0_parameters": {
+              "Output": 0.800000011920929,
+              "Fatness": 0.017000000923871994,
+              "Color": 0.0,
+              "Gain": 0.04699999839067459
+            },
+            "reference_parameters": {
+              "0": 0.017000000923871994,
+              "1": 0.0,
+              "2": 0.04699999839067459
+            }
+          },
+          {
+            "frame": 393155,
+            "offset_from_declared_live": 40131,
+            "native_values": [
+              0.800000011920929,
+              0.9369999766349792,
+              0.0,
+              0.953000009059906
+            ],
+            "float32_words": [
+              "0x3f4ccccd",
+              "0x3f6fdf3b",
+              "0x00000000",
+              "0x3f73f7cf"
+            ],
+            "h0_parameters": {
+              "Output": 0.800000011920929,
+              "Fatness": 0.9369999766349792,
+              "Color": 0.0,
+              "Gain": 0.953000009059906
+            },
+            "reference_parameters": {
+              "0": 0.9369999766349792,
+              "1": 0.0,
+              "2": 0.953000009059906
+            }
+          },
+          {
+            "frame": 429317,
+            "offset_from_declared_live": 76293,
+            "native_values": [
+              0.800000011920929,
+              1.0,
+              0.0,
+              1.0
+            ],
+            "float32_words": [
+              "0x3f4ccccd",
+              "0x3f800000",
+              "0x00000000",
+              "0x3f800000"
+            ],
+            "h0_parameters": {
+              "Output": 0.800000011920929,
+              "Fatness": 1.0,
+              "Color": 0.0,
+              "Gain": 1.0
+            },
+            "reference_parameters": {
+              "0": 1.0,
+              "1": 0.0,
+              "2": 1.0
+            }
+          },
+          {
+            "frame": 477827,
+            "offset_from_declared_live": 124803,
+            "native_values": [
+              0.800000011920929,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "float32_words": [
+              "0x3f4ccccd",
+              "0x00000000",
+              "0x00000000",
+              "0x00000000"
+            ],
+            "h0_parameters": {
+              "Output": 0.800000011920929,
+              "Fatness": 0.0,
+              "Color": 0.0,
+              "Gain": 0.0
+            },
+            "reference_parameters": {
+              "0": 0.0,
+              "1": 0.0,
+              "2": 0.0
+            }
+          },
+          {
+            "frame": 545741,
+            "offset_from_declared_live": 192717,
+            "native_values": [
+              0.800000011920929,
+              0.6190000176429749,
+              0.0,
+              0.8270000219345093
+            ],
+            "float32_words": [
+              "0x3f4ccccd",
+              "0x3f1e76c9",
+              "0x00000000",
+              "0x3f53b646"
+            ],
+            "h0_parameters": {
+              "Output": 0.800000011920929,
+              "Fatness": 0.6190000176429749,
+              "Color": 0.0,
+              "Gain": 0.8270000219345093
+            },
+            "reference_parameters": {
+              "0": 0.6190000176429749,
+              "1": 0.0,
+              "2": 0.8270000219345093
+            }
+          },
+          {
+            "frame": 582785,
+            "offset_from_declared_live": 229761,
+            "native_values": [
+              0.800000011920929,
+              0.17299999296665192,
+              0.0,
+              0.5809999704360962
+            ],
+            "float32_words": [
+              "0x3f4ccccd",
+              "0x3e3126e9",
+              "0x00000000",
+              "0x3f14bc6a"
+            ],
+            "h0_parameters": {
+              "Output": 0.800000011920929,
+              "Fatness": 0.17299999296665192,
+              "Color": 0.0,
+              "Gain": 0.5809999704360962
+            },
+            "reference_parameters": {
+              "0": 0.17299999296665192,
+              "1": 0.0,
+              "2": 0.5809999704360962
+            }
+          }
+        ]
+      },
+      {
+        "id": "gain_held_0dB",
+        "hold": {
+          "parameter": "Gain",
+          "normalized_value": 0.5,
+          "float32_word": "0x3f000000",
+          "applies_to": "initial and all eleven events"
+        },
+        "native_initial_values": [
+          0.800000011920929,
+          0.17299999296665192,
+          0.4189999997615814,
+          0.5
+        ],
+        "initial_float32_words": [
+          "0x3f4ccccd",
+          "0x3e3126e9",
+          "0x3ed6872b",
+          "0x3f000000"
+        ],
+        "h0_initial_parameters": {
+          "Output": 0.800000011920929,
+          "Fatness": 0.17299999296665192,
+          "Color": 0.4189999997615814,
+          "Gain": 0.5
+        },
+        "reference_initial_parameters": {
+          "0": 0.17299999296665192,
+          "1": 0.4189999997615814,
+          "2": 0.5
+        },
+        "events": [
+          {
+            "frame": 353025,
+            "offset_from_declared_live": 1,
+            "native_values": [
+              0.800000011920929,
+              0.0,
+              1.0,
+              0.5
+            ],
+            "float32_words": [
+              "0x3f4ccccd",
+              "0x00000000",
+              "0x3f800000",
+              "0x3f000000"
+            ],
+            "h0_parameters": {
+              "Output": 0.800000011920929,
+              "Fatness": 0.0,
+              "Color": 1.0,
+              "Gain": 0.5
+            },
+            "reference_parameters": {
+              "0": 0.0,
+              "1": 1.0,
+              "2": 0.5
+            }
+          },
+          {
+            "frame": 353055,
+            "offset_from_declared_live": 31,
+            "native_values": [
+              0.800000011920929,
+              1.0,
+              0.0,
+              0.5
+            ],
+            "float32_words": [
+              "0x3f4ccccd",
+              "0x3f800000",
+              "0x00000000",
+              "0x3f000000"
+            ],
+            "h0_parameters": {
+              "Output": 0.800000011920929,
+              "Fatness": 1.0,
+              "Color": 0.0,
+              "Gain": 0.5
+            },
+            "reference_parameters": {
+              "0": 1.0,
+              "1": 0.0,
+              "2": 0.5
+            }
+          },
+          {
+            "frame": 353087,
+            "offset_from_declared_live": 63,
+            "native_values": [
+              0.800000011920929,
+              0.13699999451637268,
+              0.6190000176429749,
+              0.5
+            ],
+            "float32_words": [
+              "0x3f4ccccd",
+              "0x3e0c49ba",
+              "0x3f1e76c9",
+              "0x3f000000"
+            ],
+            "h0_parameters": {
+              "Output": 0.800000011920929,
+              "Fatness": 0.13699999451637268,
+              "Color": 0.6190000176429749,
+              "Gain": 0.5
+            },
+            "reference_parameters": {
+              "0": 0.13699999451637268,
+              "1": 0.6190000176429749,
+              "2": 0.5
+            }
+          },
+          {
+            "frame": 353088,
+            "offset_from_declared_live": 64,
+            "native_values": [
+              0.800000011920929,
+              0.8629999756813049,
+              0.07100000232458115,
+              0.5
+            ],
+            "float32_words": [
+              "0x3f4ccccd",
+              "0x3f5ced91",
+              "0x3d916873",
+              "0x3f000000"
+            ],
+            "h0_parameters": {
+              "Output": 0.800000011920929,
+              "Fatness": 0.8629999756813049,
+              "Color": 0.07100000232458115,
+              "Gain": 0.5
+            },
+            "reference_parameters": {
+              "0": 0.8629999756813049,
+              "1": 0.07100000232458115,
+              "2": 0.5
+            }
+          },
+          {
+            "frame": 353089,
+            "offset_from_declared_live": 65,
+            "native_values": [
+              0.800000011920929,
+              0.5,
+              0.5,
+              0.5
+            ],
+            "float32_words": [
+              "0x3f4ccccd",
+              "0x3f000000",
+              "0x3f000000",
+              "0x3f000000"
+            ],
+            "h0_parameters": {
+              "Output": 0.800000011920929,
+              "Fatness": 0.5,
+              "Color": 0.5,
+              "Gain": 0.5
+            },
+            "reference_parameters": {
+              "0": 0.5,
+              "1": 0.5,
+              "2": 0.5
+            }
+          },
+          {
+            "frame": 369341,
+            "offset_from_declared_live": 16317,
+            "native_values": [
+              0.800000011920929,
+              0.017000000923871994,
+              0.9129999876022339,
+              0.5
+            ],
+            "float32_words": [
+              "0x3f4ccccd",
+              "0x3c8b4396",
+              "0x3f69ba5e",
+              "0x3f000000"
+            ],
+            "h0_parameters": {
+              "Output": 0.800000011920929,
+              "Fatness": 0.017000000923871994,
+              "Color": 0.9129999876022339,
+              "Gain": 0.5
+            },
+            "reference_parameters": {
+              "0": 0.017000000923871994,
+              "1": 0.9129999876022339,
+              "2": 0.5
+            }
+          },
+          {
+            "frame": 393155,
+            "offset_from_declared_live": 40131,
+            "native_values": [
+              0.800000011920929,
+              0.9369999766349792,
+              0.22699999809265137,
+              0.5
+            ],
+            "float32_words": [
+              "0x3f4ccccd",
+              "0x3f6fdf3b",
+              "0x3e6872b0",
+              "0x3f000000"
+            ],
+            "h0_parameters": {
+              "Output": 0.800000011920929,
+              "Fatness": 0.9369999766349792,
+              "Color": 0.22699999809265137,
+              "Gain": 0.5
+            },
+            "reference_parameters": {
+              "0": 0.9369999766349792,
+              "1": 0.22699999809265137,
+              "2": 0.5
+            }
+          },
+          {
+            "frame": 429317,
+            "offset_from_declared_live": 76293,
+            "native_values": [
+              0.800000011920929,
+              1.0,
+              1.0,
+              0.5
+            ],
+            "float32_words": [
+              "0x3f4ccccd",
+              "0x3f800000",
+              "0x3f800000",
+              "0x3f000000"
+            ],
+            "h0_parameters": {
+              "Output": 0.800000011920929,
+              "Fatness": 1.0,
+              "Color": 1.0,
+              "Gain": 0.5
+            },
+            "reference_parameters": {
+              "0": 1.0,
+              "1": 1.0,
+              "2": 0.5
+            }
+          },
+          {
+            "frame": 477827,
+            "offset_from_declared_live": 124803,
+            "native_values": [
+              0.800000011920929,
+              0.0,
+              0.0,
+              0.5
+            ],
+            "float32_words": [
+              "0x3f4ccccd",
+              "0x00000000",
+              "0x00000000",
+              "0x3f000000"
+            ],
+            "h0_parameters": {
+              "Output": 0.800000011920929,
+              "Fatness": 0.0,
+              "Color": 0.0,
+              "Gain": 0.5
+            },
+            "reference_parameters": {
+              "0": 0.0,
+              "1": 0.0,
+              "2": 0.5
+            }
+          },
+          {
+            "frame": 545741,
+            "offset_from_declared_live": 192717,
+            "native_values": [
+              0.800000011920929,
+              0.6190000176429749,
+              0.34700000286102295,
+              0.5
+            ],
+            "float32_words": [
+              "0x3f4ccccd",
+              "0x3f1e76c9",
+              "0x3eb1a9fc",
+              "0x3f000000"
+            ],
+            "h0_parameters": {
+              "Output": 0.800000011920929,
+              "Fatness": 0.6190000176429749,
+              "Color": 0.34700000286102295,
+              "Gain": 0.5
+            },
+            "reference_parameters": {
+              "0": 0.6190000176429749,
+              "1": 0.34700000286102295,
+              "2": 0.5
+            }
+          },
+          {
+            "frame": 582785,
+            "offset_from_declared_live": 229761,
+            "native_values": [
+              0.800000011920929,
+              0.17299999296665192,
+              0.4189999997615814,
+              0.5
+            ],
+            "float32_words": [
+              "0x3f4ccccd",
+              "0x3e3126e9",
+              "0x3ed6872b",
+              "0x3f000000"
+            ],
+            "h0_parameters": {
+              "Output": 0.800000011920929,
+              "Fatness": 0.17299999296665192,
+              "Color": 0.4189999997615814,
+              "Gain": 0.5
+            },
+            "reference_parameters": {
+              "0": 0.17299999296665192,
+              "1": 0.4189999997615814,
+              "2": 0.5
+            }
+          }
+        ]
+      },
+      {
+        "id": "fatness_held_0",
+        "hold": {
+          "parameter": "Fatness",
+          "normalized_value": 0.0,
+          "float32_word": "0x00000000",
+          "applies_to": "initial and all eleven events"
+        },
+        "native_initial_values": [
+          0.800000011920929,
+          0.0,
+          0.4189999997615814,
+          0.5809999704360962
+        ],
+        "initial_float32_words": [
+          "0x3f4ccccd",
+          "0x00000000",
+          "0x3ed6872b",
+          "0x3f14bc6a"
+        ],
+        "h0_initial_parameters": {
+          "Output": 0.800000011920929,
+          "Fatness": 0.0,
+          "Color": 0.4189999997615814,
+          "Gain": 0.5809999704360962
+        },
+        "reference_initial_parameters": {
+          "0": 0.0,
+          "1": 0.4189999997615814,
+          "2": 0.5809999704360962
+        },
+        "events": [
+          {
+            "frame": 353025,
+            "offset_from_declared_live": 1,
+            "native_values": [
+              0.800000011920929,
+              0.0,
+              1.0,
+              0.0
+            ],
+            "float32_words": [
+              "0x3f4ccccd",
+              "0x00000000",
+              "0x3f800000",
+              "0x00000000"
+            ],
+            "h0_parameters": {
+              "Output": 0.800000011920929,
+              "Fatness": 0.0,
+              "Color": 1.0,
+              "Gain": 0.0
+            },
+            "reference_parameters": {
+              "0": 0.0,
+              "1": 1.0,
+              "2": 0.0
+            }
+          },
+          {
+            "frame": 353055,
+            "offset_from_declared_live": 31,
+            "native_values": [
+              0.800000011920929,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "float32_words": [
+              "0x3f4ccccd",
+              "0x00000000",
+              "0x00000000",
+              "0x3f800000"
+            ],
+            "h0_parameters": {
+              "Output": 0.800000011920929,
+              "Fatness": 0.0,
+              "Color": 0.0,
+              "Gain": 1.0
+            },
+            "reference_parameters": {
+              "0": 0.0,
+              "1": 0.0,
+              "2": 1.0
+            }
+          },
+          {
+            "frame": 353087,
+            "offset_from_declared_live": 63,
+            "native_values": [
+              0.800000011920929,
+              0.0,
+              0.6190000176429749,
+              0.28299999237060547
+            ],
+            "float32_words": [
+              "0x3f4ccccd",
+              "0x00000000",
+              "0x3f1e76c9",
+              "0x3e90e560"
+            ],
+            "h0_parameters": {
+              "Output": 0.800000011920929,
+              "Fatness": 0.0,
+              "Color": 0.6190000176429749,
+              "Gain": 0.28299999237060547
+            },
+            "reference_parameters": {
+              "0": 0.0,
+              "1": 0.6190000176429749,
+              "2": 0.28299999237060547
+            }
+          },
+          {
+            "frame": 353088,
+            "offset_from_declared_live": 64,
+            "native_values": [
+              0.800000011920929,
+              0.0,
+              0.07100000232458115,
+              0.7310000061988831
+            ],
+            "float32_words": [
+              "0x3f4ccccd",
+              "0x00000000",
+              "0x3d916873",
+              "0x3f3b22d1"
+            ],
+            "h0_parameters": {
+              "Output": 0.800000011920929,
+              "Fatness": 0.0,
+              "Color": 0.07100000232458115,
+              "Gain": 0.7310000061988831
+            },
+            "reference_parameters": {
+              "0": 0.0,
+              "1": 0.07100000232458115,
+              "2": 0.7310000061988831
+            }
+          },
+          {
+            "frame": 353089,
+            "offset_from_declared_live": 65,
+            "native_values": [
+              0.800000011920929,
+              0.0,
+              0.5,
+              0.5
+            ],
+            "float32_words": [
+              "0x3f4ccccd",
+              "0x00000000",
+              "0x3f000000",
+              "0x3f000000"
+            ],
+            "h0_parameters": {
+              "Output": 0.800000011920929,
+              "Fatness": 0.0,
+              "Color": 0.5,
+              "Gain": 0.5
+            },
+            "reference_parameters": {
+              "0": 0.0,
+              "1": 0.5,
+              "2": 0.5
+            }
+          },
+          {
+            "frame": 369341,
+            "offset_from_declared_live": 16317,
+            "native_values": [
+              0.800000011920929,
+              0.0,
+              0.9129999876022339,
+              0.04699999839067459
+            ],
+            "float32_words": [
+              "0x3f4ccccd",
+              "0x00000000",
+              "0x3f69ba5e",
+              "0x3d408312"
+            ],
+            "h0_parameters": {
+              "Output": 0.800000011920929,
+              "Fatness": 0.0,
+              "Color": 0.9129999876022339,
+              "Gain": 0.04699999839067459
+            },
+            "reference_parameters": {
+              "0": 0.0,
+              "1": 0.9129999876022339,
+              "2": 0.04699999839067459
+            }
+          },
+          {
+            "frame": 393155,
+            "offset_from_declared_live": 40131,
+            "native_values": [
+              0.800000011920929,
+              0.0,
+              0.22699999809265137,
+              0.953000009059906
+            ],
+            "float32_words": [
+              "0x3f4ccccd",
+              "0x00000000",
+              "0x3e6872b0",
+              "0x3f73f7cf"
+            ],
+            "h0_parameters": {
+              "Output": 0.800000011920929,
+              "Fatness": 0.0,
+              "Color": 0.22699999809265137,
+              "Gain": 0.953000009059906
+            },
+            "reference_parameters": {
+              "0": 0.0,
+              "1": 0.22699999809265137,
+              "2": 0.953000009059906
+            }
+          },
+          {
+            "frame": 429317,
+            "offset_from_declared_live": 76293,
+            "native_values": [
+              0.800000011920929,
+              0.0,
+              1.0,
+              1.0
+            ],
+            "float32_words": [
+              "0x3f4ccccd",
+              "0x00000000",
+              "0x3f800000",
+              "0x3f800000"
+            ],
+            "h0_parameters": {
+              "Output": 0.800000011920929,
+              "Fatness": 0.0,
+              "Color": 1.0,
+              "Gain": 1.0
+            },
+            "reference_parameters": {
+              "0": 0.0,
+              "1": 1.0,
+              "2": 1.0
+            }
+          },
+          {
+            "frame": 477827,
+            "offset_from_declared_live": 124803,
+            "native_values": [
+              0.800000011920929,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "float32_words": [
+              "0x3f4ccccd",
+              "0x00000000",
+              "0x00000000",
+              "0x00000000"
+            ],
+            "h0_parameters": {
+              "Output": 0.800000011920929,
+              "Fatness": 0.0,
+              "Color": 0.0,
+              "Gain": 0.0
+            },
+            "reference_parameters": {
+              "0": 0.0,
+              "1": 0.0,
+              "2": 0.0
+            }
+          },
+          {
+            "frame": 545741,
+            "offset_from_declared_live": 192717,
+            "native_values": [
+              0.800000011920929,
+              0.0,
+              0.34700000286102295,
+              0.8270000219345093
+            ],
+            "float32_words": [
+              "0x3f4ccccd",
+              "0x00000000",
+              "0x3eb1a9fc",
+              "0x3f53b646"
+            ],
+            "h0_parameters": {
+              "Output": 0.800000011920929,
+              "Fatness": 0.0,
+              "Color": 0.34700000286102295,
+              "Gain": 0.8270000219345093
+            },
+            "reference_parameters": {
+              "0": 0.0,
+              "1": 0.34700000286102295,
+              "2": 0.8270000219345093
+            }
+          },
+          {
+            "frame": 582785,
+            "offset_from_declared_live": 229761,
+            "native_values": [
+              0.800000011920929,
+              0.0,
+              0.4189999997615814,
+              0.5809999704360962
+            ],
+            "float32_words": [
+              "0x3f4ccccd",
+              "0x00000000",
+              "0x3ed6872b",
+              "0x3f14bc6a"
+            ],
+            "h0_parameters": {
+              "Output": 0.800000011920929,
+              "Fatness": 0.0,
+              "Color": 0.4189999997615814,
+              "Gain": 0.5809999704360962
+            },
+            "reference_parameters": {
+              "0": 0.0,
+              "1": 0.4189999997615814,
+              "2": 0.5809999704360962
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "lifecycle": {
+    "roles_fixed_execution_order": [
+      "native_h0",
+      "actual_h0",
+      "reference"
+    ],
+    "reference_start_condition": "Only after both native baseline/cache gates and all eight actual/native parity pairs pass.",
+    "independent_process_repeats": 2,
+    "repeat_ids": [
+      "A",
+      "B"
+    ],
+    "per_role_repeat_process": "A new process per repeat, executing all four arms in the same fixed order. The second repeat does not reuse the first process.",
+    "per_arm": "Fresh DSP/plugin instance per arm. Host process/module state may still persist across arms within a repeat.",
+    "native_render_calls_per_process": 4,
+    "host_cases_per_process": 4,
+    "expected_outputs_per_role": 8,
+    "expected_total_outputs": 24,
+    "output_shape_each": [
+      639674,
+      2
+    ],
+    "no_process_per_arm_substitution": true,
+    "preparation_after_design_go": "Prepare one copied/verified input, exact role plans, bounded executor and analysis sources; submit those for source/freeze review before audio execution unless Root explicitly extends authorization."
+  },
+  "prospective_gates_in_order": [
+    {
+      "id": "G0_pins_and_metadata",
+      "requirement": "Verify inherited artifact/input/cache pins before sample load; exact role identities, public ID order, initial/event Float32 words, insertion order, eleven cuts, rates/blocks/warmup/latency compensation, full shape and finite output values. Preserve raw metadata. No correction/retry on mismatch."
+    },
+    {
+      "id": "G1_native_baseline_cache",
+      "pairs": 2,
+      "requirement": "Each native original arm must be full-record Float32 word-exact to cached accepted H0, including silent prefix and both channels. Numeric equality alone is insufficient; retain signed-zero diagnostics."
+    },
+    {
+      "id": "G2_actual_native_parity_before_reference",
+      "pairs": 8,
+      "requirement": "Every actual H0 arm/repeat must be full-record Float32 word-exact to its matched native H0 arm/repeat before reference rendering. Retain all raw parity metrics and first mismatch on failure."
+    },
+    {
+      "id": "G3_reference_repeat_exact",
+      "pairs": 4,
+      "requirement": "For each fixed arm, reference repeatA and repeatB must be full-record Float32 word-exact. No cross-arm equality is required. Retain raw metrics and signed-zero diagnostics."
+    },
+    {
+      "id": "G4_reference_baseline_cache_floor",
+      "pairs": 2,
+      "max_absolute_error_fs_at_most": 1e-09,
+      "requirement": "Each new original reference arm versus cached reference must have full-record numeric max absolute error <=1e-9 FS. This prospective known-floor allowance is not a word-exact cache gate. Preserve complete raw errors, differing-word counts and sign-zero differences. Do not subtract/replace floor or normalize."
+    }
+  ],
+  "failure_policy": "If any control fails, preserve obtained raw outputs and descriptive comparisons, mark localization inconclusive and stop dependent execution. No retries, tolerance changes, arm selection or model updates. If G0/G1 fails, do not advance to actual/reference; if G2 fails, do not render reference. G3/G4 require preserving full reference pairs but disallow causal conclusions.",
+  "repeat_descriptives": "Also report nativeA/B and actualA/B full-record comparisons for all four arms. These are descriptive, not unannounced extra acceptance thresholds. G1/G2 plus original-arm gates already imply exact original H0 repeats.",
+  "analysis": {
+    "primary_population": "All eight matched actual-H0/reference arm-repeat pairs, full original N frames and both channels. Report each repeat separately; no averaging away nondeterminism.",
+    "fixed_windows_half_open": [
+      {
+        "id": "prefix",
+        "begin": 0,
+        "end": 353024
+      },
+      {
+        "id": "first_20ms_after_declared_live",
+        "begin": 353024,
+        "end": 353906
+      },
+      {
+        "id": "20_to_100ms_after_declared_live",
+        "begin": 353906,
+        "end": 357434
+      },
+      {
+        "id": "after_100ms",
+        "begin": 357434,
+        "end": 639674
+      },
+      {
+        "id": "full",
+        "begin": 0,
+        "end": 639674
+      }
+    ],
+    "fixed_event_intervals_half_open": [
+      {
+        "id": "before_first_event",
+        "begin": 0,
+        "end": 353025
+      },
+      {
+        "id": "event_01_to_next_or_eof",
+        "begin": 353025,
+        "end": 353055
+      },
+      {
+        "id": "event_02_to_next_or_eof",
+        "begin": 353055,
+        "end": 353087
+      },
+      {
+        "id": "event_03_to_next_or_eof",
+        "begin": 353087,
+        "end": 353088
+      },
+      {
+        "id": "event_04_to_next_or_eof",
+        "begin": 353088,
+        "end": 353089
+      },
+      {
+        "id": "event_05_to_next_or_eof",
+        "begin": 353089,
+        "end": 369341
+      },
+      {
+        "id": "event_06_to_next_or_eof",
+        "begin": 369341,
+        "end": 393155
+      },
+      {
+        "id": "event_07_to_next_or_eof",
+        "begin": 393155,
+        "end": 429317
+      },
+      {
+        "id": "event_08_to_next_or_eof",
+        "begin": 429317,
+        "end": 477827
+      },
+      {
+        "id": "event_09_to_next_or_eof",
+        "begin": 477827,
+        "end": 545741
+      },
+      {
+        "id": "event_10_to_next_or_eof",
+        "begin": 545741,
+        "end": 582785
+      },
+      {
+        "id": "event_11_to_next_or_eof",
+        "begin": 582785,
+        "end": 639674
+      }
+    ],
+    "window_note": "Declared live is original metadata prefix boundary353024, not a fitted or detected onset. Windows/intervals are diagnostic partitions; full-record metrics remain primary.",
+    "metrics_each_full_window_interval_and_channel": [
+      "sample_word_count",
+      "max_absolute_error_fs",
+      "error_rms_fs",
+      "mean_signed_error_fs",
+      "numeric_nonzero_error_count",
+      "different_float32_word_count",
+      "signed_zero_only_difference_count",
+      "reference_rms_fs",
+      "h0_rms_fs",
+      "input_rms_fs",
+      "reference_peak_abs_fs",
+      "h0_peak_abs_fs",
+      "input_peak_abs_fs",
+      "error_to_reference_rms_db_when_defined",
+      "input_h0_reference_peak_and_rms_dbfs_when_defined"
+    ],
+    "stereo_aggregation": "Report separate left/right plus all stereo sample words pooled with RMS denominator frames*2. Never collapse channels before differencing.",
+    "precision": "Promote stored Float32 samples to Float64 before subtraction/reduction; exact parity compares original Float32 uint32 words separately.",
+    "zero_db_policy": "Use JSON null plus an explicit zero/undefined reason for zero RMS/peak or zero-reference error ratios; never emit NaN/Infinity or arbitrary dB floors.",
+    "peak_witness": "For each primary pair and fixed diagnostic partition record deterministic first peak (frame then channel tie-break), global frame/channel, signed input/H0/reference/error values, absolute error, most recent declared event (or none), event offset and current public normalized Float32 vector/words. Also record first numeric and first word mismatch separately.",
+    "event_witness": "For every arm/repeat/role retain all eleven event positions and public requested/readback values when the existing host exposes them, float words, full original callback/chunk cuts with evidence source, event-to-next/EOF public input/output peaks and RMS. Do not claim unavailable runtime callback/readback instrumentation.",
+    "public_drive_levels": "Input and actual H0/reference output level metrics only; no private detector, compressor or limiter states inferred.",
+    "no_transform": [
+      "no latency compensation",
+      "no fitted alignment/onset",
+      "no trim",
+      "no gain normalization",
+      "no floor subtraction",
+      "no tail discard",
+      "no window/arm selection",
+      "no average of repeats",
+      "no coefficient fitting or correction"
+    ]
+  },
+  "interpretation_limits": [
+    "Holding any control changes its initial value through all353024 prefix frames; this does not isolate later automation from startup state.",
+    "Colorheld0 changes EQ amplitude/phase and also fixes the modeled knee at0.9, affecting downstream drive/interactions. It is not a pure EQ bypass.",
+    "Gainheld0.5 removes Gain automation but changes drive, threshold crossings and saturation/limiting across the whole record.",
+    "Fatnessheld0 changes compression/makeup/interactions and need not bypass compression at these input/drive levels.",
+    "All arms are public-control interventions, not pure private-stage bypasses. Reduced error cannot uniquely locate a private stage or select an arm as a product fix.",
+    "Fresh instances do not establish absence of process/module globals. Two fresh process repeats in a single fixed arm order test that bounded sequence only.",
+    "Original cached process case order/context may differ. Prospective native word-cache and reference numeric-floor cache gates test relevance to that original failure.",
+    "Prefixes can differ between arms by design; do not impose a cross-arm-prefix equality gate.",
+    "Error peaks can move between arms. Preserve full-record peaks, fixed partitions and event witnesses; do not follow only the old peak.",
+    "No claim of sonic/sample identity or of a control-history model can be made from this ablation alone."
+  ],
+  "design_go_requested": "Approve this complete bounded source proposal or identify changes before any input copy/executor/freeze/render. Questions file distinguishes resolved decisions and remaining approval points."
+}

@@ -1,0 +1,94 @@
+{
+  "status": "IMMUTABLE_PROPOSAL_METADATA_CONSISTENT_EXECUTOR_REVIEW_PENDING",
+  "proposal_sha256": "6e139d7ba2e45cb3f5ff2cf5f05908f4e4b200a4c8786b84ea2cd7a3383bb048",
+  "design_GO_sha256": "44b6ccbfaf3afe57dfe2104dab5fc5164e805c46f1a9a8777534271b9b77aeac",
+  "arm_metadata_checks": [
+    {
+      "arm": "original",
+      "events": 11,
+      "held_column": null,
+      "held_value": null,
+      "all_other_Float32_words_and_setter_object_order_preserved": true
+    },
+    {
+      "arm": "color_held_0",
+      "events": 11,
+      "held_column": 2,
+      "held_value": 0.0,
+      "all_other_Float32_words_and_setter_object_order_preserved": true
+    },
+    {
+      "arm": "gain_held_0dB",
+      "events": 11,
+      "held_column": 3,
+      "held_value": 0.5,
+      "all_other_Float32_words_and_setter_object_order_preserved": true
+    },
+    {
+      "arm": "fatness_held_0",
+      "events": 11,
+      "held_column": 1,
+      "held_value": 0.0,
+      "all_other_Float32_words_and_setter_object_order_preserved": true
+    }
+  ],
+  "all_eleven_event_positions_preserved": [
+    353025,
+    353055,
+    353087,
+    353088,
+    353089,
+    369341,
+    393155,
+    429317,
+    477827,
+    545741,
+    582785
+  ],
+  "reference_three_setters_H0_native_four_in_original_order": true,
+  "fixed_event_intervals_cover_complete_support_without_gap_or_overlap": true,
+  "fixed_windows": [
+    {
+      "id": "prefix",
+      "begin": 0,
+      "end": 353024
+    },
+    {
+      "id": "first_20ms_after_declared_live",
+      "begin": 353024,
+      "end": 353906
+    },
+    {
+      "id": "20_to_100ms_after_declared_live",
+      "begin": 353906,
+      "end": 357434
+    },
+    {
+      "id": "after_100ms",
+      "begin": 357434,
+      "end": 639674
+    },
+    {
+      "id": "full",
+      "begin": 0,
+      "end": 639674
+    }
+  ],
+  "repeat_and_role_counts_consistent": true,
+  "frozen_host_exact_source_at_compile_provenance_limit_explicit_and_Root_approved_for_prior_nonempty_API_only": true,
+  "gates_preserve_native_cache_word_exact_actual8_word_parity_reference4_repeat_exact_and_original_cache_max_1e_minus9": true,
+  "private_attribution_startup_drive_knee_F0_process_context_confounds_retained": [
+    "Holding any control changes its initial value through all353024 prefix frames; this does not isolate later automation from startup state.",
+    "Colorheld0 changes EQ amplitude/phase and also fixes the modeled knee at0.9, affecting downstream drive/interactions. It is not a pure EQ bypass.",
+    "Gainheld0.5 removes Gain automation but changes drive, threshold crossings and saturation/limiting across the whole record.",
+    "Fatnessheld0 changes compression/makeup/interactions and need not bypass compression at these input/drive levels.",
+    "All arms are public-control interventions, not pure private-stage bypasses. Reduced error cannot uniquely locate a private stage or select an arm as a product fix.",
+    "Fresh instances do not establish absence of process/module globals. Two fresh process repeats in a single fixed arm order test that bounded sequence only.",
+    "Original cached process case order/context may differ. Prospective native word-cache and reference numeric-floor cache gates test relevance to that original failure.",
+    "Prefixes can differ between arms by design; do not impose a cross-arm-prefix equality gate.",
+    "Error peaks can move between arms. Preserve full-record peaks, fixed partitions and event witnesses; do not follow only the old peak.",
+    "No claim of sonic/sample identity or of a control-history model can be made from this ablation alone."
+  ],
+  "review_method": "JSON/source metadata only; Float32 word conversion used only to verify declared parameter words, no audio or synthetic metric execution.",
+  "no_executor_or_artifact_readiness_claim_yet": true
+}

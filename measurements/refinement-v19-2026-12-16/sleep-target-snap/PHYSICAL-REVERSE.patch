@@ -1,0 +1,22 @@
+--- sleep-target-snap/model.cpp
++++ refactor/model.cpp
+@@ -376,7 +376,7 @@
+             }
+             const bool gainAwake=idleGates[3].begin(a[0],a[1],count);
+             for(int n=0;n<count;++n) {
+-                inputGainState=gainAwake?smoothFloat(inputGainState,static_cast<float>(targetInputGain),controlDecay):static_cast<float>(targetInputGain);
++                inputGainState=smoothFloat(inputGainState,static_cast<float>(targetInputGain),controlDecay);
+                 p[n].inGain=fatstackMath::decibels(inputGainState);
+             }
+             for(int ch=0;ch<2;++ch)for(int n=0;n<count;++n)
+@@ -385,8 +385,8 @@
+             for(int ch=0;ch<2;++ch)std::copy(b[ch],b[ch]+count,a[ch]);
+             const bool compAwake=idleGates[4].begin(a[0],a[1],count);
+             for(int n=0;n<count;++n) {
+-                makeupDbState=compAwake?smoothFloat(makeupDbState,targetMakeupDb,controlDecay):targetMakeupDb;
+-                thresholdState=compAwake?smoothFloat(thresholdState,targetThreshold,controlDecay):targetThreshold;
++                makeupDbState=smoothFloat(makeupDbState,targetMakeupDb,controlDecay);
++                thresholdState=smoothFloat(thresholdState,targetThreshold,controlDecay);
+                 p[n].rawMakeup=fatstackMath::decibels(makeupDbState);
+                 p[n].fatGain=p[n].rawMakeup/double(fatstackMath::decibels(1.f));
+                 p[n].threshold=thresholdState;

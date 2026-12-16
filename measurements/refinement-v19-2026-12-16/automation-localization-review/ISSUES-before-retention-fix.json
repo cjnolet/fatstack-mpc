@@ -1,0 +1,18 @@
+{
+  "status": "PREFREEZE_SOURCE_REVIEW_BLOCKER",
+  "source_input_plan_lock_sha256": "9f471bc546c90022634a119d679c43a77447271d6e91cfc74662731efba6cba3",
+  "run_source_sha256": "eba937abd20ff4db222d3d4f64e01bb62a10ce9d42a849afd58ebe92f551111a",
+  "all_required_source_controls_pass": false,
+  "issues": [
+    {
+      "id": "R1",
+      "location": "run.py native_worker, status/finite assertion before output serialization",
+      "finding": "A native call can return a buffer with nonzero status or nonfinite samples; the present assertion drops that available buffer instead of preserving it as obtained failed-control evidence. Prior arms/logs remain, but failure retention is incomplete.",
+      "required_change": "Preserve returned Float32 buffer losslessly and status/shape/dtype/hash diagnostics before raising on nonzero status/nonfinite. Keep successful output path, numerical formulas, corpus, gates and all stage requirements unchanged. Preserve the unfrozen prior packet and update lock after source-only fix.",
+      "author_notified": true,
+      "no_execution_or_retest_requested": true
+    }
+  ],
+  "other_source_controls": "Consistent under review; final PASS is withheld until corrected source/lock are reviewed.",
+  "review_output_scope_only": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v19-2026-12-16/automation-localization-review"
+}

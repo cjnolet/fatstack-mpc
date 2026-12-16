@@ -1,0 +1,40 @@
+{
+  "status": "PASS_SOURCE_ONLY_JSON_SERIALIZATION_FIX_REVIEW_NOT_NUMERICAL_VALIDATION",
+  "all_required_source_controls_pass": true,
+  "source_lock_sha256": "5510f7b92ab862147ca0ebdba41cc5f910d71d5a6f812f07501b879ec28974f6",
+  "reducer_source_sha256": "a7eff5d31df347cc694c160874f706d0f06bc3fcfb16ea18659e39b36b049f7c",
+  "prepared_handoff_sha256": "2fa66f1f7a374ef6b3ff951513a7866cc8db7f17216c6b059c6b527ea250c361",
+  "inherited_full_source_review": {
+    "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v19-2026-12-16/static-history-diagnostic-review/SOURCE-REVIEW.json",
+    "sha256": "e18f7716b756ced3f81eaa8db52b1db17bcd5befb514c97af70cba295903f96a"
+  },
+  "exact_delta": "Wrap the sole direct NumPy scalar comparison in bool(...), converting one synthetic fixture check to native Python bool before JSON encoding. Every other byte of reduce.py is identical.",
+  "all_synthetic_check_types_manually_source_reviewed": "All remaining checks use Python int/float/dict/len comparisons, not/all boolean conversions; no other direct NumPy scalar is embedded in the synthetic check map. Source review only, fixture not rerun.",
+  "proposal_records_history_pairs_byte_identical": true,
+  "all_new_source_lock_and_metadata_origin_hashes_verified_no_PCM": true,
+  "old_failed_folder_freeze_GO_failure_empty_output_preserved": true,
+  "failure_origin_file_sha256": "490353a0b118723d542ef35f80af300b7b11399757609eb767c5a03c70b13f88",
+  "no_scientific_formula_gate_data_or_tolerance_change": true,
+  "future_commands": {
+    "synthetic": {
+      "cwd": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v19-2026-12-16/static-history-diagnostic-jsonfix",
+      "argv": [
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/.sdk-tools/zigenv/bin/python",
+        "-B",
+        "reduce.py",
+        "synthetic"
+      ]
+    },
+    "analyze": {
+      "cwd": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v19-2026-12-16/static-history-diagnostic-jsonfix",
+      "argv": [
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/.sdk-tools/zigenv/bin/python",
+        "-B",
+        "reduce.py",
+        "analyze"
+      ]
+    }
+  },
+  "freeze_schema": "Root binds new5510source lock plus this new review path/SHA. Each new stage GO binds the new freeze/source/review; analyze additionally binds new passing synthetic result SHA. Never rerun or overwrite old failed folder.",
+  "no_prepared_import_synthetic_PCM_numerical_runtime_inventory_model_DSP_host_Git_device_or_V18_action": true
+}

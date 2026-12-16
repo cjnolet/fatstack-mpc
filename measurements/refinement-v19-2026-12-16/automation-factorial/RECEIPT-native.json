@@ -1,0 +1,839 @@
+{
+  "stage": "native",
+  "source_freeze_sha256": "334f64e23dc1492d66c508f26d8a5af0f9dd3cde06db18a73608ccb4fea985d5",
+  "source_input_plan_lock_sha256": "a0fecf215e6cb5c916a9fbd8fe024119134461c0530aba2f5e3658e656c20b7e",
+  "authorization_sha256": "192264cf259a27302784cbe69b34d5a77e9c1dfd8b26bac37ccfe01a652bceaf",
+  "no_fit_alignment_compensation_or_audio_correction": true,
+  "all_pass": true,
+  "files": {
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v19-2026-12-16/automation-factorial/renders/native/A/all_controls_held/probe.wav": "58eb4b989d2f79fe04a3d8050b38f13642eb9bca787be65a40918f08ca63049b",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v19-2026-12-16/automation-factorial/renders/native/A/color_gain_held/probe.wav": "af82bd3bf80ae2216e5d0f43e90ee3ddaeae32dc9f1957eb775e885bba980c18",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v19-2026-12-16/automation-factorial/renders/native/A/fatness_color_held/probe.wav": "ffadc3734dda280fecc6b8d3ea51faa17bab995227490e2df8466dac6c2c5d47",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v19-2026-12-16/automation-factorial/renders/native/A/fatness_gain_held/probe.wav": "c9e232354ba61e2b1cd29aa0d84e5774fce44c7d2a66cf9eb32992735d404a21",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v19-2026-12-16/automation-factorial/renders/native/A/original/probe.wav": "8b5152c15757792392b6bcc2fef4ab436b2a268a33e63936567fb6563adba5e2",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v19-2026-12-16/automation-factorial/renders/native/B/all_controls_held/probe.wav": "58eb4b989d2f79fe04a3d8050b38f13642eb9bca787be65a40918f08ca63049b",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v19-2026-12-16/automation-factorial/renders/native/B/color_gain_held/probe.wav": "af82bd3bf80ae2216e5d0f43e90ee3ddaeae32dc9f1957eb775e885bba980c18",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v19-2026-12-16/automation-factorial/renders/native/B/fatness_color_held/probe.wav": "ffadc3734dda280fecc6b8d3ea51faa17bab995227490e2df8466dac6c2c5d47",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v19-2026-12-16/automation-factorial/renders/native/B/fatness_gain_held/probe.wav": "c9e232354ba61e2b1cd29aa0d84e5774fce44c7d2a66cf9eb32992735d404a21",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v19-2026-12-16/automation-factorial/renders/native/B/original/probe.wav": "8b5152c15757792392b6bcc2fef4ab436b2a268a33e63936567fb6563adba5e2",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v19-2026-12-16/automation-factorial/native-A.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v19-2026-12-16/automation-factorial/native-A.ATTEMPT.json": "7645e57ff9a3857ca7cc9d92ca1ad85db962c1feada59b55949eb2955f2f2a2d",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v19-2026-12-16/automation-factorial/WORKER-native-A.json": "bb680a7f36b6c0781fb3f932df6a0603998c1ff1c1299ea606959fe5c029e584",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v19-2026-12-16/automation-factorial/native-B.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v19-2026-12-16/automation-factorial/native-B.ATTEMPT.json": "2c46fe2f8af7b47c7427562f6615c530a1b9b09f31626439600dbbfd145ccf14",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v19-2026-12-16/automation-factorial/WORKER-native-B.json": "ef03cca1ec2ec05d3841fa5275d270f2cb2bc378cfcfd44e256feb177f85a239"
+  },
+  "outputs": 10,
+  "attempts": [
+    {
+      "command": [
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/.sdk-tools/zigenv/bin/python",
+        "-B",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v19-2026-12-16/automation-factorial/run.py",
+        "_native-worker",
+        "--repeat",
+        "A"
+      ],
+      "returncode": 0,
+      "timed_out": false,
+      "timeout_seconds": 1200,
+      "log": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v19-2026-12-16/automation-factorial/native-A.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/.sdk-tools/zigenv/bin/python",
+        "-B",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v19-2026-12-16/automation-factorial/run.py",
+        "_native-worker",
+        "--repeat",
+        "B"
+      ],
+      "returncode": 0,
+      "timed_out": false,
+      "timeout_seconds": 1200,
+      "log": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v19-2026-12-16/automation-factorial/native-B.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "original_cache_comparisons": [
+    {
+      "repeat": "A",
+      "raw": {
+        "pooled_stereo": {
+          "sample_word_count": 1279348,
+          "max_absolute_error_fs": 0.0,
+          "error_rms_fs": 0.0,
+          "mean_signed_error_fs": 0.0,
+          "numeric_nonzero_error_count": 0,
+          "different_float32_word_count": 0,
+          "signed_zero_only_difference_count": 0,
+          "word_exact": true,
+          "reference_rms_fs": 0.363326361148318,
+          "h0_rms_fs": 0.363326361148318,
+          "reference_peak_abs_fs": 0.9885520935058594,
+          "h0_peak_abs_fs": 0.9885520935058594,
+          "error_to_reference_rms_db_when_defined": {
+            "value": null,
+            "undefined_reason": "zero_linear_value"
+          },
+          "reference_rms_dbfs": {
+            "value": -8.794061815059605,
+            "undefined_reason": null
+          },
+          "reference_peak_dbfs": {
+            "value": -0.10000879658587648,
+            "undefined_reason": null
+          },
+          "h0_rms_dbfs": {
+            "value": -8.794061815059605,
+            "undefined_reason": null
+          },
+          "h0_peak_dbfs": {
+            "value": -0.10000879658587648,
+            "undefined_reason": null
+          }
+        },
+        "per_channel": [
+          {
+            "sample_word_count": 639674,
+            "max_absolute_error_fs": 0.0,
+            "error_rms_fs": 0.0,
+            "mean_signed_error_fs": 0.0,
+            "numeric_nonzero_error_count": 0,
+            "different_float32_word_count": 0,
+            "signed_zero_only_difference_count": 0,
+            "word_exact": true,
+            "reference_rms_fs": 0.3491524291314077,
+            "h0_rms_fs": 0.3491524291314077,
+            "reference_peak_abs_fs": 0.9885520935058594,
+            "h0_peak_abs_fs": 0.9885520935058594,
+            "error_to_reference_rms_db_when_defined": {
+              "value": null,
+              "undefined_reason": "zero_linear_value"
+            },
+            "reference_rms_dbfs": {
+              "value": -9.139698642575496,
+              "undefined_reason": null
+            },
+            "reference_peak_dbfs": {
+              "value": -0.10000879658587648,
+              "undefined_reason": null
+            },
+            "h0_rms_dbfs": {
+              "value": -9.139698642575496,
+              "undefined_reason": null
+            },
+            "h0_peak_dbfs": {
+              "value": -0.10000879658587648,
+              "undefined_reason": null
+            }
+          },
+          {
+            "sample_word_count": 639674,
+            "max_absolute_error_fs": 0.0,
+            "error_rms_fs": 0.0,
+            "mean_signed_error_fs": 0.0,
+            "numeric_nonzero_error_count": 0,
+            "different_float32_word_count": 0,
+            "signed_zero_only_difference_count": 0,
+            "word_exact": true,
+            "reference_rms_fs": 0.3769677315662354,
+            "h0_rms_fs": 0.3769677315662354,
+            "reference_peak_abs_fs": 0.9885520935058594,
+            "h0_peak_abs_fs": 0.9885520935058594,
+            "error_to_reference_rms_db_when_defined": {
+              "value": null,
+              "undefined_reason": "zero_linear_value"
+            },
+            "reference_rms_dbfs": {
+              "value": -8.473916476123174,
+              "undefined_reason": null
+            },
+            "reference_peak_dbfs": {
+              "value": -0.10000879658587648,
+              "undefined_reason": null
+            },
+            "h0_rms_dbfs": {
+              "value": -8.473916476123174,
+              "undefined_reason": null
+            },
+            "h0_peak_dbfs": {
+              "value": -0.10000879658587648,
+              "undefined_reason": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "repeat": "B",
+      "raw": {
+        "pooled_stereo": {
+          "sample_word_count": 1279348,
+          "max_absolute_error_fs": 0.0,
+          "error_rms_fs": 0.0,
+          "mean_signed_error_fs": 0.0,
+          "numeric_nonzero_error_count": 0,
+          "different_float32_word_count": 0,
+          "signed_zero_only_difference_count": 0,
+          "word_exact": true,
+          "reference_rms_fs": 0.363326361148318,
+          "h0_rms_fs": 0.363326361148318,
+          "reference_peak_abs_fs": 0.9885520935058594,
+          "h0_peak_abs_fs": 0.9885520935058594,
+          "error_to_reference_rms_db_when_defined": {
+            "value": null,
+            "undefined_reason": "zero_linear_value"
+          },
+          "reference_rms_dbfs": {
+            "value": -8.794061815059605,
+            "undefined_reason": null
+          },
+          "reference_peak_dbfs": {
+            "value": -0.10000879658587648,
+            "undefined_reason": null
+          },
+          "h0_rms_dbfs": {
+            "value": -8.794061815059605,
+            "undefined_reason": null
+          },
+          "h0_peak_dbfs": {
+            "value": -0.10000879658587648,
+            "undefined_reason": null
+          }
+        },
+        "per_channel": [
+          {
+            "sample_word_count": 639674,
+            "max_absolute_error_fs": 0.0,
+            "error_rms_fs": 0.0,
+            "mean_signed_error_fs": 0.0,
+            "numeric_nonzero_error_count": 0,
+            "different_float32_word_count": 0,
+            "signed_zero_only_difference_count": 0,
+            "word_exact": true,
+            "reference_rms_fs": 0.3491524291314077,
+            "h0_rms_fs": 0.3491524291314077,
+            "reference_peak_abs_fs": 0.9885520935058594,
+            "h0_peak_abs_fs": 0.9885520935058594,
+            "error_to_reference_rms_db_when_defined": {
+              "value": null,
+              "undefined_reason": "zero_linear_value"
+            },
+            "reference_rms_dbfs": {
+              "value": -9.139698642575496,
+              "undefined_reason": null
+            },
+            "reference_peak_dbfs": {
+              "value": -0.10000879658587648,
+              "undefined_reason": null
+            },
+            "h0_rms_dbfs": {
+              "value": -9.139698642575496,
+              "undefined_reason": null
+            },
+            "h0_peak_dbfs": {
+              "value": -0.10000879658587648,
+              "undefined_reason": null
+            }
+          },
+          {
+            "sample_word_count": 639674,
+            "max_absolute_error_fs": 0.0,
+            "error_rms_fs": 0.0,
+            "mean_signed_error_fs": 0.0,
+            "numeric_nonzero_error_count": 0,
+            "different_float32_word_count": 0,
+            "signed_zero_only_difference_count": 0,
+            "word_exact": true,
+            "reference_rms_fs": 0.3769677315662354,
+            "h0_rms_fs": 0.3769677315662354,
+            "reference_peak_abs_fs": 0.9885520935058594,
+            "h0_peak_abs_fs": 0.9885520935058594,
+            "error_to_reference_rms_db_when_defined": {
+              "value": null,
+              "undefined_reason": "zero_linear_value"
+            },
+            "reference_rms_dbfs": {
+              "value": -8.473916476123174,
+              "undefined_reason": null
+            },
+            "reference_peak_dbfs": {
+              "value": -0.10000879658587648,
+              "undefined_reason": null
+            },
+            "h0_rms_dbfs": {
+              "value": -8.473916476123174,
+              "undefined_reason": null
+            },
+            "h0_peak_dbfs": {
+              "value": -0.10000879658587648,
+              "undefined_reason": null
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "native_A_B_descriptive_pairs": [
+    {
+      "arm": "original",
+      "raw": {
+        "pooled_stereo": {
+          "sample_word_count": 1279348,
+          "max_absolute_error_fs": 0.0,
+          "error_rms_fs": 0.0,
+          "mean_signed_error_fs": 0.0,
+          "numeric_nonzero_error_count": 0,
+          "different_float32_word_count": 0,
+          "signed_zero_only_difference_count": 0,
+          "word_exact": true,
+          "reference_rms_fs": 0.363326361148318,
+          "h0_rms_fs": 0.363326361148318,
+          "reference_peak_abs_fs": 0.9885520935058594,
+          "h0_peak_abs_fs": 0.9885520935058594,
+          "error_to_reference_rms_db_when_defined": {
+            "value": null,
+            "undefined_reason": "zero_linear_value"
+          },
+          "reference_rms_dbfs": {
+            "value": -8.794061815059605,
+            "undefined_reason": null
+          },
+          "reference_peak_dbfs": {
+            "value": -0.10000879658587648,
+            "undefined_reason": null
+          },
+          "h0_rms_dbfs": {
+            "value": -8.794061815059605,
+            "undefined_reason": null
+          },
+          "h0_peak_dbfs": {
+            "value": -0.10000879658587648,
+            "undefined_reason": null
+          }
+        },
+        "per_channel": [
+          {
+            "sample_word_count": 639674,
+            "max_absolute_error_fs": 0.0,
+            "error_rms_fs": 0.0,
+            "mean_signed_error_fs": 0.0,
+            "numeric_nonzero_error_count": 0,
+            "different_float32_word_count": 0,
+            "signed_zero_only_difference_count": 0,
+            "word_exact": true,
+            "reference_rms_fs": 0.3491524291314077,
+            "h0_rms_fs": 0.3491524291314077,
+            "reference_peak_abs_fs": 0.9885520935058594,
+            "h0_peak_abs_fs": 0.9885520935058594,
+            "error_to_reference_rms_db_when_defined": {
+              "value": null,
+              "undefined_reason": "zero_linear_value"
+            },
+            "reference_rms_dbfs": {
+              "value": -9.139698642575496,
+              "undefined_reason": null
+            },
+            "reference_peak_dbfs": {
+              "value": -0.10000879658587648,
+              "undefined_reason": null
+            },
+            "h0_rms_dbfs": {
+              "value": -9.139698642575496,
+              "undefined_reason": null
+            },
+            "h0_peak_dbfs": {
+              "value": -0.10000879658587648,
+              "undefined_reason": null
+            }
+          },
+          {
+            "sample_word_count": 639674,
+            "max_absolute_error_fs": 0.0,
+            "error_rms_fs": 0.0,
+            "mean_signed_error_fs": 0.0,
+            "numeric_nonzero_error_count": 0,
+            "different_float32_word_count": 0,
+            "signed_zero_only_difference_count": 0,
+            "word_exact": true,
+            "reference_rms_fs": 0.3769677315662354,
+            "h0_rms_fs": 0.3769677315662354,
+            "reference_peak_abs_fs": 0.9885520935058594,
+            "h0_peak_abs_fs": 0.9885520935058594,
+            "error_to_reference_rms_db_when_defined": {
+              "value": null,
+              "undefined_reason": "zero_linear_value"
+            },
+            "reference_rms_dbfs": {
+              "value": -8.473916476123174,
+              "undefined_reason": null
+            },
+            "reference_peak_dbfs": {
+              "value": -0.10000879658587648,
+              "undefined_reason": null
+            },
+            "h0_rms_dbfs": {
+              "value": -8.473916476123174,
+              "undefined_reason": null
+            },
+            "h0_peak_dbfs": {
+              "value": -0.10000879658587648,
+              "undefined_reason": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "arm": "fatness_color_held",
+      "raw": {
+        "pooled_stereo": {
+          "sample_word_count": 1279348,
+          "max_absolute_error_fs": 0.0,
+          "error_rms_fs": 0.0,
+          "mean_signed_error_fs": 0.0,
+          "numeric_nonzero_error_count": 0,
+          "different_float32_word_count": 0,
+          "signed_zero_only_difference_count": 0,
+          "word_exact": true,
+          "reference_rms_fs": 0.24533634904111204,
+          "h0_rms_fs": 0.24533634904111204,
+          "reference_peak_abs_fs": 0.9885520935058594,
+          "h0_peak_abs_fs": 0.9885520935058594,
+          "error_to_reference_rms_db_when_defined": {
+            "value": null,
+            "undefined_reason": "zero_linear_value"
+          },
+          "reference_rms_dbfs": {
+            "value": -12.204762038849976,
+            "undefined_reason": null
+          },
+          "reference_peak_dbfs": {
+            "value": -0.10000879658587648,
+            "undefined_reason": null
+          },
+          "h0_rms_dbfs": {
+            "value": -12.204762038849976,
+            "undefined_reason": null
+          },
+          "h0_peak_dbfs": {
+            "value": -0.10000879658587648,
+            "undefined_reason": null
+          }
+        },
+        "per_channel": [
+          {
+            "sample_word_count": 639674,
+            "max_absolute_error_fs": 0.0,
+            "error_rms_fs": 0.0,
+            "mean_signed_error_fs": 0.0,
+            "numeric_nonzero_error_count": 0,
+            "different_float32_word_count": 0,
+            "signed_zero_only_difference_count": 0,
+            "word_exact": true,
+            "reference_rms_fs": 0.22814408506043773,
+            "h0_rms_fs": 0.22814408506043773,
+            "reference_peak_abs_fs": 0.9885520935058594,
+            "h0_peak_abs_fs": 0.9885520935058594,
+            "error_to_reference_rms_db_when_defined": {
+              "value": null,
+              "undefined_reason": "zero_linear_value"
+            },
+            "reference_rms_dbfs": {
+              "value": -12.835815728175959,
+              "undefined_reason": null
+            },
+            "reference_peak_dbfs": {
+              "value": -0.10000879658587648,
+              "undefined_reason": null
+            },
+            "h0_rms_dbfs": {
+              "value": -12.835815728175959,
+              "undefined_reason": null
+            },
+            "h0_peak_dbfs": {
+              "value": -0.10000879658587648,
+              "undefined_reason": null
+            }
+          },
+          {
+            "sample_word_count": 639674,
+            "max_absolute_error_fs": 0.0,
+            "error_rms_fs": 0.0,
+            "mean_signed_error_fs": 0.0,
+            "numeric_nonzero_error_count": 0,
+            "different_float32_word_count": 0,
+            "signed_zero_only_difference_count": 0,
+            "word_exact": true,
+            "reference_rms_fs": 0.261400315174983,
+            "h0_rms_fs": 0.261400315174983,
+            "reference_peak_abs_fs": 0.9885520935058594,
+            "h0_peak_abs_fs": 0.9885520935058594,
+            "error_to_reference_rms_db_when_defined": {
+              "value": null,
+              "undefined_reason": "zero_linear_value"
+            },
+            "reference_rms_dbfs": {
+              "value": -11.653877862372426,
+              "undefined_reason": null
+            },
+            "reference_peak_dbfs": {
+              "value": -0.10000879658587648,
+              "undefined_reason": null
+            },
+            "h0_rms_dbfs": {
+              "value": -11.653877862372426,
+              "undefined_reason": null
+            },
+            "h0_peak_dbfs": {
+              "value": -0.10000879658587648,
+              "undefined_reason": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "arm": "fatness_gain_held",
+      "raw": {
+        "pooled_stereo": {
+          "sample_word_count": 1279348,
+          "max_absolute_error_fs": 0.0,
+          "error_rms_fs": 0.0,
+          "mean_signed_error_fs": 0.0,
+          "numeric_nonzero_error_count": 0,
+          "different_float32_word_count": 0,
+          "signed_zero_only_difference_count": 0,
+          "word_exact": true,
+          "reference_rms_fs": 0.14719161013312396,
+          "h0_rms_fs": 0.14719161013312396,
+          "reference_peak_abs_fs": 0.9885520935058594,
+          "h0_peak_abs_fs": 0.9885520935058594,
+          "error_to_reference_rms_db_when_defined": {
+            "value": null,
+            "undefined_reason": "zero_linear_value"
+          },
+          "reference_rms_dbfs": {
+            "value": -16.64233887833048,
+            "undefined_reason": null
+          },
+          "reference_peak_dbfs": {
+            "value": -0.10000879658587648,
+            "undefined_reason": null
+          },
+          "h0_rms_dbfs": {
+            "value": -16.64233887833048,
+            "undefined_reason": null
+          },
+          "h0_peak_dbfs": {
+            "value": -0.10000879658587648,
+            "undefined_reason": null
+          }
+        },
+        "per_channel": [
+          {
+            "sample_word_count": 639674,
+            "max_absolute_error_fs": 0.0,
+            "error_rms_fs": 0.0,
+            "mean_signed_error_fs": 0.0,
+            "numeric_nonzero_error_count": 0,
+            "different_float32_word_count": 0,
+            "signed_zero_only_difference_count": 0,
+            "word_exact": true,
+            "reference_rms_fs": 0.1482622972627358,
+            "h0_rms_fs": 0.1482622972627358,
+            "reference_peak_abs_fs": 0.9885520935058594,
+            "h0_peak_abs_fs": 0.9885520935058594,
+            "error_to_reference_rms_db_when_defined": {
+              "value": null,
+              "undefined_reason": "zero_linear_value"
+            },
+            "reference_rms_dbfs": {
+              "value": -16.57938549898941,
+              "undefined_reason": null
+            },
+            "reference_peak_dbfs": {
+              "value": -0.10000879658587648,
+              "undefined_reason": null
+            },
+            "h0_rms_dbfs": {
+              "value": -16.57938549898941,
+              "undefined_reason": null
+            },
+            "h0_peak_dbfs": {
+              "value": -0.10000879658587648,
+              "undefined_reason": null
+            }
+          },
+          {
+            "sample_word_count": 639674,
+            "max_absolute_error_fs": 0.0,
+            "error_rms_fs": 0.0,
+            "mean_signed_error_fs": 0.0,
+            "numeric_nonzero_error_count": 0,
+            "different_float32_word_count": 0,
+            "signed_zero_only_difference_count": 0,
+            "word_exact": true,
+            "reference_rms_fs": 0.1461130774350444,
+            "h0_rms_fs": 0.1461130774350444,
+            "reference_peak_abs_fs": 0.9885520935058594,
+            "h0_peak_abs_fs": 0.9885520935058594,
+            "error_to_reference_rms_db_when_defined": {
+              "value": null,
+              "undefined_reason": "zero_linear_value"
+            },
+            "reference_rms_dbfs": {
+              "value": -16.70621824069698,
+              "undefined_reason": null
+            },
+            "reference_peak_dbfs": {
+              "value": -0.10000879658587648,
+              "undefined_reason": null
+            },
+            "h0_rms_dbfs": {
+              "value": -16.70621824069698,
+              "undefined_reason": null
+            },
+            "h0_peak_dbfs": {
+              "value": -0.10000879658587648,
+              "undefined_reason": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "arm": "color_gain_held",
+      "raw": {
+        "pooled_stereo": {
+          "sample_word_count": 1279348,
+          "max_absolute_error_fs": 0.0,
+          "error_rms_fs": 0.0,
+          "mean_signed_error_fs": 0.0,
+          "numeric_nonzero_error_count": 0,
+          "different_float32_word_count": 0,
+          "signed_zero_only_difference_count": 0,
+          "word_exact": true,
+          "reference_rms_fs": 0.3020289303581825,
+          "h0_rms_fs": 0.3020289303581825,
+          "reference_peak_abs_fs": 0.9885520935058594,
+          "h0_peak_abs_fs": 0.9885520935058594,
+          "error_to_reference_rms_db_when_defined": {
+            "value": null,
+            "undefined_reason": "zero_linear_value"
+          },
+          "reference_rms_dbfs": {
+            "value": -10.399029108197869,
+            "undefined_reason": null
+          },
+          "reference_peak_dbfs": {
+            "value": -0.10000879658587648,
+            "undefined_reason": null
+          },
+          "h0_rms_dbfs": {
+            "value": -10.399029108197869,
+            "undefined_reason": null
+          },
+          "h0_peak_dbfs": {
+            "value": -0.10000879658587648,
+            "undefined_reason": null
+          }
+        },
+        "per_channel": [
+          {
+            "sample_word_count": 639674,
+            "max_absolute_error_fs": 0.0,
+            "error_rms_fs": 0.0,
+            "mean_signed_error_fs": 0.0,
+            "numeric_nonzero_error_count": 0,
+            "different_float32_word_count": 0,
+            "signed_zero_only_difference_count": 0,
+            "word_exact": true,
+            "reference_rms_fs": 0.28964880649845065,
+            "h0_rms_fs": 0.28964880649845065,
+            "reference_peak_abs_fs": 0.9885520935058594,
+            "h0_peak_abs_fs": 0.9885520935058594,
+            "error_to_reference_rms_db_when_defined": {
+              "value": null,
+              "undefined_reason": "zero_linear_value"
+            },
+            "reference_rms_dbfs": {
+              "value": -10.762565133542218,
+              "undefined_reason": null
+            },
+            "reference_peak_dbfs": {
+              "value": -0.10000879658587648,
+              "undefined_reason": null
+            },
+            "h0_rms_dbfs": {
+              "value": -10.762565133542218,
+              "undefined_reason": null
+            },
+            "h0_peak_dbfs": {
+              "value": -0.10000879658587648,
+              "undefined_reason": null
+            }
+          },
+          {
+            "sample_word_count": 639674,
+            "max_absolute_error_fs": 0.0,
+            "error_rms_fs": 0.0,
+            "mean_signed_error_fs": 0.0,
+            "numeric_nonzero_error_count": 0,
+            "different_float32_word_count": 0,
+            "signed_zero_only_difference_count": 0,
+            "word_exact": true,
+            "reference_rms_fs": 0.3139211978198332,
+            "h0_rms_fs": 0.3139211978198332,
+            "reference_peak_abs_fs": 0.9885520935058594,
+            "h0_peak_abs_fs": 0.9885520935058594,
+            "error_to_reference_rms_db_when_defined": {
+              "value": null,
+              "undefined_reason": "zero_linear_value"
+            },
+            "reference_rms_dbfs": {
+              "value": -10.063587143447393,
+              "undefined_reason": null
+            },
+            "reference_peak_dbfs": {
+              "value": -0.10000879658587648,
+              "undefined_reason": null
+            },
+            "h0_rms_dbfs": {
+              "value": -10.063587143447393,
+              "undefined_reason": null
+            },
+            "h0_peak_dbfs": {
+              "value": -0.10000879658587648,
+              "undefined_reason": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "arm": "all_controls_held",
+      "raw": {
+        "pooled_stereo": {
+          "sample_word_count": 1279348,
+          "max_absolute_error_fs": 0.0,
+          "error_rms_fs": 0.0,
+          "mean_signed_error_fs": 0.0,
+          "numeric_nonzero_error_count": 0,
+          "different_float32_word_count": 0,
+          "signed_zero_only_difference_count": 0,
+          "word_exact": true,
+          "reference_rms_fs": 0.1429369104276492,
+          "h0_rms_fs": 0.1429369104276492,
+          "reference_peak_abs_fs": 0.9885520339012146,
+          "h0_peak_abs_fs": 0.9885520339012146,
+          "error_to_reference_rms_db_when_defined": {
+            "value": null,
+            "undefined_reason": "zero_linear_value"
+          },
+          "reference_rms_dbfs": {
+            "value": -16.897112187627577,
+            "undefined_reason": null
+          },
+          "reference_peak_dbfs": {
+            "value": -0.10000932030069684,
+            "undefined_reason": null
+          },
+          "h0_rms_dbfs": {
+            "value": -16.897112187627577,
+            "undefined_reason": null
+          },
+          "h0_peak_dbfs": {
+            "value": -0.10000932030069684,
+            "undefined_reason": null
+          }
+        },
+        "per_channel": [
+          {
+            "sample_word_count": 639674,
+            "max_absolute_error_fs": 0.0,
+            "error_rms_fs": 0.0,
+            "mean_signed_error_fs": 0.0,
+            "numeric_nonzero_error_count": 0,
+            "different_float32_word_count": 0,
+            "signed_zero_only_difference_count": 0,
+            "word_exact": true,
+            "reference_rms_fs": 0.14410490548108476,
+            "h0_rms_fs": 0.14410490548108476,
+            "reference_peak_abs_fs": 0.9885478019714355,
+            "h0_peak_abs_fs": 0.9885478019714355,
+            "error_to_reference_rms_db_when_defined": {
+              "value": null,
+              "undefined_reason": "zero_linear_value"
+            },
+            "reference_rms_dbfs": {
+              "value": -16.826424701956874,
+              "undefined_reason": null
+            },
+            "reference_peak_dbfs": {
+              "value": -0.10004650413365256,
+              "undefined_reason": null
+            },
+            "h0_rms_dbfs": {
+              "value": -16.826424701956874,
+              "undefined_reason": null
+            },
+            "h0_peak_dbfs": {
+              "value": -0.10004650413365256,
+              "undefined_reason": null
+            }
+          },
+          {
+            "sample_word_count": 639674,
+            "max_absolute_error_fs": 0.0,
+            "error_rms_fs": 0.0,
+            "mean_signed_error_fs": 0.0,
+            "numeric_nonzero_error_count": 0,
+            "different_float32_word_count": 0,
+            "signed_zero_only_difference_count": 0,
+            "word_exact": true,
+            "reference_rms_fs": 0.14175929225800768,
+            "h0_rms_fs": 0.14175929225800768,
+            "reference_peak_abs_fs": 0.9885520339012146,
+            "h0_peak_abs_fs": 0.9885520339012146,
+            "error_to_reference_rms_db_when_defined": {
+              "value": null,
+              "undefined_reason": "zero_linear_value"
+            },
+            "reference_rms_dbfs": {
+              "value": -16.9689692738709,
+              "undefined_reason": null
+            },
+            "reference_peak_dbfs": {
+              "value": -0.10000932030069684,
+              "undefined_reason": null
+            },
+            "h0_rms_dbfs": {
+              "value": -16.9689692738709,
+              "undefined_reason": null
+            },
+            "h0_peak_dbfs": {
+              "value": -0.10000932030069684,
+              "undefined_reason": null
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "output_inventory": {
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v19-2026-12-16/automation-factorial/renders/native/A/all_controls_held/probe.wav": "58eb4b989d2f79fe04a3d8050b38f13642eb9bca787be65a40918f08ca63049b",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v19-2026-12-16/automation-factorial/renders/native/A/color_gain_held/probe.wav": "af82bd3bf80ae2216e5d0f43e90ee3ddaeae32dc9f1957eb775e885bba980c18",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v19-2026-12-16/automation-factorial/renders/native/A/fatness_color_held/probe.wav": "ffadc3734dda280fecc6b8d3ea51faa17bab995227490e2df8466dac6c2c5d47",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v19-2026-12-16/automation-factorial/renders/native/A/fatness_gain_held/probe.wav": "c9e232354ba61e2b1cd29aa0d84e5774fce44c7d2a66cf9eb32992735d404a21",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v19-2026-12-16/automation-factorial/renders/native/A/original/probe.wav": "8b5152c15757792392b6bcc2fef4ab436b2a268a33e63936567fb6563adba5e2",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v19-2026-12-16/automation-factorial/renders/native/B/all_controls_held/probe.wav": "58eb4b989d2f79fe04a3d8050b38f13642eb9bca787be65a40918f08ca63049b",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v19-2026-12-16/automation-factorial/renders/native/B/color_gain_held/probe.wav": "af82bd3bf80ae2216e5d0f43e90ee3ddaeae32dc9f1957eb775e885bba980c18",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v19-2026-12-16/automation-factorial/renders/native/B/fatness_color_held/probe.wav": "ffadc3734dda280fecc6b8d3ea51faa17bab995227490e2df8466dac6c2c5d47",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v19-2026-12-16/automation-factorial/renders/native/B/fatness_gain_held/probe.wav": "c9e232354ba61e2b1cd29aa0d84e5774fce44c7d2a66cf9eb32992735d404a21",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v19-2026-12-16/automation-factorial/renders/native/B/original/probe.wav": "8b5152c15757792392b6bcc2fef4ab436b2a268a33e63936567fb6563adba5e2"
+  },
+  "baseline_full_word_exact": true
+}

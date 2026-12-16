@@ -1,0 +1,357 @@
+{
+  "status": "CLOSED_HISTORICAL_METADATA_EXTRACT_ONLY_NO_NEW_PREDICTION_OR_AUDIO",
+  "source_files": {
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v6-2026-12-15/color-b0-boundaries/DECLARATION.json": "0c3442b39629c66e9fa3e9c72f2905fc7c4143a4436cc8eca7091c591e528921",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v6-2026-12-15/color-b0-boundaries/EXECUTION-LOCK.json": "9b70a312f030443d62f0b9dedde170f31a67e56417000e4928eaf96f6cff15cc",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v6-2026-12-15/color-b0-boundaries/README.md": "21a60bec6a9e3f496bc291257376b187f85056c290724e0ec13e676716302173",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v6-2026-12-15/color-b0-boundaries/RESULTS.json": "497da817239e738b7ab4ece56ba340561a3165af9dc793c026e9ffed5f4cf6f7",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v12-2026-12-16/callback-color-phase/RESULTS.json": "529d4e6ed7c382797bc455d771d0ef5f63691c881e75ff530795b34e4b4356a9",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v12-2026-12-16/callback-color-phase/run.py": "591ecf693c235ebe4440353da67f9aa3eef73199d37aa9e8ac20d6d322347c91"
+  },
+  "V6": {
+    "declaration": {
+      "status": "FEASIBILITY_AND_NEXT_EXPERIMENT_ONLY_NOT_RUN",
+      "rate": 96000,
+      "host_block": 128,
+      "warmup_cycles": 0,
+      "event_frame": 288000,
+      "event_mod32": 0,
+      "directions": [
+        {
+          "name": "up",
+          "before": 0.11,
+          "after": 1.0,
+          "guard_before_hz": 40.0,
+          "guard_after_hz": 6720.0
+        },
+        {
+          "name": "down",
+          "before": 1.0,
+          "after": 0.11,
+          "guard_before_hz": 6720.0,
+          "guard_after_hz": 40.0
+        }
+      ],
+      "pulse_offsets": [
+        -1,
+        0,
+        1,
+        2,
+        30,
+        31,
+        32,
+        33,
+        34,
+        62,
+        63,
+        64,
+        65,
+        94,
+        95,
+        96,
+        97
+      ],
+      "scope": "Fixed proposed sample-boundary discriminator. No new coefficient formula, fit, gain normalization, time alignment, general update law, or equivalence claim. Stop isolated interpretation on any FEASIBILITY.md gate failure; do not retune a guard under this declaration."
+    },
+    "event_mod128": 0,
+    "execution_lock": {
+      "status": "ALL_INPUTS_PLANS_PREDICTIONS_FROZEN_BEFORE_AUDIO",
+      "recordings": 140,
+      "declaration_sha256": "0c3442b39629c66e9fa3e9c72f2905fc7c4143a4436cc8eca7091c591e528921"
+    },
+    "completed_result_all_isolation_checks_pass": false,
+    "completed_result_gates": [
+      {
+        "family": "up",
+        "right_scalar_exact": false,
+        "quarter_peak": 9.799996405490674e-06,
+        "longest_quiet_frames_after_prime": 94144,
+        "longest_quiet_frames_postsettling": 128,
+        "right_unchanged_by_every_left_probe": true,
+        "left_scalar_max_error": 3.0517578125004e-05,
+        "direct_bits_all_corroborated": false,
+        "all_pass": false
+      },
+      {
+        "family": "down",
+        "right_scalar_exact": true,
+        "quarter_peak": 6.15389626545948e-06,
+        "longest_quiet_frames_after_prime": 485,
+        "longest_quiet_frames_postsettling": 485,
+        "right_unchanged_by_every_left_probe": true,
+        "left_scalar_max_error": 0.0,
+        "direct_bits_all_corroborated": true,
+        "all_pass": true
+      }
+    ],
+    "down_diagnostic": {
+      "family": "down",
+      "isolated_interpretation_allowed": true,
+      "adjacent_increments": [
+        {
+          "later_offset": 0,
+          "bit_increment": 0
+        },
+        {
+          "later_offset": 1,
+          "bit_increment": -126
+        },
+        {
+          "later_offset": 2,
+          "bit_increment": -126
+        },
+        {
+          "later_offset": 31,
+          "bit_increment": -126
+        },
+        {
+          "later_offset": 32,
+          "bit_increment": -126
+        },
+        {
+          "later_offset": 33,
+          "bit_increment": -3875
+        },
+        {
+          "later_offset": 34,
+          "bit_increment": -3875
+        },
+        {
+          "later_offset": 63,
+          "bit_increment": -3875
+        },
+        {
+          "later_offset": 64,
+          "bit_increment": -3875
+        },
+        {
+          "later_offset": 65,
+          "bit_increment": -3629
+        },
+        {
+          "later_offset": 95,
+          "bit_increment": -3629
+        },
+        {
+          "later_offset": 96,
+          "bit_increment": -3629
+        },
+        {
+          "later_offset": 97,
+          "bit_increment": -3398
+        }
+      ],
+      "held32_compatible": false
+    },
+    "scope_conclusion": "Down passes; up fails isolation and is ineligible. All declared phases coincide at the event. Adjacent word-increment changes at 33/65/97 are sparse single-history evidence, not an off-grid clock discriminator.",
+    "declaration_initial_status_not_misrepresented_as_unexecuted_results": true
+  },
+  "V12": {
+    "passed_existing_data_mechanism_gate": false,
+    "all_five_gates": {
+      "all822_record_max_RMS_and_passloss": false,
+      "overall_mean_RMS_nonincrease": false,
+      "all18_cohort_mean_RMS_nonincrease": false,
+      "macro441_delayed_jumps_complete_max_strictly_improved": false,
+      "macro441_delayed_jumps_complete_RMS_strictly_improved": false
+    },
+    "complete_records": 822,
+    "pictured_target_complete_stored_row": {
+      "key": "main-r44100-delayed/automation_jumps/probe.wav",
+      "job": "main-r44100-delayed",
+      "case": "automation_jumps",
+      "kind": "main",
+      "family": "automation",
+      "rate": 44100,
+      "history": "delayed",
+      "block": 128,
+      "prefix": 353024,
+      "before": {
+        "peak_FS": 0.967933502048254,
+        "rms_FS": 0.018129300643019583,
+        "reference_rms_FS": 0.36267137699962787,
+        "relative_rms_db": -26.022644603912894,
+        "relative_rms_percent": 4.998823119983407,
+        "bitwise_exact": false,
+        "numerically_exact": false,
+        "equal_words": 171336,
+        "words": 1279348,
+        "peak_pass": false,
+        "numeric_gate_pass": false,
+        "peak_at_frame_channel": [
+          353175,
+          1
+        ]
+      },
+      "after": {
+        "peak_FS": 0.9679336212575436,
+        "rms_FS": 0.018129544252234852,
+        "reference_rms_FS": 0.36267137699962787,
+        "relative_rms_db": -26.02252788961795,
+        "equal_words": 171351,
+        "words": 1279348,
+        "bitwise_exact": false,
+        "peak_pass": false,
+        "numeric_gate_pass": false,
+        "count_above_1e_minus6": 168633,
+        "peak_at_frame_channel": [
+          353175,
+          1
+        ]
+      },
+      "max_delta_FS": 1.1920928955078125e-07,
+      "RMS_delta_FS": 2.4360921526897505e-07,
+      "strict_max_regression": true,
+      "strict_RMS_regression": true,
+      "max_tie": false,
+      "RMS_tie": false,
+      "passes_per_record_gate": true,
+      "first100ms": {
+        "peak_FS": 0.9679336212575436,
+        "rms_FS": 0.21830979631780237,
+        "reference_rms_FS": 0.07356846080385464,
+        "relative_rms_db": 9.447631091979753,
+        "equal_words": 2,
+        "words": 8820,
+        "bitwise_exact": false,
+        "peak_pass": false,
+        "numeric_gate_pass": false,
+        "count_above_1e_minus6": 8476,
+        "peak_at_frame_channel": [
+          151,
+          1
+        ]
+      },
+      "post100ms": {
+        "peak_FS": 0.011993825435638428,
+        "rms_FS": 0.0005028365314670876,
+        "reference_rms_FS": 0.5459108660219617,
+        "relative_rms_db": -60.713898335287354,
+        "equal_words": 171349,
+        "words": 564480,
+        "bitwise_exact": false,
+        "peak_pass": false,
+        "numeric_gate_pass": false,
+        "count_above_1e_minus6": 160157,
+        "peak_at_frame_channel": [
+          71933,
+          0
+        ]
+      },
+      "output": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v12-2026-12-16/callback-color-phase/renders/callback-phase/main-r44100-delayed/automation_jumps/probe.wav",
+      "sha256": "f0128b72409240e1d9a12c4c99b6099cdf60c9543f93d8bd20053582a4802b12",
+      "raw_audio_sha256": "50aa46671021b5911a00453a5d320d9e4fcc0cab05c5a3d50fe495fe41cc6697",
+      "public_requested_initial": [
+        0.800000011920929,
+        0.17299999296665192,
+        0.4189999997615814,
+        0.5809999704360962
+      ],
+      "public_requested_events": [
+        {
+          "frame": 353025,
+          "values": [
+            0.800000011920929,
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "frame": 353055,
+          "values": [
+            0.800000011920929,
+            1.0,
+            0.0,
+            1.0
+          ]
+        },
+        {
+          "frame": 353087,
+          "values": [
+            0.800000011920929,
+            0.13699999451637268,
+            0.6190000176429749,
+            0.28299999237060547
+          ]
+        },
+        {
+          "frame": 353088,
+          "values": [
+            0.800000011920929,
+            0.8629999756813049,
+            0.07100000232458115,
+            0.7310000061988831
+          ]
+        },
+        {
+          "frame": 353089,
+          "values": [
+            0.800000011920929,
+            0.5,
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "frame": 369341,
+          "values": [
+            0.800000011920929,
+            0.017000000923871994,
+            0.9129999876022339,
+            0.04699999839067459
+          ]
+        },
+        {
+          "frame": 393155,
+          "values": [
+            0.800000011920929,
+            0.9369999766349792,
+            0.22699999809265137,
+            0.953000009059906
+          ]
+        },
+        {
+          "frame": 429317,
+          "values": [
+            0.800000011920929,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "frame": 477827,
+          "values": [
+            0.800000011920929,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "frame": 545741,
+          "values": [
+            0.800000011920929,
+            0.6190000176429749,
+            0.34700000286102295,
+            0.8270000219345093
+          ]
+        },
+        {
+          "frame": 582785,
+          "values": [
+            0.800000011920929,
+            0.17299999296665192,
+            0.4189999997615814,
+            0.5809999704360962
+          ]
+        }
+      ]
+    },
+    "scope_conclusion": "Both stored complete raw target metrics worsen. The unchanged peak frame is not a latency result. Old endpoint at callback phase zero is not necessarily the interrupted ramp otherwise-emitted coefficient."
+  },
+  "read_scope": "Closed historical JSON/report metadata and source bytes only; no DSP source import/execution, new model math or predictions, target/coefficient array inspection, PCM, grid, build, Git, production, device or active experiment access.",
+  "old_rejections_preserved": true,
+  "no_candidate_selected_or_implemented": true
+}

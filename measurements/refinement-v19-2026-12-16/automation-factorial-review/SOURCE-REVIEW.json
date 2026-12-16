@@ -1,0 +1,142 @@
+{
+  "status": "PASS_INDEPENDENT_FIVE_ARM_FACTORIAL_SOURCE_REVIEW_ONLY",
+  "all_required_source_controls_pass": true,
+  "source_input_plan_lock_sha256": "a0fecf215e6cb5c916a9fbd8fe024119134461c0530aba2f5e3658e656c20b7e",
+  "source_input_plan_lock_file": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v19-2026-12-16/automation-factorial/SOURCE-INPUT-PLAN-LOCK.json",
+  "prepared_handoff_sha256": "c8bf0e75ec47e5d9cf398206d7db7f7dae5d9969747a7672077fb182f77c99df",
+  "source_adaptation_patch_sha256": "a884b7bb045ec7b3ba586e5aa169005d25b6225d0132afb89fb949a32118dc52",
+  "human_report_sha256": "712bf538d26d44480adfad0b8887a55add9b5d0d4f4c4462fb49d77df02e9b88",
+  "source_checks": {
+    "all14_local_source_metadata_hashes_exact": true,
+    "five_original_plus_missing_masks_exact_initial_and_all11events": true,
+    "all_original_setter_counts_orders_cuts_unheld_words_constantOutput_preserved": true,
+    "same_input_frozen_artifact_runtime_maps_reused_no_new_inventory": true,
+    "two_process_repeats_fresh_arm_instances_10perrole_30total": true,
+    "metric_and_original14synthetic_source_byte_exact": true,
+    "native_failure_buffer_helper_byte_exact": true,
+    "full_stereo_fixed_windows_events_raw_metrics_and_witnesses_unchanged": true,
+    "native2_word_cache_actual10_word_parity_before_reference": true,
+    "reference5_word_repeats_and_original2_numeric_cache_gates_strict_before_analyze": true,
+    "original_gate_thresholds_no_retry_variant_or_correction": true,
+    "cross_batch_startup_drive_and_private_stage_confounds_retained": true
+  },
+  "unchanged_common_function_bodies": {
+    "read": true,
+    "sha": true,
+    "dump": true,
+    "verify": true,
+    "inventory": true,
+    "word": true,
+    "same_parameters": true,
+    "proposal": true,
+    "plans": true,
+    "validate_plans": true,
+    "callback_schedule": true,
+    "runtime_identity": true,
+    "receipt": true,
+    "authorization_snapshot": true,
+    "output": true,
+    "source_arm": true,
+    "receipt_header": true
+  },
+  "source_hashes": {
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v19-2026-12-16/automation-factorial/common.py": "ca067bbea08922cfb66aadf1059c4301cd3991f74e6a0ec834bced697be23ecc",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v19-2026-12-16/automation-factorial/run.py": "a724f00b59bb022bbdf336fdda4c415d08e716ed559be61b3090f0c308dfec24",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v19-2026-12-16/automation-factorial/metrics.py": "ca34017d3dcd95b835813a4426b229570875ccd160376d7cc3e318543e2e7f92",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v19-2026-12-16/automation-factorial/synthetic_controls.py": "7d3dd50affcf768b8babafb29ff437567acffe763bfe57bd6d5ad0f1bd602b43",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v19-2026-12-16/automation-factorial/PROPOSAL.json": "60b8ddeebdbe08f295d1ad72b1d105c9e3d033b8c0d9345a1726d7f5d63ab97c",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v19-2026-12-16/automation-factorial/REFERENCES.json": "986b5559149d16d747534490b83dea60e878e1e88065964f2253dd46fcb1ff3a",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v19-2026-12-16/automation-factorial/native-plan.json": "8b7321f6caf42be1721af80281ea06d4033267b3f3d05aa5b594f885dfaacd33",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v19-2026-12-16/automation-factorial/actual-plan.json": "7e27f8a5029cada2e0fe41915c73619042e263b6df506f6b479ad61d41e2972f",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v19-2026-12-16/automation-factorial/reference-plan.json": "127a0919d63b60ae01dec542164243bf740c4420e717611a98ea14008593a22c",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v19-2026-12-16/automation-factorial/STAGE-CONTRACT.md": "c86f210a833ffffddb7198bf2663d5628220ecadab57b95b93f0073eeb40197c"
+  },
+  "future_stage_commands": {
+    "synthetic": {
+      "cwd": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v19-2026-12-16/automation-factorial",
+      "argv": [
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/.sdk-tools/zigenv/bin/python",
+        "-B",
+        "run.py",
+        "synthetic"
+      ]
+    },
+    "native": {
+      "cwd": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v19-2026-12-16/automation-factorial",
+      "argv": [
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/.sdk-tools/zigenv/bin/python",
+        "-B",
+        "run.py",
+        "native"
+      ]
+    },
+    "actual": {
+      "cwd": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v19-2026-12-16/automation-factorial",
+      "argv": [
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/.sdk-tools/zigenv/bin/python",
+        "-B",
+        "run.py",
+        "actual"
+      ]
+    },
+    "reference": {
+      "cwd": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v19-2026-12-16/automation-factorial",
+      "argv": [
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/.sdk-tools/zigenv/bin/python",
+        "-B",
+        "run.py",
+        "reference"
+      ]
+    },
+    "analyze": {
+      "cwd": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v19-2026-12-16/automation-factorial",
+      "argv": [
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/.sdk-tools/zigenv/bin/python",
+        "-B",
+        "run.py",
+        "analyze"
+      ]
+    }
+  },
+  "ordered_GO_dependency_receipt_keys": {
+    "synthetic": [],
+    "native": [
+      "synthetic"
+    ],
+    "actual": [
+      "synthetic",
+      "native"
+    ],
+    "reference": [
+      "synthetic",
+      "native",
+      "actual"
+    ],
+    "analyze": [
+      "synthetic",
+      "native",
+      "actual",
+      "reference"
+    ]
+  },
+  "freeze_schema": {
+    "source_input_plan_lock_sha256": "a0fecf215e6cb5c916a9fbd8fe024119134461c0530aba2f5e3658e656c20b7e",
+    "records_per_role": 10,
+    "shared_inputs": 1,
+    "independent_source_review": {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v19-2026-12-16/automation-factorial-review/SOURCE-REVIEW.json",
+      "sha256": "Root binds final review SHA256"
+    }
+  },
+  "stage_GO_schema": "Same reviewed original stage/authorized/freeze/input-lock/review object and ordered receipt SHAs; ALL dependencies require passing controls, including reference before analyze.",
+  "no_execution_authorized_by_review": true,
+  "not_executed": [
+    "prepared imports",
+    "synthetic or numerical controls",
+    "WAV read/hash/decode",
+    "new input/artifact/runtime inventory",
+    "model/native/DSP/host/build",
+    "sourcefreeze/GO",
+    "Git/device/V18 edits"
+  ]
+}

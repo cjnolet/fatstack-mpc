@@ -1,0 +1,39 @@
+--- original/run_checked.py
++++ corrected/run_checked.py
+@@ -68,16 +68,30 @@
+         stream.write(go.read_bytes())
+     command = [sys.executable, '-B', *COMMANDS[stage]]
+     log = OUT / ('EXECUTION-' + stage + '.log')
++    returncode, timed_out, call_error, runtime_error = None, False, None, None
++    after = None
+     with log.open('x') as stream:
+-        result = subprocess.run(command, cwd=STUDY, stdout=stream, stderr=subprocess.STDOUT,
+-            timeout=1800, check=False)
+-    after = verify_runtime()
+-    assert before == after
++        try:
++            result = subprocess.run(command, cwd=STUDY, stdout=stream, stderr=subprocess.STDOUT,
++                timeout=1800, check=False)
++            returncode = result.returncode
++        except subprocess.TimeoutExpired as error:
++            timed_out, call_error = True, repr(error)
++        except BaseException as error:
++            call_error = repr(error)
++        finally:
++            try:
++                after = verify_runtime()
++            except BaseException as error:
++                runtime_error = repr(error)
+     dump(OUT / ('EXECUTION-' + stage + '.json'), {'stage': stage, 'command': command,
+-        'returncode': result.returncode, 'before': before, 'after': after,
++        'returncode': returncode, 'timed_out': timed_out, 'timeout_seconds': 1800,
++        'call_error': call_error, 'post_runtime_error': runtime_error,
++        'before': before, 'after': after,
+         'authorization_sha256': sha(auth), 'log_path': str(log), 'log_sha256': sha(log),
+         'all_child_partial_outputs_preserved': True})
+-    assert result.returncode == 0, (stage, result.returncode, str(log))
++    assert call_error is None and runtime_error is None and before == after and returncode == 0, (
++        stage, returncode, timed_out, call_error, runtime_error, str(log))
+     print(stage + ' completed; Python runtime checked before and after.', flush=True)
+ 
+ if __name__ == '__main__':

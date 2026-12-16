@@ -1,0 +1,90 @@
+{
+  "status": "INDEPENDENT_SOURCE_DESIGN_CONSISTENT_PENDING_IMPLEMENTATION_PACKET_REVIEW",
+  "design_all_required_controls_pass": true,
+  "implementation_source_review_complete": false,
+  "no_build_or_numerical_GO_implied": true,
+  "reviewed_files": {
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v19-2026-12-16/sleep-target-snap-proposal/PROPOSAL.md": "e44f62d025bcb65bfecc1cd7fc88b73ee36f7e47184b3f05932b4df39ea9ce6a",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v19-2026-12-16/sleep-target-snap-proposal/SOURCE-PINS.json": "812fc346e6c673520003d63803fdb4ec015362c36fa84c34557d75d9cf69a150",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v19-2026-12-16/sleep-target-snap-proposal/FINAL-RECEIPT.json": "45b2061efcfa4efd374997e8bd6368c3c71869929b9fa341e1c7e5ea63ebbeba",
+    "/Users/cnolet/.codex/worktrees/fatstack-scalar-028/FATSTACK/plugins/Fatstack/src/Fatstack.cpp": "094ab6adf4a71f3d5a1e1dfc22bfb137eb2d880c4c1735dfb26636ef736d7b5b"
+  },
+  "canonical_source_lines": {
+    "IdleGate_begin_end": [
+      160,
+      179
+    ],
+    "process_targets_and_chunking": [
+      289,
+      318
+    ],
+    "consumed_control_conversions": [
+      338,
+      341
+    ],
+    "Gain_own_begin_audio_end": [
+      383,
+      387
+    ],
+    "compressor_own_begin_envelope_audio_end": [
+      388,
+      409
+    ]
+  },
+  "findings": [
+    {
+      "id": "D1_one_graph",
+      "pass": true,
+      "finding": "Exactly inputGainState(stage3), makeupDbState and thresholdState(stage4) change while their own current chunk begins asleep. Output, knee, Color, HP and target mappings remain outside scope."
+    },
+    {
+      "id": "D2_current_own_begin",
+      "pass": true,
+      "finding": "Own begin return value applies to every sample in the existing <=64-frame chunk; no cached/raw/shared-stage flag, per-sample hot substitution, or end-of-chunk retroactive branch."
+    },
+    {
+      "id": "D3_relocation_control",
+      "pass": true,
+      "finding": "Unconditional refactor must relocate only three updates and their consumed conversions, once per sample/shared across channels. Exact all930 output words must pass before any H1 load/render. This is empirical containment evidence, not currently established by prose."
+    },
+    {
+      "id": "D4_awake_precision_order",
+      "pass": true,
+      "finding": "Awake inputGain uses existing static_cast<float>(targetInputGain), makeup/threshold existing Float targets, smoothFloat FMA+stagnation snap. Original conversions/FMA/cast/multiplication/channel order must be source-identical; no new threshold coordinate or common higher-precision temporary."
+    },
+    {
+      "id": "D5_sleep_and_wake",
+      "pass": true,
+      "finding": "Only actually processed asleep samples assign targets. Reset states and first-awake behavior remain original. Wake adds no snap/reset, even if a public target changes exactly on first awake chunk."
+    },
+    {
+      "id": "D6_compressor_status",
+      "pass": true,
+      "finding": "Both Fatness states share newly evaluated own stage4 begin after candidate Gain output. Original envelope loop remains unconditionally processed; legitimate downstream activity changes are not incorrectly rejected as upstream divergence."
+    },
+    {
+      "id": "D7_prospective_gates",
+      "pass": true,
+      "finding": "Both pictured complete peak and RMS <=.99 baseline, strict all930 per-record peak/RMS nonincrease/no lost passes/exact records, automation mean RMS strict improvement, cohort means and exact Gain/kernel/noop controls are declared before H1."
+    },
+    {
+      "id": "D8_falsifiability",
+      "pass": true,
+      "finding": "Whether differing sleep branches are reached on pictured timeline is unestablished. If not reached, no benefit predicted and no wake-snap/alternate graph is licensed. Failed refactor or scientific gates stop this graph."
+    }
+  ],
+  "implementation_review_requirements": [
+    "Exact candidate/refactor source diffs, closed dependency/source/toolchain/runtime identities and future build commands must be pinned before any build or model output.",
+    "Verify moved inGain population precedes original channel/sample gain multiplication; p records are neither uninitialized nor double advanced. Verify stage4 makeup then threshold order and original rawMakeup/fatGain/threshold conversions before each original envelope/sample consumption.",
+    "Compare all untouched source regions and FastApprox/FloatGainMapping/bridge/core data byte-for-byte; preserve HP own clocks, activation, filter/Color/unity logic, targets, controls, sample counters, API/state/latency.",
+    "Enforce refactor930 full uint32 parity against accepted H0/goldens, including zero signs/tails, in runner dependencies BEFORE candidate CDLL/load/render. Preserve failing native returned buffers and all receipts.",
+    "Bind exact930 corpus and existing42 Gain guard accounting/threshold definitions, original complete reference scores, pictured exactkey/frames/rate/block/inputs/events, and mandatory old exact/quiet Gain/HP fixture checks prospectively. Extra guards must not replace930 records.",
+    "No direct trial or whole-model promotion follows from this design review. Root must independently review source packet, freeze and issue separate build/numerical GOs."
+  ],
+  "scope": {
+    "only_source_text_and_small_metadata_read": true,
+    "no_prepared_import_DSP_math_PCM_or_new_data_reduction": true,
+    "no_build_native_host_or_reference_execution": true,
+    "no_source_changes_to_v15_packet_or_runtime_Git_device": true
+  }
+}

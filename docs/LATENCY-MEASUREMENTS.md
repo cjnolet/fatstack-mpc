@@ -76,3 +76,9 @@ No new runtime is promoted. See the [transition study](../measurements/refinemen
 Iteration 18 displays complete accepted-core/reference waveform comparisons without shifting or fitting either recording. In the delayed 44.1 kHz rapid-automation example, the largest error occurs 151 frames after the live-input boundary. This is the location of an error peak, not a measured transport delay, and no 151-frame delay is added to the model.
 
 The combined rounding candidate fails its audio gates and receives no new actual-plugin/onset validation. The separate off-grid Color-event study reaches source/toolchain metadata preparation only: no host build, input generation or audio runs. Existing measured onset results stand without extrapolating them to an unbuilt candidate. See [iteration 18](../measurements/refinement-v18-2026-12-16/README.md).
+
+## Held-control and automation localization
+
+Iteration 19 retains original sample positions and levels in every primary recording. Under the same delayed 44.1 kHz event cuts, all-neutral controls produce exact LEFT/RIGHT output equality over the first 100 ms. Gain-only or Fatness-only motion restores substantial error. This is conditional control-intervention evidence, not a new general latency measurement. The 151-frame largest-error location remains separate from transport onset; no fitted delay is introduced.
+
+The single dormant-control candidate fails its complete accuracy gates, so no actual candidate plugin/onset validation or promotion follows. Raw desktop comparisons use the core without the enhanced MPC oversampling wrapper. Prior 1x core parity is distinct from capturing the MPC physical audio path; no such hardware measurement occurs in this iteration. See [iteration 19](../measurements/refinement-v19-2026-12-16/README.md).

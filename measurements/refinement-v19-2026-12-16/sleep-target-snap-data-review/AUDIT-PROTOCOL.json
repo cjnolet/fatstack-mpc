@@ -1,0 +1,68 @@
+{
+  "status": "PROSPECTIVE_SOURCE_ONLY_BEFORE_H1_DATA_READ",
+  "study": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v19-2026-12-16/sleep-target-snap",
+  "records": 930,
+  "raw_stereo_words_per_role": 1310264056,
+  "audit_population": "ALL930 fixed original records; no output-dependent subset.",
+  "source_references": {
+    "SOURCE-PREPARATION.json": {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v19-2026-12-16/sleep-target-snap/SOURCE-PREPARATION.json",
+      "sha256": "085627288897908c96ffcedab6ba46fbf1edca33c0bc46fe558ba5a7b09ede59"
+    },
+    "PROTOCOL.json": {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v19-2026-12-16/sleep-target-snap/PROTOCOL.json",
+      "sha256": "8c9d3884732b6fc99a96783ce5ef2ae396b15b5cb994c649d37d8e56e22f5a69"
+    },
+    "RECORDS.json": {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v19-2026-12-16/sleep-target-snap/RECORDS.json",
+      "sha256": "47f914be980db26f0ff030c1abbc03daaaf5f51b9af3fa6b29b33c5c3bf36848"
+    },
+    "COHORTS.json": {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v19-2026-12-16/sleep-target-snap/COHORTS.json",
+      "sha256": "3258253540c53d14c866814466d61e1a811ab2f3d8a4d9e75ae69bc9b0b6e62c"
+    },
+    "EXPECTED-INPUTS.json": {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v19-2026-12-16/sleep-target-snap/EXPECTED-INPUTS.json",
+      "sha256": "2351e93056f10dce3e0dc9e0af3eb1f6e717a6b2e8850358f32d319252aa8a94"
+    },
+    "DATA-PINS.json": {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v19-2026-12-16/sleep-target-snap/DATA-PINS.json",
+      "sha256": "78a27d8debff47bae276587f1070ed51b3f5dee57b17c4cfaefe9465c0b915bc"
+    },
+    "BUILD-COMMANDS.json": {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v19-2026-12-16/sleep-target-snap/BUILD-COMMANDS.json",
+      "sha256": "5632aa4bcf4322fcdb6a9d55caeba3cc7abf131b3215d6f9cf00437ca0b7ae69"
+    },
+    "EXTRA-GUARDS-PLAN.json": {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v19-2026-12-16/sleep-target-snap/EXTRA-GUARDS-PLAN.json",
+      "sha256": "9a6d8a077d14ae50ee542e86dd9534610d656420779a10e1c6b4446bc2161990"
+    },
+    "PYTHON-RUNTIME.json": {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v19-2026-12-16/automation-localization/PYTHON-RUNTIME.json",
+      "sha256": "a923361c83dc26e38d56236b3997c0bdeabcd8221bbc366dd39d8a4983f6f73e"
+    },
+    "PRODUCER-SOURCE-REVIEW.json": {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v19-2026-12-16/sleep-target-snap-review/SOURCE-REVIEW.json",
+      "sha256": "73b999aaa1a92fa8206d944db9f8fa68e613b756533a4b36e37179342c25c714"
+    }
+  },
+  "Root_reported_not_opened": {
+    "producer_source_freeze_sha256": "22ba5b52a4bf0d5daa855134148b329bc05f361f12bc74e7cc24b3ecae29fcbd",
+    "refactor_parity_sha256": "503d5b981993760bda9800eaba9a21ee5c91c5e371f63ba41e3336942f4184ed"
+  },
+  "method": [
+    "Hash every930candidateoutput and930refactoroutput; validate exact output sets/shape/source/build/proof chain and all raw row metadata/flags.",
+    "Independently recompute acceptedbaseline/reference AND H1/reference full, both perchannel and ALL declared fixed-window metric fields for ALL930, from original Float32 PCM with Float64 reductions; no producer module imports.",
+    "Require exact field reproduction without epsilon. Preserve every strict positive/negative/zero unrounded peak/RMS delta and every tie. Audit primary counts/passloss/exact words/raw audio hash, all suite/cohort/individualfield and automation subgroup means, BOTH pictured.99 gates and C0 word guards.",
+    "Compare baseline scores also to immutable closed V15 BASELINE-PARITY by exact pinned source reference. All original raw failures persist; audit control PASS is separate from scientific graph acceptance.",
+    "Stream one originalrecord at a time (candidate/reference/golden): about15.7GBrawPCM plus5.2GBopaque refactorhashing; no inputPCM, model/native/host/reference render, alignment/trim/normalization/fitting.",
+    "Write full recomputed perchannel/window scores gzip, compact930row CSV, machine-readable audit and concise Markdown conclusion. No outputs modified, no charts or correction."
+  ],
+  "gates": "Exactly producerfrozenPROTOCOL8c9d3884, with strict zero tolerance perrecord/cohort and BOTH picturedpeak/RMS<=.99; no new scientific threshold or model.",
+  "controls_stage": "Source prepares deterministic analysis-only fixtures for words/signzero/peak/RMS/strictties/passlogic/serialization; execution requires separate RootGO.",
+  "future_data_GO": "Must bind exact producer freeze/frozen-before/baselineadoption/refactorproof/outputlocks/compile/rawresults and closedbaselineproof hashes, exact auditorfreeze/source lock and passing controls.",
+  "scope": "Only source/metadata authored/read now. No new build/output/partialresult read, preparedimport, syntheticnumerics, PCM/WAVhash, runtime/Git/device. No candidate result known.",
+  "timing_disclosure": "ALL930 population, full/perchannel/all-window recomputation, strict gates and independent source implementation were fixed before Root supplied H1 outcome text. Root later reported failure/RAWsha for status; no new H1/build/output/partial-result file was opened, no subset/tolerance/gate selected or changed. Final source lock completed afterward.",
+  "readable_conclusion": "Include complete pictured before/afterpeak/RMS and raw matches-accepted-cache-word flag already computed for everyrecord, strictregression/tie/passloss counts and all failed declaredgates.",
+  "execution_runtime_guard": "Reuse original2343Pythonpins and exactpackageidentity before and after EVERY authorized attempt, including failures via finallyreceipt. AuditGO also binds passing controls runtime receipt. No producer imports."
+}

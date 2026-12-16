@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v19-2026-12-16/sleep-target-snap/run.py", line 213, in <module>
+    elif args.stage=='refactor-parity':refactor_parity()
+                                       ~~~~~~~~~~~~~~~^^
+  File "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v19-2026-12-16/sleep-target-snap/run.py", line 99, in refactor_parity
+    f,rows,a=go('refactor-parity');adopted(rows);lock=model_lock('refactor')
+             ~~^^^^^^^^^^^^^^^^^^^
+  File "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v19-2026-12-16/sleep-target-snap/run.py", line 26, in go
+    assert a['refactor_compile_receipt_sha256']==p.sha(OUT/'COMPILE-refactor.json')
+           ~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'refactor_compile_receipt_sha256'

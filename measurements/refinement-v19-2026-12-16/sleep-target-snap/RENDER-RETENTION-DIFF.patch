@@ -1,0 +1,46 @@
+--- V18-shared_metrics.py
++++ shared_metrics.py
+@@ -19,14 +19,39 @@
+     assert samples.shape == (row['frames'], 2) and np.isfinite(samples).all(), str(path)
+     return np.ascontiguousarray(samples)
+ 
+-def render(function, row, samples):
++def render(function, row, samples, *, failure_dir, stage):
++    """Same successful native call; retain exact failed buffer before raising."""
+     result = np.full(samples.shape, np.nan, np.float32)
+     initial = np.ascontiguousarray(row['initial'], np.float32)
+     frames = np.ascontiguousarray([e['frame'] for e in row['events']], np.int32)
+     values = np.ascontiguousarray([e['values'] for e in row['events']], np.float32).reshape(-1, 4)
+-    status = function(len(samples), samples, result, initial, len(frames), frames,
+-                      values, row['block'], float(row['rate']))
+-    assert status == 0 and np.isfinite(result).all(), (row['key'], status)
++    status = None
++    def retain(error):
++        assert stage in ('refactor-parity', 'candidate930')
++        folder = p.Path(failure_dir)
++        assert folder.is_relative_to(p.OUT / 'renders')
++        path = (folder / row['key']).with_suffix('.npy')
++        path.parent.mkdir(parents=True, exist_ok=True)
++        with path.open('xb') as stream:
++            np.save(stream, result, allow_pickle=False)
++        p.dump(path.with_suffix('.failure.json'), dict(stage=stage, key=row['key'], error=repr(error),
++            native_status=status, dtype=result.dtype.str, shape=list(result.shape),
++            raw_buffer_sha256=p.sha256_buffer(result), buffer_file=str(path), buffer_file_sha256=p.sha(path),
++            nonfinite_words=int(np.count_nonzero(~np.isfinite(result))),
++            nan_words=int(np.count_nonzero(np.isnan(result))),
++            positive_infinity_words=int(np.count_nonzero(np.isposinf(result))),
++            negative_infinity_words=int(np.count_nonzero(np.isneginf(result))),
++            original_Float32_buffer_retained_exactly_no_sanitization=True))
++    try:
++        status = function(len(samples), samples, result, initial, len(frames), frames,
++                          values, row['block'], float(row['rate']))
++    except BaseException as error:
++        retain(error)
++        raise
++    if status != 0 or not np.isfinite(result).all():
++        error = AssertionError((row['key'], status, stage))
++        retain(error)
++        raise error
+     return result
+ 
+ def rawsha(samples): return p.hashlib.sha256(samples.tobytes()).hexdigest()
