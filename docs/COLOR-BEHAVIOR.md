@@ -1,0 +1,66 @@
+# What Color does
+
+Color produces a broad peaking-EQ response at low levels. Turning it up moves
+the boost toward higher frequencies and increases its strength. Existing
+isolated measurements also show a Color-dependent clipping-softness control.
+
+Fresh measurements against Sausage Fattener 1.4.1.0 used Fatness zero, the public
+quarter-Gain setting (approximately −12.0413 dB), six Color positions, two input
+levels, two startup histories and 44.1/48/96 kHz. All actual FATSTACK recordings
+first matched the locked native model sample for sample. Complete recordings,
+including startup and tails, remain the primary accuracy test.
+
+At 48 kHz, immediate startup and the declared full input level, sampled reference
+peaks in the final measured period were:
+
+| Color | Sampled peak frequency | Boost relative to Color zero |
+| ---: | ---: | ---: |
+| 12.5% | 47.5 Hz | 1.00 dB |
+| 25% | 120 Hz | 2.00 dB |
+| 50% | 750 Hz | 4.00 dB |
+| 75% | 2.70 kHz | 6.00 dB |
+| 100% | 6.72 kHz | 8.00 dB |
+
+These are measured grid points, not exact center-frequency constants. The
+half-boost width brackets are approximately 1.70–2.04 octaves. Color-zero is
+flat by definition in this relative measurement; the entire plugin still has
+other filtering and gain stages.
+
+The matched full/half-level responses agree within the declared limits at every
+tested bin. The EQ also changes phase, so matching magnitude alone is insufficient.
+Some 96 kHz absolute responses vary between late periods at 20–30 Hz: 400 of
+27,648 stationarity-bin checks fail. These failures are retained. This is evidence
+for an EQ-like component under the tested conditions, not proof of ideal LTI
+behavior for arbitrary signals or access to the original implementation.
+
+## Interaction with distortion
+
+Measured topology places Color before the compression path, so a frequency boost
+changes how strongly that region drives compression. Separate guarded linked-
+channel limiter tests support a knee that hardens as Color increases, reaching
+hard clipping at 100% in that reconstruction. Those tests have explicit shared-
+gain and quiet-channel assumptions.
+
+The fresh high-drive 1 kHz tests show approximately 5.07% THD at Color zero and
+5.47% at Color 100% in the selected 48 kHz steady windows. This interaction
+alone cannot distinguish EQ-driven level changes from direct clipping control;
+the separate limiter-isolation evidence supports the latter.
+
+## What remains to match
+
+The broad EQ family already matches fairly closely at high Color. A post-hoc
+comparison of the frozen tables localizes a larger remaining discrepancy at low
+Color: immediate-start Color 25% at 96 kHz reaches about 0.258 dB magnitude error
+and 1.516 degrees phase error in the measured Color/C0 response. Its maximum
+magnitude error falls to about 0.0102 dB in the silent-first history. This points
+the next investigation toward the low-Color numerical/state mechanism; it does
+not identify its cause or justify a per-setting correction table.
+
+Across all 84 fresh complete recordings, 49 pass a 1e−6 FS peak-error limit and
+none is sample-identical. That count describes this particular probe set and is
+not a sonic-similarity percentage. No replacement DSP is accepted: raw/Desktop
+remains 0.2.9 and MPC remains 0.2.21.
+
+See the [complete experiment and charts](../measurements/refinement-v14-2026-12-16/README.md),
+[prior EQ/limiter evidence](../measurements/refinement-v14-2026-12-16/color-evidence-review/REPORT.md),
+and [explicitly post-hoc error localization](../measurements/refinement-v14-2026-12-16/color-response-summary/REPORT.md).

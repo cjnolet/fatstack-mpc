@@ -1,0 +1,46 @@
+{
+  "status": "V14_CLOSEOUT_SOURCE_AND_SYNTHETIC_STREAMING_STORAGE_PASS_NOT_FINALIZATION",
+  "scripts_sha256": {
+    "common.py": "ed9832cd01118d7d437369ec83411d3fecdef61222dffd2c7d2c3b79d2fca976",
+    "select_archive.py": "cdafbde1d498951bcb1996fcdf38d6f197ba4b29ec0fbbb5658caaca3f01106a",
+    "restore_archives.py": "c3e201ba0abb92db7fb4ec926a11fa60f1cba5d2e25ef004b0061524c7ed47c9",
+    "transfer.py": "7695f0c704b4188f957b7402b6f45f1745167cba8ccad71ac943126b6740d86c",
+    "audit_index.py": "6e06c277ad8384363a42fe68357ded483eb0a45dd191c7537780aa782551e48a",
+    "runtime_audit.py": "2137e108b15a91a900f2d2bc3259d27df83c096ddfd34c2122ba2dce803bc0fb"
+  },
+  "base_commit": "2499557d03ce14c8e3b196617da5912365a240ba",
+  "prefix": "measurements/refinement-v14-2026-12-16",
+  "AST_all_six_pass": true,
+  "readiness_required_aliases": [
+    "color-evidence-review",
+    "color-eq-verification",
+    "color-eq-lowlevel"
+  ],
+  "archive_suffixes": [
+    ".json",
+    ".jsonl",
+    ".csv"
+  ],
+  "synthetic_proofs": {
+    "formats": 3,
+    "each_fixture_above_2MiB": true,
+    "streamed_multiple_chunks": true,
+    "two_in_memory_encodings_identical": true,
+    "canonical_gzip9_empty_name_mtime0_OS255_header": true,
+    "decompressed_every_original_byte_equal": true,
+    "HashSink_size_and_sha_identical": true,
+    "generic_archive_metadata_and_roundtrip_proof": true,
+    "generic_restore_exact_original_paths_bytes_hashes": true,
+    "CSV_CRLF_quotes_and_UTF8_preserved": true,
+    "SVG_selected_as_text_and_PNG_excluded": true,
+    "manufacturer_exact_path_size_hash_exclusion": true
+  },
+  "synthetic_data_only_in_memory_and_temporary_directory": true,
+  "real_study_inventory_or_output_read": false,
+  "runtime_all57_exact_base": true,
+  "runtime_receipt_sha256": "1aa09efe2bd7207bf3064cc4e76034617aebf5024784c8a5e90a1def1eebe4e2",
+  "V13_tracked_and_untracked_scope_clean_against_base": true,
+  "no_frozen_source_or_report_rewrite": true,
+  "no_real_archive_finalize_copy_Git_mutation_plugin_or_DSP_test": true,
+  "root_completion_readiness_required": true
+}

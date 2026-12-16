@@ -1,0 +1,469 @@
+{
+  "jobs": [
+    {
+      "name": "r44100-immediate-low",
+      "kind": "low",
+      "rate": 44100,
+      "history": "immediate",
+      "block": 128,
+      "frames": 573300,
+      "prefix": 0,
+      "active_begin": 0,
+      "tail_begin": 529200,
+      "period_frames": 88200,
+      "windows": {
+        "settled": {
+          "begin": 352800,
+          "end": 529200,
+          "period_starts": [
+            352800,
+            441000
+          ]
+        }
+      },
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v14-2026-12-16/color-eq-verification/input/r44100-immediate-low",
+      "own_plan": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v14-2026-12-16/color-eq-verification/r44100-immediate-low-own.json",
+      "reference_plan": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v14-2026-12-16/color-eq-verification/r44100-immediate-low-reference.json",
+      "probes": [
+        "full.wav",
+        "half.wav"
+      ],
+      "cases": [
+        "C000",
+        "C0125",
+        "C0250",
+        "C0500",
+        "C0750",
+        "C1000"
+      ]
+    },
+    {
+      "name": "r44100-immediate-high",
+      "kind": "high",
+      "rate": 44100,
+      "history": "immediate",
+      "block": 128,
+      "frames": 1102500,
+      "prefix": 0,
+      "active_begin": 0,
+      "tail_begin": 1058400,
+      "period_frames": 88200,
+      "windows": {
+        "tone_low": {
+          "begin": 352800,
+          "end": 529200,
+          "period_starts": [
+            352800,
+            441000
+          ]
+        },
+        "tone_high": {
+          "begin": 882000,
+          "end": 1058400,
+          "period_starts": [
+            882000,
+            970200
+          ]
+        }
+      },
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v14-2026-12-16/color-eq-verification/input/r44100-immediate-high",
+      "own_plan": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v14-2026-12-16/color-eq-verification/r44100-immediate-high-own.json",
+      "reference_plan": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v14-2026-12-16/color-eq-verification/r44100-immediate-high-reference.json",
+      "probes": [
+        "tone-drive.wav"
+      ],
+      "cases": [
+        "C000",
+        "C1000"
+      ]
+    },
+    {
+      "name": "r44100-silent-first-low",
+      "kind": "low",
+      "rate": 44100,
+      "history": "silent-first",
+      "block": 128,
+      "frames": 926324,
+      "prefix": 353024,
+      "active_begin": 353024,
+      "tail_begin": 882224,
+      "period_frames": 88200,
+      "windows": {
+        "settled": {
+          "begin": 705824,
+          "end": 882224,
+          "period_starts": [
+            705824,
+            794024
+          ]
+        }
+      },
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v14-2026-12-16/color-eq-verification/input/r44100-silent-first-low",
+      "own_plan": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v14-2026-12-16/color-eq-verification/r44100-silent-first-low-own.json",
+      "reference_plan": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v14-2026-12-16/color-eq-verification/r44100-silent-first-low-reference.json",
+      "probes": [
+        "full.wav",
+        "half.wav"
+      ],
+      "cases": [
+        "C000",
+        "C0125",
+        "C0250",
+        "C0500",
+        "C0750",
+        "C1000"
+      ]
+    },
+    {
+      "name": "r44100-silent-first-high",
+      "kind": "high",
+      "rate": 44100,
+      "history": "silent-first",
+      "block": 128,
+      "frames": 1455524,
+      "prefix": 353024,
+      "active_begin": 353024,
+      "tail_begin": 1411424,
+      "period_frames": 88200,
+      "windows": {
+        "tone_low": {
+          "begin": 705824,
+          "end": 882224,
+          "period_starts": [
+            705824,
+            794024
+          ]
+        },
+        "tone_high": {
+          "begin": 1235024,
+          "end": 1411424,
+          "period_starts": [
+            1235024,
+            1323224
+          ]
+        }
+      },
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v14-2026-12-16/color-eq-verification/input/r44100-silent-first-high",
+      "own_plan": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v14-2026-12-16/color-eq-verification/r44100-silent-first-high-own.json",
+      "reference_plan": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v14-2026-12-16/color-eq-verification/r44100-silent-first-high-reference.json",
+      "probes": [
+        "tone-drive.wav"
+      ],
+      "cases": [
+        "C000",
+        "C1000"
+      ]
+    },
+    {
+      "name": "r48000-immediate-low",
+      "kind": "low",
+      "rate": 48000,
+      "history": "immediate",
+      "block": 128,
+      "frames": 624000,
+      "prefix": 0,
+      "active_begin": 0,
+      "tail_begin": 576000,
+      "period_frames": 96000,
+      "windows": {
+        "settled": {
+          "begin": 384000,
+          "end": 576000,
+          "period_starts": [
+            384000,
+            480000
+          ]
+        }
+      },
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v14-2026-12-16/color-eq-verification/input/r48000-immediate-low",
+      "own_plan": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v14-2026-12-16/color-eq-verification/r48000-immediate-low-own.json",
+      "reference_plan": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v14-2026-12-16/color-eq-verification/r48000-immediate-low-reference.json",
+      "probes": [
+        "full.wav",
+        "half.wav"
+      ],
+      "cases": [
+        "C000",
+        "C0125",
+        "C0250",
+        "C0500",
+        "C0750",
+        "C1000"
+      ]
+    },
+    {
+      "name": "r48000-immediate-high",
+      "kind": "high",
+      "rate": 48000,
+      "history": "immediate",
+      "block": 128,
+      "frames": 1200000,
+      "prefix": 0,
+      "active_begin": 0,
+      "tail_begin": 1152000,
+      "period_frames": 96000,
+      "windows": {
+        "tone_low": {
+          "begin": 384000,
+          "end": 576000,
+          "period_starts": [
+            384000,
+            480000
+          ]
+        },
+        "tone_high": {
+          "begin": 960000,
+          "end": 1152000,
+          "period_starts": [
+            960000,
+            1056000
+          ]
+        }
+      },
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v14-2026-12-16/color-eq-verification/input/r48000-immediate-high",
+      "own_plan": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v14-2026-12-16/color-eq-verification/r48000-immediate-high-own.json",
+      "reference_plan": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v14-2026-12-16/color-eq-verification/r48000-immediate-high-reference.json",
+      "probes": [
+        "tone-drive.wav"
+      ],
+      "cases": [
+        "C000",
+        "C1000"
+      ]
+    },
+    {
+      "name": "r48000-silent-first-low",
+      "kind": "low",
+      "rate": 48000,
+      "history": "silent-first",
+      "block": 128,
+      "frames": 1008000,
+      "prefix": 384000,
+      "active_begin": 384000,
+      "tail_begin": 960000,
+      "period_frames": 96000,
+      "windows": {
+        "settled": {
+          "begin": 768000,
+          "end": 960000,
+          "period_starts": [
+            768000,
+            864000
+          ]
+        }
+      },
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v14-2026-12-16/color-eq-verification/input/r48000-silent-first-low",
+      "own_plan": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v14-2026-12-16/color-eq-verification/r48000-silent-first-low-own.json",
+      "reference_plan": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v14-2026-12-16/color-eq-verification/r48000-silent-first-low-reference.json",
+      "probes": [
+        "full.wav",
+        "half.wav"
+      ],
+      "cases": [
+        "C000",
+        "C0125",
+        "C0250",
+        "C0500",
+        "C0750",
+        "C1000"
+      ]
+    },
+    {
+      "name": "r48000-silent-first-high",
+      "kind": "high",
+      "rate": 48000,
+      "history": "silent-first",
+      "block": 128,
+      "frames": 1584000,
+      "prefix": 384000,
+      "active_begin": 384000,
+      "tail_begin": 1536000,
+      "period_frames": 96000,
+      "windows": {
+        "tone_low": {
+          "begin": 768000,
+          "end": 960000,
+          "period_starts": [
+            768000,
+            864000
+          ]
+        },
+        "tone_high": {
+          "begin": 1344000,
+          "end": 1536000,
+          "period_starts": [
+            1344000,
+            1440000
+          ]
+        }
+      },
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v14-2026-12-16/color-eq-verification/input/r48000-silent-first-high",
+      "own_plan": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v14-2026-12-16/color-eq-verification/r48000-silent-first-high-own.json",
+      "reference_plan": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v14-2026-12-16/color-eq-verification/r48000-silent-first-high-reference.json",
+      "probes": [
+        "tone-drive.wav"
+      ],
+      "cases": [
+        "C000",
+        "C1000"
+      ]
+    },
+    {
+      "name": "r96000-immediate-low",
+      "kind": "low",
+      "rate": 96000,
+      "history": "immediate",
+      "block": 128,
+      "frames": 1248000,
+      "prefix": 0,
+      "active_begin": 0,
+      "tail_begin": 1152000,
+      "period_frames": 192000,
+      "windows": {
+        "settled": {
+          "begin": 768000,
+          "end": 1152000,
+          "period_starts": [
+            768000,
+            960000
+          ]
+        }
+      },
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v14-2026-12-16/color-eq-verification/input/r96000-immediate-low",
+      "own_plan": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v14-2026-12-16/color-eq-verification/r96000-immediate-low-own.json",
+      "reference_plan": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v14-2026-12-16/color-eq-verification/r96000-immediate-low-reference.json",
+      "probes": [
+        "full.wav",
+        "half.wav"
+      ],
+      "cases": [
+        "C000",
+        "C0125",
+        "C0250",
+        "C0500",
+        "C0750",
+        "C1000"
+      ]
+    },
+    {
+      "name": "r96000-immediate-high",
+      "kind": "high",
+      "rate": 96000,
+      "history": "immediate",
+      "block": 128,
+      "frames": 2400000,
+      "prefix": 0,
+      "active_begin": 0,
+      "tail_begin": 2304000,
+      "period_frames": 192000,
+      "windows": {
+        "tone_low": {
+          "begin": 768000,
+          "end": 1152000,
+          "period_starts": [
+            768000,
+            960000
+          ]
+        },
+        "tone_high": {
+          "begin": 1920000,
+          "end": 2304000,
+          "period_starts": [
+            1920000,
+            2112000
+          ]
+        }
+      },
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v14-2026-12-16/color-eq-verification/input/r96000-immediate-high",
+      "own_plan": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v14-2026-12-16/color-eq-verification/r96000-immediate-high-own.json",
+      "reference_plan": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v14-2026-12-16/color-eq-verification/r96000-immediate-high-reference.json",
+      "probes": [
+        "tone-drive.wav"
+      ],
+      "cases": [
+        "C000",
+        "C1000"
+      ]
+    },
+    {
+      "name": "r96000-silent-first-low",
+      "kind": "low",
+      "rate": 96000,
+      "history": "silent-first",
+      "block": 128,
+      "frames": 2016000,
+      "prefix": 768000,
+      "active_begin": 768000,
+      "tail_begin": 1920000,
+      "period_frames": 192000,
+      "windows": {
+        "settled": {
+          "begin": 1536000,
+          "end": 1920000,
+          "period_starts": [
+            1536000,
+            1728000
+          ]
+        }
+      },
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v14-2026-12-16/color-eq-verification/input/r96000-silent-first-low",
+      "own_plan": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v14-2026-12-16/color-eq-verification/r96000-silent-first-low-own.json",
+      "reference_plan": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v14-2026-12-16/color-eq-verification/r96000-silent-first-low-reference.json",
+      "probes": [
+        "full.wav",
+        "half.wav"
+      ],
+      "cases": [
+        "C000",
+        "C0125",
+        "C0250",
+        "C0500",
+        "C0750",
+        "C1000"
+      ]
+    },
+    {
+      "name": "r96000-silent-first-high",
+      "kind": "high",
+      "rate": 96000,
+      "history": "silent-first",
+      "block": 128,
+      "frames": 3168000,
+      "prefix": 768000,
+      "active_begin": 768000,
+      "tail_begin": 3072000,
+      "period_frames": 192000,
+      "windows": {
+        "tone_low": {
+          "begin": 1536000,
+          "end": 1920000,
+          "period_starts": [
+            1536000,
+            1728000
+          ]
+        },
+        "tone_high": {
+          "begin": 2688000,
+          "end": 3072000,
+          "period_starts": [
+            2688000,
+            2880000
+          ]
+        }
+      },
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v14-2026-12-16/color-eq-verification/input/r96000-silent-first-high",
+      "own_plan": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v14-2026-12-16/color-eq-verification/r96000-silent-first-high-own.json",
+      "reference_plan": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v14-2026-12-16/color-eq-verification/r96000-silent-first-high-reference.json",
+      "probes": [
+        "tone-drive.wav"
+      ],
+      "cases": [
+        "C000",
+        "C1000"
+      ]
+    }
+  ],
+  "records_per_role": 84,
+  "native_records": 84,
+  "new_actual_records": 168
+}

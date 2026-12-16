@@ -1,0 +1,75 @@
+{
+  "status": "SOURCE_AND_FRESH_INPUT_PREPARATION_BEFORE_ANY_PLUGIN_OUTPUT",
+  "question": "Does Color produce EQ-like frequency weighting at low levels, and what limits an EQ-only interpretation?",
+  "scope": "Fresh descriptive blackbox verification, not coefficient extraction, source retuning or proof of exact equivalence.",
+  "rates": [44100, 48000, 96000],
+  "Color_normalized": [0, 0.125, 0.25, 0.5, 0.75, 1],
+  "Fatness_normalized": 0,
+  "Gain_normalized_float_word": 1051352957,
+  "Gain_normalized": 0.3327597677707672,
+  "Gain_description": "Measured quarter-gain public bin, approximately -12.0413 dB; not zero dB",
+  "Output_H2_normalized": 0.800000011920929,
+  "histories": {
+    "immediate": "Settings before prepare, no warmup, waveform begins at frame0",
+    "silent-first": "Same static settings before prepare, prefix ceil(8*rate/256)*256 literal positive zeros, then identical waveform suffix; onset has even128-call phase and64-chunk alignment",
+    "limit": "Preserve separate histories; conditioning and stationarity checks do not establish a unique settled private target"
+  },
+  "conditions": {
+    "low": 72,
+    "high": 12,
+    "per_role": 84,
+    "native_predictions": 84,
+    "new_actual_H2": 84,
+    "new_actual_reference": 84,
+    "total_new_actual_recordings": 168
+  },
+  "low_input": {
+    "waveform": "96 coherent sparse multisine bins, shared phase seed, dualmono identical words",
+    "frequency_range_hz": [20, 20000],
+    "period_seconds": 2,
+    "fixed_seed_hex": "0xc010e014",
+    "per_tone_amplitude": 0.00048828125,
+    "input_peak_normalization": false,
+    "frequency_selection": "Fixed endpoints and peak-region anchors, then89logarithmic targets with nearest coherent admissible bins; reject all2nd–5th harmonic collisions including aliasfolds at all3rates; no output-dependent choice",
+    "levels": "Separate fresh instances render whole full and exact half Float32 input, with identical timing/settings/history and changed shared detector drive",
+    "active_seconds": 12,
+    "conditioning_seconds": 8,
+    "measurement_seconds": [8, 12],
+    "late_periods": 2,
+    "tail_seconds": 1,
+    "FFT": "Rectangular projection on exact whole2speriods using actual quantized input X; report each period/channel before any aggregate. Input period bytes repeat; output periodicity is measured, not imposed."
+  },
+  "high_control": {
+    "Color_normalized": [0, 1],
+    "waveform": "Coherent dualmono1kHz Float32 sine, low peak1/32 for12s then exact128x high peak4 for12s, followed1s zero tail",
+    "measurements_seconds": {"tone_low": [8, 12], "tone_high": [20, 24]},
+    "harmonic_orders": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20],
+    "interpretation": "High-drive interaction diagnostic only. EQ before a nonlinear stage changes drive and harmonics, so these controls cannot independently identify a Color-dependent limiter knee. Existing isolated dynamics-v3 evidence owns that conclusion."
+  },
+  "guards": {
+    "low_input_peak_at_most_FS": 0.03125,
+    "low_output_peak_strict_below_FS": 0.2,
+    "inherited_idle_threshold_FS": 0.000009999959729611874,
+    "active64chunk_input_and_output_peaks_strictly_above_inherited_threshold": true,
+    "stationarity_max_gain_difference_dB": 0.01,
+    "stationarity_max_circular_phase_difference_degrees": 0.1,
+    "full_half_max_transfer_gain_difference_dB": 0.05,
+    "full_half_max_circular_phase_difference_degrees": 0.5,
+    "dualmono_output_channel_word_identity_reported": true,
+    "exact_period_and_level_word_identities_are_diagnostics_not_required_passes": true,
+    "scope": "Conditional on the tested low signals, times and inherited topology. Shared detector independence, arbitrary-input LTI behavior and private state are not established. Retain all quiet ranges and failed guards."
+  },
+  "primary_accuracy": "All84 complete raw stereo H2-vs-reference recordings fromframe0 throughprefix/conditioning/transitions/tail, originallevels/positions; no alignment, latency compensation, normalization, fittedgain, trimming or sample correction",
+  "secondary_spectra": "Perproduct complex Y/X from actualquantizedX, then same-rate/history/wholelevel/channel/period Color/C0 ratios for EQ description; C0flatbydefinition does not mean wholepluginunity",
+  "secondary_limits": "Multisine offbin energy can include rounding, time variation and nonlinear intermodulation; IMD may also hit driven bins. It is not unique THD or proof of linearity. Single-tone harmonics support a separate THD diagnostic with input quantization retained.",
+  "peak_width_table": "Sampled relativeC0 peak frequency/gain and half-peak-dB crossing brackets/octave width bounds; censored/unbracketed cases explicit; no fitted parameter law or target constants",
+  "stages": ["source_input_artifact_workers_freeze", "RootGO_native", "all84native_prediction_lock", "RootGO_H2_with_native_pin", "all84actualH2_native_word_parity_and_metadata", "RootGO_reference_with_H2_and_native_pins", "all84raw_scores", "RootGO_analysis_with_raw_and168WAV_pins", "RootGO_plot_with_analysis_pin"],
+  "metadata": "Pinned host/bundles/version/parameterIDs and requested Float words; block128, warmup0, no automation or latency compensation, finite Float32 stereo and exactframes/input paths",
+  "priors": [
+    "V6 spectrum already measured broad20Hz–.49Fs noise/chirps under warmed histories; fresh coherent current209data add period/level/history checks and direct relativeColor curves",
+    "V8 Color studies show persistent cold/silent differences; do not pool histories or equate8sconditioning with private target identity",
+    "dynamics-v3 isolated limiter evidence shows Color also controls knee; highTHDalone cannot reestablish that causal result"
+  ],
+  "failure_policy": "Stop reference if native/actualH2 parity or metadata fails. Preserve every raw failure, guard, reference condition and original declaration; no input/level/bin/source/analysis threshold changes after outputs. No promotion or DSP change follows from descriptive verification.",
+  "no_runtime_Git_UI_device_or_new_build": true
+}
