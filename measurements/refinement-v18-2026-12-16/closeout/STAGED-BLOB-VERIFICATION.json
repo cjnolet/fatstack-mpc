@@ -1,0 +1,60 @@
+{
+  "status": "V18_STAGED_BLOB_HASH_AND_NAMED_FORMATTING_AUDIT_PASS",
+  "base_commit": "5557e36c7b81f717ee36af64e4f67c6d03305629",
+  "staged_blob_count": 183,
+  "every_staged_blob_SHA256_equals_reviewed_bytes": true,
+  "runtime_all57_exact_base": true,
+  "live_documentation_whitespace_clean": true,
+  "no_file_index_config_or_Git_mutation": true,
+  "report_self_excluded_from_audited_index_until_root_explicitly_stages_and_reverifies": true,
+  "whitespace_checks": {
+    "whitespace_original": {
+      "command": [
+        "git",
+        "-c",
+        "core.whitespace=blank-at-eol,blank-at-eof,space-before-tab",
+        "diff",
+        "--cached",
+        "--check"
+      ],
+      "returncode": 2,
+      "diagnostic_count": 84819,
+      "types": {
+        "trailing whitespace.": 84819
+      }
+    },
+    "whitespace_CRLF_aware": {
+      "command": [
+        "git",
+        "-c",
+        "core.whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol",
+        "diff",
+        "--cached",
+        "--check"
+      ],
+      "returncode": 2,
+      "diagnostic_count": 80719,
+      "types": {
+        "trailing whitespace.": 80719
+      }
+    }
+  },
+  "full_exact_audit_report": {
+    "archive_repo_relative_path": "measurements/refinement-v18-2026-12-16/closeout/archives/STAGED-BLOB-VERIFICATION.json.gz",
+    "archive_sha256": "9e91dccd55c82668f3011e95bb8a9cfd25c0aca3f139b8a86a9d05c3ef843b35",
+    "archive_bytes": 531747,
+    "original_repo_relative_alias": "measurements/refinement-v18-2026-12-16/closeout/STAGED-BLOB-VERIFICATION.json",
+    "original_bytes": 45117881,
+    "original_sha256": "de949dcdddb50f3f5b824528a54c9bb8c36f050fbaafea00ad7d40e6e5cf95af",
+    "all_diagnostics_preserved": true,
+    "gzip_roundtrip_byte_exact": true,
+    "deterministic_header": true
+  },
+  "receipt_storage": {
+    "full_default_and_CRLF_aware_diagnostics_preserved": true,
+    "installed_before_first_V18_audit": true,
+    "only_receipt_storage_changes": true,
+    "auditor_source_sha256": "333d28d4c9489a81ede40f106e1d3cb0e11daa10291b572401a0e871b7a640f1",
+    "common_source_sha256": "b35f4e8957f25103a98dec46fc9ccd20e15df99e6524e6b3aeb735788c817c0d"
+  }
+}

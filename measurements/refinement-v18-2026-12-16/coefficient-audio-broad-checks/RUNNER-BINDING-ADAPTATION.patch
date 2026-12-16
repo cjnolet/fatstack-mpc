@@ -1,0 +1,44 @@
+--- /Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v16-2026-12-16/current-corrector-broad-checks/run.py
++++ /Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v18-2026-12-16/coefficient-audio-broad-checks/run.py
+@@ -65,30 +65,34 @@
+     assert len(before)==930 and set(before)=={r['key'] for r in rows};return before
+ 
+ def candidate_lock():
++    binding=p.candidate_binding();candidate_sha=binding['source_sha256']
+     lock=p.read(OUT/'CANDIDATE-LOCK.json')
+     assert lock['canonical_base_sha256']==p.RAW_SHA and lock['candidate_count']==1
++    assert lock['candidate_binding_sha256']==p.sha(OUT/'CANDIDATE-BINDING.json')
++    assert lock['source_sha256']==binding['source_sha256'] and lock['source_freeze_sha256']==binding['source_freeze_sha256']
++    assert lock['source_diff_sha256']==binding['source_diff_sha256']
+     assert lock['rationale'] and lock['source_frozen_before_build']
+     for kind in ('source','library','source_freeze','build_receipt','source_diff'):
+         assert p.sha(lock[kind+'_file'])==lock[kind+'_sha256']
+-    assert lock['source_file']==str(p.TRIAL/'current-corrector/model.cpp') and lock['source_sha256']==p.CANDIDATE_SHA
+-    assert lock['library_file']==str(p.TRIAL/'current-corrector/render.dylib')
++    assert lock['source_file']==str(p.TRIAL/'composition/model.cpp') and lock['source_sha256']==candidate_sha
++    assert lock['library_file']==str(p.TRIAL/'composition/render.dylib')
+     assert lock['source_freeze_file']==str(p.TRIAL/'SOURCE-FROZEN.json')
+-    assert lock['build_receipt_file']==str(p.TRIAL/'COMPILE-current-corrector.json')
++    assert lock['build_receipt_file']==str(p.TRIAL/'COMPILE-composition.json')
+     source=p.read(lock['source_freeze_file']);p.verify(source['files'])
+-    assert source['files'][lock['source_file']]==p.CANDIDATE_SHA
++    assert source['files'][lock['source_file']]==candidate_sha
+     commands_file=p.TRIAL/'BUILD-COMMANDS.json'
+     assert source['files'][str(commands_file)]==p.sha(commands_file)
+     build=p.read(lock['build_receipt_file'])
+     assert build['source_freeze_sha256']==lock['source_freeze_sha256']
+     assert build['source_file']==lock['source_file'] and build['library_file']==lock['library_file']
+-    assert build['source_sha256']==p.CANDIDATE_SHA and build['bridge_sha256']==p.BRIDGE_SHA
++    assert build['source_sha256']==candidate_sha and build['bridge_sha256']==p.BRIDGE_SHA
+     assert build['source_diff_sha256']==lock['source_diff_sha256']
+     assert build['library_sha256']==lock['library_sha256'] and build['returncode']==0
+     assert build['compiled_before_any_load_or_render'] is True
+     command=build['command']
+-    assert command==p.read(commands_file)['commands']['current-corrector']
++    assert command==p.read(commands_file)['commands']['composition']
+     assert command[0]==str(p.COMPILER)
+-    assert command[-3:]==[str(p.TRIAL/'current-corrector/bridge.cpp'),'-o',lock['library_file']]
++    assert command[-3:]==[str(p.TRIAL/'composition/bridge.cpp'),'-o',lock['library_file']]
+     assert all(flag in command for flag in ('-fno-fast-math','-ffp-contract=off','-fno-associative-math','-nostdinc++','-isysroot'))
+     assert str(p.SDK) in command and not any(flag in command for flag in ('-ffast-math','-Ofast'))
+     return lock

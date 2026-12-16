@@ -70,3 +70,9 @@ to change at age 1. That public control-update ordering is separate from causal
 audio onset. It does not authorize a one-sample audio delay. No fitted shift,
 alignment, trimming or compensation enters the complete stereo comparisons.
 No new runtime is promoted. See the [transition study](../measurements/refinement-v17-2026-12-16/README.md).
+
+## Full-waveform error peaks are separate from latency
+
+Iteration 18 displays complete accepted-core/reference waveform comparisons without shifting or fitting either recording. In the delayed 44.1 kHz rapid-automation example, the largest error occurs 151 frames after the live-input boundary. This is the location of an error peak, not a measured transport delay, and no 151-frame delay is added to the model.
+
+The combined rounding candidate fails its audio gates and receives no new actual-plugin/onset validation. The separate off-grid Color-event study reaches source/toolchain metadata preparation only: no host build, input generation or audio runs. Existing measured onset results stand without extrapolating them to an unbuilt candidate. See [iteration 18](../measurements/refinement-v18-2026-12-16/README.md).

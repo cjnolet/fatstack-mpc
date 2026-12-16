@@ -1,0 +1,117 @@
+{
+  "status": "SOURCE_ONLY_BUILD_PLAN_ROOT_REVIEW_REQUIRED_NO_CONFIGURE_OR_BUILD_RUN",
+  "purpose": "Build only exact owned OfflineRender.cpp plus public JUCE dependencies in an isolated fresh output directory; no plugin rebuild and no host invocation.",
+  "output_must_not_exist_before_approved_configure": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v18-2026-12-16/color-event-phase/owned-host-build/output",
+  "old_build_cache_role": "Read-only source-dependency/settings context. Never copy cache, Ninja output, objects, generated files or old helper executable.",
+  "source_copy": {
+    "canonical": "/Users/cnolet/.codex/worktrees/fatstack-scalar-028/FATSTACK/desktop/OfflineRender.cpp",
+    "copy": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v18-2026-12-16/color-event-phase/owned-host-build/source/OfflineRender.cpp",
+    "sha256": "c81f3869ffac099310134d8da7080adcd07a2f02ee7c2871c91a54d92e438653"
+  },
+  "public_dependency": {
+    "JUCE": "/Users/cnolet/Documents/New project 2/FATSTACK-build/JUCE",
+    "version_from_source": "8.0.12",
+    "existing_source_only": true,
+    "manifest": "JUCE-SOURCE-TREE.json",
+    "no_network_fetch": true
+  },
+  "planned_environment": {
+    "LC_ALL": "C",
+    "LANG": "C",
+    "PATH": "/usr/bin:/bin:/usr/sbin:/sbin",
+    "DEVELOPER_DIR": "/Library/Developer/CommandLineTools",
+    "unset_or_record": "CC, CXX, CFLAGS, CXXFLAGS, OBJCXXFLAGS, LDFLAGS, SDKROOT, MACOSX_DEPLOYMENT_TARGET, CMAKE_PREFIX_PATH, CMAKE_TOOLCHAIN_FILE, CPATH, CPLUS_INCLUDE_PATH, LIBRARY_PATH and DYLD_*; no unrecorded overrides"
+  },
+  "stages": [
+    {
+      "stage": "A preconfigure pins",
+      "requires": "Root approves this exact source-only design/build plan first",
+      "actions": [
+        "Verify no output directory exists; reject reuse rather than delete anything.",
+        "Pin exact copied source, standalone CMake, canonical source/target context, full public JUCE source tree, exact compiler/linker/build-tool paths and hashes, SDK source tree and version markers.",
+        "Record compiler/CMake/Ninja versions, resolved paths, relevant environment and OS/architecture. Hash command arrays and this plan. No network fetch.",
+        "Pin CMake module input tree and compiler resource inputs; retain dependency scope/unsupported files and any permission failures explicitly."
+      ],
+      "may_compile": false
+    },
+    {
+      "stage": "B configure and public helper tools",
+      "requires": "Separate explicit Root build/configure GO after independent source review and preconfigure receipt",
+      "command_argv": [
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/.sdk-tools/zigenv/lib/python3.13/site-packages/cmake/data/bin/cmake",
+        "-S",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v18-2026-12-16/color-event-phase/owned-host-build/source",
+        "-B",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v18-2026-12-16/color-event-phase/owned-host-build/output",
+        "-G",
+        "Ninja",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DCMAKE_C_COMPILER=/usr/bin/cc",
+        "-DCMAKE_CXX_COMPILER=/usr/bin/c++",
+        "-DCMAKE_MAKE_PROGRAM=/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/.sdk-tools/zigenv/bin/ninja",
+        "-DJUCE_DIR=/Users/cnolet/Documents/New project 2/FATSTACK-build/JUCE",
+        "-DJUCE_BUILD_EXAMPLES=OFF",
+        "-DJUCE_BUILD_EXTRAS=OFF",
+        "-DJUCE_COPY_PLUGIN_AFTER_BUILD=OFF",
+        "-DCMAKE_OSX_ARCHITECTURES=arm64;x86_64",
+        "-DCMAKE_OSX_DEPLOYMENT_TARGET=11.0",
+        "-DCMAKE_OSX_SYSROOT=/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+        "-DCMAKE_CXX_FLAGS=-isystem /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+        "-DCMAKE_OBJCXX_FLAGS=-isystem /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+        "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+        "-DFETCHCONTENT_FULLY_DISCONNECTED=ON"
+      ],
+      "actions": [
+        "Capture exact argv, environment, start/end status and full configure stdout/stderr without truncating the saved logs.",
+        "Configuration may compile/link/run compiler probes and public JUCE juceaide only. Preserve its nested build commands, generated inputs, binary hashes and logs.",
+        "Do not load reference/FATSTACK, generate audio input or invoke FatstackRender.",
+        "Stop on failure, unexpected network attempt, plugin target or source/toolchain hash drift; preserve all partial files."
+      ],
+      "may_compile": "Public helper/compiler-probe code only; no plugin or measurement host yet"
+    },
+    {
+      "stage": "C generated input review before host target compilation",
+      "requires": "Successful authorized configure; new receipt and Root review before host compile if requested",
+      "actions": [
+        "Pin output/CMakeCache.txt, build.ninja, CMakeFiles/rules.ninja, compile_commands.json, every generated header/source/definitions file used by FatstackRender and all nested helper build receipts.",
+        "Record target dependency/compile/link command lists using CMake/Ninja metadata tools only; confirm no plugin target or source exists.",
+        "Compare generated host definitions, include paths, C++17, Release flags, universal architectures and deployment target with the source plan; retain any differences prospectively.",
+        "Verify all source/toolchain/SDK hashes unchanged. Root can reject without running the host."
+      ],
+      "may_compile": false
+    },
+    {
+      "stage": "D compile only measurement host",
+      "requires": "Root authorizes reviewed generated command/dependency set",
+      "command_argv": [
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/.sdk-tools/zigenv/lib/python3.13/site-packages/cmake/data/bin/cmake",
+        "--build",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v18-2026-12-16/color-event-phase/owned-host-build/output",
+        "--target",
+        "FatstackRender",
+        "--parallel",
+        "2",
+        "--verbose"
+      ],
+      "actions": [
+        "Capture exact full command/log/status. Do not use default all target. No plugin, model or MPC build.",
+        "On success hash final FatstackRender executable and generated/compiled inputs, retain compile/link commands and dependency records, reverify source/toolchain/SDK prebuild pins.",
+        "Do not run executable, list plugins or render. Build completion is not an audio-stage GO."
+      ],
+      "may_compile": "Owned host and pinned public JUCE dependencies only"
+    },
+    {
+      "stage": "E handoff",
+      "requires": "Successful provenance receipt and independent review",
+      "actions": [
+        "Pin exact final executable path/hash in the new V18 artifact/source lock.",
+        "Require later new native/actual H0 full-word parity with the same executable used for reference.",
+        "Retain old host untouched. Label V17 cross-study diagnostic as different host/cut/EOF context."
+      ],
+      "may_compile": false
+    }
+  ],
+  "expected_executable_not_created": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v18-2026-12-16/color-event-phase/owned-host-build/output/FatstackRender_artefacts/Release/FatstackRender",
+  "no_host_invocation_no_audio_inputs_no_executor_no_model_no_plugin_build_no_Git_no_device": true,
+  "current_pin_scope": "FILE-PINS.json and JUCE-SOURCE-TREE.json are source-plan metadata only, not a completed preconfigure or generated-input freeze. Complete SDK/compiler-resource/CMake-module tree pins are mandatory in approved stage A before configure."
+}

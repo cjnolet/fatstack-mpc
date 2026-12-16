@@ -1,0 +1,58 @@
+{
+  "status": "SOURCE_SEMANTICS_VERIFIED_OLD_BINARY_EXACT_COMPILE_BINDING_UNRESOLVED",
+  "source_only": true,
+  "known_evidence_hashes": {
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/desktop/OfflineRender.cpp": "c81f3869ffac099310134d8da7080adcd07a2f02ee7c2871c91a54d92e438653",
+    "/Users/cnolet/.codex/worktrees/fatstack-scalar-028/FATSTACK/desktop/OfflineRender.cpp": "c81f3869ffac099310134d8da7080adcd07a2f02ee7c2871c91a54d92e438653",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/desktop/CMakeLists.txt": "d4e6ff3a42ecf0b4eaba90a889817a98d3135dcb3d162b868da89a4491459d4a",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/build-mac/build.ninja": "4d768143e8cb2b1a05b8c0853357fefe333487aca03f02b83bf22a6ec9dd544a",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/build-mac/.ninja_log": "a83ae2edddaee26916e4dd864e78bffbb4e53351e136d196811ad2117d03bf26",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/build-mac/CMakeCache.txt": "506e9ab14d8c9a77d778bb37dc4dc5ab411729ba9a5c90f37ecc59be87ce2242",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/build-mac/FatstackRender_artefacts/Release/FatstackRender": "245ccd388752bd79bbe64f10119592878f562d112175e264897fb1668b3ab341",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v5-2026-12-15/SOURCE-SHA256.json": "0b415bc9fe1e3739ae4ff16c548b60dfd0bae7c3428fc75d12011ad21852aeef",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v5-2026-12-15/BASELINE.json": "5e5124e95e4b89307483f5b5f671990df96ff8d693c2e5025e24b0cc2a274409",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v6-2026-12-15/unseen-full-plugin/FROZEN-BEFORE.json": "4a5c5194ffb27f9cfce4f19410ae8b5ee7752b6cea137f0e162bda77875098a2",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v6-2026-12-15/unseen-full-plugin/frozen-host/FatstackRender": "245ccd388752bd79bbe64f10119592878f562d112175e264897fb1668b3ab341",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/tools/validate_unseen_full_plugin_v6.py": "b50d3146c6d55f9b103950798193e3ab018a8b10f44b97bbace147f0467de3f8"
+  },
+  "source_semantics": {
+    "JSON_event_parameters_empty_object_accepted": {
+      "file": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/desktop/OfflineRender.cpp",
+      "lines": [
+        234
+      ]
+    },
+    "empty_applyParameters_object_performs_zero_parameter_setters": {
+      "file": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/desktop/OfflineRender.cpp",
+      "lines": [
+        91,
+        120
+      ],
+      "reason": "Only property-loop body calls setValueNotifyingHost; empty object has zero iterations."
+    },
+    "scheduler_retains_empty_event_callback_cut": {
+      "file": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/desktop/OfflineRender.cpp",
+      "lines": [
+        320,
+        324
+      ],
+      "reason": "Next event frame limits callback end independently of its mapping contents; applyParameters is called at exact boundary."
+    }
+  },
+  "old_provenance_strength": {
+    "historical_source_SHA_and_binary_SHA_recorded": true,
+    "current_owned_CMake_Ninja_graph_maps_source_path_to_object_to_host": true,
+    "Ninja_compile_and_link_records_exist": true,
+    "V6_script_copy_lineage_to_frozen_binary_recorded": true,
+    "historical_content_hash_at_compile_bound_to_exact_object_and_final_binary_found": false,
+    "source_and_binary_colisting_not_treated_as_build_proof": true
+  },
+  "Root_resolution": "Root directed historical hunting to stop and requested a prospectively pinned isolated owned-host rebuild plan. Root build approval required after exact canonical public source, localJUCE8.0.12/toolchain/commands and fresh output paths are reviewed. No build performed here.",
+  "future_within_study_requirements": [
+    "One newly pinned owned host binary for all V18 actualH0/reference jobs.",
+    "Full accepted-H0/native parity and unchanged causal controls before reference.",
+    "V17 descriptive comparisons retain host/build/lifecycle plus extra callback/EOF differences."
+  ],
+  "no_new_inputs_models_hosts_plugins_builds_fits_Git_or_V17_edits": true,
+  "authorization": "None; source/provenance review only."
+}

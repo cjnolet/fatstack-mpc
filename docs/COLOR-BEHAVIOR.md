@@ -135,3 +135,9 @@ magnitude-error panels and separate phase errors. All 96 measured tones per
 curve, both periods and the original stationarity failures remain visible or
 exported. This is a visualization of the earlier accepted-core recordings, not
 a new algorithm or validation pass.
+
+## Combined rounding trial and waveform evidence
+
+Iteration 18 combines the normalized coefficient ramp with the Float non-unity Color audio kernel while preserving exact unity handling and original stage guards. All nine predeclared broad gates fail across 930 complete recordings. Mean RMS error rises from 0.000299384 to 0.000552234 FS, with 349 per-record guard failures; all four mandatory low-Color targets worsen. The worst measured magnitude/phase errors grow to 0.540136 dB and 3.17854 degrees. This model is rejected and the accepted DSP remains unchanged.
+
+The accepted-core waveform gallery shows a 96 kHz F50/C25/G0 case with peak/RMS error 0.059874/0.00793755 FS and a delayed 44.1 kHz rapid multi-control case with 0.967934/0.0181293 FS. These are synthetic stress examples selected after inspecting the full ranking, not listening-test evidence. Full stereo records and exact-sample zooms retain original levels and sample positions. Their residuals motivate separate static Color and automation investigations; neither is resolved. See the [complete trial](../measurements/refinement-v18-2026-12-16/README.md) and [waveform gallery](../measurements/refinement-v18-2026-12-16/waveform-charts/README.md).

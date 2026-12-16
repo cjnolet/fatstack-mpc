@@ -1,0 +1,22 @@
+{
+  "status": "ROOT_REQUESTED_MINIMAL_ARM64_ONLY_HOST_AMENDMENT",
+  "old_plan": {
+    "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v18-2026-12-16/color-event-phase/owned-host-build/review-drafts/BUILD-PLAN.before-arm64-only-amendment.json",
+    "sha256": "5c79a62e546660c9a1a7fdd9731099cf444ae2b8d89c78083510b28deb2ec511"
+  },
+  "amended_plan": {
+    "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v18-2026-12-16/color-event-phase/owned-host-build/BUILD-PLAN.json",
+    "sha256": "3ab7158bb1003207111ebf29daa6cdb62210afdab20d966dbb99904de8491a2b"
+  },
+  "old_packet_receipt": {
+    "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v18-2026-12-16/color-event-phase/owned-host-build/review-drafts/SOURCE-PROPOSAL-RECEIPT.before-arm64-only-amendment.json",
+    "sha256": "e2c1da3dfdad0ed54117f012f0b9da8b7d8f38b13dbfe112f7108435cd78c6e3"
+  },
+  "changes": [
+    "CMAKE_OSX_ARCHITECTURES is arm64 instead of arm64;x86_64.",
+    "Generated-input comparison description says arm64-only instead of universal."
+  ],
+  "reason": "Every planned actual/reference V18 invocation uses /usr/bin/arch -arm64; x86_64 host is unused.",
+  "no_source_audio_design_or_scientific_gate_change": true,
+  "root_authorized_next_stage": "Stage A preconfigure source/toolchain/SDK/CMake/public-source symlink-aware pins and metadata only. No output directory, configure/build, host/input/executor/model run."
+}

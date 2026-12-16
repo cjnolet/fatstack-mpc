@@ -1,0 +1,64 @@
+{
+  "status": "RETAINED_EXTRAS_FOR_ROOT_REVIEW_NO_CONFIGURE_AUTHORIZATION",
+  "issues": [
+    {
+      "path": "/Library/Developer/CommandLineTools/usr/bin/2to3",
+      "kind": "OUT_OF_SCOPE_SYMLINK_TARGET",
+      "detail": "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/bin/2to3-3.9",
+      "inventory_scope": "CLT-compiler-resource-toolchain",
+      "disposition": "RETAINED_EXTRA_OUTSIDE_REQUIRED_HOST_BUILD_INPUT_SCOPE_NOT_RESOLVED",
+      "rationale": "Root reviewed this bounded scope: planned compiler/CMake/Ninja commands do not call CLT 2to3, pydoc, Python or crashlog helpers. Their target file hashes or dangling status remain recorded; no Apple Python/system hierarchy expansion or universal closure is claimed."
+    },
+    {
+      "path": "/Library/Developer/CommandLineTools/usr/bin/2to3-3.9",
+      "kind": "OUT_OF_SCOPE_SYMLINK_TARGET",
+      "detail": "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/bin/2to3-3.9",
+      "inventory_scope": "CLT-compiler-resource-toolchain",
+      "disposition": "RETAINED_EXTRA_OUTSIDE_REQUIRED_HOST_BUILD_INPUT_SCOPE_NOT_RESOLVED",
+      "rationale": "Root reviewed this bounded scope: planned compiler/CMake/Ninja commands do not call CLT 2to3, pydoc, Python or crashlog helpers. Their target file hashes or dangling status remain recorded; no Apple Python/system hierarchy expansion or universal closure is claimed."
+    },
+    {
+      "path": "/Library/Developer/CommandLineTools/usr/bin/crashlog",
+      "kind": "UNRESOLVED_SYMLINK",
+      "detail": "FileNotFoundError(2, 'No such file or directory')",
+      "inventory_scope": "CLT-compiler-resource-toolchain",
+      "disposition": "RETAINED_EXTRA_OUTSIDE_REQUIRED_HOST_BUILD_INPUT_SCOPE_NOT_RESOLVED",
+      "rationale": "Root reviewed this bounded scope: planned compiler/CMake/Ninja commands do not call CLT 2to3, pydoc, Python or crashlog helpers. Their target file hashes or dangling status remain recorded; no Apple Python/system hierarchy expansion or universal closure is claimed."
+    },
+    {
+      "path": "/Library/Developer/CommandLineTools/usr/bin/pydoc3",
+      "kind": "OUT_OF_SCOPE_SYMLINK_TARGET",
+      "detail": "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/bin/pydoc3.9",
+      "inventory_scope": "CLT-compiler-resource-toolchain",
+      "disposition": "RETAINED_EXTRA_OUTSIDE_REQUIRED_HOST_BUILD_INPUT_SCOPE_NOT_RESOLVED",
+      "rationale": "Root reviewed this bounded scope: planned compiler/CMake/Ninja commands do not call CLT 2to3, pydoc, Python or crashlog helpers. Their target file hashes or dangling status remain recorded; no Apple Python/system hierarchy expansion or universal closure is claimed."
+    },
+    {
+      "path": "/Library/Developer/CommandLineTools/usr/bin/pydoc3.9",
+      "kind": "OUT_OF_SCOPE_SYMLINK_TARGET",
+      "detail": "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/bin/pydoc3.9",
+      "inventory_scope": "CLT-compiler-resource-toolchain",
+      "disposition": "RETAINED_EXTRA_OUTSIDE_REQUIRED_HOST_BUILD_INPUT_SCOPE_NOT_RESOLVED",
+      "rationale": "Root reviewed this bounded scope: planned compiler/CMake/Ninja commands do not call CLT 2to3, pydoc, Python or crashlog helpers. Their target file hashes or dangling status remain recorded; no Apple Python/system hierarchy expansion or universal closure is claimed."
+    },
+    {
+      "path": "/Library/Developer/CommandLineTools/usr/bin/python3",
+      "kind": "OUT_OF_SCOPE_SYMLINK_TARGET",
+      "detail": "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/bin/python3.9",
+      "inventory_scope": "CLT-compiler-resource-toolchain",
+      "disposition": "RETAINED_EXTRA_OUTSIDE_REQUIRED_HOST_BUILD_INPUT_SCOPE_NOT_RESOLVED",
+      "rationale": "Root reviewed this bounded scope: planned compiler/CMake/Ninja commands do not call CLT 2to3, pydoc, Python or crashlog helpers. Their target file hashes or dangling status remain recorded; no Apple Python/system hierarchy expansion or universal closure is claimed."
+    },
+    {
+      "path": "/Library/Developer/CommandLineTools/usr/bin/python3.9",
+      "kind": "OUT_OF_SCOPE_SYMLINK_TARGET",
+      "detail": "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/bin/python3.9",
+      "inventory_scope": "CLT-compiler-resource-toolchain",
+      "disposition": "RETAINED_EXTRA_OUTSIDE_REQUIRED_HOST_BUILD_INPUT_SCOPE_NOT_RESOLVED",
+      "rationale": "Root reviewed this bounded scope: planned compiler/CMake/Ninja commands do not call CLT 2to3, pydoc, Python or crashlog helpers. Their target file hashes or dangling status remain recorded; no Apple Python/system hierarchy expansion or universal closure is claimed."
+    }
+  ],
+  "required_scope_blocker_count": 0,
+  "permission_problems": [],
+  "no_silent_omission_no_new_hierarchy_inventory": true
+}

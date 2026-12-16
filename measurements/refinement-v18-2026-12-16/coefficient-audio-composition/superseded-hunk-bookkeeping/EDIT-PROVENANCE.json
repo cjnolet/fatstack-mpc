@@ -1,0 +1,22 @@
+{
+  "canonical209_sha256": "094ab6adf4a71f3d5a1e1dfc22bfb137eb2d880c4c1735dfb26636ef736d7b5b",
+  "V16_corrector_source": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v16-2026-12-16/current-corrector-runtime/current-corrector/model.cpp",
+  "V16_corrector_source_sha256": "0987871d4e063ea1161576e9294b57bf117b24c75259e1dd39632805569eeb19",
+  "V15_Float_fallback_source": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v15-2026-12-16/current209-float-color/float-color/model.cpp",
+  "V15_Float_fallback_source_sha256": "1aad3590d728efc7ea7ddb693305400f81f6a029d3144db893eb592ffab7df59",
+  "candidate_source_sha256": "5f6e5d7dd17a4aa4312ee3b07ff08f7c95b5089f74f08da2455014672ef1826f",
+  "V16_inverse_fallback_projection_byte_exact": true,
+  "saved_forward_and_reverse_patches_apply_to_exact_entire_sources": true,
+  "canonical_to_candidate_logical_edited_regions": 4,
+  "literal_text_hunks": 5,
+  "new_relative_to_V16_change": {
+    "before": "        return process(x);\n",
+    "after": "        return processMeasured(static_cast<float>(x));\n",
+    "occurrences": 1
+  },
+  "Biquad_struct_exactly_matches_previously_tested_V15_source": true,
+  "canonical_target_control_prepare_value_functions_byte_identical": true,
+  "original_stage_dispatch_and_complete_unity_condition_retained": true,
+  "measured_rate_guard_only_and_fallback_rates_canonical": true,
+  "no_target_clock_wake_gain_parameter_version_or_other_model_edit": true
+}

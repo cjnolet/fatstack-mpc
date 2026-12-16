@@ -1,0 +1,11 @@
+# Independent source review: one coefficient/audio composition
+
+**PASS, before source freeze/build/trial.** Candidate 5f6e5d7dd17a4aa4312ee3b07ff08f7c95b5089f74f08da2455014672ef1826f is exactly V16's coefficient-corrector source plus V15's one nonunity fallback line. In-memory forward/reverse patches recover the complete candidate/raw209 bytes; the entire Biquad matches V15 and original dispatch matches canonical209. Reset, first raw activation, canonical targets/controls/global32, complete unity shortcut and unmeasured-rate Double fallback remain intact. No target, clock, wake, parameter, version, correction or precision variant was added.
+
+All 43 final handoff file hashes, 28 copies, 21 header/license dependencies, both accepted bridges and 57 already named production source hashes verify. Historical compiler markers are accurately labelled; Root must reverify toolchain/source pins before freeze/build. The metadata count correction is precise: four unified patch hunks, five non-equal SequenceMatcher opcodes with autojunk=False (four with its default). Superseded metadata and the initial assertion failure remain preserved; candidate bytes never changed.
+
+The independent broad runner review also passes. All 930 records/1,310,264,056 words, nine gates, cohorts, four mandatory low-Color targets and 1536 response rows are unchanged. Six runner functions including full scoring/gates, ten shared helpers, two resolvers and nine reused files are exact V16 source copies. Only candidate provenance binding adapts. Source/freeze/diff/bridge/command/compile/library checks guard the single future artifact. Strict regressions, all response rows and signed extrema remain, with no old failure relabeling or baseline replay.
+
+Binding is still null, review flag false and source/build freezes absent. Root owns all future source freeze, fresh compiler verification, build and trial GOs. This is known-data testing only; all earlier failures/C1 limits, local8/fresh actual/heldout/causal-onset requirements remain. No data targets, WAVs or sealed lock/input files were opened and no model/native/math/audio/compiler execution occurred.
+
+Exact pins, all-stage routing and limits are in [SOURCE-REVIEW.json](SOURCE-REVIEW.json), SHA-256 31aa005eabc0248f7b2688683c588e33492d46f2ac314e328ecf9a20147c5652.

@@ -1,0 +1,387 @@
+{
+  "status": "POSTHOC_FULL_UNALIGNED_ACCEPTED_CORE_WAVEFORM_CHARTS",
+  "selection_file": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v18-2026-12-16/waveform-chart-selection/SELECTION.json",
+  "selection_sha256": "4472d86815258594c28f86090c427bbecd4fcddfbac9575fb82616061486883f",
+  "helper_sha256": "6902791b73d272891fbb221a54a4e17ffaf6fa24e86bcb8a8230050bd5358bf6",
+  "scipy_reader_float32_stereo_verified": true,
+  "numpy": "2.5.5",
+  "matplotlib": "3.11.2",
+  "cases": [
+    {
+      "slug": "static-lowcolor-96k",
+      "key": "main-r96000-immediate/grid_F2_C1_G2/probe.wav",
+      "context": "Known weak setting; no automation or endpoint Gain.",
+      "rate": 96000,
+      "frames": 624000,
+      "channels": 2,
+      "H0_file": "/Users/cnolet/Documents/New project 2/FATSTACK-three-knob-benchmark-20261215-01a27bbe/renders/fatstack/main-r96000-immediate/grid_F2_C1_G2/probe.wav",
+      "H0_sha256": "dab1fe9409c58287d1443d69200c585dc8196b7925eb4c62a073ce5b55b25b62",
+      "reference_file": "/Users/cnolet/Documents/New project 2/FATSTACK-three-knob-benchmark-20261215-01a27bbe/renders/reference/main-r96000-immediate/grid_F2_C1_G2/probe.wav",
+      "reference_sha256": "ba60f396ba0c6f79e0d0c5a9b596a29d8512ad01c1366cdf6313f9896b5ab04b",
+      "input_file": "/Users/cnolet/Documents/New project 2/FATSTACK-three-knob-benchmark-20261215-01a27bbe/inputs/r96000/immediate/probe.wav",
+      "input_sha256": "f2eda41d26d794688a24ada5ee3023ee13521c0d884f8bd0ecf37b78d26b7925",
+      "accepted209_raw_payload_matches_prior_exact_proof": true,
+      "initial": [
+        0.800000011920929,
+        0.5,
+        0.25,
+        0.5
+      ],
+      "events": [],
+      "complete_stereo_peak_error_FS": 0.059873998165130615,
+      "complete_stereo_RMS_error_FS": 0.007937552459817263,
+      "peak_error_dBFS": -24.455234805992898,
+      "RMS_error_dBFS": -42.00626782818173,
+      "error_to_reference_RMS_dB": -35.39937205701041,
+      "exact_words": 109354,
+      "total_words": 1248000,
+      "global_peak_frame": 312015,
+      "global_peak_channel": 1,
+      "global_peak_reference_sample": 0.6841670274734497,
+      "global_peak_fatstack_sample": 0.6242930293083191,
+      "global_peak_signed_error": -0.059873998165130615,
+      "worst_50ms_begin_frame": 307366,
+      "worst_50ms_end_frame_exclusive": 312166,
+      "worst_50ms_stereo_RMS_error_FS": 0.01932018489733297,
+      "window_selected_by_first_argmax_Float64_cumulative_stereo_squared_error": true,
+      "peak_zoom_begin_frame": 311887,
+      "peak_zoom_end_frame_exclusive": 312143,
+      "overview_bins": 1024,
+      "bin_frames_total": 624000,
+      "all_source_extrema_preserved": true,
+      "overview_export": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v18-2026-12-16/waveform-charts/overview-envelopes/static-lowcolor-96k.csv",
+      "overview_export_sha256": "b5f18e5cff924473e5f2fb45245eb4047950e5552a7cb10c47503df1d3354754",
+      "full_output_axis_limits": [
+        -1.0379796981811524,
+        1.0379796981811524
+      ],
+      "full_residual_axis_limits": [
+        -0.06286769807338714,
+        0.06286769807338714
+      ],
+      "residual_axis_visual_magnification": 16.510540865827327,
+      "source_metadata_full_metrics_match": true,
+      "no_alignment_or_signal_rescaling": true,
+      "no_candidate_model_output_used": true
+    },
+    {
+      "slug": "rapid-automation-44k",
+      "key": "main-r44100-delayed/automation_jumps/probe.wav",
+      "context": "Post-hoc worst complete-record peak and RMS of all 930 cases; not typical use.",
+      "rate": 44100,
+      "frames": 639674,
+      "channels": 2,
+      "H0_file": "/Users/cnolet/Documents/New project 2/FATSTACK-three-knob-benchmark-20261215-01a27bbe/renders/fatstack/main-r44100-delayed/automation_jumps/probe.wav",
+      "H0_sha256": "2ff6075e8150ff8797e5d56210ad5db173966130e8371ff6c4f0fe557b4e61f2",
+      "reference_file": "/Users/cnolet/Documents/New project 2/FATSTACK-three-knob-benchmark-20261215-01a27bbe/renders/reference/main-r44100-delayed/automation_jumps/probe.wav",
+      "reference_sha256": "cb6d4390041479e41e2156c29089e23ea90e9d4782b242abf1de76f913d37d9d",
+      "input_file": "/Users/cnolet/Documents/New project 2/FATSTACK-three-knob-benchmark-20261215-01a27bbe/inputs/r44100/delayed/probe.wav",
+      "input_sha256": "8fcd250d4e31aacbd3119e3c36f4fbe73308df6be68a2e308d9d2c464f667bbb",
+      "accepted209_raw_payload_matches_prior_exact_proof": true,
+      "initial": [
+        0.800000011920929,
+        0.17299999296665192,
+        0.4189999997615814,
+        0.5809999704360962
+      ],
+      "events": [
+        {
+          "frame": 353025,
+          "values": [
+            0.800000011920929,
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "frame": 353055,
+          "values": [
+            0.800000011920929,
+            1.0,
+            0.0,
+            1.0
+          ]
+        },
+        {
+          "frame": 353087,
+          "values": [
+            0.800000011920929,
+            0.13699999451637268,
+            0.6190000176429749,
+            0.28299999237060547
+          ]
+        },
+        {
+          "frame": 353088,
+          "values": [
+            0.800000011920929,
+            0.8629999756813049,
+            0.07100000232458115,
+            0.7310000061988831
+          ]
+        },
+        {
+          "frame": 353089,
+          "values": [
+            0.800000011920929,
+            0.5,
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "frame": 369341,
+          "values": [
+            0.800000011920929,
+            0.017000000923871994,
+            0.9129999876022339,
+            0.04699999839067459
+          ]
+        },
+        {
+          "frame": 393155,
+          "values": [
+            0.800000011920929,
+            0.9369999766349792,
+            0.22699999809265137,
+            0.953000009059906
+          ]
+        },
+        {
+          "frame": 429317,
+          "values": [
+            0.800000011920929,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "frame": 477827,
+          "values": [
+            0.800000011920929,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "frame": 545741,
+          "values": [
+            0.800000011920929,
+            0.6190000176429749,
+            0.34700000286102295,
+            0.8270000219345093
+          ]
+        },
+        {
+          "frame": 582785,
+          "values": [
+            0.800000011920929,
+            0.17299999296665192,
+            0.4189999997615814,
+            0.5809999704360962
+          ]
+        }
+      ],
+      "complete_stereo_peak_error_FS": 0.967933502048254,
+      "complete_stereo_RMS_error_FS": 0.018129300643019583,
+      "peak_error_dBFS": -0.28308956221042486,
+      "RMS_error_dBFS": -34.83237897902275,
+      "error_to_reference_RMS_dB": -26.022644603912894,
+      "exact_words": 171336,
+      "total_words": 1279348,
+      "global_peak_frame": 353175,
+      "global_peak_channel": 1,
+      "global_peak_reference_sample": 0.01967749372124672,
+      "global_peak_fatstack_sample": 0.9876109957695007,
+      "global_peak_signed_error": 0.967933502048254,
+      "worst_50ms_begin_frame": 353028,
+      "worst_50ms_end_frame_exclusive": 355233,
+      "worst_50ms_stereo_RMS_error_FS": 0.30873350252009346,
+      "window_selected_by_first_argmax_Float64_cumulative_stereo_squared_error": true,
+      "peak_zoom_begin_frame": 353047,
+      "peak_zoom_end_frame_exclusive": 353303,
+      "overview_bins": 1024,
+      "bin_frames_total": 639674,
+      "all_source_extrema_preserved": true,
+      "overview_export": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v18-2026-12-16/waveform-charts/overview-envelopes/rapid-automation-44k.csv",
+      "overview_export_sha256": "f616e5836af7bc0298c663f1aafb24179d0e09104a3e12219f6ba18ee0a67860",
+      "full_output_axis_limits": [
+        -1.0379796981811524,
+        1.0379796981811524
+      ],
+      "full_residual_axis_limits": [
+        -1.0163301771506668,
+        1.0163301771506668
+      ],
+      "residual_axis_visual_magnification": 1.0213016611306192,
+      "source_metadata_full_metrics_match": true,
+      "no_alignment_or_signal_rescaling": true,
+      "no_candidate_model_output_used": true
+    },
+    {
+      "slug": "highgain-stress-96k",
+      "key": "main-r96000-immediate/grid_F4_C1_G4/probe.wav",
+      "context": "Post-hoc largest static-grid RMS; deliberately extreme Gain.",
+      "rate": 96000,
+      "frames": 624000,
+      "channels": 2,
+      "H0_file": "/Users/cnolet/Documents/New project 2/FATSTACK-three-knob-benchmark-20261215-01a27bbe/renders/fatstack/main-r96000-immediate/grid_F4_C1_G4/probe.wav",
+      "H0_sha256": "a2769299252061c03777c2d848478f1230690e89fc6849681c6c831ca8d7ec46",
+      "reference_file": "/Users/cnolet/Documents/New project 2/FATSTACK-three-knob-benchmark-20261215-01a27bbe/renders/reference/main-r96000-immediate/grid_F4_C1_G4/probe.wav",
+      "reference_sha256": "de409c4192667515229ef0284fd58a79327e447cfbbfa33e3449ac3f3c539f5a",
+      "input_file": "/Users/cnolet/Documents/New project 2/FATSTACK-three-knob-benchmark-20261215-01a27bbe/inputs/r96000/immediate/probe.wav",
+      "input_sha256": "f2eda41d26d794688a24ada5ee3023ee13521c0d884f8bd0ecf37b78d26b7925",
+      "accepted209_raw_payload_matches_prior_exact_proof": true,
+      "initial": [
+        0.800000011920929,
+        1.0,
+        0.25,
+        1.0
+      ],
+      "events": [],
+      "complete_stereo_peak_error_FS": 0.11674286425113678,
+      "complete_stereo_RMS_error_FS": 0.014240506440888165,
+      "peak_error_dBFS": -18.655393112207488,
+      "RMS_error_dBFS": -36.92949130868535,
+      "error_to_reference_RMS_dB": -34.45714776738606,
+      "exact_words": 472104,
+      "total_words": 1248000,
+      "global_peak_frame": 240959,
+      "global_peak_channel": 1,
+      "global_peak_reference_sample": -0.2640874981880188,
+      "global_peak_fatstack_sample": -0.14734463393688202,
+      "global_peak_signed_error": 0.11674286425113678,
+      "worst_50ms_begin_frame": 249526,
+      "worst_50ms_end_frame_exclusive": 254326,
+      "worst_50ms_stereo_RMS_error_FS": 0.030791343183127297,
+      "window_selected_by_first_argmax_Float64_cumulative_stereo_squared_error": true,
+      "peak_zoom_begin_frame": 240831,
+      "peak_zoom_end_frame_exclusive": 241087,
+      "overview_bins": 1024,
+      "bin_frames_total": 624000,
+      "all_source_extrema_preserved": true,
+      "overview_export": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v18-2026-12-16/waveform-charts/overview-envelopes/highgain-stress-96k.csv",
+      "overview_export_sha256": "8667d1f34055615852a380041d5cd4fbf6d25f58dc2c5215e8e1ad2cd98c326a",
+      "full_output_axis_limits": [
+        -1.0379796981811524,
+        1.0379796981811524
+      ],
+      "full_residual_axis_limits": [
+        -0.12258000746369363,
+        0.12258000746369363
+      ],
+      "residual_axis_visual_magnification": 8.46777316838218,
+      "source_metadata_full_metrics_match": true,
+      "no_alignment_or_signal_rescaling": true,
+      "no_candidate_model_output_used": true
+    },
+    {
+      "slug": "centered-controls-48k",
+      "key": "main-r48000-immediate/grid_F2_C2_G2/probe.wav",
+      "context": "Chosen by ordinary control coordinates, not by error rank.",
+      "rate": 48000,
+      "frames": 312000,
+      "channels": 2,
+      "H0_file": "/Users/cnolet/Documents/New project 2/FATSTACK-three-knob-benchmark-20261215-01a27bbe/renders/fatstack/main-r48000-immediate/grid_F2_C2_G2/probe.wav",
+      "H0_sha256": "75dc38ae1bcb97b78025bee04904df5c3e317649b00f4e7cf89cdf0e831302dc",
+      "reference_file": "/Users/cnolet/Documents/New project 2/FATSTACK-three-knob-benchmark-20261215-01a27bbe/renders/reference/main-r48000-immediate/grid_F2_C2_G2/probe.wav",
+      "reference_sha256": "0744ae06d6a305fdcfa371cff352c35dbdb6510eec9e248771db956b2303e4ad",
+      "input_file": "/Users/cnolet/Documents/New project 2/FATSTACK-three-knob-benchmark-20261215-01a27bbe/inputs/r48000/immediate/probe.wav",
+      "input_sha256": "b73d93ddc5c9071cad7553b87c6a0f5c09e3775dd69c6e3940f4c7ec1f1ffc84",
+      "accepted209_raw_payload_matches_prior_exact_proof": true,
+      "initial": [
+        0.800000011920929,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "events": [],
+      "complete_stereo_peak_error_FS": 8.821487426757812e-05,
+      "complete_stereo_RMS_error_FS": 6.579806662549149e-06,
+      "peak_error_dBFS": -81.08916361081184,
+      "RMS_error_dBFS": -103.63573734541582,
+      "error_to_reference_RMS_dB": -96.99381596913626,
+      "exact_words": 82673,
+      "total_words": 624000,
+      "global_peak_frame": 163251,
+      "global_peak_channel": 0,
+      "global_peak_reference_sample": 0.8908509612083435,
+      "global_peak_fatstack_sample": 0.8907627463340759,
+      "global_peak_signed_error": -8.821487426757812e-05,
+      "worst_50ms_begin_frame": 163324,
+      "worst_50ms_end_frame_exclusive": 165724,
+      "worst_50ms_stereo_RMS_error_FS": 1.2144493299525854e-05,
+      "window_selected_by_first_argmax_Float64_cumulative_stereo_squared_error": true,
+      "peak_zoom_begin_frame": 163123,
+      "peak_zoom_end_frame_exclusive": 163379,
+      "overview_bins": 1024,
+      "bin_frames_total": 312000,
+      "all_source_extrema_preserved": true,
+      "overview_export": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v18-2026-12-16/waveform-charts/overview-envelopes/centered-controls-48k.csv",
+      "overview_export_sha256": "4b69f9b4efb7f049e581cfefdea2bbd02e2c6e5dba76d53f8ad15765d2f437ae",
+      "full_output_axis_limits": [
+        -1.0379796981811524,
+        1.0379796981811524
+      ],
+      "full_residual_axis_limits": [
+        -9.262561798095703e-05,
+        9.262561798095703e-05
+      ],
+      "residual_axis_visual_magnification": 11206.183783783785,
+      "source_metadata_full_metrics_match": true,
+      "no_alignment_or_signal_rescaling": true,
+      "no_candidate_model_output_used": true
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v18-2026-12-16/waveform-charts/figures/static-lowcolor-96k.png",
+      "sha256": "3559bb57f6e2cc4cf2a7145f2e13ee23686f4c4443d6f2769edd5d839726149f",
+      "bytes": 338500
+    },
+    {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v18-2026-12-16/waveform-charts/figures/static-lowcolor-96k.svg",
+      "sha256": "67fe2ea16aa5d39cf6098aced7644f0540a8ec0ad1f35b87cdffbf71dd20f58e",
+      "bytes": 1419409
+    },
+    {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v18-2026-12-16/waveform-charts/figures/rapid-automation-44k.png",
+      "sha256": "e5208449b03d825d61bdab288275924c67f138b47dba0e4490dec686c14a2826",
+      "bytes": 356393
+    },
+    {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v18-2026-12-16/waveform-charts/figures/rapid-automation-44k.svg",
+      "sha256": "3c1d72b59d611e2511d381fb5396ce263a3f874ec802d0cf727d95ffc947f18f",
+      "bytes": 1294535
+    },
+    {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v18-2026-12-16/waveform-charts/figures/highgain-stress-96k.png",
+      "sha256": "fad7545b2b2ac070059a4d99ecd038ab6d40271475a53a8369d3c4f2658112a6",
+      "bytes": 350105
+    },
+    {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v18-2026-12-16/waveform-charts/figures/highgain-stress-96k.svg",
+      "sha256": "05e3267b1544cee9613524fff88f72e95250719da040b69afa78b4e3cc18e5b5",
+      "bytes": 1417027
+    },
+    {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v18-2026-12-16/waveform-charts/figures/centered-controls-48k.png",
+      "sha256": "da72d5deadab310aad382e04baa58cbe528e232e7e25450efe8b5d0b3c91c7f1",
+      "bytes": 357754
+    },
+    {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v18-2026-12-16/waveform-charts/figures/centered-controls-48k.svg",
+      "sha256": "960777bbc42627e95796d860a1647ca7fa3c71b6ba98badda3159d3f91bb1a08",
+      "bytes": 1301723
+    }
+  ],
+  "PDF_file": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v18-2026-12-16/waveform-charts/FATSTACK-waveform-comparisons.pdf",
+  "PDF_sha256": "c6bad2ecc901b128877399d5968e0d1cd12a10de715be92aba26048b5c9537a1",
+  "all_full_record_frames_retained_in_metrics_and_envelopes": true,
+  "no_latency_compensation_alignment_fit_normalization_correction_or_new_audio_render": true,
+  "accepted_core_only_not_new_candidate": true,
+  "no_audibility_claim": true
+}

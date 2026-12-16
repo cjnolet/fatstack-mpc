@@ -1,0 +1,60 @@
+--- composition/model.cpp
++++ canonical209/model.cpp
+@@ -127 +127 @@
+-        return processMeasured(static_cast<float>(x));
++        return process(x);
+@@ -277,3 +276,0 @@
+-        colorCorrectorCurrent = {1.f,0.f,0.f,0.f,0.f};
+-        colorCorrectorTarget = {};
+-        colorCorrectorDelta.fill(0.);
+@@ -323,36 +320,9 @@
+-                if(identifiedHpPair!=0) {
+-                    // The one V12 Double-target-minus-Float-current program.
+-                    if((frameCount&31u)==0) {
+-                        colorCorrectorTarget=colorFilter(sampleRate,colorFrequencyState,colorGainState);
+-                        colorCorrectorDelta[0]=(colorCorrectorTarget.b0-static_cast<double>(colorCorrectorCurrent[0]))/32.;
+-                        colorCorrectorDelta[1]=(colorCorrectorTarget.b1-static_cast<double>(colorCorrectorCurrent[1]))/32.;
+-                        colorCorrectorDelta[2]=(colorCorrectorTarget.b2-static_cast<double>(colorCorrectorCurrent[2]))/32.;
+-                        colorCorrectorDelta[3]=(colorCorrectorTarget.a1-static_cast<double>(colorCorrectorCurrent[3]))/32.;
+-                        colorCorrectorDelta[4]=(colorCorrectorTarget.a2-static_cast<double>(colorCorrectorCurrent[4]))/32.;
+-                    }
+-                    if(newActivation && n==0) {
+-                        colorCorrectorTarget=colorFilter(sampleRate,colorFrequencyState,colorGainState);
+-                        colorCorrectorCurrent={static_cast<float>(colorCorrectorTarget.b0),
+-                                               static_cast<float>(colorCorrectorTarget.b1),
+-                                               static_cast<float>(colorCorrectorTarget.b2),
+-                                               static_cast<float>(colorCorrectorTarget.a1),
+-                                               static_cast<float>(colorCorrectorTarget.a2)};
+-                        colorCorrectorDelta.fill(0.);
+-                    }
+-                    // Float current is promoted exactly into the unchanged Double
+-                    // audio coefficients; emit every component before any add.
+-                    p[n].eq={colorCorrectorCurrent[0],colorCorrectorCurrent[1],colorCorrectorCurrent[2],
+-                             colorCorrectorCurrent[3],colorCorrectorCurrent[4]};
+-                    for(size_t i=0;i<colorCorrectorCurrent.size();++i)
+-                        colorCorrectorCurrent[i]=static_cast<float>(static_cast<double>(colorCorrectorCurrent[i])+colorCorrectorDelta[i]);
+-                } else {
+-                    // Absolute coefficient targets follow current controls.
+-                    // Settled targets do not accumulate a knob-path-dependent endpoint.
+-                    if((frameCount&31u)==0) {
+-                        colorStart=colorEnd;
+-                        colorEnd=colorFilter(sampleRate,colorFrequencyState,colorGainState);
+-                    }
+-                    if(newActivation && n==0)
+-                        colorStart=colorEnd=colorFilter(sampleRate,colorFrequencyState,colorGainState);
+-                    p[n].eq=interpolate(colorStart,colorEnd,double(frameCount&31u)/32);
+-                }
++                // Absolute coefficient targets follow current controls.
++                // Settled targets do not accumulate a knob-path-dependent endpoint.
++                if((frameCount&31u)==0) {
++                    colorStart=colorEnd;
++                    colorEnd=colorFilter(sampleRate,colorFrequencyState,colorGainState);
++                }
++                if(newActivation && n==0)
++                    colorStart=colorEnd=colorFilter(sampleRate,colorFrequencyState,colorGainState);
++                p[n].eq=interpolate(colorStart,colorEnd,double(frameCount&31u)/32);
+@@ -481,4 +450,0 @@
+-    // Normalized tuple order: b0,b1,b2,a1,a2. Delta is all zero, not identity.
+-    std::array<float,5> colorCorrectorCurrent{1.f,0.f,0.f,0.f,0.f};
+-    Coefficients colorCorrectorTarget;
+-    std::array<double,5> colorCorrectorDelta{};

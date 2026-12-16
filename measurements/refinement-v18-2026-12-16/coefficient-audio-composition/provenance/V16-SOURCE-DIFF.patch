@@ -1,0 +1,75 @@
+--- canonical209/model.cpp
++++ current-corrector/model.cpp
+@@ -274,6 +274,9 @@
+         activated = false; frameCount = 0; startupPhase = 0;
+         for (auto& channel : filters) for (auto& filter : channel) filter.reset();
+         colorStart = colorEnd = {};
++        colorCorrectorCurrent = {1.f,0.f,0.f,0.f,0.f};
++        colorCorrectorTarget = {};
++        colorCorrectorDelta.fill(0.);
+         for (auto& channel : filters) {
+             for (size_t section = 0; section < highpassTarget.size(); ++section)
+                 channel[section].c = highpassStartup ? highpassInitial : highpassTarget[section];
+@@ -317,15 +320,42 @@
+                 inputGainState=smoothFloat(inputGainState,static_cast<float>(targetInputGain),controlDecay);
+                 thresholdState=smoothFloat(thresholdState,targetThreshold,controlDecay);
+                 outputGain=std::fma(smooth,targetOutput-outputGain,outputGain);
+-                // Absolute coefficient targets follow current controls.
+-                // Settled targets do not accumulate a knob-path-dependent endpoint.
+-                if((frameCount&31u)==0) {
+-                    colorStart=colorEnd;
+-                    colorEnd=colorFilter(sampleRate,colorFrequencyState,colorGainState);
+-                }
+-                if(newActivation && n==0)
+-                    colorStart=colorEnd=colorFilter(sampleRate,colorFrequencyState,colorGainState);
+-                p[n].eq=interpolate(colorStart,colorEnd,double(frameCount&31u)/32);
++                if(identifiedHpPair!=0) {
++                    // The one V12 Double-target-minus-Float-current program.
++                    if((frameCount&31u)==0) {
++                        colorCorrectorTarget=colorFilter(sampleRate,colorFrequencyState,colorGainState);
++                        colorCorrectorDelta[0]=(colorCorrectorTarget.b0-static_cast<double>(colorCorrectorCurrent[0]))/32.;
++                        colorCorrectorDelta[1]=(colorCorrectorTarget.b1-static_cast<double>(colorCorrectorCurrent[1]))/32.;
++                        colorCorrectorDelta[2]=(colorCorrectorTarget.b2-static_cast<double>(colorCorrectorCurrent[2]))/32.;
++                        colorCorrectorDelta[3]=(colorCorrectorTarget.a1-static_cast<double>(colorCorrectorCurrent[3]))/32.;
++                        colorCorrectorDelta[4]=(colorCorrectorTarget.a2-static_cast<double>(colorCorrectorCurrent[4]))/32.;
++                    }
++                    if(newActivation && n==0) {
++                        colorCorrectorTarget=colorFilter(sampleRate,colorFrequencyState,colorGainState);
++                        colorCorrectorCurrent={static_cast<float>(colorCorrectorTarget.b0),
++                                               static_cast<float>(colorCorrectorTarget.b1),
++                                               static_cast<float>(colorCorrectorTarget.b2),
++                                               static_cast<float>(colorCorrectorTarget.a1),
++                                               static_cast<float>(colorCorrectorTarget.a2)};
++                        colorCorrectorDelta.fill(0.);
++                    }
++                    // Float current is promoted exactly into the unchanged Double
++                    // audio coefficients; emit every component before any add.
++                    p[n].eq={colorCorrectorCurrent[0],colorCorrectorCurrent[1],colorCorrectorCurrent[2],
++                             colorCorrectorCurrent[3],colorCorrectorCurrent[4]};
++                    for(size_t i=0;i<colorCorrectorCurrent.size();++i)
++                        colorCorrectorCurrent[i]=static_cast<float>(static_cast<double>(colorCorrectorCurrent[i])+colorCorrectorDelta[i]);
++                } else {
++                    // Absolute coefficient targets follow current controls.
++                    // Settled targets do not accumulate a knob-path-dependent endpoint.
++                    if((frameCount&31u)==0) {
++                        colorStart=colorEnd;
++                        colorEnd=colorFilter(sampleRate,colorFrequencyState,colorGainState);
++                    }
++                    if(newActivation && n==0)
++                        colorStart=colorEnd=colorFilter(sampleRate,colorFrequencyState,colorGainState);
++                    p[n].eq=interpolate(colorStart,colorEnd,double(frameCount&31u)/32);
++                }
+                 for(int k=0;k<2;++k) {
+                     p[n].hp[k]=highpassTarget[k];
+                     if(highpassStartup && (!activated || startupPhase<=32))
+@@ -448,6 +478,10 @@
+     std::array<std::array<Biquad, 3>, 2> filters{};
+     std::array<Coefficients, 2> highpassTarget{};
+     Coefficients highpassInitial, colorStart, colorEnd;
++    // Normalized tuple order: b0,b1,b2,a1,a2. Delta is all zero, not identity.
++    std::array<float,5> colorCorrectorCurrent{1.f,0.f,0.f,0.f,0.f};
++    Coefficients colorCorrectorTarget;
++    std::array<double,5> colorCorrectorDelta{};
+     double sampleRate = 44100, smooth = .001, controlSmooth = .002, attack = .005, release = .001, envelope = 0;
+     double outputGain = 1, linearGain = 1.1219815517;
+     float inputGainState = 0, colorFrequencyState = 40, colorGainState = 0, makeupDbState = 1, controlDecay = .99773406982421875f;
