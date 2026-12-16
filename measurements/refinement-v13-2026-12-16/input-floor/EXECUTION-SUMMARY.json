@@ -1,0 +1,689 @@
+{
+  "status": "KNOWN_DATA_FLOOR_PROGRAM_COMPLETE_NO_PROMOTION",
+  "assessment_sha256": "73fc44f624b9c5b665b6a53bc7e870897ab5ed781348a9cdce4ccfe14f53405e",
+  "raw_results_sha256": "23b3c575f40c4878344c61c13e10f3cf7737f3e16bfa33e927abcfd2fc5aae89",
+  "output_lock_sha256": "cf3f198498f1afa5de8b7e16b6f1a0237cecf6224188d01d4f29b520725834ec",
+  "instrument_receipt_sha256": "83d8e17665d32ac4252f94ef544d3becc7f37e2e7a3abee72250bed14974b356",
+  "gates": {
+    "all846_per_record_guards": true,
+    "no_old_peak_pass_loss": true,
+    "all846_and_both_suite_mean_RMS_nonincrease": true,
+    "all_cohort_mean_RMS_nonincrease": false,
+    "all4_C0_entire16384plus37_stereo_probe_word_exact": true,
+    "all8_complete_zero_control_exact_word_counts_nondecrease": true,
+    "all8_zero_controls_complete_aggregate_exact_words_strictly_improved": true,
+    "all10_inherited_instrument_gates": true
+  },
+  "means": {
+    "all846": {
+      "records": 846,
+      "before_mean_RMS_FS": 0.00032882146053076286,
+      "after_mean_RMS_FS": 0.00032882146053074925,
+      "nonincrease": true
+    },
+    "benchmark822": {
+      "records": 822,
+      "before_mean_RMS_FS": 0.0003381148003107577,
+      "after_mean_RMS_FS": 0.00033811480031074366,
+      "nonincrease": true
+    },
+    "color24": {
+      "records": 24,
+      "before_mean_RMS_FS": 1.0524573065939425e-05,
+      "after_mean_RMS_FS": 1.0524573065939425e-05,
+      "nonincrease": true
+    }
+  },
+  "failing_cohorts": [
+    {
+      "key": {
+        "suite": "benchmark822",
+        "kind": "main",
+        "family": "automation",
+        "rate": 44100,
+        "history": "delayed",
+        "block": 128,
+        "scalar": ""
+      },
+      "records": 6,
+      "before_mean_RMS_FS": 0.003307064842215912,
+      "after_mean_RMS_FS": 0.0033070648422159135,
+      "nonincrease": false,
+      "delta_mean_RMS_FS": 1.3010426069826053e-18
+    },
+    {
+      "key": {
+        "suite": "benchmark822",
+        "kind": "main",
+        "family": "automation",
+        "rate": 44100,
+        "history": "immediate",
+        "block": 128,
+        "scalar": ""
+      },
+      "records": 6,
+      "before_mean_RMS_FS": 0.0004661743144487771,
+      "after_mean_RMS_FS": 0.0004661743144487775,
+      "nonincrease": false,
+      "delta_mean_RMS_FS": 3.7947076036992655e-19
+    },
+    {
+      "key": {
+        "suite": "benchmark822",
+        "kind": "main",
+        "family": "automation",
+        "rate": 96000,
+        "history": "delayed",
+        "block": 128,
+        "scalar": ""
+      },
+      "records": 6,
+      "before_mean_RMS_FS": 0.0013762613957698704,
+      "after_mean_RMS_FS": 0.0013762613957698717,
+      "nonincrease": false,
+      "delta_mean_RMS_FS": 1.3010426069826053e-18
+    },
+    {
+      "key": {
+        "suite": "benchmark822",
+        "kind": "main",
+        "family": "automation",
+        "rate": 96000,
+        "history": "immediate",
+        "block": 128,
+        "scalar": ""
+      },
+      "records": 6,
+      "before_mean_RMS_FS": 0.002608721703259334,
+      "after_mean_RMS_FS": 0.0026087217032593345,
+      "nonincrease": false,
+      "delta_mean_RMS_FS": 4.336808689942018e-19
+    },
+    {
+      "key": {
+        "suite": "benchmark822",
+        "kind": "main",
+        "family": "grid",
+        "rate": 44100,
+        "history": "delayed",
+        "block": 128,
+        "scalar": ""
+      },
+      "records": 125,
+      "before_mean_RMS_FS": 8.691137006760497e-06,
+      "after_mean_RMS_FS": 8.691137006760644e-06,
+      "nonincrease": false,
+      "delta_mean_RMS_FS": 1.4738373282224826e-19
+    },
+    {
+      "key": {
+        "suite": "benchmark822",
+        "kind": "main",
+        "family": "grid",
+        "rate": 44100,
+        "history": "immediate",
+        "block": 128,
+        "scalar": ""
+      },
+      "records": 125,
+      "before_mean_RMS_FS": 1.959832064604175e-05,
+      "after_mean_RMS_FS": 1.959832064604195e-05,
+      "nonincrease": false,
+      "delta_mean_RMS_FS": 1.9989977555201488e-19
+    },
+    {
+      "key": {
+        "suite": "benchmark822",
+        "kind": "odd-block",
+        "family": "automation",
+        "rate": 44100,
+        "history": "immediate",
+        "block": 63,
+        "scalar": ""
+      },
+      "records": 6,
+      "before_mean_RMS_FS": 0.0004661743144487769,
+      "after_mean_RMS_FS": 0.0004661743144487771,
+      "nonincrease": false,
+      "delta_mean_RMS_FS": 2.168404344971009e-19
+    },
+    {
+      "key": {
+        "suite": "color24",
+        "kind": "negative",
+        "family": "color0-negative",
+        "rate": 96000,
+        "history": "cold",
+        "block": 128,
+        "scalar": "eighth"
+      },
+      "records": 1,
+      "before_mean_RMS_FS": 1.0233959059461169e-16,
+      "after_mean_RMS_FS": 1.0234161649856058e-16,
+      "nonincrease": false,
+      "delta_mean_RMS_FS": 2.0259039488879106e-21
+    },
+    {
+      "key": {
+        "suite": "color24",
+        "kind": "negative",
+        "family": "color0-negative",
+        "rate": 96000,
+        "history": "cold",
+        "block": 128,
+        "scalar": "quarter"
+      },
+      "records": 1,
+      "before_mean_RMS_FS": 1.300379433798667e-16,
+      "after_mean_RMS_FS": 1.300402084679806e-16,
+      "nonincrease": false,
+      "delta_mean_RMS_FS": 2.2650881139008575e-21
+    }
+  ],
+  "strict_max_regression_records": 3,
+  "strict_RMS_regression_records": 102,
+  "zero_controls": {
+    "keys": [
+      "color25/main-cold/quarter/zero.wav",
+      "color25/main-cold/eighth/zero.wav",
+      "color25/negative-cold/quarter/zero.wav",
+      "color25/negative-cold/eighth/zero.wav",
+      "color25/main-silent-first/quarter/zero.wav",
+      "color25/main-silent-first/eighth/zero.wav",
+      "color25/negative-silent-first/quarter/zero.wav",
+      "color25/negative-silent-first/eighth/zero.wav"
+    ],
+    "before_equal_words": 1025695,
+    "after_equal_words": 7295795,
+    "total_words": 10246736,
+    "per_control": [
+      {
+        "key": "color25/main-cold/quarter/zero.wav",
+        "before_equal_words": 0,
+        "after_equal_words": 0,
+        "nondecrease": true
+      },
+      {
+        "key": "color25/main-cold/eighth/zero.wav",
+        "before_equal_words": 1,
+        "after_equal_words": 1,
+        "nondecrease": true
+      },
+      {
+        "key": "color25/negative-cold/quarter/zero.wav",
+        "before_equal_words": 256421,
+        "after_equal_words": 287946,
+        "nondecrease": true
+      },
+      {
+        "key": "color25/negative-cold/eighth/zero.wav",
+        "before_equal_words": 256421,
+        "after_equal_words": 287946,
+        "nondecrease": true
+      },
+      {
+        "key": "color25/main-silent-first/quarter/zero.wav",
+        "before_equal_words": 5,
+        "after_equal_words": 1536005,
+        "nondecrease": true
+      },
+      {
+        "key": "color25/main-silent-first/eighth/zero.wav",
+        "before_equal_words": 5,
+        "after_equal_words": 1536005,
+        "nondecrease": true
+      },
+      {
+        "key": "color25/negative-silent-first/quarter/zero.wav",
+        "before_equal_words": 256421,
+        "after_equal_words": 1823946,
+        "nondecrease": true
+      },
+      {
+        "key": "color25/negative-silent-first/eighth/zero.wav",
+        "before_equal_words": 256421,
+        "after_equal_words": 1823946,
+        "nondecrease": true
+      }
+    ]
+  },
+  "C0_probe_plus37": [
+    {
+      "key": "color25/negative-cold/quarter/zero.wav",
+      "before": {
+        "peak_FS": 1.000000045813705e-18,
+        "rms_FS": 7.07106813581729e-19,
+        "reference_rms_FS": 4.901612808850292e-06,
+        "relative_rms_db": -256.81707960310297,
+        "equal_words": 16421,
+        "words": 32842,
+        "bitwise_exact": false,
+        "peak_pass": true,
+        "count_above_1e_minus6": 0,
+        "maximum_ordered_Float_distance": 563319536,
+        "peak_at_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "after": {
+        "peak_FS": 0.0,
+        "rms_FS": 0.0,
+        "reference_rms_FS": 4.901612808850292e-06,
+        "relative_rms_db": null,
+        "equal_words": 32842,
+        "words": 32842,
+        "bitwise_exact": true,
+        "peak_pass": true,
+        "count_above_1e_minus6": 0,
+        "maximum_ordered_Float_distance": 0,
+        "peak_at_frame_channel": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "key": "color25/negative-cold/eighth/zero.wav",
+      "before": {
+        "peak_FS": 1.000000045813705e-18,
+        "rms_FS": 7.07106813581729e-19,
+        "reference_rms_FS": 4.901612808850292e-06,
+        "relative_rms_db": -256.81707960310297,
+        "equal_words": 16421,
+        "words": 32842,
+        "bitwise_exact": false,
+        "peak_pass": true,
+        "count_above_1e_minus6": 0,
+        "maximum_ordered_Float_distance": 563319536,
+        "peak_at_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "after": {
+        "peak_FS": 0.0,
+        "rms_FS": 0.0,
+        "reference_rms_FS": 4.901612808850292e-06,
+        "relative_rms_db": null,
+        "equal_words": 32842,
+        "words": 32842,
+        "bitwise_exact": true,
+        "peak_pass": true,
+        "count_above_1e_minus6": 0,
+        "maximum_ordered_Float_distance": 0,
+        "peak_at_frame_channel": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "key": "color25/negative-silent-first/quarter/zero.wav",
+      "before": {
+        "peak_FS": 1.000000045813705e-18,
+        "rms_FS": 7.07106813581729e-19,
+        "reference_rms_FS": 4.901612808850292e-06,
+        "relative_rms_db": -256.81707960310297,
+        "equal_words": 16421,
+        "words": 32842,
+        "bitwise_exact": false,
+        "peak_pass": true,
+        "count_above_1e_minus6": 0,
+        "maximum_ordered_Float_distance": 563319536,
+        "peak_at_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "after": {
+        "peak_FS": 0.0,
+        "rms_FS": 0.0,
+        "reference_rms_FS": 4.901612808850292e-06,
+        "relative_rms_db": null,
+        "equal_words": 32842,
+        "words": 32842,
+        "bitwise_exact": true,
+        "peak_pass": true,
+        "count_above_1e_minus6": 0,
+        "maximum_ordered_Float_distance": 0,
+        "peak_at_frame_channel": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "key": "color25/negative-silent-first/eighth/zero.wav",
+      "before": {
+        "peak_FS": 1.000000045813705e-18,
+        "rms_FS": 7.07106813581729e-19,
+        "reference_rms_FS": 4.901612808850292e-06,
+        "relative_rms_db": -256.81707960310297,
+        "equal_words": 16421,
+        "words": 32842,
+        "bitwise_exact": false,
+        "peak_pass": true,
+        "count_above_1e_minus6": 0,
+        "maximum_ordered_Float_distance": 563319536,
+        "peak_at_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "after": {
+        "peak_FS": 0.0,
+        "rms_FS": 0.0,
+        "reference_rms_FS": 4.901612808850292e-06,
+        "relative_rms_db": null,
+        "equal_words": 32842,
+        "words": 32842,
+        "bitwise_exact": true,
+        "peak_pass": true,
+        "count_above_1e_minus6": 0,
+        "maximum_ordered_Float_distance": 0,
+        "peak_at_frame_channel": [
+          0,
+          0
+        ]
+      }
+    }
+  ],
+  "whole_record_exact_counts": {
+    "benchmark822": 0,
+    "color24": 0
+  },
+  "per_zero_complete_scores": [
+    {
+      "key": "color25/main-cold/quarter/zero.wav",
+      "before": {
+        "peak_FS": 0.00026293090922990814,
+        "rms_FS": 3.303428635676311e-05,
+        "reference_rms_FS": 0.0017829590674682345,
+        "relative_rms_db": -34.64352887556515,
+        "equal_words": 0,
+        "words": 512842,
+        "bitwise_exact": false,
+        "peak_pass": false,
+        "count_above_1e_minus6": 27264,
+        "maximum_ordered_Float_distance": 1913858377,
+        "peak_at_frame_channel": [
+          15447,
+          1
+        ]
+      },
+      "after": {
+        "peak_FS": 0.00026293090922990814,
+        "rms_FS": 3.303428635676311e-05,
+        "reference_rms_FS": 0.0017829590674682345,
+        "relative_rms_db": -34.64352887556515,
+        "equal_words": 0,
+        "words": 512842,
+        "bitwise_exact": false,
+        "peak_pass": false,
+        "count_above_1e_minus6": 27264,
+        "maximum_ordered_Float_distance": 1913858377,
+        "peak_at_frame_channel": [
+          15447,
+          1
+        ]
+      }
+    },
+    {
+      "key": "color25/main-cold/eighth/zero.wav",
+      "before": {
+        "peak_FS": 0.00013146545461495407,
+        "rms_FS": 1.6627782109991553e-05,
+        "reference_rms_FS": 0.0009871042259012132,
+        "relative_rms_db": -35.470573725718026,
+        "equal_words": 1,
+        "words": 512842,
+        "bitwise_exact": false,
+        "peak_pass": false,
+        "count_above_1e_minus6": 25892,
+        "maximum_ordered_Float_distance": 1897081161,
+        "peak_at_frame_channel": [
+          15447,
+          1
+        ]
+      },
+      "after": {
+        "peak_FS": 0.00013146545461495407,
+        "rms_FS": 1.6627782109991553e-05,
+        "reference_rms_FS": 0.0009871042259012132,
+        "relative_rms_db": -35.470573725718026,
+        "equal_words": 1,
+        "words": 512842,
+        "bitwise_exact": false,
+        "peak_pass": false,
+        "count_above_1e_minus6": 25892,
+        "maximum_ordered_Float_distance": 1897081161,
+        "peak_at_frame_channel": [
+          15447,
+          1
+        ]
+      }
+    },
+    {
+      "key": "color25/negative-cold/quarter/zero.wav",
+      "before": {
+        "peak_FS": 4.154331111565603e-15,
+        "rms_FS": 1.300379433798667e-16,
+        "reference_rms_FS": 0.0014664942239148884,
+        "relative_rms_db": -261.0442052897159,
+        "equal_words": 256421,
+        "words": 512842,
+        "bitwise_exact": false,
+        "peak_pass": true,
+        "count_above_1e_minus6": 0,
+        "maximum_ordered_Float_distance": 664120562,
+        "peak_at_frame_channel": [
+          302,
+          0
+        ]
+      },
+      "after": {
+        "peak_FS": 4.153605011441627e-15,
+        "rms_FS": 1.300402084679806e-16,
+        "reference_rms_FS": 0.0014664942239148884,
+        "relative_rms_db": -261.04405399438224,
+        "equal_words": 287946,
+        "words": 512842,
+        "bitwise_exact": false,
+        "peak_pass": true,
+        "count_above_1e_minus6": 0,
+        "maximum_ordered_Float_distance": 1227752968,
+        "peak_at_frame_channel": [
+          302,
+          0
+        ]
+      }
+    },
+    {
+      "key": "color25/negative-cold/eighth/zero.wav",
+      "before": {
+        "peak_FS": 3.499224606972576e-15,
+        "rms_FS": 1.0233959059461169e-16,
+        "reference_rms_FS": 0.0008378472588041419,
+        "relative_rms_db": -258.262423556991,
+        "equal_words": 256421,
+        "words": 512842,
+        "bitwise_exact": false,
+        "peak_pass": true,
+        "count_above_1e_minus6": 0,
+        "maximum_ordered_Float_distance": 662447438,
+        "peak_at_frame_channel": [
+          238,
+          0
+        ]
+      },
+      "after": {
+        "peak_FS": 3.499874046789115e-15,
+        "rms_FS": 1.0234161649856058e-16,
+        "reference_rms_FS": 0.0008378472588041419,
+        "relative_rms_db": -258.26225161372014,
+        "equal_words": 287946,
+        "words": 512842,
+        "bitwise_exact": false,
+        "peak_pass": true,
+        "count_above_1e_minus6": 0,
+        "maximum_ordered_Float_distance": 1225148632,
+        "peak_at_frame_channel": [
+          238,
+          0
+        ]
+      }
+    },
+    {
+      "key": "color25/main-silent-first/quarter/zero.wav",
+      "before": {
+        "peak_FS": 8.740462362766266e-06,
+        "rms_FS": 5.705881664971758e-07,
+        "reference_rms_FS": 0.0008328845328959367,
+        "relative_rms_db": -63.285240731167924,
+        "equal_words": 5,
+        "words": 2048842,
+        "bitwise_exact": false,
+        "peak_pass": false,
+        "count_above_1e_minus6": 22475,
+        "maximum_ordered_Float_distance": 1826553243,
+        "peak_at_frame_channel": [
+          771135,
+          1
+        ]
+      },
+      "after": {
+        "peak_FS": 8.740462362766266e-06,
+        "rms_FS": 5.705881664971758e-07,
+        "reference_rms_FS": 0.0008328845328959367,
+        "relative_rms_db": -63.285240731167924,
+        "equal_words": 1536005,
+        "words": 2048842,
+        "bitwise_exact": false,
+        "peak_pass": false,
+        "count_above_1e_minus6": 22475,
+        "maximum_ordered_Float_distance": 1826553243,
+        "peak_at_frame_channel": [
+          771135,
+          1
+        ]
+      }
+    },
+    {
+      "key": "color25/main-silent-first/eighth/zero.wav",
+      "before": {
+        "peak_FS": 4.370231181383133e-06,
+        "rms_FS": 2.8529408320159826e-07,
+        "reference_rms_FS": 0.00041644226636278035,
+        "relative_rms_db": -63.28524073082174,
+        "equal_words": 5,
+        "words": 2048842,
+        "bitwise_exact": false,
+        "peak_pass": false,
+        "count_above_1e_minus6": 20119,
+        "maximum_ordered_Float_distance": 1809776027,
+        "peak_at_frame_channel": [
+          771135,
+          1
+        ]
+      },
+      "after": {
+        "peak_FS": 4.370231181383133e-06,
+        "rms_FS": 2.8529408320159826e-07,
+        "reference_rms_FS": 0.00041644226636278035,
+        "relative_rms_db": -63.28524073082174,
+        "equal_words": 1536005,
+        "words": 2048842,
+        "bitwise_exact": false,
+        "peak_pass": false,
+        "count_above_1e_minus6": 20119,
+        "maximum_ordered_Float_distance": 1809776027,
+        "peak_at_frame_channel": [
+          771135,
+          1
+        ]
+      }
+    },
+    {
+      "key": "color25/negative-silent-first/quarter/zero.wav",
+      "before": {
+        "peak_FS": 1.5811735550567843e-15,
+        "rms_FS": 3.010956936949854e-17,
+        "reference_rms_FS": 0.000662544764775134,
+        "relative_rms_db": -266.85021364876786,
+        "equal_words": 256421,
+        "words": 2048842,
+        "bitwise_exact": false,
+        "peak_pass": true,
+        "count_above_1e_minus6": 0,
+        "maximum_ordered_Float_distance": 652467971,
+        "peak_at_frame_channel": [
+          768430,
+          0
+        ]
+      },
+      "after": {
+        "peak_FS": 1.5814902375095357e-15,
+        "rms_FS": 3.0097071478980574e-17,
+        "reference_rms_FS": 0.000662544764775134,
+        "relative_rms_db": -266.8538197393179,
+        "equal_words": 1823946,
+        "words": 2048842,
+        "bitwise_exact": false,
+        "peak_pass": true,
+        "count_above_1e_minus6": 0,
+        "maximum_ordered_Float_distance": 1203608513,
+        "peak_at_frame_channel": [
+          768430,
+          0
+        ]
+      }
+    },
+    {
+      "key": "color25/negative-silent-first/eighth/zero.wav",
+      "before": {
+        "peak_FS": 7.905867775283922e-16,
+        "rms_FS": 1.507280251940109e-17,
+        "reference_rms_FS": 0.00033127321744201127,
+        "relative_rms_db": -266.8398463319045,
+        "equal_words": 256421,
+        "words": 2048842,
+        "bitwise_exact": false,
+        "peak_pass": true,
+        "count_above_1e_minus6": 0,
+        "maximum_ordered_Float_distance": 644079363,
+        "peak_at_frame_channel": [
+          768430,
+          0
+        ]
+      },
+      "after": {
+        "peak_FS": 7.907451187547678e-16,
+        "rms_FS": 1.5047506679749103e-17,
+        "reference_rms_FS": 0.00033127321744201127,
+        "relative_rms_db": -266.8544356192669,
+        "equal_words": 1823946,
+        "words": 2048842,
+        "bitwise_exact": false,
+        "peak_pass": true,
+        "count_above_1e_minus6": 0,
+        "maximum_ordered_Float_distance": 1186831297,
+        "peak_at_frame_channel": [
+          768430,
+          0
+        ]
+      }
+    }
+  ],
+  "timing_target": {
+    "key": "main-r44100-delayed/automation_jumps/probe.wav",
+    "max_delta_FS": 0.0,
+    "RMS_delta_FS": 0.0,
+    "strict_max_improved": false,
+    "strict_RMS_improved": false,
+    "old_timing_promotion_gates_applicable": false,
+    "no_timing_or_Color_fix_claim": true
+  },
+  "all846outputs_retained": true,
+  "no_new_reference_or_promotion": true
+}

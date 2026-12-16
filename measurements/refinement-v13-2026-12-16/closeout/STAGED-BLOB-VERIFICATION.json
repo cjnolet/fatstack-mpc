@@ -1,0 +1,56 @@
+{
+  "status": "V13_STAGED_BLOB_HASH_AND_NAMED_FORMATTING_AUDIT_PASS",
+  "base_commit": "cf61059dfce5ff31fabb0bc3620d58a421af7293",
+  "staged_blob_count": 105,
+  "every_staged_blob_SHA256_equals_reviewed_bytes": true,
+  "runtime_all57_exact_base": true,
+  "live_documentation_whitespace_clean": true,
+  "whitespace_original": {
+    "command": [
+      "git",
+      "-c",
+      "core.whitespace=blank-at-eol,blank-at-eof,space-before-tab",
+      "diff",
+      "--cached",
+      "--check"
+    ],
+    "returncode": 2,
+    "diagnostic_count": 1,
+    "types": {
+      "trailing whitespace.": 1
+    },
+    "diagnostics": [
+      {
+        "path": "measurements/refinement-v13-2026-12-16/input-floor/SOURCE-DIFF.patch",
+        "line": 12,
+        "issue": "trailing whitespace.",
+        "sha256": "66964896f2748eb17431688b5a7efff47c88e616b81c7fc3d010738bb03eb8c0"
+      }
+    ]
+  },
+  "whitespace_CRLF_aware": {
+    "command": [
+      "git",
+      "-c",
+      "core.whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol",
+      "diff",
+      "--cached",
+      "--check"
+    ],
+    "returncode": 2,
+    "diagnostic_count": 1,
+    "types": {
+      "trailing whitespace.": 1
+    },
+    "diagnostics": [
+      {
+        "path": "measurements/refinement-v13-2026-12-16/input-floor/SOURCE-DIFF.patch",
+        "line": 12,
+        "issue": "trailing whitespace.",
+        "sha256": "66964896f2748eb17431688b5a7efff47c88e616b81c7fc3d010738bb03eb8c0"
+      }
+    ]
+  },
+  "no_file_index_config_or_Git_mutation": true,
+  "report_self_excluded_from_audited_index_until_root_explicitly_stages_and_reverifies": true
+}

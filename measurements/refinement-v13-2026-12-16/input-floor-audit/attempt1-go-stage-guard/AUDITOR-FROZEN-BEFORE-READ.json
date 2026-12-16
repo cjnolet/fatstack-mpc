@@ -1,0 +1,33 @@
+{
+  "status": "INDEPENDENT_AUDIT_SOURCE_FROZEN_BEFORE_FIRST_OWN_CANDIDATE_OUTPUT_READ",
+  "candidate_freeze_sha256": "70ac85a3d041ab23be2a83fafbe1a1e4613fd6ea324c0d41197d1942524a0c82",
+  "files": {
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v13-2026-12-16/input-floor-audit/audit.py": "d14625a9679f0d8d0fe6fe493351ef733a232f6d26820db395b39ca8669c1491",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v13-2026-12-16/input-floor/FROZEN-BEFORE-BUILD.json": "70ac85a3d041ab23be2a83fafbe1a1e4613fd6ea324c0d41197d1942524a0c82",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v13-2026-12-16/input-floor/PROTOCOL.json": "147253dde950b94e4864262e374e4f6a90b4e1f88a95940297bf4ff6292c8990",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v13-2026-12-16/input-floor/RECORDS.json": "675f4a50bad1519a61e51ef3c8d097fd6ff64a1e4ddd814d21b6eb76d05c4a93",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v13-2026-12-16/input-floor/ROOT-GO.json": "020e3685663e632f68e77475dfeae57b1604701fc898b87786eeca78e10f3244",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v13-2026-12-16/input-floor/COMPILED-BEFORE-OUTPUT.json": "caa1d8cf0f49c262569ad5b8363687a4b15d16479cb2beeb63237024cb594c4f",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v13-2026-12-16/input-floor/BASELINE-PARITY.json": "09636dc2d76ecf5ecade2e5701d66ef480dfcfba4c6660a03471c95660322c22",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v12-2026-12-16/color25-ftz-audit/audit.py": "2bf67d950ef3c9a0f2687e9ae1567668bde32968f65ad9c2a3a518dfabc99fcc",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v12-2026-12-16/color25-ftz-audit/independent_ftz.py": "cc5916137ce78848de1cfd85a5ea1901dd0c33cb711cea9770a64434e2caa118",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v12-2026-12-16/color25-ftz-audit/SUCCESSOR-BINDING.json": "f7b681e1716cf6cc5ef5eac8bbdf1d9e8f26063f8fa17e41aba0358b0c7cde50",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v12-2026-12-16/color25-direct-audit/exact_cells.py": "64892816b6b6f89f6c5f3bf5a0be1a3e3dc8df90f2bbdba56f8570580a0a653b",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v12-2026-12-16/color25-direct-ftz/JOBS.json": "c02a998b07c98e5921edf58f5f609b90799f9870b3bc2caced5e7225f4cfbfed",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v12-2026-12-16/color25-direct-ftz/predicates.py": "d903ed0919fa1f9c0556aee263a3c20653bdae9929636e7153013d440b855d40"
+  },
+  "chronology": "Source audit.py was written while producer was running. Root completion summary (known failed cohort gates and exact C0 controls) arrived before this freeze. No candidate WAV or result/report JSON has been opened by this auditor; this is not a pre-render or blinded-outcome claim.",
+  "expected_scope": {
+    "records": 846,
+    "stereo_words": 1113128984,
+    "joint_cohorts": 26,
+    "whole_zero_controls": 8,
+    "C0_full_probe_plus_tail_controls": 4,
+    "inherited_instrument_flags": 10
+  },
+  "metrics": "Every full Float32 stereo WAV and both channels/all fixed windows; primary descriptive metrics and all directional gates compare exactly. Signed zero words and ordered-Float distance retained. No aligned/normalized/trimmed scores or correction.",
+  "independent_instrument": "Reuse immutable independent V12 audit.py/independent_ftz.py/exact_cells.py, never producer run.py. All10 flags, all exact cells/preimages/globalmodels/negativebiasinterval/activity traces independently recomputed and compared. Existing compensated-summation tolerance rtol5e-13/atol1e-27 only for legacy diagnostic RMS; no gate relaxation.",
+  "execution_guard": "Root/producer completion notice is required and ROOT-AUDIT-GO.json must bind this freeze plus all seven final producer receipts. Only two stages raw then instrument, no rerender/build/plugin load.",
+  "failure_policy": "Preserve full raw audit rows and all discrepancies; structural/execution failures stop with partial keys and failure receipt. No changed source/gates/numeric tolerance/model/subset after actual read.",
+  "new_reference_fit_waveform_correction_or_promotion": false
+}

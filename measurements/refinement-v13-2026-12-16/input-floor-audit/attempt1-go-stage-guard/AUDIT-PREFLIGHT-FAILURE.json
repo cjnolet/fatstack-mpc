@@ -1,0 +1,28 @@
+{
+  "status": "AUDITOR_PREFLIGHT_FAILED_BEFORE_ANY_CANDIDATE_WAV_READ",
+  "stage": "raw/preflight",
+  "exit_code": 1,
+  "failed_source_freeze_sha256": "873a640e4b94739af0c9f0fbf363929d10d656e5f874d089f935763051344866",
+  "failed_completion_GO_sha256": "fefad00ffb1a8402601e29b7cf87311974328ffd5fd4a73c398abf534df56bf1",
+  "source_sha256": "d14625a9679f0d8d0fe6fe493351ef733a232f6d26820db395b39ca8669c1491",
+  "command": [
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/.sdk-tools/zigenv/bin/python",
+    "-B",
+    "audit.py",
+    "raw",
+    "--go",
+    "ROOT-AUDIT-GO.json"
+  ],
+  "exception": "AssertionError at audit.py:72: assert set(producer_go[stages]) >= {build,parity,variant,assessment}",
+  "actual_latest_producer_stages": [
+    "variant",
+    "assessment"
+  ],
+  "reason": "Auditor incorrectly required cumulativestagepermissions inlatestleastprivilegeGO. Currentvariant+assessmentGOcorrectlypinscompiled+baselineproof.",
+  "traceback": "Traceback (most recent call last):\n  File \"/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v13-2026-12-16/input-floor-audit/audit.py\", line 334, in <module>\n    globals()[args.stage](args.go)\n  File \"/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v13-2026-12-16/input-floor-audit/audit.py\", line 171, in raw\n    rows, baseline, output_lock = preflight(go_path)\n  File \"/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v13-2026-12-16/input-floor-audit/audit.py\", line 72, in preflight\n    assert set(producer_go['stages']) >= {'build', 'parity', 'variant', 'assessment'}\nAssertionError\n",
+  "candidate_WAVs_opened_or_decoded": 0,
+  "candidate_output_metrics_or_reports_parsed": false,
+  "prior_frozen_input_reference_golden_hashes_verified_before_metadata_guard": true,
+  "DSP_or_plugin_library_loaded": false,
+  "no_numeric_audit_or_candidate_score_performed": true
+}

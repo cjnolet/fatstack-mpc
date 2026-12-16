@@ -1,0 +1,73 @@
+{
+  "source_freeze_sha256": "70ac85a3d041ab23be2a83fafbe1a1e4613fd6ea324c0d41197d1942524a0c82",
+  "libraries": {
+    "canonical": {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v13-2026-12-16/input-floor/models/canonical/render.dylib",
+      "sha256": "13bc3a0e944a2ae0f5a968c88c7e448a57694f0eb31f4b61bbeeafd9769e025b",
+      "source_sha256": "094ab6adf4a71f3d5a1e1dfc22bfb137eb2d880c4c1735dfb26636ef736d7b5b"
+    },
+    "input-floor": {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v13-2026-12-16/input-floor/models/input-floor/render.dylib",
+      "sha256": "f347314d420a81865df348287100ace5f411ae52e57618101cbcc35b414a1406",
+      "source_sha256": "8a7af58660b55f45e3113205c1c52e98a99b5df61cd42dc806b2eb9e4a558ceb"
+    }
+  },
+  "commands": [
+    {
+      "model": "canonical",
+      "command": [
+        "/Library/Developer/CommandLineTools/usr/bin/clang++",
+        "-std=c++17",
+        "-O3",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-fno-associative-math",
+        "-dynamiclib",
+        "-nostdinc++",
+        "-isysroot",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+        "-isystem",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+        "-I",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v13-2026-12-16/input-floor/source209",
+        "-I",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v13-2026-12-16/input-floor/source209/framework",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v13-2026-12-16/input-floor/models/canonical/bridge.cpp",
+        "-o",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v13-2026-12-16/input-floor/models/canonical/render.dylib"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "model": "input-floor",
+      "command": [
+        "/Library/Developer/CommandLineTools/usr/bin/clang++",
+        "-std=c++17",
+        "-O3",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-fno-associative-math",
+        "-dynamiclib",
+        "-nostdinc++",
+        "-isysroot",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+        "-isystem",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+        "-I",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v13-2026-12-16/input-floor/source209",
+        "-I",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v13-2026-12-16/input-floor/source209/framework",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v13-2026-12-16/input-floor/models/input-floor/bridge.cpp",
+        "-o",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v13-2026-12-16/input-floor/models/input-floor/render.dylib"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "compiler_version": "Apple clang version 21.0.0 (clang-2100.3.34.2)\nTarget: arm64-apple-darwin25.6.0\nThread model: posix\nInstalledDir: /Library/Developer/CommandLineTools/usr/bin\n",
+  "no_library_loaded_yet": true
+}

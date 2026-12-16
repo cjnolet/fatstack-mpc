@@ -1,0 +1,72 @@
+{
+  "status": "DOCUMENTED_WITNESS_EXACT_ARITHMETIC_ONLY",
+  "source_sha256": "809bcca146b564ed3ba0cb5915084478f786c95b90355191bf8a0d2650df44e7",
+  "declaration_sha256": "c92ff8e086b2fa8fee5028ce52fdcf4227efd5e2a588aa345517b495f5e8e826",
+  "independent_RNE_controls": 8,
+  "u_exact": "11212327/36028797018963968",
+  "w_exact": "14249349/36028797018963968",
+  "a1_exact": "-8348219/4194304",
+  "a2_exact": "4154167/4194304",
+  "unforced_first_exact": "93602961295613/151115727451828646838272",
+  "unforced_first_word": "302a4347",
+  "unforced_first_is_exact_midpoint": false,
+  "first_exact_minus_lower_rounding_boundary": "133373/151115727451828646838272",
+  "upper_rounding_boundary_minus_first_exact": "8255235/151115727451828646838272",
+  "predicted_word": "2f7a5b5e",
+  "observed_word": "2f7a5b5a",
+  "absolute_output_difference": "1/18014398509481984",
+  "complete_required_real_first_intermediate_cell": {
+    "low_exact": "93602956703379/151115727451828646838272",
+    "high_exact": "93602958800531/151115727451828646838272",
+    "low_closed": true,
+    "high_closed": true
+  },
+  "complete_required_Float_first_intermediate_rank_halfopen": [
+    2955559750,
+    2955559751
+  ],
+  "complete_required_Float_first_intermediates": [
+    {
+      "first_intermediate_word": "302a4346",
+      "required_pre_first_feedback_addend": {
+        "low_exact": "-8521981/151115727451828646838272",
+        "high_exact": "-133373/151115727451828646838272",
+        "low_closed": true,
+        "high_closed": true
+      },
+      "signed_addend_tests": {
+        "1": {
+          "prior_intersects_required_pre_first_feedback_addend": false,
+          "intersection": null,
+          "fixed_Float_addend_is_in_required_cell": false,
+          "fixed_Float_forced_first_word": "302a4347",
+          "fixed_Float_forced_output_word": "2f7a5b5e"
+        },
+        "-1": {
+          "prior_intersects_required_pre_first_feedback_addend": true,
+          "intersection": {
+            "low_exact": "-19342815/19342813113834066795298816",
+            "high_exact": "-19342813/19342813113834066795298816",
+            "low_closed": false,
+            "high_closed": false
+          },
+          "fixed_Float_addend_is_in_required_cell": true,
+          "fixed_Float_forced_first_word": "302a4346",
+          "fixed_Float_forced_output_word": "2f7a5b5a"
+        }
+      }
+    }
+  ],
+  "prior_b_interval": {
+    "low_exact": "19342813/19342813113834066795298816",
+    "high_exact": "19342815/19342813113834066795298816",
+    "low_closed": false,
+    "high_closed": false
+  },
+  "unique_binary32_b_in_prior_interval": "219392ef",
+  "prior_does_not_identify_binary64_value_or_insertion_point": true,
+  "no_input_floor_or_numerator_model_tested": true,
+  "no_actual_WAV_read_build_renderer_or_private_source": true,
+  "no_coefficient_search_fit_or_source_candidate_change": true,
+  "scope": "One additive c before the first feedback rounding is a diagnostic, not the declared input-floor placement. Input-floor graph has unobserved numerator/delayed floor terms and requires its own complete source predictions."
+}

@@ -1,0 +1,16 @@
+{
+  "status": "ROOT_APPROVED_METADATA_ONLY_LEAST_PRIVILEGE_GO_CORRECTION",
+  "failed_source_freeze_sha256": "873a640e4b94739af0c9f0fbf363929d10d656e5f874d089f935763051344866",
+  "failed_source_sha256": "d14625a9679f0d8d0fe6fe493351ef733a232f6d26820db395b39ca8669c1491",
+  "new_source_sha256": "2ace686d720faa40289293eb7162dc765cf523e2ae44780ed297414d3ccbd99d",
+  "sole_source_change": {
+    "before": "assert set(producer_go['stages']) >= {'build', 'parity', 'variant', 'assessment'}",
+    "after": "assert set(producer_go['stages']) >= {'variant', 'assessment'}"
+  },
+  "authorization": "Root explicitly approved metadata-only correction after failure, beforeanycandidateWAVread. Keepallnumerics/metrics/gates/artifacthashesunchanged.",
+  "producer_summary_known_before_both_freezes": true,
+  "no_candidate_WAV_or_result_report_read_before_correction": true,
+  "root_permits_retry_after_newfreeze_and_receipt": true,
+  "all_metric_gate_model_tolerance_code_unchanged": true,
+  "prior_failure_and_exact_source_GO_freeze_preserved": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v13-2026-12-16/input-floor-audit/attempt1-go-stage-guard"
+}

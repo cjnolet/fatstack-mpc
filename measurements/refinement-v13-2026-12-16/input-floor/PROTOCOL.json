@@ -1,0 +1,58 @@
+{
+  "status": "SOURCE_ONLY_PREPARATION_ROOT_GO_REQUIRED_BEFORE_BUILD_OR_DSP",
+  "hypothesis": "One Float input-floor composition before the unchanged full raw209 graph.",
+  "program": {
+    "amplitude_literal": "1.e-18f",
+    "positive_word_from_prior": "0x219392ef",
+    "first_valid_process_call_sign": -1,
+    "clock": "Each raw process invocation passing the existing I/O guard flips one shared stereo sign, including valid zero-frame calls; no 64-chunk/sample/activation reset.",
+    "input": "For finite original Float input x, RN32(x + signed Float literal), promoted to the original Double work buffer. Nonfinite input remains original positive zero.",
+    "reset": "Member initializer and every existing reset restore first-valid-call negative; prepare already calls reset.",
+    "zero_frame_limit": "The accepted bridge and all846 conditions have only positive-sized calls. Counting valid zero-frame invocations is an explicit candidate policy, not established reference behavior.",
+    "no_IO_limit": "The original numInputs/numOutputs guard returns before phase advancement.",
+    "precision": "One Float add with inherited SDK FP mode; no Double floor addition, FMA, per-stage or output addition."
+  },
+  "source_diff": "Only callback phase initialization/reset/toggle and finite input add. All coefficient, target, parameter, state, idle and output code unchanged.",
+  "primary": "Every complete raw stereo recording, original positions/levels from frame0 to EOF, including all prefixes/prime/events/zero signs/tails. No alignment, scale fit, trim, bias subtraction or waveform correction.",
+  "selection": {
+    "benchmark822": 822,
+    "Color25_and_C0": 24,
+    "all": 846,
+    "new_reference": 0,
+    "offgrid_holdouts": 0
+  },
+  "baseline_gate": "Fresh byte-identical canonical source build AND accepted pinned native209 reproduce every actual H2 golden word on all846 conditions before candidate output.",
+  "candidate_gates": {
+    "all846_per_record_max_increase_at_most_FS": 1e-06,
+    "all846_per_record_RMS_increase_at_most_FS": 1e-06,
+    "no_old_1e_minus6_peak_pass_loss": true,
+    "overall846_and_each822_24_suite_mean_RMS_nonincrease": true,
+    "every_suite_kind_family_rate_history_block_scalar_cohort_mean_RMS_nonincrease": true,
+    "all4_C0_negative_entire16384plus37_stereo_probe_reference_word_exact": true,
+    "each_of_all8_complete_zero_control_exact_word_counts_non_decreasing": true,
+    "strict_aggregate_complete_word_improvement_on_all8_zero_controls": [
+      "color25/main-cold/quarter/zero.wav",
+      "color25/main-cold/eighth/zero.wav",
+      "color25/negative-cold/quarter/zero.wav",
+      "color25/negative-cold/eighth/zero.wav",
+      "color25/main-silent-first/quarter/zero.wav",
+      "color25/main-silent-first/eighth/zero.wav",
+      "color25/negative-silent-first/quarter/zero.wav",
+      "color25/negative-silent-first/eighth/zero.wav"
+    ],
+    "all10_inherited_Color25_instrument_gates_using_fixed_reference_floor_predicate": true
+  },
+  "old_timing_target": "Record delayed44.1k jump peak/RMS deltas and whether strict improvement occurs. Timing-trial target-improvement gates are not applicable to this different hypothesis; never claim that they passed or the timing/Color gap was solved.",
+  "all_failures": "Keep complete scores, per-channel and fixed-window metrics, exact-word/ordered-Float distances, every strict max/RMS regression, all output WAV hashes and the full eight-control set.",
+  "known_prior": "V8 identifies call0negative/all-call sign clock and rounded word in silence, not private insertion point/precision. Fixed Float input-add changed no input words in three old quiet nonzero recordings; its non-explanation remains. V12 unforced stationary Float family remains empty; no rejected denominator/numerator is reused.",
+  "limitations": "This can assess silence/near-zero forcing and precision. Tiny floor-word improvement does not establish audible Color improvement, coefficient identity, private Float state, or whole-plugin equivalence.",
+  "fresh_validation": "Only after source/output locks and root review: separately frozen block127/128, coprime onset shifts and independent continuous/binary/chirp probes with C0 controls. No promotion from these known-data scores alone.",
+  "stop": "Any baseline failure stops candidate. Candidate failures preserved with no amplitude/clock/precision/location/source variants, gate relaxation, fit or selection among failures.",
+  "excluded": [
+    "V12 modifications",
+    "32 offgrid benchmark settings",
+    "reserved C.067",
+    "new reference/plugin builds",
+    "runtime/Git/UI/device/deployment changes"
+  ]
+}

@@ -1,0 +1,36 @@
+--- canonical209
++++ input-floor
+@@ -272,6 +272,7 @@
+         idleGates = {};
+         envelope = 0; thresholdState = 1.f;
+         activated = false; frameCount = 0; startupPhase = 0;
++        callbackFloorNegative = true;
+         for (auto& channel : filters) for (auto& filter : channel) filter.reset();
+         colorStart = colorEnd = {};
+         for (auto& channel : filters) {
+@@ -288,6 +289,8 @@
+ 
+     void process(mpc::ProcessContext& context) override {
+         if (context.numInputs < 1 || context.numOutputs < 1) return;
++        const float callbackFloor = callbackFloorNegative ? -1.e-18f : 1.e-18f;
++        callbackFloorNegative = !callbackFloorNegative;
+         const double fatness=std::clamp(value(1)*.01,0.0,1.0);
+         const double color=std::clamp(value(2)*.01,0.0,1.0);
+         const double targetFrequency=colorFrequency(color), targetColorGain=8*color;
+@@ -305,7 +308,7 @@
+             double a[2][64]={},b[2][64]={}; Controls p[64];
+             for(int ch=0;ch<2;++ch)for(int n=0;n<count;++n) {
+                 const double x=context.inputs[ch<context.numInputs?ch:0][offset+n];
+-                a[ch][n]=std::isfinite(x)?x:0;
++                a[ch][n]=std::isfinite(x)?static_cast<float>(static_cast<float>(x)+callbackFloor):0;
+             }
+             const bool newActivation=!activated && IdleGate::hot(a[0],a[1],count);
+             if(newActivation) { activated=true;startupPhase=highpassStartup?0:33; }
+@@ -454,6 +457,7 @@
+     float kneeState = .9f;
+     float thresholdState = 1;
+     uint64_t frameCount = 0;
++    bool callbackFloorNegative = true;
+     int startupPhase = 0;
+     bool activated = false;
+     bool highpassStartup = true;
