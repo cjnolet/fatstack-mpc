@@ -251,7 +251,7 @@ for name in ('value-box.png','output-value.png','mix-value.png'):
 qlinks = json.loads((skins/'Q-Links.json').read_text())
 mapping = qlinks['Screen Mode Q-Links']['map'][0]
 assert mapping['Bank Direction']=='RowTopDown'
-assert [mapping['Q-Links'][f'Q-Link {q}'] for q in (13,14,15,16,9,10,11)]==[1,2,3,0,4,5,6]
+assert [mapping['Q-Links'][f'Q-Link {q}'] for q in (13,14,15,16,9,10,11)]==[3,1,2,0,4,5,6]
 background = Image.open(skins/'artwork-background.png').convert('RGBA')
 assert background.size==(1280,628)
 reference = Image.open(root/'artwork-input/freqheads/user-reference.png').convert('RGBA').resize((1280,628),Image.Resampling.LANCZOS)
