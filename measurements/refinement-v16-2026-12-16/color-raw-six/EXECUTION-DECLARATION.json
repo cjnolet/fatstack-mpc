@@ -1,0 +1,1176 @@
+{
+  "status": "ONE_RAW_SIX_IMPLEMENTATION_SOURCE_ONLY_ROOT_GO_REQUIRED",
+  "new_graphs": 1,
+  "mandatory_baseline": "current209 Double start/end absolute interpolation with DoubleFMA; projectedFloat coefficient words are a source diagnostic, not actual audio/private registers.",
+  "shared_request_decode": "PublicnormalizedRN32 -> desktop/native FloatFMAplainPercent -> SDK Floatnormalizedroundtrip -> canonical209value(2)FloatFMAplainPercent -> Double*.01/clamp -> targetFloatfrequency/gain.",
+  "baseline_source_order": [
+    "resetDouble5identity",
+    "Floatcontrolsupdatefirst",
+    "globalphase0start=end,end=canonicaltarget",
+    "first_raw_activationoverridesBOTHstart/end",
+    "emitDoubleFMA(phase/32,end-start,start)"
+  ],
+  "candidate_raw_order": [
+    "b0",
+    "b1",
+    "b2",
+    "a0",
+    "a1",
+    "a2"
+  ],
+  "candidate_target": "CanonicalDoubleprefix plus explicitb0/b2numeratorFMA, no pre-current normalization.",
+  "candidate_state": "Float6current,Double6target/previous/delta;D=(T-P)/32 atglobalphase0;firstrawsnap;emitbeforeFloat(DoubleC+D).",
+  "candidate_emission": "Exactly RN32(Double(raw_i)/Double(raw_a0)),five coordinates. No reciprocal/order/precision variant.",
+  "target_prefix_positive_control": "Normalize rawDoubletarget with CANONICALDouble reciprocal*products BEFOREFloat and require exact canonical savedDoubletarget words. This control intentionally differs from candidatepostcurrentDoubledivide.",
+  "original_control_declaration": {
+    "status": "FROZEN_SOURCE_ONLY_COEFFICIENT_PLAN_STOP_FOR_ROOT_REVIEW",
+    "canonical_raw_sha256": "094ab6adf4a71f3d5a1e1dfc22bfb137eb2d880c4c1735dfb26636ef736d7b5b",
+    "graphs": [
+      "double_target_minus_float_current",
+      "double_target_minus_double_previous"
+    ],
+    "primary_missing_interaction": "double_target_minus_double_previous",
+    "negative_control": "double_target_minus_float_current; conditional fixed-target C1 stall bound retained.",
+    "program": {
+      "target": "Canonical double colorFilter unchanged: standard math/amplitude, explicit numerator FMA, BW1.893, same normalization.",
+      "controls": "Frequency/gain float FMA, measured decay, stagnation snap; evaluated before target each sample.",
+      "epoch": "Global frame32 from reset; never reset per host call/activation; all states advance during sleep.",
+      "current": "Float only for accumulated variants; round32(double(C)+double(D)) after emitting current.",
+      "delta": "(T-double(C))/32 or(T-P)/32 in double; P=T after update; no float target/delta rounding.",
+      "first_activation": "At declared raw activation: T=P=calc(current smoothed controls), C=round32(T), D=0.",
+      "endpoint": "No32-frame endpoint snap; retain measured control stagnation snap.",
+      "no_op_events": "Recorded, but do not alter a global control/coefficient program when knob values are unchanged.",
+      "fixed_state_shortcut": "Skip only when all non-counter states are provably fixed; stop before every event, first activation and inspection."
+    },
+    "arithmetic": {
+      "binary32": "struct IEEE754 little-endian storage; ordinary float operations round after each named operation; public system fmaf for true single FMA.",
+      "binary64": "Python binary64 operations and public math.fma/sin/cos/log/sinh/pow on the same Mac.",
+      "library": "ctypes.CDLL(None).fmaf resolves public standard math already in process. No owned/plugin/audio DSP library loaded.",
+      "port_guard": "Require exact all saved target doubles, control target words and first-convergence update counts; if any fails retain failure and stop before new recurrence predictions."
+    },
+    "saved_target_positive_controls": [
+      {
+        "color": 0.11,
+        "rate": 44100,
+        "frequency_bits": 1110830273,
+        "gain_bits": 1063339950,
+        "double_coefficients": [
+          1.0004604832307546,
+          -1.9913206583008591,
+          0.9909019836373333,
+          -1.9913206583008591,
+          0.9913624668680879
+        ]
+      },
+      {
+        "color": 0.11,
+        "rate": 48000,
+        "frequency_bits": 1110830273,
+        "gain_bits": 1063339950,
+        "double_coefficients": [
+          1.0004232174110095,
+          -1.9920261789299614,
+          0.9916382646029932,
+          -1.9920261789299614,
+          0.9920614820140028
+        ]
+      },
+      {
+        "color": 0.11,
+        "rate": 96000,
+        "frequency_bits": 1110830273,
+        "gain_bits": 1063339950,
+        "double_coefficients": [
+          1.0002120293747125,
+          -1.9960140069457113,
+          0.9958108209123272,
+          -1.9960140069457113,
+          0.9960228502870399
+        ]
+      },
+      {
+        "color": 1.0,
+        "rate": 96000,
+        "frequency_bits": 1171390568,
+        "gain_bits": 1090519040,
+        "double_coefficients": [
+          1.2481112364028555,
+          -1.5126747254592703,
+          0.4236746448222009,
+          -1.5126747254592703,
+          0.6717858812250564
+        ]
+      }
+    ],
+    "saved_control_positive_controls": [
+      {
+        "color": 0.11,
+        "rate": 44100,
+        "initial": "C0",
+        "initial_frequency": 40.0,
+        "initial_gain": 0.0,
+        "target_frequency": 45.481204986572266,
+        "target_gain": 0.8799999952316284,
+        "frequency_first_equals_target_update_count": 3822,
+        "gain_first_equals_target_update_count": 4849
+      },
+      {
+        "color": 0.11,
+        "rate": 44100,
+        "initial": "C1",
+        "initial_frequency": 6720.05078125,
+        "initial_gain": 8.0,
+        "target_frequency": 45.481204986572266,
+        "target_gain": 0.8799999952316284,
+        "frequency_first_equals_target_update_count": 6954,
+        "gain_first_equals_target_update_count": 5770
+      },
+      {
+        "color": 0.11,
+        "rate": 48000,
+        "initial": "C0",
+        "initial_frequency": 40.0,
+        "initial_gain": 0.0,
+        "target_frequency": 45.481204986572266,
+        "target_gain": 0.8799999952316284,
+        "frequency_first_equals_target_update_count": 4123,
+        "gain_first_equals_target_update_count": 5243
+      },
+      {
+        "color": 0.11,
+        "rate": 48000,
+        "initial": "C1",
+        "initial_frequency": 6720.05078125,
+        "initial_gain": 8.0,
+        "target_frequency": 45.481204986572266,
+        "target_gain": 0.8799999952316284,
+        "frequency_first_equals_target_update_count": 7537,
+        "gain_first_equals_target_update_count": 6247
+      },
+      {
+        "color": 0.11,
+        "rate": 96000,
+        "initial": "C0",
+        "initial_frequency": 40.0,
+        "initial_gain": 0.0,
+        "target_frequency": 45.481204986572266,
+        "target_gain": 0.8799999952316284,
+        "frequency_first_equals_target_update_count": 7597,
+        "gain_first_equals_target_update_count": 9841
+      },
+      {
+        "color": 0.11,
+        "rate": 96000,
+        "initial": "C1",
+        "initial_frequency": 6720.05078125,
+        "initial_gain": 8.0,
+        "target_frequency": 45.481204986572266,
+        "target_gain": 0.8799999952316284,
+        "frequency_first_equals_target_update_count": 14440,
+        "gain_first_equals_target_update_count": 11855
+      },
+      {
+        "color": 1.0,
+        "rate": 96000,
+        "initial": "C0",
+        "initial_frequency": 40.0,
+        "initial_gain": 0.0,
+        "target_frequency": 6720.05078125,
+        "target_gain": 8.0,
+        "frequency_first_equals_target_update_count": 9767,
+        "gain_first_equals_target_update_count": 9964
+      },
+      {
+        "color": 1.0,
+        "rate": 96000,
+        "initial": "C1",
+        "initial_frequency": 6720.05078125,
+        "initial_gain": 8.0,
+        "target_frequency": 6720.05078125,
+        "target_gain": 8.0,
+        "frequency_first_equals_target_update_count": 1,
+        "gain_first_equals_target_update_count": 1
+      }
+    ],
+    "histories": [
+      {
+        "name": "C1_immediate_no_loop",
+        "rate": 96000,
+        "initial_color": 1.0,
+        "first_activation_frame": 0,
+        "inspect_frames": [
+          240000,
+          480000
+        ],
+        "public_events": [
+          {
+            "frame": 72000,
+            "parameters": {
+              "0": 0.0
+            }
+          },
+          {
+            "frame": 288000,
+            "parameters": {
+              "0": 0.0
+            }
+          },
+          {
+            "frame": 312000,
+            "parameters": {
+              "0": 0.0
+            }
+          },
+          {
+            "frame": 336000,
+            "parameters": {
+              "0": 0.0
+            }
+          },
+          {
+            "frame": 360000,
+            "parameters": {
+              "0": 0.0
+            }
+          },
+          {
+            "frame": 384000,
+            "parameters": {
+              "0": 0.0
+            }
+          },
+          {
+            "frame": 408000,
+            "parameters": {
+              "0": 0.0
+            }
+          },
+          {
+            "frame": 432000,
+            "parameters": {
+              "0": 0.0
+            }
+          },
+          {
+            "frame": 456000,
+            "parameters": {
+              "0": 0.0
+            }
+          }
+        ],
+        "color_events": [],
+        "observed_C1": {
+          "bits": [
+            1067434512,
+            3217137456,
+            1054403484,
+            3217137456,
+            1059846624
+          ],
+          "status": "Supported conditional cold C1 vector under float DFI/FMA; endpoint, not intended target."
+        }
+      },
+      {
+        "name": "C1_delayed_no_loop",
+        "rate": 96000,
+        "initial_color": 1.0,
+        "first_activation_frame": 72000,
+        "inspect_frames": [
+          240000,
+          480000
+        ],
+        "public_events": [
+          {
+            "frame": 72000,
+            "parameters": {
+              "0": 0.0
+            }
+          },
+          {
+            "frame": 288000,
+            "parameters": {
+              "0": 0.0
+            }
+          },
+          {
+            "frame": 312000,
+            "parameters": {
+              "0": 0.0
+            }
+          },
+          {
+            "frame": 336000,
+            "parameters": {
+              "0": 0.0
+            }
+          },
+          {
+            "frame": 360000,
+            "parameters": {
+              "0": 0.0
+            }
+          },
+          {
+            "frame": 384000,
+            "parameters": {
+              "0": 0.0
+            }
+          },
+          {
+            "frame": 408000,
+            "parameters": {
+              "0": 0.0
+            }
+          },
+          {
+            "frame": 432000,
+            "parameters": {
+              "0": 0.0
+            }
+          },
+          {
+            "frame": 456000,
+            "parameters": {
+              "0": 0.0
+            }
+          }
+        ],
+        "color_events": [],
+        "observed_C1": {
+          "bits": [
+            1067434509,
+            3217137465,
+            1054403497,
+            3217137465,
+            1059846638
+          ],
+          "status": "Direct b0; remaining coordinates are conditional equation centers, not exact newly validated words."
+        }
+      },
+      {
+        "name": "C1_immediate_one_loop",
+        "rate": 96000,
+        "initial_color": 1.0,
+        "first_activation_frame": 0,
+        "inspect_frames": [
+          240000,
+          480000
+        ],
+        "public_events": [
+          {
+            "frame": 72000,
+            "parameters": {
+              "0": 0.0
+            }
+          },
+          {
+            "frame": 288000,
+            "parameters": {
+              "0": 0.0
+            }
+          },
+          {
+            "frame": 312000,
+            "parameters": {
+              "0": 0.0
+            }
+          },
+          {
+            "frame": 336000,
+            "parameters": {
+              "0": 0.0
+            }
+          },
+          {
+            "frame": 360000,
+            "parameters": {
+              "0": 0.0
+            }
+          },
+          {
+            "frame": 384000,
+            "parameters": {
+              "0": 0.0
+            }
+          },
+          {
+            "frame": 408000,
+            "parameters": {
+              "0": 0.0
+            }
+          },
+          {
+            "frame": 432000,
+            "parameters": {
+              "1": 0.04
+            }
+          },
+          {
+            "frame": 456000,
+            "parameters": {
+              "1": 1.0
+            }
+          }
+        ],
+        "color_events": [
+          {
+            "frame": 432000,
+            "color": 0.04
+          },
+          {
+            "frame": 456000,
+            "color": 1.0
+          }
+        ],
+        "observed_C1": {
+          "bits": [
+            1067434512,
+            3217137456,
+            1054403481,
+            3217137456,
+            1059846624
+          ],
+          "status": "Direct b0; remaining coordinates are conditional equation centers, not exact newly validated words."
+        }
+      },
+      {
+        "name": "C1_immediate_four_loops",
+        "rate": 96000,
+        "initial_color": 1.0,
+        "first_activation_frame": 0,
+        "inspect_frames": [
+          240000,
+          480000
+        ],
+        "public_events": [
+          {
+            "frame": 72000,
+            "parameters": {
+              "0": 0.0
+            }
+          },
+          {
+            "frame": 288000,
+            "parameters": {
+              "1": 0.04
+            }
+          },
+          {
+            "frame": 312000,
+            "parameters": {
+              "1": 1.0
+            }
+          },
+          {
+            "frame": 336000,
+            "parameters": {
+              "1": 0.04
+            }
+          },
+          {
+            "frame": 360000,
+            "parameters": {
+              "1": 1.0
+            }
+          },
+          {
+            "frame": 384000,
+            "parameters": {
+              "1": 0.04
+            }
+          },
+          {
+            "frame": 408000,
+            "parameters": {
+              "1": 1.0
+            }
+          },
+          {
+            "frame": 432000,
+            "parameters": {
+              "1": 0.04
+            }
+          },
+          {
+            "frame": 456000,
+            "parameters": {
+              "1": 1.0
+            }
+          }
+        ],
+        "color_events": [
+          {
+            "frame": 288000,
+            "color": 0.04
+          },
+          {
+            "frame": 312000,
+            "color": 1.0
+          },
+          {
+            "frame": 336000,
+            "color": 0.04
+          },
+          {
+            "frame": 360000,
+            "color": 1.0
+          },
+          {
+            "frame": 384000,
+            "color": 0.04
+          },
+          {
+            "frame": 408000,
+            "color": 1.0
+          },
+          {
+            "frame": 432000,
+            "color": 0.04
+          },
+          {
+            "frame": 456000,
+            "color": 1.0
+          }
+        ],
+        "observed_C1": {
+          "bits": [
+            1067434512,
+            3217137456,
+            1054403505,
+            3217137456,
+            1059846624
+          ],
+          "status": "Direct b0; remaining coordinates are conditional equation centers, not exact newly validated words."
+        }
+      },
+      {
+        "name": "C1_silent8_no_extracted_reference_vector",
+        "rate": 96000,
+        "initial_color": 1.0,
+        "first_activation_frame": 768000,
+        "color_events": [],
+        "inspect_frames": [
+          768000,
+          768032,
+          1008000
+        ],
+        "public_events": [
+          {
+            "frame": 936000,
+            "parameters": {
+              "Gain": "same public bin"
+            }
+          }
+        ],
+        "measurement_limit": "V11 gate remains failed; no inferred silent-first coefficient vector is supplied."
+      },
+      {
+        "name": "C25_44100_cold",
+        "rate": 44100,
+        "initial_color": 0.25,
+        "first_activation_frame": 0,
+        "color_events": [],
+        "public_events": [],
+        "inspect_frames": [
+          0,
+          32,
+          4410,
+          44100,
+          110250
+        ],
+        "measurement_limit": "Pure source prediction. No unique measured C25 coefficient vector or audio score is supplied."
+      },
+      {
+        "name": "C25_44100_silent8",
+        "rate": 44100,
+        "initial_color": 0.25,
+        "first_activation_frame": 352800,
+        "color_events": [],
+        "public_events": [],
+        "inspect_frames": [
+          352800,
+          352832,
+          357210,
+          396900,
+          463050
+        ],
+        "measurement_limit": "Pure source prediction. No unique measured C25 coefficient vector or audio score is supplied."
+      },
+      {
+        "name": "C25_48000_cold",
+        "rate": 48000,
+        "initial_color": 0.25,
+        "first_activation_frame": 0,
+        "color_events": [],
+        "public_events": [],
+        "inspect_frames": [
+          0,
+          32,
+          4800,
+          48000,
+          120000
+        ],
+        "measurement_limit": "Pure source prediction. No unique measured C25 coefficient vector or audio score is supplied."
+      },
+      {
+        "name": "C25_48000_silent8",
+        "rate": 48000,
+        "initial_color": 0.25,
+        "first_activation_frame": 384000,
+        "color_events": [],
+        "public_events": [],
+        "inspect_frames": [
+          384000,
+          384032,
+          388800,
+          432000,
+          504000
+        ],
+        "measurement_limit": "Pure source prediction. No unique measured C25 coefficient vector or audio score is supplied."
+      },
+      {
+        "name": "C25_96000_cold",
+        "rate": 96000,
+        "initial_color": 0.25,
+        "first_activation_frame": 0,
+        "color_events": [],
+        "public_events": [],
+        "inspect_frames": [
+          0,
+          32,
+          9600,
+          96000,
+          240000
+        ],
+        "measurement_limit": "Pure source prediction. No unique measured C25 coefficient vector or audio score is supplied."
+      },
+      {
+        "name": "C25_96000_silent8",
+        "rate": 96000,
+        "initial_color": 0.25,
+        "first_activation_frame": 768000,
+        "color_events": [],
+        "public_events": [],
+        "inspect_frames": [
+          768000,
+          768032,
+          777600,
+          864000,
+          1008000
+        ],
+        "measurement_limit": "Pure source prediction. No unique measured C25 coefficient vector or audio score is supplied."
+      }
+    ],
+    "comparison_policy": "Every graph/history result retained. C1 vector constraints conditional on old float-audio kernel; loop centers remain centers. C25 results are source predictions, not observed coefficients. No audio/fit/BW/endpoint/setting correction.",
+    "root_review_required_before_standard_math_execution": true,
+    "V11_failed_silent_first_gate_and_all_prior_failures_unchanged": true,
+    "no_new_plugin_reference_audio_build_or_product_Git_UI_device_action": true
+  },
+  "histories": [
+    {
+      "name": "C1_immediate_no_loop",
+      "rate": 96000,
+      "initial_color": 1.0,
+      "first_activation_frame": 0,
+      "inspect_frames": [
+        240000,
+        480000
+      ],
+      "public_events": [
+        {
+          "frame": 72000,
+          "parameters": {
+            "0": 0.0
+          }
+        },
+        {
+          "frame": 288000,
+          "parameters": {
+            "0": 0.0
+          }
+        },
+        {
+          "frame": 312000,
+          "parameters": {
+            "0": 0.0
+          }
+        },
+        {
+          "frame": 336000,
+          "parameters": {
+            "0": 0.0
+          }
+        },
+        {
+          "frame": 360000,
+          "parameters": {
+            "0": 0.0
+          }
+        },
+        {
+          "frame": 384000,
+          "parameters": {
+            "0": 0.0
+          }
+        },
+        {
+          "frame": 408000,
+          "parameters": {
+            "0": 0.0
+          }
+        },
+        {
+          "frame": 432000,
+          "parameters": {
+            "0": 0.0
+          }
+        },
+        {
+          "frame": 456000,
+          "parameters": {
+            "0": 0.0
+          }
+        }
+      ],
+      "color_events": [],
+      "observed_C1": {
+        "bits": [
+          1067434512,
+          3217137456,
+          1054403484,
+          3217137456,
+          1059846624
+        ],
+        "status": "Supported conditional cold C1 vector under float DFI/FMA; endpoint, not intended target."
+      }
+    },
+    {
+      "name": "C1_delayed_no_loop",
+      "rate": 96000,
+      "initial_color": 1.0,
+      "first_activation_frame": 72000,
+      "inspect_frames": [
+        240000,
+        480000
+      ],
+      "public_events": [
+        {
+          "frame": 72000,
+          "parameters": {
+            "0": 0.0
+          }
+        },
+        {
+          "frame": 288000,
+          "parameters": {
+            "0": 0.0
+          }
+        },
+        {
+          "frame": 312000,
+          "parameters": {
+            "0": 0.0
+          }
+        },
+        {
+          "frame": 336000,
+          "parameters": {
+            "0": 0.0
+          }
+        },
+        {
+          "frame": 360000,
+          "parameters": {
+            "0": 0.0
+          }
+        },
+        {
+          "frame": 384000,
+          "parameters": {
+            "0": 0.0
+          }
+        },
+        {
+          "frame": 408000,
+          "parameters": {
+            "0": 0.0
+          }
+        },
+        {
+          "frame": 432000,
+          "parameters": {
+            "0": 0.0
+          }
+        },
+        {
+          "frame": 456000,
+          "parameters": {
+            "0": 0.0
+          }
+        }
+      ],
+      "color_events": [],
+      "observed_C1": {
+        "bits": [
+          1067434509,
+          3217137465,
+          1054403497,
+          3217137465,
+          1059846638
+        ],
+        "status": "Direct b0; remaining coordinates are conditional equation centers, not exact newly validated words."
+      }
+    },
+    {
+      "name": "C1_immediate_one_loop",
+      "rate": 96000,
+      "initial_color": 1.0,
+      "first_activation_frame": 0,
+      "inspect_frames": [
+        240000,
+        480000
+      ],
+      "public_events": [
+        {
+          "frame": 72000,
+          "parameters": {
+            "0": 0.0
+          }
+        },
+        {
+          "frame": 288000,
+          "parameters": {
+            "0": 0.0
+          }
+        },
+        {
+          "frame": 312000,
+          "parameters": {
+            "0": 0.0
+          }
+        },
+        {
+          "frame": 336000,
+          "parameters": {
+            "0": 0.0
+          }
+        },
+        {
+          "frame": 360000,
+          "parameters": {
+            "0": 0.0
+          }
+        },
+        {
+          "frame": 384000,
+          "parameters": {
+            "0": 0.0
+          }
+        },
+        {
+          "frame": 408000,
+          "parameters": {
+            "0": 0.0
+          }
+        },
+        {
+          "frame": 432000,
+          "parameters": {
+            "1": 0.04
+          }
+        },
+        {
+          "frame": 456000,
+          "parameters": {
+            "1": 1.0
+          }
+        }
+      ],
+      "color_events": [
+        {
+          "frame": 432000,
+          "color": 0.04
+        },
+        {
+          "frame": 456000,
+          "color": 1.0
+        }
+      ],
+      "observed_C1": {
+        "bits": [
+          1067434512,
+          3217137456,
+          1054403481,
+          3217137456,
+          1059846624
+        ],
+        "status": "Direct b0; remaining coordinates are conditional equation centers, not exact newly validated words."
+      }
+    },
+    {
+      "name": "C1_immediate_four_loops",
+      "rate": 96000,
+      "initial_color": 1.0,
+      "first_activation_frame": 0,
+      "inspect_frames": [
+        240000,
+        480000
+      ],
+      "public_events": [
+        {
+          "frame": 72000,
+          "parameters": {
+            "0": 0.0
+          }
+        },
+        {
+          "frame": 288000,
+          "parameters": {
+            "1": 0.04
+          }
+        },
+        {
+          "frame": 312000,
+          "parameters": {
+            "1": 1.0
+          }
+        },
+        {
+          "frame": 336000,
+          "parameters": {
+            "1": 0.04
+          }
+        },
+        {
+          "frame": 360000,
+          "parameters": {
+            "1": 1.0
+          }
+        },
+        {
+          "frame": 384000,
+          "parameters": {
+            "1": 0.04
+          }
+        },
+        {
+          "frame": 408000,
+          "parameters": {
+            "1": 1.0
+          }
+        },
+        {
+          "frame": 432000,
+          "parameters": {
+            "1": 0.04
+          }
+        },
+        {
+          "frame": 456000,
+          "parameters": {
+            "1": 1.0
+          }
+        }
+      ],
+      "color_events": [
+        {
+          "frame": 288000,
+          "color": 0.04
+        },
+        {
+          "frame": 312000,
+          "color": 1.0
+        },
+        {
+          "frame": 336000,
+          "color": 0.04
+        },
+        {
+          "frame": 360000,
+          "color": 1.0
+        },
+        {
+          "frame": 384000,
+          "color": 0.04
+        },
+        {
+          "frame": 408000,
+          "color": 1.0
+        },
+        {
+          "frame": 432000,
+          "color": 0.04
+        },
+        {
+          "frame": 456000,
+          "color": 1.0
+        }
+      ],
+      "observed_C1": {
+        "bits": [
+          1067434512,
+          3217137456,
+          1054403505,
+          3217137456,
+          1059846624
+        ],
+        "status": "Direct b0; remaining coordinates are conditional equation centers, not exact newly validated words."
+      }
+    },
+    {
+      "name": "C1_silent8_no_extracted_reference_vector",
+      "rate": 96000,
+      "initial_color": 1.0,
+      "first_activation_frame": 768000,
+      "color_events": [],
+      "inspect_frames": [
+        768000,
+        768032,
+        1008000
+      ],
+      "public_events": [
+        {
+          "frame": 936000,
+          "parameters": {
+            "Gain": "same public bin"
+          }
+        }
+      ],
+      "measurement_limit": "V11 gate remains failed; no inferred silent-first coefficient vector is supplied."
+    },
+    {
+      "name": "C25_44100_cold",
+      "rate": 44100,
+      "initial_color": 0.25,
+      "first_activation_frame": 0,
+      "color_events": [],
+      "public_events": [],
+      "inspect_frames": [
+        0,
+        32,
+        4410,
+        44100,
+        110250
+      ],
+      "measurement_limit": "Pure source prediction. No unique measured C25 coefficient vector or audio score is supplied."
+    },
+    {
+      "name": "C25_44100_silent8",
+      "rate": 44100,
+      "initial_color": 0.25,
+      "first_activation_frame": 352800,
+      "color_events": [],
+      "public_events": [],
+      "inspect_frames": [
+        352800,
+        352832,
+        357210,
+        396900,
+        463050
+      ],
+      "measurement_limit": "Pure source prediction. No unique measured C25 coefficient vector or audio score is supplied."
+    },
+    {
+      "name": "C25_48000_cold",
+      "rate": 48000,
+      "initial_color": 0.25,
+      "first_activation_frame": 0,
+      "color_events": [],
+      "public_events": [],
+      "inspect_frames": [
+        0,
+        32,
+        4800,
+        48000,
+        120000
+      ],
+      "measurement_limit": "Pure source prediction. No unique measured C25 coefficient vector or audio score is supplied."
+    },
+    {
+      "name": "C25_48000_silent8",
+      "rate": 48000,
+      "initial_color": 0.25,
+      "first_activation_frame": 384000,
+      "color_events": [],
+      "public_events": [],
+      "inspect_frames": [
+        384000,
+        384032,
+        388800,
+        432000,
+        504000
+      ],
+      "measurement_limit": "Pure source prediction. No unique measured C25 coefficient vector or audio score is supplied."
+    },
+    {
+      "name": "C25_96000_cold",
+      "rate": 96000,
+      "initial_color": 0.25,
+      "first_activation_frame": 0,
+      "color_events": [],
+      "public_events": [],
+      "inspect_frames": [
+        0,
+        32,
+        9600,
+        96000,
+        240000
+      ],
+      "measurement_limit": "Pure source prediction. No unique measured C25 coefficient vector or audio score is supplied."
+    },
+    {
+      "name": "C25_96000_silent8",
+      "rate": 96000,
+      "initial_color": 0.25,
+      "first_activation_frame": 768000,
+      "color_events": [],
+      "public_events": [],
+      "inspect_frames": [
+        768000,
+        768032,
+        777600,
+        864000,
+        1008000
+      ],
+      "measurement_limit": "Pure source prediction. No unique measured C25 coefficient vector or audio score is supplied."
+    }
+  ],
+  "direct_anchor_frames": {
+    "C1_immediate_no_loop": 480000,
+    "C1_delayed_no_loop": 480000,
+    "C1_immediate_one_loop": 480000,
+    "C1_immediate_four_loops": 480000
+  },
+  "anchor_policy": "Fourdirectb0+conditionalvector comparisons use the old5-second probe frame480000 only;240000andallotherdeclaredinspections retained, neverselectedbyerror.",
+  "partial_eligibility": [
+    "All4directC1b0orderedFloatworderrors<=same-portcurrent209baselineerrors.",
+    "Atleast1C1strict improvement OR newC25structuralhistorycapability at the fixedoldheldpairs; structuralbranch is NOT measuredsonicimprovement.",
+    "One/fourloopb0walk<=baselinewalk relativeobservedzero;candidatezero required ifbaselinezero.",
+    "Allunskippedemittedandstoredstatesfinite,rawa0nonzero,exactrationalJurymarginsstrictpositive;fixedskipsproved."
+  ],
+  "structural_C25_held_pairs": {
+    "44100": {
+      "cold_frame": 110250,
+      "silent8_frame": 463050
+    },
+    "48000": {
+      "cold_frame": 120000,
+      "silent8_frame": 504000
+    },
+    "96000": {
+      "cold_frame": 240000,
+      "silent8_frame": 1008000
+    }
+  },
+  "structural_capability_definition": "Atleastone fixed2.5second-after-activation pair has identical baseline emittedDouble words but different candidate emittedFloat vectors. Everypairretained; no measuredC25vector or sonicaccuracyclaim.",
+  "eligibility_chronology": "Amended before anyscalar/modeloutput and beforefreeze, onRootexplicit lowColor steering; earlierdraftbytes/hashes retained.",
+  "exact_flags_separate": [
+    "All4directb0exact",
+    "ConditionalcoldC1all5exact",
+    "ObservedzeroC1loopwalkexact"
+  ],
+  "failed_exact_flags_never_reclassified": true,
+  "safety": "Exact Fraction N0/D0/Jury for emitted baselineDouble and candidateFloat values at every evaluatedframe;allfailuresretained. Minimaandcounts include provedfixedskipstates.",
+  "skipping": "Separate independent baseline/candidate passes;eachgraph may skip only its own exactcontrolsandstatefixedpoint. Baseline32phaseFMAemitterbitcheck;candidateP=T,D0,Cfixed;stopbeforeeveryevent,activation,inspection.",
+  "no_audio_fit_build_grid_reference_or_production_change": true
+}

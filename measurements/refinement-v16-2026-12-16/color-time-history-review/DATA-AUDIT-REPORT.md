@@ -1,0 +1,13 @@
+# Independent completed V16 pulse audit
+
+All eight complete raw H2/reference metric rows reproduce exactly, and all eight actual H2/native pairs are word-exact. Host manifests, receipt/source pins, all repeat/headroom/activity/quiet gates and all12 timing diagnostics verify. Every significant pulse onset offset is0; no timing compensation is applied. The worst complete raw H2/reference difference remains0.00026293090922990814FS, so this experiment is not a sonic-match result.
+
+All18 E/Z-before-early, L/Z-before-late and B/E-before-late stereo prefix comparisons are word-exact with max/RMS0. For the reference in both repeats, the LEFT early/late pulse windows and LEFT matched-zero windows are individually word-exact at their known input offsets. RIGHT background windows differ as designed. Whole raw stereo records were never aligned; these known-time windows are secondary diagnostics.
+
+All six translation diagnostics contain32,842 sample/channel rows and are exactly0. Closure is exactly0 for native and actual H2. The reference has16,415 nonzero closure rows per repeat;13,880 have positive separation beyond the declared final-output envelope, and2 are tie-only exclusions. The maximum absolute closure residual is5.927576269554996e-21FS, RMS3.505793143128564e-22FS. Its first positive-gap witness is frame433681, LEFT. First/worst gap and residual word/cell witnesses match the producer report exactly.
+
+Every closure row is covered. Exact word pairing proves cancellation and strict cell compatibility for880,427 reference rows per repeat; the remaining16,415 rows receive independent integer dyadic/neighbor-cell calculations. All896,842 rows per native/H2 closure are covered by exact word cancellation. Every translation row is also covered by exact word cancellation. This is a proof partition of all rows, not sampling or trimming.
+
+The auditor imports no producer checks/runner/math module. It independently uses monotone Float ranks to obtain adjacent cells and exact integer2^-150 arithmetic for unresolved pairings, preserving signed-zero words and the declared sign-agnostic zero-underflow outer envelope. It verifies compressed diagnostic-file hashes, not every CSV field by reparsing; raw WAVs supply the independent numeric truth.
+
+The result supports local observable translation stability in this one guarded startup history plus a tiny repeatable closure interaction. The2-second spacing, different guard phase and unbounded internal-state rounding/forcing alternatives prevent a unique private-architecture or time-varying-coefficient conclusion. No new render, fit, algorithm change, production/Git/UI/device action or sonic-identity claim follows from this audit.

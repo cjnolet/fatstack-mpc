@@ -1,0 +1,93 @@
+--- canonical209/model.cpp
++++ raw-six/model.cpp
+@@ -145,6 +145,17 @@
+     const double scale = 1 / (1 + alpha / amplitude);
+     return {std::fma(alpha, amplitude, 1.0) * scale, -2 * cosine * scale,
+             std::fma(-alpha, amplitude, 1.0) * scale, -2 * cosine * scale, (1 - alpha / amplitude) * scale};
++}
++// Raw six-coordinate target for the one retained-current control hypothesis.
++// Tuple order matches the separately reviewed scalar RawSix program.
++std::array<double,6> rawColorFilter(double rate, double frequency, double gainDb) {
++    const double w = 2 * pi * std::min(frequency, rate * .45) / rate, sine = std::sin(w), cosine = std::cos(w);
++    const double amplitude = std::pow(10.0, gainDb / 40);
++    const double alpha = sine * std::sinh((std::log(2.0) / 2) * 1.893 * w / sine);
++    const double u = alpha / amplitude;
++    const double middle = -2 * cosine;
++    return {std::fma(alpha, amplitude, 1.0), middle, std::fma(-alpha, amplitude, 1.0),
++            1 + u, middle, 1 - u};
+ }
+ double db(double value) { return std::pow(10.0, value / 20); }
+ float smoothFloat(float state, float target, float decay) {
+@@ -274,6 +285,9 @@
+         activated = false; frameCount = 0; startupPhase = 0;
+         for (auto& channel : filters) for (auto& filter : channel) filter.reset();
+         colorStart = colorEnd = {};
++        colorRawCurrent = {1.f,0.f,0.f,1.f,0.f,0.f};
++        colorRawTarget = colorRawPrevious = {1.,0.,0.,1.,0.,0.};
++        colorRawDelta = {};
+         for (auto& channel : filters) {
+             for (size_t section = 0; section < highpassTarget.size(); ++section)
+                 channel[section].c = highpassStartup ? highpassInitial : highpassTarget[section];
+@@ -317,15 +331,43 @@
+                 inputGainState=smoothFloat(inputGainState,static_cast<float>(targetInputGain),controlDecay);
+                 thresholdState=smoothFloat(thresholdState,targetThreshold,controlDecay);
+                 outputGain=std::fma(smooth,targetOutput-outputGain,outputGain);
+-                // Absolute coefficient targets follow current controls.
+-                // Settled targets do not accumulate a knob-path-dependent endpoint.
+-                if((frameCount&31u)==0) {
+-                    colorStart=colorEnd;
+-                    colorEnd=colorFilter(sampleRate,colorFrequencyState,colorGainState);
++                if(identifiedHpPair!=0) {
++                    // One raw-six control graph at the three measured rates.
++                    // Double targets/previous/deltas, Float retained raw current.
++                    if((frameCount&31u)==0) {
++                        colorRawTarget=rawColorFilter(sampleRate,colorFrequencyState,colorGainState);
++                        for(size_t i=0;i<colorRawCurrent.size();++i)
++                            colorRawDelta[i]=(colorRawTarget[i]-colorRawPrevious[i])/32.;
++                        colorRawPrevious=colorRawTarget;
++                    }
++                    if(newActivation && n==0) {
++                        colorRawTarget=colorRawPrevious=rawColorFilter(sampleRate,colorFrequencyState,colorGainState);
++                        for(size_t i=0;i<colorRawCurrent.size();++i)
++                            colorRawCurrent[i]=static_cast<float>(colorRawTarget[i]);
++                        colorRawDelta={};
++                    }
++                    // Emit all five normalized Float coefficients before adding
++                    // delta; promotion into Coefficients is exact. Direct Double
++                    // division is intentional, with no reciprocal or target normalization.
++                    const double rawA0=static_cast<double>(colorRawCurrent[3]);
++                    p[n].eq={static_cast<float>(static_cast<double>(colorRawCurrent[0])/rawA0),
++                             static_cast<float>(static_cast<double>(colorRawCurrent[1])/rawA0),
++                             static_cast<float>(static_cast<double>(colorRawCurrent[2])/rawA0),
++                             static_cast<float>(static_cast<double>(colorRawCurrent[4])/rawA0),
++                             static_cast<float>(static_cast<double>(colorRawCurrent[5])/rawA0)};
++                    for(size_t i=0;i<colorRawCurrent.size();++i)
++                        colorRawCurrent[i]=static_cast<float>(static_cast<double>(colorRawCurrent[i])+colorRawDelta[i]);
++                } else {
++                    // Absolute coefficient targets follow current controls.
++                    // Settled targets do not accumulate a knob-path-dependent endpoint.
++                    if((frameCount&31u)==0) {
++                        colorStart=colorEnd;
++                        colorEnd=colorFilter(sampleRate,colorFrequencyState,colorGainState);
++                    }
++                    if(newActivation && n==0)
++                        colorStart=colorEnd=colorFilter(sampleRate,colorFrequencyState,colorGainState);
++                    p[n].eq=interpolate(colorStart,colorEnd,double(frameCount&31u)/32);
+                 }
+-                if(newActivation && n==0)
+-                    colorStart=colorEnd=colorFilter(sampleRate,colorFrequencyState,colorGainState);
+-                p[n].eq=interpolate(colorStart,colorEnd,double(frameCount&31u)/32);
+                 for(int k=0;k<2;++k) {
+                     p[n].hp[k]=highpassTarget[k];
+                     if(highpassStartup && (!activated || startupPhase<=32))
+@@ -448,6 +490,10 @@
+     std::array<std::array<Biquad, 3>, 2> filters{};
+     std::array<Coefficients, 2> highpassTarget{};
+     Coefficients highpassInitial, colorStart, colorEnd;
++    // Raw tuple order: b0,b1,b2,a0,a1,a2. No audio-state change.
++    std::array<float,6> colorRawCurrent{1.f,0.f,0.f,1.f,0.f,0.f};
++    std::array<double,6> colorRawTarget{1.,0.,0.,1.,0.,0.}, colorRawPrevious{1.,0.,0.,1.,0.,0.};
++    std::array<double,6> colorRawDelta{};
+     double sampleRate = 44100, smooth = .001, controlSmooth = .002, attack = .005, release = .001, envelope = 0;
+     double outputGain = 1, linearGain = 1.1219815517;
+     float inputGainState = 0, colorFrequencyState = 40, colorGainState = 0, makeupDbState = 1, controlDecay = .99773406982421875f;

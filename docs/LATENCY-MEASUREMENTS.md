@@ -41,3 +41,17 @@ oversampling-path latency. Future wrapper changes need their own measured checks
 
 See the [full report and frozen protocol](../measurements/refinement-v15-2026-12-16/latency-check/REPORT.md)
 and [iteration overview](../measurements/refinement-v15-2026-12-16/README.md).
+
+## Subsequent local Color test
+
+Iteration 16 records early/late impulse-control pairs at 96 kHz, Color 25%,
+Fatness zero and the inherited quarter-Gain bin. All 12 pairs across accepted
+native, actual FATSTACK and reference roles/two repeats have zero exact and
+signal-significant onset offset, exact prefixes and zero peak offset. The fixed
+threshold is 1e-12 FS. Whole stereo raw scores remain at original positions.
+
+The new coefficient-ramp candidate failed the broad sonic gates and was not
+promoted or built as an actual VST3/MPC update. Its fresh actual-artifact and
+latency validation therefore remained blocked. The measured zero offsets above
+apply to the unchanged current implementations, not that rejected candidate.
+See the [local report](../measurements/refinement-v16-2026-12-16/color-time-history/REPORT.md).

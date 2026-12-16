@@ -1,0 +1,426 @@
+{
+  "original_target_control_checks": {
+    "all_pass": true,
+    "targets": [
+      {
+        "color": 0.11,
+        "rate": 44100,
+        "target_frequency": 45.481204986572266,
+        "target_gain": 0.8799999952316284,
+        "double_coefficients": [
+          1.0004604832307546,
+          -1.9913206583008591,
+          0.9909019836373333,
+          -1.9913206583008591,
+          0.9913624668680879
+        ],
+        "exact_saved_target_reproduction": true
+      },
+      {
+        "color": 0.11,
+        "rate": 48000,
+        "target_frequency": 45.481204986572266,
+        "target_gain": 0.8799999952316284,
+        "double_coefficients": [
+          1.0004232174110095,
+          -1.9920261789299614,
+          0.9916382646029932,
+          -1.9920261789299614,
+          0.9920614820140028
+        ],
+        "exact_saved_target_reproduction": true
+      },
+      {
+        "color": 0.11,
+        "rate": 96000,
+        "target_frequency": 45.481204986572266,
+        "target_gain": 0.8799999952316284,
+        "double_coefficients": [
+          1.0002120293747125,
+          -1.9960140069457113,
+          0.9958108209123272,
+          -1.9960140069457113,
+          0.9960228502870399
+        ],
+        "exact_saved_target_reproduction": true
+      },
+      {
+        "color": 1.0,
+        "rate": 96000,
+        "target_frequency": 6720.05078125,
+        "target_gain": 8.0,
+        "double_coefficients": [
+          1.2481112364028555,
+          -1.5126747254592703,
+          0.4236746448222009,
+          -1.5126747254592703,
+          0.6717858812250564
+        ],
+        "exact_saved_target_reproduction": true
+      }
+    ],
+    "controls": [
+      {
+        "rate": 44100,
+        "color": 0.11,
+        "initial": "C0",
+        "frequency_first_equals_target_update_count": 3822,
+        "gain_first_equals_target_update_count": 4849,
+        "exact_saved_control_reproduction": true,
+        "post_convergence_skip_justification": "State==target is an exact fixed point of the declared FMA/snap recurrence."
+      },
+      {
+        "rate": 44100,
+        "color": 0.11,
+        "initial": "C1",
+        "frequency_first_equals_target_update_count": 6954,
+        "gain_first_equals_target_update_count": 5770,
+        "exact_saved_control_reproduction": true,
+        "post_convergence_skip_justification": "State==target is an exact fixed point of the declared FMA/snap recurrence."
+      },
+      {
+        "rate": 48000,
+        "color": 0.11,
+        "initial": "C0",
+        "frequency_first_equals_target_update_count": 4123,
+        "gain_first_equals_target_update_count": 5243,
+        "exact_saved_control_reproduction": true,
+        "post_convergence_skip_justification": "State==target is an exact fixed point of the declared FMA/snap recurrence."
+      },
+      {
+        "rate": 48000,
+        "color": 0.11,
+        "initial": "C1",
+        "frequency_first_equals_target_update_count": 7537,
+        "gain_first_equals_target_update_count": 6247,
+        "exact_saved_control_reproduction": true,
+        "post_convergence_skip_justification": "State==target is an exact fixed point of the declared FMA/snap recurrence."
+      },
+      {
+        "rate": 96000,
+        "color": 0.11,
+        "initial": "C0",
+        "frequency_first_equals_target_update_count": 7597,
+        "gain_first_equals_target_update_count": 9841,
+        "exact_saved_control_reproduction": true,
+        "post_convergence_skip_justification": "State==target is an exact fixed point of the declared FMA/snap recurrence."
+      },
+      {
+        "rate": 96000,
+        "color": 0.11,
+        "initial": "C1",
+        "frequency_first_equals_target_update_count": 14440,
+        "gain_first_equals_target_update_count": 11855,
+        "exact_saved_control_reproduction": true,
+        "post_convergence_skip_justification": "State==target is an exact fixed point of the declared FMA/snap recurrence."
+      },
+      {
+        "rate": 96000,
+        "color": 1.0,
+        "initial": "C0",
+        "frequency_first_equals_target_update_count": 9767,
+        "gain_first_equals_target_update_count": 9964,
+        "exact_saved_control_reproduction": true,
+        "post_convergence_skip_justification": "State==target is an exact fixed point of the declared FMA/snap recurrence."
+      },
+      {
+        "rate": 96000,
+        "color": 1.0,
+        "initial": "C1",
+        "frequency_first_equals_target_update_count": 1,
+        "gain_first_equals_target_update_count": 1,
+        "exact_saved_control_reproduction": true,
+        "post_convergence_skip_justification": "State==target is an exact fixed point of the declared FMA/snap recurrence."
+      }
+    ]
+  },
+  "raw_target_prefix_checks": [
+    {
+      "rate": 44100,
+      "color": 0.11,
+      "raw_target": [
+        1.0047999797889404,
+        -1.9999580100881436,
+        0.9952000202110595,
+        1.004337499212535,
+        -1.9999580100881436,
+        0.995662500787465
+      ],
+      "raw_then_canonical_reciprocal_products": [
+        1.0004604832307546,
+        -1.9913206583008591,
+        0.9909019836373333,
+        -1.9913206583008591,
+        0.9913624668680879
+      ],
+      "canonical": [
+        1.0004604832307546,
+        -1.9913206583008591,
+        0.9909019836373333,
+        -1.9913206583008591,
+        0.9913624668680879
+      ],
+      "canonical_double_words_exact": true,
+      "parameter_request_decoding": {
+        "requested_normalized": 0.11,
+        "normalized_float_word": 1038174126,
+        "bridge_plain_percent_float": 11.0,
+        "sdk_normalized_float_word": 1038174126,
+        "plain_percent_float": 11.0,
+        "effective_color_double": 0.11,
+        "target_frequency_float": 45.481204986572266,
+        "target_gain_float": 0.8799999952316284
+      },
+      "decoded_public_targets_match_saved_words": true,
+      "candidate_post_current_division_not_required_to_equal_canonical": true
+    },
+    {
+      "rate": 48000,
+      "color": 0.11,
+      "raw_target": [
+        1.004409980759798,
+        -1.9999645562304575,
+        0.9955900192402021,
+        1.0039850767949046,
+        -1.9999645562304575,
+        0.9960149232050954
+      ],
+      "raw_then_canonical_reciprocal_products": [
+        1.0004232174110095,
+        -1.9920261789299614,
+        0.9916382646029932,
+        -1.9920261789299614,
+        0.9920614820140028
+      ],
+      "canonical": [
+        1.0004232174110095,
+        -1.9920261789299614,
+        0.9916382646029932,
+        -1.9920261789299614,
+        0.9920614820140028
+      ],
+      "canonical_double_words_exact": true,
+      "parameter_request_decoding": {
+        "requested_normalized": 0.11,
+        "normalized_float_word": 1038174126,
+        "bridge_plain_percent_float": 11.0,
+        "sdk_normalized_float_word": 1038174126,
+        "plain_percent_float": 11.0,
+        "effective_color_double": 0.11,
+        "target_frequency_float": 45.481204986572266,
+        "target_gain_float": 0.8799999952316284
+      },
+      "decoded_public_targets_match_saved_words": true,
+      "candidate_post_current_division_not_required_to_equal_canonical": true
+    },
+    {
+      "rate": 96000,
+      "color": 0.11,
+      "raw_target": [
+        1.0022049890169105,
+        -1.9999911390379852,
+        0.9977950109830894,
+        1.0019925371657885,
+        -1.9999911390379852,
+        0.9980074628342115
+      ],
+      "raw_then_canonical_reciprocal_products": [
+        1.0002120293747125,
+        -1.9960140069457113,
+        0.9958108209123272,
+        -1.9960140069457113,
+        0.9960228502870399
+      ],
+      "canonical": [
+        1.0002120293747125,
+        -1.9960140069457113,
+        0.9958108209123272,
+        -1.9960140069457113,
+        0.9960228502870399
+      ],
+      "canonical_double_words_exact": true,
+      "parameter_request_decoding": {
+        "requested_normalized": 0.11,
+        "normalized_float_word": 1038174126,
+        "bridge_plain_percent_float": 11.0,
+        "sdk_normalized_float_word": 1038174126,
+        "plain_percent_float": 11.0,
+        "effective_color_double": 0.11,
+        "target_frequency_float": 45.481204986572266,
+        "target_gain_float": 0.8799999952316284
+      },
+      "decoded_public_targets_match_saved_words": true,
+      "candidate_post_current_division_not_required_to_equal_canonical": true
+    },
+    {
+      "rate": 96000,
+      "color": 1.0,
+      "raw_target": [
+        1.4931472390331,
+        -1.8096512746606137,
+        0.5068527609669,
+        1.1963254519977367,
+        -1.8096512746606137,
+        0.8036745480022635
+      ],
+      "raw_then_canonical_reciprocal_products": [
+        1.2481112364028555,
+        -1.5126747254592703,
+        0.4236746448222009,
+        -1.5126747254592703,
+        0.6717858812250564
+      ],
+      "canonical": [
+        1.2481112364028555,
+        -1.5126747254592703,
+        0.4236746448222009,
+        -1.5126747254592703,
+        0.6717858812250564
+      ],
+      "canonical_double_words_exact": true,
+      "parameter_request_decoding": {
+        "requested_normalized": 1.0,
+        "normalized_float_word": 1065353216,
+        "bridge_plain_percent_float": 100.0,
+        "sdk_normalized_float_word": 1065353216,
+        "plain_percent_float": 100.0,
+        "effective_color_double": 1.0,
+        "target_frequency_float": 6720.05078125,
+        "target_gain_float": 8.0
+      },
+      "decoded_public_targets_match_saved_words": true,
+      "candidate_post_current_division_not_required_to_equal_canonical": true
+    }
+  ],
+  "decoded_control_targets": [
+    {
+      "rate": 44100,
+      "color": 0.11,
+      "parameter_request_decoding": {
+        "requested_normalized": 0.11,
+        "normalized_float_word": 1038174126,
+        "bridge_plain_percent_float": 11.0,
+        "sdk_normalized_float_word": 1038174126,
+        "plain_percent_float": 11.0,
+        "effective_color_double": 0.11,
+        "target_frequency_float": 45.481204986572266,
+        "target_gain_float": 0.8799999952316284
+      },
+      "target_words_equal_saved_control_targets": true,
+      "same_sequence_proof": "Identical decoded target words, saved initial states/decays and unchanged FMA/snap imply the exact original positive-control update counts."
+    },
+    {
+      "rate": 44100,
+      "color": 0.11,
+      "parameter_request_decoding": {
+        "requested_normalized": 0.11,
+        "normalized_float_word": 1038174126,
+        "bridge_plain_percent_float": 11.0,
+        "sdk_normalized_float_word": 1038174126,
+        "plain_percent_float": 11.0,
+        "effective_color_double": 0.11,
+        "target_frequency_float": 45.481204986572266,
+        "target_gain_float": 0.8799999952316284
+      },
+      "target_words_equal_saved_control_targets": true,
+      "same_sequence_proof": "Identical decoded target words, saved initial states/decays and unchanged FMA/snap imply the exact original positive-control update counts."
+    },
+    {
+      "rate": 48000,
+      "color": 0.11,
+      "parameter_request_decoding": {
+        "requested_normalized": 0.11,
+        "normalized_float_word": 1038174126,
+        "bridge_plain_percent_float": 11.0,
+        "sdk_normalized_float_word": 1038174126,
+        "plain_percent_float": 11.0,
+        "effective_color_double": 0.11,
+        "target_frequency_float": 45.481204986572266,
+        "target_gain_float": 0.8799999952316284
+      },
+      "target_words_equal_saved_control_targets": true,
+      "same_sequence_proof": "Identical decoded target words, saved initial states/decays and unchanged FMA/snap imply the exact original positive-control update counts."
+    },
+    {
+      "rate": 48000,
+      "color": 0.11,
+      "parameter_request_decoding": {
+        "requested_normalized": 0.11,
+        "normalized_float_word": 1038174126,
+        "bridge_plain_percent_float": 11.0,
+        "sdk_normalized_float_word": 1038174126,
+        "plain_percent_float": 11.0,
+        "effective_color_double": 0.11,
+        "target_frequency_float": 45.481204986572266,
+        "target_gain_float": 0.8799999952316284
+      },
+      "target_words_equal_saved_control_targets": true,
+      "same_sequence_proof": "Identical decoded target words, saved initial states/decays and unchanged FMA/snap imply the exact original positive-control update counts."
+    },
+    {
+      "rate": 96000,
+      "color": 0.11,
+      "parameter_request_decoding": {
+        "requested_normalized": 0.11,
+        "normalized_float_word": 1038174126,
+        "bridge_plain_percent_float": 11.0,
+        "sdk_normalized_float_word": 1038174126,
+        "plain_percent_float": 11.0,
+        "effective_color_double": 0.11,
+        "target_frequency_float": 45.481204986572266,
+        "target_gain_float": 0.8799999952316284
+      },
+      "target_words_equal_saved_control_targets": true,
+      "same_sequence_proof": "Identical decoded target words, saved initial states/decays and unchanged FMA/snap imply the exact original positive-control update counts."
+    },
+    {
+      "rate": 96000,
+      "color": 0.11,
+      "parameter_request_decoding": {
+        "requested_normalized": 0.11,
+        "normalized_float_word": 1038174126,
+        "bridge_plain_percent_float": 11.0,
+        "sdk_normalized_float_word": 1038174126,
+        "plain_percent_float": 11.0,
+        "effective_color_double": 0.11,
+        "target_frequency_float": 45.481204986572266,
+        "target_gain_float": 0.8799999952316284
+      },
+      "target_words_equal_saved_control_targets": true,
+      "same_sequence_proof": "Identical decoded target words, saved initial states/decays and unchanged FMA/snap imply the exact original positive-control update counts."
+    },
+    {
+      "rate": 96000,
+      "color": 1.0,
+      "parameter_request_decoding": {
+        "requested_normalized": 1.0,
+        "normalized_float_word": 1065353216,
+        "bridge_plain_percent_float": 100.0,
+        "sdk_normalized_float_word": 1065353216,
+        "plain_percent_float": 100.0,
+        "effective_color_double": 1.0,
+        "target_frequency_float": 6720.05078125,
+        "target_gain_float": 8.0
+      },
+      "target_words_equal_saved_control_targets": true,
+      "same_sequence_proof": "Identical decoded target words, saved initial states/decays and unchanged FMA/snap imply the exact original positive-control update counts."
+    },
+    {
+      "rate": 96000,
+      "color": 1.0,
+      "parameter_request_decoding": {
+        "requested_normalized": 1.0,
+        "normalized_float_word": 1065353216,
+        "bridge_plain_percent_float": 100.0,
+        "sdk_normalized_float_word": 1065353216,
+        "plain_percent_float": 100.0,
+        "effective_color_double": 1.0,
+        "target_frequency_float": 6720.05078125,
+        "target_gain_float": 8.0
+      },
+      "target_words_equal_saved_control_targets": true,
+      "same_sequence_proof": "Identical decoded target words, saved initial states/decays and unchanged FMA/snap imply the exact original positive-control update counts."
+    }
+  ],
+  "all_pass": true
+}

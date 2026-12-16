@@ -1,0 +1,39 @@
+{
+  "status": "PASS_INDEPENDENT_V16_SOURCE_AND_METHOD_REVIEW_BEFORE_EXECUTION",
+  "all_required_source_controls_pass": true,
+  "source_freeze_sha256": "f26a51f61a894e36fc39a38f2392f2b8ae25332e928388696b242ec1796b1b2b",
+  "frozen_paths_verified": 154,
+  "reviewed_source_hashes": {
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v16-2026-12-16/color-time-history/prepare.py": "864b0de8bb2a951d781806182df83efc0513db78d32dee8866fbb83a137707d4",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v16-2026-12-16/color-time-history/checks.py": "da1dc345e874df419082c19026a6763ad142a436bed34683998b2a74b4e8c82b",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v16-2026-12-16/color-time-history/run.py": "596635fb9b42bf1b14cc6f9f5d202527c729122be26b08f3ebf6347226d8d5e3",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v16-2026-12-16/color-time-history/PROTOCOL.json": "5aa543f640e442c4719e85a18c405e13a01478f1cc9820c1c68e025bb5e52bee",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v16-2026-12-16/color-time-history/README.md": "77cf60a7e88f7336b64ca74738db51b69a73dd692ab429b058aee6604ca73a59",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v16-2026-12-16/color-time-history/SOURCE-COPY-PROVENANCE.json": "af2aea5f83354767db7fc19e83678cf135eef57fd64ae72f4a4cbbd0dbc911cf",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v16-2026-12-16/color-time-history/LICENSE": "c0b6de314037f114f69e8ab36d80e78ab50eb6c0a5f77e60ce028a2f6f188349"
+  },
+  "method_review_pins": {
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v16-2026-12-16/color-time-history-review/METHOD-REVIEW.md": "32c7726b50845f6c19dd8113003efadcb93488355efd006e80f61263b43dedff",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v16-2026-12-16/color-time-history-review/METHOD-DECLARATION.json": "46605cdc7db932953ffff559e48c0b83509ecfb2c912044696e6ce9385d81464"
+  },
+  "protocol_change_after_draft_review": "Verified exact reconstruction of prior hash after reverting only status and review_complete_before_freeze flag.",
+  "source_AST_parse_files": 3,
+  "all8_record_rows_and_all4_shared_A_B_inputs_verified": true,
+  "controls_reviewed": [
+    "One fixed96k/block128/F0/C25/quarterGain four-input same-history experiment",
+    "Complete raw original-position stereo primary metrics; no subtraction, alignment, trim, normalization or fitted gain",
+    "All4 full independent A/B repeats quantified and required byte-exact; right word invariance, observed headroom/downstream quiet and interval-aware conditional activity",
+    "Exact2^-150 integer closure/translation arithmetic, correct neighboring Float cells/ties and conservative sign-agnostic zero-underflow OUTER envelope",
+    "Positive-gap, tie-only, compatibility, both-resolved and failed-control interpretations separated; first/worst witnesses retained",
+    "Native diagnostics are calibration only; no bound on unknown internal feedback rounding or private coefficient conclusion",
+    "Actual callback/no-op<=64chunk accounting; known-input-only onset threshold/prefix/peak diagnostics with no fitted shift",
+    "Synthetic handdeclared signs/subnormals/asymmetric cells/positive-gap/tie-only controls require separate Root GO",
+    "Source/freeze/review/synthetic/native/H2/reference receipts gated sequentially; no actual outputs before native/H2 parity controls"
+  ],
+  "no_remaining_source_blocker_found": true,
+  "no_math_DSP_model_build_plugin_native_or_output_decode_performed": true,
+  "input_and_existing_artifact_bytes_hash_verified_only": true,
+  "no_production_Git_UI_device_or_storage_helper_action": true,
+  "limitations": "Source/symbolic/method pass only; no synthetic arithmetic result or measured closure/translation conclusion. Guard phase/background state differ, pulse tails may not overlap, inherited isolation remains conditional.",
+  "authorization": "This receipt does not authorize execution. Root must issue the freeze/review-bound synthetic GO, then later stages separately after required receipts."
+}

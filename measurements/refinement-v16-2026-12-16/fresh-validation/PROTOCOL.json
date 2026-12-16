@@ -1,0 +1,152 @@
+{
+  "status": "PROSPECTIVE_SOURCE_INPUT_PREPARATION_ONLY_NO_OUTPUTS",
+  "conditions_per_role": 72,
+  "shared_input_WAVs": 6,
+  "prospective": "Fixed Root design and exact inputs/plans locked before any H1 candidateaudio. This is independent of the known V16pulse probe and existing930 tuning recordings; no reserved.067/32offgrid inputs or outputs used.",
+  "settings": {
+    "rates": [
+      44100,
+      48000,
+      96000
+    ],
+    "block": 127,
+    "colors": [
+      0.0,
+      0.09375,
+      0.1875,
+      0.34375,
+      0.6875,
+      0.9375
+    ],
+    "fatness": [
+      0.0,
+      0.6875
+    ],
+    "Gain_normalized": 0.5,
+    "Gain_dB": 0.0,
+    "own_Output_normalized": 0.800000011920929,
+    "reference_has_Output": false,
+    "histories": [
+      "cold",
+      "silent-first"
+    ],
+    "warmup_cycles": 0
+  },
+  "timing": {
+    "rounding": "floor(rate*seconds+0.5)",
+    "cold_onset_frame": 17,
+    "silent_first_onset": "floor(rate*.837+.5)+17",
+    "body_seconds": 2.4375,
+    "positive_zero_tail_seconds": 1.2,
+    "events": [
+      {
+        "offset_seconds": 0.91,
+        "Color": 0.0
+      },
+      {
+        "offset_seconds": 1.12,
+        "Color": "initialrequestedColor"
+      }
+    ],
+    "C0_noop_events_retained": true,
+    "full_file_end": "onset+rounded_body+rounded_tail, exclusive"
+  },
+  "signal": {
+    "seed": 160216,
+    "generator": "NumPy Generator(PCG64(SeedSequence([160216,rate])))",
+    "shared_body_tail_words_cold_silent_each_rate": true,
+    "tones": "48geometricfrequencies25..17000Hz,independentfixedphase/amplitudestreamsperchannel",
+    "noise": "independentGaussianchannels FFTmasked25..17000Hz",
+    "chirp": "fixedlogarithmic25..17000Hz",
+    "transients_seconds": [
+      0.031,
+      0.193,
+      0.487,
+      0.911,
+      1.117,
+      1.539,
+      1.931,
+      2.301
+    ],
+    "envelope": "fixed1.71Hzamplitudemodulation,4msfadein/27msfadeout",
+    "first_stereo_sample_FS": [
+      0.1,
+      -0.073
+    ],
+    "input_only_peak_normalization_FS": 0.18,
+    "input_scale_before_fixed_first_pulse": true,
+    "tail": "literalstereopositivezero",
+    "no_output_normalization": true,
+    "bandwidth_scope": "Carrier/noisefrequencies25..17kHz; transients/firstpulse not claimedstrictlybandlimited."
+  },
+  "roles": [
+    "native-h2",
+    "native-h1",
+    "h2-arm64",
+    "h1-arm64",
+    "reference"
+  ],
+  "same_candidate": {
+    "model_sha256": "0987871d4e063ea1161576e9294b57bf117b24c75259e1dd39632805569eeb19",
+    "native_library_SHA": "Must equal successful930+local8 CANDIDATE-LOCK library SHA, pinned beforefreshoutputs. No relink/rebuild/retune between tests.",
+    "actual_H1": "Mandatory isolated actualVST build receipt with exact same rawsourceSHA,sharedheaders/bridge/mapping provenance,executable/bundle hashes and permanentIDs. Native/actualwordparity all72 required. No installationauthorized.",
+    "raw_H2": "Acceptednative209/actual0.2.9 pins fromARTIFACT-LOCK; all72nativeactualwordparity required before reference.",
+    "public_reference": "InstalledSausageFattener1.4.1.0 fixedbundle/executable/host pins; publicaudio/parameters only."
+  },
+  "stage_prerequisites": {
+    "all_outputs_blocked_until": "RootGO pins finalfreshsource/inputfreeze and passingfull930+separatelocal8 source/compiled/output/result receipts forsameH1source+nativeSHA; sourceprep maycloseunexecuted ifbroadfails.",
+    "native": "Bothnative72 completepredictions beforeactuals; lockoutputs/hashes; no hypothesisselection fromfreshoutputs.",
+    "actualH2": "All72fullnativeactual bitparity + exactrequestedIDs/words/events/rates/blocks/frames/metadata.",
+    "actualH1": "All72fullnativeactual bitparity + exactsource/build/bundlebinding tosameH1; metadata asH2.",
+    "reference": "Only afterpassingcore930/local8 plusboth72actualnativeparities, freshinput/artifactfreeze and separateRootstageGO.",
+    "analysis": "RootGO pinsall72perroleoutputs/metadatareceipts; preserveeveryrawsample/failure andallgroupmetrics.",
+    "failure": "Stopdownstreamstages onpreflight/parityfailure. Retainallpartialoutputs andfailures; no variants/rerender/relaxedgates."
+  },
+  "primary": {
+    "records": 72,
+    "samples": "Every original fullrawstereosample fromframe0 throughprefix,firstpulse,body,automation,idle/tail andEOF atoriginallevels/positions.",
+    "comparisons": "H1actualvsreference paired with H2actualvsreference; independentnativeactualparity forboth.",
+    "metrics": [
+      "complete/perchannel maxabs/RMS/relativeRMS",
+      "exactwordcounts including signedzero",
+      "orderedFloatdistancesincludingnearzero",
+      "countabove1e-6FS",
+      "fixedprefix/body/pre-event/event/tailwindows"
+    ],
+    "forbidden": [
+      "outputalignment",
+      "fittedlag/delay",
+      "padding/trim",
+      "fittedgain",
+      "outputnormalization",
+      "zerotracesubtractionasprimary",
+      "samplecorrection",
+      "endpoint/historyLUT"
+    ]
+  },
+  "prospective_gates": {
+    "all72_per_record_max_error_increase_at_most_FS": 1e-06,
+    "all72_per_record_RMS_error_increase_at_most_FS": 1e-06,
+    "no_baseline1e-6whole_peak_pass_lost": true,
+    "overall72_mean_complete_RMS_strictly_improves": true,
+    "each_marginal_group_mean_RMS_at_most_baseline_plus_FS": 1e-09,
+    "group_definition": "All13marginal field groups:rate3/history2/Color6/Fatness2. Same72fullrawrecords; no targetsubsetselected.",
+    "all_strict_peak_and_RMS_regressions_including_suballowance_retained": true,
+    "passed_threshold_counts_are_not_sonic_similarity_percentages": true
+  },
+  "latency": {
+    "input_onset": "knownfirstnonzerostereosample; noinferredorfittedalignment",
+    "fixed_signal_significant_threshold_FS": 1e-12,
+    "diagnostics": [
+      "firstexactnonzerooutputword/signincludingprefixfloor",
+      "fullprefixcount/max/RMS/separateperchannel",
+      "firstsampleatabs>=1e-12before/afterknownonsetandrelativeoffset",
+      "peakposition/offsetseparate",
+      "hostreportedlatencymetadataandcompensationflagseparate"
+    ],
+    "unexpected_significant_offset": "Flagandinvestigate; no delaycorrection,nomodelclaimthatlagisintentional.",
+    "scope": "Rawdesktop/nativefiniteinputs/params/rates/block127 only; noMPChardwareI/O/wrapper/oversampling claim."
+  },
+  "freshness_not_identity": "Newstimuli/plans beforecandidateaudio areprospectivevalidation; theycannotestablish fullsonicidentity forarbitraryinputs/hosts. Candidate notpromotedbyinputpreparation or alonebyconditionpass.",
+  "scope": "Source/inputconstruction/hashes only atthisstage. No compile/load/model/plugin/reference/analysis/outputread/install/restart/UI/production/Git/index/publication operation."
+}

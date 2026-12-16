@@ -1,0 +1,152 @@
+{
+  "status": "REVIEWED_SOURCE_INPUT_READY_NO_EXECUTION",
+  "review_complete_before_freeze": true,
+  "purpose": "One public same-history two-impulse closure/translation experiment; no coefficient or hidden architecture identification.",
+  "conditions": 4,
+  "repeats": 2,
+  "records_per_role": 8,
+  "fixed_public_condition": {
+    "rate": 96000,
+    "block": 128,
+    "warmup_cycles": 0,
+    "Fatness": 0.0,
+    "Color": 0.25,
+    "Gain_normalized": 0.3327597677707672,
+    "Gain_normalized_word": 1051352957,
+    "inherited_public_Gain_scalar": 0.25,
+    "own_Output_normalized": 0.800000011920929,
+    "reference_has_Output": false
+  },
+  "inputs": {
+    "names": [
+      "zero.wav",
+      "early.wav",
+      "late.wav",
+      "both.wav"
+    ],
+    "frames": 448421,
+    "channels": 2,
+    "dtype": "float32",
+    "left_positive_pulse_amplitude": 7.62939453125e-06,
+    "left_positive_pulse_word": "0x37000000",
+    "early_frame": 240000,
+    "late_frame": 432000,
+    "translation_frames": 192000,
+    "probe_frames": 16384,
+    "extra_tail_frames": 37,
+    "right_frequency_Hz": 117.04457092285156,
+    "right_frequency_word": 1122637522,
+    "right_phase_radians": 0.37,
+    "right_prime_frames": 24000,
+    "right_prime_amplitude": 0.03125,
+    "right_continued_amplitude": 9.8e-06,
+    "same_Gain_noop_frame": 168000,
+    "Color_events": 0,
+    "old_stimulus_control": "First256421zero/early stereo words reproduce frozenV12zero/positive_full input exactly; outputs not read.",
+    "right_guard_phase_at_pulses": "Not equal or assumed equal. Constant controls and call parity do not establish equal private state."
+  },
+  "repeat_design": {
+    "batches": [
+      "repeat-a",
+      "repeat-b"
+    ],
+    "all4_inputs_repeated": true,
+    "shared_exact_input_paths": true,
+    "native_fresh_process_per_batch": true,
+    "actual_fresh_host_process_per_batch": true,
+    "fresh_DSP_plugin_instance_per_input": true,
+    "all4_complete_A_B_pairs_must_be_byte_exact": true,
+    "no_averaging_best_repeat_or_tolerance": true
+  },
+  "primary": "All8complete raw actualH2/reference stereo pairs, original samplepositions/levels fromframe0toEOF. Preserve prime/noop/startup/idle/both tails/floors/signedzeros. No subtraction, normalization, fittedgain, lag, shift, trim, latencycompensation or correction.",
+  "technical_gates": {
+    "all4_postprime_literal_inputs_peak_strict_below_idle_FS": 9.999959729611874e-06,
+    "all4_complete_repeat_pairs_byte_exact": true,
+    "all4_complete_RIGHT_words_equal_matched_zero_each_batch": true,
+    "all8_complete_stereo_peak_strict_below_FS": 0.2,
+    "all8_conditional_4x_RIGHT_longest_quiet_frames_strict_below": 96000,
+    "activity_cell_rule": "For each actual <=64-frame subchunk, lower endpoint bound4xRIGHT maximum must exceed idle to be definitelyhot; only definitelyhot resets strict quiet counter. Store upper/possiblehot too. Derived under inherited quarter-scalar/topology only.",
+    "chunk_accounting": "Actual128-frame callbacks cut at168000 Gainno-op; each call partitioned into<=64 chunks. Fullpostprime throughfinaltail.",
+    "all8_observed_stereo_strictquiet_frames_immediately_before_early_atleast": 96000,
+    "all8_observed_stereo_from_early_through_EOF_peak_strict_below_idle_FS": 9.999959729611874e-06,
+    "actualH2_all8_full_native_words_exact_before_reference": true,
+    "metadata": "Exact public parameterIDs/order/words/event168000; sample rate/block/warmup/frames/shape/finite/pluginversion/bundle/host; compensationdisabled and metadata0retained.",
+    "failed_reference_controls": "Preserve all8rawoutputs and allow separately authorized descriptive analysis; isolated-response interpretation inconclusive."
+  },
+  "secondary_diagnostics": {
+    "closure": "C[n]=B[n]-E[n]-L[n]+Z[n], every frame/channel of entire record.",
+    "translation": "T[k]=(L[432000+k]-Z[432000+k])-(E[240000+k]-Z[240000+k]), k0..16420 only. Knowninputtranslation, never fitted alignment.",
+    "dyadic_exactness": "Every finite Float32 numerical value exactly converted to signed integer units2^-150; exact integer residuals and interval endpoints. Preserve signedzero words separately.",
+    "output_envelope": "Normal/subnormal observations use adjacentFloat midpoint RNE cells with ties. Zero observations use symmetric closed[-2^-126,+2^-126], sign-agnostic conservative underflow OUTER envelope, not exact sign-preserving private model union. All zero/subnormal/minimum-normal terms flagged.",
+    "envelope_scope": "Only conditional finaloutput quantization. No bound on internal feedback rounding, accumulated state error, hidden forcing, nonlinear response, coordinate error or total IIR error.",
+    "row_classes": [
+      "zero contained",
+      "zero excluded with strictlypositive nearestzero gap",
+      "zero excluded only atopen tie withgapinfimum0"
+    ],
+    "metrics": "FullCSV.gz everyframe/channel/outputword/residualticks/endpoints/ties/gap/underflowflags; exactsumSquares,max/counts plus FSmax/RMS; first/worstpositivegap andfirsttie; allmatchedzero full/prefixrawmetrics.",
+    "native209": "Calibration of this owned source only, not an upper bound on reference rounding or a modelselection gate.",
+    "latency": {
+      "pairs": [
+        "early-zero",
+        "late-zero"
+      ],
+      "each_role_each_repeat": true,
+      "input_frames": [
+        240000,
+        432000
+      ],
+      "fixed_signal_significant_threshold_FS": 1e-12,
+      "threshold_formula": "max(1e-12,2^-17*1e-7)",
+      "retain": [
+        "firstexactwordframe/offset",
+        "fullbeforepulse max/RMS/exactwords",
+        "firstsignificantframe/offset",
+        "peakframe/offsetseparate",
+        "perchannelonsets"
+      ],
+      "expected_significant_offset_samples": 0,
+      "unexpected_policy": "Flag and investigate; never compensate or change model. Tinyexactprefix differences not called anticipatoryaudio transport."
+    }
+  },
+  "interpretation": {
+    "controls_fail": "INCONCLUSIVE_ISOLATED_RESPONSE_CONTROLS_FAILED; allraw/descriptivemetricsretained.",
+    "positive_gap_both": "RESOLVED_OBSERVABLE_CLOSURE_AND_AGE_DEPENDENT_DIFFERENCES_CAUSES_UNRESOLVED",
+    "positive_gap_C": "RESOLVED_OBSERVABLE_CLOSURE_DIFFERENCE_INTERACTION_UNRESOLVED",
+    "positive_gap_T_without_C": "RESOLVED_OBSERVABLE_AGE_DEPENDENT_PERTURBATION_RESPONSE_CAUSE_UNRESOLVED",
+    "tie_only": "OUTPUT_ENVELOPE_TIE_BOUNDARY_ONLY_NO_POSITIVE_GAP; no strong responsechange claim.",
+    "both_compatible": "NO_RESOLVED_DEPARTURE_FOR_THIS_INTERVENTION_NOT_A_FIXED_KERNEL_PROOF",
+    "timing": "Report onset/peak offsets independently. An unexpected significantonset blocks any causal-timing claim until investigated; no fitted correction.",
+    "never_conclude": [
+      "private timevaryingcoefficients",
+      "unforced literal Colorinput",
+      "unique kernel/state/precision",
+      "absence of instantaneous nonlinearity",
+      "full sonic identity"
+    ],
+    "limitations": [
+      "Two-second separation may leave nearlynonoverlapping tails; closure mainly tests longmemory carryover.",
+      "Rightguardphase/privatebackgroundstate differ at twoages.",
+      "Quarter/eighth scalarcompatibility,C0negatives,signed/halfprobes not freshly reestablished.",
+      "Finite data cannot distinguish arbitrary hiddenforcing from arbitrarytimevariation."
+    ]
+  },
+  "stages": [
+    "source/inputpreparation",
+    "independentsource/methodreview",
+    "freeze",
+    "RootsyntheticGO",
+    "RootnativeGOaftermathreceipt",
+    "actualH2GOafterfullnativepreflight",
+    "referenceGOafterall8H2/nativeparityandcontrols",
+    "analysisGOafterpinnedrenderreceipts",
+    "independentrecompute"
+  ],
+  "stop": "Nativecontrolfailure blocksactualH2; actualH2control/parityfailure blocksreference. Preserve everypartial/failedresult. No rerender/retune/grid/widening/gaterelaxation or winningrepeat.",
+  "math_controls": "Handdeclared signedzero/subnormal/minnormal/positiveandnegativeasymmetriccells/endpointties/signreversal/positivegap/tieonly; executeonlyafterfreeze,independentreviewandRootGO.",
+  "method_review_files": {
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v16-2026-12-16/color-time-history-review/METHOD-REVIEW.md": "32c7726b50845f6c19dd8113003efadcb93488355efd006e80f61263b43dedff",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v16-2026-12-16/color-time-history-review/METHOD-DECLARATION.json": "46605cdc7db932953ffff559e48c0b83509ecfb2c912044696e6ce9385d81464"
+  },
+  "scope": "Existing publicaudio/parameter interfaces only; no proprietaryinspection. No runtime/UI/Git/device/build/install/restart/publication changes, no reserved.067 or32offgridoutputs."
+}

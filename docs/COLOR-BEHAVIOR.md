@@ -84,3 +84,24 @@ Primary comparisons remain unaligned; zero measured onset offset does not
 establish equal frequency-dependent phase. See
 [latency measurements](LATENCY-MEASUREMENTS.md) and the
 [complete follow-up](../measurements/refinement-v15-2026-12-16/README.md).
+
+## Held response versus transition motion
+
+Iteration 16 compares pulses two seconds apart in one continuously guarded
+96 kHz/Color 25% history. The isolated early/late relation is exactly equal;
+reference LEFT pulse and matched-zero windows also match raw words. Tiny closure
+carryover remains (maximum about 5.93e-21 FS). This supports a stable tested local
+response, without proving a universally linear filter or static private state.
+
+Two coefficient-state ideas receive no promotion. The raw-six model is unstable
+on its declared trajectories. A normalized Float-current ramp is stable and
+improves some old scalar comparisons, but fails all nine full audio gates. Its
+worst low-Color magnitude error grows from 0.258 to 0.541 dB; the original error
+was positive, so a source DC-ratio change did not establish the right correction
+direction. No opposite-tilt retune follows. Full errors and failed exact tests
+remain retained.
+
+The next measurement targets the first-output trajectory immediately after a
+Color change, including host buffer sizes 64/127/128. Identifying transition
+motion takes priority over another endpoint guess. See the
+[complete iteration and limits](../measurements/refinement-v16-2026-12-16/README.md).

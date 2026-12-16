@@ -1,0 +1,62 @@
+{
+  "status": "PASS_SOURCE_ONLY_STATIC_QA_NO_BLOCKER",
+  "files": {
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v16-2026-12-16/current-corrector-broad-checks/prepare.py": "c63d0d0c11a2373b6af91489cd51f455ffbf3af75bee8a49f443ebd83efa8960",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v16-2026-12-16/current-corrector-broad-checks/run.py": "dcd0f98ad64777cc6509932658d32aba6c99e16a672ed3e395ea0a9576b21c4e",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v16-2026-12-16/current-corrector-broad-checks/shared_metrics.py": "fbdc8a69817102f61b0b8a0f6a4174448c5ad53aa642f01cbd414e23cc6fc9fb",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v16-2026-12-16/current-corrector-broad-checks/metadata_resolver.py": "8bea4d22bfaa12929115833181c59533f232eb4dbb7c955725c5fc435ff035ba",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v16-2026-12-16/current-corrector-broad-checks/PROTOCOL.json": "a73d630f56a89ed01ebb56a256eda120d522f1b1d03e3cfc89aa0277b280588c",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v16-2026-12-16/current-corrector-broad-checks/RECORDS.json": "47f914be980db26f0ff030c1abbc03daaaf5f51b9af3fa6b29b33c5c3bf36848",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v16-2026-12-16/current-corrector-broad-checks/EXPECTED-INPUTS.json": "2351e93056f10dce3e0dc9e0af3eb1f6e717a6b2e8850358f32d319252aa8a94",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v16-2026-12-16/current-corrector-broad-checks/DATA-PINS.json": "4f34f0112ab7f4f75ad925cdbdd9f1e96103d1739ac37866a630fa563f72a55d",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v16-2026-12-16/current-corrector-broad-checks/SHARED-SOURCE-PROVENANCE.json": "1dec956ffd9b4a017e14d1a8d3b3739ecb6e40325f16024ed57f2955a540498f"
+  },
+  "unbound_global_candidates": {
+    "prepare.py": [],
+    "run.py": [],
+    "shared_metrics.py": [],
+    "metadata_resolver.py": []
+  },
+  "unresolved_module_attribute_candidates": {
+    "shared_metrics.py:p": [],
+    "run.py:p": [],
+    "run.py:m": [],
+    "run.py:resolver": []
+  },
+  "exact_copied_shared_function_bodies": {
+    "api": true,
+    "load": true,
+    "render": true,
+    "rawsha": true,
+    "metric": true,
+    "windows": true,
+    "score": true,
+    "save": true,
+    "response": true,
+    "aggregates": true
+  },
+  "exact_copied_resolver_function_bodies": {
+    "target_keys": true,
+    "latency_metadata": true
+  },
+  "prepare_target_keys_AST_matches_copied_resolver": true,
+  "data_pins": 3653,
+  "all_data_digests_match_original_inherited_expected_map": true,
+  "records_exact_V15_sha256": "47f914be980db26f0ff030c1abbc03daaaf5f51b9af3fa6b29b33c5c3bf36848",
+  "baseline_proof_sha256": "a7bfb376e2a60a44e73a6f0abbc415ef5e714d90d70076c1b81953a05dfacdb2",
+  "build_receipt_sha256": "c595347a6d7f8a0f8e0041d65e20fab03cbd40ab51783662630ecaee144dabb7",
+  "source_frozen_build_command_exact_and_input_output_paths_match": true,
+  "candidate_model_source_sha256": "0987871d4e063ea1161576e9294b57bf117b24c75259e1dd39632805569eeb19",
+  "candidate_library_sha256": "064d25a5168ad97068dc2b7fa7a59627591a74d0e91a59f1ce9a2e68d746f77d",
+  "checks": [
+    "All shared_metrics free globals have explicit module bindings; p.target_keys/p.hashlib/V14/COUNTS/COHORT_FIELDS are available.",
+    "Metadata-only exact930latencyresolver/adoption chain and rawmetrics match original function bodies and known rows.",
+    "Build receipt source/library/bridge/command schema matches candidate_lock static expectations, strictFPflags and exactsourcefrozencommand.",
+    "Fresh input/plan lock4d6302bc and itsfiles/context are verified before broadfreeze; lockhash pinned.",
+    "Only candidate stage reaches m.api/ownedctypesCDLL, after explicitGO/adoption/lock/data checks. Baseline adoption verifies hashes/metadata without DSP load or WAV decode."
+  ],
+  "no_source_gate_or_formula_edit_by_reviewer": true,
+  "no_numerical_module_import_WAV_read_DSP_load_or_model_execution_by_reviewer": true,
+  "scope": "AST/symtable binding and named source/path/receipt metadata QA; not runtime or audio validation.",
+  "broad_freeze_sha256": "529b5562c4e2af25cbc5b12992a196abe46218e58b4920b60aa2d2321b9e3fbf"
+}

@@ -1,0 +1,574 @@
+{
+  "status": "SOURCE_ONLY_RAW_SIX_PROPOSAL_NO_EXECUTOR_OR_MATH",
+  "new_graphs": 1,
+  "mandatory_current209_baseline": true,
+  "baseline": "Original five Double start/end endpoints and DoubleFMA absolute interpolation; same Float controls/global32/activation; RN32 emittedb0 projection at inspections.",
+  "new_state_order": [
+    "raw_b0",
+    "raw_b1",
+    "raw_b2",
+    "raw_a0",
+    "raw_a1",
+    "raw_a2"
+  ],
+  "current_precision": "binary32",
+  "target_previous_delta_precision": "binary64",
+  "target": "Unnormalized canonical209 Double prefix/raw numerators, retaining explicit b0/b2 numerator FMAs; no target normalization.",
+  "reset": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+  ],
+  "delta": "D=(T-P)/32;P=T at global32 phase0; no variants.",
+  "first_raw_snap": "T=P=raw_target;C=RN32(T);D0 at unchanged old activation frame.",
+  "emission": "For each of b0,b1,b2,a1,a2, RN32(Double(C.raw_i)/Double(C.raw_a0)); exactly one Doubledivide, then one Float rounding. No reciprocal alternative.",
+  "current_add": "C[j]=RN32(Double(C[j])+D[j]) AFTER emission.",
+  "normalization_motivation": "Public RBJ a_i/a0 normalization and existingV3 Double direct-division target graph; now placed AFTER six raw current histories. SDK Float reciprocal-multiply is documented but not selected.",
+  "old_history_declaration_sha256": "26306a3d7a40aa1fe8e7bdd179239b87fa31de72ab61a06e304781ca4d8f6590",
+  "histories": [
+    {
+      "name": "C1_immediate_no_loop",
+      "rate": 96000,
+      "initial_color": 1.0,
+      "first_activation_frame": 0,
+      "inspect_frames": [
+        240000,
+        480000
+      ],
+      "public_events": [
+        {
+          "frame": 72000,
+          "parameters": {
+            "0": 0.0
+          }
+        },
+        {
+          "frame": 288000,
+          "parameters": {
+            "0": 0.0
+          }
+        },
+        {
+          "frame": 312000,
+          "parameters": {
+            "0": 0.0
+          }
+        },
+        {
+          "frame": 336000,
+          "parameters": {
+            "0": 0.0
+          }
+        },
+        {
+          "frame": 360000,
+          "parameters": {
+            "0": 0.0
+          }
+        },
+        {
+          "frame": 384000,
+          "parameters": {
+            "0": 0.0
+          }
+        },
+        {
+          "frame": 408000,
+          "parameters": {
+            "0": 0.0
+          }
+        },
+        {
+          "frame": 432000,
+          "parameters": {
+            "0": 0.0
+          }
+        },
+        {
+          "frame": 456000,
+          "parameters": {
+            "0": 0.0
+          }
+        }
+      ],
+      "color_events": [],
+      "observed_C1": {
+        "bits": [
+          1067434512,
+          3217137456,
+          1054403484,
+          3217137456,
+          1059846624
+        ],
+        "status": "Supported conditional cold C1 vector under float DFI/FMA; endpoint, not intended target."
+      }
+    },
+    {
+      "name": "C1_delayed_no_loop",
+      "rate": 96000,
+      "initial_color": 1.0,
+      "first_activation_frame": 72000,
+      "inspect_frames": [
+        240000,
+        480000
+      ],
+      "public_events": [
+        {
+          "frame": 72000,
+          "parameters": {
+            "0": 0.0
+          }
+        },
+        {
+          "frame": 288000,
+          "parameters": {
+            "0": 0.0
+          }
+        },
+        {
+          "frame": 312000,
+          "parameters": {
+            "0": 0.0
+          }
+        },
+        {
+          "frame": 336000,
+          "parameters": {
+            "0": 0.0
+          }
+        },
+        {
+          "frame": 360000,
+          "parameters": {
+            "0": 0.0
+          }
+        },
+        {
+          "frame": 384000,
+          "parameters": {
+            "0": 0.0
+          }
+        },
+        {
+          "frame": 408000,
+          "parameters": {
+            "0": 0.0
+          }
+        },
+        {
+          "frame": 432000,
+          "parameters": {
+            "0": 0.0
+          }
+        },
+        {
+          "frame": 456000,
+          "parameters": {
+            "0": 0.0
+          }
+        }
+      ],
+      "color_events": [],
+      "observed_C1": {
+        "bits": [
+          1067434509,
+          3217137465,
+          1054403497,
+          3217137465,
+          1059846638
+        ],
+        "status": "Direct b0; remaining coordinates are conditional equation centers, not exact newly validated words."
+      }
+    },
+    {
+      "name": "C1_immediate_one_loop",
+      "rate": 96000,
+      "initial_color": 1.0,
+      "first_activation_frame": 0,
+      "inspect_frames": [
+        240000,
+        480000
+      ],
+      "public_events": [
+        {
+          "frame": 72000,
+          "parameters": {
+            "0": 0.0
+          }
+        },
+        {
+          "frame": 288000,
+          "parameters": {
+            "0": 0.0
+          }
+        },
+        {
+          "frame": 312000,
+          "parameters": {
+            "0": 0.0
+          }
+        },
+        {
+          "frame": 336000,
+          "parameters": {
+            "0": 0.0
+          }
+        },
+        {
+          "frame": 360000,
+          "parameters": {
+            "0": 0.0
+          }
+        },
+        {
+          "frame": 384000,
+          "parameters": {
+            "0": 0.0
+          }
+        },
+        {
+          "frame": 408000,
+          "parameters": {
+            "0": 0.0
+          }
+        },
+        {
+          "frame": 432000,
+          "parameters": {
+            "1": 0.04
+          }
+        },
+        {
+          "frame": 456000,
+          "parameters": {
+            "1": 1.0
+          }
+        }
+      ],
+      "color_events": [
+        {
+          "frame": 432000,
+          "color": 0.04
+        },
+        {
+          "frame": 456000,
+          "color": 1.0
+        }
+      ],
+      "observed_C1": {
+        "bits": [
+          1067434512,
+          3217137456,
+          1054403481,
+          3217137456,
+          1059846624
+        ],
+        "status": "Direct b0; remaining coordinates are conditional equation centers, not exact newly validated words."
+      }
+    },
+    {
+      "name": "C1_immediate_four_loops",
+      "rate": 96000,
+      "initial_color": 1.0,
+      "first_activation_frame": 0,
+      "inspect_frames": [
+        240000,
+        480000
+      ],
+      "public_events": [
+        {
+          "frame": 72000,
+          "parameters": {
+            "0": 0.0
+          }
+        },
+        {
+          "frame": 288000,
+          "parameters": {
+            "1": 0.04
+          }
+        },
+        {
+          "frame": 312000,
+          "parameters": {
+            "1": 1.0
+          }
+        },
+        {
+          "frame": 336000,
+          "parameters": {
+            "1": 0.04
+          }
+        },
+        {
+          "frame": 360000,
+          "parameters": {
+            "1": 1.0
+          }
+        },
+        {
+          "frame": 384000,
+          "parameters": {
+            "1": 0.04
+          }
+        },
+        {
+          "frame": 408000,
+          "parameters": {
+            "1": 1.0
+          }
+        },
+        {
+          "frame": 432000,
+          "parameters": {
+            "1": 0.04
+          }
+        },
+        {
+          "frame": 456000,
+          "parameters": {
+            "1": 1.0
+          }
+        }
+      ],
+      "color_events": [
+        {
+          "frame": 288000,
+          "color": 0.04
+        },
+        {
+          "frame": 312000,
+          "color": 1.0
+        },
+        {
+          "frame": 336000,
+          "color": 0.04
+        },
+        {
+          "frame": 360000,
+          "color": 1.0
+        },
+        {
+          "frame": 384000,
+          "color": 0.04
+        },
+        {
+          "frame": 408000,
+          "color": 1.0
+        },
+        {
+          "frame": 432000,
+          "color": 0.04
+        },
+        {
+          "frame": 456000,
+          "color": 1.0
+        }
+      ],
+      "observed_C1": {
+        "bits": [
+          1067434512,
+          3217137456,
+          1054403505,
+          3217137456,
+          1059846624
+        ],
+        "status": "Direct b0; remaining coordinates are conditional equation centers, not exact newly validated words."
+      }
+    },
+    {
+      "name": "C1_silent8_no_extracted_reference_vector",
+      "rate": 96000,
+      "initial_color": 1.0,
+      "first_activation_frame": 768000,
+      "color_events": [],
+      "inspect_frames": [
+        768000,
+        768032,
+        1008000
+      ],
+      "public_events": [
+        {
+          "frame": 936000,
+          "parameters": {
+            "Gain": "same public bin"
+          }
+        }
+      ],
+      "measurement_limit": "V11 gate remains failed; no inferred silent-first coefficient vector is supplied."
+    },
+    {
+      "name": "C25_44100_cold",
+      "rate": 44100,
+      "initial_color": 0.25,
+      "first_activation_frame": 0,
+      "color_events": [],
+      "public_events": [],
+      "inspect_frames": [
+        0,
+        32,
+        4410,
+        44100,
+        110250
+      ],
+      "measurement_limit": "Pure source prediction. No unique measured C25 coefficient vector or audio score is supplied."
+    },
+    {
+      "name": "C25_44100_silent8",
+      "rate": 44100,
+      "initial_color": 0.25,
+      "first_activation_frame": 352800,
+      "color_events": [],
+      "public_events": [],
+      "inspect_frames": [
+        352800,
+        352832,
+        357210,
+        396900,
+        463050
+      ],
+      "measurement_limit": "Pure source prediction. No unique measured C25 coefficient vector or audio score is supplied."
+    },
+    {
+      "name": "C25_48000_cold",
+      "rate": 48000,
+      "initial_color": 0.25,
+      "first_activation_frame": 0,
+      "color_events": [],
+      "public_events": [],
+      "inspect_frames": [
+        0,
+        32,
+        4800,
+        48000,
+        120000
+      ],
+      "measurement_limit": "Pure source prediction. No unique measured C25 coefficient vector or audio score is supplied."
+    },
+    {
+      "name": "C25_48000_silent8",
+      "rate": 48000,
+      "initial_color": 0.25,
+      "first_activation_frame": 384000,
+      "color_events": [],
+      "public_events": [],
+      "inspect_frames": [
+        384000,
+        384032,
+        388800,
+        432000,
+        504000
+      ],
+      "measurement_limit": "Pure source prediction. No unique measured C25 coefficient vector or audio score is supplied."
+    },
+    {
+      "name": "C25_96000_cold",
+      "rate": 96000,
+      "initial_color": 0.25,
+      "first_activation_frame": 0,
+      "color_events": [],
+      "public_events": [],
+      "inspect_frames": [
+        0,
+        32,
+        9600,
+        96000,
+        240000
+      ],
+      "measurement_limit": "Pure source prediction. No unique measured C25 coefficient vector or audio score is supplied."
+    },
+    {
+      "name": "C25_96000_silent8",
+      "rate": 96000,
+      "initial_color": 0.25,
+      "first_activation_frame": 768000,
+      "color_events": [],
+      "public_events": [],
+      "inspect_frames": [
+        768000,
+        768032,
+        777600,
+        864000,
+        1008000
+      ],
+      "measurement_limit": "Pure source prediction. No unique measured C25 coefficient vector or audio score is supplied."
+    }
+  ],
+  "direct_C1_anchors": [
+    {
+      "history": "C1_immediate_no_loop",
+      "observed_b0_word": 1067434512,
+      "original_vector": {
+        "bits": [
+          1067434512,
+          3217137456,
+          1054403484,
+          3217137456,
+          1059846624
+        ],
+        "status": "Supported conditional cold C1 vector under float DFI/FMA; endpoint, not intended target."
+      }
+    },
+    {
+      "history": "C1_delayed_no_loop",
+      "observed_b0_word": 1067434509,
+      "original_vector": {
+        "bits": [
+          1067434509,
+          3217137465,
+          1054403497,
+          3217137465,
+          1059846638
+        ],
+        "status": "Direct b0; remaining coordinates are conditional equation centers, not exact newly validated words."
+      }
+    },
+    {
+      "history": "C1_immediate_one_loop",
+      "observed_b0_word": 1067434512,
+      "original_vector": {
+        "bits": [
+          1067434512,
+          3217137456,
+          1054403481,
+          3217137456,
+          1059846624
+        ],
+        "status": "Direct b0; remaining coordinates are conditional equation centers, not exact newly validated words."
+      }
+    },
+    {
+      "history": "C1_immediate_four_loops",
+      "observed_b0_word": 1067434512,
+      "original_vector": {
+        "bits": [
+          1067434512,
+          3217137456,
+          1054403505,
+          3217137456,
+          1059846624
+        ],
+        "status": "Direct b0; remaining coordinates are conditional equation centers, not exact newly validated words."
+      }
+    }
+  ],
+  "partial_eligibility": [
+    "Mandatory baseline saved target/control positive guards and independent raw209 source fidelity pass before alternative output.",
+    "All4 directC1 ordered-Float b0 word errors nonincrease versus current209 scalar baseline; at least1strict improvement.",
+    "No new one/four-loopb0contrast relative observedinvariance; candidate contrast<=baseline, with exactzero required when baselinezero.",
+    "All inspected raw/emitted states finite; raw_a0 nonzero; every normalized denominator strictly Jury stable."
+  ],
+  "separate_exact_flags": [
+    "All4directC1b0words exact.",
+    "Conditional coldC1full5word vector exact; other loop non-b0 coordinates stay equationcenters."
+  ],
+  "failed_exact_flags_never_relabeled": true,
+  "all11vectors_and_C25_N0_D0_source_diagnostics_retained": true,
+  "no_private_architecture_or_current_audio_claim": true,
+  "later_runtime_requires_full930_and_fresh_actual_latency_gates": true,
+  "no_new_coefficient_control_FP_math_audio_build_fit_or_render": true,
+  "baseline_implementation_not_yet_created_or_verified": true
+}

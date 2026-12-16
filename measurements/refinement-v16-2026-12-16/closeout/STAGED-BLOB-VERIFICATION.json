@@ -1,0 +1,61 @@
+{
+  "status": "V16_STAGED_BLOB_HASH_AND_NAMED_FORMATTING_AUDIT_PASS",
+  "base_commit": "b2138cb7b82fa6d339c9c4dabdfe927cffc7c76b",
+  "staged_blob_count": 322,
+  "every_staged_blob_SHA256_equals_reviewed_bytes": true,
+  "runtime_all57_exact_base": true,
+  "live_documentation_whitespace_clean": true,
+  "no_file_index_config_or_Git_mutation": true,
+  "report_self_excluded_from_audited_index_until_root_explicitly_stages_and_reverifies": true,
+  "whitespace_checks": {
+    "whitespace_original": {
+      "command": [
+        "git",
+        "-c",
+        "core.whitespace=blank-at-eol,blank-at-eof,space-before-tab",
+        "diff",
+        "--cached",
+        "--check"
+      ],
+      "returncode": 2,
+      "diagnostic_count": 578,
+      "types": {
+        "new blank line at EOF.": 2,
+        "trailing whitespace.": 576
+      }
+    },
+    "whitespace_CRLF_aware": {
+      "command": [
+        "git",
+        "-c",
+        "core.whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol",
+        "diff",
+        "--cached",
+        "--check"
+      ],
+      "returncode": 2,
+      "diagnostic_count": 2,
+      "types": {
+        "new blank line at EOF.": 2
+      }
+    }
+  },
+  "full_exact_audit_report": {
+    "archive_repo_relative_path": "measurements/refinement-v16-2026-12-16/closeout/archives/STAGED-BLOB-VERIFICATION.json.gz",
+    "archive_sha256": "170060745ba133ba66565691cd14926e73d4c2c6f4a1d239d7e924e497d2c487",
+    "archive_bytes": 3261,
+    "original_repo_relative_alias": "measurements/refinement-v16-2026-12-16/closeout/STAGED-BLOB-VERIFICATION.json",
+    "original_bytes": 168475,
+    "original_sha256": "bd88f0e1487f3d0c7262cbc5f92dcd334fc6c0337f6441fb73591a492c2513f0",
+    "all_diagnostics_preserved": true,
+    "gzip_roundtrip_byte_exact": true,
+    "deterministic_header": true
+  },
+  "receipt_storage": {
+    "full_default_and_CRLF_aware_diagnostics_preserved": true,
+    "installed_before_first_V16_audit": true,
+    "only_receipt_storage_changes": true,
+    "auditor_source_sha256": "ea0e4311618e9bc0177cd4a808b90628e439b75080821a700566656e83641b9c",
+    "common_source_sha256": "2fc93eec1780fb24a3d2ae04d8eb0ce4a2421e0e0d3e59515edd165415a39995"
+  }
+}
