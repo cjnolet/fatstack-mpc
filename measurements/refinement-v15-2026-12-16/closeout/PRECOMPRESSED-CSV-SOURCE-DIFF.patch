@@ -1,0 +1,122 @@
+--- initial-V15/common.py
++++ completed-CSV-V15/common.py
+@@ -3,0 +4,2 @@
++import csv
++import gzip
+@@ -9,0 +12 @@
++import struct
+@@ -35,0 +39,67 @@
++SCIENTIFIC_CSV_HEADER = ['frequency_Hz', 'magnitude', 'phase_radians_unwrapped',
++    'phase_defined', 'phase_segment', 'group_delay_samples', 'group_delay_defined']
++
++
++def scientific_csv_gzip_path(relative, completed=True):
++    parts = Path(relative).parts
++    directory = 'analysis-complete' if completed else 'analysis'
++    return (len(parts) == 6 and parts[:2] == ('latency-check', directory)
++        and parts[2] in {'native-h2', 'native-candidate', 'h2-arm64', 'reference'}
++        and re.fullmatch(r'(warm|cold)-(44100|48000|96000)-b(64|127|128)', parts[3]) is not None
++        and parts[4] in {'C000', 'C0250', 'C1000'}
++        and parts[5] == 'frequency-phase-group-delay.csv.gz')
++
++
++def scientific_csv_gzip_record(path):
++    """Validate only this frozen runner's exact gzip/CSV format; never rewrite it."""
++    assert scientific_csv_gzip_path(Path(path).relative_to(V15)), path
++    before = Path(path).stat()
++    with Path(path).open('rb') as stream:
++        fixed = stream.read(10)
++        assert len(fixed) == 10
++        magic1, magic2, method, flags, mtime, xfl, system = struct.unpack('<BBBBIBB', fixed)
++        # gzip.open(...,compresslevel=3) keeps its original timestamp/filename.
++        # These are observed metadata, NOT a deterministic encoding claim.
++        assert (magic1, magic2, method, flags, xfl, system) == (31, 139, 8, 8, 0, 255), path
++        filename = bytearray()
++        for _ in range(4096):
++            value = stream.read(1)
++            assert value, ('Unterminated gzip original filename', path)
++            if value == b'\0':
++                break
++            filename.extend(value)
++        else:
++            raise AssertionError(('Oversized gzip original filename', path))
++        assert bytes(filename) == b'frequency-phase-group-delay.csv', path
++    hasher, total, rows = hashlib.sha256(), 0, 0
++    decoder = codecs.getincrementaldecoder('utf-8')()
++    header = None
++    with gzip.open(path, 'rb') as stream:
++        for line in stream:
++            hasher.update(line); total += len(line)
++            assert b'\0' not in line, ('NUL in scientific CSV', path)
++            text = decoder.decode(line)
++            fields = list(csv.reader([text], strict=True))
++            assert len(fields) == 1, ('Unexpected multiline scientific CSV record', path)
++            row = fields[0]
++            if header is None:
++                assert row == SCIENTIFIC_CSV_HEADER, ('Unexpected scientific CSV header', path, row)
++                header = row
++            else:
++                assert len(row) == len(SCIENTIFIC_CSV_HEADER) and row[0] and row[1], path
++                assert row[3] in {'True', 'False'} and row[6] in {'True', 'False'}, path
++                assert bool(row[2]) == bool(row[4]) == (row[3] == 'True'), path
++                assert bool(row[5]) == (row[6] == 'True'), path
++                assert row[6] != 'True' or row[3] == 'True', path
++                rows += 1
++    assert decoder.decode(b'', final=True) == '' and header is not None and rows > 0
++    after = Path(path).stat()
++    assert (before.st_size, before.st_mtime_ns, before.st_ino) == (after.st_size, after.st_mtime_ns, after.st_ino)
++    return {'decompressed_bytes': total, 'decompressed_sha256': hasher.hexdigest(),
++        'UTF8_valid_no_NUL': True, 'CSV_header': header, 'CSV_data_rows': rows,
++        'CSV_all_rows_match_frozen_structure': True, 'gzip_stream_CRC_verified': True,
++        'gzip_header': {'fixed_header_hex': fixed.hex(), 'flags': flags,
++            'mtime_unix': mtime, 'original_filename': bytes(filename).decode('ascii'),
++            'xfl': xfl, 'OS': system},
++        'original_gzip_metadata_preserved_not_required_deterministic': True,
++        'exact_original_gzip_bytes_selected_separately': True, 'no_semantic_reencoding': True}
+@@ -53,0 +124,4 @@
++def json_bytes(value):
++    return (json.dumps(value, indent=2, allow_nan=False) + '\n').encode('utf-8')
++
++
+@@ -55,2 +129,6 @@
+-    with Path(path).open('x') as stream:
+-        stream.write(json.dumps(value, indent=2, allow_nan=False) + '\n')
++    path = Path(path)
++    data = json_bytes(value)
++    if path.parent == OUT and path.name in GENERATED_CONTROL:
++        assert len(data) <= THRESHOLD, ('Control exceeds2MiB before opening output', path, len(data))
++    with path.open('xb') as stream:
++        stream.write(data)
+@@ -162,0 +241,4 @@
++    if scientific_csv_gzip_path(relative):
++        return 'precompressed_scientific_csv'
++    if scientific_csv_gzip_path(relative, completed=False):
++        return 'partial_timed_out_scientific_csv_local_only'
+@@ -177 +259 @@
+-        if reason in {'source_or_text', 'other_utf8_text'}:
++        if reason in {'source_or_text', 'other_utf8_text', 'precompressed_scientific_csv'}:
+@@ -181,0 +264,2 @@
++            if reason == 'precompressed_scientific_csv':
++                selected[relative]['precompressed_scientific_csv'] = scientific_csv_gzip_record(path)
+@@ -188 +272 @@
+-                if reason == 'local_only_full_manufacturer_page':
++                if reason in {'local_only_full_manufacturer_page', 'partial_timed_out_scientific_csv_local_only'}:
+--- initial-V15/select_archive.py
++++ completed-CSV-V15/select_archive.py
+@@ -105,0 +106,7 @@
++    precompressed = {relative: row['precompressed_scientific_csv']
++        for relative, row in original.items() if row['kind'] == 'precompressed_scientific_csv'}
++    # Full descriptor remains once in the original snapshot and in the named
++    # compressed-content map; selected blob rows need only exact bytes/hash.
++    for relative in precompressed:
++        rows[relative] = {key: value for key, value in original[relative].items()
++            if key != 'precompressed_scientific_csv'}
+@@ -117,0 +125,2 @@
++        'precompressed_scientific_csv': precompressed,
++        'precompressed_source_policy': 'Exact original gzip bytes and metadata retained; streaming-validated decompressed UTF8/CSV SHA/bytes. Deterministic encoding applies only to newly generated archives.',
+@@ -152,0 +162 @@
++        'precompressed_scientific_csv': precompressed,
+--- initial-V15/transfer.py
++++ completed-CSV-V15/transfer.py
+@@ -47,0 +48 @@
++        'precompressed_scientific_csv': manifest['precompressed_scientific_csv'],

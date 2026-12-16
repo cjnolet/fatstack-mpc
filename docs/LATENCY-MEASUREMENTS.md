@@ -1,0 +1,43 @@
+# Reference-matching latency measurements
+
+Latency is measured separately from sonic error. Primary comparisons retain
+complete stereo recordings at their original sample positions, without alignment,
+shift, padding, trimming, latency compensation or fitted gain. A measured lag must
+be investigated rather than fitted into the model as intentional delay. Future
+core candidates need before/after onset measurements under identical conditions;
+an unexplained sample shift blocks acceptance even if an aligned score improves.
+
+The December 16 study covers 44.1/48/96 kHz, blocks of 64/127/128 samples,
+Color 0/25/100%, Fatness zero, Gain zero dB, and cold/warm startup: 54 conditions,
+108 matched impulse/control recordings per role. Warm tests keep a right-channel
+1 kHz guard active; cold tests begin in silence. Both public VST3s are hosted
+with compensation disabled. All 108 current FATSTACK VST3 recordings match the
+accepted native model exactly.
+
+| Quantity | Current FATSTACK VST3 | Sausage Fattener 1.4.1.0 |
+| --- | --- | --- |
+| Host-reported latency | 0 samples | 0 samples |
+| Signal-significant onset relative to input | 0 samples in 54/54 | 0 samples in 54/54 |
+| Probe/control words before input impulse | Equal | Tiny differences in 27 cold cases |
+
+The onset threshold was fixed before outputs at 6.25e-9 FS. Reference prefix
+differences reach 5.03901569675457e-16 FS and remain in complete raw scores.
+An exact tiny word change is therefore distinguished from signal transport.
+The rejected Float Color native candidate also has zero onset offset in all 54
+conditions; no candidate VST3 was built, so its public reported latency is not
+claimed measured.
+
+Impulse peaks occur hundreds of samples after causal onset in some cold cases.
+At 44.1 kHz, cold startup and Color 100%, reference/FATSTACK peak offsets
+are 330/329 samples in all three block sizes; Color 0/25% peaks match.
+These are response-peak timing differences; no waveform shift is applied.
+Known-input-time frequency/phase/group-delay tables retain every FFT bin and
+undefined crossing. Their scope is this finite signal and startup history, not
+a proof of ideal linear behavior for arbitrary input.
+
+The MPC wrapper separately declares 32 samples and implements direct/dry delay
+paths. This study does not measure MPC hardware I/O, host compensation or
+oversampling-path latency. Future wrapper changes need their own measured checks.
+
+See the [full report and frozen protocol](../measurements/refinement-v15-2026-12-16/latency-check/REPORT.md)
+and [iteration overview](../measurements/refinement-v15-2026-12-16/README.md).

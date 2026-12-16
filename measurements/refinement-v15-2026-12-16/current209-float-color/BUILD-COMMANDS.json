@@ -1,0 +1,29 @@
+{
+  "commands": {
+    "float-color": [
+      "/Library/Developer/CommandLineTools/usr/bin/clang++",
+      "-std=c++17",
+      "-O3",
+      "-fno-fast-math",
+      "-ffp-contract=off",
+      "-fno-associative-math",
+      "-dynamiclib",
+      "-nostdinc++",
+      "-isysroot",
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+      "-isystem",
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+      "-I",
+      "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v15-2026-12-16/current209-float-color/source209",
+      "-I",
+      "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v15-2026-12-16/current209-float-color/source209/framework",
+      "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v15-2026-12-16/current209-float-color/float-color/bridge.cpp",
+      "-o",
+      "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v15-2026-12-16/current209-float-color/float-color/render.dylib"
+    ]
+  },
+  "no_build_executed": true,
+  "one_concrete_hypothesis_no_variants": true,
+  "source": "Canonical current209; only processUnityAware non-unity fallback uses existing processMeasured Float kernel.",
+  "old_V6_V8_failures_retained": true
+}

@@ -1,0 +1,394 @@
+--- V12/family_math.py
++++ V15/family_math.py
+@@ -1,8 +1,8 @@
+-"""Exact conditional five-Float family. No file/audio access or target formula."""
++"""One exact conditional five-Float TDF2 family; no audio access/target law."""
+ from fractions import Fraction as Q
+ from pathlib import Path
+ import sys
+-sys.path.insert(0, str(Path(__file__).resolve().parent.parent/'color25-instrument'))
++sys.path.insert(0, str(Path(__file__).resolve().parent/'arithmetic'))
+ import instrument_math as m
+ 
+ FIRST, STOP = 0x00800000, 0xff800000
+@@ -21,20 +21,34 @@
+     result=m.fma(a,b,c)
+     if not finite(result): raise StopFamily('NONFINITE', [a,b,c,result])
+     return result
+-def step(c, x, x1, x2, y1, y2):
++def mul(a,b):
++    result=m.mul(a,b)
++    if not finite(result): raise StopFamily('NONFINITE_PRODUCT',[a,b,result])
++    return result
++def step(c, x, s1, s2):
+     b0,b1,b2,a1,a2=c
+-    t=m.mul(b0,x)
+-    if not finite(t): raise StopFamily('NONFINITE_PRODUCT',[b0,x,t])
+-    t=fma(b1,x1,t); t=fma(b2,x2,t)
+-    t=fma(a1^0x80000000,y1,t)
+-    return fma(a2^0x80000000,y2,t)
+-def render(c, inputs, state=(0,0,0,0)):
+-    # State order x[-2],x[-1],y[-2],y[-1], preserved as exact words.
+-    x2,x1,y2,y1=state; out=[]
++    y=fma(b0,x,s1)
++    next1=fma(a1^0x80000000,y,fma(b1,x,s2))
++    next2=fma(a2^0x80000000,y,mul(b2,x))
++    return y,next1,next2
++def advance(c, inputs, state=(0,0)):
++    # Literal TDF2 state order (s1,s2); defaults are literal positive zero.
++    s1,s2=state;out=[]
+     for x in inputs:
+-        y=step(c,x,x1,x2,y1,y2); out.append(y)
+-        x2,x1,y2,y1=x1,x,y1,y
+-    return out
++        y,s1,s2=step(c,x,s1,s2);out.append(y)
++    return out,(s1,s2)
++def render(c, inputs, state=(0,0)):
++    return advance(c,inputs,state)[0]
++def zero_input_state(a1,a2,y2,y1):
++    # Necessary normal-target shorthand, x[-2]=x[-1]=+0. Omitted feedforward
++    # zero terms may change zero-state signs, so full graph/scoring uses
++    # history_state with all five coefficients instead. Not a literal default.
++    return (fma(a1^0x80000000,y1,mul(a2^0x80000000,y2)),mul(a2^0x80000000,y1))
++def history_state(c,x2,x1,y2,y1):
++    b0,b1,b2,a1,a2=c
++    before2=fma(a2^0x80000000,y2,mul(b2,x2))
++    return (fma(a1^0x80000000,y1,fma(b1,x1,before2)),
++            fma(a2^0x80000000,y1,mul(b2,x1)))
+ def stable(a1,a2):
+     a,b=m.exact(a1),m.exact(a2)
+     return -1<b<1 and 1+a+b>0 and 1-a+b>0
+@@ -75,13 +89,13 @@
+         for n in range(3,512):
+             u=m.exact(stream['y'][n+1]); w=m.exact(stream['y'][n])
+             cell=m.cell(stream['y'][n+2]); L,U=cell[:2]
+-            E=m.power2(-23)*abs(u)+m.power2(-150)
++            E=m.power2(-24)*abs(w)+m.power2(-150)
+             lower,upper=-U-E,-L+E
+             poly=clip(poly,u,w,upper)
+             poly=clip(poly,-u,-w,-lower)
+             log('strips',dict(probe=stream['name'],n=n,u=qshow(u),w=qshow(w),
+                 cell=[qshow(L),qshow(U),cell[2],cell[3]],
+-                first_RNE_error_bound=qshow(E),lower=qshow(lower),upper=qshow(upper),
++                first_RNE_error_bound=qshow(E),rounded_product='-a2*y[n-2]',lower=qshow(lower),upper=qshow(upper),
+                 polygon=[[qshow(x),qshow(y)] for x,y in poly]))
+             if not poly: raise StopFamily('EMPTY_NECESSARY_POLYGON',dict(probe=stream['name'],n=n))
+     low1,high1=min(p[0] for p in poly),max(p[0] for p in poly)
+@@ -100,11 +114,17 @@
+     for stream in streams:
+         y=stream['y']
+         for n in range(3,512):
+-            predicted=fma(a2^0x80000000,y[n],m.mul(a1^0x80000000,y[n+1]))
++            predicted=fma(a1^0x80000000,y[n+1],mul(a2^0x80000000,y[n]))
+             if predicted!=y[n+2]:
+                 return dict(probe=stream['name'],n=n,predicted=predicted,observed=y[n+2])
+     return None
+ 
++def numerator_image(which,word,a1,a2,stream):
++    A=stream['amplitude'];y=stream['y']
++    if which==0:return fma(word,A,zero_input_state(a1,a2,y[0],y[1])[0])
++    if which==1:return fma(a1^0x80000000,y[2],fma(word,A,mul(a2^0x80000000,y[1])))
++    if which==2:return fma(a1^0x80000000,y[3],fma(a2^0x80000000,y[2],mul(word,A)))
++    raise StopFamily('INVALID_NUMERATOR_INDEX',which)
+ def coefficient_inverse(which, previous, a1,a2,stream,budget):
+     """Complete monotone preimage; normal target makes placeholder zero signs harmless."""
+     A=stream['amplitude']; y=stream['y']; target=y[which+2]
+@@ -114,9 +134,7 @@
+         budget['map_evaluations']+=1
+         if budget['map_evaluations']>CAPS['map_evaluations']:
+             raise StopFamily('MAP_EVALUATION_RESOURCE_CAP',dict(budget))
+-        c=list(previous)+[m.unrank(rank)]+[0]*(2-which)+[a1,a2]
+-        x=[A,0,0][which];x1=[0,A,0][which];x2=[0,0,A][which]
+-        word=step(c,x,x1,x2,y[which+1],y[which])
++        word=numerator_image(which,m.unrank(rank),a1,a2,stream)
+         return direction*m.exact(word)
+     def boundary(strict):
+         lo,hi=FIRST,STOP
+@@ -146,12 +164,11 @@
+ 
+ def full_early_check(c,streams):
+     for stream in streams:
+-        y=stream['y'];state=(0,0,y[0],y[1])
++        y=stream['y'];s1,s2=history_state(c,0,0,y[0],y[1])
+         for n in range(512):
+             x=stream['amplitude'] if n==0 else 0
+-            x2,x1,y2,y1=state; predicted=step(c,x,x1,x2,y1,y2)
++            predicted,s1,s2=step(c,x,s1,s2)
+             if predicted!=y[n+2]:return dict(probe=stream['name'],n=n,predicted=predicted,observed=y[n+2])
+-            state=x1,x,y1,predicted
+     return None
+ 
+ def identify(streams,log):
+--- V12/kernel.cpp
++++ V15/kernel.cpp
+@@ -1,4 +1,4 @@
+-// Generic five-Float DFI/FMA only. No target formula, forcing or coefficient table.
++// One generic five-Float TDF2 graph. No target formula, forcing or coefficient table.
+ #include <cmath>
+ #include <cstdint>
+ #include <cstring>
+@@ -58,20 +58,19 @@
+     GradualScope scope;environment[0]=scope.before;environment[1]=scope.active;environment[2]=scope.error;
+     if(scope.error)return scope.error;
+     for(int k=0;k<5;++k)if(!finite_word(coefficients[k]))return 4;
+-    for(int k=0;k<4;++k)if(!finite_word(initial[k]))return 4;
++    for(int k=0;k<2;++k)if(!finite_word(initial[k]))return 4;
+     const float b0=as_float(coefficients[0]),b1=as_float(coefficients[1]),b2=as_float(coefficients[2]);
+     const float a1=as_float(coefficients[3]),a2=as_float(coefficients[4]);
+-    float x2=as_float(initial[0]),x1=as_float(initial[1]),y2=as_float(initial[2]),y1=as_float(initial[3]);
++    float s1=as_float(initial[0]),s2=as_float(initial[1]);
+     for(uint64_t n=0;n<count;++n) {
+         if(!finite_word(input[n]))return 5;
+         const float x=as_float(input[n]);
+-        float t=b0*x; // Source freeze pins -ffp-contract=off: one binary32 MUL.
+-        if(!std::isfinite(t))return 6;
+-        t=std::fma(b1,x1,t);if(!std::isfinite(t))return 6;
+-        t=std::fma(b2,x2,t);if(!std::isfinite(t))return 6;
+-        t=std::fma(-a1,y1,t);if(!std::isfinite(t))return 6;
+-        const float y=std::fma(-a2,y2,t);if(!std::isfinite(y))return 6;
+-        output[n]=as_word(y);x2=x1;x1=x;y2=y1;y1=y;
++        const float y=std::fma(b0,x,s1);if(!std::isfinite(y))return 6;
++        const float inner=std::fma(b1,x,s2);if(!std::isfinite(inner))return 6;
++        const float next1=std::fma(-a1,y,inner);if(!std::isfinite(next1))return 6;
++        const float product=b2*x;if(!std::isfinite(product))return 6;
++        const float next2=std::fma(-a2,y,product);if(!std::isfinite(next2))return 6;
++        output[n]=as_word(y);s1=next1;s2=next2;
+     }
+     return 0;
+ }
+--- V12/native_kernel.py
++++ V15/native_kernel.py
+@@ -42,6 +42,9 @@
+         receipt=json.loads((path.parent/'BUILD.json').read_text())
+         if receipt['source_freeze_sha256']!=sha(HERE/'EXECUTOR-FROZEN-BEFORE.json'):
+             raise RuntimeError('Microkernel build belongs to a different source freeze')
++        expected=[COMPILER,*FLAGS,str(HERE/'kernel.cpp'),'-o',str(path)]
++        if receipt.get('returncode')!=0 or receipt.get('command')!=expected:
++            raise RuntimeError('Microkernel build command/status does not match frozen source')
+         if receipt['library_sha256']!=sha(path):raise RuntimeError('Microkernel artifact changed')
+         self.lib=ctypes.CDLL(str(path));self.environments=[]
+         a=np.ctypeslib.ndpointer(dtype=np.uint32,flags='C_CONTIGUOUS')
+@@ -53,8 +56,9 @@
+         report=np.zeros(8,dtype=np.uint64);error=self.lib.fp_control_probe(report)
+         if error:raise RuntimeError('Compiled FZ-on/gradual/restoration control failed '+str(error))
+         return [int(x) for x in report]
+-    def render(self,c,inputs,state=(0,0,0,0)):
++    def render(self,c,inputs,state=(0,0)):
+         x=np.ascontiguousarray(inputs,dtype=np.uint32);out=np.empty_like(x);env=np.zeros(3,dtype=np.uint64)
++        if len(c)!=5 or len(state)!=2 or x.ndim!=1:raise RuntimeError('TDF2 requires five coefficients, two literal state words, one input stream')
+         error=self.lib.render_words(len(x),x,out,np.array(c,dtype=np.uint32),np.array(state,dtype=np.uint32),env)
+         self.environments.append([int(z) for z in env])
+         if error:raise RuntimeError('Owned microkernel nonfinite/FP-environment stop '+str(error))
+--- V12/executor.py
++++ V15/executor.py
+@@ -8,10 +8,10 @@
+ from scipy.io import wavfile
+ import family_math as fm
+ import native_kernel as nk
+-sys.path.insert(0,str(Path(__file__).resolve().parent.parent/'color25-ftz-math'))
++sys.path.insert(0,str(Path(__file__).resolve().parent/'arithmetic'))
+ import ftz_math as ftz
+ m=fm.m;HERE=Path(__file__).resolve().parent
+-DATA=HERE.parent/'color25-direct-ftz'
++DATA=HERE.parents[1]/'refinement-v12-2026-12-16/color25-direct-ftz'
+ SIGNED=('positive_full.wav','negative_full.wav','positive_half.wav','negative_half.wav')
+ MODEL_NAMES=ftz.MODEL_IDS
+ # Operational score budget is checked on the ENTIRE early family, never a subset.
+@@ -86,7 +86,7 @@
+ def dataset(go):
+     authorization=check_source_and_synthetic(go,True)
+     models=authorization.get('global_scalar_models')
+-    if not models or not set(models)<=set(MODEL_NAMES):raise RuntimeError('No globally supported scalar models')
++    if len(models or [])!=3 or set(models)!=set(MODEL_NAMES):raise RuntimeError('All three physically retained global scalar models are required')
+     jobs=read(DATA/'JOBS.json')['jobs'];expected=[]
+     for job in jobs:
+         for scalar in ('quarter','eighth'):
+@@ -169,6 +169,7 @@
+ def score_actual(go,early_dir,out):
+     jobs,inputs,outputs,models,hashes,authorization=dataset(go)
+     early_path=Path(early_dir)/'EARLY-MODEL-LOCK.json';early=read(early_path)
++    if authorization.get('early_lock_sha256')!=sha(early_path):raise RuntimeError('Score GO must pin the complete immutable early lock')
+     if early['source_freeze_sha256']!=sha(HERE/'EXECUTOR-FROZEN-BEFORE.json') or early['input_and_all24_reference_hashes']!=hashes or early['models']!=models:
+         raise RuntimeError('Immutable early family/source/data changed')
+     for path,digest in early['logs'].items():
+@@ -204,7 +205,7 @@
+                     for relative in (-2,-1):
+                         ys.append(normal_unique_lift(outputs[qname,'quarter',probe][onset+relative,ch],
+                             outputs[qname,'eighth',probe][onset+relative,ch],models)[0])
+-                    state.append((int(x[onset-2,ch]),int(x[onset-1,ch]),*ys))
++                    state.append(fm.history_state(c,int(x[onset-2,ch]),int(x[onset-1,ch]),*ys))
+                 conditional=np.empty_like(x[onset:])
+                 for ch in range(2):conditional[:,ch]=kernel.render(c,x[onset:,ch],state[ch])
+                 conditional_art=write_words(candidate/(probe+'.conditioned.u32'),conditional)
+@@ -242,91 +243,124 @@
+ 
+ def synthetic(go):
+     check_source_and_synthetic(go)
+-    out=HERE/'executor-synthetic';out.mkdir(exist_ok=False);kernel=nk.Kernel(go);cases=read(HERE/'SYNTHETIC-CASES.json');rows=[]
++    out=HERE/'executor-synthetic';out.mkdir(exist_ok=False);kernel=nk.Kernel(go)
++    cases=read(HERE/'SYNTHETIC-CASES.json');rows=[]
+     try:
+       fp_probe=kernel.fp_probe()
+       for case in cases['cases']:
+-        c=[int(u,16) for u in case['coefficients_hex']];y2,y1=[int(u,16) for u in case['state_y_hex']]
++        c=[int(u,16) for u in case['coefficients_hex']]
++        initial=tuple(int(u,16) for u in case['initial_state_s_hex'])
+         if c[1]==c[3] or not fm.stable(c[3],c[4]):raise AssertionError('Known generic stable coefficients invalid')
++        prelude,after=fm.advance(c,[0,0],initial)
++        if not all(m.normal(y) for y in prelude):raise AssertionError('Known prelude outputs must be normal')
++        y2,y1=prelude
++        reconstructed=fm.history_state(c,0,0,y2,y1)
++        if after!=reconstructed:raise AssertionError('TDF2 two-zero-input prelude reconstruction mismatch')
++        if list(map(int,kernel.render(c,[0,0],initial)))!=prelude:raise AssertionError('Native prelude mismatch')
++        # Also validate the exact general-history state used for right-channel scores.
++        prior_x=[0x32800000,0xb1800000]
++        general_y,general_after=fm.advance(c,prior_x,initial)
++        if fm.history_state(c,*prior_x,*general_y)!=general_after:raise AssertionError('General two-input state reconstruction mismatch')
+         case_dir=out/case['name'];case_dir.mkdir();logs=Logs(case_dir);streams=[]
+         for index,u in enumerate(cases['amplitudes_hex']):
+             A=int(u,16);x=[A]+[0]*16420
+-            exact=fm.render(c,x,(0,0,y2,y1));native=kernel.render(c,x,(0,0,y2,y1))
+-            if list(map(int,native))!=exact:raise AssertionError('Exact/C++ generic render mismatch')
++            exact=fm.render(c,x,reconstructed);native=kernel.render(c,x,reconstructed)
++            prefixed=kernel.render(c,[0,0]+x,initial)
++            if list(map(int,native))!=exact or list(map(int,prefixed[2:]))!=exact:
++                raise AssertionError('Exact/native full TDF2 graph or reconstructed prestate mismatch')
++            if list(map(int,prefixed[:2]))!=prelude:raise AssertionError('Full prefixed prelude mismatch')
+             for model in MODEL_NAMES:
+               for shift in (2,3):
+                 truth=[ftz.forward_float(word,shift,model) for word in exact]
+-                observed=kernel.scalar(native,shift,model)
+-                if list(map(int,observed))!=truth:raise AssertionError('Exact/C++ scalar mismatch')
++                if list(map(int,kernel.scalar(native,shift,model)))!=truth:
++                    raise AssertionError('Exact/native scalar mismatch')
+             streams.append(dict(name=SIGNED[index],amplitude=A,y=[y2,y1]+exact[:512]))
+-        # Known tuple passes full chained early graph; corrupted tuple target must fail.
+         if fm.full_early_check(c,streams) is not None:raise AssertionError('Known early tuple mismatch')
+-        corrupted=[dict(s,y=list(s['y'])) for s in streams];corrupted[0]['y'][-1]^=1
++        corrupted=[dict(v,y=list(v['y'])) for v in streams];corrupted[0]['y'][-1]^=1
+         if fm.full_early_check(c,corrupted) is None:raise AssertionError('Corrupted early word accepted')
+         if fm.clip([(Q(-2),Q(1)),(Q(2),Q(1)),(Q(0),Q(-1))],Q(0),Q(0),Q(-1)):
+             raise AssertionError('Impossible halfplane accepted')
+         if fm.stable(m.B(0),m.B(1)):raise AssertionError('Non-strict stability accepted')
+-        wrong_amplitude=[dict(s) for s in streams];wrong_amplitude[0]['amplitude']=m.B(1)
+-        try:fm.identify(wrong_amplitude,lambda kind,row:None)
++        wrong=[dict(v) for v in streams];wrong[0]['amplitude']=m.B(1)
++        try:fm.identify(wrong,lambda kind,row:None)
+         except fm.StopFamily as exc:
+             if exc.code!='INVALID_IMPULSE_AMPLITUDE':raise
+         else:raise AssertionError('Incorrect declared amplitude accepted')
+-        wrong_names=[dict(s) for s in streams];wrong_names[0]['name']=wrong_names[1]['name']
+-        try:fm.identify(wrong_names,lambda kind,row:None)
++        wrong=[dict(v) for v in streams];wrong[0]['name']=wrong[1]['name']
++        try:fm.identify(wrong,lambda kind,row:None)
+         except fm.StopFamily as exc:
+             if exc.code!='REQUIRES_UNIQUE_DECLARED_PROBE_NAMES':raise
+         else:raise AssertionError('Duplicate/missing declared probe accepted')
+-        # Complete inverse must include true words, with each endpoint/neighbor checked.
+-        budget=dict(map_evaluations=0)
++        budget=dict(map_evaluations=0);endpoint_checks=0
+         for which in range(3):
+-            r=fm.joint_inverse(which,c[:which],c[3],c[4],streams,budget,logs)
+-            if not(r[0]<=m.rank(c[which])<r[1]):raise AssertionError('True numerator outside exact preimage')
++            interval=fm.joint_inverse(which,c[:which],c[3],c[4],streams,budget,logs)
++            if not(interval[0]<=m.rank(c[which])<interval[1]):raise AssertionError('Truth outside complete numerator inverse')
+             for stream in streams:
+                 first,stop=fm.coefficient_inverse(which,c[:which],c[3],c[4],stream,budget)
+                 trials=set(range(m.rank(c[which])-16,m.rank(c[which])+17))
+                 trials.update([first,stop-1,first-1,stop])
+-                A=stream['amplitude'];y=stream['y']
+                 for rank in trials:
+                     if not(fm.FIRST<=rank<fm.STOP):continue
+                     test=list(c);test[which]=m.unrank(rank)
+-                    x=[A,0,0][which];x1=[0,A,0][which];x2=[0,0,A][which]
+-                    predicted=fm.step(test,x,x1,x2,y[which+1],y[which])
+-                    cpu=int(kernel.render(test,[x],(x2,x1,y[which],y[which+1]))[0])
+-                    if predicted!=cpu:raise AssertionError('Numerator endpoint CPU/exact mismatch')
+-                    if (predicted==y[which+2])!=(first<=rank<stop):
+-                        raise AssertionError('Complete numerator inverse endpoint/neighbor membership mismatch')
+-        # Exact-strip containment is checked regardless of operational identification cap.
++                    inputs=[stream['amplitude']]+[0]*which
++                    state=fm.history_state(test,0,0,*stream['y'][:2])
++                    exact=fm.render(test,inputs,state)[which]
++                    cpu=int(kernel.render(test,inputs,state)[which])
++                    inverse=fm.numerator_image(which,test[which],c[3],c[4],stream)
++                    if exact!=cpu or exact!=inverse:raise AssertionError('Numerator map/true TDF2 graph/native mismatch')
++                    if (exact==stream['y'][which+2])!=(first<=rank<stop):
++                        raise AssertionError('Complete numerator inverse endpoint/neighbor mismatch')
++                    endpoint_checks+=1
+         known=(m.exact(c[3]),m.exact(c[4]));strip_count=0
+         def checked_log(kind,row):
+             nonlocal strip_count
+             logs(kind,row)
+             if kind=='strips':
+                 value=Q(row['u'])*known[0]+Q(row['w'])*known[1]
+-                if not(Q(row['lower'])<=value<=Q(row['upper'])):raise AssertionError('True stable denominator excluded by necessary strip')
++                if not(Q(row['lower'])<=value<=Q(row['upper'])):raise AssertionError('True denominator outside a necessary strip')
+                 strip_count+=1
+         result=None;stop=None
+         try:
+             result=fm.identify(streams,checked_log)
+-            if c not in result['coefficients']:raise AssertionError('True full tuple missing from complete family')
++            if c not in result['coefficients']:raise AssertionError('Truth missing from complete family')
+         except fm.StopFamily as exc:
+             if not exc.code.endswith('RESOURCE_CAP'):raise
+             stop=dict(reason=exc.code,detail=exc.detail,complete_family_identification_proved=False)
+         files=logs.close()
+-        zero_cond=fm.render(c,[0]*512,(0,0,y2,y1));zero_literal=fm.render(c,[0]*512)
+-        if zero_cond==zero_literal:raise AssertionError('Conditioned and literal-zero-state modes collapsed')
+-        rows.append(dict(name=case['name'],known_coefficients=c,exact_native_full_tail_equal=True,
+-            all_scalar_mode_full_tail_equal=True,all_numerator_inverses_include_truth=True,
++        if fm.render(c,[0]*512,reconstructed)==fm.render(c,[0]*512):
++            raise AssertionError('Nonzero conditioned and literal-zero states collapsed')
++        rows.append(dict(name=case['name'],known_coefficients=c,initial_state=initial,
++            zero_input_prelude_outputs=prelude,reconstructed_state=list(reconstructed),
++            exact_prelude_state_reconstruction=True,general_history_state_reconstruction=True,
++            exact_native_full_tail_equal=True,all_scalar_mode_full_tail_equal=True,
++            all_numerator_inverses_include_truth=True,numerator_endpoint_neighbor_graph_checks=endpoint_checks,
+             necessary_strips_contain_truth=strip_count,complete_family=result,resource_stop=stop,
+             conditioned_and_literal_zero_state_distinct=True,logs=files))
++      zero_rows=[]
++      for case in cases['signed_zero_controls']:
++        c=[int(u,16) for u in case['coefficients_hex']]
++        prelude,after=fm.advance(c,[0,0],(0,0))
++        reconstructed=fm.history_state(c,0,0,*prelude)
++        if reconstructed!=after:raise AssertionError('Signed-zero exact full-history state mismatch')
++        exact=fm.render(c,[0],reconstructed);literal=fm.render(c,[0],(0,0))
++        if list(map(int,kernel.render(c,[0],reconstructed)))!=exact or list(map(int,kernel.render(c,[0],(0,0))))!=literal:
++            raise AssertionError('Signed-zero state/native graph mismatch')
++        if case['name']=='negative_feedforward':
++            if literal!=[0] or exact!=[0x80000000]:raise AssertionError('Literal and reconstructed signed-zero controls not distinguished')
++        if case['name']=='positive_feedforward':
++            if fm.zero_input_state(c[3],c[4],*prelude)==reconstructed:raise AssertionError('Normal-target shorthand mistaken for exact zero-state reconstruction')
++        zero_rows.append(dict(name=case['name'],prelude=prelude,full_reconstructed_state=list(reconstructed),
++            normal_target_shorthand_state=list(fm.zero_input_state(c[3],c[4],*prelude)),
++            literal_output=literal,reconstructed_output=exact))
+       boundary=[0,0x80000000,1,0x80000001,0x007fffff,0x807fffff,0x00800000,0x80800000,0x017fffff,0x817fffff,0x01ffffff,0x81ffffff]
+       for model in MODEL_NAMES:
+         for shift in (0,2,3,126):
+-            native=list(map(int,kernel.scalar(boundary,shift,model)))
+-            truth=[ftz.forward_float(word,shift,model) for word in boundary]
+-            if native!=truth:raise AssertionError('Boundary scalar mismatch')
+-      nk.verify_source()
+-      dump(out/'RESULTS.json',dict(status='PASS_SYNTHETIC_IMPLEMENTATION_CONTROLS',all_required_controls_pass=True,
+-           cases=rows,complete_family_identification_proved_all_cases=all(row['complete_family'] is not None for row in rows),
++            if list(map(int,kernel.scalar(boundary,shift,model)))!=[ftz.forward_float(word,shift,model) for word in boundary]:
++                raise AssertionError('Boundary scalar mismatch')
++      nk.verify_source();complete=all(row['complete_family'] is not None for row in rows)
++      dump(out/'RESULTS.json',dict(status='PASS_SYNTHETIC_IMPLEMENTATION_CONTROLS' if complete else 'STOP_SYNTHETIC_COMPLETE_FAMILY_UNPROVED',
++           all_required_controls_pass=complete,arithmetic_controls_pass=True,cases=rows,
++           complete_family_identification_proved_all_cases=complete,signed_zero_state_controls=zero_rows,
+            compiled_FZ_on_to_gradual_and_exact_restoration_probe=fp_probe,
+            source_freeze_sha256=sha(HERE/'EXECUTOR-FROZEN-BEFORE.json'),FP_environments=kernel.environments,
+            build_receipt_sha256=sha(nk.BUILD_DIR/'BUILD.json'),library_sha256=sha(nk.BUILD_DIR/'generic.dylib'),
+--- V12/arithmetic/ftz_math.py
++++ V15/arithmetic/ftz_math.py
+@@ -8,7 +8,7 @@
+ from pathlib import Path
+ from functools import lru_cache
+ from fractions import Fraction as Q
+-sys.path.insert(0,str(Path(__file__).resolve().parent.parent/'color25-instrument'))
++sys.path.insert(0,str(Path(__file__).resolve().parent))
+ import instrument_math as m
+ 
+ MODEL_IDS=('gradual','fz_after_rne','fz_before_rne')

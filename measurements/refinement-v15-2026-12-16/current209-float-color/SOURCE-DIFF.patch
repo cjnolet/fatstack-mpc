@@ -1,0 +1,11 @@
+--- canonical209
++++ float-color
+@@ -124,7 +124,7 @@
+             x2=y2=x1;x1=y1=x;
+             return x;
+         }
+-        return process(x);
++        return processMeasured(static_cast<float>(x));
+     }
+ };
+ Coefficients highpass(double rate, double frequency, double q) {

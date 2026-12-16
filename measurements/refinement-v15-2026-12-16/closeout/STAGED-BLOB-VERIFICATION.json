@@ -1,0 +1,60 @@
+{
+  "status": "V15_STAGED_BLOB_HASH_AND_NAMED_FORMATTING_AUDIT_PASS",
+  "base_commit": "9d4eb9c531ce8bffb8792ae0085941b860bc9051",
+  "staged_blob_count": 998,
+  "every_staged_blob_SHA256_equals_reviewed_bytes": true,
+  "runtime_all57_exact_base": true,
+  "live_documentation_whitespace_clean": true,
+  "no_file_index_config_or_Git_mutation": true,
+  "report_self_excluded_from_audited_index_until_root_explicitly_stages_and_reverifies": true,
+  "whitespace_checks": {
+    "whitespace_original": {
+      "command": [
+        "git",
+        "-c",
+        "core.whitespace=blank-at-eol,blank-at-eof,space-before-tab",
+        "diff",
+        "--cached",
+        "--check"
+      ],
+      "returncode": 2,
+      "diagnostic_count": 13074,
+      "types": {
+        "trailing whitespace.": 13074
+      }
+    },
+    "whitespace_CRLF_aware": {
+      "command": [
+        "git",
+        "-c",
+        "core.whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol",
+        "diff",
+        "--cached",
+        "--check"
+      ],
+      "returncode": 2,
+      "diagnostic_count": 6,
+      "types": {
+        "trailing whitespace.": 6
+      }
+    }
+  },
+  "full_exact_audit_report": {
+    "archive_repo_relative_path": "measurements/refinement-v15-2026-12-16/closeout/archives/STAGED-BLOB-VERIFICATION.json.gz",
+    "archive_sha256": "d11c15602229c9d916035afb72ecbd931caec3b423c9a3fa00fdabdfabc2a1d3",
+    "archive_bytes": 51418,
+    "original_repo_relative_alias": "measurements/refinement-v15-2026-12-16/closeout/STAGED-BLOB-VERIFICATION.json",
+    "original_bytes": 3765828,
+    "original_sha256": "39336e485257d8873edffce49515fa28dfe2008fd5c6dabbacf994188c0a3a6f",
+    "all_diagnostics_preserved": true,
+    "gzip_roundtrip_byte_exact": true,
+    "deterministic_header": true
+  },
+  "storage_recovery": {
+    "original_auditor_source_sha256": "32e34e6c80c5886be3b5c2352b759cf4ee3ec7c31c1cdd8fe746cb20da203f62",
+    "original_common_source_sha256": "7a5de620f5ea1766a168fccbee74e2e367b513b8717b8c609f59a9ad53269241",
+    "only_receipt_storage_changed": true,
+    "no_numeric_or_audit_check_changed": true,
+    "first_size_failure_retained_in_target": "measurements/refinement-v15-2026-12-16/closeout/STAGED-AUDIT-STORAGE-FAILURE.json"
+  }
+}

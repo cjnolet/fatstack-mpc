@@ -64,3 +64,23 @@ remains 0.2.9 and MPC remains 0.2.21.
 See the [complete experiment and charts](../measurements/refinement-v14-2026-12-16/README.md),
 [prior EQ/limiter evidence](../measurements/refinement-v14-2026-12-16/color-evidence-review/REPORT.md),
 and [explicitly post-hoc error localization](../measurements/refinement-v14-2026-12-16/color-response-summary/REPORT.md).
+
+## Follow-up arithmetic and latency checks
+
+Iteration 15 retains the low-Color discrepancy. Switching the current Color
+fallback to Float DFI/FMA while preserving exact unity fails eight of nine broad
+gates across 930 complete recordings. In the declared 96 kHz immediate-start
+targets, Color 25% improves slightly but Color 12.5% worsens. Overall RMS also
+worsens, so the change is rejected. A separately validated exact
+fixed-coefficient Float transposed-filter family also fails its necessary impulse
+constraints. Neither result identifies the reference's private realization or
+proves that its internal input is a literal unforced Float sequence.
+
+Fresh latency tests at three rates, three block sizes, three Color positions and
+two startup histories find zero signal-significant onset offset in all 54
+conditions for both VST3s. Impulse peak timing and frequency-dependent EQ phase
+are measured separately, with no fitted delay or sample shift in primary scores.
+Primary comparisons remain unaligned; zero measured onset offset does not
+establish equal frequency-dependent phase. See
+[latency measurements](LATENCY-MEASUREMENTS.md) and the
+[complete follow-up](../measurements/refinement-v15-2026-12-16/README.md).

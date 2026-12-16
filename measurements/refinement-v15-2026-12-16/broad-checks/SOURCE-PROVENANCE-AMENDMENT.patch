@@ -1,0 +1,25 @@
+--- run.py-original-frozen
++++ run-provenance-amended.py
+@@ -23,6 +23,11 @@
+     value = p.read(OUT / 'ROOT-GO.json')
+     assert value['frozen_before_sha256'] == p.sha(OUT / 'FROZEN-BEFORE.json')
+     assert stage in value['stages'], 'Root authorization required before every execution stage.'
++    amendment = p.read(OUT / 'SOURCE-PROVENANCE-AMENDMENT.json')
++    assert value['provenance_amendment_sha256'] == p.sha(OUT / 'SOURCE-PROVENANCE-AMENDMENT.json')
++    assert amendment['original_freeze_sha256'] == p.sha(OUT / 'FROZEN-BEFORE.json')
++    assert amendment['original_runner_sha256'] == p.sha(OUT / 'run.py')
++    p.verify(amendment['files'])
+     if stage == 'candidate':
+         assert value['compiled_lock_sha256'] == p.sha(OUT / 'COMPILED-BEFORE-OUTPUT.json')
+     if stage == 'candidate':
+@@ -210,7 +215,9 @@
+     old_freeze = p.read(p.V13 / 'FROZEN-BEFORE-BUILD.json')
+     assert old_freeze['canonical_source_sha256'] == p.RAW_SHA
+     assert old_freeze['files'][str(p.OLD / 'render.dylib')] == p.NATIVE_SHA
+-    assert old_freeze['files'][str(p.OLD / 'bridge.cpp')] == p.BRIDGE_SHA
++    assert old_freeze['files'][str(p.V13 / 'source209/bridge.cpp')] == p.BRIDGE_SHA
++    assert old_freeze['files'][str(p.V13 / 'models/canonical/bridge.cpp')] == p.BRIDGE_SHA
++    assert p.sha(p.OLD / 'bridge.cpp') == p.BRIDGE_SHA
+     original13 = {r['key']: r for r in p.read(p.V13 / 'RECORDS.json')['records']}
+     exact13 = {r['key']: r for r in old['records']}
+     assert len(original13) == len(exact13) == 846 and set(original13) == set(exact13)

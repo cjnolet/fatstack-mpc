@@ -1,0 +1,46 @@
+{
+  "source_freeze_sha256": "97114d812a4a7a775098e29b45a53180db4b7e736215c4715dd17e653b8a0024",
+  "candidate_source_freeze_sha256": "f3f53c94e2c35eecc9f408fa7fa05c3d8e3800345004712effc558a4e57ca407",
+  "libraries": {
+    "float-color": {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v15-2026-12-16/current209-float-color/float-color/render.dylib",
+      "sha256": "6311fbdaac9040751d45e22a60383059caee6ccaa3e2945fd2f51c9124f890d9",
+      "source_sha256": "1aad3590d728efc7ea7ddb693305400f81f6a029d3144db893eb592ffab7df59"
+    }
+  },
+  "commands": [
+    {
+      "model": "float-color",
+      "command": [
+        "/Library/Developer/CommandLineTools/usr/bin/clang++",
+        "-std=c++17",
+        "-O3",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-fno-associative-math",
+        "-dynamiclib",
+        "-nostdinc++",
+        "-isysroot",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+        "-isystem",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+        "-I",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v15-2026-12-16/current209-float-color/source209",
+        "-I",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v15-2026-12-16/current209-float-color/source209/framework",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v15-2026-12-16/current209-float-color/float-color/bridge.cpp",
+        "-o",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v15-2026-12-16/current209-float-color/float-color/render.dylib"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "source_freeze_sha256": "f3f53c94e2c35eecc9f408fa7fa05c3d8e3800345004712effc558a4e57ca407",
+      "source_sha256": "1aad3590d728efc7ea7ddb693305400f81f6a029d3144db893eb592ffab7df59",
+      "bridge_sha256": "cb6e63770045f65b4cbe4b551c151840b9006af7799c85cfddd9302585e734f9",
+      "library_sha256": "6311fbdaac9040751d45e22a60383059caee6ccaa3e2945fd2f51c9124f890d9"
+    }
+  ],
+  "compiler_version": "Apple clang version 21.0.0 (clang-2100.3.34.2)\nTarget: arm64-apple-darwin25.6.0\nThread model: posix\nInstalledDir: /Library/Developer/CommandLineTools/usr/bin\n",
+  "no_library_loaded_yet": true
+}

@@ -1,0 +1,19 @@
+{
+  "status": "PRE_MATH_PROVENANCE_LOOKUP_KEY_ERROR",
+  "stage": "baseline",
+  "root_go_sha256": "e3c8bc52957d0561bbad1fc4bcb8b6fe46680dd6dacedc8593f9f0207f0c077d",
+  "source_freeze_sha256": "97114d812a4a7a775098e29b45a53180db4b7e736215c4715dd17e653b8a0024",
+  "runner_sha256": "322a8b6f08e536cd192baf029391503d3e9c6e1094536c2129727c6344076525",
+  "returncode": 1,
+  "error": "KeyError: /Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-parameter-candidate/native209-build/bridge.cpp",
+  "location": "run.py adopted_proof line 213: old_freeze['files'][str(p.OLD / 'bridge.cpp')]",
+  "cause": "V13 original freeze pins the copied bridge under its source209 and model paths, not the original native209-build path. The current preparation/source freeze independently pins the original bridge and copied candidate bridge to the same known digest.",
+  "source_gate_or_model_failure": false,
+  "audio_decoded": false,
+  "baseline_metrics_computed": false,
+  "DSP_library_loaded": false,
+  "candidate_rendered": false,
+  "prior_build_preserved": true,
+  "runner_and_original_freeze_unchanged": true,
+  "retry_blocked_pending_Root_metadata_amendment": true
+}

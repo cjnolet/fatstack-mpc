@@ -1,0 +1,212 @@
+{
+  "status": "PASS_INDEPENDENT_LATENCY_WAV_AND_SOURCE_AUDIT",
+  "source_results_sha256": "6ef76808d9c2df2e09592010695bc52f8be5e8eac5fc98afa6a3cf6b295aaade",
+  "roles": {
+    "native-h2": {
+      "conditions": 54,
+      "significant_offset_samples": {
+        "0": 54
+      },
+      "exact_offset_samples": {
+        "0": 54
+      },
+      "peak_offset_samples": {
+        "0": 45,
+        "329": 3,
+        "346": 3,
+        "366": 3
+      },
+      "nonzero_prefix_conditions": 0,
+      "maximum_prefix_difference_FS": 0.0,
+      "maximum_prefix_difference_RMS_FS": 0.0
+    },
+    "h2-arm64": {
+      "conditions": 54,
+      "significant_offset_samples": {
+        "0": 54
+      },
+      "exact_offset_samples": {
+        "0": 54
+      },
+      "peak_offset_samples": {
+        "0": 45,
+        "329": 3,
+        "346": 3,
+        "366": 3
+      },
+      "nonzero_prefix_conditions": 0,
+      "maximum_prefix_difference_FS": 0.0,
+      "maximum_prefix_difference_RMS_FS": 0.0
+    },
+    "reference": {
+      "conditions": 54,
+      "significant_offset_samples": {
+        "0": 54
+      },
+      "exact_offset_samples": {
+        "-17": 27,
+        "0": 27
+      },
+      "peak_offset_samples": {
+        "0": 45,
+        "330": 3,
+        "346": 3,
+        "366": 3
+      },
+      "nonzero_prefix_conditions": 27,
+      "maximum_prefix_difference_FS": 5.03901569675457e-16,
+      "maximum_prefix_difference_RMS_FS": 2.457135470154181e-16
+    },
+    "native-candidate": {
+      "conditions": 54,
+      "significant_offset_samples": {
+        "0": 54
+      },
+      "exact_offset_samples": {
+        "0": 54
+      },
+      "peak_offset_samples": {
+        "0": 45,
+        "329": 3,
+        "346": 3,
+        "366": 3
+      },
+      "nonzero_prefix_conditions": 0,
+      "maximum_prefix_difference_FS": 0.0,
+      "maximum_prefix_difference_RMS_FS": 0.0
+    }
+  },
+  "reported_host_latency_samples": {
+    "h2-arm64": {
+      "0": 108
+    },
+    "reference": {
+      "0": 108
+    }
+  },
+  "independently_verified_pair_conditions": 216,
+  "independently_verified_actualH2_native_exact_files": 108,
+  "all_recorded_onset_prefix_peak_values_equal_independent_WAV_calculations": true,
+  "all54_candidate_significant_and_exact_offsets_unchanged": true,
+  "all54_candidate_peak_offsets_unchanged": true,
+  "central_derivative_group_delay_units_samples_checked": true,
+  "raw_original_positions_never_shifted_or_corrected": true,
+  "actual_candidate_VST_and_MPC_physical_IO_not_measured": true,
+  "significant_onset_scope": "Fixed6.25e-9FS probe/control onset in54conditions, not all possible input/parameter/host latency.",
+  "original_partial_analysis_still_incomplete_and_retained": true,
+  "sonically_failed_candidate_not_promoted": true,
+  "coverage": {
+    "rates_Hz": [
+      44100,
+      48000,
+      96000
+    ],
+    "blocks_samples": [
+      64,
+      127,
+      128
+    ],
+    "colors": [
+      0,
+      0.25,
+      1
+    ],
+    "modes": [
+      "warm RIGHT1kHz guard tone,LEFTpulseat2Fs+17",
+      "cold pulseat17"
+    ],
+    "Fatness": 0,
+    "Gain_normalized": 0.5,
+    "pulse_amplitude_FS": 0.0625,
+    "significant_threshold_FS": 6.25e-09,
+    "conditions": 54,
+    "actual_files_each_reference_and_H2": 108
+  },
+  "group_delay_1kHz_examples": [
+    {
+      "role": "h2-arm64",
+      "case": "C000",
+      "requested_frequency_Hz": 1000,
+      "sampled_frequency_Hz": 1000.1666111296234,
+      "magnitude": 1.1217844855551504,
+      "phase_radians": 0.07452094506910807,
+      "group_delay_samples": 0.5710054644515594,
+      "independent_central_derivative_samples": 0.5710054644514884,
+      "finite_pulse_tail_samples": 96032,
+      "known_input_origin_preserved": true
+    },
+    {
+      "role": "h2-arm64",
+      "case": "C0250",
+      "requested_frequency_Hz": 1000,
+      "sampled_frequency_Hz": 1000.1666111296234,
+      "magnitude": 1.1288607100669783,
+      "phase_radians": 0.03707553745047805,
+      "group_delay_samples": 0.2924591265069125,
+      "independent_central_derivative_samples": 0.2924591265068892,
+      "finite_pulse_tail_samples": 96032,
+      "known_input_origin_preserved": true
+    },
+    {
+      "role": "h2-arm64",
+      "case": "C1000",
+      "requested_frequency_Hz": 1000,
+      "sampled_frequency_Hz": 1000.1666111296234,
+      "magnitude": 1.1832494708356407,
+      "phase_radians": 0.2825132623171337,
+      "group_delay_samples": -0.8718606264478694,
+      "independent_central_derivative_samples": -0.871860626447764,
+      "finite_pulse_tail_samples": 96032,
+      "known_input_origin_preserved": true
+    },
+    {
+      "role": "reference",
+      "case": "C000",
+      "requested_frequency_Hz": 1000,
+      "sampled_frequency_Hz": 1000.1666111296234,
+      "magnitude": 1.1217844855831856,
+      "phase_radians": 0.07452094499825414,
+      "group_delay_samples": 0.5710055800077498,
+      "independent_central_derivative_samples": 0.5710055800077403,
+      "finite_pulse_tail_samples": 96032,
+      "known_input_origin_preserved": true
+    },
+    {
+      "role": "reference",
+      "case": "C0250",
+      "requested_frequency_Hz": 1000,
+      "sampled_frequency_Hz": 1000.1666111296234,
+      "magnitude": 1.1288606840318198,
+      "phase_radians": 0.037069304958587596,
+      "group_delay_samples": 0.29239277186957224,
+      "independent_central_derivative_samples": 0.29239277186955115,
+      "finite_pulse_tail_samples": 96032,
+      "known_input_origin_preserved": true
+    },
+    {
+      "role": "reference",
+      "case": "C1000",
+      "requested_frequency_Hz": 1000,
+      "sampled_frequency_Hz": 1000.1666111296234,
+      "magnitude": 1.1832501296252398,
+      "phase_radians": 0.28251196189292327,
+      "group_delay_samples": -0.871850110957439,
+      "independent_central_derivative_samples": -0.8718501109573741,
+      "finite_pulse_tail_samples": 96032,
+      "known_input_origin_preserved": true
+    }
+  ],
+  "peak_delay_note": "All9nonzeropeakoffsetconditionsperrolearecold44.1kHz,3colorsx3blocks;48/96kpeakoffsetsall0. This is peak location, not transport delay.",
+  "source_and_recovery_receipts": {
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v15-2026-12-16/latency-check-review/SOURCE-REVIEW.json": "69eeb4eb754a8fba4c335d2ddcea67b30b053693bed01b764c2feab6e524f97e",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v15-2026-12-16/latency-check-review/AUDIT-RESULTS.json": "2ef3cbe4a83cbfd6bdaacb8bb1862c0e2c5feeb3b4d2ecdcf567dcc3150b5574",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v15-2026-12-16/latency-check-review/audit.py": "81fb5c73a4b5f8a30c5d06dfddf61c686e97a2af7837c49a93466e863667fb14",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v15-2026-12-16/latency-check/analysis-complete/RESULTS.json": "6ef76808d9c2df2e09592010695bc52f8be5e8eac5fc98afa6a3cf6b295aaade",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v15-2026-12-16/latency-check/ANALYSIS-TIMEOUT.json": "9fd5ac4d95fac0ac7c9678ac312c4197e2fae45ac57ce0983f6982a8424f2ca5",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v15-2026-12-16/latency-check/ANALYSIS-RECOVERY-AMENDMENT.json": "27ac582861016004ab6c3423fac2a563cf7f616fb24949dad8c291d52b23b46a",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v15-2026-12-16/latency-check/run.py": "035015aec6cd4f13e1ad9e2d19b0f6fab8e16be0857fee04f8a35c4a3439d15e",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v15-2026-12-16/latency-check/run-analysis-recovery.py": "5d12d6c1e74ba724932a25d85db5b1fe59f7d47d5d413c1c266b8075dc92c53a",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v15-2026-12-16/latency-check/FROZEN-BEFORE.json": "dbe72a6567dbc20a636895f26746193e852657947949e9df7efe6e2b03f2e977",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v15-2026-12-16/latency-check/ROOT-GO.json": "d5d21a1d8c794218700a2ddb5b8af13abe0bde27148b40509b7a74bc0254291d"
+  }
+}

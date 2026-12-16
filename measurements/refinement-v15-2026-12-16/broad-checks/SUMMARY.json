@@ -1,0 +1,718 @@
+{
+  "status": "REJECTED_KNOWN_DATA_NO_PRODUCTION_CHANGE",
+  "counts": {
+    "records": 930,
+    "raw_stereo_words": 1310264056,
+    "gate_passes": 1,
+    "gates": 9,
+    "per_record_guard_failures": 203,
+    "full_cohort_RMS_failures": 18,
+    "full_cohorts": 38,
+    "individual_field_RMS_failures": 16,
+    "individual_field_groups": 26,
+    "strict_complete_RMS_regressions": 374,
+    "strict_complete_peak_regressions": 379,
+    "before_peak_passes": 131,
+    "after_peak_passes": 131,
+    "lost_peak_passes": 1,
+    "new_peak_passes": 1,
+    "before_whole_record_byte_exact": 0,
+    "after_whole_record_byte_exact": 0
+  },
+  "gates": {
+    "all930_per_record_guards": false,
+    "no_old_peak_pass_loss": false,
+    "overall_and_every_suite_mean_RMS_nonincrease": false,
+    "every_full_cohort_mean_RMS_nonincrease": false,
+    "every_individual_field_mean_RMS_nonincrease": false,
+    "each_of_four_target_complete_RMS_strictly_improves": false,
+    "target_mean_complete_RMS_strictly_improves": false,
+    "target_response_max_abs_magnitude_error_strictly_improves": false,
+    "target_response_max_abs_circular_phase_error_strictly_improves": true
+  },
+  "suites": [
+    {
+      "suite": "benchmark822",
+      "records": 822,
+      "before_peak_passes": 78,
+      "after_peak_passes": 79,
+      "lost_peak_passes": 0,
+      "new_peak_passes": 1,
+      "mean_RMS": {
+        "records": 822,
+        "before_mean_RMS_FS": 0.0003381148003107577,
+        "after_mean_RMS_FS": 0.00034043868377422386,
+        "nonincrease": false
+      }
+    },
+    {
+      "suite": "color24",
+      "records": 24,
+      "before_peak_passes": 4,
+      "after_peak_passes": 4,
+      "lost_peak_passes": 0,
+      "new_peak_passes": 0,
+      "mean_RMS": {
+        "records": 24,
+        "before_mean_RMS_FS": 1.0524573065939425e-05,
+        "after_mean_RMS_FS": 1.0513972165649442e-05,
+        "nonincrease": true
+      }
+    },
+    {
+      "suite": "color_eq84",
+      "records": 84,
+      "before_peak_passes": 49,
+      "after_peak_passes": 48,
+      "lost_peak_passes": 1,
+      "new_peak_passes": 0,
+      "mean_RMS": {
+        "records": 84,
+        "before_mean_RMS_FS": 2.905327903489192e-06,
+        "after_mean_RMS_FS": 2.9540111138374094e-06,
+        "nonincrease": false
+      }
+    }
+  ],
+  "means": {
+    "all930": {
+      "records": 930,
+      "before_mean_RMS_FS": 0.0002993838743579768,
+      "after_mean_RMS_FS": 0.00030144201110532246,
+      "nonincrease": false
+    },
+    "benchmark822": {
+      "records": 822,
+      "before_mean_RMS_FS": 0.0003381148003107577,
+      "after_mean_RMS_FS": 0.00034043868377422386,
+      "nonincrease": false
+    },
+    "color24": {
+      "records": 24,
+      "before_mean_RMS_FS": 1.0524573065939425e-05,
+      "after_mean_RMS_FS": 1.0513972165649442e-05,
+      "nonincrease": true
+    },
+    "color_eq84": {
+      "records": 84,
+      "before_mean_RMS_FS": 2.905327903489192e-06,
+      "after_mean_RMS_FS": 2.9540111138374094e-06,
+      "nonincrease": false
+    }
+  },
+  "target_complete_RMS": {
+    "keys": [
+      "color-eq/r96000-immediate-low/C0125/full.wav",
+      "color-eq/r96000-immediate-low/C0125/half.wav",
+      "color-eq/r96000-immediate-low/C0250/full.wav",
+      "color-eq/r96000-immediate-low/C0250/half.wav"
+    ],
+    "before_mean_RMS_FS": 3.0267806496460316e-06,
+    "after_mean_RMS_FS": 3.212320647266961e-06,
+    "each_record": [
+      {
+        "key": "color-eq/r96000-immediate-low/C0125/full.wav",
+        "before_RMS_FS": 1.2550720167638691e-06,
+        "after_RMS_FS": 1.7549690184699559e-06,
+        "strictly_improves": false
+      },
+      {
+        "key": "color-eq/r96000-immediate-low/C0125/half.wav",
+        "before_RMS_FS": 6.275360083819343e-07,
+        "after_RMS_FS": 8.774845092349777e-07,
+        "strictly_improves": false
+      },
+      {
+        "key": "color-eq/r96000-immediate-low/C0250/full.wav",
+        "before_RMS_FS": 6.816343048958881e-06,
+        "after_RMS_FS": 6.81121937424194e-06,
+        "strictly_improves": true
+      },
+      {
+        "key": "color-eq/r96000-immediate-low/C0250/half.wav",
+        "before_RMS_FS": 3.408171524479441e-06,
+        "after_RMS_FS": 3.40560968712097e-06,
+        "strictly_improves": true
+      }
+    ]
+  },
+  "target_response": {
+    "magnitude": {
+      "before_max_abs": 0.2579823992545508,
+      "after_max_abs": 0.258544306551597,
+      "strictly_improves": false
+    },
+    "phase": {
+      "before_max_abs": 1.5161202522170765,
+      "after_max_abs": 1.515749426964713,
+      "strictly_improves": true
+    }
+  },
+  "lost_passes": [
+    {
+      "key": "color-eq/r48000-silent-first-low/C0125/full.wav",
+      "job": "r48000-silent-first-low",
+      "case": "C0125",
+      "suite": "color_eq84",
+      "kind": "low",
+      "family": "calibrated-low",
+      "rate": 48000,
+      "history": "silent-first",
+      "block": 128,
+      "scalar": "",
+      "prefix": 384000,
+      "before": {
+        "all": {
+          "peak_FS": 6.936024874448776e-07,
+          "rms_FS": 1.397699850873694e-07,
+          "reference_rms_FS": 0.0003467967976103189,
+          "relative_rms_db": -67.89322319261976,
+          "equal_words": 76,
+          "words": 2016000,
+          "bitwise_exact": false,
+          "peak_pass": true,
+          "count_above_1e_minus6": 0,
+          "maximum_ordered_Float_distance": 1765812657,
+          "peak_at_frame_channel": [
+            514701,
+            0
+          ]
+        },
+        "per_channel": [
+          {
+            "peak_FS": 6.936024874448776e-07,
+            "rms_FS": 1.397699850873694e-07,
+            "reference_rms_FS": 0.0003467967976103189,
+            "relative_rms_db": -67.89322319261976,
+            "equal_words": 38,
+            "words": 1008000,
+            "bitwise_exact": false,
+            "peak_pass": true,
+            "count_above_1e_minus6": 0,
+            "maximum_ordered_Float_distance": 1765812657,
+            "peak_at_frame_channel": [
+              514701
+            ]
+          },
+          {
+            "peak_FS": 6.936024874448776e-07,
+            "rms_FS": 1.397699850873694e-07,
+            "reference_rms_FS": 0.0003467967976103189,
+            "relative_rms_db": -67.89322319261976,
+            "equal_words": 38,
+            "words": 1008000,
+            "bitwise_exact": false,
+            "peak_pass": true,
+            "count_above_1e_minus6": 0,
+            "maximum_ordered_Float_distance": 1765812657,
+            "peak_at_frame_channel": [
+              514701
+            ]
+          }
+        ],
+        "windows": {
+          "prefix": {
+            "peak_FS": 1.000000045813705e-18,
+            "rms_FS": 1.000000045813705e-18,
+            "reference_rms_FS": 1.000000045813705e-18,
+            "relative_rms_db": 0.0,
+            "equal_words": 0,
+            "words": 768000,
+            "bitwise_exact": false,
+            "peak_pass": true,
+            "count_above_1e_minus6": 0,
+            "maximum_ordered_Float_distance": 563319536,
+            "peak_at_frame_channel": [
+              0,
+              0
+            ]
+          },
+          "active": {
+            "peak_FS": 6.936024874448776e-07,
+            "rms_FS": 1.8477077575565057e-07,
+            "reference_rms_FS": 0.0004587273701611211,
+            "relative_rms_db": -67.89842742157943,
+            "equal_words": 74,
+            "words": 1152000,
+            "bitwise_exact": false,
+            "peak_pass": true,
+            "count_above_1e_minus6": 0,
+            "maximum_ordered_Float_distance": 1765812657,
+            "peak_at_frame_channel": [
+              130701,
+              0
+            ]
+          },
+          "tail": {
+            "peak_FS": 3.891764208674431e-07,
+            "rms_FS": 2.3785467782951193e-08,
+            "reference_rms_FS": 2.1419474058991372e-05,
+            "relative_rms_db": -59.08994211620825,
+            "equal_words": 2,
+            "words": 96000,
+            "bitwise_exact": false,
+            "peak_pass": true,
+            "count_above_1e_minus6": 0,
+            "maximum_ordered_Float_distance": 1667832042,
+            "peak_at_frame_channel": [
+              0,
+              0
+            ]
+          },
+          "settled": {
+            "peak_FS": 6.32251612842083e-07,
+            "rms_FS": 1.8452545981249917e-07,
+            "reference_rms_FS": 0.0004587586553617456,
+            "relative_rms_db": -67.91055949863811,
+            "equal_words": 36,
+            "words": 384000,
+            "bitwise_exact": false,
+            "peak_pass": true,
+            "count_above_1e_minus6": 0,
+            "maximum_ordered_Float_distance": 1764564659,
+            "peak_at_frame_channel": [
+              131248,
+              0
+            ]
+          }
+        }
+      },
+      "after": {
+        "all": {
+          "peak_FS": 1.3172393664717674e-06,
+          "rms_FS": 2.89263529996223e-07,
+          "reference_rms_FS": 0.0003467967976103189,
+          "relative_rms_db": -61.57562793394927,
+          "equal_words": 48,
+          "words": 2016000,
+          "bitwise_exact": false,
+          "peak_pass": false,
+          "count_above_1e_minus6": 10084,
+          "maximum_ordered_Float_distance": 1775522817,
+          "peak_at_frame_channel": [
+            707256,
+            0
+          ]
+        },
+        "per_channel": [
+          {
+            "peak_FS": 1.3172393664717674e-06,
+            "rms_FS": 2.89263529996223e-07,
+            "reference_rms_FS": 0.0003467967976103189,
+            "relative_rms_db": -61.57562793394927,
+            "equal_words": 24,
+            "words": 1008000,
+            "bitwise_exact": false,
+            "peak_pass": false,
+            "count_above_1e_minus6": 5042,
+            "maximum_ordered_Float_distance": 1775522817,
+            "peak_at_frame_channel": [
+              707256
+            ]
+          },
+          {
+            "peak_FS": 1.3172393664717674e-06,
+            "rms_FS": 2.89263529996223e-07,
+            "reference_rms_FS": 0.0003467967976103189,
+            "relative_rms_db": -61.57562793394927,
+            "equal_words": 24,
+            "words": 1008000,
+            "bitwise_exact": false,
+            "peak_pass": false,
+            "count_above_1e_minus6": 5042,
+            "maximum_ordered_Float_distance": 1775522817,
+            "peak_at_frame_channel": [
+              707256
+            ]
+          }
+        ],
+        "windows": {
+          "prefix": {
+            "peak_FS": 1.000000045813705e-18,
+            "rms_FS": 1.000000045813705e-18,
+            "reference_rms_FS": 1.000000045813705e-18,
+            "relative_rms_db": 0.0,
+            "equal_words": 0,
+            "words": 768000,
+            "bitwise_exact": false,
+            "peak_pass": true,
+            "count_above_1e_minus6": 0,
+            "maximum_ordered_Float_distance": 563319536,
+            "peak_at_frame_channel": [
+              0,
+              0
+            ]
+          },
+          "active": {
+            "peak_FS": 1.3172393664717674e-06,
+            "rms_FS": 3.8236015213458667e-07,
+            "reference_rms_FS": 0.0004587273701611211,
+            "relative_rms_db": -61.58164055068752,
+            "equal_words": 48,
+            "words": 1152000,
+            "bitwise_exact": false,
+            "peak_pass": false,
+            "count_above_1e_minus6": 10084,
+            "maximum_ordered_Float_distance": 1775522817,
+            "peak_at_frame_channel": [
+              323256,
+              0
+            ]
+          },
+          "tail": {
+            "peak_FS": 8.202041499316692e-07,
+            "rms_FS": 5.243809892416859e-08,
+            "reference_rms_FS": 2.1419474058991372e-05,
+            "relative_rms_db": -52.22323728595229,
+            "equal_words": 0,
+            "words": 96000,
+            "bitwise_exact": false,
+            "peak_pass": true,
+            "count_above_1e_minus6": 0,
+            "maximum_ordered_Float_distance": 1755256232,
+            "peak_at_frame_channel": [
+              12,
+              0
+            ]
+          },
+          "settled": {
+            "peak_FS": 1.2917444109916687e-06,
+            "rms_FS": 3.827376066973123e-07,
+            "reference_rms_FS": 0.0004587586553617456,
+            "relative_rms_db": -61.57366268573725,
+            "equal_words": 18,
+            "words": 384000,
+            "bitwise_exact": false,
+            "peak_pass": false,
+            "count_above_1e_minus6": 3106,
+            "maximum_ordered_Float_distance": 1775522817,
+            "peak_at_frame_channel": [
+              131260,
+              0
+            ]
+          }
+        }
+      },
+      "max_delta_FS": 6.236368790268898e-07,
+      "RMS_delta_FS": 1.494935449088536e-07,
+      "strict_max_regression": true,
+      "strict_RMS_regression": true,
+      "old_peak_pass_lost": true,
+      "passes_per_record_guard": false,
+      "output": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v15-2026-12-16/broad-checks/renders/candidate/color-eq/r48000-silent-first-low/C0125/full.wav",
+      "sha256": "be3e0357fa33008d5dd22c9d90457632a54fb50d9e3d0b67d9780898b389698a",
+      "raw_audio_sha256": "d257a454f9f9987c14f6e8cb6c15111e2ec0625d3da81a8c32efbbfe28e9131c",
+      "initial": [
+        0.800000011920929,
+        0.0,
+        0.125,
+        0.3327597677707672
+      ],
+      "events": [],
+      "latency_metadata": {
+        "fatstack": {
+          "manifest": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v14-2026-12-16/color-eq-lowlevel/renders/h2-arm64/r48000-silent-first-low/C0125/manifest.json",
+          "manifest_sha256": "2e315cedbee6c033b9ee0a1b1f9bd48120c3156eeac040acb489bb3bf5d93327",
+          "latency_compensation": false,
+          "reported_latency_samples": 0,
+          "file": "full.wav",
+          "frames": 1008000,
+          "rate": 48000,
+          "block": 128,
+          "measured_causal_onset_not_established_by_metadata": true
+        },
+        "reference": {
+          "manifest": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v14-2026-12-16/color-eq-lowlevel/renders/reference/r48000-silent-first-low/C0125/manifest.json",
+          "manifest_sha256": "fb7ed67f1a1e2b9d099c879ae80a79e0eea1c7d5642e7856564c4262994b4685",
+          "latency_compensation": false,
+          "reported_latency_samples": 0,
+          "file": "full.wav",
+          "frames": 1008000,
+          "rate": 48000,
+          "block": 128,
+          "measured_causal_onset_not_established_by_metadata": true
+        }
+      },
+      "original_positions_no_shift_padding_alignment_latencycompensation": true,
+      "color": 0.125,
+      "level": "full"
+    }
+  ],
+  "new_passes": [
+    {
+      "key": "main-r96000-delayed/grid_F0_C3_G1/probe.wav",
+      "job": "main-r96000-delayed",
+      "case": "grid_F0_C3_G1",
+      "suite": "benchmark822",
+      "kind": "main",
+      "family": "grid",
+      "rate": 96000,
+      "history": "delayed",
+      "block": 128,
+      "scalar": "",
+      "prefix": 768000,
+      "before": {
+        "all": {
+          "peak_FS": 1.0058283805847168e-06,
+          "rms_FS": 6.566326036935475e-08,
+          "reference_rms_FS": 0.018861002696088498,
+          "relative_rms_db": -109.16484668507663,
+          "equal_words": 9039,
+          "words": 2784000,
+          "bitwise_exact": false,
+          "peak_pass": false,
+          "count_above_1e_minus6": 2,
+          "maximum_ordered_Float_distance": 1594170323,
+          "peak_at_frame_channel": [
+            1080006,
+            1
+          ]
+        },
+        "per_channel": [
+          {
+            "peak_FS": 9.387731552124023e-07,
+            "rms_FS": 6.636767778454014e-08,
+            "reference_rms_FS": 0.018991916659597787,
+            "relative_rms_db": -109.13224347932297,
+            "equal_words": 4378,
+            "words": 1392000,
+            "bitwise_exact": false,
+            "peak_pass": true,
+            "count_above_1e_minus6": 0,
+            "maximum_ordered_Float_distance": 1587641443,
+            "peak_at_frame_channel": [
+              1094405
+            ]
+          },
+          {
+            "peak_FS": 1.0058283805847168e-06,
+            "rms_FS": 6.495120376216909e-08,
+            "reference_rms_FS": 0.0187291736870212,
+            "relative_rms_db": -109.19862825478923,
+            "equal_words": 4661,
+            "words": 1392000,
+            "bitwise_exact": false,
+            "peak_pass": false,
+            "count_above_1e_minus6": 2,
+            "maximum_ordered_Float_distance": 1594170323,
+            "peak_at_frame_channel": [
+              1080006
+            ]
+          }
+        ],
+        "windows": {
+          "prefix": {
+            "peak_FS": 1.000000045813705e-18,
+            "rms_FS": 1.000000045813705e-18,
+            "reference_rms_FS": 1.000000045813705e-18,
+            "relative_rms_db": 0.0,
+            "equal_words": 0,
+            "words": 1536000,
+            "bitwise_exact": false,
+            "peak_pass": true,
+            "count_above_1e_minus6": 0,
+            "maximum_ordered_Float_distance": 563319536,
+            "peak_at_frame_channel": [
+              0,
+              0
+            ]
+          },
+          "first100ms": {
+            "peak_FS": 1.7898855730891228e-09,
+            "rms_FS": 4.08551049345754e-10,
+            "reference_rms_FS": 9.764638676430608e-05,
+            "relative_rms_db": -107.568196946039,
+            "equal_words": 122,
+            "words": 19200,
+            "bitwise_exact": false,
+            "peak_pass": true,
+            "count_above_1e_minus6": 0,
+            "maximum_ordered_Float_distance": 358678,
+            "peak_at_frame_channel": [
+              8,
+              0
+            ]
+          },
+          "post100ms": {
+            "peak_FS": 1.0058283805847168e-06,
+            "rms_FS": 9.883628181749153e-08,
+            "reference_rms_FS": 0.028389565853097907,
+            "relative_rms_db": -109.16484704177415,
+            "equal_words": 8917,
+            "words": 1228800,
+            "bitwise_exact": false,
+            "peak_pass": false,
+            "count_above_1e_minus6": 2,
+            "maximum_ordered_Float_distance": 1594170323,
+            "peak_at_frame_channel": [
+              302406,
+              1
+            ]
+          }
+        }
+      },
+      "after": {
+        "all": {
+          "peak_FS": 9.98377799987793e-07,
+          "rms_FS": 7.341759081066692e-08,
+          "reference_rms_FS": 0.018861002696088498,
+          "relative_rms_db": -108.19529296138134,
+          "equal_words": 6661,
+          "words": 2784000,
+          "bitwise_exact": false,
+          "peak_pass": true,
+          "count_above_1e_minus6": 0,
+          "maximum_ordered_Float_distance": 1598416938,
+          "peak_at_frame_channel": [
+            1080005,
+            1
+          ]
+        },
+        "per_channel": [
+          {
+            "peak_FS": 8.717179298400879e-07,
+            "rms_FS": 7.41307539874675e-08,
+            "reference_rms_FS": 0.018991916659597787,
+            "relative_rms_db": -108.17140756935365,
+            "equal_words": 3444,
+            "words": 1392000,
+            "bitwise_exact": false,
+            "peak_pass": true,
+            "count_above_1e_minus6": 0,
+            "maximum_ordered_Float_distance": 1590373399,
+            "peak_at_frame_channel": [
+              1229296
+            ]
+          },
+          {
+            "peak_FS": 9.98377799987793e-07,
+            "rms_FS": 7.269743182626618e-08,
+            "reference_rms_FS": 0.0187291736870212,
+            "relative_rms_db": -108.2199909657453,
+            "equal_words": 3217,
+            "words": 1392000,
+            "bitwise_exact": false,
+            "peak_pass": true,
+            "count_above_1e_minus6": 0,
+            "maximum_ordered_Float_distance": 1598416938,
+            "peak_at_frame_channel": [
+              1080005
+            ]
+          }
+        ],
+        "windows": {
+          "prefix": {
+            "peak_FS": 1.000000045813705e-18,
+            "rms_FS": 1.000000045813705e-18,
+            "reference_rms_FS": 1.000000045813705e-18,
+            "relative_rms_db": 0.0,
+            "equal_words": 0,
+            "words": 1536000,
+            "bitwise_exact": false,
+            "peak_pass": true,
+            "count_above_1e_minus6": 0,
+            "maximum_ordered_Float_distance": 563319536,
+            "peak_at_frame_channel": [
+              0,
+              0
+            ]
+          },
+          "first100ms": {
+            "peak_FS": 1.57160684466362e-09,
+            "rms_FS": 4.0624256398437124e-10,
+            "reference_rms_FS": 9.764638676430608e-05,
+            "relative_rms_db": -107.61741506067182,
+            "equal_words": 132,
+            "words": 19200,
+            "bitwise_exact": false,
+            "peak_pass": true,
+            "count_above_1e_minus6": 0,
+            "maximum_ordered_Float_distance": 409235,
+            "peak_at_frame_channel": [
+              6,
+              0
+            ]
+          },
+          "post100ms": {
+            "peak_FS": 9.98377799987793e-07,
+            "rms_FS": 1.105080962695116e-07,
+            "reference_rms_FS": 0.028389565853097907,
+            "relative_rms_db": -108.1952930756337,
+            "equal_words": 6529,
+            "words": 1228800,
+            "bitwise_exact": false,
+            "peak_pass": true,
+            "count_above_1e_minus6": 0,
+            "maximum_ordered_Float_distance": 1598416938,
+            "peak_at_frame_channel": [
+              302405,
+              1
+            ]
+          }
+        }
+      },
+      "max_delta_FS": -7.450580596923828e-09,
+      "RMS_delta_FS": 7.75433044131217e-09,
+      "strict_max_regression": false,
+      "strict_RMS_regression": true,
+      "old_peak_pass_lost": false,
+      "passes_per_record_guard": true,
+      "output": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v15-2026-12-16/broad-checks/renders/candidate/main-r96000-delayed/grid_F0_C3_G1/probe.wav",
+      "sha256": "688aa492351bfee6a150aa264c5dc15b85222a83e773299de3470f416eca5839",
+      "raw_audio_sha256": "fee2d7ab5c1fe6dd8f01665692f9bd1b6c5109f83eff64419db5006e62eaad97",
+      "initial": [
+        0.800000011920929,
+        0.0,
+        0.75,
+        0.25
+      ],
+      "events": [],
+      "latency_metadata": {
+        "fatstack": {
+          "manifest": "/Users/cnolet/Documents/New project 2/FATSTACK-three-knob-benchmark-20261215-01a27bbe/renders/fatstack/main-r96000-delayed/grid_F0_C3_G1/manifest.json",
+          "manifest_sha256": "07ea782fcf6e44f507831ef15eb00210329f267526e141f2935c428854804ac3",
+          "latency_compensation": false,
+          "reported_latency_samples": 0,
+          "file": "probe.wav",
+          "frames": 1392000,
+          "rate": 96000,
+          "block": 128,
+          "measured_causal_onset_not_established_by_metadata": true
+        },
+        "reference": {
+          "manifest": "/Users/cnolet/Documents/New project 2/FATSTACK-three-knob-benchmark-20261215-01a27bbe/renders/reference/main-r96000-delayed/grid_F0_C3_G1/manifest.json",
+          "manifest_sha256": "739e673ecfa47718b6654f090a79946bd025df8ce45ba7c3720e9e7da8749e97",
+          "latency_compensation": false,
+          "reported_latency_samples": 0,
+          "file": "probe.wav",
+          "frames": 1392000,
+          "rate": 96000,
+          "block": 128,
+          "measured_causal_onset_not_established_by_metadata": true
+        }
+      },
+      "original_positions_no_shift_padding_alignment_latencycompensation": true
+    }
+  ],
+  "all_raw_outputs_retained": true,
+  "no_model_or_gate_retry": true,
+  "original_positions_no_alignment_padding_shift_latency_compensation": true,
+  "inherited_1860_reported_zero_latency_records_not_causal_onset_measurements": true,
+  "measured_causal_onset_and_fresh_actual_validation_not_supplied_by_this_trial": true,
+  "original_lookup_failure_and_explicit_source_amendment_preserved": true,
+  "no_private_precision_or_full_sonic_identity_conclusion": true,
+  "source_receipts": {
+    "RAW-RESULTS.json": "784e50d6e64066bfd4b6e4f9c248e3e0dfa545b2074d5b6017303c6e4be24ab8",
+    "OUTPUTS-FROZEN.json": "d0508297b4e43669749de805c549b2aa0deda94ebadc622e25717bcaa74c2358",
+    "TARGET-RESPONSE.json": "bb269c019471b7e12a9317b7aa63836ef99b66ae6f8a26739c0e2c70fbeb6736",
+    "BASELINE-PARITY.json": "a7bfb376e2a60a44e73a6f0abbc415ef5e714d90d70076c1b81953a05dfacdb2",
+    "CANDIDATE-LOCK.json": "74bccf58ccffff7bceb2b833c94bac695d25279dc8ebcd7f9df29afb0a73ba93",
+    "COMPILED-BEFORE-OUTPUT.json": "8c515da286c354dc2f0d4d6d1e8746b76a7d2ebbb29a494d6ed6662aa6ec4870",
+    "FROZEN-BEFORE.json": "97114d812a4a7a775098e29b45a53180db4b7e736215c4715dd17e653b8a0024",
+    "SOURCE-PROVENANCE-AMENDMENT.json": "7cf8257c06a6294f3ffa21144a429aff201b385d1d19334b87abfa6e17d40f72",
+    "BASELINE-PREFLIGHT-FAILURE.json": "8e7d9da491ebb99ad27c8cfc83dbeb9a5a1de9f7bc61d5f3760938918d7feb37",
+    "ROOT-GO.json": "3170ab21866f67f20c8cb5d623bed490b2091d3265ea4403dfabb8cc9369f442"
+  },
+  "report_source_sha256": "a5f0d665224810d4ba89a8cbab19c9bacf50231862542129783a4983c7ea20fc",
+  "post_hoc_metadata_summary_only": true
+}

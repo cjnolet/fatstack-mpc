@@ -1,0 +1,23 @@
+--- run.py-frozen-original
++++ run-analysis-recovery.py
+@@ -17,6 +17,11 @@
+     frozen=check();authorization=p.read(OUT/'ROOT-GO.json')
+     assert authorization['frozen_before_sha256']==p.sha(OUT/'FROZEN-BEFORE.json')
+     assert stage in authorization['stages'],stage
++    recovery=p.read(OUT/'ANALYSIS-RECOVERY-AMENDMENT.json')
++    assert authorization['analysis_recovery_amendment_sha256']==p.sha(OUT/'ANALYSIS-RECOVERY-AMENDMENT.json')
++    assert recovery['original_runner_sha256']==p.sha(OUT/'run.py')
++    assert recovery['original_freeze_sha256']==p.sha(OUT/'FROZEN-BEFORE.json')
++    p.verify(recovery['files'])
+     if stage in ('h2-arm64','reference'):
+         assert authorization['native_lock_sha256']==p.sha(OUT/'NATIVE-h2.json')
+     if stage=='reference':assert authorization['h2_receipt_sha256']==p.sha(OUT/'RENDER-h2-arm64.json')
+@@ -190,7 +195,7 @@
+     frozen,authorization=go('analyze');verify_role('h2-arm64');verify_role('reference')
+     roles=['native-h2','h2-arm64','reference']
+     if 'native-candidate' in authorization.get('analysis_roles',[]):verify_native('candidate');roles.append('native-candidate')
+-    directory=OUT/'analysis';directory.mkdir(exist_ok=False);rows=p.read(OUT/'RECORDS.json')['records'];raw=[];onsets=[]
++    directory=OUT/'analysis-complete';directory.mkdir(exist_ok=False);rows=p.read(OUT/'RECORDS.json')['records'];raw=[];onsets=[]
+     try:
+       for row in rows:
+         target=load(row['outputs']['reference'],row)

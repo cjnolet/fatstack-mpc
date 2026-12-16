@@ -1,0 +1,94 @@
+{
+  "status": "HANDDECLARED_BEFORE_ANY_V15_BUILD_MATH_OR_REFERENCE_IDENTIFICATION",
+  "coefficient_order": [
+    "b0",
+    "b1",
+    "b2",
+    "a1",
+    "a2"
+  ],
+  "cases": [
+    {
+      "name": "repeated-stable-pole-generic-numerator",
+      "coefficients_hex": [
+        "3f900000",
+        "bff00000",
+        "3f600000",
+        "bffe0000",
+        "3f7c0400"
+      ],
+      "initial_state_s_hex": [
+        "1f000000",
+        "9e800000"
+      ]
+    },
+    {
+      "name": "complex-stable-pole-distinct-numerator",
+      "coefficients_hex": [
+        "3f700000",
+        "bfe00000",
+        "3f500000",
+        "bffe0000",
+        "3f7c0800"
+      ],
+      "initial_state_s_hex": [
+        "9e800000",
+        "1f000000"
+      ]
+    }
+  ],
+  "prelude_inputs_hex": [
+    "00000000",
+    "00000000"
+  ],
+  "amplitudes_hex": [
+    "37000000",
+    "b7000000",
+    "36800000",
+    "b6800000"
+  ],
+  "early_frames": 512,
+  "full_probe_frames": 16384,
+  "extra_tail_frames": 37,
+  "signed_zero_controls": [
+    {
+      "name": "negative_feedforward",
+      "coefficients_hex": [
+        "bf800000",
+        "bf800000",
+        "bf800000",
+        "00000000",
+        "00000000"
+      ]
+    },
+    {
+      "name": "positive_feedforward",
+      "coefficients_hex": [
+        "3f800000",
+        "3f800000",
+        "3f800000",
+        "00000000",
+        "00000000"
+      ]
+    }
+  ],
+  "synthetic_complete_family_requirement": "BOTH complete fixed-family calculations finish and include their known truth, all ties retained; resource stop is NOT sufficient.",
+  "positive_controls": [
+    "exact/native full TDF2 graph",
+    "two-zero-input prelude state reconstruction",
+    "known nonzero general-input prelude reconstruction",
+    "all complete numerator inverse endpoints/neighbors compared against full graph and CPU",
+    "every necessary strip contains truth",
+    "explicit literal-positive-zero versus reconstructed-signed-zero state controls",
+    "all three scalar maps and FTZ/RNE boundaries",
+    "compiled FP scope forced-FZ-to-gradual-and-exact-restore"
+  ],
+  "negative_controls": [
+    "non-strict stability",
+    "empty halfplane",
+    "known tuple mismatch after one early-word corruption",
+    "wrong signed amplitude",
+    "duplicate/missing probe names"
+  ],
+  "no_actual_WAV_or_new_reference_read_before_separate_GO": true
+}

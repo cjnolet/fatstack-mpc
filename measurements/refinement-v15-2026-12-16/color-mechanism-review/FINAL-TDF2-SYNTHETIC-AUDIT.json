@@ -1,0 +1,77 @@
+{
+  "status": "PASS_INDEPENDENT_SOURCE_AND_SYNTHETIC_RECEIPT_AUDIT",
+  "executor_freeze_sha256": "013a561a61d4ea6ac669d330496ac1cd7677655816fb048155aa8c45f91b0ff2",
+  "synthetic_GO_sha256": "08f444bb4497cfa97e8b41c7fc7ffbc0320db1a52e002ba3816df2690920f0cd",
+  "BUILD_sha256": "0eedd0213e507bcc586a30740d6ca9ececba48530260105d5d97d669dba1039b",
+  "library_sha256": "e8737bf4c6bb4bcd8725e40727a6b43f74fb448fd019a92eb91c3d1e016cb15c",
+  "synthetic_RESULTS_sha256": "007f7081aaffeea145b204b53a970b0c58b464ad69ba14eb255fc04e5e440e4d",
+  "all83_frozen_pins_still_match": true,
+  "synthetic_and_build_and_library_bound_to_same_freeze": true,
+  "cases": [
+    {
+      "name": "repeated-stable-pole-generic-numerator",
+      "unique_complete_family_is_declared_truth": true,
+      "resource_stop": null,
+      "budget": {
+        "map_evaluations": 768,
+        "denominator_pairs": 55,
+        "stable_pairs": 55,
+        "recurrence_survivors": 1,
+        "full_tuples": 1,
+        "early_survivors": 1
+      },
+      "log_rows": {
+        "inverses": 24,
+        "inverse_intersections": 6,
+        "strips": 2036,
+        "bounds": 1,
+        "denominators": 55,
+        "tuples": 1
+      },
+      "dispositions": {
+        "denominators": {
+          "FIXED_RECURRENCE_FAIL": 54,
+          "NECESSARY_RECURRENCE_PASS": 1
+        },
+        "tuples": {
+          "EARLY_PASS": 1
+        }
+      }
+    },
+    {
+      "name": "complex-stable-pole-distinct-numerator",
+      "unique_complete_family_is_declared_truth": true,
+      "resource_stop": null,
+      "budget": {
+        "map_evaluations": 768,
+        "denominator_pairs": 1,
+        "stable_pairs": 1,
+        "recurrence_survivors": 1,
+        "full_tuples": 1,
+        "early_survivors": 1
+      },
+      "log_rows": {
+        "inverses": 24,
+        "inverse_intersections": 6,
+        "strips": 2036,
+        "bounds": 1,
+        "denominators": 1,
+        "tuples": 1
+      },
+      "dispositions": {
+        "denominators": {
+          "NECESSARY_RECURRENCE_PASS": 1
+        },
+        "tuples": {
+          "EARLY_PASS": 1
+        }
+      }
+    }
+  ],
+  "signed_zero_controls_match_declared_requirements": true,
+  "compiled_FP_scope_control_and874_environments_consistent": true,
+  "no_independent_numeric_replay": true,
+  "no_build_DSP_plugin_execution_or_audio_decode": true,
+  "assessment": "No receipt/source-control blocker to Root considering a separate actual-data GO. Both complete synthetic families finish with exactly their declared truth; this is not actual Color family membership or full-plugin identity.",
+  "actual_GO_still_requires": "Freeze/synthetic/BUILD/library/physical freeze/independent causal receipts/all24 reference hashes/all3 retained scalar models. No scoring without separate full early-lock pin."
+}

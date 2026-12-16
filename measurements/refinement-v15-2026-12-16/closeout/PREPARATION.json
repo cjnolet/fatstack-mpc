@@ -1,0 +1,68 @@
+{
+  "status": "SOURCE_ONLY_ADAPTATION_NO_FINALIZE_OR_TRANSFER",
+  "base_commit": "9d4eb9c531ce8bffb8792ae0085941b860bc9051",
+  "changes": "Narrow completed latency CSV.gz inclusion with exact original gzip and decompressed content receipts; partial analysis gz excluded with SHA/bytes. Full scientific descriptors stripped only from selected blob rows and retained in original source snapshot/named map to reduce repeated metadata. Each generated control serializes and checks the2MiB limit BEFORE opening its output. No new workflow or model/runtime change.",
+  "files": {
+    "common.py": {
+      "source": "/Users/cnolet/.codex/worktrees/fatstack-scalar-028/FATSTACK/measurements/refinement-v14-2026-12-16/closeout/common.py",
+      "source_sha256": "ed9832cd01118d7d437369ec83411d3fecdef61222dffd2c7d2c3b79d2fca976",
+      "new_sha256": "7a5de620f5ea1766a168fccbee74e2e367b513b8717b8c609f59a9ad53269241"
+    },
+    "runtime_audit.py": {
+      "source": "/Users/cnolet/.codex/worktrees/fatstack-scalar-028/FATSTACK/measurements/refinement-v14-2026-12-16/closeout/runtime_audit.py",
+      "source_sha256": "2137e108b15a91a900f2d2bc3259d27df83c096ddfd34c2122ba2dce803bc0fb",
+      "new_sha256": "2137e108b15a91a900f2d2bc3259d27df83c096ddfd34c2122ba2dce803bc0fb"
+    },
+    "select_archive.py": {
+      "source": "/Users/cnolet/.codex/worktrees/fatstack-scalar-028/FATSTACK/measurements/refinement-v14-2026-12-16/closeout/select_archive.py",
+      "source_sha256": "cdafbde1d498951bcb1996fcdf38d6f197ba4b29ec0fbbb5658caaca3f01106a",
+      "new_sha256": "9a36dad4749e902ef9efda64fad4abfb6deb1941ffc6dda3c3bb130799e56788"
+    },
+    "restore_archives.py": {
+      "source": "/Users/cnolet/.codex/worktrees/fatstack-scalar-028/FATSTACK/measurements/refinement-v14-2026-12-16/closeout/restore_archives.py",
+      "source_sha256": "c3e201ba0abb92db7fb4ec926a11fa60f1cba5d2e25ef004b0061524c7ed47c9",
+      "new_sha256": "c3e201ba0abb92db7fb4ec926a11fa60f1cba5d2e25ef004b0061524c7ed47c9"
+    },
+    "transfer.py": {
+      "source": "/Users/cnolet/.codex/worktrees/fatstack-scalar-028/FATSTACK/measurements/refinement-v14-2026-12-16/closeout/transfer.py",
+      "source_sha256": "7695f0c704b4188f957b7402b6f45f1745167cba8ccad71ac943126b6740d86c",
+      "new_sha256": "b789b145051e349d0e0efd769b57c25e3e216ac6f17c90faaaf531d50ce2df5b"
+    },
+    "audit_index.py": {
+      "source": "/Users/cnolet/.codex/worktrees/fatstack-scalar-028/FATSTACK/measurements/refinement-v14-2026-12-16/closeout/audit_index.py",
+      "source_sha256": "6e06c277ad8384363a42fe68357ded483eb0a45dd191c7537780aa782551e48a",
+      "new_sha256": "32e34e6c80c5886be3b5c2352b759cf4ee3ec7c31c1cdd8fe746cb20da203f62"
+    }
+  },
+  "prior_preparation": {
+    "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v15-2026-12-16/closeout/PREPARATION-before-precompressed-csv.json",
+    "sha256": "767aaf418278f5fb76bf3fa20dcf7149c076678beb93f6e31ae31e1ea02e0171"
+  },
+  "prior_helper_states": {
+    "common.py": {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v15-2026-12-16/closeout/common.py.before-precompressed-csv",
+      "sha256": "b814862980cb8a339fca8c1ec26199cb8656fa5809a7ab8dad1452a0321f07b2"
+    },
+    "select_archive.py": {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v15-2026-12-16/closeout/select_archive.py.before-precompressed-csv",
+      "sha256": "524efdb149199803b955ed000d85d8cf56223010dd9c1180aabaccfe6374e2dc"
+    },
+    "transfer.py": {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v15-2026-12-16/closeout/transfer.py.before-precompressed-csv",
+      "sha256": "9f05597cbf1188da19e0fb6de658029447b38ef2d67f1f3dc69bf9db6eb8992a"
+    }
+  },
+  "source_diff": {
+    "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v15-2026-12-16/closeout/PRECOMPRESSED-CSV-SOURCE-DIFF.patch",
+    "sha256": "9e30ab0f034adf4183e692e2b5c6e16bf9b062ed60dd688ff33bf569e9beb2a5",
+    "format": "zero-context unified diff; exact prior helper bytes also retained separately"
+  },
+  "source_AST_parse_files": 6,
+  "no_finalize_transfer_or_DSP_execution": true,
+  "prior_control_size_preparation": {
+    "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v15-2026-12-16/closeout/PREPARATION-before-control-size-compact.json",
+    "sha256": "81dcfa00c5906b4e89ce169e7b33d8184eafaf63cc5169d7dfa6d82c930930bf",
+    "prior_source_diff_path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v15-2026-12-16/closeout/PRECOMPRESSED-CSV-SOURCE-DIFF-before-control-size.patch",
+    "prior_source_diff_sha256": "73ac912dd876c260b6b6ca1ba59a76ca20425f8bdae3b2b07ecd6b787b3cb9b9"
+  }
+}

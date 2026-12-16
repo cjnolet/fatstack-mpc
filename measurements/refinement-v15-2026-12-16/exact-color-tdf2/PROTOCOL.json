@@ -1,0 +1,58 @@
+{
+  "status": "SOURCE_ONLY_BEFORE_FIRST_OWNED_BUILD_MATH_OR_ACTUAL_IDENTIFICATION",
+  "family": "ONE standardFloatTDF2 withindependentfiniteb0,b1,b2,a1,a2,strictstabledenominator,gradualRNE,nobias",
+  "graph": [
+    "y=FMA(b0,x,s1)",
+    "s1next=FMA(-a1,y,FMA(b1,x,s2))",
+    "s2next=FMA(-a2,y,RN32(b2*x))"
+  ],
+  "literal_default_state": [
+    "+0",
+    "+0"
+  ],
+  "conditional_state": "Exact5coefficienthistory_statefromlast2knownliteralxandobservedFloaty; zero-inputnormal-targetshorthandonlyfornecessaryinversevalues; signedzero feedforwardtermsretainedinfullgraphandtails",
+  "data": "ExistingV12Color25directFTZ24conditions96k/block128/cold+silentfirst;knownreference,noblindrenderclaim",
+  "global_scalar_models": [
+    "gradual",
+    "fz_after_rne",
+    "fz_before_rne"
+  ],
+  "all24_reference_files_and12inputs_required_pinned": true,
+  "early_observations": "All4signed/fullhalfstreams,alluniqueFloatnormaly[-2..511]underALL3globalmodels; noC0proxy/subtraction/forcing",
+  "fresh_strips": {
+    "recurrence": "y[n]=FMA(-a1,y[n-1],RN32(-a2*y[n-2]))",
+    "n": [
+      3,
+      511
+    ],
+    "all4streams": true,
+    "error_bound": "2^-24*abs(y[n-2])+2^-150",
+    "proof": "|a2|<1 andglobalgradualRNErelative+subnormalerrorbound",
+    "start": "FULLclosedJurytriangle(-2,1),(2,1),(0,-1)",
+    "Float_bounds": "Exactpolygoncoordinateextrema,completebinary32rankintervals,nofittedULPbox;strictJuryandfullrecurrencefiltereverypair"
+  },
+  "numerator_maps": [
+    "n0 FMA(b0,A,s1pre)",
+    "n1 FMA(-a1,y0,FMA(b1,A,s2pre))",
+    "n2 FMA(-a1,y1,FMA(-a2,y0,RN32(b2*A)))"
+  ],
+  "numerator_bounds": "WholefiniteFloatrankdomain,exactmonotonelower/uppersearch,negativeAreverses;all4signedlevelintersections;normal-targetequivalence;no b1=a1",
+  "caps": {
+    "denominator_rectangle": 1048576,
+    "inverse_words": 4096,
+    "full_tuples": 1048576,
+    "map_evaluations": 134217728,
+    "all_family_scalar_word_comparisons": 2147483648
+  },
+  "synthetics": "Twohanddeclaredgenericstablevectors;TWOzero-inputpreludefromnonzero(s1,s2),exactreconstruction;bothCOMPLETEtruth-containingfamiliesmustfinishbeforeactualGO;native/rationalfull16384+37tails/all3scalargains/endpoints/striptruth/metadata/stability/signedzeros/FPscopecontrols",
+  "stage_GO": "SourcefreezeRootGO beforeownedbuild/math;separateactualGOafterbuild+syntheticreceipt/library+physicalaudit+all24WAVpins;separatescoreGO pinFULLearlylock",
+  "retention": "Everyearlytuple/tie/dispositionlocksBEFOREtail/fullzeroscores;allprefixes/prime/events/zerosignedlevels/tailsretained;nostagefailurebecomesaRMSwinner",
+  "stop": "Empty/nonfinite/capped/syntheticincompletefamilySTOPS.No widening/retry/operationorder/precision/bias/targetgrid orbadpointomission.",
+  "fullscores": "Oneimmutablefamilyallmembersconditionedandliteralzero-statepredictions;full24raworiginalscoresremainphysicalbaseline;noalignment/normalization/fittedgain/trim/tracecorrection",
+  "limits": [
+    "Floatcoordinate/literalinput/privateTDF2state/forcing/stationarityremainconditional",
+    "No coefficientLUT/runtimecandidateorpromotionfromconditionalmember",
+    "V12DFIfamilyandwitnessremainrejected;oldunfusedTDFIIprototypefailurespreserved"
+  ],
+  "no_DSP_runtime_Git_UI_device_or_new_reference_action": true
+}

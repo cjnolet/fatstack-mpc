@@ -1,0 +1,49 @@
+{
+  "status": "INDEPENDENT_SOURCE_FORMULA_REVIEW_NO_BLOCKING_ISSUE",
+  "source_files": {
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v15-2026-12-16/latency-check/run.py": "035015aec6cd4f13e1ad9e2d19b0f6fab8e16be0857fee04f8a35c4a3439d15e",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v15-2026-12-16/latency-check/prepare.py": "d08490f5a75b4dfda28fdaa2143e37f3ee6bae95d69bdec1b55ee3f3e3355986",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v15-2026-12-16/latency-check/PROTOCOL.json": "216aae993b904bb1e8d9f6928507a6762d831e90558aa4e11613dc9056065c84",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v15-2026-12-16/latency-check/FROZEN-BEFORE.json": "dbe72a6567dbc20a636895f26746193e852657947949e9df7efe6e2b03f2e977",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v15-2026-12-16/latency-check/RECORDS.json": "72a02ed5de6f9f6b35f07d6787a021a9de589c5dd965ca83f703a69119134bc8",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v15-2026-12-16/latency-check/ANALYSIS-TIMEOUT.json": "9fd5ac4d95fac0ac7c9678ac312c4197e2fae45ac57ce0983f6982a8424f2ca5",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v15-2026-12-16/latency-check/run-analysis-recovery.py": "5d12d6c1e74ba724932a25d85db5b1fe59f7d47d5d413c1c266b8075dc92c53a",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v15-2026-12-16/latency-check/ANALYSIS-RECOVERY-AMENDMENT.json": "27ac582861016004ab6c3423fac2a563cf7f616fb24949dad8c291d52b23b46a"
+  },
+  "chronology": "After original actual/native renders; before any complete RESULTS receipt. Partial analysis file names were visible, but no ONSET/CSV/result data were read for this review. No WAV/sample math or render performed by reviewer.",
+  "checks": {
+    "host_reported_latency_separate_from_measured_onsets": true,
+    "native_reported_latency_explicitly_unavailable": true,
+    "raw_metrics_compare_complete_stereo_at_original_positions": true,
+    "no_raw_alignment_padding_shift_subtraction_or_gainfit": true,
+    "probe_control_difference_diagnostics_only": true,
+    "first_exact_vs_fixed_significant_vs_peak_separate": true,
+    "fixed_significant_threshold_FS": 6.25e-09,
+    "threshold_predeclared": true,
+    "extraction_at_known_input_frame_no_estimated_lag": true,
+    "left_delta_divided_by_known_one_sixteenth_amplitude": true,
+    "angular_frequency_is_radians_per_sample": true,
+    "negative_phase_derivative_units_are_samples": true,
+    "contiguous_valid_segments_unwrapped_separately": true,
+    "undefined_magnitude_threshold": 1e-12,
+    "finite_response_length_is_two_Fs_plus32_including_impulse": true,
+    "nonlinear_stereo_history_scope_disclosed": true,
+    "phase_and_peak_not_treated_as_transport": true,
+    "conditions": 54,
+    "actual_records_per_role": 108
+  },
+  "limitations": [
+    "A fixed threshold measures onset only at that threshold, not exact delay bounds for all possible signals/parameters.",
+    "Host reported zero is not measured causal onset.",
+    "Finite-tail probe/control response is a stimulus/history-specific diagnostic and not a global LTI transfer function.",
+    "Actual candidate VST or MPC transport latency is not measured by native candidate output.",
+    "Original partial analysis is incomplete after root-reported tool timeout and must not be summarized as complete."
+  ],
+  "recovery_review": {
+    "exact_numeric_source_unchanged": true,
+    "only_output_root_and_explicit_GO_pin_checks_changed": true,
+    "original_partial415files_retained": true,
+    "source_only_no_rerender_or_numeric_execution": true,
+    "new_complete_directory": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v15-2026-12-16/latency-check/analysis-complete"
+  }
+}
