@@ -1,0 +1,56 @@
+{
+  "status": "BEFORE_COMPILE_OR_ANY_NEW_FUNCTION_OUTPUT",
+  "purpose": "Post-observation bounded operation-order identification, not source selection/promotion or unseen validation.",
+  "fixed": "Existing detector/envelope/threshold/normalization/Gain and ratio bounds. Only public compressor pow internals are evaluated; no Gain helper or production source changed.",
+  "variants": [
+    "L0E0",
+    "L0E1",
+    "L0E2",
+    "L1E0",
+    "L1E1",
+    "L1E2",
+    "L2E0",
+    "L2E1",
+    "L2E2",
+    "L3E0",
+    "L3E1",
+    "L3E2"
+  ],
+  "log_orders": {
+    "L0": "fma(m,-a,y-A)-b/(m+c); current accepted log graph",
+    "L1": "((y-A)-a*m)-b/(m+c); float multiply/subtract, fully unfused",
+    "L2": "fma(m,-a,(y-A)-b/(m+c)); rational first, explicit float subtraction then FMA",
+    "L3": "(y-A)-(a*m+b/(m+c)); float multiply and sum, fully unfused"
+  },
+  "exp_orders": {
+    "E0": "fma(z,-D,p+C)+B/(A-z); current curve-first FMA",
+    "E1": "fma(z,-D,(p+C)+B/(A-z)); source-order rational-first FMA",
+    "E2": "((p+C)+B/(A-z))-D*z; source-order fully unfused"
+  },
+  "precision": "All named/intermediate values are float, std::fma(float,float,float) explicit, -ffp-contract=off and -fno-fast-math. Current float exponent product -.9f*log retained. Bit decoding, clipping, offset and encoding unchanged.",
+  "constants": "Exact existing public/owned float literals and BSD notices in copied FastApproxMath.h; no fitted/arbitrary constants.",
+  "points": {
+    "all_selected_existing_points": 16332,
+    "hypothesis": "current_literal/current_double_Gain",
+    "roles": [
+      "h2-arm64",
+      "reference"
+    ],
+    "levels": [
+      "full",
+      "half"
+    ],
+    "unique_ratio_float_words": 2029,
+    "maximum_enumerated_ratio_words_per_point": 2
+  },
+  "enumeration": "Original bounds method: include1 if low<=1; for high>1 enumerate every positive float word from float(max(low,1)) through float(high), inclusive. Fewer than17 words; no sampled interior omission.",
+  "compatibility": "Necessary min/max overlap with each R_observation_bounds exactly reproduces original flag definition. Also retain exact enumerated-gain-word intersection and every output word; do not bridge discrete gaps silently.",
+  "controls": [
+    "Every L0E0 scalar output equals current C++ FastApproxMath::pow and existing Python fast_pow for every unique input word.",
+    "L0E0 model gain bounds and necessary compatibility flags equal every saved selected point.",
+    "Current own-H2 L0E0 has no necessary failures; preserve every alternative own-H2 failure and reference regression."
+  ],
+  "report": "All12 variants, every point/output-word set, full/half and own/reference summaries, every new failure and closure relative to L0E0. No source/audio candidate follows without substantial closure and separate root GO.",
+  "limitations": "Conditional necessary scalar bounds in one reused startup pair. Full/half are paired amplitude controls; variants are not independently validated models. Primary raw audio scores remain unchanged.",
+  "root_exact_variant_set_message": "4logs x3exps explicitly coordinated before source freeze."
+}

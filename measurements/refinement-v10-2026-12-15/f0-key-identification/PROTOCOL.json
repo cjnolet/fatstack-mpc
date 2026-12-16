@@ -1,0 +1,184 @@
+{
+  "status": "PREPARED_FOR_ROOT_REVIEW_NO_DSP_OR_PLUGIN_OUTPUT",
+  "purpose": "Fresh F0/C0 linked-envelope identification, not independent candidate promotion or whole-plugin identity.",
+  "conditions": {
+    "rates": [
+      44100,
+      48000,
+      96000
+    ],
+    "gain_normalized": [
+      0.5,
+      1
+    ],
+    "gain_plain_db": [
+      0,
+      36
+    ],
+    "companions": [
+      "strong",
+      "low"
+    ],
+    "per_role": 12
+  },
+  "controls": "Fatness0/Color0, nominalOutput0, requestedGain fixed beforeprepare; no events, warmup or output latency compensation.",
+  "history": {
+    "prefix_formula_frames": "ceil(8*rate/256)*256",
+    "prefix_input": "positive zero",
+    "host_block": 128,
+    "prefix_alignment": "An even number of128-frame calls; live carrier begins at global256-frame boundary.",
+    "live_seconds": 2,
+    "tail_seconds": 0.25,
+    "tail_input": "positive zero",
+    "fresh_instance": "Each native API call/actual inputfile starts a fresh instance with identical fixed controls/history; strong and low are separate instances."
+  },
+  "inputs": {
+    "right_period_samples": [
+      1,
+      1,
+      -1,
+      -1
+    ],
+    "left_period_samples": [
+      1,
+      1,
+      -1,
+      1,
+      -1,
+      -1,
+      1,
+      -1
+    ],
+    "G0": {
+      "left_amplitude": 0.0009765625,
+      "right_baseline": 0.0625,
+      "right_pulse": 2
+    },
+    "G36": {
+      "left_amplitude": 0.0000152587890625,
+      "right_baseline": 0.0009765625,
+      "right_pulse": 0.03125
+    },
+    "pulse_live_seconds": [
+      0.4,
+      0.6
+    ],
+    "low_right": "Exactly strongRight/32 throughout entirelive; identicalleft bytes; bothpositivezero prefix/tail."
+  },
+  "primary": "Complete raw float32 stereo at originalsamples/levels, including prefix/startup/pulse/release/tail. No fit, shift, normalization, trim, omittedfailure or per-recording correction.",
+  "phase_windows_live_seconds": {
+    "startup_and_precondition": [
+      0,
+      0.3
+    ],
+    "settled_before_pulse": [
+      0.3,
+      0.4
+    ],
+    "strong_key_pulse": [
+      0.4,
+      0.6
+    ],
+    "release": [
+      0.6,
+      1.75
+    ],
+    "late_baseline": [
+      1.75,
+      2
+    ]
+  },
+  "phase_partition": "Additionally prefix andzeroinputtail; these fixedwindows partition thecomplete recording and never replace its primaryscores.",
+  "guards": {
+    "low_complete_stereo_peak_below_fs": 0.4,
+    "strong_complete_left_peak_below_fs": 0.8,
+    "C0_limiter_knee_start_fs": 0.8896968841552735,
+    "low_left_denominator_above_fs": 0.000001,
+    "denominator_window_live_seconds": [
+      0.3,
+      2
+    ],
+    "input_left_activity_above_idle_multiple": 1.25,
+    "idle_threshold_fs": 0.000009999959729611874,
+    "settled_scaling_windows_live_seconds": [
+      [
+        0.3,
+        0.4
+      ],
+      [
+        1.75,
+        2
+      ]
+    ],
+    "power2_relation": "Literal float32 strongRight ==32*lowRight insettledscalingwindows only.",
+    "left_relation": "Literal strongLeft ==lowLeft insettledscalingwindows only.",
+    "strong_right_limit": "Unrestricted: maycompress/clip; never inverse its saturatedaudio."
+  },
+  "guard_interpretation": "Public headroom/scaling/activity checks support an uncompressedlow companion under theacceptedfeed-forwardF0 peak topology. They do not directly observe proprietarydetectorstate. Low fullpeak<.4 andstrongleft<.8 are complete-recordguards; initialstartupisretained. No constantfilteredcarrier magnitude isassumed. Failedguards remainreported and invalidate conditionalgaininference.",
+  "stop_rules": [
+    "No model/pluginload before ROOT-GO.json binds frozen_before_sha256 andstage.",
+    "Lock all12 nativeH2predictions before any actualoutput.",
+    "Native instrumentguardfailure stops before actual, retainingpredictions/failure.",
+    "ActualARMH2 must equal nativeH2 byteforbyte for all12 before reference.",
+    "ActualH2 instrumentguardfailure stops before reference.",
+    "Referenceguardfailure retainsallrawresults andmarksgaininferenceinvalid; never relaxbounds orrerender."
+  ],
+  "stages": [
+    "prepare_inputs_and_scripts",
+    "freeze_all_source_inputs_controls_artifacts",
+    "root_review_GO",
+    "native12_and_predictionlock",
+    "actualARMH2_12_and_exact_nativeparity",
+    "reference12",
+    "raw_and_guard_analysis"
+  ],
+  "expected_identity": {
+    "native_source_raw_version": 209,
+    "actual_h2_plugin_version": "0.2.9",
+    "reference_plugin_version": "1.4.1.0",
+    "public_ids": "Exact frozenv9 IDlist andrequested/publicnormalizedfloat32words; noautomationeventreadback issue because therearenoevents."
+  },
+  "conditional_gain_identification": {
+    "formula": "For eachfixedsample onquietleft, propagate strict positivefloatoutput roundingcells forstrongandlow: [strongLow/lowHigh,strongHigh/lowLow].",
+    "scope": "Effective scalargain bounds only, conditional onunchangedleftpath anduncompressedlowcompanion; intermediatefloatrounding can invalidate scalar/final-round-onlyprecisionassumption.",
+    "attack_sample_offsets_after_pulse_start": [
+      0,
+      1,
+      2,
+      3,
+      7,
+      15,
+      31,
+      63,
+      127,
+      255,
+      511,
+      1023,
+      2047,
+      4095,
+      8191
+    ],
+    "release_sample_offsets_after_pulse_end": [
+      0,
+      1,
+      2,
+      3,
+      7,
+      15,
+      31,
+      63,
+      127,
+      255,
+      511,
+      1023,
+      2047,
+      4095,
+      8191,
+      16383,
+      32767
+    ],
+    "rule": "Report everyfixedquery, includingnearunity/incompatible/guardfailed; nointervalwidening orsamplefit.",
+    "inverse_law": "Exact publicpower/reciprocal inverse andattack-releasefits requireaseparatefrozenexisting-data analysis. Thecurrent direct-vs-reciprocal hypothesis isnot silentlyselected here."
+  },
+  "limits": "Three rates,two staticGainpositions,C0/F0 only. Identification data can informgeneralstatehypotheses; anycandidate requiresseparate frozenfreshvalidation. No Intel until candidate. No productsourcechange/build/device/network."
+}

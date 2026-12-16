@@ -1,0 +1,23 @@
+{
+  "original_freeze_sha256": "a734a675cc9fa23a457f6ac167acd9631ffbb9e8363190d12c68d729db07b02f",
+  "original_failure": "clang++ could not locate cmath because CLT default libc++ search path is missing. No binary or computed result was created. A subsequent build-lock existence assertion also stopped before output.",
+  "recovery_command": [
+    "/Library/Developer/CommandLineTools/usr/bin/clang++",
+    "-std=c++17",
+    "-O2",
+    "-fno-fast-math",
+    "-ffp-contract=off",
+    "-dynamiclib",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v10-2026-12-15/startup-planning/release_public.cpp",
+    "-isystem",
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+    "-o",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v10-2026-12-15/startup-planning/release_public.dylib"
+  ],
+  "source_unchanged": true,
+  "before_compile_or_math_output": true,
+  "added_header": {
+    "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/cmath",
+    "sha256": "674db2ff4df4ef46441c120dfdef6c309a7c8b942bc4ad5c9bd8ac298ce7269d"
+  }
+}

@@ -1,0 +1,20 @@
+--- raw209/H0
++++ private-standard-log/H1
+@@ -184,7 +184,7 @@
+     static mpc::PluginInfo makeInfo() {
+         mpc::PluginInfo info;
+         info.name = "Fatstack"; info.vendor = "FreqHeads";
+-        info.uniqueId = MPC_FOURCC('C', 'n', 'F', 's'); info.version = 209;
++        info.uniqueId = MPC_FOURCC('C', 'n', 'F', 's'); info.version = 210;
+         info.isInstrument = false; info.numInputs = 2; info.numOutputs = 2;
+         return info;
+     }
+@@ -394,7 +394,7 @@
+                 envelope=std::fma(level>envelope?attack:release,level-envelope,envelope);
+                 const double ratio=envelope/(p[n].threshold*detectorNormalization);
+                 const double reduction=activated && ratio>1
+-                    ?fatstackMath::pow(static_cast<float>(std::min(ratio,double(std::numeric_limits<float>::max()))),-.9f):1;
++                    ?fatstackMath::exp2(-.9f*std::log2(static_cast<float>(std::min(ratio,double(std::numeric_limits<float>::max()))))):1;
+                 for(int ch=0;ch<2;++ch) {
+                     if(compAwake && identifiedHpPair) {
+                         const float input=measuredAudioFloat(a[ch][n]);

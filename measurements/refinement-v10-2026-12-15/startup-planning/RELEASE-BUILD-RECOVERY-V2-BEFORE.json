@@ -1,0 +1,21 @@
+{
+  "original_freeze_sha256": "a734a675cc9fa23a457f6ac167acd9631ffbb9e8363190d12c68d729db07b02f",
+  "previous_failure": "Direct CLT clang with libc++ include still lacked SDK C headers. No binary/computed result. Premature receipt creation left an empty file, retained as RELEASE-BUILD-BEFORE-FAILED-EMPTY.json; analyze stopped parsing it. V2 adds explicit SDK sysroot as platform-only build recovery.",
+  "command": [
+    "/Library/Developer/CommandLineTools/usr/bin/clang++",
+    "-std=c++17",
+    "-O2",
+    "-fno-fast-math",
+    "-ffp-contract=off",
+    "-dynamiclib",
+    "-isysroot",
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+    "-isystem",
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v10-2026-12-15/startup-planning/release_public.cpp",
+    "-o",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v10-2026-12-15/startup-planning/release_public.dylib"
+  ],
+  "source_unchanged": true,
+  "before_compile_or_math_output": true
+}

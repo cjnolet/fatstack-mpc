@@ -1,0 +1,63 @@
+{
+  "source_freeze_sha256": "4a5b580a4d8328c23edecf1ce0e93fa3e89765ecdf0e7a5babe6585fffc9d1b1",
+  "records": [
+    {
+      "role": "H0",
+      "command": [
+        "/usr/bin/clang++",
+        "-std=c++17",
+        "-O3",
+        "-ffp-contract=off",
+        "-fno-fast-math",
+        "-DNDEBUG",
+        "-arch",
+        "arm64",
+        "-mmacosx-version-min=11.0",
+        "-fvisibility=hidden",
+        "-shared",
+        "-dynamiclib",
+        "-isysroot",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+        "-isystem",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+        "-I/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v10-2026-12-15/detector-input-boundary/sources/H0/framework",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v10-2026-12-15/detector-input-boundary/sources/H0/bridge.cpp",
+        "-o",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v10-2026-12-15/detector-input-boundary/H0.dylib"
+      ],
+      "returncode": 0,
+      "seconds": 1.0436310768127441,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "library_sha256": "0b569bf674199d4808584f6e085aa11dbe59ae006e75859ddd9c9eaf7fa6e3de"
+    },
+    {
+      "role": "H1",
+      "command": [
+        "/usr/bin/clang++",
+        "-std=c++17",
+        "-O3",
+        "-ffp-contract=off",
+        "-fno-fast-math",
+        "-DNDEBUG",
+        "-arch",
+        "arm64",
+        "-mmacosx-version-min=11.0",
+        "-fvisibility=hidden",
+        "-shared",
+        "-dynamiclib",
+        "-isysroot",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+        "-isystem",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+        "-I/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v10-2026-12-15/detector-input-boundary/sources/H1/framework",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v10-2026-12-15/detector-input-boundary/sources/H1/bridge.cpp",
+        "-o",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v10-2026-12-15/detector-input-boundary/H1.dylib"
+      ],
+      "returncode": 0,
+      "seconds": 1.1723270416259766,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "library_sha256": "442c5aff8e5d3c311bb0d8055d932c2f7f5ffd9d5b0193a9bd446106cada52eb"
+    }
+  ]
+}

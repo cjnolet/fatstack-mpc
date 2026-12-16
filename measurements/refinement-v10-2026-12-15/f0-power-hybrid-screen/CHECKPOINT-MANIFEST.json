@@ -1,0 +1,628 @@
+{
+  "status": "CLOSED_RESEARCH_NO_PROMOTION_SELECTIVE_TEXT_CHECKPOINT",
+  "study_root": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v10-2026-12-15/f0-power-hybrid-screen",
+  "repository_relative_root": "measurements/refinement-v10-2026-12-15/f0-power-hybrid-screen",
+  "files": {
+    "CHECKPOINT-AUDIT.json": "f3d4eb8619407cb433a06cad9960b6aff2b00df71d5b1b9c10607df028b4bff3",
+    "CHECKPOINT-NOTE.md": "92747a475a54fe887948b650252f8b736baf2500261730708dcd4f2e7ad457aa",
+    "FINAL-AUDIT.json": "cd1d8432250dd7e78a42d50d9332118a91dc1c53c5767c2c3718b4117c6c929e",
+    "FROZEN-BEFORE.json": "d7ede6daad85d1d812ec23330530109fe62d5dacb26d8c522438ebb233ff34ad",
+    "REPORT.md": "1848edcf02684aef245c3d7a2eb862a2c02c961bc526d80228b01704bb26877e",
+    "RESULTS.json": "e253ca34a101bee4827edc8a5a8513a3f432c4341a8f032ee65163a3fad85bb8",
+    "run.py": "2ad7f66b2decfc78048d84457e52175b02c7748baba17ef4934ac2f7f5f7d517"
+  },
+  "entries": [
+    {
+      "path": "CHECKPOINT-AUDIT.json",
+      "sha256": "f3d4eb8619407cb433a06cad9960b6aff2b00df71d5b1b9c10607df028b4bff3",
+      "size_bytes": 716,
+      "kind": "receipt_or_result_or_text"
+    },
+    {
+      "path": "CHECKPOINT-NOTE.md",
+      "sha256": "92747a475a54fe887948b650252f8b736baf2500261730708dcd4f2e7ad457aa",
+      "size_bytes": 469,
+      "kind": "receipt_or_result_or_text"
+    },
+    {
+      "path": "FINAL-AUDIT.json",
+      "sha256": "cd1d8432250dd7e78a42d50d9332118a91dc1c53c5767c2c3718b4117c6c929e",
+      "size_bytes": 547,
+      "kind": "receipt_or_result_or_text"
+    },
+    {
+      "path": "FROZEN-BEFORE.json",
+      "sha256": "d7ede6daad85d1d812ec23330530109fe62d5dacb26d8c522438ebb233ff34ad",
+      "size_bytes": 10600,
+      "kind": "receipt_or_result_or_text"
+    },
+    {
+      "path": "REPORT.md",
+      "sha256": "1848edcf02684aef245c3d7a2eb862a2c02c961bc526d80228b01704bb26877e",
+      "size_bytes": 3714,
+      "kind": "receipt_or_result_or_text"
+    },
+    {
+      "path": "RESULTS.json",
+      "sha256": "e253ca34a101bee4827edc8a5a8513a3f432c4341a8f032ee65163a3fad85bb8",
+      "size_bytes": 8644138,
+      "kind": "receipt_or_result_or_text",
+      "recommended_storage": "lossless_gzip_original_hash_required"
+    },
+    {
+      "path": "run.py",
+      "sha256": "2ad7f66b2decfc78048d84457e52175b02c7748baba17ef4934ac2f7f5f7d517",
+      "size_bytes": 10984,
+      "kind": "source"
+    }
+  ],
+  "selected_files": 7,
+  "selected_bytes": 8671168,
+  "large_json_originals": {
+    "RESULTS.json": {
+      "sha256": "e253ca34a101bee4827edc8a5a8513a3f432c4341a8f032ee65163a3fad85bb8",
+      "size_bytes": 8644138,
+      "suggested_archive_path": "RESULTS.json.gz",
+      "hash_scope": "Original uncompressed bytes. Root must verify gzip decompression equals this SHA/size."
+    }
+  },
+  "large_json_original_count": 1,
+  "large_json_threshold_bytes": 1000000,
+  "files_hashes_are_original_uncompressed_bytes": true,
+  "gzip_action": "Root owns lossless gzip storage; this manifest does not rewrite/compress any original.",
+  "excluded_local_artifacts": [],
+  "excluded_local_artifact_count": 0,
+  "referenced_external_local_artifacts": [
+    {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v10-2026-12-15/power-standard-log/scalar.dylib",
+      "sha256": "6fd85766feb4e52396b1deb783cf7b00e746c131ed10f887dd1f41a58abc9419",
+      "size_bytes": 50048,
+      "artifact_type": "compiled_binary_local_only",
+      "copy_to_checkpoint": false,
+      "recorded_in": [
+        "FROZEN-BEFORE.json"
+      ]
+    },
+    {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v10-2026-12-15/f0-key-float-inverse/traces/r44100-G0/low.npz",
+      "sha256": "6fe95e7b9850df318cf14f66187249ae680dc5007defdce303c14604c11d8510",
+      "size_bytes": 100466,
+      "artifact_type": "array_or_scalar_trace_local_only",
+      "copy_to_checkpoint": false,
+      "zip_members": [
+        {
+          "name": "frame.npy",
+          "uncompressed_bytes": 14264,
+          "stored_bytes": 14264
+        },
+        {
+          "name": "envelope.npy",
+          "uncompressed_bytes": 28400,
+          "stored_bytes": 28400
+        },
+        {
+          "name": "threshold.npy",
+          "uncompressed_bytes": 14264,
+          "stored_bytes": 14264
+        },
+        {
+          "name": "reduction.npy",
+          "uncompressed_bytes": 14264,
+          "stored_bytes": 14264
+        },
+        {
+          "name": "activated.npy",
+          "uncompressed_bytes": 14264,
+          "stored_bytes": 14264
+        },
+        {
+          "name": "comp_awake.npy",
+          "uncompressed_bytes": 14264,
+          "stored_bytes": 14264
+        }
+      ],
+      "metadata_only_no_array_interpretation": true,
+      "recorded_in": [
+        "FROZEN-BEFORE.json"
+      ]
+    },
+    {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v10-2026-12-15/f0-key-float-inverse/traces/r44100-G0/strong.npz",
+      "sha256": "2d9844c9998f722d87bdebbe1196bda274482c13b90aba906e0229797a9d4166",
+      "size_bytes": 100466,
+      "artifact_type": "array_or_scalar_trace_local_only",
+      "copy_to_checkpoint": false,
+      "zip_members": [
+        {
+          "name": "frame.npy",
+          "uncompressed_bytes": 14264,
+          "stored_bytes": 14264
+        },
+        {
+          "name": "envelope.npy",
+          "uncompressed_bytes": 28400,
+          "stored_bytes": 28400
+        },
+        {
+          "name": "threshold.npy",
+          "uncompressed_bytes": 14264,
+          "stored_bytes": 14264
+        },
+        {
+          "name": "reduction.npy",
+          "uncompressed_bytes": 14264,
+          "stored_bytes": 14264
+        },
+        {
+          "name": "activated.npy",
+          "uncompressed_bytes": 14264,
+          "stored_bytes": 14264
+        },
+        {
+          "name": "comp_awake.npy",
+          "uncompressed_bytes": 14264,
+          "stored_bytes": 14264
+        }
+      ],
+      "metadata_only_no_array_interpretation": true,
+      "recorded_in": [
+        "FROZEN-BEFORE.json"
+      ]
+    },
+    {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v10-2026-12-15/f0-key-float-inverse/traces/r44100-G36/low.npz",
+      "sha256": "5b2e20e5f6bdf8f0af4ba4b1abac0d7c0b55a99c1387c5af123f92787bd37761",
+      "size_bytes": 100466,
+      "artifact_type": "array_or_scalar_trace_local_only",
+      "copy_to_checkpoint": false,
+      "zip_members": [
+        {
+          "name": "frame.npy",
+          "uncompressed_bytes": 14264,
+          "stored_bytes": 14264
+        },
+        {
+          "name": "envelope.npy",
+          "uncompressed_bytes": 28400,
+          "stored_bytes": 28400
+        },
+        {
+          "name": "threshold.npy",
+          "uncompressed_bytes": 14264,
+          "stored_bytes": 14264
+        },
+        {
+          "name": "reduction.npy",
+          "uncompressed_bytes": 14264,
+          "stored_bytes": 14264
+        },
+        {
+          "name": "activated.npy",
+          "uncompressed_bytes": 14264,
+          "stored_bytes": 14264
+        },
+        {
+          "name": "comp_awake.npy",
+          "uncompressed_bytes": 14264,
+          "stored_bytes": 14264
+        }
+      ],
+      "metadata_only_no_array_interpretation": true,
+      "recorded_in": [
+        "FROZEN-BEFORE.json"
+      ]
+    },
+    {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v10-2026-12-15/f0-key-float-inverse/traces/r44100-G36/strong.npz",
+      "sha256": "ac2dd34fa44560e4b1f268544d72762e3274cd141a83d0231a46fcecf3639a3c",
+      "size_bytes": 100466,
+      "artifact_type": "array_or_scalar_trace_local_only",
+      "copy_to_checkpoint": false,
+      "zip_members": [
+        {
+          "name": "frame.npy",
+          "uncompressed_bytes": 14264,
+          "stored_bytes": 14264
+        },
+        {
+          "name": "envelope.npy",
+          "uncompressed_bytes": 28400,
+          "stored_bytes": 28400
+        },
+        {
+          "name": "threshold.npy",
+          "uncompressed_bytes": 14264,
+          "stored_bytes": 14264
+        },
+        {
+          "name": "reduction.npy",
+          "uncompressed_bytes": 14264,
+          "stored_bytes": 14264
+        },
+        {
+          "name": "activated.npy",
+          "uncompressed_bytes": 14264,
+          "stored_bytes": 14264
+        },
+        {
+          "name": "comp_awake.npy",
+          "uncompressed_bytes": 14264,
+          "stored_bytes": 14264
+        }
+      ],
+      "metadata_only_no_array_interpretation": true,
+      "recorded_in": [
+        "FROZEN-BEFORE.json"
+      ]
+    },
+    {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v10-2026-12-15/f0-key-float-inverse/traces/r48000-G0/low.npz",
+      "sha256": "0219358710feb2150d00c2e8a1c1cad35baf7eb655637a234cebfe70827f9dfd",
+      "size_bytes": 109146,
+      "artifact_type": "array_or_scalar_trace_local_only",
+      "copy_to_checkpoint": false,
+      "zip_members": [
+        {
+          "name": "frame.npy",
+          "uncompressed_bytes": 15504,
+          "stored_bytes": 15504
+        },
+        {
+          "name": "envelope.npy",
+          "uncompressed_bytes": 30880,
+          "stored_bytes": 30880
+        },
+        {
+          "name": "threshold.npy",
+          "uncompressed_bytes": 15504,
+          "stored_bytes": 15504
+        },
+        {
+          "name": "reduction.npy",
+          "uncompressed_bytes": 15504,
+          "stored_bytes": 15504
+        },
+        {
+          "name": "activated.npy",
+          "uncompressed_bytes": 15504,
+          "stored_bytes": 15504
+        },
+        {
+          "name": "comp_awake.npy",
+          "uncompressed_bytes": 15504,
+          "stored_bytes": 15504
+        }
+      ],
+      "metadata_only_no_array_interpretation": true,
+      "recorded_in": [
+        "FROZEN-BEFORE.json"
+      ]
+    },
+    {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v10-2026-12-15/f0-key-float-inverse/traces/r48000-G0/strong.npz",
+      "sha256": "c91ac2417b669face5caec43eadb0451fbd783f45fd0a3554b260b70e63b6cbc",
+      "size_bytes": 109146,
+      "artifact_type": "array_or_scalar_trace_local_only",
+      "copy_to_checkpoint": false,
+      "zip_members": [
+        {
+          "name": "frame.npy",
+          "uncompressed_bytes": 15504,
+          "stored_bytes": 15504
+        },
+        {
+          "name": "envelope.npy",
+          "uncompressed_bytes": 30880,
+          "stored_bytes": 30880
+        },
+        {
+          "name": "threshold.npy",
+          "uncompressed_bytes": 15504,
+          "stored_bytes": 15504
+        },
+        {
+          "name": "reduction.npy",
+          "uncompressed_bytes": 15504,
+          "stored_bytes": 15504
+        },
+        {
+          "name": "activated.npy",
+          "uncompressed_bytes": 15504,
+          "stored_bytes": 15504
+        },
+        {
+          "name": "comp_awake.npy",
+          "uncompressed_bytes": 15504,
+          "stored_bytes": 15504
+        }
+      ],
+      "metadata_only_no_array_interpretation": true,
+      "recorded_in": [
+        "FROZEN-BEFORE.json"
+      ]
+    },
+    {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v10-2026-12-15/f0-key-float-inverse/traces/r48000-G36/low.npz",
+      "sha256": "b5159686dd6d62c7ef06446d8de6f14331b70c0dc2407db93ecfb07422afaa64",
+      "size_bytes": 109146,
+      "artifact_type": "array_or_scalar_trace_local_only",
+      "copy_to_checkpoint": false,
+      "zip_members": [
+        {
+          "name": "frame.npy",
+          "uncompressed_bytes": 15504,
+          "stored_bytes": 15504
+        },
+        {
+          "name": "envelope.npy",
+          "uncompressed_bytes": 30880,
+          "stored_bytes": 30880
+        },
+        {
+          "name": "threshold.npy",
+          "uncompressed_bytes": 15504,
+          "stored_bytes": 15504
+        },
+        {
+          "name": "reduction.npy",
+          "uncompressed_bytes": 15504,
+          "stored_bytes": 15504
+        },
+        {
+          "name": "activated.npy",
+          "uncompressed_bytes": 15504,
+          "stored_bytes": 15504
+        },
+        {
+          "name": "comp_awake.npy",
+          "uncompressed_bytes": 15504,
+          "stored_bytes": 15504
+        }
+      ],
+      "metadata_only_no_array_interpretation": true,
+      "recorded_in": [
+        "FROZEN-BEFORE.json"
+      ]
+    },
+    {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v10-2026-12-15/f0-key-float-inverse/traces/r48000-G36/strong.npz",
+      "sha256": "8e5ba92e2dce36f755c3d335897f77fb5cc95804b23e8e670c2c57cb477a40dc",
+      "size_bytes": 109146,
+      "artifact_type": "array_or_scalar_trace_local_only",
+      "copy_to_checkpoint": false,
+      "zip_members": [
+        {
+          "name": "frame.npy",
+          "uncompressed_bytes": 15504,
+          "stored_bytes": 15504
+        },
+        {
+          "name": "envelope.npy",
+          "uncompressed_bytes": 30880,
+          "stored_bytes": 30880
+        },
+        {
+          "name": "threshold.npy",
+          "uncompressed_bytes": 15504,
+          "stored_bytes": 15504
+        },
+        {
+          "name": "reduction.npy",
+          "uncompressed_bytes": 15504,
+          "stored_bytes": 15504
+        },
+        {
+          "name": "activated.npy",
+          "uncompressed_bytes": 15504,
+          "stored_bytes": 15504
+        },
+        {
+          "name": "comp_awake.npy",
+          "uncompressed_bytes": 15504,
+          "stored_bytes": 15504
+        }
+      ],
+      "metadata_only_no_array_interpretation": true,
+      "recorded_in": [
+        "FROZEN-BEFORE.json"
+      ]
+    },
+    {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v10-2026-12-15/f0-key-float-inverse/traces/r96000-G0/low.npz",
+      "sha256": "4653bc593e527f7720cd21b8f7a44c6dcbf558d17c163e1bc53df78ed7aff3c6",
+      "size_bytes": 216778,
+      "artifact_type": "array_or_scalar_trace_local_only",
+      "copy_to_checkpoint": false,
+      "zip_members": [
+        {
+          "name": "frame.npy",
+          "uncompressed_bytes": 30880,
+          "stored_bytes": 30880
+        },
+        {
+          "name": "envelope.npy",
+          "uncompressed_bytes": 61632,
+          "stored_bytes": 61632
+        },
+        {
+          "name": "threshold.npy",
+          "uncompressed_bytes": 30880,
+          "stored_bytes": 30880
+        },
+        {
+          "name": "reduction.npy",
+          "uncompressed_bytes": 30880,
+          "stored_bytes": 30880
+        },
+        {
+          "name": "activated.npy",
+          "uncompressed_bytes": 30880,
+          "stored_bytes": 30880
+        },
+        {
+          "name": "comp_awake.npy",
+          "uncompressed_bytes": 30880,
+          "stored_bytes": 30880
+        }
+      ],
+      "metadata_only_no_array_interpretation": true,
+      "recorded_in": [
+        "FROZEN-BEFORE.json"
+      ]
+    },
+    {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v10-2026-12-15/f0-key-float-inverse/traces/r96000-G0/strong.npz",
+      "sha256": "41912b9a5d57167a992d58085ade167de05053d0e43228cfea3c7873ac022721",
+      "size_bytes": 216778,
+      "artifact_type": "array_or_scalar_trace_local_only",
+      "copy_to_checkpoint": false,
+      "zip_members": [
+        {
+          "name": "frame.npy",
+          "uncompressed_bytes": 30880,
+          "stored_bytes": 30880
+        },
+        {
+          "name": "envelope.npy",
+          "uncompressed_bytes": 61632,
+          "stored_bytes": 61632
+        },
+        {
+          "name": "threshold.npy",
+          "uncompressed_bytes": 30880,
+          "stored_bytes": 30880
+        },
+        {
+          "name": "reduction.npy",
+          "uncompressed_bytes": 30880,
+          "stored_bytes": 30880
+        },
+        {
+          "name": "activated.npy",
+          "uncompressed_bytes": 30880,
+          "stored_bytes": 30880
+        },
+        {
+          "name": "comp_awake.npy",
+          "uncompressed_bytes": 30880,
+          "stored_bytes": 30880
+        }
+      ],
+      "metadata_only_no_array_interpretation": true,
+      "recorded_in": [
+        "FROZEN-BEFORE.json"
+      ]
+    },
+    {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v10-2026-12-15/f0-key-float-inverse/traces/r96000-G36/low.npz",
+      "sha256": "8f386b6a08c7ecbc78409476087dc44f5805be1b1f61ecbe1c10549c8df9ce12",
+      "size_bytes": 216778,
+      "artifact_type": "array_or_scalar_trace_local_only",
+      "copy_to_checkpoint": false,
+      "zip_members": [
+        {
+          "name": "frame.npy",
+          "uncompressed_bytes": 30880,
+          "stored_bytes": 30880
+        },
+        {
+          "name": "envelope.npy",
+          "uncompressed_bytes": 61632,
+          "stored_bytes": 61632
+        },
+        {
+          "name": "threshold.npy",
+          "uncompressed_bytes": 30880,
+          "stored_bytes": 30880
+        },
+        {
+          "name": "reduction.npy",
+          "uncompressed_bytes": 30880,
+          "stored_bytes": 30880
+        },
+        {
+          "name": "activated.npy",
+          "uncompressed_bytes": 30880,
+          "stored_bytes": 30880
+        },
+        {
+          "name": "comp_awake.npy",
+          "uncompressed_bytes": 30880,
+          "stored_bytes": 30880
+        }
+      ],
+      "metadata_only_no_array_interpretation": true,
+      "recorded_in": [
+        "FROZEN-BEFORE.json"
+      ]
+    },
+    {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v10-2026-12-15/f0-key-float-inverse/traces/r96000-G36/strong.npz",
+      "sha256": "85c93864ef6a407b557e8671f4bf625f6738565484b3e8fe2dd28fa34e2c785b",
+      "size_bytes": 216778,
+      "artifact_type": "array_or_scalar_trace_local_only",
+      "copy_to_checkpoint": false,
+      "zip_members": [
+        {
+          "name": "frame.npy",
+          "uncompressed_bytes": 30880,
+          "stored_bytes": 30880
+        },
+        {
+          "name": "envelope.npy",
+          "uncompressed_bytes": 61632,
+          "stored_bytes": 61632
+        },
+        {
+          "name": "threshold.npy",
+          "uncompressed_bytes": 30880,
+          "stored_bytes": 30880
+        },
+        {
+          "name": "reduction.npy",
+          "uncompressed_bytes": 30880,
+          "stored_bytes": 30880
+        },
+        {
+          "name": "activated.npy",
+          "uncompressed_bytes": 30880,
+          "stored_bytes": 30880
+        },
+        {
+          "name": "comp_awake.npy",
+          "uncompressed_bytes": 30880,
+          "stored_bytes": 30880
+        }
+      ],
+      "metadata_only_no_array_interpretation": true,
+      "recorded_in": [
+        "FROZEN-BEFORE.json"
+      ]
+    }
+  ],
+  "referenced_external_local_artifact_count": 13,
+  "licenses": {
+    "selected_license_files": [],
+    "selected_full_BSD_notice_headers": [],
+    "root_license": "LICENSE (MIT; existing repository file)",
+    "public_math": "BSD-3-Clause full notice in FastApproxMath.h; existing scalar helper source/header retained by power-standard-log study."
+  },
+  "independent_verification": {
+    "audit_file": "CHECKPOINT-AUDIT.json",
+    "audit_sha256": "f3d4eb8619407cb433a06cad9960b6aff2b00df71d5b1b9c10607df028b4bff3",
+    "frozen_dependencies_unchanged": 35,
+    "saved_H0_trace_word_equality_all4998": true,
+    "saved_H1_active_improve_regress_tie": [
+      636,
+      0,
+      6
+    ],
+    "saved_H1_active_exact_membership": 0,
+    "prior_failed_closure_gate_preserved": true,
+    "scope": "Hash/metadata/serialized-result checks only; no helper evaluation or score recomputation."
+  },
+  "retained_failures": "All failed preparations, source hypotheses, build recoveries and empty failed receipts are selected exactly as retained. No gate relaxed or primary raw recording trimmed.",
+  "scope": "Source/text/license/receipt/results only. No WAV/NPY/NPZ/dylib/object/build or proprietary binary copied.",
+  "no_new_math_audio_fit_or_source_edit": true,
+  "self_excluded": "CHECKPOINT-MANIFEST.json; copy this manifest separately alongside its selected entries."
+}

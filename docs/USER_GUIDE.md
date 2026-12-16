@@ -31,7 +31,7 @@ Higher oversampling reduces aliasing while increasing work. All four engines are
 
 ## Compatibility and installation
 
-Requires MPC OS 3.10.1+ with Enable Enhancements and External Plugin Support. The folder is `FreqHeads - VST - Fatstack`; the UID remains CnFs and all 17 parameter IDs/order are retained. Save projects before restarting the MPC app. Legacy chunk tests verify saved control values; host project lookup across manufacturer/name changes still needs separate confirmation. The 0.2.18 skin/popup behavior was confirmed on MPC XL / OS 3.11.0.12, while local 0.2.21 combines the Gain–Fatness–Color layout with raw 0.2.9 and passes local integration validation; its hardware behavior remains untested. See [build instructions](BUILD.md) and [local integration status](../mpc-skin/INTEGRATION.md).
+Requires MPC OS 3.10.1+ with Enable Enhancements and External Plugin Support. The folder is `FreqHeads - VST - Fatstack`; the UID remains CnFs and all 17 parameter IDs/order are retained. Save projects before restarting the MPC app. Legacy chunk tests verify saved control values; host project lookup across manufacturer/name changes still needs separate confirmation. The 0.2.18 skin/popup behavior was confirmed on MPC XL / OS 3.11.0.12, while local 0.2.21 combines the Gain–Fatness–Color layout with raw 0.2.9 and passes local integration validation; the exact package was subsequently installed with a user-approved app restart, and its hardware UI/audio feedback remains pending ([deployment record](../mpc-skin/integration-v0221/deployment.json)). See [build instructions](BUILD.md) and [local integration status](../mpc-skin/INTEGRATION.md).
 
 ## Gain layout and compatibility
 

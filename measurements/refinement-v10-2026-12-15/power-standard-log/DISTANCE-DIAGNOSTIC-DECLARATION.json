@@ -1,0 +1,18 @@
+{
+  "status": "POST_PRIMARY_DIAGNOSTIC_BEFORE_DISTANCE_AGGREGATES",
+  "purpose": "Quantify magnitudes left outside necessary observed reduction bounds using only fixed scalar word outputs. No additional function evaluation, source/audio model, refit or variant.",
+  "population": "Reference role/full input: all4072eligible existing points, and subset1631 with original H0 compatible=false. No masking of any eligible point.",
+  "distance": "For each already-enumerated gain float word g and observed interval[lo,hi], d(g)=max(lo-g,0,g-hi). Per point distance=min over all enumerated output gain words, plus literal1 only where the fixed original unity branch permits it.",
+  "units": "Dimensionless compressor reduction gain. This is not an audio-sample FS error, exact hidden reduction recovery, or primary whole-plugin score.",
+  "aggregates": "Mean distance; RMS distance=sqrt(mean(distance^2)); maximum distance, plus exact improve/regress/tie counts against H0 for the same fixed population. No fitted alignment/gain/correction.",
+  "trace": "Retain full and half reference903points if present, all existing observation/model bounds and all five existing word sets/distances.",
+  "decision": "Original near-full-closure gate remains failed. This diagnostic cannot promote a candidate or silently change that gate; root may separately decide whether a new frozen whole-model partial-improvement study is worthwhile.",
+  "files": {
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v10-2026-12-15/power-standard-log/distance_diagnostic.py": "66df282b7fd941cd0fdc22c610f23a7310ebcf5aaceb191cc45d84a808e4a787",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v10-2026-12-15/power-operation-order/POINTS-INPUT.json": "7356b67cfa52b497d6e70726c37aa285ca288ef4e084c7b7b7f4b1777938ed2c",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v10-2026-12-15/power-standard-log/RATIO-EVALUATIONS.json": "9931ca9aed1de6e83a932d14c3b0a29162f5fb038ee2dca1853a445731ba73c7",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v10-2026-12-15/power-standard-log/RESULTS.json": "b036df82c22fcfc0be17cb429d02feb279a0cbda1b6b567a0203a42c9df64954",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v10-2026-12-15/power-standard-log/FROZEN-BEFORE-BUILD.json": "2b5debe8734516a35d6267b2c30817758eb2abd91bb19de444a454d7eee7375b",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v10-2026-12-15/power-standard-log/MANIFEST.json": "fd96af138d1f0894bb5f6e3606f215b827f8dcdec2707ee941d578356da5f07b"
+  }
+}

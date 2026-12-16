@@ -1,0 +1,17 @@
+{
+  "stage": "BEFORE_SOURCE_FREEZE_BUILD_OR_FUNCTION_OUTPUT",
+  "attempts": [
+    {
+      "attempt": 1,
+      "command": "python3 run.py freeze",
+      "failure": "System Python lacks numpy; import failed before preparation."
+    },
+    {
+      "attempt": 2,
+      "command": "SDK zigenv Python run.py freeze",
+      "failure": "Hardcoded selected-point count16288 was wrong; full has4072eligible per role, half4094 per role, total16332. Only copied unchanged public header; no function evaluated."
+    }
+  ],
+  "pre_correction_driver_sha256": "dd829a9331eaf9d562e365a8dc9915e03b7e217024ac7747cb3b6405fc7a552b",
+  "correction": "Use actual fixed16332points. All originally requested points remain; no operation graph or bound changed."
+}

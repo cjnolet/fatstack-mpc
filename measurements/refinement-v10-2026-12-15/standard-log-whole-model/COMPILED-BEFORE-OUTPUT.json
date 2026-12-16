@@ -1,0 +1,31 @@
+{
+  "source_freeze_sha256": "8c5cfb11e577d6674a5f8b12507cafe29aae5e4cb5bdcb37e67c09bc0a21773b",
+  "command": [
+    "/usr/bin/clang++",
+    "-std=c++17",
+    "-O3",
+    "-ffp-contract=off",
+    "-fno-fast-math",
+    "-DNDEBUG",
+    "-arch",
+    "arm64",
+    "-mmacosx-version-min=11.0",
+    "-fvisibility=hidden",
+    "-shared",
+    "-dynamiclib",
+    "-isysroot",
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+    "-isystem",
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+    "-I/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v10-2026-12-15/standard-log-whole-model/sources/H1/framework",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v10-2026-12-15/standard-log-whole-model/sources/H1/bridge.cpp",
+    "-o",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v10-2026-12-15/standard-log-whole-model/H1.dylib"
+  ],
+  "returncode": 0,
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "no_library_load_or_audio": true,
+  "H1_library_sha256": "b3d8da74893fa150b44321998a54155243ff112bea68f70c172fe8546139bc3a",
+  "H0_reused_library": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-parameter-candidate/native209-build/render.dylib",
+  "H0_reused_library_sha256": "4af1d673e8f003e7adc243eaef0119b3a8123c9a8f79d1cddf5a3a109bab02fc"
+}

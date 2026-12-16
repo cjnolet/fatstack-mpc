@@ -1,0 +1,3713 @@
+{
+  "scope": "REUSED_NATIVE_SELECTION_NOT_ACTUAL_PLUGIN_OR_FRESH_VALIDATION",
+  "gates": {
+    "baseline58_exact_prior_H2_goldens": true,
+    "all9_temporal_null_H1_exact_H0": true,
+    "ten_static_and_two_quiet_audit_H1_exact_H0": true,
+    "all42_held_confirmations_exact_H0": true,
+    "startup_failure_max_and_RMS_strictly_improve": false,
+    "hot_mean_RMS_strictly_improves_each_rate": false,
+    "no_complete_RMS_regression": false,
+    "no_maximum_increase_above_1e_minus6": true,
+    "no_lost_complete_1e_minus6_pass": true
+  },
+  "all_gates_pass": false,
+  "summary": {
+    "H0_reference": {
+      "recordings": 67,
+      "passes_1e_minus6": 58,
+      "byte_exact": 17,
+      "mean_rmse": 5.938606675088883e-07,
+      "worst_maximum": 7.367134094238281e-05
+    },
+    "H1_reference": {
+      "recordings": 67,
+      "passes_1e_minus6": 58,
+      "byte_exact": 17,
+      "mean_rmse": 5.938611998905969e-07,
+      "worst_maximum": 7.367134094238281e-05
+    }
+  },
+  "hot_means": {
+    "48000": {
+      "H0_reference": 9.448568905522482e-06,
+      "H1_reference": 9.44847612577082e-06
+    },
+    "96000": {
+      "H0_reference": 9.480100895620274e-06,
+      "H1_reference": 9.480211510159174e-06
+    }
+  },
+  "targeted_startup": {
+    "id": "confirmation/r44100/G4/full.wav",
+    "cohort": "v9-confirmation",
+    "family": "static-fresh-history",
+    "rate": 44100,
+    "H0_reference": {
+      "max_abs_error": 6.192922592163086e-05,
+      "rmse": 1.477993589259211e-06,
+      "different_words": 724352,
+      "byte_exact": false,
+      "passes_1e_minus6": false,
+      "maximum_frame_channel": [
+        353927,
+        1
+      ]
+    },
+    "H1_reference": {
+      "max_abs_error": 6.192922592163086e-05,
+      "rmse": 1.477993589259211e-06,
+      "different_words": 724352,
+      "byte_exact": false,
+      "passes_1e_minus6": false,
+      "maximum_frame_channel": [
+        353927,
+        1
+      ]
+    },
+    "H1_H0": {
+      "max_abs_error": 0.0,
+      "rmse": 0.0,
+      "different_words": 0,
+      "byte_exact": true,
+      "passes_1e_minus6": true,
+      "maximum_frame_channel": [
+        0,
+        0
+      ]
+    },
+    "held_H1_H0": {
+      "max_abs_error": 0.0,
+      "rmse": 0.0,
+      "different_words": 0,
+      "byte_exact": true,
+      "passes_1e_minus6": true,
+      "maximum_frame_channel": [
+        0,
+        0
+      ]
+    },
+    "regression": {
+      "RMS": false,
+      "maximum": false,
+      "exact_words": false,
+      "lost_1e_minus6": false
+    }
+  },
+  "regressions": [
+    {
+      "id": "gain-audit/hot-events-48000/F71/probe.wav",
+      "cohort": "v9-gain-audit",
+      "family": "hot-events",
+      "rate": 48000,
+      "H0_reference": {
+        "max_abs_error": 3.236532211303711e-05,
+        "rmse": 4.709400286122273e-06,
+        "different_words": 358994,
+        "byte_exact": false,
+        "passes_1e_minus6": false,
+        "maximum_frame_channel": [
+          233883,
+          0
+        ]
+      },
+      "H1_reference": {
+        "max_abs_error": 3.236532211303711e-05,
+        "rmse": 4.709254785445596e-06,
+        "different_words": 358996,
+        "byte_exact": false,
+        "passes_1e_minus6": false,
+        "maximum_frame_channel": [
+          233883,
+          0
+        ]
+      },
+      "H1_H0": {
+        "max_abs_error": 6.198883056640625e-06,
+        "rmse": 3.732488343735177e-08,
+        "different_words": 95,
+        "byte_exact": false,
+        "passes_1e_minus6": false,
+        "maximum_frame_channel": [
+          147225,
+          0
+        ]
+      },
+      "regression": {
+        "RMS": false,
+        "maximum": false,
+        "exact_words": true,
+        "lost_1e_minus6": false
+      }
+    },
+    {
+      "id": "gain-audit/hot-events-96000/F0/probe.wav",
+      "cohort": "v9-gain-audit",
+      "family": "hot-events",
+      "rate": 96000,
+      "H0_reference": {
+        "max_abs_error": 7.319450378417969e-05,
+        "rmse": 1.4256694013190682e-05,
+        "different_words": 340754,
+        "byte_exact": false,
+        "passes_1e_minus6": false,
+        "maximum_frame_channel": [
+          91302,
+          1
+        ]
+      },
+      "H1_reference": {
+        "max_abs_error": 7.319450378417969e-05,
+        "rmse": 1.4256798991334807e-05,
+        "different_words": 340754,
+        "byte_exact": false,
+        "passes_1e_minus6": false,
+        "maximum_frame_channel": [
+          91302,
+          1
+        ]
+      },
+      "H1_H0": {
+        "max_abs_error": 1.2636184692382812e-05,
+        "rmse": 3.892231556237925e-08,
+        "different_words": 256,
+        "byte_exact": false,
+        "passes_1e_minus6": false,
+        "maximum_frame_channel": [
+          88066,
+          1
+        ]
+      },
+      "regression": {
+        "RMS": true,
+        "maximum": false,
+        "exact_words": false,
+        "lost_1e_minus6": false
+      }
+    },
+    {
+      "id": "gain-audit/hot-events-96000/F71/probe.wav",
+      "cohort": "v9-gain-audit",
+      "family": "hot-events",
+      "rate": 96000,
+      "H0_reference": {
+        "max_abs_error": 3.820657730102539e-05,
+        "rmse": 4.7035077780498665e-06,
+        "different_words": 708005,
+        "byte_exact": false,
+        "passes_1e_minus6": false,
+        "maximum_frame_channel": [
+          12504,
+          0
+        ]
+      },
+      "H1_reference": {
+        "max_abs_error": 3.820657730102539e-05,
+        "rmse": 4.703624028983542e-06,
+        "different_words": 708013,
+        "byte_exact": false,
+        "passes_1e_minus6": false,
+        "maximum_frame_channel": [
+          12504,
+          0
+        ]
+      },
+      "H1_H0": {
+        "max_abs_error": 1.1205673217773438e-05,
+        "rmse": 4.197090157430848e-08,
+        "different_words": 228,
+        "byte_exact": false,
+        "passes_1e_minus6": false,
+        "maximum_frame_channel": [
+          267491,
+          1
+        ]
+      },
+      "regression": {
+        "RMS": true,
+        "maximum": false,
+        "exact_words": true,
+        "lost_1e_minus6": false
+      }
+    }
+  ],
+  "rows": [
+    {
+      "id": "gain-audit/static-48000/G0/probe.wav",
+      "cohort": "v9-gain-audit",
+      "family": "static",
+      "rate": 48000,
+      "H0_reference": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "H1_reference": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "H1_H0": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "regression": {
+        "RMS": false,
+        "maximum": false,
+        "exact_words": false,
+        "lost_1e_minus6": false
+      }
+    },
+    {
+      "id": "gain-audit/static-48000/G1/probe.wav",
+      "cohort": "v9-gain-audit",
+      "family": "static",
+      "rate": 48000,
+      "H0_reference": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "H1_reference": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "H1_H0": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "regression": {
+        "RMS": false,
+        "maximum": false,
+        "exact_words": false,
+        "lost_1e_minus6": false
+      }
+    },
+    {
+      "id": "gain-audit/static-48000/G2/probe.wav",
+      "cohort": "v9-gain-audit",
+      "family": "static",
+      "rate": 48000,
+      "H0_reference": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "H1_reference": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "H1_H0": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "regression": {
+        "RMS": false,
+        "maximum": false,
+        "exact_words": false,
+        "lost_1e_minus6": false
+      }
+    },
+    {
+      "id": "gain-audit/static-48000/G3/probe.wav",
+      "cohort": "v9-gain-audit",
+      "family": "static",
+      "rate": 48000,
+      "H0_reference": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "H1_reference": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "H1_H0": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "regression": {
+        "RMS": false,
+        "maximum": false,
+        "exact_words": false,
+        "lost_1e_minus6": false
+      }
+    },
+    {
+      "id": "gain-audit/static-48000/G4/probe.wav",
+      "cohort": "v9-gain-audit",
+      "family": "static",
+      "rate": 48000,
+      "H0_reference": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "H1_reference": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "H1_H0": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "regression": {
+        "RMS": false,
+        "maximum": false,
+        "exact_words": false,
+        "lost_1e_minus6": false
+      }
+    },
+    {
+      "id": "gain-audit/quiet-events-48000/offgrid/probe.wav",
+      "cohort": "v9-gain-audit",
+      "family": "quiet-events",
+      "rate": 48000,
+      "H0_reference": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "H1_reference": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "H1_H0": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "regression": {
+        "RMS": false,
+        "maximum": false,
+        "exact_words": false,
+        "lost_1e_minus6": false
+      }
+    },
+    {
+      "id": "gain-audit/hot-events-48000/F0/probe.wav",
+      "cohort": "v9-gain-audit",
+      "family": "hot-events",
+      "rate": 48000,
+      "H0_reference": {
+        "max_abs_error": 7.367134094238281e-05,
+        "rmse": 1.418773752492269e-05,
+        "different_words": 172996,
+        "byte_exact": false,
+        "passes_1e_minus6": false,
+        "maximum_frame_channel": [
+          58148,
+          1
+        ]
+      },
+      "H1_reference": {
+        "max_abs_error": 7.367134094238281e-05,
+        "rmse": 1.4187697466096046e-05,
+        "different_words": 172996,
+        "byte_exact": false,
+        "passes_1e_minus6": false,
+        "maximum_frame_channel": [
+          58148,
+          1
+        ]
+      },
+      "H1_H0": {
+        "max_abs_error": 6.318092346191406e-06,
+        "rmse": 3.674054849910465e-08,
+        "different_words": 116,
+        "byte_exact": false,
+        "passes_1e_minus6": false,
+        "maximum_frame_channel": [
+          65550,
+          1
+        ]
+      },
+      "regression": {
+        "RMS": false,
+        "maximum": false,
+        "exact_words": false,
+        "lost_1e_minus6": false
+      }
+    },
+    {
+      "id": "gain-audit/hot-events-48000/F71/probe.wav",
+      "cohort": "v9-gain-audit",
+      "family": "hot-events",
+      "rate": 48000,
+      "H0_reference": {
+        "max_abs_error": 3.236532211303711e-05,
+        "rmse": 4.709400286122273e-06,
+        "different_words": 358994,
+        "byte_exact": false,
+        "passes_1e_minus6": false,
+        "maximum_frame_channel": [
+          233883,
+          0
+        ]
+      },
+      "H1_reference": {
+        "max_abs_error": 3.236532211303711e-05,
+        "rmse": 4.709254785445596e-06,
+        "different_words": 358996,
+        "byte_exact": false,
+        "passes_1e_minus6": false,
+        "maximum_frame_channel": [
+          233883,
+          0
+        ]
+      },
+      "H1_H0": {
+        "max_abs_error": 6.198883056640625e-06,
+        "rmse": 3.732488343735177e-08,
+        "different_words": 95,
+        "byte_exact": false,
+        "passes_1e_minus6": false,
+        "maximum_frame_channel": [
+          147225,
+          0
+        ]
+      },
+      "regression": {
+        "RMS": false,
+        "maximum": false,
+        "exact_words": true,
+        "lost_1e_minus6": false
+      }
+    },
+    {
+      "id": "gain-audit/static-96000/G0/probe.wav",
+      "cohort": "v9-gain-audit",
+      "family": "static",
+      "rate": 96000,
+      "H0_reference": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "H1_reference": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "H1_H0": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "regression": {
+        "RMS": false,
+        "maximum": false,
+        "exact_words": false,
+        "lost_1e_minus6": false
+      }
+    },
+    {
+      "id": "gain-audit/static-96000/G1/probe.wav",
+      "cohort": "v9-gain-audit",
+      "family": "static",
+      "rate": 96000,
+      "H0_reference": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "H1_reference": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "H1_H0": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "regression": {
+        "RMS": false,
+        "maximum": false,
+        "exact_words": false,
+        "lost_1e_minus6": false
+      }
+    },
+    {
+      "id": "gain-audit/static-96000/G2/probe.wav",
+      "cohort": "v9-gain-audit",
+      "family": "static",
+      "rate": 96000,
+      "H0_reference": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "H1_reference": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "H1_H0": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "regression": {
+        "RMS": false,
+        "maximum": false,
+        "exact_words": false,
+        "lost_1e_minus6": false
+      }
+    },
+    {
+      "id": "gain-audit/static-96000/G3/probe.wav",
+      "cohort": "v9-gain-audit",
+      "family": "static",
+      "rate": 96000,
+      "H0_reference": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "H1_reference": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "H1_H0": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "regression": {
+        "RMS": false,
+        "maximum": false,
+        "exact_words": false,
+        "lost_1e_minus6": false
+      }
+    },
+    {
+      "id": "gain-audit/static-96000/G4/probe.wav",
+      "cohort": "v9-gain-audit",
+      "family": "static",
+      "rate": 96000,
+      "H0_reference": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "H1_reference": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "H1_H0": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "regression": {
+        "RMS": false,
+        "maximum": false,
+        "exact_words": false,
+        "lost_1e_minus6": false
+      }
+    },
+    {
+      "id": "gain-audit/quiet-events-96000/offgrid/probe.wav",
+      "cohort": "v9-gain-audit",
+      "family": "quiet-events",
+      "rate": 96000,
+      "H0_reference": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "H1_reference": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "H1_H0": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "regression": {
+        "RMS": false,
+        "maximum": false,
+        "exact_words": false,
+        "lost_1e_minus6": false
+      }
+    },
+    {
+      "id": "gain-audit/hot-events-96000/F0/probe.wav",
+      "cohort": "v9-gain-audit",
+      "family": "hot-events",
+      "rate": 96000,
+      "H0_reference": {
+        "max_abs_error": 7.319450378417969e-05,
+        "rmse": 1.4256694013190682e-05,
+        "different_words": 340754,
+        "byte_exact": false,
+        "passes_1e_minus6": false,
+        "maximum_frame_channel": [
+          91302,
+          1
+        ]
+      },
+      "H1_reference": {
+        "max_abs_error": 7.319450378417969e-05,
+        "rmse": 1.4256798991334807e-05,
+        "different_words": 340754,
+        "byte_exact": false,
+        "passes_1e_minus6": false,
+        "maximum_frame_channel": [
+          91302,
+          1
+        ]
+      },
+      "H1_H0": {
+        "max_abs_error": 1.2636184692382812e-05,
+        "rmse": 3.892231556237925e-08,
+        "different_words": 256,
+        "byte_exact": false,
+        "passes_1e_minus6": false,
+        "maximum_frame_channel": [
+          88066,
+          1
+        ]
+      },
+      "regression": {
+        "RMS": true,
+        "maximum": false,
+        "exact_words": false,
+        "lost_1e_minus6": false
+      }
+    },
+    {
+      "id": "gain-audit/hot-events-96000/F71/probe.wav",
+      "cohort": "v9-gain-audit",
+      "family": "hot-events",
+      "rate": 96000,
+      "H0_reference": {
+        "max_abs_error": 3.820657730102539e-05,
+        "rmse": 4.7035077780498665e-06,
+        "different_words": 708005,
+        "byte_exact": false,
+        "passes_1e_minus6": false,
+        "maximum_frame_channel": [
+          12504,
+          0
+        ]
+      },
+      "H1_reference": {
+        "max_abs_error": 3.820657730102539e-05,
+        "rmse": 4.703624028983542e-06,
+        "different_words": 708013,
+        "byte_exact": false,
+        "passes_1e_minus6": false,
+        "maximum_frame_channel": [
+          12504,
+          0
+        ]
+      },
+      "H1_H0": {
+        "max_abs_error": 1.1205673217773438e-05,
+        "rmse": 4.197090157430848e-08,
+        "different_words": 228,
+        "byte_exact": false,
+        "passes_1e_minus6": false,
+        "maximum_frame_channel": [
+          267491,
+          1
+        ]
+      },
+      "regression": {
+        "RMS": true,
+        "maximum": false,
+        "exact_words": true,
+        "lost_1e_minus6": false
+      }
+    },
+    {
+      "id": "confirmation/r44100/G0/full.wav",
+      "cohort": "v9-confirmation",
+      "family": "static-fresh-history",
+      "rate": 44100,
+      "H0_reference": {
+        "max_abs_error": 2.511324481702104e-13,
+        "rmse": 4.3412701532822455e-15,
+        "different_words": 721138,
+        "byte_exact": false,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          466220,
+          1
+        ]
+      },
+      "H1_reference": {
+        "max_abs_error": 2.511324481702104e-13,
+        "rmse": 4.3412701532822455e-15,
+        "different_words": 721138,
+        "byte_exact": false,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          466220,
+          1
+        ]
+      },
+      "H1_H0": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "held_H1_H0": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "regression": {
+        "RMS": false,
+        "maximum": false,
+        "exact_words": false,
+        "lost_1e_minus6": false
+      }
+    },
+    {
+      "id": "confirmation/r44100/G0/half.wav",
+      "cohort": "v9-confirmation",
+      "family": "static-fresh-history",
+      "rate": 44100,
+      "H0_reference": {
+        "max_abs_error": 1.255662240851052e-13,
+        "rmse": 2.1974875482757747e-15,
+        "different_words": 721138,
+        "byte_exact": false,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          466220,
+          1
+        ]
+      },
+      "H1_reference": {
+        "max_abs_error": 1.255662240851052e-13,
+        "rmse": 2.1974875482757747e-15,
+        "different_words": 721138,
+        "byte_exact": false,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          466220,
+          1
+        ]
+      },
+      "H1_H0": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "held_H1_H0": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "regression": {
+        "RMS": false,
+        "maximum": false,
+        "exact_words": false,
+        "lost_1e_minus6": false
+      }
+    },
+    {
+      "id": "confirmation/r44100/G1/full.wav",
+      "cohort": "v9-confirmation",
+      "family": "static-fresh-history",
+      "rate": 44100,
+      "H0_reference": {
+        "max_abs_error": 1.9948487306464813e-12,
+        "rmse": 3.4484274569192213e-14,
+        "different_words": 721138,
+        "byte_exact": false,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          466221,
+          1
+        ]
+      },
+      "H1_reference": {
+        "max_abs_error": 1.9948487306464813e-12,
+        "rmse": 3.4484274569192213e-14,
+        "different_words": 721138,
+        "byte_exact": false,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          466221,
+          1
+        ]
+      },
+      "H1_H0": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "held_H1_H0": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "regression": {
+        "RMS": false,
+        "maximum": false,
+        "exact_words": false,
+        "lost_1e_minus6": false
+      }
+    },
+    {
+      "id": "confirmation/r44100/G1/half.wav",
+      "cohort": "v9-confirmation",
+      "family": "static-fresh-history",
+      "rate": 44100,
+      "H0_reference": {
+        "max_abs_error": 9.974243653232406e-13,
+        "rmse": 1.7455442744818702e-14,
+        "different_words": 721138,
+        "byte_exact": false,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          466221,
+          1
+        ]
+      },
+      "H1_reference": {
+        "max_abs_error": 9.974243653232406e-13,
+        "rmse": 1.7455442744818702e-14,
+        "different_words": 721138,
+        "byte_exact": false,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          466221,
+          1
+        ]
+      },
+      "H1_H0": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "held_H1_H0": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "regression": {
+        "RMS": false,
+        "maximum": false,
+        "exact_words": false,
+        "lost_1e_minus6": false
+      }
+    },
+    {
+      "id": "confirmation/r44100/G2/full.wav",
+      "cohort": "v9-confirmation",
+      "family": "static-fresh-history",
+      "rate": 44100,
+      "H0_reference": {
+        "max_abs_error": 1.5852208434807835e-11,
+        "rmse": 2.739145985921373e-13,
+        "different_words": 721138,
+        "byte_exact": false,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          466222,
+          1
+        ]
+      },
+      "H1_reference": {
+        "max_abs_error": 1.5852208434807835e-11,
+        "rmse": 2.739145985921373e-13,
+        "different_words": 721138,
+        "byte_exact": false,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          466222,
+          1
+        ]
+      },
+      "H1_H0": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "held_H1_H0": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "regression": {
+        "RMS": false,
+        "maximum": false,
+        "exact_words": false,
+        "lost_1e_minus6": false
+      }
+    },
+    {
+      "id": "confirmation/r44100/G2/half.wav",
+      "cohort": "v9-confirmation",
+      "family": "static-fresh-history",
+      "rate": 44100,
+      "H0_reference": {
+        "max_abs_error": 7.926104217403918e-12,
+        "rmse": 1.386516243448476e-13,
+        "different_words": 721138,
+        "byte_exact": false,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          466222,
+          1
+        ]
+      },
+      "H1_reference": {
+        "max_abs_error": 7.926104217403918e-12,
+        "rmse": 1.386516243448476e-13,
+        "different_words": 721138,
+        "byte_exact": false,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          466222,
+          1
+        ]
+      },
+      "H1_H0": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "held_H1_H0": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "regression": {
+        "RMS": false,
+        "maximum": false,
+        "exact_words": false,
+        "lost_1e_minus6": false
+      }
+    },
+    {
+      "id": "confirmation/r44100/G3/full.wav",
+      "cohort": "v9-confirmation",
+      "family": "static-fresh-history",
+      "rate": 44100,
+      "H0_reference": {
+        "max_abs_error": 1.2585132935782894e-10,
+        "rmse": 2.175760009975014e-12,
+        "different_words": 721138,
+        "byte_exact": false,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          466222,
+          1
+        ]
+      },
+      "H1_reference": {
+        "max_abs_error": 1.2585132935782894e-10,
+        "rmse": 2.175760009975014e-12,
+        "different_words": 721138,
+        "byte_exact": false,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          466222,
+          1
+        ]
+      },
+      "H1_H0": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "held_H1_H0": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "regression": {
+        "RMS": false,
+        "maximum": false,
+        "exact_words": false,
+        "lost_1e_minus6": false
+      }
+    },
+    {
+      "id": "confirmation/r44100/G3/half.wav",
+      "cohort": "v9-confirmation",
+      "family": "static-fresh-history",
+      "rate": 44100,
+      "H0_reference": {
+        "max_abs_error": 6.292566467891447e-11,
+        "rmse": 1.1013398633551112e-12,
+        "different_words": 721138,
+        "byte_exact": false,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          466222,
+          1
+        ]
+      },
+      "H1_reference": {
+        "max_abs_error": 6.292566467891447e-11,
+        "rmse": 1.1013398633551112e-12,
+        "different_words": 721138,
+        "byte_exact": false,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          466222,
+          1
+        ]
+      },
+      "H1_H0": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "held_H1_H0": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "regression": {
+        "RMS": false,
+        "maximum": false,
+        "exact_words": false,
+        "lost_1e_minus6": false
+      }
+    },
+    {
+      "id": "confirmation/r44100/G4/full.wav",
+      "cohort": "v9-confirmation",
+      "family": "static-fresh-history",
+      "rate": 44100,
+      "H0_reference": {
+        "max_abs_error": 6.192922592163086e-05,
+        "rmse": 1.477993589259211e-06,
+        "different_words": 724352,
+        "byte_exact": false,
+        "passes_1e_minus6": false,
+        "maximum_frame_channel": [
+          353927,
+          1
+        ]
+      },
+      "H1_reference": {
+        "max_abs_error": 6.192922592163086e-05,
+        "rmse": 1.477993589259211e-06,
+        "different_words": 724352,
+        "byte_exact": false,
+        "passes_1e_minus6": false,
+        "maximum_frame_channel": [
+          353927,
+          1
+        ]
+      },
+      "H1_H0": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "held_H1_H0": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "regression": {
+        "RMS": false,
+        "maximum": false,
+        "exact_words": false,
+        "lost_1e_minus6": false
+      }
+    },
+    {
+      "id": "confirmation/r44100/G4/half.wav",
+      "cohort": "v9-confirmation",
+      "family": "static-fresh-history",
+      "rate": 44100,
+      "H0_reference": {
+        "max_abs_error": 5.960464477539063e-08,
+        "rmse": 4.2847706525170073e-10,
+        "different_words": 721187,
+        "byte_exact": false,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          353120,
+          1
+        ]
+      },
+      "H1_reference": {
+        "max_abs_error": 5.960464477539063e-08,
+        "rmse": 4.2847706525170073e-10,
+        "different_words": 721187,
+        "byte_exact": false,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          353120,
+          1
+        ]
+      },
+      "H1_H0": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "held_H1_H0": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "regression": {
+        "RMS": false,
+        "maximum": false,
+        "exact_words": false,
+        "lost_1e_minus6": false
+      }
+    },
+    {
+      "id": "confirmation/r44100/G5/full.wav",
+      "cohort": "v9-confirmation",
+      "family": "static-fresh-history",
+      "rate": 44100,
+      "H0_reference": {
+        "max_abs_error": 6.439293542825908e-13,
+        "rmse": 1.1129999113738045e-14,
+        "different_words": 721136,
+        "byte_exact": false,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          466222,
+          1
+        ]
+      },
+      "H1_reference": {
+        "max_abs_error": 6.439293542825908e-13,
+        "rmse": 1.1129999113738045e-14,
+        "different_words": 721136,
+        "byte_exact": false,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          466222,
+          1
+        ]
+      },
+      "H1_H0": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "held_H1_H0": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "regression": {
+        "RMS": false,
+        "maximum": false,
+        "exact_words": false,
+        "lost_1e_minus6": false
+      }
+    },
+    {
+      "id": "confirmation/r44100/G5/half.wav",
+      "cohort": "v9-confirmation",
+      "family": "static-fresh-history",
+      "rate": 44100,
+      "H0_reference": {
+        "max_abs_error": 3.219646771412954e-13,
+        "rmse": 5.633849523620168e-15,
+        "different_words": 721138,
+        "byte_exact": false,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          466222,
+          1
+        ]
+      },
+      "H1_reference": {
+        "max_abs_error": 3.219646771412954e-13,
+        "rmse": 5.633849523620168e-15,
+        "different_words": 721138,
+        "byte_exact": false,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          466222,
+          1
+        ]
+      },
+      "H1_H0": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "held_H1_H0": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "regression": {
+        "RMS": false,
+        "maximum": false,
+        "exact_words": false,
+        "lost_1e_minus6": false
+      }
+    },
+    {
+      "id": "confirmation/r44100/G6/full.wav",
+      "cohort": "v9-confirmation",
+      "family": "static-fresh-history",
+      "rate": 44100,
+      "H0_reference": {
+        "max_abs_error": 5.960464477539063e-08,
+        "rmse": 4.1515766927953024e-10,
+        "different_words": 721184,
+        "byte_exact": false,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          353120,
+          1
+        ]
+      },
+      "H1_reference": {
+        "max_abs_error": 5.960464477539063e-08,
+        "rmse": 4.1515766927953024e-10,
+        "different_words": 721184,
+        "byte_exact": false,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          353120,
+          1
+        ]
+      },
+      "H1_H0": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "held_H1_H0": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "regression": {
+        "RMS": false,
+        "maximum": false,
+        "exact_words": false,
+        "lost_1e_minus6": false
+      }
+    },
+    {
+      "id": "confirmation/r44100/G6/half.wav",
+      "cohort": "v9-confirmation",
+      "family": "static-fresh-history",
+      "rate": 44100,
+      "H0_reference": {
+        "max_abs_error": 2.5136159820249304e-10,
+        "rmse": 4.3984276175324236e-12,
+        "different_words": 721138,
+        "byte_exact": false,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          466222,
+          1
+        ]
+      },
+      "H1_reference": {
+        "max_abs_error": 2.5136159820249304e-10,
+        "rmse": 4.3984276175324236e-12,
+        "different_words": 721138,
+        "byte_exact": false,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          466222,
+          1
+        ]
+      },
+      "H1_H0": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "held_H1_H0": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "regression": {
+        "RMS": false,
+        "maximum": false,
+        "exact_words": false,
+        "lost_1e_minus6": false
+      }
+    },
+    {
+      "id": "confirmation/r48000/G0/full.wav",
+      "cohort": "v9-confirmation",
+      "family": "static-fresh-history",
+      "rate": 48000,
+      "H0_reference": {
+        "max_abs_error": 2.3897550605056495e-14,
+        "rmse": 5.835800940706207e-16,
+        "different_words": 783859,
+        "byte_exact": false,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          508454,
+          0
+        ]
+      },
+      "H1_reference": {
+        "max_abs_error": 2.3897550605056495e-14,
+        "rmse": 5.835800940706207e-16,
+        "different_words": 783859,
+        "byte_exact": false,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          508454,
+          0
+        ]
+      },
+      "H1_H0": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "held_H1_H0": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "regression": {
+        "RMS": false,
+        "maximum": false,
+        "exact_words": false,
+        "lost_1e_minus6": false
+      }
+    },
+    {
+      "id": "confirmation/r48000/G0/half.wav",
+      "cohort": "v9-confirmation",
+      "family": "static-fresh-history",
+      "rate": 48000,
+      "H0_reference": {
+        "max_abs_error": 1.1948775302528247e-14,
+        "rmse": 3.784208071610584e-16,
+        "different_words": 783859,
+        "byte_exact": false,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          508454,
+          0
+        ]
+      },
+      "H1_reference": {
+        "max_abs_error": 1.1948775302528247e-14,
+        "rmse": 3.784208071610584e-16,
+        "different_words": 783859,
+        "byte_exact": false,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          508454,
+          0
+        ]
+      },
+      "H1_H0": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "held_H1_H0": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "regression": {
+        "RMS": false,
+        "maximum": false,
+        "exact_words": false,
+        "lost_1e_minus6": false
+      }
+    },
+    {
+      "id": "confirmation/r48000/G1/full.wav",
+      "cohort": "v9-confirmation",
+      "family": "static-fresh-history",
+      "rate": 48000,
+      "H0_reference": {
+        "max_abs_error": 1.8984813721090177e-13,
+        "rmse": 4.635378530536713e-15,
+        "different_words": 783859,
+        "byte_exact": false,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          508455,
+          0
+        ]
+      },
+      "H1_reference": {
+        "max_abs_error": 1.8984813721090177e-13,
+        "rmse": 4.635378530536713e-15,
+        "different_words": 783859,
+        "byte_exact": false,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          508455,
+          0
+        ]
+      },
+      "H1_H0": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "held_H1_H0": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "regression": {
+        "RMS": false,
+        "maximum": false,
+        "exact_words": false,
+        "lost_1e_minus6": false
+      }
+    },
+    {
+      "id": "confirmation/r48000/G1/half.wav",
+      "cohort": "v9-confirmation",
+      "family": "static-fresh-history",
+      "rate": 48000,
+      "H0_reference": {
+        "max_abs_error": 9.492406860545088e-14,
+        "rmse": 3.005828111662765e-15,
+        "different_words": 783859,
+        "byte_exact": false,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          508455,
+          0
+        ]
+      },
+      "H1_reference": {
+        "max_abs_error": 9.492406860545088e-14,
+        "rmse": 3.005828111662765e-15,
+        "different_words": 783859,
+        "byte_exact": false,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          508455,
+          0
+        ]
+      },
+      "H1_H0": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "held_H1_H0": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "regression": {
+        "RMS": false,
+        "maximum": false,
+        "exact_words": false,
+        "lost_1e_minus6": false
+      }
+    },
+    {
+      "id": "confirmation/r48000/G2/full.wav",
+      "cohort": "v9-confirmation",
+      "family": "static-fresh-history",
+      "rate": 48000,
+      "H0_reference": {
+        "max_abs_error": 1.5081269566508126e-12,
+        "rmse": 3.682151755536116e-14,
+        "different_words": 783859,
+        "byte_exact": false,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          508455,
+          0
+        ]
+      },
+      "H1_reference": {
+        "max_abs_error": 1.5081269566508126e-12,
+        "rmse": 3.682151755536116e-14,
+        "different_words": 783859,
+        "byte_exact": false,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          508455,
+          0
+        ]
+      },
+      "H1_H0": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "held_H1_H0": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "regression": {
+        "RMS": false,
+        "maximum": false,
+        "exact_words": false,
+        "lost_1e_minus6": false
+      }
+    },
+    {
+      "id": "confirmation/r48000/G2/half.wav",
+      "cohort": "v9-confirmation",
+      "family": "static-fresh-history",
+      "rate": 48000,
+      "H0_reference": {
+        "max_abs_error": 7.540634783254063e-13,
+        "rmse": 2.3876807865317824e-14,
+        "different_words": 783859,
+        "byte_exact": false,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          508455,
+          0
+        ]
+      },
+      "H1_reference": {
+        "max_abs_error": 7.540634783254063e-13,
+        "rmse": 2.3876807865317824e-14,
+        "different_words": 783859,
+        "byte_exact": false,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          508455,
+          0
+        ]
+      },
+      "H1_H0": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "held_H1_H0": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "regression": {
+        "RMS": false,
+        "maximum": false,
+        "exact_words": false,
+        "lost_1e_minus6": false
+      }
+    },
+    {
+      "id": "confirmation/r48000/G3/full.wav",
+      "cohort": "v9-confirmation",
+      "family": "static-fresh-history",
+      "rate": 48000,
+      "H0_reference": {
+        "max_abs_error": 1.1993961379630491e-11,
+        "rmse": 2.9248704358755595e-13,
+        "different_words": 783859,
+        "byte_exact": false,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          508455,
+          0
+        ]
+      },
+      "H1_reference": {
+        "max_abs_error": 1.1993961379630491e-11,
+        "rmse": 2.9248704358755595e-13,
+        "different_words": 783859,
+        "byte_exact": false,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          508455,
+          0
+        ]
+      },
+      "H1_H0": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "held_H1_H0": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "regression": {
+        "RMS": false,
+        "maximum": false,
+        "exact_words": false,
+        "lost_1e_minus6": false
+      }
+    },
+    {
+      "id": "confirmation/r48000/G3/half.wav",
+      "cohort": "v9-confirmation",
+      "family": "static-fresh-history",
+      "rate": 48000,
+      "H0_reference": {
+        "max_abs_error": 5.9969806898152456e-12,
+        "rmse": 1.89658589896387e-13,
+        "different_words": 783859,
+        "byte_exact": false,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          508455,
+          0
+        ]
+      },
+      "H1_reference": {
+        "max_abs_error": 5.9969806898152456e-12,
+        "rmse": 1.89658589896387e-13,
+        "different_words": 783859,
+        "byte_exact": false,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          508455,
+          0
+        ]
+      },
+      "H1_H0": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "held_H1_H0": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "regression": {
+        "RMS": false,
+        "maximum": false,
+        "exact_words": false,
+        "lost_1e_minus6": false
+      }
+    },
+    {
+      "id": "confirmation/r48000/G4/full.wav",
+      "cohort": "v9-confirmation",
+      "family": "static-fresh-history",
+      "rate": 48000,
+      "H0_reference": {
+        "max_abs_error": 9.5042196335271e-11,
+        "rmse": 2.323157700168204e-12,
+        "different_words": 783859,
+        "byte_exact": false,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          508455,
+          0
+        ]
+      },
+      "H1_reference": {
+        "max_abs_error": 9.5042196335271e-11,
+        "rmse": 2.323157700168204e-12,
+        "different_words": 783859,
+        "byte_exact": false,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          508455,
+          0
+        ]
+      },
+      "H1_H0": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "held_H1_H0": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "regression": {
+        "RMS": false,
+        "maximum": false,
+        "exact_words": false,
+        "lost_1e_minus6": false
+      }
+    },
+    {
+      "id": "confirmation/r48000/G4/half.wav",
+      "cohort": "v9-confirmation",
+      "family": "static-fresh-history",
+      "rate": 48000,
+      "H0_reference": {
+        "max_abs_error": 4.75210981676355e-11,
+        "rmse": 1.506459003930148e-12,
+        "different_words": 783859,
+        "byte_exact": false,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          508455,
+          0
+        ]
+      },
+      "H1_reference": {
+        "max_abs_error": 4.75210981676355e-11,
+        "rmse": 1.506459003930148e-12,
+        "different_words": 783859,
+        "byte_exact": false,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          508455,
+          0
+        ]
+      },
+      "H1_H0": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "held_H1_H0": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "regression": {
+        "RMS": false,
+        "maximum": false,
+        "exact_words": false,
+        "lost_1e_minus6": false
+      }
+    },
+    {
+      "id": "confirmation/r48000/G5/full.wav",
+      "cohort": "v9-confirmation",
+      "family": "static-fresh-history",
+      "rate": 48000,
+      "H0_reference": {
+        "max_abs_error": 6.13398221105399e-14,
+        "rmse": 1.496201423663751e-15,
+        "different_words": 783859,
+        "byte_exact": false,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          508455,
+          0
+        ]
+      },
+      "H1_reference": {
+        "max_abs_error": 6.13398221105399e-14,
+        "rmse": 1.496201423663751e-15,
+        "different_words": 783859,
+        "byte_exact": false,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          508455,
+          0
+        ]
+      },
+      "H1_H0": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "held_H1_H0": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "regression": {
+        "RMS": false,
+        "maximum": false,
+        "exact_words": false,
+        "lost_1e_minus6": false
+      }
+    },
+    {
+      "id": "confirmation/r48000/G5/half.wav",
+      "cohort": "v9-confirmation",
+      "family": "static-fresh-history",
+      "rate": 48000,
+      "H0_reference": {
+        "max_abs_error": 3.066991105526995e-14,
+        "rmse": 9.702019031134617e-16,
+        "different_words": 783859,
+        "byte_exact": false,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          508455,
+          0
+        ]
+      },
+      "H1_reference": {
+        "max_abs_error": 3.066991105526995e-14,
+        "rmse": 9.702019031134617e-16,
+        "different_words": 783859,
+        "byte_exact": false,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          508455,
+          0
+        ]
+      },
+      "H1_H0": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "held_H1_H0": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "regression": {
+        "RMS": false,
+        "maximum": false,
+        "exact_words": false,
+        "lost_1e_minus6": false
+      }
+    },
+    {
+      "id": "confirmation/r48000/G6/full.wav",
+      "cohort": "v9-confirmation",
+      "family": "static-fresh-history",
+      "rate": 48000,
+      "H0_reference": {
+        "max_abs_error": 4.786215868080035e-11,
+        "rmse": 1.168106251119532e-12,
+        "different_words": 783859,
+        "byte_exact": false,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          508455,
+          0
+        ]
+      },
+      "H1_reference": {
+        "max_abs_error": 4.786215868080035e-11,
+        "rmse": 1.168106251119532e-12,
+        "different_words": 783859,
+        "byte_exact": false,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          508455,
+          0
+        ]
+      },
+      "H1_H0": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "held_H1_H0": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "regression": {
+        "RMS": false,
+        "maximum": false,
+        "exact_words": false,
+        "lost_1e_minus6": false
+      }
+    },
+    {
+      "id": "confirmation/r48000/G6/half.wav",
+      "cohort": "v9-confirmation",
+      "family": "static-fresh-history",
+      "rate": 48000,
+      "H0_reference": {
+        "max_abs_error": 2.3931079340400174e-11,
+        "rmse": 7.574656641819127e-13,
+        "different_words": 783859,
+        "byte_exact": false,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          508455,
+          0
+        ]
+      },
+      "H1_reference": {
+        "max_abs_error": 2.3931079340400174e-11,
+        "rmse": 7.574656641819127e-13,
+        "different_words": 783859,
+        "byte_exact": false,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          508455,
+          0
+        ]
+      },
+      "H1_H0": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "held_H1_H0": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "regression": {
+        "RMS": false,
+        "maximum": false,
+        "exact_words": false,
+        "lost_1e_minus6": false
+      }
+    },
+    {
+      "id": "confirmation/r96000/G0/full.wav",
+      "cohort": "v9-confirmation",
+      "family": "static-fresh-history",
+      "rate": 96000,
+      "H0_reference": {
+        "max_abs_error": 3.2009950245992513e-12,
+        "rmse": 7.200613854594376e-14,
+        "different_words": 1573167,
+        "byte_exact": false,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          1014223,
+          0
+        ]
+      },
+      "H1_reference": {
+        "max_abs_error": 3.2009950245992513e-12,
+        "rmse": 7.200613854594376e-14,
+        "different_words": 1573167,
+        "byte_exact": false,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          1014223,
+          0
+        ]
+      },
+      "H1_H0": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "held_H1_H0": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "regression": {
+        "RMS": false,
+        "maximum": false,
+        "exact_words": false,
+        "lost_1e_minus6": false
+      }
+    },
+    {
+      "id": "confirmation/r96000/G0/half.wav",
+      "cohort": "v9-confirmation",
+      "family": "static-fresh-history",
+      "rate": 96000,
+      "H0_reference": {
+        "max_abs_error": 2.001232513038076e-12,
+        "rmse": 4.69090335151399e-14,
+        "different_words": 1573133,
+        "byte_exact": false,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          1015133,
+          0
+        ]
+      },
+      "H1_reference": {
+        "max_abs_error": 2.001232513038076e-12,
+        "rmse": 4.69090335151399e-14,
+        "different_words": 1573133,
+        "byte_exact": false,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          1015133,
+          0
+        ]
+      },
+      "H1_H0": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "held_H1_H0": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "regression": {
+        "RMS": false,
+        "maximum": false,
+        "exact_words": false,
+        "lost_1e_minus6": false
+      }
+    },
+    {
+      "id": "confirmation/r96000/G1/full.wav",
+      "cohort": "v9-confirmation",
+      "family": "static-fresh-history",
+      "rate": 96000,
+      "H0_reference": {
+        "max_abs_error": 2.5423219085496385e-11,
+        "rmse": 5.719683830082738e-13,
+        "different_words": 1573167,
+        "byte_exact": false,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          1014222,
+          0
+        ]
+      },
+      "H1_reference": {
+        "max_abs_error": 2.5423219085496385e-11,
+        "rmse": 5.719683830082738e-13,
+        "different_words": 1573167,
+        "byte_exact": false,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          1014222,
+          0
+        ]
+      },
+      "H1_H0": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "held_H1_H0": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "regression": {
+        "RMS": false,
+        "maximum": false,
+        "exact_words": false,
+        "lost_1e_minus6": false
+      }
+    },
+    {
+      "id": "confirmation/r96000/G1/half.wav",
+      "cohort": "v9-confirmation",
+      "family": "static-fresh-history",
+      "rate": 96000,
+      "H0_reference": {
+        "max_abs_error": 1.589617326658299e-11,
+        "rmse": 3.7261309692763223e-13,
+        "different_words": 1573132,
+        "byte_exact": false,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          1015131,
+          0
+        ]
+      },
+      "H1_reference": {
+        "max_abs_error": 1.589617326658299e-11,
+        "rmse": 3.7261309692763223e-13,
+        "different_words": 1573132,
+        "byte_exact": false,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          1015131,
+          0
+        ]
+      },
+      "H1_H0": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "held_H1_H0": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "regression": {
+        "RMS": false,
+        "maximum": false,
+        "exact_words": false,
+        "lost_1e_minus6": false
+      }
+    },
+    {
+      "id": "confirmation/r96000/G2/full.wav",
+      "cohort": "v9-confirmation",
+      "family": "static-fresh-history",
+      "rate": 96000,
+      "H0_reference": {
+        "max_abs_error": 2.0196466721245088e-10,
+        "rmse": 4.543364658827279e-12,
+        "different_words": 1573167,
+        "byte_exact": false,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          1014222,
+          0
+        ]
+      },
+      "H1_reference": {
+        "max_abs_error": 2.0196466721245088e-10,
+        "rmse": 4.543364658827279e-12,
+        "different_words": 1573167,
+        "byte_exact": false,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          1014222,
+          0
+        ]
+      },
+      "H1_H0": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "held_H1_H0": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "regression": {
+        "RMS": false,
+        "maximum": false,
+        "exact_words": false,
+        "lost_1e_minus6": false
+      }
+    },
+    {
+      "id": "confirmation/r96000/G2/half.wav",
+      "cohort": "v9-confirmation",
+      "family": "static-fresh-history",
+      "rate": 96000,
+      "H0_reference": {
+        "max_abs_error": 1.262669968582486e-10,
+        "rmse": 2.959823529460794e-12,
+        "different_words": 1573133,
+        "byte_exact": false,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          1015133,
+          0
+        ]
+      },
+      "H1_reference": {
+        "max_abs_error": 1.262669968582486e-10,
+        "rmse": 2.959823529460794e-12,
+        "different_words": 1573133,
+        "byte_exact": false,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          1015133,
+          0
+        ]
+      },
+      "H1_H0": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "held_H1_H0": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "regression": {
+        "RMS": false,
+        "maximum": false,
+        "exact_words": false,
+        "lost_1e_minus6": false
+      }
+    },
+    {
+      "id": "confirmation/r96000/G3/full.wav",
+      "cohort": "v9-confirmation",
+      "family": "static-fresh-history",
+      "rate": 96000,
+      "H0_reference": {
+        "max_abs_error": 1.6041212802520022e-09,
+        "rmse": 3.60892993540635e-11,
+        "different_words": 1573167,
+        "byte_exact": false,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          1014221,
+          0
+        ]
+      },
+      "H1_reference": {
+        "max_abs_error": 1.6041212802520022e-09,
+        "rmse": 3.60892993540635e-11,
+        "different_words": 1573167,
+        "byte_exact": false,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          1014221,
+          0
+        ]
+      },
+      "H1_H0": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "held_H1_H0": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "regression": {
+        "RMS": false,
+        "maximum": false,
+        "exact_words": false,
+        "lost_1e_minus6": false
+      }
+    },
+    {
+      "id": "confirmation/r96000/G3/half.wav",
+      "cohort": "v9-confirmation",
+      "family": "static-fresh-history",
+      "rate": 96000,
+      "H0_reference": {
+        "max_abs_error": 1.002973704089527e-09,
+        "rmse": 2.3510741969194754e-11,
+        "different_words": 1573133,
+        "byte_exact": false,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          1015131,
+          0
+        ]
+      },
+      "H1_reference": {
+        "max_abs_error": 1.002973704089527e-09,
+        "rmse": 2.3510741969194754e-11,
+        "different_words": 1573133,
+        "byte_exact": false,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          1015131,
+          0
+        ]
+      },
+      "H1_H0": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "held_H1_H0": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "regression": {
+        "RMS": false,
+        "maximum": false,
+        "exact_words": false,
+        "lost_1e_minus6": false
+      }
+    },
+    {
+      "id": "confirmation/r96000/G4/full.wav",
+      "cohort": "v9-confirmation",
+      "family": "static-fresh-history",
+      "rate": 96000,
+      "H0_reference": {
+        "max_abs_error": 1.274383976124227e-08,
+        "rmse": 2.8666558084274723e-10,
+        "different_words": 1573167,
+        "byte_exact": false,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          1014222,
+          0
+        ]
+      },
+      "H1_reference": {
+        "max_abs_error": 1.274383976124227e-08,
+        "rmse": 2.8666558084274723e-10,
+        "different_words": 1573167,
+        "byte_exact": false,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          1014222,
+          0
+        ]
+      },
+      "H1_H0": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "held_H1_H0": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "regression": {
+        "RMS": false,
+        "maximum": false,
+        "exact_words": false,
+        "lost_1e_minus6": false
+      }
+    },
+    {
+      "id": "confirmation/r96000/G4/half.wav",
+      "cohort": "v9-confirmation",
+      "family": "static-fresh-history",
+      "rate": 96000,
+      "H0_reference": {
+        "max_abs_error": 7.966946213855408e-09,
+        "rmse": 1.867504023845682e-10,
+        "different_words": 1573133,
+        "byte_exact": false,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          1015132,
+          0
+        ]
+      },
+      "H1_reference": {
+        "max_abs_error": 7.966946213855408e-09,
+        "rmse": 1.867504023845682e-10,
+        "different_words": 1573133,
+        "byte_exact": false,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          1015132,
+          0
+        ]
+      },
+      "H1_H0": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "held_H1_H0": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "regression": {
+        "RMS": false,
+        "maximum": false,
+        "exact_words": false,
+        "lost_1e_minus6": false
+      }
+    },
+    {
+      "id": "confirmation/r96000/G5/full.wav",
+      "cohort": "v9-confirmation",
+      "family": "static-fresh-history",
+      "rate": 96000,
+      "H0_reference": {
+        "max_abs_error": 8.206768598029157e-12,
+        "rmse": 1.8461079511707534e-13,
+        "different_words": 1573167,
+        "byte_exact": false,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          1014223,
+          0
+        ]
+      },
+      "H1_reference": {
+        "max_abs_error": 8.206768598029157e-12,
+        "rmse": 1.8461079511707534e-13,
+        "different_words": 1573167,
+        "byte_exact": false,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          1014223,
+          0
+        ]
+      },
+      "H1_H0": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "held_H1_H0": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "regression": {
+        "RMS": false,
+        "maximum": false,
+        "exact_words": false,
+        "lost_1e_minus6": false
+      }
+    },
+    {
+      "id": "confirmation/r96000/G5/half.wav",
+      "cohort": "v9-confirmation",
+      "family": "static-fresh-history",
+      "rate": 96000,
+      "H0_reference": {
+        "max_abs_error": 5.130673663700236e-12,
+        "rmse": 1.2026701633651929e-13,
+        "different_words": 1573133,
+        "byte_exact": false,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          1015131,
+          0
+        ]
+      },
+      "H1_reference": {
+        "max_abs_error": 5.130673663700236e-12,
+        "rmse": 1.2026701633651929e-13,
+        "different_words": 1573133,
+        "byte_exact": false,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          1015131,
+          0
+        ]
+      },
+      "H1_H0": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "held_H1_H0": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "regression": {
+        "RMS": false,
+        "maximum": false,
+        "exact_words": false,
+        "lost_1e_minus6": false
+      }
+    },
+    {
+      "id": "confirmation/r96000/G6/full.wav",
+      "cohort": "v9-confirmation",
+      "family": "static-fresh-history",
+      "rate": 96000,
+      "H0_reference": {
+        "max_abs_error": 6.4073901739902794e-09,
+        "rmse": 1.4412865582561712e-10,
+        "different_words": 1573167,
+        "byte_exact": false,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          1014222,
+          0
+        ]
+      },
+      "H1_reference": {
+        "max_abs_error": 6.4073901739902794e-09,
+        "rmse": 1.4412865582561712e-10,
+        "different_words": 1573167,
+        "byte_exact": false,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          1014222,
+          0
+        ]
+      },
+      "H1_H0": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "held_H1_H0": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "regression": {
+        "RMS": false,
+        "maximum": false,
+        "exact_words": false,
+        "lost_1e_minus6": false
+      }
+    },
+    {
+      "id": "confirmation/r96000/G6/half.wav",
+      "cohort": "v9-confirmation",
+      "family": "static-fresh-history",
+      "rate": 96000,
+      "H0_reference": {
+        "max_abs_error": 4.005642040283419e-09,
+        "rmse": 9.389409109278798e-11,
+        "different_words": 1573133,
+        "byte_exact": false,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          1015133,
+          0
+        ]
+      },
+      "H1_reference": {
+        "max_abs_error": 4.005642040283419e-09,
+        "rmse": 9.389409109278798e-11,
+        "different_words": 1573133,
+        "byte_exact": false,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          1015133,
+          0
+        ]
+      },
+      "H1_H0": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "held_H1_H0": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "regression": {
+        "RMS": false,
+        "maximum": false,
+        "exact_words": false,
+        "lost_1e_minus6": false
+      }
+    },
+    {
+      "id": "temporal-null/F0/weak",
+      "cohort": "v8-temporal-null",
+      "family": "C0-G0-null",
+      "rate": 96000,
+      "H0_reference": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "H1_reference": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "H1_H0": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "regression": {
+        "RMS": false,
+        "maximum": false,
+        "exact_words": false,
+        "lost_1e_minus6": false
+      }
+    },
+    {
+      "id": "temporal-null/F0/keyA",
+      "cohort": "v8-temporal-null",
+      "family": "C0-G0-null",
+      "rate": 96000,
+      "H0_reference": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "H1_reference": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "H1_H0": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "regression": {
+        "RMS": false,
+        "maximum": false,
+        "exact_words": false,
+        "lost_1e_minus6": false
+      }
+    },
+    {
+      "id": "temporal-null/F0/keyB",
+      "cohort": "v8-temporal-null",
+      "family": "C0-G0-null",
+      "rate": 96000,
+      "H0_reference": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "H1_reference": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "H1_H0": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "regression": {
+        "RMS": false,
+        "maximum": false,
+        "exact_words": false,
+        "lost_1e_minus6": false
+      }
+    },
+    {
+      "id": "temporal-null/F100/weak",
+      "cohort": "v8-temporal-null",
+      "family": "C0-G0-null",
+      "rate": 96000,
+      "H0_reference": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "H1_reference": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "H1_H0": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "regression": {
+        "RMS": false,
+        "maximum": false,
+        "exact_words": false,
+        "lost_1e_minus6": false
+      }
+    },
+    {
+      "id": "temporal-null/F100/keyA",
+      "cohort": "v8-temporal-null",
+      "family": "C0-G0-null",
+      "rate": 96000,
+      "H0_reference": {
+        "max_abs_error": 1.7762184143066406e-05,
+        "rmse": 1.125269087262002e-07,
+        "different_words": 13893,
+        "byte_exact": false,
+        "passes_1e_minus6": false,
+        "maximum_frame_channel": [
+          265251,
+          1
+        ]
+      },
+      "H1_reference": {
+        "max_abs_error": 1.7762184143066406e-05,
+        "rmse": 1.125269087262002e-07,
+        "different_words": 13893,
+        "byte_exact": false,
+        "passes_1e_minus6": false,
+        "maximum_frame_channel": [
+          265251,
+          1
+        ]
+      },
+      "H1_H0": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "regression": {
+        "RMS": false,
+        "maximum": false,
+        "exact_words": false,
+        "lost_1e_minus6": false
+      }
+    },
+    {
+      "id": "temporal-null/F100/keyB",
+      "cohort": "v8-temporal-null",
+      "family": "C0-G0-null",
+      "rate": 96000,
+      "H0_reference": {
+        "max_abs_error": 1.7940998077392578e-05,
+        "rmse": 1.1339137662199874e-07,
+        "different_words": 20553,
+        "byte_exact": false,
+        "passes_1e_minus6": false,
+        "maximum_frame_channel": [
+          264988,
+          1
+        ]
+      },
+      "H1_reference": {
+        "max_abs_error": 1.7940998077392578e-05,
+        "rmse": 1.1339137662199874e-07,
+        "different_words": 20553,
+        "byte_exact": false,
+        "passes_1e_minus6": false,
+        "maximum_frame_channel": [
+          264988,
+          1
+        ]
+      },
+      "H1_H0": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "regression": {
+        "RMS": false,
+        "maximum": false,
+        "exact_words": false,
+        "lost_1e_minus6": false
+      }
+    },
+    {
+      "id": "temporal-null/F0_to100/weak",
+      "cohort": "v8-temporal-null",
+      "family": "C0-G0-null",
+      "rate": 96000,
+      "H0_reference": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "H1_reference": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "H1_H0": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "regression": {
+        "RMS": false,
+        "maximum": false,
+        "exact_words": false,
+        "lost_1e_minus6": false
+      }
+    },
+    {
+      "id": "temporal-null/F0_to100/keyA",
+      "cohort": "v8-temporal-null",
+      "family": "C0-G0-null",
+      "rate": 96000,
+      "H0_reference": {
+        "max_abs_error": 1.7762184143066406e-05,
+        "rmse": 1.1239409263498282e-07,
+        "different_words": 10498,
+        "byte_exact": false,
+        "passes_1e_minus6": false,
+        "maximum_frame_channel": [
+          265251,
+          1
+        ]
+      },
+      "H1_reference": {
+        "max_abs_error": 1.7762184143066406e-05,
+        "rmse": 1.1239409263498282e-07,
+        "different_words": 10498,
+        "byte_exact": false,
+        "passes_1e_minus6": false,
+        "maximum_frame_channel": [
+          265251,
+          1
+        ]
+      },
+      "H1_H0": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "regression": {
+        "RMS": false,
+        "maximum": false,
+        "exact_words": false,
+        "lost_1e_minus6": false
+      }
+    },
+    {
+      "id": "temporal-null/F0_to100/keyB",
+      "cohort": "v8-temporal-null",
+      "family": "C0-G0-null",
+      "rate": 96000,
+      "H0_reference": {
+        "max_abs_error": 1.7940998077392578e-05,
+        "rmse": 1.1338113606073873e-07,
+        "different_words": 15944,
+        "byte_exact": false,
+        "passes_1e_minus6": false,
+        "maximum_frame_channel": [
+          264988,
+          1
+        ]
+      },
+      "H1_reference": {
+        "max_abs_error": 1.7940998077392578e-05,
+        "rmse": 1.1338113606073873e-07,
+        "different_words": 15944,
+        "byte_exact": false,
+        "passes_1e_minus6": false,
+        "maximum_frame_channel": [
+          264988,
+          1
+        ]
+      },
+      "H1_H0": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "different_words": 0,
+        "byte_exact": true,
+        "passes_1e_minus6": true,
+        "maximum_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "regression": {
+        "RMS": false,
+        "maximum": false,
+        "exact_words": false,
+        "lost_1e_minus6": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "status": "BEFORE_BUILD_OR_NEW_SCALAR_OUTPUT",
+  "scope": "One fixed five-way reused scalar discriminator, not model/audio/promotion.",
+  "variants": {
+    "H0": "Current fatstackMath::pow(floatratio,-.9f)",
+    "H1": "fastExp2(float(-.9f*float(std::log2(floatratio))))",
+    "H2": "fastExp2(float(-.9*std::log2(double(floatratio))))",
+    "H3": "fastDecibels(float(-18.f*float(std::log10(floatratio))))",
+    "H4": "fastDecibels(float(-18.*std::log10(double(floatratio))))"
+  },
+  "constant_scope": "Only exact requested -.9f/-.9/-18.f/-18. literals; public existing exp2/decibels unchanged. No standard exponential/pow substitution.",
+  "precision": "std::log2(float)/std::log10(float) overloads return float in H1/H3; H2/H4 calculate standard log and multiply in double then cast to float. All accepted exp2/decibels operations retain their existing explicit float/FMA order; contraction off.",
+  "input": "Same immutable2029ratio words and16332 existing current_literal/current_double_Gain own/reference full/half points; at most2words per point. Original inclusive float-bound enumeration and unity branch retained.",
+  "fixed": "Envelope/coordinate/Gain/threshold/normalization/ratio bounds unchanged; production/Gain helper and prior evidence/archive sources untouched.",
+  "controls": "H0 word table must equal prior C++ positive word table, frozen Python fast_pow and every saved gain-bound/necessary-compatibility flag; ownH0 has0necessary failures.",
+  "metrics": "Retain necessary min/max overlap and exact enumerated gain-word intersection, all variants and regression/closure frames. Bounds-only identification; immutable waveform scores unchanged.",
+  "gate": "No source/audio candidate without near-full closure and separate root decision. All four predeclared variants retained even on failure; no expansion under this freeze."
+}

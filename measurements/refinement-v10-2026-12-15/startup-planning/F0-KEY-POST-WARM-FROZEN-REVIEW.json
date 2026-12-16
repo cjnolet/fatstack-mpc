@@ -1,0 +1,187 @@
+{
+  "new_freeze_sha256": "62626be05851b95101b1174b521ebb5b7fe8c1d2c889de85a159b4c131f9be81",
+  "new_dependencies_verified": 138,
+  "old_dependencies_verified": 87,
+  "all12native_file_rawhashes_verified": true,
+  "old_inputs_jobs_and_plans_exactly_reused": true,
+  "old_failed_guard_outcome_preserved": true,
+  "native_guard_rows": [
+    {
+      "job": "r44100-G0",
+      "low_full_peak": 0.9885520935058594,
+      "original_complete_guard_pass": false,
+      "low_postwarm_peak": 0.07120499759912491,
+      "strong_left_postwarm_peak": 0.0011016428470611572,
+      "low_left_min": 0.0010896277381107211,
+      "matched_guards": [
+        {
+          "frames": [
+            366254,
+            370664
+          ],
+          "right32": true,
+          "leftsame": true
+        },
+        {
+          "frames": [
+            430199,
+            441224
+          ],
+          "right32": true,
+          "leftsame": true
+        }
+      ],
+      "new_conditional_guard_pass": true
+    },
+    {
+      "job": "r44100-G36",
+      "low_full_peak": 0.9885520935058594,
+      "original_complete_guard_pass": false,
+      "low_postwarm_peak": 0.07019834965467453,
+      "strong_left_postwarm_peak": 0.001086068688891828,
+      "low_left_min": 0.0010742231970652938,
+      "matched_guards": [
+        {
+          "frames": [
+            366254,
+            370664
+          ],
+          "right32": true,
+          "leftsame": true
+        },
+        {
+          "frames": [
+            430199,
+            441224
+          ],
+          "right32": true,
+          "leftsame": true
+        }
+      ],
+      "new_conditional_guard_pass": true
+    },
+    {
+      "job": "r48000-G0",
+      "low_full_peak": 0.07112143933773041,
+      "original_complete_guard_pass": true,
+      "low_postwarm_peak": 0.07112143933773041,
+      "strong_left_postwarm_peak": 0.0011019958183169365,
+      "low_left_min": 0.001089280704036355,
+      "matched_guards": [
+        {
+          "frames": [
+            398400,
+            403200
+          ],
+          "right32": true,
+          "leftsame": true
+        },
+        {
+          "frames": [
+            468000,
+            480000
+          ],
+          "right32": true,
+          "leftsame": true
+        }
+      ],
+      "new_conditional_guard_pass": true
+    },
+    {
+      "job": "r48000-G36",
+      "low_full_peak": 0.07011597603559494,
+      "original_complete_guard_pass": true,
+      "low_postwarm_peak": 0.07011597603559494,
+      "strong_left_postwarm_peak": 0.0010864166542887688,
+      "low_left_min": 0.0010738811688497663,
+      "matched_guards": [
+        {
+          "frames": [
+            398400,
+            403200
+          ],
+          "right32": true,
+          "leftsame": true
+        },
+        {
+          "frames": [
+            468000,
+            480000
+          ],
+          "right32": true,
+          "leftsame": true
+        }
+      ],
+      "new_conditional_guard_pass": true
+    },
+    {
+      "job": "r96000-G0",
+      "low_full_peak": 0.07066125422716141,
+      "original_complete_guard_pass": true,
+      "low_postwarm_peak": 0.07066125422716141,
+      "strong_left_postwarm_peak": 0.0010996500495821238,
+      "low_left_min": 0.0010916468454524875,
+      "matched_guards": [
+        {
+          "frames": [
+            796800,
+            806400
+          ],
+          "right32": true,
+          "leftsame": true
+        },
+        {
+          "frames": [
+            936000,
+            960000
+          ],
+          "right32": true,
+          "leftsame": true
+        }
+      ],
+      "new_conditional_guard_pass": true
+    },
+    {
+      "job": "r96000-G36",
+      "low_full_peak": 0.06966229528188705,
+      "original_complete_guard_pass": true,
+      "low_postwarm_peak": 0.06966229528188705,
+      "strong_left_postwarm_peak": 0.0010841039475053549,
+      "low_left_min": 0.0010762140154838562,
+      "matched_guards": [
+        {
+          "frames": [
+            796800,
+            806400
+          ],
+          "right32": true,
+          "leftsame": true
+        },
+        {
+          "frames": [
+            936000,
+            960000
+          ],
+          "right32": true,
+          "leftsame": true
+        }
+      ],
+      "new_conditional_guard_pass": true
+    }
+  ],
+  "concurrent_root_GO_observed": true,
+  "initial_review_race": "An absence-of-GO assertion stopped after dependency checks because root had meanwhile issued the new hash-bound GO. It produced no result/source/output changes. This completed review accurately reports current stage state without inspecting new actual/reference audio.",
+  "methodology": "PASS for separately narrowed postwarm identification. Complete rawscores include knowncoldclipping; original instrument remainsfailed. Narrowdomain selectedonknownnativeoutcomes, not unseenvalidation.",
+  "causal_limit": "Lowlateheadroom alone doesnot proveprior envelope recovered. Pre-pulse exactsameLeft/right32x plus accepted uncapped linkedpeakF0topology are essentialconditionalcontrols; no directinternalstate proof. Coldstate stillruns throughcompleteinstances.",
+  "precision_limit": "Finalroundonlyratios descriptiveendtoendonly. LaterexactR inverse requiresseparateallfloatmodel/freezebeforecomputedresults.",
+  "contract_review": [
+    "freshinstancesfixedcontrols-beforeprepare/reset/noevents/nohostwarmup",
+    "newROOTGObindsnewSHA",
+    "oldnativeverifydoesnotreinterpretoldguardaspass",
+    "all12completeactualH2/nativebyteparityandlateguardsbeforereference",
+    "referenceguardfailretainsfullrawmetricsandinvalidatesqueries",
+    "no sourcechange/rerender/trim/gaincorrection"
+  ],
+  "verdict": "PASS_CONDITIONAL_IDENTIFICATION_ONLY",
+  "review_actions": "Read/hash/input/nativeguardinspectiononly. No DSPload,trace,sourceedit,newrender,device/network/Git."
+}

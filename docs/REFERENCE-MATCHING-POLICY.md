@@ -35,9 +35,21 @@ dynamics mismatches must continue to be reported honestly.
 
 The raw 0.2.9 Gain correction passes its fresh encoding gates; 42/42 held windows are bitwise exact, while only 41/42 complete recordings pass 1e−6 FS and none is wholly bitwise identical. The remaining startup case and broad Color/dynamics errors remain open. These finite Gain results do not establish whole-plugin identity.
 
-The other chat owns MPC UI, catalog publication and device feedback. Do not
-install or restart the MPC from this work stream. Preserve and reconcile its
+The other chat owns MPC UI, catalog publication and device feedback. Device
+installation/restart requires an explicit instruction for that action and build.
+The user subsequently requested the exact0.2.21 installation here and approved
+restart after saving; see mpc-skin/integration-v0221/deployment.json. That completed
+authorization does not cover a new candidate or automatic future updates. Preserve and reconcile its
 committed UI changes before a later common-core package; no DSP package may
 overwrite its device work implicitly. Commit and push completed work to the
 existing codex branch without force-pushing. Task-only unsigned commits remain
 authorized; global Git signing configuration must remain unchanged.
+
+Iteration10 rejects detector-input rounding and the standard-log compressor
+candidate under their original complete-record gates. The latter improves a
+startup case and isolated reduction constraints but regresses hot automation,
+Color and temporal conditions. Keep raw209/MPC0.2.21; do not promote from a
+diagnostic improvement alone. The new all-float reduction constraints remain
+conditional on their documented reference graph, not observations of private
+reference state. Complete raw scoring, all failed gates and lossless evidence
+storage remain mandatory. See measurements/refinement-v10-2026-12-15/README.md.

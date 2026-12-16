@@ -1,0 +1,20 @@
+{
+  "status": "READ_ONLY_SOURCE_FREEZE_NO_CANDIDATE_CREATED",
+  "files": {
+    "/Users/cnolet/.codex/worktrees/fatstack-scalar-028/FATSTACK/plugins/Fatstack/src/Fatstack.cpp": "094ab6adf4a71f3d5a1e1dfc22bfb137eb2d880c4c1735dfb26636ef736d7b5b",
+    "/Users/cnolet/.codex/worktrees/fatstack-scalar-028/FATSTACK/plugins/Fatstack/src/FastApproxMath.h": "045045860b5fbb610c57577b8781e4450ddf5c80eace18657dce2f45b2df6ed4",
+    "/Users/cnolet/.codex/worktrees/fatstack-scalar-028/FATSTACK/plugins/Fatstack/src/FloatGainMapping.h": "04ab6e7f012c8677919fbc17dac1b23def030954ed98313dda9c5cd18d37a54c",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-parameter-candidate/native209-build/bridge.cpp": "cb6e63770045f65b4cbe4b551c151840b9006af7799c85cfddd9302585e734f9",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-unity-v028/native208-build/model.cpp": "3f53c1836f6db809ad06b54a6d879a044a6ec0235cca815382773bee091ae3e1",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-unity-v028/native208-build/bridge.cpp": "e91d1a8219d7e66cd062dd671aec58bfbd4258939f0cff4dc47738b35ddca332",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/unseen-scalar-v028/native208-build/model.cpp": "6bd2c88957a42fce6d155fd3069ef574a9cfae05f980886b9f2de4dbe5c138cd",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v8-2026-12-15/coefficient-history-feasibility/REFERENCE-OPERANDS.json": "876939c2c5222fe28cceb05fc2b9d3b6f3c46a65d5d4e1e9938c103a4def6f7d",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v10-2026-12-15/power-reciprocal-planning/prepare_metadata.py": "8031b489f36a37647f81adb736d4927387604b2e698c0082630a9d7a106093ec",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v10-2026-12-15/power-reciprocal-planning/README.md": "396c8a7fed458184144db68703e0eec48602a45cb8f459e3c359b2cbf088cd5c"
+  },
+  "raw209_vs_unity208": "Exact textual equality after reverting only version209\u2192208 and Gain declared range\u00b136\u2192\u00b124.",
+  "Gain_center_argument": "Both ranges decode normalized .5 to plain+0 exactly. Current H2 gainNormalised(+0) returns .5; the old SDK linear inverse also returns .5. No noncenter Gain is eligible.",
+  "golden_limit": "This is source/parameter containment, not a new current-H2 audio byte comparison. Conditional old outputs remain unverified as current goldens until current H0 render matches.",
+  "pre_unity_limit": "Older scalar208 differs in unity-aware Color handling; its outputs are diagnostic provenance only, not current-H0 goldens.",
+  "source_diff": "--- unity208\n+++ raw209\n@@ -184,7 +184,7 @@\n     static mpc::PluginInfo makeInfo() {\n         mpc::PluginInfo info;\n         info.name = \"Fatstack\"; info.vendor = \"FreqHeads\";\n-        info.uniqueId = MPC_FOURCC('C', 'n', 'F', 's'); info.version = 208;\n+        info.uniqueId = MPC_FOURCC('C', 'n', 'F', 's'); info.version = 209;\n         info.isInstrument = false; info.numInputs = 2; info.numOutputs = 2;\n         return info;\n     }\n@@ -193,7 +193,7 @@\n         addParam(floatParam(\"output\", \"Output\", -24.f, 6.f, 0.f, \"dB\", 1));\n         addParam(floatParam(\"fatness\", \"Fatness\", 0.f, 100.f, 0.f, \"%\", 0));\n         addParam(floatParam(\"color\", \"Color\", 0.f, 100.f, 0.f, \"%\", 0));\n-        addParam(floatParam(\"gain\", \"Gain\", -24.f, 24.f, 0.f, \"dB\", 1));\n+        addParam(floatParam(\"gain\", \"Gain\", -36.f, 36.f, 0.f, \"dB\", 1));\n         addProgram(\"Init\", {0, 0, 0, 0});\n         addProgram(\"House Bass\", {-3, 55, 35, 0});\n         addProgram(\"Drum Bus\", {-3, 35, 55, 0});\n"
+}

@@ -1,0 +1,68 @@
+{
+  "status": "PREPARE_ONLY_NO_TRACE_OR_INVERSE_RESULTS",
+  "purpose": "Conditional exact all-float reduction-word constraints on retained F0/C0 identification recordings; not candidate validation.",
+  "old_failed_study": {
+    "root": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v10-2026-12-15/f0-key-identification",
+    "freeze_sha256": "28fa04338b192e344f2c12b110f6c2234a6a4fa27bc58268ed57dafff0848d2c",
+    "native_failure_sha256": "aeb2c47cd4d188731ef6f8cdd44f7041f92b1f7d55d85e775f67cdcb596c7dc4",
+    "result": "Original complete-cold instrument remains FAILED."
+  },
+  "postwarm_capture": {
+    "root": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v10-2026-12-15/f0-key-post-warm",
+    "freeze_sha256": "62626be05851b95101b1174b521ebb5b7fe8c1d2c889de85a159b4c131f9be81",
+    "raw_source_version": 209,
+    "raw_source_sha256": "094ab6adf4a71f3d5a1e1dfc22bfb137eb2d880c4c1735dfb26636ef736d7b5b",
+    "new_capture_binding": "Final freeze must bind completed H2/reference receipts, outputs, all metadata and guards. No trace/inverse before root GO on that freeze."
+  },
+  "float_graph": {
+    "Q": "IEEEbinary32 round-to-nearest ties-to-even. Use measured normal quiet-left samples; no interval widening.",
+    "X": "Unobserved positive magnitude of float sample AFTER Gain cast; common strong/low path is a conditional assumption.",
+    "low": "Q(Q(Q(X*B)*L)*C)",
+    "strong": "Q(Q(Q(Q(X*R)*B)*L)*C)",
+    "B": 1.1219635009765625,
+    "L": 1.011566162109375,
+    "C": 0.9885520935058594,
+    "R_domain_real": [
+      0,
+      1.0001
+    ],
+    "R_domain_float_rule": "All nonnegative finite binary32 words <= the real upper endpoint1.0001; use greatest binary32 value not exceeding that endpoint.",
+    "reason_above_unity": "Public negative-power approximation may slightly exceed1 just above threshold; do not assume R<=1."
+  },
+  "inverse": "Invert complete positive-float X preimage of low word using monotone binary search; enumerate EVERY admissible X word. For each X invert complete R float-word interval through the strong graph. Merge only overlapping/adjacent integer-word intervals; retain exact unions/counts and every incompatibility. No fitted X,R, gain correction or analytic final-round-only shortcut.",
+  "query_set": "QUERYSET.json fixed before trace/inverse; every original128-frame call end in live.3..2s, alljobs/roles. Not original32queries.",
+  "guards": "Bind existing postwarm low/quiet-left headroom/denominator/matched-left/right32x checks separately per native,H2,reference pair. Failed guards retain query rows as invalid, without widening. SharedLeft/uncompressedlow remain reference-conditional.",
+  "owned_instrument": {
+    "changes": [
+      "Exactly one model private: becomes public:; no process arithmetic edit.",
+      "Bridge retains the same lifecycle, parameter syncing, process calls and audio copy; only renamed ABI, capacity checks and post-process scalar copies are added. Stripping the marked blocks/signature/name must reconstruct baseline bridge byte-for-byte."
+    ],
+    "trace_fields": [
+      "global last frame of each original hostcall",
+      "dsp.envelope",
+      "dsp.thresholdState",
+      "derived currentR from unchanged envelope/(threshold*detectorNormalization), same activated/ratio branch/publicpower",
+      "activated",
+      "compressor awake after call"
+    ],
+    "limitation": "These are owned-source states, not observed reference states. Fixed F0/C0 postwarm domain makes block-end threshold/envelope sufficient for the last applied reduction.",
+    "no_trace_interpretation_until": "Every one of12 complete instrumented native audio arrays equals old saved native AND new actual H2 recording bit-for-bit. Stop on first mismatch, preserve failed audio/traces.",
+    "positive_controls": "At every native/H2 query, low trace R must be exactly1, activated/compawake true, and strong traced R must belong to inferred exact union. Verify every own control before reference inversion."
+  },
+  "retention": "All complete raw recordings/primaryscores and originalcoldfailures stay unchanged. No new reference renders, no product/source/Git/device/network action. Traces/inverses are local identification only.",
+  "stage_order": [
+    "prepare/sourcefreeze",
+    "owned helper compile only",
+    "pin helper+completed capture artifacts in final freeze",
+    "root final GO",
+    "trace12 with full audio parity guard",
+    "native/H2 exactinverse positive controls",
+    "reference exactinverse conditional rows"
+  ],
+  "stop_rules": [
+    "No CDLL/DSP load or exactinverse before root GO binds finalfreeze and stage.",
+    "No candidate or proprietary binary inspection; installed reference is only hashed/read through prior authorized recordings.",
+    "Any parity/own graph failure stops before reference inference and preserves all artifacts.",
+    "Keep every query, including empty unions, zero/sign incompatibilities, guardfailed and >1 compatible words. No interval widening or source retune."
+  ]
+}

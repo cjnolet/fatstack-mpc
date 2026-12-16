@@ -4,7 +4,7 @@ The approved main order is Gain left (x206, parameter3), Fatness middle (x470, p
 
 The nine-file donor is committed as07839e23e3720a9cfef8b4f24d22d90377c93a11. Its layout is applied minimally to current UI20, preserving the newer wrapper and raw209 core. Caption tiles move exactly; pixels outside those three regions and the other28 runtime PNGs match UI20. The four previews use illustrative values, including Auto GainOn; the actual default staysOff.
 
-Native/ARM builds and local skin/integration tests pass. UI21 is not hardware validated, installed or published. See [current integration](INTEGRATION.md) and [layout audit](../measurements/refinement-v9-2026-12-15/gain-ui21/LAYOUT-AUDIT.json). All sections below retain historical layout/version provenance; their positions and Q-Links describe their original release.
+Native/ARM builds and local skin/integration tests pass. UI21 was subsequently installed with a user-approved restart; all37 device file hashes verify, while hardware UI/audio feedback remains pending. See [deployment record](integration-v0221/deployment.json). No binary release was published. See [current integration](INTEGRATION.md) and [layout audit](../measurements/refinement-v9-2026-12-15/gain-ui21/LAYOUT-AUDIT.json). All sections below retain historical layout/version provenance; their positions and Q-Links describe their original release.
 
 # Local 0.2.20 integration
 

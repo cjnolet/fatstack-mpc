@@ -10,7 +10,7 @@ Gain now spans −36 to +36 dB, matching the measured Sausage Fattener range. A 
 
 The fresh Gain study passes all nine declared encoding gates: all 42 held windows match the reference bit for bit, and 41/42 complete recordings remain within 1e−6 FS. The remaining 44.1 kHz/+36 dB startup case and broader Color/dynamics differences remain. Complete recordings include silence, startup and tails; none of these 42 recordings is wholly bitwise identical. This is progress toward the reference, not whole-plugin sonic identity.
 
-The local MPC package retains 17 parameters, default 4x oversampling, Auto Gain Off, Mix 100%, 32-frame latency and Output-preserving factory programs. Native/ARM builds, validator, integration and dedicated saved-state checks pass. The generic SDK host's four volatile-meter comparisons still fail, as on unchanged UI20; the established meter-aware host passes all persistent controls. No 0.2.21 device installation or binary release was performed here.
+The local MPC package retains 17 parameters, default 4x oversampling, Auto Gain Off, Mix 100%, 32-frame latency and Output-preserving factory programs. Native/ARM builds, validator, integration and dedicated saved-state checks pass. The generic SDK host's four volatile-meter comparisons still fail, as on unchanged UI20; the established meter-aware host passes all persistent controls. The exact 0.2.21 package was subsequently installed on the user's MPC XL (OS 3.11.0.12): all 37 plugin file hashes verified, followed by a user-approved app restart. Editor/audio feedback remains pending; [deployment record](mpc-skin/integration-v0221/deployment.json). No binary release was published.
 
 ![Fatstack interface](mpc-skin/skin-preview.png)
 
@@ -24,3 +24,7 @@ This offline preview uses illustrative settings, including Auto Gain On; new ins
 - [Gain correction and retained validation limits](measurements/refinement-v9-2026-12-15/README.md)
 
 Old saved dB values are retained within measured float quantization; normalized automation uses the expanded range and must be reviewed. For raw reference comparisons use the macOS raw plugin. The enhanced MPC path adds oversampling, Mix, Auto Gain, Output and latency; its internal core-parity checks use 1x, Auto Gain Off, Mix 100% and Output 0 dB.
+
+## Latest reference investigation
+
+Iteration10 retains raw0.2.9/MPC0.2.21. Two compressor candidates failed complete-record regression gates and were rejected. New paired measurements constrain the active-compression difference, but improvements in a diagnostic or one startup case did not generalize to hot Gain automation and Color. No replacement DSP is released or installed. See [the investigation and all retained failures](measurements/refinement-v10-2026-12-15/README.md).

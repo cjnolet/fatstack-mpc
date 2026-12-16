@@ -1,0 +1,23 @@
+{
+  "status": "PROPOSAL_ONLY_NOT_RUN",
+  "purpose": "Separate general compressor gain-expression discriminator after six envelope/float-boundary hypotheses failed the retained startup case. Existing-data identification only.",
+  "hypotheses": {
+    "H0": "Unchanged public fastpow(float(ratio),-.9f), ratio=envelope/threshold*same measured normalization as frozen bounds.",
+    "H1": "Same bounds/envelope; public fastpow(float(1.0/ratio),+.9f). Reciprocal formed in binary64 before float cast.",
+    "H2": "Same bounds/envelope; public fastpow(1.f/float(ratio),+.9f). Float ratio then float reciprocal."
+  },
+  "rationale": "Exact real exponentiation makes forms equivalent; public approximate log2/exp2 need not preserve reciprocal symmetry. A standard threshold/envelope gain law can therefore differ only under active compression and return exactly1 at release without fitted constants.",
+  "unchanged": [
+    "accepted normalization/threshold",
+    "all three attack laws",
+    "both detector boundaries",
+    "float scalar graph/inverse engine",
+    "all eligible full/half frames",
+    "immutable primary raw audio/scores"
+  ],
+  "no_promotion": "A match constrains a finite reused failure and does not establish whole-plugin identity or unseen validation. No source candidate/audio should be generated without root approval.",
+  "prior_evidence": {
+    "measurements/refinement-v10-2026-12-15/startup-planning/BOUNDS-V2-FROZEN-BEFORE.json": "90e539a6016b64032ab74711dc374e422a3522c7b4df173ea0f94f997818a38c",
+    "measurements/refinement-v10-2026-12-15/startup-planning/BOUNDS-V2-RESULTS.json": "32ccbb4494fd6b4a08ebbe09cd6aad46602042093172db37f7c39b6f42633646"
+  }
+}

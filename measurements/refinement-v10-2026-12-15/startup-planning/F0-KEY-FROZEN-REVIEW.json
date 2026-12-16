@@ -1,0 +1,106 @@
+{
+  "frozen_before_sha256": "28fa04338b192e344f2c12b110f6c2234a6a4fa27bc58268ed57dafff0848d2c",
+  "frozen_dependencies": 87,
+  "all_frozen_dependencies_verified": true,
+  "no_native_actual_GO_at_review": true,
+  "input_cases": [
+    {
+      "job": "r44100-G0",
+      "rate": 44100,
+      "frames": 452249,
+      "prefix_frames": 353024,
+      "pulse_live_frames": [
+        17640,
+        26460
+      ],
+      "left_input_idle_multiple": 97.65664326709275,
+      "input_guards_pass": true,
+      "all_fixed_queries_in_intended_attack_release": true
+    },
+    {
+      "job": "r44100-G36",
+      "rate": 44100,
+      "frames": 452249,
+      "prefix_frames": 353024,
+      "pulse_live_frames": [
+        17640,
+        26460
+      ],
+      "left_input_idle_multiple": 1.5258850510483242,
+      "input_guards_pass": true,
+      "all_fixed_queries_in_intended_attack_release": true
+    },
+    {
+      "job": "r48000-G0",
+      "rate": 48000,
+      "frames": 492000,
+      "prefix_frames": 384000,
+      "pulse_live_frames": [
+        19200,
+        28800
+      ],
+      "left_input_idle_multiple": 97.65664326709275,
+      "input_guards_pass": true,
+      "all_fixed_queries_in_intended_attack_release": true
+    },
+    {
+      "job": "r48000-G36",
+      "rate": 48000,
+      "frames": 492000,
+      "prefix_frames": 384000,
+      "pulse_live_frames": [
+        19200,
+        28800
+      ],
+      "left_input_idle_multiple": 1.5258850510483242,
+      "input_guards_pass": true,
+      "all_fixed_queries_in_intended_attack_release": true
+    },
+    {
+      "job": "r96000-G0",
+      "rate": 96000,
+      "frames": 984000,
+      "prefix_frames": 768000,
+      "pulse_live_frames": [
+        38400,
+        57600
+      ],
+      "left_input_idle_multiple": 97.65664326709275,
+      "input_guards_pass": true,
+      "all_fixed_queries_in_intended_attack_release": true
+    },
+    {
+      "job": "r96000-G36",
+      "rate": 96000,
+      "frames": 984000,
+      "prefix_frames": 768000,
+      "pulse_live_frames": [
+        38400,
+        57600
+      ],
+      "left_input_idle_multiple": 1.5258850510483242,
+      "input_guards_pass": true,
+      "all_fixed_queries_in_intended_attack_release": true
+    }
+  ],
+  "input_count": 12,
+  "host_source_transitive_checks": {
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-range-candidate/project/desktop/OfflineRender.cpp": true,
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-parameter-candidate/project/desktop/OfflineRender.cpp": true,
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/desktop/OfflineRender.cpp": true
+  },
+  "metadata_instrument_review": {
+    "fresh_instance_per_input": true,
+    "fixed_controls_before_prepare": true,
+    "prepare_then_reset": true,
+    "no_warmup_events_latency_compensation": true,
+    "reported_zero_latency_required": true,
+    "exact_ID_normalized_words_required": true,
+    "H2_native_byte_parity_before_reference": true,
+    "host_manifest_public_parameter_readback_scope": "One case-level public parameter description from final fresh input; lifecycle source applies identical fixed parameters per input. Not a per-file direct state observation."
+  },
+  "verdict": "PASS_FOR_ROOT_GO_CONDITIONAL_IDENTIFICATION_ONLY",
+  "precision_scope": "Final-output-round-only ratio cells describe effective end-to-end scalar gain; not exact compressorR under accepted intermediatefloatgraph. Exactpower/envelope inversion requiresseparateallfloatfreeze.",
+  "cold_HP_scope": "Eight-second silence settles controls while leaving HP asleep. SameLeftaboveidle and exactsettledleft/rightscalingguards plus native/H2 stopstages supportsharedactivepath afterstartup; no hiddenstate/wake equality isclaimed. Guardfailure invalidates inference without rerender.",
+  "actions": "No DSP/pluginload, no source edit, no prediction/render/candidate/device/network/Git operation. Review only; parent owns GO."
+}

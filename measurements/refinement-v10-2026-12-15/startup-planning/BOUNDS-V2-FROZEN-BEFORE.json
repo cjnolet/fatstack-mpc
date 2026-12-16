@@ -1,0 +1,57 @@
+{
+  "purpose": "Post-observation identification using retained recordings only; no candidate/reference audio generation.",
+  "known_observation_before_freeze": "v9 G4/full failure at44100; main error live151..1793, largest903/right; G2 live exact; full held exact.",
+  "source": "raw20930ac3e9; no production source/header/artifact mutation or build.",
+  "files": {
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v10-2026-12-15/startup-planning/bounded_identification_v2.py": "14d257168ae5368cce2bcd3bba86d9e330f53bd58fd70457e191bff2ecbca159",
+    "/Users/cnolet/.codex/worktrees/fatstack-scalar-028/FATSTACK/plugins/Fatstack/src/Fatstack.cpp": "094ab6adf4a71f3d5a1e1dfc22bfb137eb2d880c4c1735dfb26636ef736d7b5b",
+    "/Users/cnolet/.codex/worktrees/fatstack-scalar-028/FATSTACK/plugins/Fatstack/src/FastApproxMath.h": "045045860b5fbb610c57577b8781e4450ddf5c80eace18657dce2f45b2df6ed4",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-inverse-confirmation/RESULTS.json": "ccdaf192db0c1fb9ed6fd9fa4ac1d25f1896ba9b769e2de2be1fad37b8f87873",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-inverse-confirmation/FROZEN-BEFORE.json": "903e907868763a52286dfaf91a10ed562c530273ccc40b6e9819a5581c56a0bc",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-inverse-confirmation/INPUTS.json": "ce7b9dde8d1d14052ae005ed92ac77b089a615fc9d0deeea16bf5c7676dd0b31",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-inverse-confirmation/renders/h2-arm64/r44100/G2/full.wav": "a694ce010531f35efe560aab39197b686873df4fdc110d096b4f0002a7f2b868",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-inverse-confirmation/renders/h2-arm64/r44100/G2/half.wav": "4fefc76d203c3ddb5d195e07a33b19cef59c3c8589008d3b7d93de6e0bebe91c",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-inverse-confirmation/renders/h2-arm64/r44100/G4/full.wav": "2d97aba4a5837582d3e855ba85f7b8f30795abb180f7830261e506df635a57c7",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-inverse-confirmation/renders/h2-arm64/r44100/G4/half.wav": "2bc4f868f6d194cbb27e6bda55236215b1bf8d101d2e9d8d096d54e0c332432d",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-inverse-confirmation/renders/reference/r44100/G2/full.wav": "10ef83c683366ff5a8f544c9f83df43daf9d8a7a721d1ace030e4f140c893aa9",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-inverse-confirmation/renders/reference/r44100/G2/half.wav": "0e79ec7f4c1a853d4b52d5c032693e52ac27b50d92465387494555f11cb42d04",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-inverse-confirmation/renders/reference/r44100/G4/full.wav": "79f4f9808270272237a4dd3b4ae559e8e2dc1a19c0d94bc4dbaccc266dcc0d77",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-inverse-confirmation/renders/reference/r44100/G4/half.wav": "d8b87fb4c355975adb22d2ee6bd8a6b7ed751772709cf11797b147eb06b9507b"
+  },
+  "diagnostic_extent": {
+    "prefix_frames": 353024,
+    "live_start": 0,
+    "live_count": 4096,
+    "all_full_half_cases_retained": true
+  },
+  "assumptions": [
+    "G2 F0/C0/0dB is below limiter knee. Each active sample obeys float32 HP2 X followed by three separate float products B,L,C.",
+    "The shared upstream HP/Color signal at G2 and G4 is independent of post-filter Gain. This is source-known and reference-conditional, not an observed hidden reference state.",
+    "G4 audio obeys float32 Gain-input cast, then float32 reduction product, then separate float32 B,L,C products. Below-knee quiet channels only constrain its common reduction word.",
+    "Inverting every possible positive float X is monotone; endpoint preimages bound every hidden X. Intersecting channel bounds gives necessary, conservative R bounds without choosing/fitting X or R.",
+    "Reference output floor in the silent prefix is retained in raw scores; this diagnostic assumes zero initial envelope after positive-zero input. The magnitude of the ignored floor is around1e-18 versus active signals, and this limitation is explicit.",
+    "Each envelope starts at0 with fixed threshold1 and fixed Gain+36dB after the eight-second prefix. Timing basis44100 regardless hostrate. Release is unchanged exact32.9ms float-decay.",
+    "Detector choices are current unrounded double Gain product versus one float32 boundary before level normalization. No fitted normalization/threshold/attack/release.",
+    "All six source hypotheses cross three declared attack laws with both detector choices. No law will be added/selected after results under this freeze.",
+    "Public gain range enumerates every float ratio word between propagated endpoint bounds and applies unchanged public fastapprox operations. These are scalar constraints, not generated waveform predictions."
+  ],
+  "constants": {
+    "B": 1.1219635009765625,
+    "L": 1.011566162109375,
+    "C": 0.9885520935058594,
+    "Gain36": 63.09521484375,
+    "P": 0.9999858472729102,
+    "detector_normalization": 0.99997169474612,
+    "linear": 1.1219476221333284,
+    "release": 0.0006889700889587402,
+    "attacks": {
+      "current_literal": 0.00839442,
+      "2p69ms_double_decay": 0.008394212184466898,
+      "2p69ms_float_decay": 0.008394241333007812
+    }
+  },
+  "point_eligibility": "All4096liveframes retained; each channel with abs(recorded output)in[.001,.80] gives below-knee R bounds. Every point/count/failure retained, noneligible points explicitly masked.",
+  "positive_control": "Current literal/unrounded detector envelope must satisfy own-H2 reduction constraints at every eligible point, and completeG2/H2-reference live equality is checked before interpretation.",
+  "primary_unchanged": "Complete immutable v9 raw recordings; no trim/align/normalization/fitted gains or altered primary accuracy threshold.",
+  "scope": "One reused44.1kHz startup failure plus matched half-input negative control; cannot establish all-setting exact law or promotion."
+}

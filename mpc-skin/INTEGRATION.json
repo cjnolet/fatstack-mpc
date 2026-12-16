@@ -36,7 +36,7 @@
   "skin_asset_count": 24,
   "local_candidate_package_sha256": "990f18b63321a94e00b661b7cd274fbfa5f785a7d1ce4d477a893ff87e3c0521",
   "local_candidate_device_operations_performed": false,
-  "record_scope": "Top-level legacy deployment fields are historical. current_local_integration records the latest committed local source/build; no installation or release is implied.",
+  "record_scope": "Top-level legacy deployment fields and current_local_integration retain their original source/build snapshots. latest_recorded_device_deployment records the subsequent user-approved device update; research candidates are not automatic device updates.",
   "current_local_integration": {
     "version": "0.2.21",
     "root_dsp_version": "0.2.9",
@@ -130,7 +130,8 @@
       0
     ],
     "MPC_Sample_KnobFX_mapping_unchanged": true,
-    "parameter_ids_order_and_CnFs_UID_unchanged": true
+    "parameter_ids_order_and_CnFs_UID_unchanged": true,
+    "subsequent_deployment_record": "integration-v0221/deployment.json"
   },
   "historical_local_integrations": [
     {
@@ -201,5 +202,24 @@
       "release_or_catalog_publication_performed": false,
       "hardware_status": "Exact0.2.20 untested on hardware. UI0.2.18 interface confirmation on MPC XL OS3.11.0.12 is historical source evidence."
     }
-  ]
+  ],
+  "latest_recorded_device_deployment": {
+    "version": "0.2.21",
+    "source_commit": "30ac3e959d77d0dabc5dd3a1bf74b753a89833ea",
+    "record": "integration-v0221/deployment.json",
+    "package_sha256": "5914e1447ed1f32d1872678c65f731e8c2c84ab0b376821e05d68532226b5eee",
+    "verified_device_file_hashes": 37,
+    "restart": "running again after explicit user approval",
+    "hardware_UI_audio_feedback": "pending",
+    "refinement_v10_device_operations": false
+  },
+  "latest_reference_research": {
+    "iteration": 10,
+    "evidence": "../measurements/refinement-v10-2026-12-15/README.md",
+    "accepted_DSP_change": false,
+    "raw_core_version_retained": "0.2.9",
+    "MPC_version_retained": "0.2.21",
+    "standard_log_candidate": "Rejected:6/9 full-record selection gates pass; startup improves while hot automation/Color/temporal regress.",
+    "whole_plugin_sonic_identity_established": false
+  }
 }

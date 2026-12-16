@@ -1,0 +1,1617 @@
+{
+  "status": "CLOSED_RESEARCH_NO_PROMOTION_SELECTIVE_TEXT_CHECKPOINT",
+  "study_root": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v10-2026-12-15/f0-key-float-inverse",
+  "repository_relative_root": "measurements/refinement-v10-2026-12-15/f0-key-float-inverse",
+  "files": {
+    "BUILD-BEFORE-TRACE.json": "f1beb3792beffb2f71a9a2dee33ff9e4a8dd8494cb76c0ccf1a2b66d4fd4225f",
+    "CHECKPOINT-AUDIT.json": "1c01108a5dbe1ad4baf8ed26cc0baf3b80fe6d1153878b70cd9b9f81511e7273",
+    "CHECKPOINT-NOTE.md": "92747a475a54fe887948b650252f8b736baf2500261730708dcd4f2e7ad457aa",
+    "COMPILE-RECEIPT.json": "ec82cd0ba1b2a5a7fb4e6a79ad5c82b0cf0552b3c6a5f3ef9e89b8d0ca4cc412",
+    "CONSTRAINT-COMPARISONS.json": "ac6dca75a0966a6f152e9ae0bdaa7a272f44332aa1ebd298aec9097e367643e9",
+    "FINAL-AUDIT.json": "49f6e7f168be3b7de42bfe5b722817fb089d9386dcd8686adfa2583cf019c1cb",
+    "FROZEN-BEFORE.json": "6cdcda395a69a47b00ac56b77e0cc6fe1aaea5a242baa32658f147d2af37d910",
+    "INVERSE-h2-arm64.json": "8d7fdc21cf2ba65a2c5816d6eed8cdd96adffbe59f990a8308b28efe50df82df",
+    "INVERSE-native-h2.json": "14f587fd5a44f685fea4466d98344197f0a37100246df8bb7a3975cd2d83da6d",
+    "INVERSE-reference.json": "8bee5daddb07f0cca98589cd6af6afef2edd197c351f22b365d8ee324ecec7c2",
+    "PROTOCOL.json": "c203af5fed5a84019acbc72fdc775e1ed1b52a186fbc0e35aaac571c0ee2c3ee",
+    "QUERYSET.json": "6929430812c67d4c40f10d68fa621964d6e8f8564966d573b55ff331248837c9",
+    "REPORT.md": "10943845df4a31507007036f0f71aa026373cfb9355a78cd0d0ac14777175526",
+    "ROOT-GO.json": "b5420dfb06f37d79ca83ee78e56e9b13027f632ae91aafa9904a4dc1c925f6a5",
+    "SOURCE-FROZEN-BEFORE-BUILD.json": "c3beb97165c8b2c21fa6a36e7c4887e35dccf26f3ca64cff3eb99f80768bcfc4",
+    "STRIP-AUDIT.json": "5f2c7afdd56fb3f2746d1c3073800ab1a53f2023b79a775ca333b6dc983a747f",
+    "TRACE-RECEIPT.json": "36b771693dc2d7becea7b2157457bce12295e5b9bf10c5197ffbae448fb5be00",
+    "baseline/FastApproxMath.h": "045045860b5fbb610c57577b8781e4450ddf5c80eace18657dce2f45b2df6ed4",
+    "baseline/FloatGainMapping.h": "04ab6e7f012c8677919fbc17dac1b23def030954ed98313dda9c5cd18d37a54c",
+    "baseline/LICENSE": "c0b6de314037f114f69e8ab36d80e78ab50eb6c0a5f77e60ce028a2f6f188349",
+    "baseline/bridge.cpp": "cb6e63770045f65b4cbe4b551c151840b9006af7799c85cfddd9302585e734f9",
+    "baseline/framework/LICENSE": "b395c28b72e886a8fa4e7a7f317913750e53f5aad8937ef5dd348713a65a6ab9",
+    "baseline/framework/dsp/adsr.h": "f62ae32b8cc3f9406a84d64d0e9a9e24e8d70aa7c6f9ff0be9062a44f36f5daf",
+    "baseline/framework/dsp/biquad.h": "b54cc9fea9a1eb9bab6dda1eb3181dadb5441a4e11cc3c248657dde648113edd",
+    "baseline/framework/dsp/delay_line.h": "393f9388a3897f7207e529c2485bd5457bbb222713283f42b32d2ddc7acede74",
+    "baseline/framework/dsp/lfo.h": "83e2363d62cecc431922eec0a9b64700e77cf5f8859c63a6f80979a68666419e",
+    "baseline/framework/dsp/math.h": "50a2145418ac4178bd0bef8cd15c677a3e9c8a13892e7a0561fa5936af7ddd84",
+    "baseline/framework/dsp/midi_cc.h": "8512e104ca031bc497caf013f00ae8802d7d1fa3c026f39eb65f39f9e2a681e3",
+    "baseline/framework/dsp/noise.h": "72ce013f479bb89c8c9639068d02c9a3e394e445003104d9fbfd882b52c8d721",
+    "baseline/framework/dsp/onepole.h": "c04fdbe3a6ce4c096acc5d8e5817f852ffe7670e0ed3c410fd0cbfcc50ceddaf",
+    "baseline/framework/dsp/oscillator.h": "90b3dcd1ad8fb857dacd65e11baa382bc759661f6ceb775d758aa8c16d76faae",
+    "baseline/framework/dsp/smoother.h": "078c47e9cf98d917c53af9fad6e4927cdad18154ff1e7fdf46a497e224fa1667",
+    "baseline/framework/dsp/svf.h": "241f716bd1978a77ac74541cdb8fb04ddee2e0d8ff91039304b903868238e8bf",
+    "baseline/framework/dsp/tempo.h": "27dbeefab54ae4b8a67eb23b2ed43133eb23ec5149781e4b32020a4b20beba04",
+    "baseline/framework/dsp/voice.h": "c88325927f79b0746084e19808ddf9ddac8a197e21827ff66890e1dd27a73208",
+    "baseline/framework/dsp/wav.h": "ca8d303156997d48472414addd9b9711fad7ff8736c1e225222bf1847919d44e",
+    "baseline/framework/mpc_plugin.h": "d77aaf02e97d1e25ca852e4577c22f1a3edbae06d7c597fcb3c69ea296e27492",
+    "baseline/framework/mpc_resources.h": "335f07fadc43bce2210a18b7c77cc841d89ad072c3efb18f7ee1702cecaecd6c",
+    "baseline/framework/mpc_vst2_abi.h": "470da1cf9b615b26d6752876e2097c14106fa1a6f665c0fb11a5035f24a1ac07",
+    "baseline/model.cpp": "094ab6adf4a71f3d5a1e1dfc22bfb137eb2d880c4c1735dfb26636ef736d7b5b",
+    "closeout.py": "f84c582ff7a3a4d580b614931ddd4a26ebb3a7c7e38afa66e4e1c85e3fa2b09a",
+    "compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "driver.py": "b48760771b39353255f980353308dc480e0370e0441694016764d0cc886d11b8",
+    "freeze.py": "6d2d8f6c0477c8b04f2bbaec9655f70b7b1ef67eab17cbedc3d066580ed4b3cf",
+    "instrument/FastApproxMath.h": "045045860b5fbb610c57577b8781e4450ddf5c80eace18657dce2f45b2df6ed4",
+    "instrument/FloatGainMapping.h": "04ab6e7f012c8677919fbc17dac1b23def030954ed98313dda9c5cd18d37a54c",
+    "instrument/LICENSE": "c0b6de314037f114f69e8ab36d80e78ab50eb6c0a5f77e60ce028a2f6f188349",
+    "instrument/bridge.cpp": "e52da3d543668867c50fb5f1f5310563e53d7b637d19e434a22c9adbfad7c5ba",
+    "instrument/framework/LICENSE": "b395c28b72e886a8fa4e7a7f317913750e53f5aad8937ef5dd348713a65a6ab9",
+    "instrument/framework/dsp/adsr.h": "f62ae32b8cc3f9406a84d64d0e9a9e24e8d70aa7c6f9ff0be9062a44f36f5daf",
+    "instrument/framework/dsp/biquad.h": "b54cc9fea9a1eb9bab6dda1eb3181dadb5441a4e11cc3c248657dde648113edd",
+    "instrument/framework/dsp/delay_line.h": "393f9388a3897f7207e529c2485bd5457bbb222713283f42b32d2ddc7acede74",
+    "instrument/framework/dsp/lfo.h": "83e2363d62cecc431922eec0a9b64700e77cf5f8859c63a6f80979a68666419e",
+    "instrument/framework/dsp/math.h": "50a2145418ac4178bd0bef8cd15c677a3e9c8a13892e7a0561fa5936af7ddd84",
+    "instrument/framework/dsp/midi_cc.h": "8512e104ca031bc497caf013f00ae8802d7d1fa3c026f39eb65f39f9e2a681e3",
+    "instrument/framework/dsp/noise.h": "72ce013f479bb89c8c9639068d02c9a3e394e445003104d9fbfd882b52c8d721",
+    "instrument/framework/dsp/onepole.h": "c04fdbe3a6ce4c096acc5d8e5817f852ffe7670e0ed3c410fd0cbfcc50ceddaf",
+    "instrument/framework/dsp/oscillator.h": "90b3dcd1ad8fb857dacd65e11baa382bc759661f6ceb775d758aa8c16d76faae",
+    "instrument/framework/dsp/smoother.h": "078c47e9cf98d917c53af9fad6e4927cdad18154ff1e7fdf46a497e224fa1667",
+    "instrument/framework/dsp/svf.h": "241f716bd1978a77ac74541cdb8fb04ddee2e0d8ff91039304b903868238e8bf",
+    "instrument/framework/dsp/tempo.h": "27dbeefab54ae4b8a67eb23b2ed43133eb23ec5149781e4b32020a4b20beba04",
+    "instrument/framework/dsp/voice.h": "c88325927f79b0746084e19808ddf9ddac8a197e21827ff66890e1dd27a73208",
+    "instrument/framework/dsp/wav.h": "ca8d303156997d48472414addd9b9711fad7ff8736c1e225222bf1847919d44e",
+    "instrument/framework/mpc_plugin.h": "d77aaf02e97d1e25ca852e4577c22f1a3edbae06d7c597fcb3c69ea296e27492",
+    "instrument/framework/mpc_resources.h": "335f07fadc43bce2210a18b7c77cc841d89ad072c3efb18f7ee1702cecaecd6c",
+    "instrument/framework/mpc_vst2_abi.h": "470da1cf9b615b26d6752876e2097c14106fa1a6f665c0fb11a5035f24a1ac07",
+    "instrument/model.cpp": "82abcc5b3da65756a891294284378ca7b4870a1d1f71e764eec7a687fef73779",
+    "inverse_float.py": "b0a51177090407a683eb766ef0946759cda43f3a3bf0ecd90c4fe2a74d5072ee",
+    "prepare.py": "3e54e5ec67f4fa64dcbf4f4f111e9ada21db3b6e455035b605df1c0c5177d34f"
+  },
+  "entries": [
+    {
+      "path": "BUILD-BEFORE-TRACE.json",
+      "sha256": "f1beb3792beffb2f71a9a2dee33ff9e4a8dd8494cb76c0ccf1a2b66d4fd4225f",
+      "size_bytes": 1192,
+      "kind": "receipt_or_result_or_text"
+    },
+    {
+      "path": "CHECKPOINT-AUDIT.json",
+      "sha256": "1c01108a5dbe1ad4baf8ed26cc0baf3b80fe6d1153878b70cd9b9f81511e7273",
+      "size_bytes": 809,
+      "kind": "receipt_or_result_or_text"
+    },
+    {
+      "path": "CHECKPOINT-NOTE.md",
+      "sha256": "92747a475a54fe887948b650252f8b736baf2500261730708dcd4f2e7ad457aa",
+      "size_bytes": 469,
+      "kind": "receipt_or_result_or_text"
+    },
+    {
+      "path": "COMPILE-RECEIPT.json",
+      "sha256": "ec82cd0ba1b2a5a7fb4e6a79ad5c82b0cf0552b3c6a5f3ef9e89b8d0ca4cc412",
+      "size_bytes": 1064,
+      "kind": "receipt_or_result_or_text"
+    },
+    {
+      "path": "CONSTRAINT-COMPARISONS.json",
+      "sha256": "ac6dca75a0966a6f152e9ae0bdaa7a272f44332aa1ebd298aec9097e367643e9",
+      "size_bytes": 3176000,
+      "kind": "receipt_or_result_or_text",
+      "recommended_storage": "lossless_gzip_original_hash_required"
+    },
+    {
+      "path": "FINAL-AUDIT.json",
+      "sha256": "49f6e7f168be3b7de42bfe5b722817fb089d9386dcd8686adfa2583cf019c1cb",
+      "size_bytes": 21912,
+      "kind": "receipt_or_result_or_text"
+    },
+    {
+      "path": "FROZEN-BEFORE.json",
+      "sha256": "6cdcda395a69a47b00ac56b77e0cc6fe1aaea5a242baa32658f147d2af37d910",
+      "size_bytes": 77917,
+      "kind": "receipt_or_result_or_text"
+    },
+    {
+      "path": "INVERSE-h2-arm64.json",
+      "sha256": "8d7fdc21cf2ba65a2c5816d6eed8cdd96adffbe59f990a8308b28efe50df82df",
+      "size_bytes": 6693307,
+      "kind": "receipt_or_result_or_text",
+      "recommended_storage": "lossless_gzip_original_hash_required"
+    },
+    {
+      "path": "INVERSE-native-h2.json",
+      "sha256": "14f587fd5a44f685fea4466d98344197f0a37100246df8bb7a3975cd2d83da6d",
+      "size_bytes": 6698306,
+      "kind": "receipt_or_result_or_text",
+      "recommended_storage": "lossless_gzip_original_hash_required"
+    },
+    {
+      "path": "INVERSE-reference.json",
+      "sha256": "8bee5daddb07f0cca98589cd6af6afef2edd197c351f22b365d8ee324ecec7c2",
+      "size_bytes": 5470348,
+      "kind": "receipt_or_result_or_text",
+      "recommended_storage": "lossless_gzip_original_hash_required"
+    },
+    {
+      "path": "PROTOCOL.json",
+      "sha256": "c203af5fed5a84019acbc72fdc775e1ed1b52a186fbc0e35aaac571c0ee2c3ee",
+      "size_bytes": 5075,
+      "kind": "receipt_or_result_or_text"
+    },
+    {
+      "path": "QUERYSET.json",
+      "sha256": "6929430812c67d4c40f10d68fa621964d6e8f8564966d573b55ff331248837c9",
+      "size_bytes": 157955,
+      "kind": "receipt_or_result_or_text"
+    },
+    {
+      "path": "REPORT.md",
+      "sha256": "10943845df4a31507007036f0f71aa026373cfb9355a78cd0d0ac14777175526",
+      "size_bytes": 4799,
+      "kind": "receipt_or_result_or_text"
+    },
+    {
+      "path": "ROOT-GO.json",
+      "sha256": "b5420dfb06f37d79ca83ee78e56e9b13027f632ae91aafa9904a4dc1c925f6a5",
+      "size_bytes": 969,
+      "kind": "receipt_or_result_or_text"
+    },
+    {
+      "path": "SOURCE-FROZEN-BEFORE-BUILD.json",
+      "sha256": "c3beb97165c8b2c21fa6a36e7c4887e35dccf26f3ca64cff3eb99f80768bcfc4",
+      "size_bytes": 20663,
+      "kind": "receipt_or_result_or_text"
+    },
+    {
+      "path": "STRIP-AUDIT.json",
+      "sha256": "5f2c7afdd56fb3f2746d1c3073800ab1a53f2023b79a775ca333b6dc983a747f",
+      "size_bytes": 623,
+      "kind": "receipt_or_result_or_text"
+    },
+    {
+      "path": "TRACE-RECEIPT.json",
+      "sha256": "36b771693dc2d7becea7b2157457bce12295e5b9bf10c5197ffbae448fb5be00",
+      "size_bytes": 12192,
+      "kind": "receipt_or_result_or_text"
+    },
+    {
+      "path": "baseline/FastApproxMath.h",
+      "sha256": "045045860b5fbb610c57577b8781e4450ddf5c80eace18657dce2f45b2df6ed4",
+      "size_bytes": 3173,
+      "kind": "source"
+    },
+    {
+      "path": "baseline/FloatGainMapping.h",
+      "sha256": "04ab6e7f012c8677919fbc17dac1b23def030954ed98313dda9c5cd18d37a54c",
+      "size_bytes": 1649,
+      "kind": "source"
+    },
+    {
+      "path": "baseline/LICENSE",
+      "sha256": "c0b6de314037f114f69e8ab36d80e78ab50eb6c0a5f77e60ce028a2f6f188349",
+      "size_bytes": 1068,
+      "kind": "license"
+    },
+    {
+      "path": "baseline/bridge.cpp",
+      "sha256": "cb6e63770045f65b4cbe4b551c151840b9006af7799c85cfddd9302585e734f9",
+      "size_bytes": 2404,
+      "kind": "source"
+    },
+    {
+      "path": "baseline/framework/LICENSE",
+      "sha256": "b395c28b72e886a8fa4e7a7f317913750e53f5aad8937ef5dd348713a65a6ab9",
+      "size_bytes": 1258,
+      "kind": "license"
+    },
+    {
+      "path": "baseline/framework/dsp/adsr.h",
+      "sha256": "f62ae32b8cc3f9406a84d64d0e9a9e24e8d70aa7c6f9ff0be9062a44f36f5daf",
+      "size_bytes": 4284,
+      "kind": "source"
+    },
+    {
+      "path": "baseline/framework/dsp/biquad.h",
+      "sha256": "b54cc9fea9a1eb9bab6dda1eb3181dadb5441a4e11cc3c248657dde648113edd",
+      "size_bytes": 5783,
+      "kind": "source"
+    },
+    {
+      "path": "baseline/framework/dsp/delay_line.h",
+      "sha256": "393f9388a3897f7207e529c2485bd5457bbb222713283f42b32d2ddc7acede74",
+      "size_bytes": 3673,
+      "kind": "source"
+    },
+    {
+      "path": "baseline/framework/dsp/lfo.h",
+      "sha256": "83e2363d62cecc431922eec0a9b64700e77cf5f8859c63a6f80979a68666419e",
+      "size_bytes": 3390,
+      "kind": "source"
+    },
+    {
+      "path": "baseline/framework/dsp/math.h",
+      "sha256": "50a2145418ac4178bd0bef8cd15c677a3e9c8a13892e7a0561fa5936af7ddd84",
+      "size_bytes": 5700,
+      "kind": "source"
+    },
+    {
+      "path": "baseline/framework/dsp/midi_cc.h",
+      "sha256": "8512e104ca031bc497caf013f00ae8802d7d1fa3c026f39eb65f39f9e2a681e3",
+      "size_bytes": 5309,
+      "kind": "source"
+    },
+    {
+      "path": "baseline/framework/dsp/noise.h",
+      "sha256": "72ce013f479bb89c8c9639068d02c9a3e394e445003104d9fbfd882b52c8d721",
+      "size_bytes": 2163,
+      "kind": "source"
+    },
+    {
+      "path": "baseline/framework/dsp/onepole.h",
+      "sha256": "c04fdbe3a6ce4c096acc5d8e5817f852ffe7670e0ed3c410fd0cbfcc50ceddaf",
+      "size_bytes": 1976,
+      "kind": "source"
+    },
+    {
+      "path": "baseline/framework/dsp/oscillator.h",
+      "sha256": "90b3dcd1ad8fb857dacd65e11baa382bc759661f6ceb775d758aa8c16d76faae",
+      "size_bytes": 5460,
+      "kind": "source"
+    },
+    {
+      "path": "baseline/framework/dsp/smoother.h",
+      "sha256": "078c47e9cf98d917c53af9fad6e4927cdad18154ff1e7fdf46a497e224fa1667",
+      "size_bytes": 2899,
+      "kind": "source"
+    },
+    {
+      "path": "baseline/framework/dsp/svf.h",
+      "sha256": "241f716bd1978a77ac74541cdb8fb04ddee2e0d8ff91039304b903868238e8bf",
+      "size_bytes": 3069,
+      "kind": "source"
+    },
+    {
+      "path": "baseline/framework/dsp/tempo.h",
+      "sha256": "27dbeefab54ae4b8a67eb23b2ed43133eb23ec5149781e4b32020a4b20beba04",
+      "size_bytes": 3468,
+      "kind": "source"
+    },
+    {
+      "path": "baseline/framework/dsp/voice.h",
+      "sha256": "c88325927f79b0746084e19808ddf9ddac8a197e21827ff66890e1dd27a73208",
+      "size_bytes": 5889,
+      "kind": "source"
+    },
+    {
+      "path": "baseline/framework/dsp/wav.h",
+      "sha256": "ca8d303156997d48472414addd9b9711fad7ff8736c1e225222bf1847919d44e",
+      "size_bytes": 3710,
+      "kind": "source"
+    },
+    {
+      "path": "baseline/framework/mpc_plugin.h",
+      "sha256": "d77aaf02e97d1e25ca852e4577c22f1a3edbae06d7c597fcb3c69ea296e27492",
+      "size_bytes": 38792,
+      "kind": "source"
+    },
+    {
+      "path": "baseline/framework/mpc_resources.h",
+      "sha256": "335f07fadc43bce2210a18b7c77cc841d89ad072c3efb18f7ee1702cecaecd6c",
+      "size_bytes": 7386,
+      "kind": "source"
+    },
+    {
+      "path": "baseline/framework/mpc_vst2_abi.h",
+      "sha256": "470da1cf9b615b26d6752876e2097c14106fa1a6f665c0fb11a5035f24a1ac07",
+      "size_bytes": 16841,
+      "kind": "source"
+    },
+    {
+      "path": "baseline/model.cpp",
+      "sha256": "094ab6adf4a71f3d5a1e1dfc22bfb137eb2d880c4c1735dfb26636ef736d7b5b",
+      "size_bytes": 24744,
+      "kind": "source"
+    },
+    {
+      "path": "closeout.py",
+      "sha256": "f84c582ff7a3a4d580b614931ddd4a26ebb3a7c7e38afa66e4e1c85e3fa2b09a",
+      "size_bytes": 6438,
+      "kind": "source"
+    },
+    {
+      "path": "compile.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "kind": "receipt_or_result_or_text"
+    },
+    {
+      "path": "driver.py",
+      "sha256": "b48760771b39353255f980353308dc480e0370e0441694016764d0cc886d11b8",
+      "size_bytes": 10243,
+      "kind": "source"
+    },
+    {
+      "path": "freeze.py",
+      "sha256": "6d2d8f6c0477c8b04f2bbaec9655f70b7b1ef67eab17cbedc3d066580ed4b3cf",
+      "size_bytes": 3359,
+      "kind": "source"
+    },
+    {
+      "path": "instrument/FastApproxMath.h",
+      "sha256": "045045860b5fbb610c57577b8781e4450ddf5c80eace18657dce2f45b2df6ed4",
+      "size_bytes": 3173,
+      "kind": "source"
+    },
+    {
+      "path": "instrument/FloatGainMapping.h",
+      "sha256": "04ab6e7f012c8677919fbc17dac1b23def030954ed98313dda9c5cd18d37a54c",
+      "size_bytes": 1649,
+      "kind": "source"
+    },
+    {
+      "path": "instrument/LICENSE",
+      "sha256": "c0b6de314037f114f69e8ab36d80e78ab50eb6c0a5f77e60ce028a2f6f188349",
+      "size_bytes": 1068,
+      "kind": "license"
+    },
+    {
+      "path": "instrument/bridge.cpp",
+      "sha256": "e52da3d543668867c50fb5f1f5310563e53d7b637d19e434a22c9adbfad7c5ba",
+      "size_bytes": 3633,
+      "kind": "source"
+    },
+    {
+      "path": "instrument/framework/LICENSE",
+      "sha256": "b395c28b72e886a8fa4e7a7f317913750e53f5aad8937ef5dd348713a65a6ab9",
+      "size_bytes": 1258,
+      "kind": "license"
+    },
+    {
+      "path": "instrument/framework/dsp/adsr.h",
+      "sha256": "f62ae32b8cc3f9406a84d64d0e9a9e24e8d70aa7c6f9ff0be9062a44f36f5daf",
+      "size_bytes": 4284,
+      "kind": "source"
+    },
+    {
+      "path": "instrument/framework/dsp/biquad.h",
+      "sha256": "b54cc9fea9a1eb9bab6dda1eb3181dadb5441a4e11cc3c248657dde648113edd",
+      "size_bytes": 5783,
+      "kind": "source"
+    },
+    {
+      "path": "instrument/framework/dsp/delay_line.h",
+      "sha256": "393f9388a3897f7207e529c2485bd5457bbb222713283f42b32d2ddc7acede74",
+      "size_bytes": 3673,
+      "kind": "source"
+    },
+    {
+      "path": "instrument/framework/dsp/lfo.h",
+      "sha256": "83e2363d62cecc431922eec0a9b64700e77cf5f8859c63a6f80979a68666419e",
+      "size_bytes": 3390,
+      "kind": "source"
+    },
+    {
+      "path": "instrument/framework/dsp/math.h",
+      "sha256": "50a2145418ac4178bd0bef8cd15c677a3e9c8a13892e7a0561fa5936af7ddd84",
+      "size_bytes": 5700,
+      "kind": "source"
+    },
+    {
+      "path": "instrument/framework/dsp/midi_cc.h",
+      "sha256": "8512e104ca031bc497caf013f00ae8802d7d1fa3c026f39eb65f39f9e2a681e3",
+      "size_bytes": 5309,
+      "kind": "source"
+    },
+    {
+      "path": "instrument/framework/dsp/noise.h",
+      "sha256": "72ce013f479bb89c8c9639068d02c9a3e394e445003104d9fbfd882b52c8d721",
+      "size_bytes": 2163,
+      "kind": "source"
+    },
+    {
+      "path": "instrument/framework/dsp/onepole.h",
+      "sha256": "c04fdbe3a6ce4c096acc5d8e5817f852ffe7670e0ed3c410fd0cbfcc50ceddaf",
+      "size_bytes": 1976,
+      "kind": "source"
+    },
+    {
+      "path": "instrument/framework/dsp/oscillator.h",
+      "sha256": "90b3dcd1ad8fb857dacd65e11baa382bc759661f6ceb775d758aa8c16d76faae",
+      "size_bytes": 5460,
+      "kind": "source"
+    },
+    {
+      "path": "instrument/framework/dsp/smoother.h",
+      "sha256": "078c47e9cf98d917c53af9fad6e4927cdad18154ff1e7fdf46a497e224fa1667",
+      "size_bytes": 2899,
+      "kind": "source"
+    },
+    {
+      "path": "instrument/framework/dsp/svf.h",
+      "sha256": "241f716bd1978a77ac74541cdb8fb04ddee2e0d8ff91039304b903868238e8bf",
+      "size_bytes": 3069,
+      "kind": "source"
+    },
+    {
+      "path": "instrument/framework/dsp/tempo.h",
+      "sha256": "27dbeefab54ae4b8a67eb23b2ed43133eb23ec5149781e4b32020a4b20beba04",
+      "size_bytes": 3468,
+      "kind": "source"
+    },
+    {
+      "path": "instrument/framework/dsp/voice.h",
+      "sha256": "c88325927f79b0746084e19808ddf9ddac8a197e21827ff66890e1dd27a73208",
+      "size_bytes": 5889,
+      "kind": "source"
+    },
+    {
+      "path": "instrument/framework/dsp/wav.h",
+      "sha256": "ca8d303156997d48472414addd9b9711fad7ff8736c1e225222bf1847919d44e",
+      "size_bytes": 3710,
+      "kind": "source"
+    },
+    {
+      "path": "instrument/framework/mpc_plugin.h",
+      "sha256": "d77aaf02e97d1e25ca852e4577c22f1a3edbae06d7c597fcb3c69ea296e27492",
+      "size_bytes": 38792,
+      "kind": "source"
+    },
+    {
+      "path": "instrument/framework/mpc_resources.h",
+      "sha256": "335f07fadc43bce2210a18b7c77cc841d89ad072c3efb18f7ee1702cecaecd6c",
+      "size_bytes": 7386,
+      "kind": "source"
+    },
+    {
+      "path": "instrument/framework/mpc_vst2_abi.h",
+      "sha256": "470da1cf9b615b26d6752876e2097c14106fa1a6f665c0fb11a5035f24a1ac07",
+      "size_bytes": 16841,
+      "kind": "source"
+    },
+    {
+      "path": "instrument/model.cpp",
+      "sha256": "82abcc5b3da65756a891294284378ca7b4870a1d1f71e764eec7a687fef73779",
+      "size_bytes": 24743,
+      "kind": "source"
+    },
+    {
+      "path": "inverse_float.py",
+      "sha256": "b0a51177090407a683eb766ef0946759cda43f3a3bf0ecd90c4fe2a74d5072ee",
+      "size_bytes": 4350,
+      "kind": "source"
+    },
+    {
+      "path": "prepare.py",
+      "sha256": "3e54e5ec67f4fa64dcbf4f4f111e9ada21db3b6e455035b605df1c0c5177d34f",
+      "size_bytes": 11460,
+      "kind": "source"
+    }
+  ],
+  "selected_files": 69,
+  "selected_bytes": 22688854,
+  "large_json_originals": {
+    "CONSTRAINT-COMPARISONS.json": {
+      "sha256": "ac6dca75a0966a6f152e9ae0bdaa7a272f44332aa1ebd298aec9097e367643e9",
+      "size_bytes": 3176000,
+      "suggested_archive_path": "CONSTRAINT-COMPARISONS.json.gz",
+      "hash_scope": "Original uncompressed bytes. Root must verify gzip decompression equals this SHA/size."
+    },
+    "INVERSE-h2-arm64.json": {
+      "sha256": "8d7fdc21cf2ba65a2c5816d6eed8cdd96adffbe59f990a8308b28efe50df82df",
+      "size_bytes": 6693307,
+      "suggested_archive_path": "INVERSE-h2-arm64.json.gz",
+      "hash_scope": "Original uncompressed bytes. Root must verify gzip decompression equals this SHA/size."
+    },
+    "INVERSE-native-h2.json": {
+      "sha256": "14f587fd5a44f685fea4466d98344197f0a37100246df8bb7a3975cd2d83da6d",
+      "size_bytes": 6698306,
+      "suggested_archive_path": "INVERSE-native-h2.json.gz",
+      "hash_scope": "Original uncompressed bytes. Root must verify gzip decompression equals this SHA/size."
+    },
+    "INVERSE-reference.json": {
+      "sha256": "8bee5daddb07f0cca98589cd6af6afef2edd197c351f22b365d8ee324ecec7c2",
+      "size_bytes": 5470348,
+      "suggested_archive_path": "INVERSE-reference.json.gz",
+      "hash_scope": "Original uncompressed bytes. Root must verify gzip decompression equals this SHA/size."
+    }
+  },
+  "large_json_original_count": 4,
+  "large_json_threshold_bytes": 1000000,
+  "files_hashes_are_original_uncompressed_bytes": true,
+  "gzip_action": "Root owns lossless gzip storage; this manifest does not rewrite/compress any original.",
+  "excluded_local_artifacts": [
+    {
+      "path": "trace.dylib",
+      "sha256": "8bfe54456420bc70bbc08182f675075601f3607c9293b03d2a97c0a4b3b96fd8",
+      "size_bytes": 56040,
+      "artifact_type": "compiled_binary_local_only",
+      "copy_to_checkpoint": false
+    },
+    {
+      "path": "traces/r44100-G0/low.npz",
+      "sha256": "6fe95e7b9850df318cf14f66187249ae680dc5007defdce303c14604c11d8510",
+      "size_bytes": 100466,
+      "artifact_type": "array_or_scalar_trace_local_only",
+      "copy_to_checkpoint": false,
+      "zip_members": [
+        {
+          "name": "frame.npy",
+          "uncompressed_bytes": 14264,
+          "stored_bytes": 14264
+        },
+        {
+          "name": "envelope.npy",
+          "uncompressed_bytes": 28400,
+          "stored_bytes": 28400
+        },
+        {
+          "name": "threshold.npy",
+          "uncompressed_bytes": 14264,
+          "stored_bytes": 14264
+        },
+        {
+          "name": "reduction.npy",
+          "uncompressed_bytes": 14264,
+          "stored_bytes": 14264
+        },
+        {
+          "name": "activated.npy",
+          "uncompressed_bytes": 14264,
+          "stored_bytes": 14264
+        },
+        {
+          "name": "comp_awake.npy",
+          "uncompressed_bytes": 14264,
+          "stored_bytes": 14264
+        }
+      ],
+      "metadata_only_no_array_interpretation": true
+    },
+    {
+      "path": "traces/r44100-G0/strong.npz",
+      "sha256": "2d9844c9998f722d87bdebbe1196bda274482c13b90aba906e0229797a9d4166",
+      "size_bytes": 100466,
+      "artifact_type": "array_or_scalar_trace_local_only",
+      "copy_to_checkpoint": false,
+      "zip_members": [
+        {
+          "name": "frame.npy",
+          "uncompressed_bytes": 14264,
+          "stored_bytes": 14264
+        },
+        {
+          "name": "envelope.npy",
+          "uncompressed_bytes": 28400,
+          "stored_bytes": 28400
+        },
+        {
+          "name": "threshold.npy",
+          "uncompressed_bytes": 14264,
+          "stored_bytes": 14264
+        },
+        {
+          "name": "reduction.npy",
+          "uncompressed_bytes": 14264,
+          "stored_bytes": 14264
+        },
+        {
+          "name": "activated.npy",
+          "uncompressed_bytes": 14264,
+          "stored_bytes": 14264
+        },
+        {
+          "name": "comp_awake.npy",
+          "uncompressed_bytes": 14264,
+          "stored_bytes": 14264
+        }
+      ],
+      "metadata_only_no_array_interpretation": true
+    },
+    {
+      "path": "traces/r44100-G36/low.npz",
+      "sha256": "5b2e20e5f6bdf8f0af4ba4b1abac0d7c0b55a99c1387c5af123f92787bd37761",
+      "size_bytes": 100466,
+      "artifact_type": "array_or_scalar_trace_local_only",
+      "copy_to_checkpoint": false,
+      "zip_members": [
+        {
+          "name": "frame.npy",
+          "uncompressed_bytes": 14264,
+          "stored_bytes": 14264
+        },
+        {
+          "name": "envelope.npy",
+          "uncompressed_bytes": 28400,
+          "stored_bytes": 28400
+        },
+        {
+          "name": "threshold.npy",
+          "uncompressed_bytes": 14264,
+          "stored_bytes": 14264
+        },
+        {
+          "name": "reduction.npy",
+          "uncompressed_bytes": 14264,
+          "stored_bytes": 14264
+        },
+        {
+          "name": "activated.npy",
+          "uncompressed_bytes": 14264,
+          "stored_bytes": 14264
+        },
+        {
+          "name": "comp_awake.npy",
+          "uncompressed_bytes": 14264,
+          "stored_bytes": 14264
+        }
+      ],
+      "metadata_only_no_array_interpretation": true
+    },
+    {
+      "path": "traces/r44100-G36/strong.npz",
+      "sha256": "ac2dd34fa44560e4b1f268544d72762e3274cd141a83d0231a46fcecf3639a3c",
+      "size_bytes": 100466,
+      "artifact_type": "array_or_scalar_trace_local_only",
+      "copy_to_checkpoint": false,
+      "zip_members": [
+        {
+          "name": "frame.npy",
+          "uncompressed_bytes": 14264,
+          "stored_bytes": 14264
+        },
+        {
+          "name": "envelope.npy",
+          "uncompressed_bytes": 28400,
+          "stored_bytes": 28400
+        },
+        {
+          "name": "threshold.npy",
+          "uncompressed_bytes": 14264,
+          "stored_bytes": 14264
+        },
+        {
+          "name": "reduction.npy",
+          "uncompressed_bytes": 14264,
+          "stored_bytes": 14264
+        },
+        {
+          "name": "activated.npy",
+          "uncompressed_bytes": 14264,
+          "stored_bytes": 14264
+        },
+        {
+          "name": "comp_awake.npy",
+          "uncompressed_bytes": 14264,
+          "stored_bytes": 14264
+        }
+      ],
+      "metadata_only_no_array_interpretation": true
+    },
+    {
+      "path": "traces/r48000-G0/low.npz",
+      "sha256": "0219358710feb2150d00c2e8a1c1cad35baf7eb655637a234cebfe70827f9dfd",
+      "size_bytes": 109146,
+      "artifact_type": "array_or_scalar_trace_local_only",
+      "copy_to_checkpoint": false,
+      "zip_members": [
+        {
+          "name": "frame.npy",
+          "uncompressed_bytes": 15504,
+          "stored_bytes": 15504
+        },
+        {
+          "name": "envelope.npy",
+          "uncompressed_bytes": 30880,
+          "stored_bytes": 30880
+        },
+        {
+          "name": "threshold.npy",
+          "uncompressed_bytes": 15504,
+          "stored_bytes": 15504
+        },
+        {
+          "name": "reduction.npy",
+          "uncompressed_bytes": 15504,
+          "stored_bytes": 15504
+        },
+        {
+          "name": "activated.npy",
+          "uncompressed_bytes": 15504,
+          "stored_bytes": 15504
+        },
+        {
+          "name": "comp_awake.npy",
+          "uncompressed_bytes": 15504,
+          "stored_bytes": 15504
+        }
+      ],
+      "metadata_only_no_array_interpretation": true
+    },
+    {
+      "path": "traces/r48000-G0/strong.npz",
+      "sha256": "c91ac2417b669face5caec43eadb0451fbd783f45fd0a3554b260b70e63b6cbc",
+      "size_bytes": 109146,
+      "artifact_type": "array_or_scalar_trace_local_only",
+      "copy_to_checkpoint": false,
+      "zip_members": [
+        {
+          "name": "frame.npy",
+          "uncompressed_bytes": 15504,
+          "stored_bytes": 15504
+        },
+        {
+          "name": "envelope.npy",
+          "uncompressed_bytes": 30880,
+          "stored_bytes": 30880
+        },
+        {
+          "name": "threshold.npy",
+          "uncompressed_bytes": 15504,
+          "stored_bytes": 15504
+        },
+        {
+          "name": "reduction.npy",
+          "uncompressed_bytes": 15504,
+          "stored_bytes": 15504
+        },
+        {
+          "name": "activated.npy",
+          "uncompressed_bytes": 15504,
+          "stored_bytes": 15504
+        },
+        {
+          "name": "comp_awake.npy",
+          "uncompressed_bytes": 15504,
+          "stored_bytes": 15504
+        }
+      ],
+      "metadata_only_no_array_interpretation": true
+    },
+    {
+      "path": "traces/r48000-G36/low.npz",
+      "sha256": "b5159686dd6d62c7ef06446d8de6f14331b70c0dc2407db93ecfb07422afaa64",
+      "size_bytes": 109146,
+      "artifact_type": "array_or_scalar_trace_local_only",
+      "copy_to_checkpoint": false,
+      "zip_members": [
+        {
+          "name": "frame.npy",
+          "uncompressed_bytes": 15504,
+          "stored_bytes": 15504
+        },
+        {
+          "name": "envelope.npy",
+          "uncompressed_bytes": 30880,
+          "stored_bytes": 30880
+        },
+        {
+          "name": "threshold.npy",
+          "uncompressed_bytes": 15504,
+          "stored_bytes": 15504
+        },
+        {
+          "name": "reduction.npy",
+          "uncompressed_bytes": 15504,
+          "stored_bytes": 15504
+        },
+        {
+          "name": "activated.npy",
+          "uncompressed_bytes": 15504,
+          "stored_bytes": 15504
+        },
+        {
+          "name": "comp_awake.npy",
+          "uncompressed_bytes": 15504,
+          "stored_bytes": 15504
+        }
+      ],
+      "metadata_only_no_array_interpretation": true
+    },
+    {
+      "path": "traces/r48000-G36/strong.npz",
+      "sha256": "8e5ba92e2dce36f755c3d335897f77fb5cc95804b23e8e670c2c57cb477a40dc",
+      "size_bytes": 109146,
+      "artifact_type": "array_or_scalar_trace_local_only",
+      "copy_to_checkpoint": false,
+      "zip_members": [
+        {
+          "name": "frame.npy",
+          "uncompressed_bytes": 15504,
+          "stored_bytes": 15504
+        },
+        {
+          "name": "envelope.npy",
+          "uncompressed_bytes": 30880,
+          "stored_bytes": 30880
+        },
+        {
+          "name": "threshold.npy",
+          "uncompressed_bytes": 15504,
+          "stored_bytes": 15504
+        },
+        {
+          "name": "reduction.npy",
+          "uncompressed_bytes": 15504,
+          "stored_bytes": 15504
+        },
+        {
+          "name": "activated.npy",
+          "uncompressed_bytes": 15504,
+          "stored_bytes": 15504
+        },
+        {
+          "name": "comp_awake.npy",
+          "uncompressed_bytes": 15504,
+          "stored_bytes": 15504
+        }
+      ],
+      "metadata_only_no_array_interpretation": true
+    },
+    {
+      "path": "traces/r96000-G0/low.npz",
+      "sha256": "4653bc593e527f7720cd21b8f7a44c6dcbf558d17c163e1bc53df78ed7aff3c6",
+      "size_bytes": 216778,
+      "artifact_type": "array_or_scalar_trace_local_only",
+      "copy_to_checkpoint": false,
+      "zip_members": [
+        {
+          "name": "frame.npy",
+          "uncompressed_bytes": 30880,
+          "stored_bytes": 30880
+        },
+        {
+          "name": "envelope.npy",
+          "uncompressed_bytes": 61632,
+          "stored_bytes": 61632
+        },
+        {
+          "name": "threshold.npy",
+          "uncompressed_bytes": 30880,
+          "stored_bytes": 30880
+        },
+        {
+          "name": "reduction.npy",
+          "uncompressed_bytes": 30880,
+          "stored_bytes": 30880
+        },
+        {
+          "name": "activated.npy",
+          "uncompressed_bytes": 30880,
+          "stored_bytes": 30880
+        },
+        {
+          "name": "comp_awake.npy",
+          "uncompressed_bytes": 30880,
+          "stored_bytes": 30880
+        }
+      ],
+      "metadata_only_no_array_interpretation": true
+    },
+    {
+      "path": "traces/r96000-G0/strong.npz",
+      "sha256": "41912b9a5d57167a992d58085ade167de05053d0e43228cfea3c7873ac022721",
+      "size_bytes": 216778,
+      "artifact_type": "array_or_scalar_trace_local_only",
+      "copy_to_checkpoint": false,
+      "zip_members": [
+        {
+          "name": "frame.npy",
+          "uncompressed_bytes": 30880,
+          "stored_bytes": 30880
+        },
+        {
+          "name": "envelope.npy",
+          "uncompressed_bytes": 61632,
+          "stored_bytes": 61632
+        },
+        {
+          "name": "threshold.npy",
+          "uncompressed_bytes": 30880,
+          "stored_bytes": 30880
+        },
+        {
+          "name": "reduction.npy",
+          "uncompressed_bytes": 30880,
+          "stored_bytes": 30880
+        },
+        {
+          "name": "activated.npy",
+          "uncompressed_bytes": 30880,
+          "stored_bytes": 30880
+        },
+        {
+          "name": "comp_awake.npy",
+          "uncompressed_bytes": 30880,
+          "stored_bytes": 30880
+        }
+      ],
+      "metadata_only_no_array_interpretation": true
+    },
+    {
+      "path": "traces/r96000-G36/low.npz",
+      "sha256": "8f386b6a08c7ecbc78409476087dc44f5805be1b1f61ecbe1c10549c8df9ce12",
+      "size_bytes": 216778,
+      "artifact_type": "array_or_scalar_trace_local_only",
+      "copy_to_checkpoint": false,
+      "zip_members": [
+        {
+          "name": "frame.npy",
+          "uncompressed_bytes": 30880,
+          "stored_bytes": 30880
+        },
+        {
+          "name": "envelope.npy",
+          "uncompressed_bytes": 61632,
+          "stored_bytes": 61632
+        },
+        {
+          "name": "threshold.npy",
+          "uncompressed_bytes": 30880,
+          "stored_bytes": 30880
+        },
+        {
+          "name": "reduction.npy",
+          "uncompressed_bytes": 30880,
+          "stored_bytes": 30880
+        },
+        {
+          "name": "activated.npy",
+          "uncompressed_bytes": 30880,
+          "stored_bytes": 30880
+        },
+        {
+          "name": "comp_awake.npy",
+          "uncompressed_bytes": 30880,
+          "stored_bytes": 30880
+        }
+      ],
+      "metadata_only_no_array_interpretation": true
+    },
+    {
+      "path": "traces/r96000-G36/strong.npz",
+      "sha256": "85c93864ef6a407b557e8671f4bf625f6738565484b3e8fe2dd28fa34e2c785b",
+      "size_bytes": 216778,
+      "artifact_type": "array_or_scalar_trace_local_only",
+      "copy_to_checkpoint": false,
+      "zip_members": [
+        {
+          "name": "frame.npy",
+          "uncompressed_bytes": 30880,
+          "stored_bytes": 30880
+        },
+        {
+          "name": "envelope.npy",
+          "uncompressed_bytes": 61632,
+          "stored_bytes": 61632
+        },
+        {
+          "name": "threshold.npy",
+          "uncompressed_bytes": 30880,
+          "stored_bytes": 30880
+        },
+        {
+          "name": "reduction.npy",
+          "uncompressed_bytes": 30880,
+          "stored_bytes": 30880
+        },
+        {
+          "name": "activated.npy",
+          "uncompressed_bytes": 30880,
+          "stored_bytes": 30880
+        },
+        {
+          "name": "comp_awake.npy",
+          "uncompressed_bytes": 30880,
+          "stored_bytes": 30880
+        }
+      ],
+      "metadata_only_no_array_interpretation": true
+    }
+  ],
+  "excluded_local_artifact_count": 13,
+  "referenced_external_local_artifacts": [
+    {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v10-2026-12-15/f0-key-post-warm/renders/h2-arm64/r44100-G0/F0_C0/low.wav",
+      "sha256": "924f45b22252f9129cd34aad957536eb537f702b19e9a8cefd571f20d587e2ab",
+      "size_bytes": 3618096,
+      "artifact_type": "audio_local_only",
+      "copy_to_checkpoint": false,
+      "recorded_in": [
+        "FROZEN-BEFORE.json"
+      ]
+    },
+    {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v10-2026-12-15/f0-key-post-warm/renders/h2-arm64/r44100-G0/F0_C0/strong.wav",
+      "sha256": "ab49c9cb1276e7e90df576a096908919b8642cc5ebf45dcfdd81f06fd481503f",
+      "size_bytes": 3618096,
+      "artifact_type": "audio_local_only",
+      "copy_to_checkpoint": false,
+      "recorded_in": [
+        "FROZEN-BEFORE.json"
+      ]
+    },
+    {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v10-2026-12-15/f0-key-post-warm/renders/h2-arm64/r44100-G36/F0_C0/low.wav",
+      "sha256": "c3a5fe76b0a4ec55d972b44a1b933bdbd643735ebdb1b633a7a53cd607ac7d4a",
+      "size_bytes": 3618096,
+      "artifact_type": "audio_local_only",
+      "copy_to_checkpoint": false,
+      "recorded_in": [
+        "FROZEN-BEFORE.json"
+      ]
+    },
+    {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v10-2026-12-15/f0-key-post-warm/renders/h2-arm64/r44100-G36/F0_C0/strong.wav",
+      "sha256": "33f0d22c5a39c4733fc37eb934c4a1bcf7ce171e13e9a2e38203940413f9c49f",
+      "size_bytes": 3618096,
+      "artifact_type": "audio_local_only",
+      "copy_to_checkpoint": false,
+      "recorded_in": [
+        "FROZEN-BEFORE.json"
+      ]
+    },
+    {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v10-2026-12-15/f0-key-post-warm/renders/h2-arm64/r48000-G0/F0_C0/low.wav",
+      "sha256": "e50d9f938c0b5e124cad2cf68e07a31dc7858a2bc0dd3273cacf84be4a69f17b",
+      "size_bytes": 3936104,
+      "artifact_type": "audio_local_only",
+      "copy_to_checkpoint": false,
+      "recorded_in": [
+        "FROZEN-BEFORE.json"
+      ]
+    },
+    {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v10-2026-12-15/f0-key-post-warm/renders/h2-arm64/r48000-G0/F0_C0/strong.wav",
+      "sha256": "585cbce6834b4f326824ec64fd677df56022239599f05a47e5505f294917ec44",
+      "size_bytes": 3936104,
+      "artifact_type": "audio_local_only",
+      "copy_to_checkpoint": false,
+      "recorded_in": [
+        "FROZEN-BEFORE.json"
+      ]
+    },
+    {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v10-2026-12-15/f0-key-post-warm/renders/h2-arm64/r48000-G36/F0_C0/low.wav",
+      "sha256": "f6376c2e83eb83ddc425db8a9e19bebbd2911c48da1675ba871a36b33915198c",
+      "size_bytes": 3936104,
+      "artifact_type": "audio_local_only",
+      "copy_to_checkpoint": false,
+      "recorded_in": [
+        "FROZEN-BEFORE.json"
+      ]
+    },
+    {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v10-2026-12-15/f0-key-post-warm/renders/h2-arm64/r48000-G36/F0_C0/strong.wav",
+      "sha256": "7ee280a927c6ee2ec8fea5f354896d7c4e3de91a2a05a94bc554cfe7b596bbde",
+      "size_bytes": 3936104,
+      "artifact_type": "audio_local_only",
+      "copy_to_checkpoint": false,
+      "recorded_in": [
+        "FROZEN-BEFORE.json"
+      ]
+    },
+    {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v10-2026-12-15/f0-key-post-warm/renders/h2-arm64/r96000-G0/F0_C0/low.wav",
+      "sha256": "42fb6a968c1c3dcd087f36abd04f0f94c198181533649711ee458db86bbd278d",
+      "size_bytes": 7872104,
+      "artifact_type": "audio_local_only",
+      "copy_to_checkpoint": false,
+      "recorded_in": [
+        "FROZEN-BEFORE.json"
+      ]
+    },
+    {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v10-2026-12-15/f0-key-post-warm/renders/h2-arm64/r96000-G0/F0_C0/strong.wav",
+      "sha256": "fa2f80b581bb1a16f1c50c4fdd3ab418b58ec2f93db4e555ca0d7e9b25e49ce6",
+      "size_bytes": 7872104,
+      "artifact_type": "audio_local_only",
+      "copy_to_checkpoint": false,
+      "recorded_in": [
+        "FROZEN-BEFORE.json"
+      ]
+    },
+    {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v10-2026-12-15/f0-key-post-warm/renders/h2-arm64/r96000-G36/F0_C0/low.wav",
+      "sha256": "2e203c43b8b8dc320df845eaf6f1d6fd94369c740a389f9c040cff791d70f881",
+      "size_bytes": 7872104,
+      "artifact_type": "audio_local_only",
+      "copy_to_checkpoint": false,
+      "recorded_in": [
+        "FROZEN-BEFORE.json"
+      ]
+    },
+    {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v10-2026-12-15/f0-key-post-warm/renders/h2-arm64/r96000-G36/F0_C0/strong.wav",
+      "sha256": "4ed76ccc93450ee590e3980b2dbd0d3faa89b5c228ee3d9cdb8ac097cedb91ac",
+      "size_bytes": 7872104,
+      "artifact_type": "audio_local_only",
+      "copy_to_checkpoint": false,
+      "recorded_in": [
+        "FROZEN-BEFORE.json"
+      ]
+    },
+    {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v10-2026-12-15/f0-key-post-warm/renders/reference/r44100-G0/F0_C0/low.wav",
+      "sha256": "943083defb204bb53183954ef049bce7672813c2fa1cc84bc12ab8a1e9c630b0",
+      "size_bytes": 3618096,
+      "artifact_type": "audio_local_only",
+      "copy_to_checkpoint": false,
+      "recorded_in": [
+        "FROZEN-BEFORE.json"
+      ]
+    },
+    {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v10-2026-12-15/f0-key-post-warm/renders/reference/r44100-G0/F0_C0/strong.wav",
+      "sha256": "904364520c96983e9e3dd1cfdbd62d17c22b29cfb89e9e476c9cf2fa17090a4c",
+      "size_bytes": 3618096,
+      "artifact_type": "audio_local_only",
+      "copy_to_checkpoint": false,
+      "recorded_in": [
+        "FROZEN-BEFORE.json"
+      ]
+    },
+    {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v10-2026-12-15/f0-key-post-warm/renders/reference/r44100-G36/F0_C0/low.wav",
+      "sha256": "e16e86d8718cac7586ba6cb499e7d904fd9a76a59ef7b7ed80e293ebde9f4adf",
+      "size_bytes": 3618096,
+      "artifact_type": "audio_local_only",
+      "copy_to_checkpoint": false,
+      "recorded_in": [
+        "FROZEN-BEFORE.json"
+      ]
+    },
+    {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v10-2026-12-15/f0-key-post-warm/renders/reference/r44100-G36/F0_C0/strong.wav",
+      "sha256": "6200cc8d2711570ebe5b5f45abea55d9aee2ead3c4c041f3a019f7d2b5f4221b",
+      "size_bytes": 3618096,
+      "artifact_type": "audio_local_only",
+      "copy_to_checkpoint": false,
+      "recorded_in": [
+        "FROZEN-BEFORE.json"
+      ]
+    },
+    {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v10-2026-12-15/f0-key-post-warm/renders/reference/r48000-G0/F0_C0/low.wav",
+      "sha256": "d5ec5cc853cd54e5196282d3d575ab38f10a9581a9ab6335e258528eaf7e7bad",
+      "size_bytes": 3936104,
+      "artifact_type": "audio_local_only",
+      "copy_to_checkpoint": false,
+      "recorded_in": [
+        "FROZEN-BEFORE.json"
+      ]
+    },
+    {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v10-2026-12-15/f0-key-post-warm/renders/reference/r48000-G0/F0_C0/strong.wav",
+      "sha256": "7ff4d763145c38fa9aa078bd71fc82c81006d0ba1f42f59ab234b226d24de818",
+      "size_bytes": 3936104,
+      "artifact_type": "audio_local_only",
+      "copy_to_checkpoint": false,
+      "recorded_in": [
+        "FROZEN-BEFORE.json"
+      ]
+    },
+    {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v10-2026-12-15/f0-key-post-warm/renders/reference/r48000-G36/F0_C0/low.wav",
+      "sha256": "9de6f7e950baf6a894e73aecaeb9d1266a193ee1e5a314e0d9545bdb6be0ccf1",
+      "size_bytes": 3936104,
+      "artifact_type": "audio_local_only",
+      "copy_to_checkpoint": false,
+      "recorded_in": [
+        "FROZEN-BEFORE.json"
+      ]
+    },
+    {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v10-2026-12-15/f0-key-post-warm/renders/reference/r48000-G36/F0_C0/strong.wav",
+      "sha256": "c797988c841ba90d73821d1c76618d674cb8de4482de25f7b5bc8f895cbc4a32",
+      "size_bytes": 3936104,
+      "artifact_type": "audio_local_only",
+      "copy_to_checkpoint": false,
+      "recorded_in": [
+        "FROZEN-BEFORE.json"
+      ]
+    },
+    {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v10-2026-12-15/f0-key-post-warm/renders/reference/r96000-G0/F0_C0/low.wav",
+      "sha256": "67c6196bb9cfa7479d20a08ab773845a977f47543e63d7263e2fd5134bb51320",
+      "size_bytes": 7872104,
+      "artifact_type": "audio_local_only",
+      "copy_to_checkpoint": false,
+      "recorded_in": [
+        "FROZEN-BEFORE.json"
+      ]
+    },
+    {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v10-2026-12-15/f0-key-post-warm/renders/reference/r96000-G0/F0_C0/strong.wav",
+      "sha256": "2be83c907cd9442191e1c172cbc2aa9b1b0abfeade54c6854929dd099e74ca27",
+      "size_bytes": 7872104,
+      "artifact_type": "audio_local_only",
+      "copy_to_checkpoint": false,
+      "recorded_in": [
+        "FROZEN-BEFORE.json"
+      ]
+    },
+    {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v10-2026-12-15/f0-key-post-warm/renders/reference/r96000-G36/F0_C0/low.wav",
+      "sha256": "c6c295a1fc237b47c29adbd5415147d2aa06a732bf24527a34b88cf244eb90a1",
+      "size_bytes": 7872104,
+      "artifact_type": "audio_local_only",
+      "copy_to_checkpoint": false,
+      "recorded_in": [
+        "FROZEN-BEFORE.json"
+      ]
+    },
+    {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v10-2026-12-15/f0-key-post-warm/renders/reference/r96000-G36/F0_C0/strong.wav",
+      "sha256": "1f801fd8eb82dbaba4f3c1c1852497cc193b3047aa02274e30cc28f21b2a976d",
+      "size_bytes": 7872104,
+      "artifact_type": "audio_local_only",
+      "copy_to_checkpoint": false,
+      "recorded_in": [
+        "FROZEN-BEFORE.json"
+      ]
+    },
+    {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v10-2026-12-15/f0-key-identification/inputs/r44100-G0/low.wav",
+      "sha256": "3582d5e2636166e8fbb7ed4b6ec0594214c1ccf7e2bc29fd151cfa98b031c209",
+      "size_bytes": 3618050,
+      "artifact_type": "audio_local_only",
+      "copy_to_checkpoint": false,
+      "recorded_in": [
+        "FROZEN-BEFORE.json",
+        "SOURCE-FROZEN-BEFORE-BUILD.json"
+      ]
+    },
+    {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v10-2026-12-15/f0-key-identification/inputs/r44100-G0/strong.wav",
+      "sha256": "fcda94f0c19d3b2990988980517f6d41d7c4a2309dbdd51c36bf43462b66583d",
+      "size_bytes": 3618050,
+      "artifact_type": "audio_local_only",
+      "copy_to_checkpoint": false,
+      "recorded_in": [
+        "FROZEN-BEFORE.json",
+        "SOURCE-FROZEN-BEFORE-BUILD.json"
+      ]
+    },
+    {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v10-2026-12-15/f0-key-identification/inputs/r44100-G36/low.wav",
+      "sha256": "dfea7a829db6e875bf09a517e5cb92ce4f694d91639fd4383d4d2713d348e8a9",
+      "size_bytes": 3618050,
+      "artifact_type": "audio_local_only",
+      "copy_to_checkpoint": false,
+      "recorded_in": [
+        "FROZEN-BEFORE.json",
+        "SOURCE-FROZEN-BEFORE-BUILD.json"
+      ]
+    },
+    {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v10-2026-12-15/f0-key-identification/inputs/r44100-G36/strong.wav",
+      "sha256": "2c85a5e6148ef5e78f3e077d22572a79729b65f730107c552bd9196ff6a19b54",
+      "size_bytes": 3618050,
+      "artifact_type": "audio_local_only",
+      "copy_to_checkpoint": false,
+      "recorded_in": [
+        "FROZEN-BEFORE.json",
+        "SOURCE-FROZEN-BEFORE-BUILD.json"
+      ]
+    },
+    {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v10-2026-12-15/f0-key-identification/inputs/r48000-G0/low.wav",
+      "sha256": "e5799fe29d0ad56e1aca8bb2c79244a4ce7d2787787c4114ca90ddafcfe96f6e",
+      "size_bytes": 3936058,
+      "artifact_type": "audio_local_only",
+      "copy_to_checkpoint": false,
+      "recorded_in": [
+        "FROZEN-BEFORE.json",
+        "SOURCE-FROZEN-BEFORE-BUILD.json"
+      ]
+    },
+    {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v10-2026-12-15/f0-key-identification/inputs/r48000-G0/strong.wav",
+      "sha256": "49b2ea59b69d3a977b94d46a9e0a18849c97188f06ce48be9e13a9deb5864009",
+      "size_bytes": 3936058,
+      "artifact_type": "audio_local_only",
+      "copy_to_checkpoint": false,
+      "recorded_in": [
+        "FROZEN-BEFORE.json",
+        "SOURCE-FROZEN-BEFORE-BUILD.json"
+      ]
+    },
+    {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v10-2026-12-15/f0-key-identification/inputs/r48000-G36/low.wav",
+      "sha256": "010851deff5a8260fa48b889ac00e2908785a35cff7b74f30e46e771550f286b",
+      "size_bytes": 3936058,
+      "artifact_type": "audio_local_only",
+      "copy_to_checkpoint": false,
+      "recorded_in": [
+        "FROZEN-BEFORE.json",
+        "SOURCE-FROZEN-BEFORE-BUILD.json"
+      ]
+    },
+    {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v10-2026-12-15/f0-key-identification/inputs/r48000-G36/strong.wav",
+      "sha256": "7e4a12bf4b4595a97368ab6832902ce93ffb223fb4b906236bf60bf4cd90ba99",
+      "size_bytes": 3936058,
+      "artifact_type": "audio_local_only",
+      "copy_to_checkpoint": false,
+      "recorded_in": [
+        "FROZEN-BEFORE.json",
+        "SOURCE-FROZEN-BEFORE-BUILD.json"
+      ]
+    },
+    {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v10-2026-12-15/f0-key-identification/inputs/r96000-G0/low.wav",
+      "sha256": "53a63ce57e485bccf094184c6ad8eeae53422e97f1b62e3240a02f255f1c819d",
+      "size_bytes": 7872058,
+      "artifact_type": "audio_local_only",
+      "copy_to_checkpoint": false,
+      "recorded_in": [
+        "FROZEN-BEFORE.json",
+        "SOURCE-FROZEN-BEFORE-BUILD.json"
+      ]
+    },
+    {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v10-2026-12-15/f0-key-identification/inputs/r96000-G0/strong.wav",
+      "sha256": "04e1d16553b6d12eeb3ab70193ddb7a6ca24691ccb4b275cfa51e5f308f631bf",
+      "size_bytes": 7872058,
+      "artifact_type": "audio_local_only",
+      "copy_to_checkpoint": false,
+      "recorded_in": [
+        "FROZEN-BEFORE.json",
+        "SOURCE-FROZEN-BEFORE-BUILD.json"
+      ]
+    },
+    {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v10-2026-12-15/f0-key-identification/inputs/r96000-G36/low.wav",
+      "sha256": "56fdd0b26de7c52ac0d241aa14055cec8738bc1f3d4095a48f5d0e3a4c07a97f",
+      "size_bytes": 7872058,
+      "artifact_type": "audio_local_only",
+      "copy_to_checkpoint": false,
+      "recorded_in": [
+        "FROZEN-BEFORE.json",
+        "SOURCE-FROZEN-BEFORE-BUILD.json"
+      ]
+    },
+    {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v10-2026-12-15/f0-key-identification/inputs/r96000-G36/strong.wav",
+      "sha256": "07166077269bfd2fdd0a0297aa109aa0c4c8b5480a0b38da32663849e31244cc",
+      "size_bytes": 7872058,
+      "artifact_type": "audio_local_only",
+      "copy_to_checkpoint": false,
+      "recorded_in": [
+        "FROZEN-BEFORE.json",
+        "SOURCE-FROZEN-BEFORE-BUILD.json"
+      ]
+    },
+    {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v10-2026-12-15/f0-key-identification/renders/native-h2/r44100-G0/F0_C0/low.wav",
+      "sha256": "9cfc2b6c0388edb467fe374c1ba64bafe3104ca754daf19085d91d75b595796d",
+      "size_bytes": 3618050,
+      "artifact_type": "audio_local_only",
+      "copy_to_checkpoint": false,
+      "recorded_in": [
+        "FROZEN-BEFORE.json",
+        "SOURCE-FROZEN-BEFORE-BUILD.json"
+      ]
+    },
+    {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v10-2026-12-15/f0-key-identification/renders/native-h2/r44100-G0/F0_C0/strong.wav",
+      "sha256": "e52a6cd2807a0ca1f662d99ee4e91cd1a7ad901095736ae07311b53ce1c7bb7d",
+      "size_bytes": 3618050,
+      "artifact_type": "audio_local_only",
+      "copy_to_checkpoint": false,
+      "recorded_in": [
+        "FROZEN-BEFORE.json",
+        "SOURCE-FROZEN-BEFORE-BUILD.json"
+      ]
+    },
+    {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v10-2026-12-15/f0-key-identification/renders/native-h2/r44100-G36/F0_C0/low.wav",
+      "sha256": "57b10ad7941a8aec8083ec5c5f323ad76198b1dbcb51a7b003f1a59df444e0c3",
+      "size_bytes": 3618050,
+      "artifact_type": "audio_local_only",
+      "copy_to_checkpoint": false,
+      "recorded_in": [
+        "FROZEN-BEFORE.json",
+        "SOURCE-FROZEN-BEFORE-BUILD.json"
+      ]
+    },
+    {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v10-2026-12-15/f0-key-identification/renders/native-h2/r44100-G36/F0_C0/strong.wav",
+      "sha256": "2761ceb30c9770112f2638bedf02172f8045501cae44c8ff067ab2e6ebd3e99e",
+      "size_bytes": 3618050,
+      "artifact_type": "audio_local_only",
+      "copy_to_checkpoint": false,
+      "recorded_in": [
+        "FROZEN-BEFORE.json",
+        "SOURCE-FROZEN-BEFORE-BUILD.json"
+      ]
+    },
+    {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v10-2026-12-15/f0-key-identification/renders/native-h2/r48000-G0/F0_C0/low.wav",
+      "sha256": "72f551ef3d65887eaba853f5b197fc9d938ea1355ae7a560a3fe0e5cf7e49b8e",
+      "size_bytes": 3936058,
+      "artifact_type": "audio_local_only",
+      "copy_to_checkpoint": false,
+      "recorded_in": [
+        "FROZEN-BEFORE.json",
+        "SOURCE-FROZEN-BEFORE-BUILD.json"
+      ]
+    },
+    {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v10-2026-12-15/f0-key-identification/renders/native-h2/r48000-G0/F0_C0/strong.wav",
+      "sha256": "f28b2cdf0c2892ed60e270241eb647631931e1d77d7b15837ff213946a9a9db9",
+      "size_bytes": 3936058,
+      "artifact_type": "audio_local_only",
+      "copy_to_checkpoint": false,
+      "recorded_in": [
+        "FROZEN-BEFORE.json",
+        "SOURCE-FROZEN-BEFORE-BUILD.json"
+      ]
+    },
+    {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v10-2026-12-15/f0-key-identification/renders/native-h2/r48000-G36/F0_C0/low.wav",
+      "sha256": "f553235ef0c2ee90baeeb902a9a2bb3449b72264c325c7833948df75c5b2bfdc",
+      "size_bytes": 3936058,
+      "artifact_type": "audio_local_only",
+      "copy_to_checkpoint": false,
+      "recorded_in": [
+        "FROZEN-BEFORE.json",
+        "SOURCE-FROZEN-BEFORE-BUILD.json"
+      ]
+    },
+    {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v10-2026-12-15/f0-key-identification/renders/native-h2/r48000-G36/F0_C0/strong.wav",
+      "sha256": "410d0c11473966dfb195ccca3bcb1264c10cafb4c918ab7ea6cac01dac668c08",
+      "size_bytes": 3936058,
+      "artifact_type": "audio_local_only",
+      "copy_to_checkpoint": false,
+      "recorded_in": [
+        "FROZEN-BEFORE.json",
+        "SOURCE-FROZEN-BEFORE-BUILD.json"
+      ]
+    },
+    {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v10-2026-12-15/f0-key-identification/renders/native-h2/r96000-G0/F0_C0/low.wav",
+      "sha256": "c746587aa082049a5f1dad5e66e4894e88d37cbc82f6457961e966e32712658c",
+      "size_bytes": 7872058,
+      "artifact_type": "audio_local_only",
+      "copy_to_checkpoint": false,
+      "recorded_in": [
+        "FROZEN-BEFORE.json",
+        "SOURCE-FROZEN-BEFORE-BUILD.json"
+      ]
+    },
+    {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v10-2026-12-15/f0-key-identification/renders/native-h2/r96000-G0/F0_C0/strong.wav",
+      "sha256": "1bdfecac6a8d56db8305e36e3d33d2fe5db4f3546cc5bafb46bfcac97255020b",
+      "size_bytes": 7872058,
+      "artifact_type": "audio_local_only",
+      "copy_to_checkpoint": false,
+      "recorded_in": [
+        "FROZEN-BEFORE.json",
+        "SOURCE-FROZEN-BEFORE-BUILD.json"
+      ]
+    },
+    {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v10-2026-12-15/f0-key-identification/renders/native-h2/r96000-G36/F0_C0/low.wav",
+      "sha256": "b6ec52dccd3e19479eb15dfb323a173cc92362fdc5d318d5cd84d5ee67d3f155",
+      "size_bytes": 7872058,
+      "artifact_type": "audio_local_only",
+      "copy_to_checkpoint": false,
+      "recorded_in": [
+        "FROZEN-BEFORE.json",
+        "SOURCE-FROZEN-BEFORE-BUILD.json"
+      ]
+    },
+    {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v10-2026-12-15/f0-key-identification/renders/native-h2/r96000-G36/F0_C0/strong.wav",
+      "sha256": "7be2a388c13331b6422902594a06322158839a759ee18f1850593b124a25d8e7",
+      "size_bytes": 7872058,
+      "artifact_type": "audio_local_only",
+      "copy_to_checkpoint": false,
+      "recorded_in": [
+        "FROZEN-BEFORE.json",
+        "SOURCE-FROZEN-BEFORE-BUILD.json"
+      ]
+    },
+    {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v6-2026-12-15/unseen-full-plugin/frozen-host/FatstackRender",
+      "sha256": "245ccd388752bd79bbe64f10119592878f562d112175e264897fb1668b3ab341",
+      "size_bytes": 23716256,
+      "artifact_type": "non_source_artifact_local_only",
+      "copy_to_checkpoint": false,
+      "recorded_in": [
+        "FROZEN-BEFORE.json"
+      ]
+    },
+    {
+      "path": "/Library/Audio/Plug-Ins/VST3/SausageFattener.vst3/Contents/MacOS/SausageFattener",
+      "sha256": "0d71d09dc70f47df0932d73c9d23a4ca288f9b08789ffede5262801e6dadc93f",
+      "size_bytes": 841072,
+      "artifact_type": "non_source_artifact_local_only",
+      "copy_to_checkpoint": false,
+      "recorded_in": [
+        "FROZEN-BEFORE.json"
+      ]
+    },
+    {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-parameter-candidate/project/build-mac/FATSTACK_artefacts/Release/VST3/Fatstack.vst3/Contents/MacOS/Fatstack",
+      "sha256": "60dca9648164b7601dc1b03803ab8b590214eafc6c70cbbbcbbd2c8afd071eaa",
+      "size_bytes": 17916816,
+      "artifact_type": "build_or_cache_local_only",
+      "copy_to_checkpoint": false,
+      "recorded_in": [
+        "FROZEN-BEFORE.json"
+      ]
+    },
+    {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-parameter-candidate/native209-build/render.dylib",
+      "sha256": "4af1d673e8f003e7adc243eaef0119b3a8123c9a8f79d1cddf5a3a109bab02fc",
+      "size_bytes": 72720,
+      "artifact_type": "compiled_binary_local_only",
+      "copy_to_checkpoint": false,
+      "recorded_in": [
+        "FROZEN-BEFORE.json"
+      ]
+    },
+    {
+      "path": "/Library/Audio/Plug-Ins/VST3/SausageFattener.vst3/Contents/Resources/Loader.dat/Contents/MacOS/SausageFattener",
+      "sha256": "6834959630e02cd0f80acd6dedca8359d9f838550c83cabab29634ea38ee43e1",
+      "size_bytes": 2687600,
+      "artifact_type": "non_source_artifact_local_only",
+      "copy_to_checkpoint": false,
+      "recorded_in": [
+        "FROZEN-BEFORE.json"
+      ]
+    },
+    {
+      "path": "/Library/Audio/Plug-Ins/VST3/SausageFattener.vst3/Contents/Resources/Loader.dat/Contents/Resources/SausageFattener.bin",
+      "sha256": "e72f959f2e4a8a44b8a666183511fc1a7b48867b4a2986810c4815e7f59e8e84",
+      "size_bytes": 4364213,
+      "artifact_type": "non_source_artifact_local_only",
+      "copy_to_checkpoint": false,
+      "recorded_in": [
+        "FROZEN-BEFORE.json"
+      ]
+    }
+  ],
+  "referenced_external_local_artifact_count": 54,
+  "licenses": {
+    "selected_license_files": [
+      "baseline/LICENSE",
+      "baseline/framework/LICENSE",
+      "instrument/LICENSE",
+      "instrument/framework/LICENSE"
+    ],
+    "selected_full_BSD_notice_headers": [
+      "baseline/FastApproxMath.h",
+      "instrument/FastApproxMath.h"
+    ],
+    "root_license": "LICENSE (MIT; existing repository file)",
+    "public_math": "BSD-3-Clause full notice in FastApproxMath.h; existing scalar helper source/header retained by power-standard-log study."
+  },
+  "independent_verification": {
+    "audit_file": "CHECKPOINT-AUDIT.json",
+    "audit_sha256": "1c01108a5dbe1ad4baf8ed26cc0baf3b80fe6d1153878b70cd9b9f81511e7273",
+    "final_frozen_dependencies_unchanged": 255,
+    "source_frozen_dependencies_unchanged": 84,
+    "trace_hashes_unchanged": 12,
+    "owned_audio_comparisons_preserved": 12,
+    "audio_channel_words": 15425992,
+    "native_positive_controls": 4998,
+    "H2_positive_controls": 4998,
+    "reference_nonempty_sets": 4998,
+    "saved_source_reference_mismatch_count": 642,
+    "scope": "Hash/metadata/serialized-query checks only; no trace or exact inverse rerun."
+  },
+  "retained_failures": "All failed preparations, source hypotheses, build recoveries and empty failed receipts are selected exactly as retained. No gate relaxed or primary raw recording trimmed.",
+  "scope": "Source/text/license/receipt/results only. No WAV/NPY/NPZ/dylib/object/build or proprietary binary copied.",
+  "no_new_math_audio_fit_or_source_edit": true,
+  "self_excluded": "CHECKPOINT-MANIFEST.json; copy this manifest separately alongside its selected entries."
+}

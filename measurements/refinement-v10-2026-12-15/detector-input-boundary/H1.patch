@@ -1,0 +1,25 @@
+--- raw209/model.cpp
++++ detector-input-float/model.cpp
+@@ -184,7 +184,7 @@
+     static mpc::PluginInfo makeInfo() {
+         mpc::PluginInfo info;
+         info.name = "Fatstack"; info.vendor = "FreqHeads";
+-        info.uniqueId = MPC_FOURCC('C', 'n', 'F', 's'); info.version = 209;
++        info.uniqueId = MPC_FOURCC('C', 'n', 'F', 's'); info.version = 210;
+         info.isInstrument = false; info.numInputs = 2; info.numOutputs = 2;
+         return info;
+     }
+@@ -390,7 +390,12 @@
+                 // Keep the active reference-F0 calibration; sleeping HP stages
+                 // expose the separately measured makeup/limiter normalization.
+                 const double linear=hpAwake?linearGain:double(fatstackMath::decibels(1.f))*limiterUnityGain;
+-                const double level=std::max(std::abs(a[0][n]),std::abs(a[1][n]))*linear;
++                // Match the float sample already consumed by the compressor audio path.
++                // This changes only the detector input, before its existing calibration.
++                const double level=identifiedHpPair
++                    ?std::max(std::abs(double(measuredAudioFloat(a[0][n]))),
++                              std::abs(double(measuredAudioFloat(a[1][n]))))*linear
++                    :std::max(std::abs(a[0][n]),std::abs(a[1][n]))*linear;
+                 envelope=std::fma(level>envelope?attack:release,level-envelope,envelope);
+                 const double ratio=envelope/(p[n].threshold*detectorNormalization);
+                 const double reduction=activated && ratio>1

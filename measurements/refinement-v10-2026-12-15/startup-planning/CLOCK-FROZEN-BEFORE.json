@@ -1,0 +1,32 @@
+{
+  "files": {
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v10-2026-12-15/startup-planning/bounded_identification_v2.py": "14d257168ae5368cce2bcd3bba86d9e330f53bd58fd70457e191bff2ecbca159",
+    "/Users/cnolet/.codex/worktrees/fatstack-scalar-028/FATSTACK/plugins/Fatstack/src/Fatstack.cpp": "094ab6adf4a71f3d5a1e1dfc22bfb137eb2d880c4c1735dfb26636ef736d7b5b",
+    "/Users/cnolet/.codex/worktrees/fatstack-scalar-028/FATSTACK/plugins/Fatstack/src/FastApproxMath.h": "045045860b5fbb610c57577b8781e4450ddf5c80eace18657dce2f45b2df6ed4",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-inverse-confirmation/RESULTS.json": "ccdaf192db0c1fb9ed6fd9fa4ac1d25f1896ba9b769e2de2be1fad37b8f87873",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-inverse-confirmation/FROZEN-BEFORE.json": "903e907868763a52286dfaf91a10ed562c530273ccc40b6e9819a5581c56a0bc",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-inverse-confirmation/INPUTS.json": "ce7b9dde8d1d14052ae005ed92ac77b089a615fc9d0deeea16bf5c7676dd0b31",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-inverse-confirmation/renders/h2-arm64/r44100/G2/full.wav": "a694ce010531f35efe560aab39197b686873df4fdc110d096b4f0002a7f2b868",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-inverse-confirmation/renders/h2-arm64/r44100/G2/half.wav": "4fefc76d203c3ddb5d195e07a33b19cef59c3c8589008d3b7d93de6e0bebe91c",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-inverse-confirmation/renders/h2-arm64/r44100/G4/full.wav": "2d97aba4a5837582d3e855ba85f7b8f30795abb180f7830261e506df635a57c7",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-inverse-confirmation/renders/h2-arm64/r44100/G4/half.wav": "2bc4f868f6d194cbb27e6bda55236215b1bf8d101d2e9d8d096d54e0c332432d",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-inverse-confirmation/renders/reference/r44100/G2/full.wav": "10ef83c683366ff5a8f544c9f83df43daf9d8a7a721d1ace030e4f140c893aa9",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-inverse-confirmation/renders/reference/r44100/G2/half.wav": "0e79ec7f4c1a853d4b52d5c032693e52ac27b50d92465387494555f11cb42d04",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-inverse-confirmation/renders/reference/r44100/G4/full.wav": "79f4f9808270272237a4dd3b4ae559e8e2dc1a19c0d94bc4dbaccc266dcc0d77",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-inverse-confirmation/renders/reference/r44100/G4/half.wav": "d8b87fb4c355975adb22d2ee6bd8a6b7ed751772709cf11797b147eb06b9507b",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v10-2026-12-15/startup-planning/envelope_clock.py": "0f85f6f299690bd025ab125135ad51c863bf9b867d1e67f61148935d91713790",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v10-2026-12-15/startup-planning/BOUNDS-V2-RESULTS.json": "32ccbb4494fd6b4a08ebbe09cd6aad46602042093172db37f7c39b6f42633646",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v10-2026-12-15/startup-planning/RELEASE-RESULTS.json": "835e81a00e641f58c74b886347287f56b6331c55e1ad1f656595c73eb64a3a41"
+  },
+  "root_authorization": "Parent approved additive separately frozen previous-sample envelope clock test, before attack fitting.",
+  "purpose": "Existing-data conditional scalar discriminator only, no generated waveform or production candidate.",
+  "hypotheses": {
+    "H0_update_then_apply": "Current fixed double envelope with literal attack and unchanged release is updated from this sample level then applied.",
+    "H1_apply_then_update": "Same zero initial state, detector/threshold/normalization and public negativepow; apply previous sample envelope, then update follower for next sample. No hybrid current-envelope gate or changed constants."
+  },
+  "known_observation_before_freeze": "Reference and current R return1 together atlive1794; source previousR at1793<1. This suggests a possible boundary failure but does not replace all-point test.",
+  "extent": "All frozen G4 full/half first4096 live frames; same all-float X preimages and scalar R constraints from exact G2 controls. Every eligible full/half point and all failures retained.",
+  "counts": "Report all eligible points, full active union where observed source/reference R bounds<1, and previously declared release-only frames. Explicitly show903 and1793/1794/1795 when eligible.",
+  "positive_control": "H0 current predictions/compatibility must exactly equal prior BOUNDS-V2 point bounds/flags; every H2 own current literal/double detector point must pass.",
+  "no_changes": "No source retune, fitted primary gain, trimming/alignment/normalization, audio render/build, device or Git changes."
+}

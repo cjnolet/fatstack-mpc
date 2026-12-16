@@ -1,0 +1,185 @@
+{
+  "status": "INDEPENDENT_RECOMPUTATION_PASS_CANDIDATE_REJECTED",
+  "source_freeze_sha256": "8c5cfb11e577d6674a5f8b12507cafe29aae5e4cb5bdcb37e67c09bc0a21773b",
+  "compiled_lock_sha256": "bad72b1a651f3e51d729f068b43ed1d8580ffd7034b5dc4a002eda9064a853dd",
+  "results_sha256": "b2d662cb38e20851a18e5e9022b6535128c3221975d20fca531974d5338d22f4",
+  "frozen_dependencies_unchanged": 282,
+  "complete_pairwise_metric_groups": 264,
+  "held_metric_groups": 42,
+  "output_files_verified": 176,
+  "H0goldens_exact": 79,
+  "H0golden_channel_words": 92210670,
+  "channel_words_per_model": 95596776,
+  "H1_H0_changed_words": 3794111,
+  "H1_H0_maximum_fs": 0.0001010894775390625,
+  "all_complete_held_cell_gate_summary_regression_values_equal_original": true,
+  "gates": {
+    "all79_H0_goldens_exact": true,
+    "all176_outputs_finite": true,
+    "ten_static_two_quiet_audit_exact_H0": true,
+    "all42_confirmation_held_windows_exact_H0": true,
+    "targeted_startup_max_RMS_strictly_improve": true,
+    "each_hot_rate_mean_RMS_strictly_improves": false,
+    "each_cohort_rate_mean_RMS_at_most_H0_plus_1e_minus8": false,
+    "no_individual_maximum_increase_above_1e_minus6": false,
+    "no_lost_complete_1e_minus6_pass": true
+  },
+  "summary": {
+    "H0_reference": {
+      "recordings": 88,
+      "passes_1e_minus6": 65,
+      "whole_record_exact": 17,
+      "mean_recording_RMS_fs": 1.7699848918329338e-06,
+      "worst_maximum_fs": 0.0005615353584289551
+    },
+    "H1_reference": {
+      "recordings": 88,
+      "passes_1e_minus6": 65,
+      "whole_record_exact": 17,
+      "mean_recording_RMS_fs": 3.012743126760136e-06,
+      "worst_maximum_fs": 0.0005778074264526367
+    }
+  },
+  "cohort_rate_cells": [
+    {
+      "cohort": "color-legacy",
+      "rate": 44100,
+      "recordings": 3,
+      "H0_reference": 5.849638249048276e-06,
+      "H1_reference": 1.7834124390906933e-05,
+      "passes_plus_1e_minus8": false
+    },
+    {
+      "cohort": "color-legacy",
+      "rate": 48000,
+      "recordings": 3,
+      "H0_reference": 5.767617032720919e-06,
+      "H1_reference": 1.760088360246877e-05,
+      "passes_plus_1e_minus8": false
+    },
+    {
+      "cohort": "color-legacy",
+      "rate": 96000,
+      "recordings": 3,
+      "H0_reference": 2.492478267800966e-05,
+      "H1_reference": 3.190897542864742e-05,
+      "passes_plus_1e_minus8": false
+    },
+    {
+      "cohort": "postwarm-identification",
+      "rate": 44100,
+      "recordings": 4,
+      "H0_reference": 9.92931668788494e-07,
+      "H1_reference": 5.999826624981191e-07,
+      "passes_plus_1e_minus8": true
+    },
+    {
+      "cohort": "postwarm-identification",
+      "rate": 48000,
+      "recordings": 4,
+      "H0_reference": 2.950780894035516e-07,
+      "H1_reference": 1.006329301801447e-07,
+      "passes_plus_1e_minus8": true
+    },
+    {
+      "cohort": "postwarm-identification",
+      "rate": 96000,
+      "recordings": 4,
+      "H0_reference": 2.9796321152448895e-07,
+      "H1_reference": 9.744181703696909e-08,
+      "passes_plus_1e_minus8": true
+    },
+    {
+      "cohort": "v8-temporal-null",
+      "rate": 96000,
+      "recordings": 9,
+      "H0_reference": 5.018816822710228e-08,
+      "H1_reference": 9.316095388922486e-07,
+      "passes_plus_1e_minus8": false
+    },
+    {
+      "cohort": "v9-confirmation",
+      "rate": 44100,
+      "recordings": 14,
+      "H0_reference": 1.0563181338069853e-07,
+      "H1_reference": 6.494625693103295e-08,
+      "passes_plus_1e_minus8": true
+    },
+    {
+      "cohort": "v9-confirmation",
+      "rate": 48000,
+      "recordings": 14,
+      "H0_reference": 4.5065015636961625e-13,
+      "H1_reference": 4.5065015636961625e-13,
+      "passes_plus_1e_minus8": true
+    },
+    {
+      "cohort": "v9-confirmation",
+      "rate": 96000,
+      "recordings": 14,
+      "H0_reference": 5.570788100862267e-11,
+      "H1_reference": 5.570788100862267e-11,
+      "passes_plus_1e_minus8": true
+    },
+    {
+      "cohort": "v9-gain-audit",
+      "rate": 48000,
+      "recordings": 8,
+      "H0_reference": 2.3621422263806205e-06,
+      "H1_reference": 3.3527761510599766e-06,
+      "passes_plus_1e_minus8": false
+    },
+    {
+      "cohort": "v9-gain-audit",
+      "rate": 96000,
+      "recordings": 8,
+      "H0_reference": 2.3700252239050686e-06,
+      "H1_reference": 2.9725607968726114e-06,
+      "passes_plus_1e_minus8": false
+    }
+  ],
+  "hot_means": {
+    "48000": {
+      "H0_reference": 9.448568905522482e-06,
+      "H1_reference": 1.3411104604239906e-05
+    },
+    "96000": {
+      "H0_reference": 9.480100895620274e-06,
+      "H1_reference": 1.1890243187490446e-05
+    }
+  },
+  "regression_counts": {
+    "RMS": 12,
+    "maximum": 8,
+    "word_mismatch_count": 11,
+    "lost_complete_1e_minus6": 0
+  },
+  "RMS_improvements": 11,
+  "RMS_ties": 65,
+  "regression_record_ids": [
+    "gain-audit/hot-events-48000/F71/probe.wav",
+    "gain-audit/hot-events-96000/F71/probe.wav",
+    "temporal-null/F100/keyA",
+    "temporal-null/F100/keyB",
+    "temporal-null/F0_to100/keyA",
+    "temporal-null/F0_to100/keyB",
+    "color/legacy616/0060",
+    "color/legacy616/0180",
+    "color/legacy616/0320",
+    "color/legacy616/0330",
+    "color/legacy616/0410",
+    "color/legacy616/0420"
+  ],
+  "maximum_above_plus_1e_minus6_ids": [
+    "gain-audit/hot-events-48000/F71/probe.wav",
+    "gain-audit/hot-events-96000/F71/probe.wav",
+    "temporal-null/F100/keyA",
+    "temporal-null/F100/keyB",
+    "temporal-null/F0_to100/keyA",
+    "temporal-null/F0_to100/keyB",
+    "color/legacy616/0330",
+    "color/legacy616/0420"
+  ],
+  "source_or_threshold_changed": false,
+  "no_new_DSP_output_or_test": true
+}
