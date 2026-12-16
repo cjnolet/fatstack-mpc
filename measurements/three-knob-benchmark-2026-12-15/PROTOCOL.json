@@ -1,0 +1,84 @@
+{
+  "purpose": "Measure current public Mac VST3 over all three controls jointly; no DSP fitting or edits.",
+  "candidate_version": "raw/Desktop 0.2.9, exact previously validated H2 binary",
+  "reference_version": "SausageFattener 1.4.1.0",
+  "grid": {
+    "Fatness_percent": [
+      0,
+      25,
+      50,
+      75,
+      100
+    ],
+    "Color_percent": [
+      0,
+      25,
+      50,
+      75,
+      100
+    ],
+    "Gain_dB": [
+      -36,
+      -18,
+      0,
+      18,
+      36
+    ],
+    "cartesian_points": 125
+  },
+  "holdout": {
+    "count": 32,
+    "method": "seeded Latin hypercube in normalized float32 coordinates",
+    "seed": 202612150927,
+    "never_used_for_DSP_fitting": true
+  },
+  "automation": [
+    "simultaneous jumps including frames 1/31/63/64/65",
+    "100 Hz forward/reverse staircase sweeps",
+    "random closed loop",
+    "one-at-a-time interaction loop",
+    "extremes and return"
+  ],
+  "rates": [
+    44100,
+    48000,
+    96000
+  ],
+  "histories": {
+    "immediate": "fresh instance, audio starts frame zero",
+    "delayed": "fresh instance, rounded eight-second zero prefix before identical live input"
+  },
+  "host_blocks": [
+    128,
+    63
+  ],
+  "odd_block_scope": "six automation paths only",
+  "live_seconds": 6,
+  "tail_seconds": 0.5,
+  "warmup_cycles": 0,
+  "primary_scoring": "Complete raw stereo recording, including startup, zero prefix and tail; no alignment, gain fit, normalization or latency compensation.",
+  "peak_pass_FS": 1e-06,
+  "practical_numeric_gate": {
+    "peak_error_FS_at_most": 1e-06,
+    "relative_RMS_error_dB_at_most": -100
+  },
+  "metrics": [
+    "peak error",
+    "RMS error",
+    "RMS error relative to reference",
+    "bitwise word matches",
+    "phase metrics",
+    "20 Hz-20 kHz six-band residual ratios"
+  ],
+  "repeatability": "Six selected static/automation conditions repeated independently per rate/history for each plugin; no failing result overwritten.",
+  "extra_Fatstack_controls": "Raw desktop plugin Output normalized float32 0.8 (nominal 0 dB); Bypass Off, Init program. Enhanced MPC wrapper/oversampling excluded.",
+  "matched_controls": "Identical float32 normalized Fatness/Color/Gain requests to both public VST3 interfaces; initial readbacks recorded and quantization differences retained.",
+  "scope_limits": [
+    "Finite grid cannot prove every possible configuration/input/history.",
+    "Synthetic spectral/dynamic audio is not a real-music listening or ABX test.",
+    "Band errors are residual energy ratios, not direct frequency-response estimates.",
+    "No current-DSP versus older-DSP before/after claim in this first baseline."
+  ],
+  "paired_comparisons": 1050,
+  "actual_renders": 2100
+}
