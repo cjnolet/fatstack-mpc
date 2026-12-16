@@ -1,0 +1,61 @@
+{
+  "time_ns": 1797381989386100000,
+  "reason": "Primary old-unfused .5+1 case correctly overlaps the new unfused image and does not exercise an eligible old-unfused-only repair. Add this deterministic full old-word selection without changing the primary source or results.",
+  "scope": "Constructed old-unfused MPCPv2 Gain records only; no audio or reference interaction.",
+  "files": {
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-ui21/state-tests/run_unfused.py": "33f08d8f87cb1caceff3a827d71ca32bd6c96ac7068d664898e5db4fbbdf0fd8",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-ui21/state-tests/unfused_supplement.cpp": "dcffe92bbb740a663f2cc456234273d9b132bb05964c2f4fba2fb893d0507a73",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-ui21/state-tests/state_host.cpp": "ca40594f7f6c1a11e845ad1d286ab16f701007658de0db933f29f859d3c2a148",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/framework/mpc_plugin.h": "d77aaf02e97d1e25ca852e4577c22f1a3edbae06d7c597fcb3c69ea296e27492",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/framework/mpc_vst2_abi.h": "470da1cf9b615b26d6752876e2097c14106fa1a6f665c0fb11a5035f24a1ac07",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-ui21/project/mpc-skin/plugins/Fatstack/build/native/fatstack.dylib": "808799f7d1ffac7c9cb5164763f48ba0b32eb8e58020ada2730f8beb08e3eee6",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-ui21/state-tests/attempt2/ui21-sanitized.dylib": "9480251a00ef05fb2f0a0d5a899851b93b25a5a0a4a1cd8fe9e73a224235139e",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-ui21/project/mpc-skin/plugins/Fatstack/src/Fatstack.cpp": "34026ad38ceab9428d5bdb0e7c5368da04368eae6c5e9c39d5e5eb0bb1ac08dd",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-ui21/project/mpc-skin/plugins/Fatstack/src/FatstackCore.h": "58c9c0de17c722fe618760b23cd22659c9cba7861740140efb6a82873e0e81f9",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-ui21/project/mpc-skin/plugins/Fatstack/src/FastApproxMath.h": "045045860b5fbb610c57577b8781e4450ddf5c80eace18657dce2f45b2df6ed4",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-ui21/project/mpc-skin/plugins/Fatstack/src/FloatGainMapping.h": "04ab6e7f012c8677919fbc17dac1b23def030954ed98313dda9c5cd18d37a54c"
+  },
+  "commands": [
+    [
+      "clang++",
+      "-std=c++17",
+      "-O2",
+      "-ffp-contract=off",
+      "-fno-fast-math",
+      "-fno-omit-frame-pointer",
+      "-isystem",
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+      "-I/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/framework",
+      "-I/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-ui21/project/mpc-skin/plugins/Fatstack/src",
+      "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-ui21/state-tests/unfused_supplement.cpp",
+      "-o",
+      "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-ui21/state-tests/unfused-supplement/host"
+    ],
+    [
+      "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-ui21/state-tests/unfused-supplement/host",
+      "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-ui21/project/mpc-skin/plugins/Fatstack/build/native/fatstack.dylib",
+      "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-ui21/state-tests/unfused-supplement/native-results.json"
+    ],
+    [
+      "clang++",
+      "-std=c++17",
+      "-O2",
+      "-ffp-contract=off",
+      "-fno-fast-math",
+      "-fno-omit-frame-pointer",
+      "-isystem",
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+      "-I/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/framework",
+      "-I/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-ui21/project/mpc-skin/plugins/Fatstack/src",
+      "-fsanitize=address,undefined,float-cast-overflow",
+      "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-ui21/state-tests/unfused_supplement.cpp",
+      "-o",
+      "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-ui21/state-tests/unfused-supplement/host-sanitized"
+    ],
+    [
+      "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-ui21/state-tests/unfused-supplement/host-sanitized",
+      "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-ui21/state-tests/attempt2/ui21-sanitized.dylib",
+      "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-ui21/state-tests/unfused-supplement/sanitized-results.json"
+    ]
+  ]
+}

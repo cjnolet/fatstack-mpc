@@ -14,7 +14,7 @@ Insert Fatstack on a track or bus, start with modest Fatness and Color near zero
 | --- | --- |
 | Fatness | Adds saturation and peak compression for a denser sound. |
 | Color | Shapes brightness and high-frequency character. |
-| Gain | Adjusts the wet processing path's gain response, from -24 to +24 dB. |
+| Gain | Drives the wet processing path, from −36 to +36 dB. This changes how later compression and limiting respond; Output controls the final mixed level. |
 | Output | Final level after dry/wet blending, from -24 to +12 dB; factory preset changes preserve it. |
 | Mix | Dry/wet blend from 0 to 100%; tap the value to open the slider. It closes about 400 ms after edits stop. |
 | Auto Gain | Smoothly compensates the processed level toward the input RMS. It defaults Off and is not a limiter or loudness standard. |
@@ -31,4 +31,10 @@ Higher oversampling reduces aliasing while increasing work. All four engines are
 
 ## Compatibility and installation
 
-Requires MPC OS 3.10.1+ with Enable Enhancements and External Plugin Support. The folder is `FreqHeads - VST - Fatstack`; the UID remains CnFs and all 17 parameter IDs/order are retained. Save projects before restarting the MPC app. Legacy chunk tests verify saved control values; host project lookup across manufacturer/name changes still needs separate confirmation. The 0.2.18 skin/popup behavior was confirmed on MPC XL / OS 3.11.0.12, while local 0.2.20 combines that interface with raw 0.2.8 and passes local integration validation and awaits separate hardware testing. See [build instructions](BUILD.md) and [local integration status](../mpc-skin/INTEGRATION.md).
+Requires MPC OS 3.10.1+ with Enable Enhancements and External Plugin Support. The folder is `FreqHeads - VST - Fatstack`; the UID remains CnFs and all 17 parameter IDs/order are retained. Save projects before restarting the MPC app. Legacy chunk tests verify saved control values; host project lookup across manufacturer/name changes still needs separate confirmation. The 0.2.18 skin/popup behavior was confirmed on MPC XL / OS 3.11.0.12, while local 0.2.21 combines the Gain–Fatness–Color layout with raw 0.2.9 and passes local integration validation; its hardware behavior remains untested. See [build instructions](BUILD.md) and [local integration status](../mpc-skin/INTEGRATION.md).
+
+## Gain layout and compatibility
+
+The main knobs are Gain on the left, Fatness in the middle and Color on the right. Screen Q-Links 13–16 follow Gain/Fatness/Color/Output; parameter IDs/order and Program Mode mappings remain unchanged. Gain previously spanned −24…+24 dB. Saved dB values migrate within the tested float tolerance, while external normalized automation covers the new −36…+36 dB span and should be reviewed. Factory programs start Gain at 0 dB and preserve the current Output trim.
+
+Reference comparisons use the raw macOS plugin. The enhanced MPC path adds processing features; its internal core-parity configuration is 1x oversampling, Auto Gain Off, Mix 100% and Output 0 dB, accounting for its fixed latency. Default 4x intentionally differs from that configuration. Matching is incomplete: remaining startup, Color and dynamics errors are recorded in the [Gain validation report](../measurements/refinement-v9-2026-12-15/README.md).

@@ -1,4 +1,5 @@
 #include "FatstackCore.h"
+#include "FloatGainMapping.h"
 #include <chrono>
 #include <cstdio>
 #include <memory>
@@ -43,8 +44,8 @@ class FatstackSkin final : public mpc::Plugin {
             for (auto& v : directDelay) v.fill(0);
             for (auto& v : filteredHistory) v.fill(0);
         }
-        void parameters(float fatness, float color, float gain) {
-            core.set(0, 0); core.set(1, fatness); core.set(2, color); core.set(3, gain);
+        void parameters(float fatness, float color, float gainNormalised) {
+            core.set(0, 0); core.set(1, fatness); core.set(2, color); core.setNormalised(3, gainNormalised);
         }
         void render(const float* const* inputs, int channels, int offset, int count, float* const* output) {
             for (int n = 0; n < count; ++n) {
@@ -94,7 +95,7 @@ class FatstackSkin final : public mpc::Plugin {
     };
 public:
     static mpc::PluginInfo makeInfo() {
-        auto info = FatstackCore::makeInfo(); info.version = 220; info.latencySamples = latency;
+        auto info = FatstackCore::makeInfo(); info.version = 221; info.latencySamples = latency;
         return info;
     }
     FatstackSkin() : mpc::Plugin(makeInfo()) {
@@ -102,7 +103,7 @@ public:
         addParam(floatParam("output", "Output", -24, 12, 0, "dB", 1));
         addParam(floatParam("fatness", "Fatness", 0, 100, 0, "%", 0));
         addParam(floatParam("color", "Color", 0, 100, 0, "%", 0));
-        addParam(floatParam("gain", "Gain", -24, 24, 0, "dB", 1));
+        addParam(floatParam("gain", "Gain", -36, 36, 0, "dB", 1));
         // Editable like the knobs and Mix: all engines are prepared in advance
         // and mode changes are crossfaded without allocation.
         addParam(choiceParam("oversampling", "Oversampling", {"1x", "2x", "4x", "8x"}, 2));
@@ -278,7 +279,7 @@ public:
     void reset() override {
         closeUiPopups();
         for (auto& engine : engines) {
-            engine.parameters(safe(1), safe(2), safe(3)); engine.reset();
+            engine.parameters(safe(1), safe(2), getNormalised(3)); engine.reset();
         }
         activeMode = previousMode = std::clamp(static_cast<int>(safe(4)), 0, 3);
         transition = 0; dryCursor = 0;
@@ -297,7 +298,7 @@ public:
             clipFrames.fill(0); clipPeakFrames.fill(0); clipPeaks.fill(0); meterPeaks.fill(0);
         }
         const int desired = std::clamp(static_cast<int>(safe(4)), 0, 3);
-        const float fatness = safe(1), color = safe(2), gain = safe(3);
+        const float fatness = safe(1), color = safe(2), gain = getNormalised(3);
         for (auto& engine : engines) engine.parameters(fatness, color, gain);
         if (desired != activeMode) {
             previousMode = activeMode; activeMode = desired;
@@ -410,6 +411,63 @@ private:
     double inputEnergy = 0, wetEnergy = 0, autoLevel = 1, autoBlend = 1, mix = 1, outputLevel = 1;
 };
 
+// Old MPCP v2 states contain both dB and normalized Gain. The SDK's ordinary
+// near-zero tolerance can retain an old-range normalized word after widening
+// the range. Recognize that old mapping exactly and repair only this control.
+// This parser observes bytes only; the SDK remains the state loader.
+namespace fatstackState {
+struct GainRepair { bool apply = false; float plain = 0; };
+
+float unfusedGainPlain(float span, float normalised) {
+    volatile float product = span * normalised;
+    return product - span * .5f;
+}
+
+GainRepair legacyGainRepair(const void* data, VstIntPtr size) {
+    GainRepair result;
+    if (!data || size < 12) return result;
+    const auto* bytes = static_cast<const uint8_t*>(data);
+    const auto length = static_cast<size_t>(size);
+    if (std::memcmp(bytes, "MPCP", 4) != 0) return result;
+    size_t cursor = 4;
+    auto readU32 = [&](uint32_t& word) {
+        if (length - cursor < 4) return false;
+        word = 0;
+        for (int i = 0; i < 4; ++i) word |= uint32_t(bytes[cursor++]) << (8 * i);
+        return true;
+    };
+    uint32_t version = 0, count = 0;
+    if (!readU32(version) || version != 2 || !readU32(count)
+        || count > (length - cursor) / 9) return {};
+    for (uint32_t parameter = 0; parameter < count; ++parameter) {
+        if (cursor == length) return {};
+        const auto idLength = static_cast<size_t>(bytes[cursor++]);
+        if (idLength > length - cursor) return {};
+        const bool gain = idLength == 4 && std::memcmp(bytes + cursor, "gain", 4) == 0;
+        cursor += idLength;
+        uint32_t plainWord = 0, normalisedWord = 0;
+        if (!readU32(plainWord) || !readU32(normalisedWord)) return {};
+        if (!gain) continue;
+        // The SDK processes duplicate IDs in order. Every later Gain entry,
+        // including an invalid/nonfinite one, cancels any earlier repair.
+        result = {};
+        float plain = 0, normalised = 0;
+        std::memcpy(&plain, &plainWord, sizeof plain);
+        std::memcpy(&normalised, &normalisedWord, sizeof normalised);
+        if (!std::isfinite(plain) || !std::isfinite(normalised)
+            || normalised < 0.f || normalised > 1.f) continue;
+        const bool oldMapping = plain == std::fma(48.f, normalised, -24.f)
+            || plain == unfusedGainPlain(48.f, normalised);
+        const bool newMapping = plain == fatstackParameters::gainPlain(normalised)
+            || plain == unfusedGainPlain(72.f, normalised);
+        if (oldMapping && !newMapping) result = {true, plain};
+    }
+    uint32_t extraLength = 0;
+    if (!readU32(extraLength) || extraLength > length - cursor) return {};
+    return result;
+}
+} // namespace fatstackState
+
 namespace {
 VstIntPtr fatstackSkinDispatcher(AEffect* effect, VstInt32 opcode, VstInt32 index,
                                 VstIntPtr value, void* data, float option) {
@@ -425,12 +483,16 @@ VstIntPtr fatstackSkinDispatcher(AEffect* effect, VstInt32 opcode, VstInt32 inde
     // Prevent background refreshes from exposing partially restored controls.
     const bool restoring = skin && (opcode == effSetChunk || (opcode == effSetProgram && validProgram));
     const bool restartWorker = restoring && skin->stopPopupWorker();
+    const auto legacyGain = opcode == effSetChunk
+        ? fatstackState::legacyGainRepair(data, value) : fatstackState::GainRepair{};
     VstIntPtr result = 0;
     if (opcode == effSetProgram) {
         if (validProgram) static_cast<FatstackSkin*>(plugin)->selectFactoryProgram(static_cast<int>(value));
     } else {
         result = mpc::detail::dispatcher(effect, opcode, index, value, data, option);
     }
+    if (plugin && opcode == effSetChunk && result != 0 && legacyGain.apply)
+        plugin->setNormalised(3, fatstackParameters::gainNormalised(legacyGain.plain));
     if (skin && opcode == effOpen) { skin->startMeterIdle(); skin->startPopupWorker(); }
     if (plugin && ((opcode == effMainsChanged && value != 0) || opcode == effStartProcess))
         static_cast<FatstackSkin*>(plugin)->armMetersOnResume();

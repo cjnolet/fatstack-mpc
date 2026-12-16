@@ -1,0 +1,78 @@
+{
+  "scope": "Actual ownedVST3state only; no audio or reference plugin.",
+  "runs": [
+    {
+      "tag": "old208-load",
+      "command": [
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-state-checks/state_host",
+        "desktop-load",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-parameter-candidate/project/build-mac/FATSTACK_artefacts/Release/VST3/Fatstack.vst3",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-state-checks/plan-old.json",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-state-checks/raw208-states",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-parameter-candidate/state-checks/old208-load.json"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "tag": "h2-save",
+      "command": [
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-state-checks/state_host",
+        "desktop-save",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-parameter-candidate/project/build-mac/FATSTACK_artefacts/Release/VST3/Fatstack.vst3",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-state-checks/plan-new.json",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-parameter-candidate/state-checks/h2-own-states",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-parameter-candidate/state-checks/h2-save.json"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "tag": "h2-load",
+      "command": [
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-state-checks/state_host",
+        "desktop-load",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-parameter-candidate/project/build-mac/FATSTACK_artefacts/Release/VST3/Fatstack.vst3",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-state-checks/plan-new.json",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-parameter-candidate/state-checks/h2-own-states",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-parameter-candidate/state-checks/h2-load.json"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "summaries": {
+    "old208-load": {
+      "cases": 41,
+      "max_first_plain_delta_db": 1.907348629259786e-06,
+      "max_repeated_total_delta_db": 1.9073486292597863e-06,
+      "exact_first_plain_recalls": 20,
+      "factory_gain_zero": true
+    },
+    "h2-save": {
+      "cases": 41,
+      "max_first_plain_delta_db": 0.0,
+      "max_repeated_total_delta_db": 0.0,
+      "exact_first_plain_recalls": 41,
+      "factory_gain_zero": true
+    },
+    "h2-load": {
+      "cases": 41,
+      "max_first_plain_delta_db": 0.0,
+      "max_repeated_total_delta_db": 0.0,
+      "exact_first_plain_recalls": 41,
+      "factory_gain_zero": true
+    }
+  },
+  "gates": {
+    "old208_to_H2_within_2e_minus5_db": true,
+    "H2_own_plain_recall_exact": true,
+    "all_factory_gain_zero": true,
+    "parameter_ids_names_stable": true
+  },
+  "all_gates_pass": true,
+  "all_frozen_inputs_unchanged": true
+}

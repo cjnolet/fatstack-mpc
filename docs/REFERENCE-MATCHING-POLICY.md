@@ -33,6 +33,8 @@ validation as a partial numerical improvement; see the unity validation report. 
 one path does not establish whole-plugin sonic identity. The remaining Color and
 dynamics mismatches must continue to be reported honestly.
 
+The raw 0.2.9 Gain correction passes its fresh encoding gates; 42/42 held windows are bitwise exact, while only 41/42 complete recordings pass 1e−6 FS and none is wholly bitwise identical. The remaining startup case and broad Color/dynamics errors remain open. These finite Gain results do not establish whole-plugin identity.
+
 The other chat owns MPC UI, catalog publication and device feedback. Do not
 install or restart the MPC from this work stream. Preserve and reconcile its
 committed UI changes before a later common-core package; no DSP package may

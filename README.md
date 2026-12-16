@@ -2,24 +2,25 @@
 
 Make your leads bigger, your bass hit harder, and your drums demand attention. Fatstack adds body, punch, and attitude to put your sound front and center.
 
-Fatstack by FreqHeads adds weight, warmth and punch through stereo saturation and peak compression. Shape tone with Fatness and Color, blend with Mix, and manage level with Auto Gain, Output and stereo peak meters. Original code is MIT licensed; third-party notices are retained.
+Fatstack by FreqHeads adds weight, warmth and punch through stereo saturation and peak compression. Shape tone with Gain, Fatness and Color, blend with Mix, and manage level with Auto Gain, Output and stereo peak meters. Original code is MIT licensed; third-party notices are retained.
 
-## Local MPC 0.2.20 integration
+## Local raw 0.2.9 and MPC 0.2.21
 
-This isolated source combines the accepted raw 0.2.8 processor with the complete 0.2.19 MPC interface and popup lifecycle. All 17 parameter IDs/order, CnFs UID, default 4x oversampling, Auto Gain Off, Mix 100%, 32-frame latency and Output-preserving factory programs are retained. Raw and desktop source files are exact copies of committed checkpoint 4d2bcb2; the MPC wrapper alone uses local version 0.2.20.
+Gain now spans −36 to +36 dB, matching the measured Sausage Fattener range. A shared float inverse preserves representable Gain targets through the desktop parameter interface. The MPC version incorporates the approved Gain–Fatness–Color layout and Q-Links, forwards normalized Gain directly, and repairs recognized old-range saved Gain values before refreshing controls. Permanent plugin identities and parameter IDs/order are retained.
 
-Native/ARM builds and local integration checks pass; the local SDK archive is byte-verified; no local 0.2.20 plugin has been installed or published. The 0.2.18 skin/popup behavior was previously confirmed on MPC XL / OS 3.11.0.12. That hardware result does not validate this new core/interface combination or measure CPU.
+The fresh Gain study passes all nine declared encoding gates: all 42 held windows match the reference bit for bit, and 41/42 complete recordings remain within 1e−6 FS. The remaining 44.1 kHz/+36 dB startup case and broader Color/dynamics differences remain. Complete recordings include silence, startup and tails; none of these 42 recordings is wholly bitwise identical. This is progress toward the reference, not whole-plugin sonic identity.
+
+The local MPC package retains 17 parameters, default 4x oversampling, Auto Gain Off, Mix 100%, 32-frame latency and Output-preserving factory programs. Native/ARM builds, validator, integration and dedicated saved-state checks pass. The generic SDK host's four volatile-meter comparisons still fail, as on unchanged UI20; the established meter-aware host passes all persistent controls. No 0.2.21 device installation or binary release was performed here.
 
 ![Fatstack interface](mpc-skin/skin-preview.png)
 
-The image is the unchanged offline UI19 asset composition, not a capture of this integration on hardware.
+This offline preview uses illustrative settings, including Auto Gain On; new instances default to Off. It is not a hardware capture.
 
 - [MPC controls and local status](mpc-skin/README.md)
 - [User guide](docs/USER_GUIDE.md)
 - [Build instructions](docs/BUILD.md)
 - [Core sharing](mpc-skin/CORE-SHARING.md)
 - [Reference matching policy](docs/REFERENCE-MATCHING-POLICY.md)
+- [Gain correction and retained validation limits](measurements/refinement-v9-2026-12-15/README.md)
 
-The raw 0.2.8 checkpoint improves numerical precision; broad Color/automation differences remain. Research history is retained in the parent repository. This branch carries no binary release or catalog publication.
-
-Engineering evidence: [accepted raw0.2.8 validation](measurements/refinement-v8-2026-12-15/UNITY-PROMOTION.md), [Color startup study](measurements/refinement-v8-2026-12-15/high-color-silent-first/REPORT.md), and [UI/core integration](measurements/refinement-v8-2026-12-15/ui20-integration/REPORT.md).
+Old saved dB values are retained within measured float quantization; normalized automation uses the expanded range and must be reviewed. For raw reference comparisons use the macOS raw plugin. The enhanced MPC path adds oversampling, Mix, Auto Gain, Output and latency; its internal core-parity checks use 1x, Auto Gain Off, Mix 100% and Output 0 dB.

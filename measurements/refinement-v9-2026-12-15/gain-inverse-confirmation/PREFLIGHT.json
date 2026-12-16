@@ -1,0 +1,67 @@
+{
+  "status": "PREPARED_NO_FRESH_AUDIO_OR_FREEZE",
+  "conditions_per_role": 42,
+  "actual_outputs": 168,
+  "native_outputs": 84,
+  "kinds": {
+    "anchor": 30,
+    "lower_math_discriminator": 6,
+    "observable_inverse_discriminator": 6
+  },
+  "input_checks": [
+    {
+      "rate": 44100,
+      "prefix_frames": 353024,
+      "prefix_seconds": 8.005079365079364,
+      "prefix_128frame_calls": 2758,
+      "frames": 474299,
+      "exact_input_power2_and_period_and_positive_zero_prefix_tail": true
+    },
+    {
+      "rate": 48000,
+      "prefix_frames": 384000,
+      "prefix_seconds": 8.0,
+      "prefix_128frame_calls": 3000,
+      "frames": 516000,
+      "exact_input_power2_and_period_and_positive_zero_prefix_tail": true
+    },
+    {
+      "rate": 96000,
+      "prefix_frames": 768000,
+      "prefix_seconds": 8.0,
+      "prefix_128frame_calls": 6000,
+      "frames": 1032000,
+      "exact_input_power2_and_period_and_positive_zero_prefix_tail": true
+    }
+  ],
+  "source_syntax_parsed": [
+    "analysis.py",
+    "driver.py",
+    "freeze.py",
+    "prepare.py",
+    "promotion.py",
+    "select_parameters.py"
+  ],
+  "raw_metrics_known_vector": {
+    "max_abs_error": 0.5,
+    "rmse": 0.25,
+    "relative_rms_db": -6.989700043360188,
+    "mean_signed_error": 0.125,
+    "expected_rms": 0.5590169943749475,
+    "audio_bytes_equal": false,
+    "equal_samples": 1,
+    "different_samples": 3,
+    "numerically_equal_samples": 3,
+    "samples": 4,
+    "passes_1e_minus6": false,
+    "samples_over_1e_minus6": 1,
+    "maximum_at_frame_channel": [
+      1,
+      0
+    ]
+  },
+  "numpy_scalar_json_bool_roundtrip": true,
+  "allow_nan_false_rejection_without_empty_file": true,
+  "selection_sha256": "646ac815f285de45cb1d7f79b390434debb3e6edd0d362175ea1fb212a7e79d2",
+  "no_fresh_native_or_actual_outputs": true
+}

@@ -1,0 +1,1535 @@
+{
+  "checkpoint_schemas": [
+    {
+      "study": "gain-audit",
+      "field": "text_source_files",
+      "declared_entries": 166
+    },
+    {
+      "study": "gain-automation-actual",
+      "field": "selective_source_text_files",
+      "declared_entries": 30
+    },
+    {
+      "study": "gain-inverse-confirmation",
+      "field": "selective_source_text_files",
+      "declared_entries": 181
+    },
+    {
+      "study": "gain-inverse-known64",
+      "field": "source_text_files",
+      "declared_entries": 7
+    },
+    {
+      "study": "gain-state-checks",
+      "field": "text_evidence_only",
+      "declared_entries": 56
+    },
+    {
+      "study": "gain-ui21",
+      "field": "source_text_and_changed_assets",
+      "declared_entries": 119
+    }
+  ],
+  "manifest_schemas": [
+    {
+      "path": "measurements/refinement-v9-2026-12-15/gain-audit/CHECKPOINT-MANIFEST.json",
+      "sha256": "a2dc58d04b446ff4c7d7fb4275079cd51d6b99e0fbcb9145d04459a3adac01a0",
+      "fields": {
+        "status": {
+          "type": "str"
+        },
+        "original_freeze_sha256": {
+          "type": "str"
+        },
+        "native_predictions_lock_sha256": {
+          "type": "str"
+        },
+        "results_sha256": {
+          "type": "str"
+        },
+        "promotion_criteria_sha256": {
+          "type": "str"
+        },
+        "promotion_results_sha256": {
+          "type": "str"
+        },
+        "serialization_recovery_lock_sha256": {
+          "type": "str"
+        },
+        "role_receipt_sha256": {
+          "type": "object",
+          "entries": 4,
+          "value_types": {
+            "str": 4
+          }
+        },
+        "all_original_frozen_dependencies_unchanged": {
+          "type": "bool"
+        },
+        "original_frozen_dependency_files_verified": {
+          "type": "int"
+        },
+        "native_files_hash_verified": {
+          "type": "int"
+        },
+        "actual_files_and_logs_hash_verified": {
+          "type": "int"
+        },
+        "actual_outputs": {
+          "type": "int"
+        },
+        "native_outputs": {
+          "type": "int"
+        },
+        "new_inputs": {
+          "type": "int"
+        },
+        "all_three_own_roles_exact_native_each_14976000_words": {
+          "type": "bool"
+        },
+        "all_promotion_gates_pass": {
+          "type": "bool"
+        },
+        "promotion_failed_gates": {
+          "type": "array",
+          "entries": 1
+        },
+        "individual_static_guard_failure_counts": {
+          "type": "object",
+          "entries": 2,
+          "value_types": {
+            "int": 2
+          }
+        },
+        "relative_mapping_rows_with_failed_own_or_center_guard": {
+          "type": "int"
+        },
+        "candidate_regressions_any_metric": {
+          "type": "int"
+        },
+        "text_source_files_count": {
+          "type": "int"
+        },
+        "text_source_bytes": {
+          "type": "int"
+        },
+        "text_source_files": {
+          "type": "object",
+          "entries": 166,
+          "value_types": {
+            "dict": 166
+          }
+        },
+        "retained_audio_files_count": {
+          "type": "int"
+        },
+        "retained_audio_files": {
+          "type": "object",
+          "entries": 102,
+          "value_types": {
+            "dict": 102
+          }
+        },
+        "no_source_plan_threshold_or_audio_overwrite": {
+          "type": "bool"
+        },
+        "no_product_install_git_ui_or_device_change_by_this_agent": {
+          "type": "bool"
+        }
+      }
+    },
+    {
+      "path": "measurements/refinement-v9-2026-12-15/gain-automation-actual/CHECKPOINT-MANIFEST.json",
+      "sha256": "7afa193d5e97b745c87c6c3f4734e2907858fe3db0b4337082b59a3e99600f0b",
+      "fields": {
+        "status": {
+          "type": "str"
+        },
+        "freeze_sha256": {
+          "type": "str"
+        },
+        "results_sha256": {
+          "type": "str"
+        },
+        "frozen_dependency_files_verified": {
+          "type": "int"
+        },
+        "actual_files_logs_verified": {
+          "type": "int"
+        },
+        "unique_posthash_paths_verified": {
+          "type": "int"
+        },
+        "all_pins_unchanged": {
+          "type": "bool"
+        },
+        "actual_outputs": {
+          "type": "int"
+        },
+        "new_reference_inputs_or_conditions": {
+          "type": "int"
+        },
+        "all12_actual_exact_known_H2_native": {
+          "type": "bool"
+        },
+        "quiet4_arch_outputs_exact_reference": {
+          "type": "bool"
+        },
+        "hot8_arch_outputs_exact_H1_actual": {
+          "type": "bool"
+        },
+        "unresolved_hot_reference_failures": {
+          "type": "int"
+        },
+        "selective_source_text_files_count": {
+          "type": "int"
+        },
+        "selective_source_text_bytes": {
+          "type": "int"
+        },
+        "selective_source_text_files": {
+          "type": "object",
+          "entries": 30,
+          "value_types": {
+            "dict": 30
+          }
+        },
+        "retained_audio_files": {
+          "type": "object",
+          "entries": 12,
+          "value_types": {
+            "dict": 12
+          }
+        },
+        "not_fresh_validation_not_whole_identity": {
+          "type": "bool"
+        }
+      }
+    },
+    {
+      "path": "measurements/refinement-v9-2026-12-15/gain-inverse-confirmation/CHECKPOINT-MANIFEST.json",
+      "sha256": "a7a0d5a6d1d1f3307125138cd9239c1e70bbd6ff35a5d26bc7c11c79ade5be41",
+      "fields": {
+        "status": {
+          "type": "str"
+        },
+        "original_freeze_sha256": {
+          "type": "str"
+        },
+        "criteria_before_sha256": {
+          "type": "str"
+        },
+        "native_lock_sha256": {
+          "type": "str"
+        },
+        "results_sha256": {
+          "type": "str"
+        },
+        "promotion_results_sha256": {
+          "type": "str"
+        },
+        "posthash_audit_sha256": {
+          "type": "str"
+        },
+        "actual_outputs": {
+          "type": "int"
+        },
+        "native_outputs": {
+          "type": "int"
+        },
+        "new_inputs": {
+          "type": "int"
+        },
+        "whole_complete_H2_within_1e_minus6": {
+          "type": "int"
+        },
+        "whole_complete_conditions": {
+          "type": "int"
+        },
+        "whole_complete_failure_keys": {
+          "type": "array",
+          "entries": 1
+        },
+        "per_rate_complete_1e_minus6_counts": {
+          "type": "object",
+          "entries": 3,
+          "value_types": {
+            "dict": 3
+          }
+        },
+        "bitwise_exact_H2_window_counts_out_of42": {
+          "type": "object",
+          "entries": 6,
+          "value_types": {
+            "int": 6
+          }
+        },
+        "all9_encoding_gates_pass": {
+          "type": "bool"
+        },
+        "candidate_regressions_any_metric": {
+          "type": "int"
+        },
+        "all_three_own_roles_exact_native_each_56624372_channel_words": {
+          "type": "bool"
+        },
+        "no_original_frozen_dependency_or_output_change": {
+          "type": "bool"
+        },
+        "selective_source_text_files_count": {
+          "type": "int"
+        },
+        "selective_source_text_bytes": {
+          "type": "int"
+        },
+        "selective_source_text_files": {
+          "type": "object",
+          "entries": 181,
+          "value_types": {
+            "dict": 181
+          }
+        },
+        "retained_audio_files_count": {
+          "type": "int"
+        },
+        "retained_audio_files": {
+          "type": "object",
+          "entries": 258,
+          "value_types": {
+            "dict": 258
+          }
+        },
+        "parameter_only_node_library_sha256": {
+          "type": "str"
+        },
+        "no_whole_plugin_identity_claim": {
+          "type": "bool"
+        },
+        "no_git_product_promotion_install_ui_or_device_action_by_this_agent": {
+          "type": "bool"
+        }
+      }
+    },
+    {
+      "path": "measurements/refinement-v9-2026-12-15/gain-inverse-known64/CHECKPOINT-MANIFEST.json",
+      "sha256": "94765e35b5d87909585416db95b378e130e0ea283ca9eaca08b3ca4a8d92e0d4",
+      "fields": {
+        "status": {
+          "type": "str"
+        },
+        "freeze_sha256": {
+          "type": "str"
+        },
+        "predictions_sha256": {
+          "type": "str"
+        },
+        "results_sha256": {
+          "type": "str"
+        },
+        "frozen_dependency_files_verified": {
+          "type": "int"
+        },
+        "new_native_outputs": {
+          "type": "int"
+        },
+        "new_actual_or_reference_outputs": {
+          "type": "int"
+        },
+        "source_text_files_count": {
+          "type": "int"
+        },
+        "source_text_bytes": {
+          "type": "int"
+        },
+        "source_text_files": {
+          "type": "object",
+          "entries": 7,
+          "value_types": {
+            "dict": 7
+          }
+        },
+        "audio_files": {
+          "type": "object",
+          "entries": 16,
+          "value_types": {
+            "dict": 16
+          }
+        },
+        "not_fresh_not_actual_H2_not_promotion": {
+          "type": "bool"
+        },
+        "prior64_cohort_and_all_failures_unchanged": {
+          "type": "bool"
+        }
+      }
+    },
+    {
+      "path": "measurements/refinement-v9-2026-12-15/gain-state-checks/CHECKPOINT-MANIFEST.json",
+      "sha256": "6212367c05f53a478c9def9b459c50f7b6ef4f01f67122520b85cf4d6995a066",
+      "fields": {
+        "text_evidence_only": {
+          "type": "object",
+          "entries": 56,
+          "value_types": {
+            "str": 56
+          }
+        },
+        "local_only": {
+          "type": "str"
+        }
+      }
+    },
+    {
+      "path": "measurements/refinement-v9-2026-12-15/gain-ui21/CHECKPOINT-MANIFEST.json",
+      "sha256": "61ff6add611e33985ea41032922a5d60d48e5ceb893999b05364e19920d02b02",
+      "fields": {
+        "source_text_and_changed_assets": {
+          "type": "object",
+          "entries": 119,
+          "value_types": {
+            "str": 119
+          }
+        },
+        "local_artifacts_are_hashes_only": {
+          "type": "bool"
+        },
+        "source_freeze_unchanged": {
+          "type": "bool"
+        },
+        "generic_host_failure_retained": {
+          "type": "bool"
+        },
+        "earlier_rawSDK_nearzero_failure_remains_in_separate_closed_study": {
+          "type": "bool"
+        }
+      }
+    },
+    {
+      "path": "measurements/refinement-v9-2026-12-15/gain-range-candidate/SOURCE-FROZEN-BEFORE-BUILD.json",
+      "sha256": "ca5fc531528f97fdf063e956118ab2476ebb4d1a783777fc77fbb7198d2d5bf0",
+      "fields": {
+        "status": {
+          "type": "str"
+        },
+        "base_commit": {
+          "type": "str"
+        },
+        "base_raw_source_sha256": {
+          "type": "str"
+        },
+        "candidate_source_sha256": {
+          "type": "str"
+        },
+        "raw_version": {
+          "type": "str"
+        },
+        "scope": {
+          "type": "str"
+        },
+        "files": {
+          "type": "object",
+          "entries": 12,
+          "value_types": {
+            "str": 12
+          }
+        },
+        "same_desktop_adapter": {
+          "type": "bool"
+        },
+        "permanent_identity": {
+          "type": "str"
+        }
+      }
+    },
+    {
+      "path": "measurements/refinement-v9-2026-12-15/gain-parameter-candidate/SOURCE-FROZEN-BEFORE-BUILD.json",
+      "sha256": "7a81585f83d796c61267168172b2b60fe9ef67eefdceb3008765d3d5ecc86af0",
+      "fields": {
+        "status": {
+          "type": "str"
+        },
+        "base_range_source_sha256": {
+          "type": "str"
+        },
+        "raw_source_unchanged_from_range_only": {
+          "type": "bool"
+        },
+        "raw_version": {
+          "type": "str"
+        },
+        "scope": {
+          "type": "str"
+        },
+        "prior_evidence": {
+          "type": "str"
+        },
+        "files": {
+          "type": "object",
+          "entries": 13,
+          "value_types": {
+            "str": 13
+          }
+        }
+      }
+    },
+    {
+      "path": "measurements/refinement-v9-2026-12-15/gain-range-candidate/NATIVE-BUILD-FROZEN-BEFORE.json",
+      "sha256": "f0e7640523b575f3aa24c5c19b5042865aa44256e7119e1a58d6e6f665929b6a",
+      "fields": {
+        "status": {
+          "type": "str"
+        },
+        "files": {
+          "type": "object",
+          "entries": 22,
+          "value_types": {
+            "str": 22
+          }
+        },
+        "command": {
+          "type": "array",
+          "entries": 20
+        },
+        "bridge_unmodified_from_closed_v8": {
+          "type": "bool"
+        },
+        "scope": {
+          "type": "str"
+        }
+      }
+    },
+    {
+      "path": "measurements/refinement-v9-2026-12-15/gain-parameter-candidate/ARTIFACT-LOCK.json",
+      "sha256": "3bccc5455fb0e5addfdfce7b0977a25779e6578ad952fe6056abbfca93542d00",
+      "fields": {
+        "status": {
+          "type": "str"
+        },
+        "source_lock_unchanged": {
+          "type": "bool"
+        },
+        "mac_configure_chunk": {
+          "type": "str"
+        },
+        "mac_build_chunk": {
+          "type": "str"
+        },
+        "parameter_compile_chunk": {
+          "type": "str"
+        },
+        "parameter_property_chunk": {
+          "type": "str"
+        },
+        "native_compile_chunk": {
+          "type": "str"
+        },
+        "candidate_executable_sha256": {
+          "type": "str"
+        },
+        "native_predictor_sha256": {
+          "type": "str"
+        },
+        "native_predictor_compiled_never_loaded": {
+          "type": "bool"
+        },
+        "parameter_properties": {
+          "type": "object",
+          "entries": 5,
+          "value_types": {
+            "str": 1,
+            "int": 4
+          }
+        },
+        "actual_class_pairs": {
+          "type": "array",
+          "entries": 2
+        },
+        "moduleinfo_unchanged_after_signing": {
+          "type": "bool"
+        },
+        "signature_architecture_checks": {
+          "type": "array",
+          "entries": 3
+        },
+        "candidate_files": {
+          "type": "object",
+          "entries": 7,
+          "value_types": {
+            "str": 7
+          }
+        },
+        "native_source_files": {
+          "type": "object",
+          "entries": 23,
+          "value_types": {
+            "str": 23
+          }
+        },
+        "scope": {
+          "type": "str"
+        }
+      }
+    },
+    {
+      "path": "measurements/refinement-v9-2026-12-15/gain-parameter-candidate/PARAMETER-TEST-FROZEN-BEFORE.json",
+      "sha256": "42be86572c137ed26343d38d25dfd809e0826b50fa9b7b585c235049ca4855ba",
+      "fields": {
+        "scope": {
+          "type": "str"
+        },
+        "files": {
+          "type": "object",
+          "entries": 3,
+          "value_types": {
+            "str": 3
+          }
+        },
+        "expected_domain_words": {
+          "type": "int"
+        },
+        "expected_ordinary_misses_from_independent_audit": {
+          "type": "int"
+        }
+      }
+    },
+    {
+      "path": "measurements/refinement-v9-2026-12-15/gain-ui21/SOURCE-FROZEN-BEFORE.json",
+      "sha256": "7c38ee468ec70730d003afca980e108831532538516d48a98de2843ee21e7392",
+      "fields": {
+        "time_ns": {
+          "type": "int"
+        },
+        "files": {
+          "type": "object",
+          "entries": 122,
+          "value_types": {
+            "str": 122
+          }
+        },
+        "rawDSP_process_changed": {
+          "type": "bool"
+        },
+        "declared_gates": {
+          "type": "array",
+          "entries": 6
+        },
+        "source_changes": {
+          "type": "str"
+        },
+        "no_device_install_publication_or_Git": {
+          "type": "bool"
+        },
+        "commands": {
+          "type": "array",
+          "entries": 8
+        }
+      }
+    },
+    {
+      "path": "measurements/refinement-v9-2026-12-15/gain-ui21/PROMOTION-PATHS.json",
+      "sha256": "83014ba36e0b7cf1d1a2f1f5c5b83ef9281ab9aae50d255ad9374b957c64eb11",
+      "fields": {
+        "exact_changed_mpc_source_asset_files": {
+          "type": "array",
+          "entries": 20
+        },
+        "root_helper_must_already_match": {
+          "type": "object",
+          "entries": 2,
+          "value_types": {
+            "str": 2
+          }
+        },
+        "root_canonical_raw_must_match": {
+          "type": "object",
+          "entries": 2,
+          "value_types": {
+            "str": 2
+          }
+        },
+        "merge_docs": {
+          "type": "array",
+          "entries": 2
+        },
+        "preserve_root_H2_desktop": {
+          "type": "str"
+        },
+        "no_copy": {
+          "type": "array",
+          "entries": 4
+        },
+        "local_only_not_promoted_or_installed": {
+          "type": "bool"
+        }
+      }
+    },
+    {
+      "path": "measurements/refinement-v9-2026-12-15/gain-audit/FROZEN-BEFORE.json",
+      "sha256": "24164c9e921d2ef886dc3ab84585d524580be68104095410c7844c66775463b7",
+      "fields": {
+        "status": {
+          "type": "str"
+        },
+        "host": {
+          "type": "str"
+        },
+        "reference_bundle": {
+          "type": "str"
+        },
+        "baseline_bundle": {
+          "type": "str"
+        },
+        "native_predictor": {
+          "type": "str"
+        },
+        "baseline_binary_sha256": {
+          "type": "str"
+        },
+        "candidate_bundle": {
+          "type": "str"
+        },
+        "candidate_binary_sha256": {
+          "type": "str"
+        },
+        "native209_predictor": {
+          "type": "str"
+        },
+        "native209_predictor_sha256": {
+          "type": "str"
+        },
+        "raw209_source_sha256": {
+          "type": "str"
+        },
+        "native_predictor_sha256": {
+          "type": "str"
+        },
+        "raw208_source_sha256": {
+          "type": "str"
+        },
+        "expected_metadata": {
+          "type": "object",
+          "entries": 4,
+          "value_types": {
+            "dict": 4
+          }
+        },
+        "actual_outputs": {
+          "type": "int"
+        },
+        "native_outputs": {
+          "type": "int"
+        },
+        "files": {
+          "type": "object",
+          "entries": 123,
+          "value_types": {
+            "str": 123
+          }
+        },
+        "current_compiler": {
+          "type": "str"
+        },
+        "current_compiler_sha256": {
+          "type": "str"
+        },
+        "python_executable": {
+          "type": "str"
+        },
+        "python_executable_sha256": {
+          "type": "str"
+        },
+        "no_model_or_plugin_audio_yet": {
+          "type": "bool"
+        },
+        "driver_lineage": {
+          "type": "str"
+        }
+      }
+    },
+    {
+      "path": "measurements/refinement-v9-2026-12-15/gain-audit/NATIVE-PREDICTIONS-FROZEN.json",
+      "sha256": "d23b33a4976b2d5dd59ae29e60cad3d7a6ee6b4ae046a91dcabd5bb0a9091f5e",
+      "fields": {
+        "status": {
+          "type": "str"
+        },
+        "original_freeze_sha256": {
+          "type": "str"
+        },
+        "native_predictor_sha256": {
+          "type": "str"
+        },
+        "native209_predictor_sha256": {
+          "type": "str"
+        },
+        "actual_outputs_absent_at_publication": {
+          "type": "bool"
+        },
+        "records": {
+          "type": "array",
+          "entries": 32
+        },
+        "files": {
+          "type": "object",
+          "entries": 64,
+          "value_types": {
+            "str": 64
+          }
+        }
+      }
+    },
+    {
+      "path": "measurements/refinement-v9-2026-12-15/gain-audit/SERIALIZATION-RECOVERY-FROZEN.json",
+      "sha256": "553fada90ad8200779151bc8622f1702c7f1d850922ccdfb020da61de028779e",
+      "fields": {
+        "status": {
+          "type": "str"
+        },
+        "original_freeze_sha256": {
+          "type": "str"
+        },
+        "files": {
+          "type": "object",
+          "entries": 7,
+          "value_types": {
+            "str": 7
+          }
+        },
+        "empty_attempt_sha256": {
+          "type": "str"
+        },
+        "allowed_adaptation": {
+          "type": "str"
+        },
+        "numpy_scalar_known_vector_roundtrip_verified": {
+          "type": "bool"
+        },
+        "no_audio_rerender_or_metric_guard_threshold_source_plan_change": {
+          "type": "bool"
+        }
+      }
+    },
+    {
+      "path": "measurements/refinement-v9-2026-12-15/gain-automation-actual/FROZEN-BEFORE.json",
+      "sha256": "5ca64040cc2db8542093d4cf01cfcfcab9cf924a3c69aaef28b4f1887cd76200",
+      "fields": {
+        "status": {
+          "type": "str"
+        },
+        "host": {
+          "type": "str"
+        },
+        "candidate_bundle": {
+          "type": "str"
+        },
+        "candidate_executable_sha256": {
+          "type": "str"
+        },
+        "files": {
+          "type": "object",
+          "entries": 185,
+          "value_types": {
+            "str": 185
+          }
+        },
+        "actual_roles": {
+          "type": "array",
+          "entries": 2
+        },
+        "outputs_per_role": {
+          "type": "int"
+        },
+        "actual_outputs": {
+          "type": "int"
+        },
+        "new_reference_outputs": {
+          "type": "int"
+        },
+        "new_inputs_or_conditions": {
+          "type": "int"
+        },
+        "selected_records": {
+          "type": "array",
+          "entries": 6
+        },
+        "selected_jobs": {
+          "type": "array",
+          "entries": 4
+        },
+        "gates_per_role": {
+          "type": "array",
+          "entries": 3
+        },
+        "metadata_caveat": {
+          "type": "str"
+        },
+        "comparison": {
+          "type": "str"
+        },
+        "scope": {
+          "type": "str"
+        },
+        "no_new_outputs_yet": {
+          "type": "bool"
+        }
+      }
+    },
+    {
+      "path": "measurements/refinement-v9-2026-12-15/gain-inverse-confirmation/FROZEN-BEFORE.json",
+      "sha256": "903e907868763a52286dfaf91a10ed562c530273ccc40b6e9819a5581c56a0bc",
+      "fields": {
+        "status": {
+          "type": "str"
+        },
+        "bindings": {
+          "type": "object",
+          "entries": 6,
+          "value_types": {
+            "str": 6
+          }
+        },
+        "files": {
+          "type": "object",
+          "entries": 129,
+          "value_types": {
+            "str": 129
+          }
+        },
+        "actual_outputs": {
+          "type": "int"
+        },
+        "native_outputs": {
+          "type": "int"
+        },
+        "raw_h1_h2_source_sha256": {
+          "type": "str"
+        },
+        "h2_helper_sha256": {
+          "type": "str"
+        },
+        "h2_adapter_sha256": {
+          "type": "str"
+        },
+        "compiler": {
+          "type": "str"
+        },
+        "compiler_sha256": {
+          "type": "str"
+        },
+        "python": {
+          "type": "str"
+        },
+        "python_sha256": {
+          "type": "str"
+        },
+        "selection_receipt_sha256": {
+          "type": "str"
+        },
+        "no_fresh_audio_outputs_yet": {
+          "type": "bool"
+        },
+        "closed64_unchanged_and_separate": {
+          "type": "bool"
+        }
+      }
+    },
+    {
+      "path": "measurements/refinement-v9-2026-12-15/gain-inverse-confirmation/NATIVE-PREDICTIONS-FROZEN.json",
+      "sha256": "d0f8abe7379e5422c1ae1e5c4efca88029bb019334aa831460f607d68375f168",
+      "fields": {
+        "status": {
+          "type": "str"
+        },
+        "original_freeze_sha256": {
+          "type": "str"
+        },
+        "actual_outputs_absent_at_publication": {
+          "type": "bool"
+        },
+        "records": {
+          "type": "array",
+          "entries": 84
+        },
+        "files": {
+          "type": "object",
+          "entries": 126,
+          "value_types": {
+            "str": 126
+          }
+        }
+      }
+    },
+    {
+      "path": "measurements/refinement-v9-2026-12-15/gain-inverse-confirmation/POSTHASH-AUDIT.json",
+      "sha256": "8ffa3b9eafb4f3c7e6083d53009a4887f554d0f06582e70c7ad2d42724368010",
+      "fields": {
+        "status": {
+          "type": "str"
+        },
+        "original_freeze_sha256": {
+          "type": "str"
+        },
+        "original_frozen_files_verified": {
+          "type": "int"
+        },
+        "native_files_verified": {
+          "type": "int"
+        },
+        "actual_files_and_logs_verified": {
+          "type": "int"
+        },
+        "unique_dependency_output_paths_verified": {
+          "type": "int"
+        },
+        "actual_role_receipt_sha256": {
+          "type": "object",
+          "entries": 4,
+          "value_types": {
+            "str": 4
+          }
+        },
+        "results_sha256": {
+          "type": "str"
+        },
+        "promotion_results_sha256": {
+          "type": "str"
+        },
+        "no_frozen_dependency_or_output_mutation": {
+          "type": "bool"
+        }
+      }
+    },
+    {
+      "path": "measurements/refinement-v9-2026-12-15/gain-inverse-known64/FROZEN-BEFORE.json",
+      "sha256": "949cdb7afe45b1514eabf339f76d7576e338213e16a77a453c709d2c9476a783",
+      "fields": {
+        "status": {
+          "type": "str"
+        },
+        "predictor": {
+          "type": "str"
+        },
+        "predictor_sha256": {
+          "type": "str"
+        },
+        "files": {
+          "type": "object",
+          "entries": 232,
+          "value_types": {
+            "str": 232
+          }
+        },
+        "conditions": {
+          "type": "int"
+        },
+        "actual_outputs": {
+          "type": "int"
+        },
+        "new_reference_outputs": {
+          "type": "int"
+        },
+        "criteria": {
+          "type": "object",
+          "entries": 5,
+          "value_types": {
+            "int": 1,
+            "bool": 2,
+            "float": 2
+          }
+        },
+        "scoring": {
+          "type": "str"
+        },
+        "no_audio_outputs_yet": {
+          "type": "bool"
+        },
+        "known_selection_not_fresh_confirmation": {
+          "type": "bool"
+        }
+      }
+    },
+    {
+      "path": "measurements/refinement-v9-2026-12-15/gain-inverse-known64/PREDICTIONS-FROZEN.json",
+      "sha256": "c7b370bd8cd1f1c8f04d5ee827715bc601b976afda9003cc347910a9c28ce05f",
+      "fields": {
+        "study_freeze_sha256": {
+          "type": "str"
+        },
+        "status": {
+          "type": "str"
+        },
+        "not_fresh_not_actual_H2_not_reference_rerender": {
+          "type": "bool"
+        },
+        "records": {
+          "type": "array",
+          "entries": 16
+        },
+        "files": {
+          "type": "object",
+          "entries": 16,
+          "value_types": {
+            "str": 16
+          }
+        }
+      }
+    },
+    {
+      "path": "measurements/refinement-v9-2026-12-15/gain-parameter-candidate/state-checks/FROZEN-BEFORE.json",
+      "sha256": "096d4f27549b328113bf361916cab0e66c5468b1e8bf437f14a69841c14f5790",
+      "fields": {
+        "status": {
+          "type": "str"
+        },
+        "scope": {
+          "type": "str"
+        },
+        "expected_tolerance_db": {
+          "type": "float"
+        },
+        "expected_new_generated_plain_recall": {
+          "type": "str"
+        },
+        "files": {
+          "type": "object",
+          "entries": 7,
+          "value_types": {
+            "str": 7
+          }
+        }
+      }
+    },
+    {
+      "path": "measurements/refinement-v9-2026-12-15/gain-parameter-candidate/state-checks/FROZEN-STATE-OPERANDS-BEFORE.json",
+      "sha256": "f1695975ae167a252698e3e1aec8704758000ddfc77c025f0b22e0d4e684181a",
+      "fields": {
+        "status": {
+          "type": "str"
+        },
+        "first_lock_sha256": {
+          "type": "str"
+        },
+        "files": {
+          "type": "object",
+          "entries": 41,
+          "value_types": {
+            "str": 41
+          }
+        },
+        "preparation_note": {
+          "type": "str"
+        }
+      }
+    },
+    {
+      "path": "measurements/refinement-v9-2026-12-15/gain-state-checks/FROZEN-BEFORE.json",
+      "sha256": "6af6b6dc9b53e2c3c2e99c718834ffb46711afa30d08a5b592a6c043d5ef2fd4",
+      "fields": {
+        "time_ns": {
+          "type": "int"
+        },
+        "scope": {
+          "type": "str"
+        },
+        "primary_state_tolerance_db": {
+          "type": "float"
+        },
+        "required": {
+          "type": "str"
+        },
+        "files": {
+          "type": "object",
+          "entries": 36,
+          "value_types": {
+            "str": 36
+          }
+        }
+      }
+    },
+    {
+      "path": "measurements/refinement-v9-2026-12-15/gain-state-checks/attempt1-FROZEN-BEFORE.json",
+      "sha256": "742f38ae9782d54b655718de2209f41b9e4f7b983d278f4d8e076a5f52ef0a9d",
+      "fields": {
+        "time_ns": {
+          "type": "int"
+        },
+        "scope": {
+          "type": "str"
+        },
+        "primary_state_tolerance_db": {
+          "type": "float"
+        },
+        "required": {
+          "type": "str"
+        },
+        "files": {
+          "type": "object",
+          "entries": 36,
+          "value_types": {
+            "str": 36
+          }
+        }
+      }
+    },
+    {
+      "path": "measurements/refinement-v9-2026-12-15/gain-state-checks/attempt1-results/FROZEN-BEFORE.json",
+      "sha256": "d4f4fcc323ffb3361b09f5c323d960fd0156a62064d711407c2aad1fb8bd0396",
+      "fields": {
+        "time_ns": {
+          "type": "int"
+        },
+        "scope": {
+          "type": "str"
+        },
+        "primary_state_tolerance_db": {
+          "type": "float"
+        },
+        "required": {
+          "type": "str"
+        },
+        "files": {
+          "type": "object",
+          "entries": 36,
+          "value_types": {
+            "str": 36
+          }
+        }
+      }
+    },
+    {
+      "path": "measurements/refinement-v9-2026-12-15/gain-state-checks/attempt1-results/attempt1-FROZEN-BEFORE.json",
+      "sha256": "742f38ae9782d54b655718de2209f41b9e4f7b983d278f4d8e076a5f52ef0a9d",
+      "fields": {
+        "time_ns": {
+          "type": "int"
+        },
+        "scope": {
+          "type": "str"
+        },
+        "primary_state_tolerance_db": {
+          "type": "float"
+        },
+        "required": {
+          "type": "str"
+        },
+        "files": {
+          "type": "object",
+          "entries": 36,
+          "value_types": {
+            "str": 36
+          }
+        }
+      }
+    },
+    {
+      "path": "measurements/refinement-v9-2026-12-15/gain-state-checks/parameter-audit/HASHES.json",
+      "sha256": "90f8ee4479066328363de3a0ccada82f5b3a2cd10b6b1359792692a5c16ed453",
+      "fields": {
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-state-checks/parameter-audit/inverse72.cpp": {
+          "type": "str"
+        },
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-state-checks/parameter-audit/inverse72-results.jsonl": {
+          "type": "str"
+        },
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-state-checks/parameter-audit/inverse72-exhaustive.jsonl": {
+          "type": "str"
+        },
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-state-checks/parameter-audit/REPORT.md": {
+          "type": "str"
+        },
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/JUCE/modules/juce_audio_processors_headless/utilities/juce_AudioParameterFloat.cpp": {
+          "type": "str"
+        },
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/JUCE/modules/juce_audio_processors_headless/utilities/juce_AudioParameterFloat.h": {
+          "type": "str"
+        },
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/JUCE/modules/juce_audio_processors_headless/utilities/juce_RangedAudioParameter.cpp": {
+          "type": "str"
+        },
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/framework/mpc_plugin.h": {
+          "type": "str"
+        },
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-range-candidate/project/desktop/PluginProcessor.cpp": {
+          "type": "str"
+        },
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-range-candidate/project/build-mac/CMakeCache.txt": {
+          "type": "str"
+        }
+      }
+    },
+    {
+      "path": "measurements/refinement-v9-2026-12-15/gain-ui21/ASSEMBLY.json",
+      "sha256": "672d26241db99d8a975e0f386a7bd1e10c77c6d392630c1b8372b8d9eb5b054c",
+      "fields": {
+        "inputs": {
+          "type": "object",
+          "entries": 15,
+          "value_types": {
+            "str": 15
+          }
+        },
+        "base_UI20_wrapper_sha256": {
+          "type": "str"
+        },
+        "layout_checkout": {
+          "type": "str"
+        },
+        "layout_git_head": {
+          "type": "str"
+        },
+        "layout9exact_snapshot_before_preview_range_update": {
+          "type": "object",
+          "entries": 9,
+          "value_types": {
+            "str": 9
+          }
+        },
+        "raw209_exact_source_sha256": {
+          "type": "str"
+        },
+        "helper_sha256": {
+          "type": "str"
+        },
+        "source_only": {
+          "type": "bool"
+        },
+        "not_installed_or_published": {
+          "type": "bool"
+        }
+      }
+    },
+    {
+      "path": "measurements/refinement-v9-2026-12-15/gain-ui21/CONTINUATION-FROZEN-BEFORE.json",
+      "sha256": "7b6040b53ecc93511930ba1d98f9ffdefe8935e0782568111b0ea68f43e75841",
+      "fields": {
+        "files": {
+          "type": "object",
+          "entries": 5,
+          "value_types": {
+            "str": 5
+          }
+        },
+        "reason": {
+          "type": "str"
+        },
+        "jobs": {
+          "type": "array",
+          "entries": 6
+        }
+      }
+    },
+    {
+      "path": "measurements/refinement-v9-2026-12-15/gain-ui21/FINAL-HASH-AUDIT.json",
+      "sha256": "d441af79da3d15c5b264b3655bf7f35dbc33c60c9ff03d8c954308a73d872773",
+      "fields": {
+        "all_source_freeze_inputs_unchanged": {
+          "type": "bool"
+        },
+        "frozen_input_count": {
+          "type": "int"
+        },
+        "raw_source_sha256": {
+          "type": "str"
+        },
+        "shared_helper_sha256": {
+          "type": "str"
+        },
+        "wrapper_sha256": {
+          "type": "str"
+        },
+        "changed_skin_PNGs": {
+          "type": "array",
+          "entries": 1
+        },
+        "other28_skin_PNGs_exact_UI20": {
+          "type": "bool"
+        },
+        "local_artifacts": {
+          "type": "object",
+          "entries": 3,
+          "value_types": {
+            "str": 3
+          }
+        },
+        "no_installation_publication_Git_or_original_checkout_changes": {
+          "type": "bool"
+        }
+      }
+    },
+    {
+      "path": "measurements/refinement-v9-2026-12-15/gain-ui21/PACKAGE-FROZEN-BEFORE.json",
+      "sha256": "ed4a56c7fbe3482ea0e1223fed7895ecfd84abd23d2084c0980e0016eaf45049",
+      "fields": {
+        "files": {
+          "type": "object",
+          "entries": 42,
+          "value_types": {
+            "str": 42
+          }
+        },
+        "command": {
+          "type": "array",
+          "entries": 5
+        },
+        "scope": {
+          "type": "str"
+        }
+      }
+    },
+    {
+      "path": "measurements/refinement-v9-2026-12-15/gain-ui21/PACKAGE-VERIFIED.json",
+      "sha256": "e4e0b8a13b22c6aa64e6b46b7c5b7c613935c36970db05483682a004b2b925f1",
+      "fields": {
+        "archive": {
+          "type": "str"
+        },
+        "sha256": {
+          "type": "str"
+        },
+        "member_count": {
+          "type": "int"
+        },
+        "all_members_byte_exact_expected": {
+          "type": "bool"
+        },
+        "frozen_inputs_unchanged": {
+          "type": "bool"
+        },
+        "members": {
+          "type": "object",
+          "entries": 39,
+          "value_types": {
+            "str": 39
+          }
+        },
+        "not_installed_or_published": {
+          "type": "bool"
+        }
+      }
+    },
+    {
+      "path": "measurements/refinement-v9-2026-12-15/gain-ui21/state-tests/CHECKPOINT-MANIFEST.json",
+      "sha256": "1d009cfdcf42d99f6108e8d6d8f0c67a7f99b73878bbee3a433c9e7ded79d42a",
+      "fields": {
+        "scope": {
+          "type": "str"
+        },
+        "files": {
+          "type": "object",
+          "entries": 25,
+          "value_types": {
+            "dict": 25
+          }
+        }
+      }
+    },
+    {
+      "path": "measurements/refinement-v9-2026-12-15/gain-ui21/state-tests/attempt1/FROZEN-BEFORE.json",
+      "sha256": "6b9f557787f9c1334a23db0cfb23baf35a6183e228ac1b93c1b5cf7953b36d78",
+      "fields": {
+        "time_ns": {
+          "type": "int"
+        },
+        "scope": {
+          "type": "str"
+        },
+        "gates": {
+          "type": "array",
+          "entries": 7
+        },
+        "sample_plan": {
+          "type": "str"
+        },
+        "unsafe_exclusions": {
+          "type": "str"
+        },
+        "files": {
+          "type": "object",
+          "entries": 10,
+          "value_types": {
+            "str": 10
+          }
+        },
+        "commands": {
+          "type": "array",
+          "entries": 5
+        },
+        "execution_reviewed": {
+          "type": "bool"
+        }
+      }
+    },
+    {
+      "path": "measurements/refinement-v9-2026-12-15/gain-ui21/state-tests/attempt2/FROZEN-BEFORE.json",
+      "sha256": "1c333b5d56339ab02ec0f76e69c202060b9dc6ac0ab2141350eefd1ebba130a9",
+      "fields": {
+        "time_ns": {
+          "type": "int"
+        },
+        "scope": {
+          "type": "str"
+        },
+        "gates": {
+          "type": "array",
+          "entries": 7
+        },
+        "sample_plan": {
+          "type": "str"
+        },
+        "unsafe_exclusions": {
+          "type": "str"
+        },
+        "files": {
+          "type": "object",
+          "entries": 10,
+          "value_types": {
+            "str": 10
+          }
+        },
+        "commands": {
+          "type": "array",
+          "entries": 5
+        },
+        "execution_reviewed": {
+          "type": "bool"
+        }
+      }
+    },
+    {
+      "path": "measurements/refinement-v9-2026-12-15/gain-ui21/state-tests/unfused-supplement/FROZEN-BEFORE.json",
+      "sha256": "6dd035d625bb848a449e6df3da3d324daff71c3f2488a0b148e4e0ef925cd235",
+      "fields": {
+        "time_ns": {
+          "type": "int"
+        },
+        "reason": {
+          "type": "str"
+        },
+        "scope": {
+          "type": "str"
+        },
+        "files": {
+          "type": "object",
+          "entries": 11,
+          "value_types": {
+            "str": 11
+          }
+        },
+        "commands": {
+          "type": "array",
+          "entries": 4
+        }
+      }
+    }
+  ],
+  "critical_exceptions": [
+    "UI21 PROMOTION paths resolve under project/",
+    "UI21 PACKAGE-VERIFIED.members are archive members, not files to copy",
+    "UI21 ASSEMBLY donor/layout hashes remain provenance, not a request to copy external checkouts",
+    "native209-build text source/framework/licenses are explicitly included; its compiled library is excluded",
+    "three extensionless UI21 LICENSE files require explicit additions",
+    "package-source/build absolute symlink is excluded without traversal",
+    "empty failed-analysis JSON is intentionally retained as text evidence"
+  ]
+}

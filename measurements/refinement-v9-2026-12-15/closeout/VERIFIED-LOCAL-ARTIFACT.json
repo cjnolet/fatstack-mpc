@@ -1,0 +1,42 @@
+{
+  "status": "PASS",
+  "source_artifact_lock_sha256": "3bccc5455fb0e5addfdfce7b0977a25779e6578ad952fe6056abbfca93542d00",
+  "version": "0.2.9",
+  "source_bundle": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-parameter-candidate/project/build-mac/FATSTACK_artefacts/Release/VST3/Fatstack.vst3",
+  "local_bundle": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/dist/0.2.9/Fatstack.vst3",
+  "files": {
+    "Contents/Info.plist": "0bec40e4e8ba42487c092432e4c1e801139d8f5ea9fdd7a25f483f032ca51120",
+    "Contents/PkgInfo": "d06a80ba92de0833d0ed03de1b02b7c8913f126d9e8c8931b190765dd5d83b11",
+    "Contents/_CodeSignature/CodeResources": "5be4c29d76d3a1592a6cb7c89b50f54bf968f1589871e97a1fb4e3d717652ebb",
+    "Contents/MacOS/Fatstack": "60dca9648164b7601dc1b03803ab8b590214eafc6c70cbbbcbbd2c8afd071eaa",
+    "Contents/Resources/moduleinfo.json": "51fed2c6543e95bc41dd5c766e1479b4136107a9b2a55e056556a83cf43483ab",
+    "Contents/Resources/Content/THIRD_PARTY_NOTICES.txt": "cc96faa40cc54a694603c171edc3b19fa973acc4de3c2f012aec41227c037592",
+    "Contents/Resources/Content/LICENSE.txt": "c0b6de314037f114f69e8ab36d80e78ab50eb6c0a5f77e60ce028a2f6f188349"
+  },
+  "checks": [
+    {
+      "command": [
+        "/usr/bin/codesign",
+        "--verify",
+        "--deep",
+        "--strict",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/dist/0.2.9/Fatstack.vst3"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/lipo",
+        "-archs",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/dist/0.2.9/Fatstack.vst3/Contents/MacOS/Fatstack"
+      ],
+      "returncode": 0,
+      "stdout": "x86_64 arm64\n",
+      "stderr": ""
+    }
+  ],
+  "installed": false,
+  "published": false
+}

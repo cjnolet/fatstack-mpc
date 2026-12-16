@@ -1,0 +1,59 @@
+{
+  "status": "PREPARED_FOR_REVIEW_NO_MODEL_OR_PLUGIN_OUTPUTS",
+  "actual_outputs": 64,
+  "native_outputs": 32,
+  "rates": [
+    48000,
+    96000
+  ],
+  "block_size": 128,
+  "order": [
+    "freeze",
+    "root_review_and_explicit_audio_authorization",
+    "native208_and209_all32_freeze",
+    "fatstack_actual16_exact_native208",
+    "candidate_arm64_actual16_exact_native209",
+    "candidate_x86_64_actual16_within_1e_minus6_native209",
+    "reference_actual16",
+    "raw_analysis"
+  ],
+  "candidate": "Root preselected raw209 range-only source before any freshoutputs; sameunchanged16conditions. ActualcandidateARM/Intelandnative209addedbeforefreeze. No optimizer or additional candidate selection.",
+  "primary": "Complete original-position float32 stereo words at equal requested normalized knob positions. No output scalar, latency shift, alignment, warmup, trim or omitted failures.",
+  "static": "Gain0,.25,.5,.75,1 at F0/C0. 6s quiet probe:3s full followed by3s exactfloat32half. Transition and startup retained in primary.",
+  "quiet_probe": {
+    "dominant_stereo_quadrature_hz": 996,
+    "weak_tones_hz": [
+      84,
+      332,
+      4292,
+      15312
+    ],
+    "peak_fs": 0.0035,
+    "period_seconds": 0.25
+  },
+  "quiet_events": "10s constantfullamplitude same periodic family,13large/oneULPsteps; exactpositions/timing in CONTROL-WORDS. No mapping fit.",
+  "parameter_metadata": "Initialpublichost-cachefloat32readback exact; automationmetadata records requestedfloat32words. Frozenhost eventgetValue check has1e-5tolerance, so eventwords are not claimed exactinternal/publicreadback.",
+  "hot_events": "6s new deterministic broadbandnoise+logchirp+transients+release tail;5Gainsteps, F0andF.71,C0. Loud detector-stagefloat-rounding remains an observational hypothesis, no product change.",
+  "mapping_diagnostic": "Static held RMS gain relative same-role Gain.5 compared separately with fixed48/72span hypotheses. Offgrid observed audio versus declared float mappings only after baseline evidence. No mapping scalar applied to primary audio.",
+  "held_windows_seconds": {
+    "static_full": [
+      1.5,
+      2.5
+    ],
+    "static_half": [
+      4.5,
+      5.5
+    ]
+  },
+  "guards": {
+    "headroom_peak_below_fs": 0.4,
+    "half_linearity_max_abs_fs": 2e-07,
+    "held_half_repeat_max_abs_fs": 2e-07,
+    "held_full_vs_twice_half_level_delta_abs_db": 0.005,
+    "held_minimum64frame_peak_above_idle_multiple": 1.25,
+    "idle_threshold_fs_hex": "0x1.4f8bp-17",
+    "interpretation": "Observational validity guards for mapping diagnostics; no self-static or history-independence acceptance gate. Failures retained."
+  },
+  "limitations": "Bounded48/96kGain audit, not proof of allsettings/sample-rates/inputs identity. Existing physicaldBmatched evidence separate; legacy state recall belongs to source candidate regression.",
+  "no_audio_yet": true
+}

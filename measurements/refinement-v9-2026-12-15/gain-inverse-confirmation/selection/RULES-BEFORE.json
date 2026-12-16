@@ -1,0 +1,35 @@
+{
+  "status": "PARAMETER_ONLY_SELECTION_RULES_BEFORE_NODE_EVALUATION",
+  "seed_hex": "0xc041f113",
+  "generator": "numpy.PCG64",
+  "candidate_count_bound": 4096,
+  "normalized_word_interval": [
+    "0x3e800001",
+    "0x3f7fffff"
+  ],
+  "candidate_word_sha256": "61a9ed118737010bc629ed1a3ea64379d2f403d64bd57719140415489b5e415b",
+  "rule": "FirstorderedcandidatewithdirectFMA72plaindifferentfromH1roundtripplainANDdifferentpublicfastdecibelsoutputword. Noaudio/sourcecandidateoptimization.",
+  "below_quarter_probe_bits": "0x3de89c29",
+  "source_sha256": "71951bd293906ba6514502f7b518b73f133a8c9353e1b1b8b01b43df8a05e2c0",
+  "public_math_header_sha256": "045045860b5fbb610c57577b8781e4450ddf5c80eace18657dce2f45b2df6ed4",
+  "compile_command": [
+    "/usr/bin/clang++",
+    "-std=c++17",
+    "-O3",
+    "-ffp-contract=off",
+    "-fno-fast-math",
+    "-fvisibility=hidden",
+    "-shared",
+    "-dynamiclib",
+    "-arch",
+    "arm64",
+    "-isysroot",
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+    "-isystem",
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-inverse-confirmation/selection/select.cpp",
+    "-o",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-inverse-confirmation/selection/parameter_nodes.dylib"
+  ],
+  "no_audio_processor_or_reference_binding": true
+}

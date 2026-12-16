@@ -1,0 +1,266 @@
+"""Check live FreqHeads controls, uncluttered touch targets and peak-meter geometry."""
+import json
+from pathlib import Path
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
+
+root = Path(__file__).resolve().parents[1]
+skins = root/'plugins/Fatstack/skins'
+page = json.loads((skins/'TUI.json').read_text())['pageData']
+defs = {d['key']: d['value'] for d in page['componentDefinitions']['localComponentDefinitions']}
+root_entries = page['tabs'][0]['componentDefinition']['componentsData']
+children = {e['componentData']['name']: e for e in root_entries}
+
+
+def bounds(entry):
+    return tuple(map(int, entry['bounds']['bounds'].split()))
+
+
+def binding(entry):
+    return {m['key']: m['value'] for m in entry['handle remapping']['map']}
+
+
+def intersects(a, b):
+    x,y,w,h = a
+    xx,yy,ww,hh = b
+    return x < xx+ww and xx < x+w and y < yy+hh and yy < y+h
+
+
+def check_custom_data(node):
+    if isinstance(node, dict):
+        component = node.get('componentData', {})
+        if component.get('type') in defs:
+            assert component.get('data', {}).get('version') == 1
+            assert component['data'].get('handleName') == 'Data', 'Custom component missing its required Data handle'
+        for value in node.values():
+            check_custom_data(value)
+    elif isinstance(node, list):
+        for value in node:
+            check_custom_data(value)
+
+
+check_custom_data(page)
+try:
+    check_custom_data({'componentData': {'type': 'main FATNESS', 'data': {'version': 1}}})
+except AssertionError:
+    pass
+else:
+    raise AssertionError('Blank-screen guard accepted a missing custom-component handle')
+
+# Exactly seven live user controls; monitor overlays must never take focus.
+controls = {'Output': 0, 'FATNESS': 1, 'COLOR': 2, 'GAIN': 3, 'Oversampling': 4, 'Auto Gain': 5, 'Mix': 6}
+assert {n for n,e in children.items() if e['bounds']['acceptsHWFocus']=='Yes'} == set(controls)
+for name, parameter in controls.items():
+    e = children[name]
+    assert binding(e) == {'Data': f'Parameter {parameter}'}
+    x,y,w,h = bounds(e)
+    assert x>=0 and y>=0 and x+w<=1280 and y+h<=628
+    for later in root_entries[root_entries.index(e)+1:]:
+        if later['componentData']['name'] in ('Oversampling popup','Mix popup'):
+            continue  # separately checked conditional modal; hidden by default
+        assert not intersects(bounds(e), bounds(later)), f'A later widget covers {name}'
+for name, e in children.items():
+    x,y,w,h = bounds(e)
+    assert x>=0 and y>=0 and w>0 and h>0 and x+w<=1280 and y+h<=628, name
+
+# External VST2 native menu labels are blank on real MPC firmware. The fix
+# must contain actual captioned Buttons, not just a declared option list.
+os = children['Oversampling']
+osdef = defs[os['componentData']['type']]
+replacements = {x['key']: x['value'] for x in page['replacementStrings']}
+assert replacements['Parameter 4'] == ['1x', '2x', '4x', '8x']
+assert replacements['Parameter 15'] == ['Closed','Open']
+assert not any(e['componentData']['type'] in ('ComboBox','MenuOverlay') for d in defs.values() for e in d['componentsData'])
+assert any(e['componentData']['data'].get('type')=='Value' for e in osdef['componentsData'])
+opener = osdef['componentsData'][-1]
+assert opener['componentData']['type']=='Button' and binding(opener)=={'Data':'Parameter 15'}
+assert opener['componentData']['data']['buttonId']==1 and opener['componentData']['data']['numButtonsInGroup']==2
+assert opener['bounds']['acceptsHWFocus']=='No'
+assert bounds(opener)[2:]==bounds(os)[2:]
+assert Image.open(skins/'popup-field.png').getchannel('A').getextrema()==(0,0)
+assert any(a['onAction']=='Enter Pressed' and a['handler']=='Toggle Switch' and a['handleName']=='Parameter 15' for a in osdef['actions'])
+popup = children['Oversampling popup']
+assert root_entries[-2] is popup and root_entries[-1]['componentData']['name']=='Mix popup', 'Modals must be above every ordinary control'
+assert popup['bounds']['showWhenDataModelInvalid']=='Hide'
+assert popup['bounds']['additionalInvalidatingHandles']==['IndexedEnabling/1/2/Parameter 15']
+assert binding(popup)=={'Data':'Parameter 4'} and bounds(popup)==(0,0,1280,628)
+items = defs[popup['componentData']['type']]['componentsData']
+backdrop = items[0]
+assert backdrop['componentData']['type']=='Button' and bounds(backdrop)==(0,0,1280,628)
+assert binding(backdrop)=={'Data':'Parameter 15'}
+assert backdrop['componentData']['data']['buttonId']==0 and backdrop['componentData']['data']['numButtonsInGroup']==2
+rows=[e for e in items if e['componentData']['name'].startswith('choose ')]
+assert [e['componentData']['name'] for e in rows]==['choose 1x','choose 2x','choose 4x','choose 8x']
+assert [e['componentData']['data']['buttonId'] for e in rows]==[0,1,2,3]
+for e in rows:
+    assert e['componentData']['type']=='Button' and not binding(e), 'Rows must inherit the Oversampling binding'
+    assert e['componentData']['data']['numButtonsInGroup']==4 and e['bounds']['acceptsHWFocus']=='No'
+    for key in ('onImage','offImage'):
+        im=Image.open(skins/e['componentData']['data'][key]).convert('RGBA')
+        assert im.size==bounds(e)[2:]==(184,44)
+        pixels=np.asarray(im)
+        # The right-hand caption region must contain baked bright text.
+        assert np.count_nonzero((pixels[8:36,42:96,:3].min(axis=2)>220))>10 if key=='offImage' else np.count_nonzero((pixels[8:36,42:96,0]>220)&(pixels[8:36,42:96,1]>190))>10
+    for later in items[items.index(e)+1:]:
+        if later['componentData']['name']=='close selected '+e['componentData']['name'][7:]:
+            continue  # selected radio rows emit no event; a conditional close target is required
+        assert not intersects(bounds(e),bounds(later)), 'A later widget swallows a choice-row tap'
+assert not (skins/'popup-close.png').exists(), 'Close-X asset returned'
+assert len(items)==10 and all('close popup'!=e['componentData']['name'] for e in items)
+selected=[e for e in items if e['componentData']['name'].startswith('close selected ')]
+assert len(selected)==4
+for index,(row,target) in enumerate(zip(rows,selected)):
+    assert bounds(target)==bounds(row) and binding(target)=={'Data':'Parameter 15'}
+    assert target['componentData']['type']=='Button'
+    assert target['componentData']['data']['buttonId']==0 and target['componentData']['data']['numButtonsInGroup']==2
+    assert target['bounds']['acceptsHWFocus']=='No' and target['bounds']['showWhenDataModelInvalid']=='Hide'
+    assert target['bounds']['additionalInvalidatingHandles']==[f'IndexedEnabling/{index}/4/Parameter 4']
+    for key in ('onImage','offImage'):
+        im=Image.open(skins/target['componentData']['data'][key])
+        assert im.size==bounds(target)[2:] and im.getchannel('A').getextrema()==(0,0)
+# All four choices have distinct static captions on both selected/unselected assets.
+for key in ('onImage','offImage'):
+    assert len({(skins/e['componentData']['data'][key]).read_bytes() for e in rows})==4
+
+auto = children['Auto Gain']
+assert auto['componentData']['type']=='Button'
+button = auto['componentData']['data']
+assert button['buttonId']==1 and button['numButtonsInGroup']==1 and button['handleName']=='Data'
+for key in ('onImage','offImage'):
+    assert Image.open(skins/button[key]).size==bounds(auto)[2:]
+assert (skins/button['onImage']).read_bytes() != (skins/button['offImage']).read_bytes()
+
+# Knobs have independently animated arcs/needles and the supplied dark metal face.
+for name in ('FATNESS','COLOR','GAIN'):
+    d = defs[children[name]['componentData']['type']]
+    k = d['componentsData'][0]
+    assert k['componentData']['type']=='Knob'
+    data = k['componentData']['data']
+    w,h = bounds(k)[2:]
+    sheet = Image.open(skins/data['filmStrip']).convert('RGBA')
+    assert sheet.size==(w,h*data['numFrames']) and data['numFrames']==127
+    frames = np.asarray(sheet).reshape(127,h,w,4)
+    assert frames[:,0,0,3].max()==0, 'Opaque knob square covers the panel'
+    yy,xx = np.mgrid[:h,:w]
+    radius = np.hypot(xx-w/2,yy-h/2)
+    ring = (radius>97)&(radius<117)
+    counts = [np.count_nonzero((f[...,0]>210)&(f[...,1]>150)&(f[...,2]<90)&ring) for f in frames[[0,63,126]]]
+    assert counts[0]<counts[1]<counts[2], 'LED ring does not track its parameter'
+    assert np.median(frames[0,h//2,80:100,:3])<110, 'Dark brushed-metal face is missing'
+    points=[]
+    for frame in (0,126):
+        ys,xs = np.where((frames[frame,:,:,:3]>245).all(axis=2)&(radius<82)&(radius>30))
+        assert len(xs)>15, 'White knob pointer missing'
+        points.append(xs.mean())
+    assert points[0]<w/2<points[1], 'Pointer does not move from minimum to maximum'
+    for side in ('focussed','unfocussed'):
+        assert d['backgroundData'][side]['colour'].startswith('00')
+
+# The reference has no extra OUTPUT title or fader number scale. Unnumbered
+# guide ticks share the OUT meter rows; the readout still shows actual gain.
+assert 'Output header' not in children and not (skins/'output-header.png').exists()
+output = children['Output']
+assert output['componentData']['type']=='Knob'
+data = output['componentData']['data']
+assert data['knobType']=='FilmStrip' and data.get('dragOrientation','Vertical')=='Vertical'
+ox,oy,ow,oh = bounds(output)
+sheet = Image.open(skins/data['filmStrip']).convert('RGBA')
+assert sheet.size==(ow,oh*127)
+frames = np.asarray(sheet).reshape(127,oh,ow,4)
+assert frames[...,3].min()==0, 'Output backing hides the artwork'
+positions=[]
+for frame in (0,126):
+    ys,xs = np.where((frames[frame,:,:72,:3]==(255,255,88)).all(axis=2))
+    assert len(xs)>20 and xs.min()>0 and xs.max()<ow-1
+    assert ys.min()>0 and ys.max()<oh-1
+    positions.append(ys.mean())
+assert positions[0]>positions[1]
+scale = frames[0]
+assert not scale[:,95:,3].any(), 'Numbered fader captions returned'
+rows = np.flatnonzero((scale[:,85,:3]==(218,190,228)).all(axis=1)&(scale[:,85,3]>0))
+groups = np.split(rows,np.where(np.diff(rows)>1)[0]+1)
+centres = np.array([g.min() for g in groups if len(g)])
+assert len(centres)==8 and np.all(np.diff(centres)==27), 'Fader guide marks are not equally spaced'
+assert np.array_equal(centres+oy,np.arange(248,438,27)), 'Fader marks do not align with the OUT meter rows'
+# Min/max and unity still use the unchanged -24..+12 dB gain mapping.
+for db in (-24,-18,-12,-6,0,6,12):
+    frame=round((db+24)/36*126)
+    ys,xs=np.where((frames[frame,:,:72,:3]==(255,255,88)).all(axis=2))
+    assert abs(ys.mean()-(19+(1-(db+24)/36)*192))<=2
+assert binding(children['Output value'])==binding(output)
+
+# Red overlays are conditional on each channel's flag; they retain normal colors below zero.
+normal = np.asarray(Image.open(skins/'meter-live.png').convert('RGBA')).reshape(127,226,24,4)
+clipped = np.asarray(Image.open(skins/'meter-clip.png').convert('RGBA')).reshape(127,226,24,4)
+changed = np.any(normal!=clipped,axis=3)
+assert np.count_nonzero(changed)>100
+assert np.all(clipped[changed]==(255,35,25,255))
+assert np.array_equal(normal[:,34:],clipped[:,34:]), 'Clipping recolors cells below 0 dB'
+red_counts=[]
+for db in (0,1.5,3,6):
+    frame = round((db+60)/66*126)
+    red_counts.append(np.count_nonzero((clipped[frame]==(255,35,25,255)).all(axis=2)))
+assert red_counts[0]<red_counts[1]<red_counts[2]<red_counts[3], 'Clip height does not distinguish overload magnitude'
+assert red_counts[-1]<=5*22*5, 'Too much of the meter turns red'
+for parameter in range(7,11):
+    live = children[f'live meter {parameter}']
+    red = children[f'clip meter {parameter}']
+    assert binding(live)==binding(red)=={'Data':f'Parameter {parameter}'}
+    assert live['bounds']['acceptsHWFocus']==red['bounds']['acceptsHWFocus']=='No'
+    assert bounds(live)==bounds(red) and bounds(live)[2:]==(24,226)
+    assert red['bounds']['showWhenDataModelInvalid']=='Hide'
+    assert red['bounds']['additionalInvalidatingHandles']==[f'IndexedEnabling/1/2/Parameter {parameter+4}']
+    assert root_entries.index(red)>root_entries.index(live)
+for name in ('meter scale 31','meter scale 999'):
+    assert bounds(children[name])[2:]==Image.open(skins/'meter-scale.png').size==(43,240)
+
+# Tapping MIX opens its own large horizontal slider; no close-X controls.
+mix = defs[children['Mix']['componentData']['type']]
+assert mix['componentsData'][0]['componentData']['data']['type']=='Value'
+trigger=mix['componentsData'][-1]
+assert trigger['componentData']['type']=='Button' and binding(trigger)=={'Data':'Parameter 16'}
+assert Image.open(skins/'mix-popup-field.png').getchannel('A').getextrema()==(0,0)
+assert replacements['Parameter 16']==['Closed','Open']
+assert any(a['onAction']=='Enter Pressed' and a['handler']=='Toggle Switch' and a['handleName']=='Parameter 16' for a in mix['actions'])
+mp=children['Mix popup']
+assert binding(mp)=={'Data':'Parameter 6'}
+assert mp['bounds']['showWhenDataModelInvalid']=='Hide' and mp['bounds']['additionalInvalidatingHandles']==['IndexedEnabling/1/2/Parameter 16']
+mc=defs[mp['componentData']['type']]['componentsData']
+assert len(mc)==4 and binding(mc[0])=={'Data':'Parameter 16'}
+assert mc[0]['componentData']['type']=='Button' and mc[0]['componentData']['data']['buttonId']==0
+slider=mc[-1]
+assert slider['componentData']['name']=='Mix slider' and slider['componentData']['type']=='Knob' and not binding(slider)
+assert slider['componentData']['data']['dragOrientation']=='Horizontal'
+assert mc[-2]['componentData']['data']['type']=='Value' and not intersects(bounds(mc[-2]),bounds(slider)), 'Mix value swallows slider touches'
+sw,sh=bounds(slider)[2:]
+frames=slider['componentData']['data']['numFrames']
+image=Image.open(skins/slider['componentData']['data']['filmStrip']).convert('RGBA')
+assert image.size==(sw,sh*frames)==(372,44*127)
+pixels=np.asarray(image).reshape(frames,sh,sw,4)
+centres=[]
+for frame in range(frames):
+    ys,xs=np.where((pixels[frame,:,:,:3]==(255,237,0)).all(axis=2)&(np.indices((sh,sw))[0]>=11)&(np.indices((sh,sw))[0]<=18))
+    assert len(xs)>10 and xs.min()>0 and xs.max()<sw-1, 'Mix thumb clips at an endpoint'
+    centres.append(xs.mean())
+assert np.all(np.diff(centres)>=0) and centres[-1]-centres[0]>345, 'Mix slider fails to span dry to wet'
+assert not any('close' in e['componentData']['name'].lower() for e in mc), 'A close-X widget returned to Mix'
+for name in ('value-box.png','output-value.png','mix-value.png'):
+    assert Image.open(skins/name).getchannel('A').getextrema()==(0,0)
+
+qlinks = json.loads((skins/'Q-Links.json').read_text())
+mapping = qlinks['Screen Mode Q-Links']['map'][0]
+assert mapping['Bank Direction']=='RowTopDown'
+assert [mapping['Q-Links'][f'Q-Link {q}'] for q in (13,14,15,16,9,10,11)]==[3,1,2,0,4,5,6]
+background = Image.open(skins/'artwork-background.png').convert('RGBA')
+assert background.size==(1280,628)
+reference = Image.open(root/'artwork-input/freqheads/user-reference.png').convert('RGBA').resize((1280,628),Image.Resampling.LANCZOS)
+assert np.array_equal(np.asarray(reference)[:185],np.asarray(background)[:185]), 'Supplied header/brand artwork changed'
+# Endpoints for human review: same live value position, no baked slider remnants.
+contact = Image.new('RGBA',(300,5*70),'#160c1d')
+f = ImageFont.truetype('/System/Library/Fonts/Supplemental/Arial Bold.ttf',31)
+for row,percent in enumerate((0,25,50,75,100)):
+    crop=background.crop((950,525,1250,595))
+    ImageDraw.Draw(crop).text((192,39),f'{percent}%',font=f,anchor='mm',fill='#ffed00')
+    contact.alpha_composite(crop,(0,row*70))
+contact.save(root/'mix-regression-preview.png')
+print('PASS FreqHeads live controls, 4 captioned choices and live Mix slider, no close-X controls, dark-metal animated knobs, meter-aligned unnumbered fader marks, +6 dB peak-only red overlays, Q-Links and original branding')

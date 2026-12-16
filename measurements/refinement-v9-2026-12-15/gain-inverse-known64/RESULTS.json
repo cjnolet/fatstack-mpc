@@ -1,0 +1,1132 @@
+{
+  "study_freeze_sha256": "949cdb7afe45b1514eabf339f76d7576e338213e16a77a453c709d2c9476a783",
+  "predictions_lock_sha256": "c7b370bd8cd1f1c8f04d5ee827715bc601b976afda9003cc347910a9c28ce05f",
+  "scope": "Known64selectionevidenceonly;16newH2nativepredictionscomparedwithimmutablehistoricalH1/referenceoutputs. Nofresh/actualH2/referenceaudio.",
+  "gates": {
+    "all10_anchor_outputs_byte_identical_H1": true,
+    "quiet_offgrid_complete_RMS_strictly_improves_both_rates": true,
+    "no_individual_max_increase_above_1e_minus6": true,
+    "no_lost_1e_minus6_pass": true,
+    "hot_mean_RMS_each_rate_within_H1_plus_1e_minus8": true
+  },
+  "all_gates_pass": true,
+  "hot_means": {
+    "48000": {
+      "H1_vs_reference": 9.448568905522482e-06,
+      "H2_native_vs_reference": 9.448568905522482e-06
+    },
+    "96000": {
+      "H1_vs_reference": 9.480100895620274e-06,
+      "H2_native_vs_reference": 9.480100895620274e-06
+    }
+  },
+  "regressions_any_metric_count": 0,
+  "regressions_any_metric": [],
+  "records": [
+    {
+      "name": "static-48000",
+      "family": "static",
+      "rate": 48000,
+      "frames": 288000,
+      "block": 128,
+      "case": "G0",
+      "key": "static-48000/G0/probe.wav",
+      "H1_vs_reference": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "relative_rms_db": -514.5052641269865,
+        "mean_signed_error": 0.0,
+        "expected_rms": 5.312062869288512e-05,
+        "audio_bytes_equal": true,
+        "equal_samples": 576000,
+        "different_samples": 0,
+        "numerically_equal_samples": 576000,
+        "samples": 576000,
+        "passes_1e_minus6": true,
+        "samples_over_1e_minus6": 0,
+        "maximum_at_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "H2_native_vs_reference": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "relative_rms_db": -514.5052641269865,
+        "mean_signed_error": 0.0,
+        "expected_rms": 5.312062869288512e-05,
+        "audio_bytes_equal": true,
+        "equal_samples": 576000,
+        "different_samples": 0,
+        "numerically_equal_samples": 576000,
+        "samples": 576000,
+        "passes_1e_minus6": true,
+        "samples_over_1e_minus6": 0,
+        "maximum_at_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "H2_native_vs_H1": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "relative_rms_db": -514.5052641269865,
+        "mean_signed_error": 0.0,
+        "expected_rms": 5.312062869288512e-05,
+        "audio_bytes_equal": true,
+        "equal_samples": 576000,
+        "different_samples": 0,
+        "numerically_equal_samples": 576000,
+        "samples": 576000,
+        "passes_1e_minus6": true,
+        "samples_over_1e_minus6": 0,
+        "maximum_at_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "regression": {
+        "worse_rmse": false,
+        "worse_maximum": false,
+        "fewer_equal_samples": false,
+        "lost_pass": false
+      }
+    },
+    {
+      "name": "static-48000",
+      "family": "static",
+      "rate": 48000,
+      "frames": 288000,
+      "block": 128,
+      "case": "G1",
+      "key": "static-48000/G1/probe.wav",
+      "H1_vs_reference": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "relative_rms_db": -528.8045684769653,
+        "mean_signed_error": 0.0,
+        "expected_rms": 0.00027556777132274016,
+        "audio_bytes_equal": true,
+        "equal_samples": 576000,
+        "different_samples": 0,
+        "numerically_equal_samples": 576000,
+        "samples": 576000,
+        "passes_1e_minus6": true,
+        "samples_over_1e_minus6": 0,
+        "maximum_at_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "H2_native_vs_reference": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "relative_rms_db": -528.8045684769653,
+        "mean_signed_error": 0.0,
+        "expected_rms": 0.00027556777132274016,
+        "audio_bytes_equal": true,
+        "equal_samples": 576000,
+        "different_samples": 0,
+        "numerically_equal_samples": 576000,
+        "samples": 576000,
+        "passes_1e_minus6": true,
+        "samples_over_1e_minus6": 0,
+        "maximum_at_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "H2_native_vs_H1": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "relative_rms_db": -528.8045684769653,
+        "mean_signed_error": 0.0,
+        "expected_rms": 0.00027556777132274016,
+        "audio_bytes_equal": true,
+        "equal_samples": 576000,
+        "different_samples": 0,
+        "numerically_equal_samples": 576000,
+        "samples": 576000,
+        "passes_1e_minus6": true,
+        "samples_over_1e_minus6": 0,
+        "maximum_at_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "regression": {
+        "worse_rmse": false,
+        "worse_maximum": false,
+        "fewer_equal_samples": false,
+        "lost_pass": false
+      }
+    },
+    {
+      "name": "static-48000",
+      "family": "static",
+      "rate": 48000,
+      "frames": 288000,
+      "block": 128,
+      "case": "G2",
+      "key": "static-48000/G2/probe.wav",
+      "H1_vs_reference": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "relative_rms_db": -546.5837319851934,
+        "mean_signed_error": 0.0,
+        "expected_rms": 0.002133961595578032,
+        "audio_bytes_equal": true,
+        "equal_samples": 576000,
+        "different_samples": 0,
+        "numerically_equal_samples": 576000,
+        "samples": 576000,
+        "passes_1e_minus6": true,
+        "samples_over_1e_minus6": 0,
+        "maximum_at_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "H2_native_vs_reference": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "relative_rms_db": -546.5837319851934,
+        "mean_signed_error": 0.0,
+        "expected_rms": 0.002133961595578032,
+        "audio_bytes_equal": true,
+        "equal_samples": 576000,
+        "different_samples": 0,
+        "numerically_equal_samples": 576000,
+        "samples": 576000,
+        "passes_1e_minus6": true,
+        "samples_over_1e_minus6": 0,
+        "maximum_at_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "H2_native_vs_H1": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "relative_rms_db": -546.5837319851934,
+        "mean_signed_error": 0.0,
+        "expected_rms": 0.002133961595578032,
+        "audio_bytes_equal": true,
+        "equal_samples": 576000,
+        "different_samples": 0,
+        "numerically_equal_samples": 576000,
+        "samples": 576000,
+        "passes_1e_minus6": true,
+        "samples_over_1e_minus6": 0,
+        "maximum_at_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "regression": {
+        "worse_rmse": false,
+        "worse_maximum": false,
+        "fewer_equal_samples": false,
+        "lost_pass": false
+      }
+    },
+    {
+      "name": "static-48000",
+      "family": "static",
+      "rate": 48000,
+      "frames": 288000,
+      "block": 128,
+      "case": "G3",
+      "key": "static-48000/G3/probe.wav",
+      "H1_vs_reference": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "relative_rms_db": -564.5605014501032,
+        "mean_signed_error": 0.0,
+        "expected_rms": 0.016905385262805578,
+        "audio_bytes_equal": true,
+        "equal_samples": 576000,
+        "different_samples": 0,
+        "numerically_equal_samples": 576000,
+        "samples": 576000,
+        "passes_1e_minus6": true,
+        "samples_over_1e_minus6": 0,
+        "maximum_at_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "H2_native_vs_reference": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "relative_rms_db": -564.5605014501032,
+        "mean_signed_error": 0.0,
+        "expected_rms": 0.016905385262805578,
+        "audio_bytes_equal": true,
+        "equal_samples": 576000,
+        "different_samples": 0,
+        "numerically_equal_samples": 576000,
+        "samples": 576000,
+        "passes_1e_minus6": true,
+        "samples_over_1e_minus6": 0,
+        "maximum_at_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "H2_native_vs_H1": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "relative_rms_db": -564.5605014501032,
+        "mean_signed_error": 0.0,
+        "expected_rms": 0.016905385262805578,
+        "audio_bytes_equal": true,
+        "equal_samples": 576000,
+        "different_samples": 0,
+        "numerically_equal_samples": 576000,
+        "samples": 576000,
+        "passes_1e_minus6": true,
+        "samples_over_1e_minus6": 0,
+        "maximum_at_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "regression": {
+        "worse_rmse": false,
+        "worse_maximum": false,
+        "fewer_equal_samples": false,
+        "lost_pass": false
+      }
+    },
+    {
+      "name": "static-48000",
+      "family": "static",
+      "rate": 48000,
+      "frames": 288000,
+      "block": 128,
+      "case": "G4",
+      "key": "static-48000/G4/probe.wav",
+      "H1_vs_reference": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "relative_rms_db": -582.5523651408482,
+        "mean_signed_error": 0.0,
+        "expected_rms": 0.13415851951673197,
+        "audio_bytes_equal": true,
+        "equal_samples": 576000,
+        "different_samples": 0,
+        "numerically_equal_samples": 576000,
+        "samples": 576000,
+        "passes_1e_minus6": true,
+        "samples_over_1e_minus6": 0,
+        "maximum_at_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "H2_native_vs_reference": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "relative_rms_db": -582.5523651408482,
+        "mean_signed_error": 0.0,
+        "expected_rms": 0.13415851951673197,
+        "audio_bytes_equal": true,
+        "equal_samples": 576000,
+        "different_samples": 0,
+        "numerically_equal_samples": 576000,
+        "samples": 576000,
+        "passes_1e_minus6": true,
+        "samples_over_1e_minus6": 0,
+        "maximum_at_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "H2_native_vs_H1": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "relative_rms_db": -582.5523651408482,
+        "mean_signed_error": 0.0,
+        "expected_rms": 0.13415851951673197,
+        "audio_bytes_equal": true,
+        "equal_samples": 576000,
+        "different_samples": 0,
+        "numerically_equal_samples": 576000,
+        "samples": 576000,
+        "passes_1e_minus6": true,
+        "samples_over_1e_minus6": 0,
+        "maximum_at_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "regression": {
+        "worse_rmse": false,
+        "worse_maximum": false,
+        "fewer_equal_samples": false,
+        "lost_pass": false
+      }
+    },
+    {
+      "name": "quiet-events-48000",
+      "family": "quiet-events",
+      "rate": 48000,
+      "frames": 480000,
+      "block": 128,
+      "case": "offgrid",
+      "key": "quiet-events-48000/offgrid/probe.wav",
+      "H1_vs_reference": {
+        "max_abs_error": 9.5367431640625e-07,
+        "rmse": 2.740632850665101e-08,
+        "relative_rms_db": -121.9619558340773,
+        "mean_signed_error": -3.656827812411241e-11,
+        "expected_rms": 0.034351732942328156,
+        "audio_bytes_equal": false,
+        "equal_samples": 951798,
+        "different_samples": 8202,
+        "numerically_equal_samples": 951798,
+        "samples": 960000,
+        "passes_1e_minus6": true,
+        "samples_over_1e_minus6": 0,
+        "maximum_at_frame_channel": [
+          331372,
+          1
+        ]
+      },
+      "H2_native_vs_reference": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "relative_rms_db": -570.7189730161541,
+        "mean_signed_error": 0.0,
+        "expected_rms": 0.034351732942328156,
+        "audio_bytes_equal": true,
+        "equal_samples": 960000,
+        "different_samples": 0,
+        "numerically_equal_samples": 960000,
+        "samples": 960000,
+        "passes_1e_minus6": true,
+        "samples_over_1e_minus6": 0,
+        "maximum_at_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "H2_native_vs_H1": {
+        "max_abs_error": 9.5367431640625e-07,
+        "rmse": 2.740632850665101e-08,
+        "relative_rms_db": -121.96195559548067,
+        "mean_signed_error": 3.656827812411241e-11,
+        "expected_rms": 0.03435173199870492,
+        "audio_bytes_equal": false,
+        "equal_samples": 951798,
+        "different_samples": 8202,
+        "numerically_equal_samples": 951798,
+        "samples": 960000,
+        "passes_1e_minus6": true,
+        "samples_over_1e_minus6": 0,
+        "maximum_at_frame_channel": [
+          331372,
+          1
+        ]
+      },
+      "regression": {
+        "worse_rmse": false,
+        "worse_maximum": false,
+        "fewer_equal_samples": false,
+        "lost_pass": false
+      }
+    },
+    {
+      "name": "hot-events-48000",
+      "family": "hot-events",
+      "rate": 48000,
+      "frames": 288000,
+      "block": 128,
+      "case": "F0",
+      "key": "hot-events-48000/F0/probe.wav",
+      "H1_vs_reference": {
+        "max_abs_error": 7.367134094238281e-05,
+        "rmse": 1.418773752492269e-05,
+        "relative_rms_db": -86.77307193819513,
+        "mean_signed_error": -1.3613903589374396e-08,
+        "expected_rms": 0.30943308149670407,
+        "audio_bytes_equal": false,
+        "equal_samples": 403004,
+        "different_samples": 172996,
+        "numerically_equal_samples": 403004,
+        "samples": 576000,
+        "passes_1e_minus6": false,
+        "samples_over_1e_minus6": 133269,
+        "maximum_at_frame_channel": [
+          58148,
+          1
+        ]
+      },
+      "H2_native_vs_reference": {
+        "max_abs_error": 7.367134094238281e-05,
+        "rmse": 1.418773752492269e-05,
+        "relative_rms_db": -86.77307193819513,
+        "mean_signed_error": -1.3613903589374396e-08,
+        "expected_rms": 0.30943308149670407,
+        "audio_bytes_equal": false,
+        "equal_samples": 403004,
+        "different_samples": 172996,
+        "numerically_equal_samples": 403004,
+        "samples": 576000,
+        "passes_1e_minus6": false,
+        "samples_over_1e_minus6": 133269,
+        "maximum_at_frame_channel": [
+          58148,
+          1
+        ]
+      },
+      "H2_native_vs_H1": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "relative_rms_db": -589.8116383065437,
+        "mean_signed_error": 0.0,
+        "expected_rms": 0.3094438924232101,
+        "audio_bytes_equal": true,
+        "equal_samples": 576000,
+        "different_samples": 0,
+        "numerically_equal_samples": 576000,
+        "samples": 576000,
+        "passes_1e_minus6": true,
+        "samples_over_1e_minus6": 0,
+        "maximum_at_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "regression": {
+        "worse_rmse": false,
+        "worse_maximum": false,
+        "fewer_equal_samples": false,
+        "lost_pass": false
+      }
+    },
+    {
+      "name": "hot-events-48000",
+      "family": "hot-events",
+      "rate": 48000,
+      "frames": 288000,
+      "block": 128,
+      "case": "F71",
+      "key": "hot-events-48000/F71/probe.wav",
+      "H1_vs_reference": {
+        "max_abs_error": 3.236532211303711e-05,
+        "rmse": 4.709400286122273e-06,
+        "relative_rms_db": -102.73039349040684,
+        "mean_signed_error": 5.644968193781413e-09,
+        "expected_rms": 0.6448894621343739,
+        "audio_bytes_equal": false,
+        "equal_samples": 217006,
+        "different_samples": 358994,
+        "numerically_equal_samples": 217006,
+        "samples": 576000,
+        "passes_1e_minus6": false,
+        "samples_over_1e_minus6": 250650,
+        "maximum_at_frame_channel": [
+          233883,
+          0
+        ]
+      },
+      "H2_native_vs_reference": {
+        "max_abs_error": 3.236532211303711e-05,
+        "rmse": 4.709400286122273e-06,
+        "relative_rms_db": -102.73039349040684,
+        "mean_signed_error": 5.644968193781413e-09,
+        "expected_rms": 0.6448894621343739,
+        "audio_bytes_equal": false,
+        "equal_samples": 217006,
+        "different_samples": 358994,
+        "numerically_equal_samples": 217006,
+        "samples": 576000,
+        "passes_1e_minus6": false,
+        "samples_over_1e_minus6": 250650,
+        "maximum_at_frame_channel": [
+          233883,
+          0
+        ]
+      },
+      "H2_native_vs_H1": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "relative_rms_db": -596.1897399751874,
+        "mean_signed_error": 0.0,
+        "expected_rms": 0.644892013793311,
+        "audio_bytes_equal": true,
+        "equal_samples": 576000,
+        "different_samples": 0,
+        "numerically_equal_samples": 576000,
+        "samples": 576000,
+        "passes_1e_minus6": true,
+        "samples_over_1e_minus6": 0,
+        "maximum_at_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "regression": {
+        "worse_rmse": false,
+        "worse_maximum": false,
+        "fewer_equal_samples": false,
+        "lost_pass": false
+      }
+    },
+    {
+      "name": "static-96000",
+      "family": "static",
+      "rate": 96000,
+      "frames": 576000,
+      "block": 128,
+      "case": "G0",
+      "key": "static-96000/G0/probe.wav",
+      "H1_vs_reference": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "relative_rms_db": -514.5206494504739,
+        "mean_signed_error": 0.0,
+        "expected_rms": 5.321480468873421e-05,
+        "audio_bytes_equal": true,
+        "equal_samples": 1152000,
+        "different_samples": 0,
+        "numerically_equal_samples": 1152000,
+        "samples": 1152000,
+        "passes_1e_minus6": true,
+        "samples_over_1e_minus6": 0,
+        "maximum_at_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "H2_native_vs_reference": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "relative_rms_db": -514.5206494504739,
+        "mean_signed_error": 0.0,
+        "expected_rms": 5.321480468873421e-05,
+        "audio_bytes_equal": true,
+        "equal_samples": 1152000,
+        "different_samples": 0,
+        "numerically_equal_samples": 1152000,
+        "samples": 1152000,
+        "passes_1e_minus6": true,
+        "samples_over_1e_minus6": 0,
+        "maximum_at_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "H2_native_vs_H1": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "relative_rms_db": -514.5206494504739,
+        "mean_signed_error": 0.0,
+        "expected_rms": 5.321480468873421e-05,
+        "audio_bytes_equal": true,
+        "equal_samples": 1152000,
+        "different_samples": 0,
+        "numerically_equal_samples": 1152000,
+        "samples": 1152000,
+        "passes_1e_minus6": true,
+        "samples_over_1e_minus6": 0,
+        "maximum_at_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "regression": {
+        "worse_rmse": false,
+        "worse_maximum": false,
+        "fewer_equal_samples": false,
+        "lost_pass": false
+      }
+    },
+    {
+      "name": "static-96000",
+      "family": "static",
+      "rate": 96000,
+      "frames": 576000,
+      "block": 128,
+      "case": "G1",
+      "key": "static-96000/G1/probe.wav",
+      "H1_vs_reference": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "relative_rms_db": -528.8053734485048,
+        "mean_signed_error": 0.0,
+        "expected_rms": 0.00027559331096249753,
+        "audio_bytes_equal": true,
+        "equal_samples": 1152000,
+        "different_samples": 0,
+        "numerically_equal_samples": 1152000,
+        "samples": 1152000,
+        "passes_1e_minus6": true,
+        "samples_over_1e_minus6": 0,
+        "maximum_at_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "H2_native_vs_reference": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "relative_rms_db": -528.8053734485048,
+        "mean_signed_error": 0.0,
+        "expected_rms": 0.00027559331096249753,
+        "audio_bytes_equal": true,
+        "equal_samples": 1152000,
+        "different_samples": 0,
+        "numerically_equal_samples": 1152000,
+        "samples": 1152000,
+        "passes_1e_minus6": true,
+        "samples_over_1e_minus6": 0,
+        "maximum_at_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "H2_native_vs_H1": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "relative_rms_db": -528.8053734485048,
+        "mean_signed_error": 0.0,
+        "expected_rms": 0.00027559331096249753,
+        "audio_bytes_equal": true,
+        "equal_samples": 1152000,
+        "different_samples": 0,
+        "numerically_equal_samples": 1152000,
+        "samples": 1152000,
+        "passes_1e_minus6": true,
+        "samples_over_1e_minus6": 0,
+        "maximum_at_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "regression": {
+        "worse_rmse": false,
+        "worse_maximum": false,
+        "fewer_equal_samples": false,
+        "lost_pass": false
+      }
+    },
+    {
+      "name": "static-96000",
+      "family": "static",
+      "rate": 96000,
+      "frames": 576000,
+      "block": 128,
+      "case": "G2",
+      "key": "static-96000/G2/probe.wav",
+      "H1_vs_reference": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "relative_rms_db": -546.5836844261003,
+        "mean_signed_error": 0.0,
+        "expected_rms": 0.0021339499112250737,
+        "audio_bytes_equal": true,
+        "equal_samples": 1152000,
+        "different_samples": 0,
+        "numerically_equal_samples": 1152000,
+        "samples": 1152000,
+        "passes_1e_minus6": true,
+        "samples_over_1e_minus6": 0,
+        "maximum_at_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "H2_native_vs_reference": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "relative_rms_db": -546.5836844261003,
+        "mean_signed_error": 0.0,
+        "expected_rms": 0.0021339499112250737,
+        "audio_bytes_equal": true,
+        "equal_samples": 1152000,
+        "different_samples": 0,
+        "numerically_equal_samples": 1152000,
+        "samples": 1152000,
+        "passes_1e_minus6": true,
+        "samples_over_1e_minus6": 0,
+        "maximum_at_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "H2_native_vs_H1": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "relative_rms_db": -546.5836844261003,
+        "mean_signed_error": 0.0,
+        "expected_rms": 0.0021339499112250737,
+        "audio_bytes_equal": true,
+        "equal_samples": 1152000,
+        "different_samples": 0,
+        "numerically_equal_samples": 1152000,
+        "samples": 1152000,
+        "passes_1e_minus6": true,
+        "samples_over_1e_minus6": 0,
+        "maximum_at_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "regression": {
+        "worse_rmse": false,
+        "worse_maximum": false,
+        "fewer_equal_samples": false,
+        "lost_pass": false
+      }
+    },
+    {
+      "name": "static-96000",
+      "family": "static",
+      "rate": 96000,
+      "frames": 576000,
+      "block": 128,
+      "case": "G3",
+      "key": "static-96000/G3/probe.wav",
+      "H1_vs_reference": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "relative_rms_db": -564.5603942338405,
+        "mean_signed_error": 0.0,
+        "expected_rms": 0.016905176588609058,
+        "audio_bytes_equal": true,
+        "equal_samples": 1152000,
+        "different_samples": 0,
+        "numerically_equal_samples": 1152000,
+        "samples": 1152000,
+        "passes_1e_minus6": true,
+        "samples_over_1e_minus6": 0,
+        "maximum_at_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "H2_native_vs_reference": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "relative_rms_db": -564.5603942338405,
+        "mean_signed_error": 0.0,
+        "expected_rms": 0.016905176588609058,
+        "audio_bytes_equal": true,
+        "equal_samples": 1152000,
+        "different_samples": 0,
+        "numerically_equal_samples": 1152000,
+        "samples": 1152000,
+        "passes_1e_minus6": true,
+        "samples_over_1e_minus6": 0,
+        "maximum_at_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "H2_native_vs_H1": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "relative_rms_db": -564.5603942338405,
+        "mean_signed_error": 0.0,
+        "expected_rms": 0.016905176588609058,
+        "audio_bytes_equal": true,
+        "equal_samples": 1152000,
+        "different_samples": 0,
+        "numerically_equal_samples": 1152000,
+        "samples": 1152000,
+        "passes_1e_minus6": true,
+        "samples_over_1e_minus6": 0,
+        "maximum_at_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "regression": {
+        "worse_rmse": false,
+        "worse_maximum": false,
+        "fewer_equal_samples": false,
+        "lost_pass": false
+      }
+    },
+    {
+      "name": "static-96000",
+      "family": "static",
+      "rate": 96000,
+      "frames": 576000,
+      "block": 128,
+      "case": "G4",
+      "key": "static-96000/G4/probe.wav",
+      "H1_vs_reference": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "relative_rms_db": -582.5522398456172,
+        "mean_signed_error": 0.0,
+        "expected_rms": 0.1341565842743839,
+        "audio_bytes_equal": true,
+        "equal_samples": 1152000,
+        "different_samples": 0,
+        "numerically_equal_samples": 1152000,
+        "samples": 1152000,
+        "passes_1e_minus6": true,
+        "samples_over_1e_minus6": 0,
+        "maximum_at_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "H2_native_vs_reference": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "relative_rms_db": -582.5522398456172,
+        "mean_signed_error": 0.0,
+        "expected_rms": 0.1341565842743839,
+        "audio_bytes_equal": true,
+        "equal_samples": 1152000,
+        "different_samples": 0,
+        "numerically_equal_samples": 1152000,
+        "samples": 1152000,
+        "passes_1e_minus6": true,
+        "samples_over_1e_minus6": 0,
+        "maximum_at_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "H2_native_vs_H1": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "relative_rms_db": -582.5522398456172,
+        "mean_signed_error": 0.0,
+        "expected_rms": 0.1341565842743839,
+        "audio_bytes_equal": true,
+        "equal_samples": 1152000,
+        "different_samples": 0,
+        "numerically_equal_samples": 1152000,
+        "samples": 1152000,
+        "passes_1e_minus6": true,
+        "samples_over_1e_minus6": 0,
+        "maximum_at_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "regression": {
+        "worse_rmse": false,
+        "worse_maximum": false,
+        "fewer_equal_samples": false,
+        "lost_pass": false
+      }
+    },
+    {
+      "name": "quiet-events-96000",
+      "family": "quiet-events",
+      "rate": 96000,
+      "frames": 960000,
+      "block": 128,
+      "case": "offgrid",
+      "key": "quiet-events-96000/offgrid/probe.wav",
+      "H1_vs_reference": {
+        "max_abs_error": 9.611248970031738e-07,
+        "rmse": 2.8243750356425883e-08,
+        "relative_rms_db": -121.69770588162632,
+        "mean_signed_error": 8.447973539234728e-12,
+        "expected_rms": 0.0343405825519228,
+        "audio_bytes_equal": false,
+        "equal_samples": 1902610,
+        "different_samples": 17390,
+        "numerically_equal_samples": 1902610,
+        "samples": 1920000,
+        "passes_1e_minus6": true,
+        "samples_over_1e_minus6": 0,
+        "maximum_at_frame_channel": [
+          660022,
+          0
+        ]
+      },
+      "H2_native_vs_reference": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "relative_rms_db": -570.7161531647446,
+        "mean_signed_error": 0.0,
+        "expected_rms": 0.0343405825519228,
+        "audio_bytes_equal": true,
+        "equal_samples": 1920000,
+        "different_samples": 0,
+        "numerically_equal_samples": 1920000,
+        "samples": 1920000,
+        "passes_1e_minus6": true,
+        "samples_over_1e_minus6": 0,
+        "maximum_at_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "H2_native_vs_H1": {
+        "max_abs_error": 9.611248970031738e-07,
+        "rmse": 2.8243750356425883e-08,
+        "relative_rms_db": -121.69770564597184,
+        "mean_signed_error": -8.447973539234728e-12,
+        "expected_rms": 0.03434058162023787,
+        "audio_bytes_equal": false,
+        "equal_samples": 1902610,
+        "different_samples": 17390,
+        "numerically_equal_samples": 1902610,
+        "samples": 1920000,
+        "passes_1e_minus6": true,
+        "samples_over_1e_minus6": 0,
+        "maximum_at_frame_channel": [
+          660022,
+          0
+        ]
+      },
+      "regression": {
+        "worse_rmse": false,
+        "worse_maximum": false,
+        "fewer_equal_samples": false,
+        "lost_pass": false
+      }
+    },
+    {
+      "name": "hot-events-96000",
+      "family": "hot-events",
+      "rate": 96000,
+      "frames": 576000,
+      "block": 128,
+      "case": "F0",
+      "key": "hot-events-96000/F0/probe.wav",
+      "H1_vs_reference": {
+        "max_abs_error": 7.319450378417969e-05,
+        "rmse": 1.4256694013190682e-05,
+        "relative_rms_db": -86.84158768306622,
+        "mean_signed_error": 1.831944371479735e-08,
+        "expected_rms": 0.3133994375634386,
+        "audio_bytes_equal": false,
+        "equal_samples": 811246,
+        "different_samples": 340754,
+        "numerically_equal_samples": 811246,
+        "samples": 1152000,
+        "passes_1e_minus6": false,
+        "samples_over_1e_minus6": 267723,
+        "maximum_at_frame_channel": [
+          91302,
+          1
+        ]
+      },
+      "H2_native_vs_reference": {
+        "max_abs_error": 7.319450378417969e-05,
+        "rmse": 1.4256694013190682e-05,
+        "relative_rms_db": -86.84158768306622,
+        "mean_signed_error": 1.831944371479735e-08,
+        "expected_rms": 0.3133994375634386,
+        "audio_bytes_equal": false,
+        "equal_samples": 811246,
+        "different_samples": 340754,
+        "numerically_equal_samples": 811246,
+        "samples": 1152000,
+        "passes_1e_minus6": false,
+        "samples_over_1e_minus6": 267723,
+        "maximum_at_frame_channel": [
+          91302,
+          1
+        ]
+      },
+      "H2_native_vs_H1": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "relative_rms_db": -589.922263198001,
+        "mean_signed_error": 0.0,
+        "expected_rms": 0.31341022405519325,
+        "audio_bytes_equal": true,
+        "equal_samples": 1152000,
+        "different_samples": 0,
+        "numerically_equal_samples": 1152000,
+        "samples": 1152000,
+        "passes_1e_minus6": true,
+        "samples_over_1e_minus6": 0,
+        "maximum_at_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "regression": {
+        "worse_rmse": false,
+        "worse_maximum": false,
+        "fewer_equal_samples": false,
+        "lost_pass": false
+      }
+    },
+    {
+      "name": "hot-events-96000",
+      "family": "hot-events",
+      "rate": 96000,
+      "frames": 576000,
+      "block": 128,
+      "case": "F71",
+      "key": "hot-events-96000/F71/probe.wav",
+      "H1_vs_reference": {
+        "max_abs_error": 3.820657730102539e-05,
+        "rmse": 4.7035077780498665e-06,
+        "relative_rms_db": -102.88750809691913,
+        "mean_signed_error": 6.714011579174358e-09,
+        "expected_rms": 0.6558390492468961,
+        "audio_bytes_equal": false,
+        "equal_samples": 443995,
+        "different_samples": 708005,
+        "numerically_equal_samples": 443995,
+        "samples": 1152000,
+        "passes_1e_minus6": false,
+        "samples_over_1e_minus6": 503641,
+        "maximum_at_frame_channel": [
+          12504,
+          0
+        ]
+      },
+      "H2_native_vs_reference": {
+        "max_abs_error": 3.820657730102539e-05,
+        "rmse": 4.7035077780498665e-06,
+        "relative_rms_db": -102.88750809691913,
+        "mean_signed_error": 6.714011579174358e-09,
+        "expected_rms": 0.6558390492468961,
+        "audio_bytes_equal": false,
+        "equal_samples": 443995,
+        "different_samples": 708005,
+        "numerically_equal_samples": 443995,
+        "samples": 1152000,
+        "passes_1e_minus6": false,
+        "samples_over_1e_minus6": 503641,
+        "maximum_at_frame_channel": [
+          12504,
+          0
+        ]
+      },
+      "H2_native_vs_H1": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "relative_rms_db": -596.3359788537368,
+        "mean_signed_error": 0.0,
+        "expected_rms": 0.6558415731233768,
+        "audio_bytes_equal": true,
+        "equal_samples": 1152000,
+        "different_samples": 0,
+        "numerically_equal_samples": 1152000,
+        "samples": 1152000,
+        "passes_1e_minus6": true,
+        "samples_over_1e_minus6": 0,
+        "maximum_at_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "regression": {
+        "worse_rmse": false,
+        "worse_maximum": false,
+        "fewer_equal_samples": false,
+        "lost_pass": false
+      }
+    }
+  ],
+  "no_source_plan_threshold_change_or_audio_overwrite": true
+}

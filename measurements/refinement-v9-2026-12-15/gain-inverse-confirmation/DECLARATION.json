@@ -1,0 +1,69 @@
+{
+  "status": "PREPARED_HOLD_FREEZE_UNTIL_H2_ARTIFACTS_AND_ROOT_REVIEW",
+  "actual_outputs": 168,
+  "native_outputs": 84,
+  "conditions_per_role": 42,
+  "rates": [
+    44100,
+    48000,
+    96000
+  ],
+  "roles": [
+    "h1-arm64",
+    "h2-arm64",
+    "h2-x86_64",
+    "reference"
+  ],
+  "block_size": 128,
+  "hypothesis": "PreselectedGain-onlyexactinverse/desktop-syncpreservesdecodedplaintarget;rawDSPunchangedfromH1. Noassertionthatpublicmathgraphisproprietaryreferencegraph.",
+  "instance_lifecycle": "Frozenhostcreatesanewplugininstanceinsideeachcase/inputloop. FullandhalfWAVsnevershareaninstance. Noaudioamplitudechangeinsidealiveinstance.",
+  "history": "Fixedcontrolssetbeforeprepare;positivezeroprefixceil(8*rate/256)*256frames:44.1k353024,48k384000,96k768000. Prefixhasanevennumberof128framecalls. Nohostwarmup,events,earlyaudioorguard.",
+  "input": "Newliteralquartersecondfloat32period:1124Hzstereoquadraturewithweak92/428/3316/11212/19324Hztones. Fullpeak.0035FS;halffileexactlyfull*.5fromframe0.2.5slivethen.25spositivzerotail.",
+  "primary": "Completerawfloat32stereowordsatoriginalpositions/levels,includingsilentprefix,firstwake,liveaudioandtail. Nofit,alignment,latencyshift,trim,normalizationoromittedfailures.",
+  "diagnostic_windows_live_seconds": {
+    "first128": [
+      0,
+      "128frames"
+    ],
+    "first4096": [
+      0,
+      "4096frames"
+    ],
+    "held": [
+      1.25,
+      2.25
+    ],
+    "held_first_half": [
+      1.25,
+      1.75
+    ],
+    "held_second_half": [
+      1.75,
+      2.25
+    ]
+  },
+  "mapping_guards": {
+    "matched_full_half_waveform_max_abs_fs": 2e-07,
+    "held_peak_below_fs": 0.4,
+    "held_minimum64frame_peak_above_idle_multiple": 1.25,
+    "idle_threshold_fs_hex": "0x1.4f8bp-17",
+    "fixed72_level_error_abs_db": 0.005,
+    "fixed_full_half_level_error_abs_db": 0.005,
+    "center_anchor_must_pass": true
+  },
+  "old_periodicity_diagnostic": "Reportold2e-7FSwithinrecordhalfsecondrepeatdiagnosticunchanged;notanacceptancegate. Newcausalinterventionvalidatesmatchedfreshinstancepower2,doesnotrequireselfstatic/historyindependence.",
+  "reference_prefix_floor": "Knownreferenceamplitude-independentsilencefloorcanfailwholefilepower2/bitequality. Retainprefixineveryprimaryscoreandreportprefix/live/tailseparately;do notclaimwholeexactness.",
+  "stages": [
+    "bind_and_freeze_review",
+    "known64_H2_native_reused_diagnostic_separate_lock_and_go",
+    "fresh_audio_go",
+    "native_h1_h2_all84_publish_before_any_actual",
+    "h1_arm42_exact_native",
+    "h2_arm42_exact_native",
+    "h2_intel42_within1e-6_native",
+    "reference42",
+    "frozen_analysis"
+  ],
+  "closed64_evidence": "gain-auditimmutable;failedgatesandallfailuresremainunchanged. Nopromotionbythisinstrument.",
+  "no_audio_yet": true
+}

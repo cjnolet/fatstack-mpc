@@ -36,7 +36,7 @@ def main():
     if bool(args.audio_baseline) != bool(args.audio_baseline_source):
         parser.error('--audio-baseline and --audio-baseline-source must be supplied together')
     baseline_source_hashes = ({name: digest(args.audio_baseline_source / name)
-                              for name in ('Fatstack.cpp', 'FatstackCore.h', 'FastApproxMath.h')}
+                              for name in ('Fatstack.cpp', 'FatstackCore.h', 'FastApproxMath.h', 'FloatGainMapping.h')}
                              if args.audio_baseline_source else {})
     audio_baseline_sha = digest(audio_baseline)
     env = os.environ.copy()
@@ -57,7 +57,7 @@ def main():
         print(name, 'PASS', flush=True)
 
     source_files = [SKIN / 'plugins/Fatstack/src/Fatstack.cpp', SKIN / 'plugins/Fatstack/src/FatstackCore.h',
-                    SKIN / 'plugins/Fatstack/src/FastApproxMath.h', SKIN / 'CORE-SYNC.json',
+                    SKIN / 'plugins/Fatstack/src/FastApproxMath.h', SKIN / 'plugins/Fatstack/src/FloatGainMapping.h', SKIN / 'CORE-SYNC.json',
                     SKIN / 'tests/preset_host.cpp', SKIN / 'tests/meter_notifications.cpp',
                     SKIN / 'tests/meter_idle.cpp',
                     SKIN / 'tests/meter_aware_host.py', Path(__file__)]
@@ -104,7 +104,7 @@ def main():
             # SDK native binaries may use FMA, unlike these -ffp-contract=off builds.
             baseline_sources = temporary / 'baseline-audio-control'
             baseline_sources.mkdir()
-            for name in ('Fatstack.cpp', 'FatstackCore.h', 'FastApproxMath.h'):
+            for name in ('Fatstack.cpp', 'FatstackCore.h', 'FastApproxMath.h', 'FloatGainMapping.h'):
                 content = ((args.audio_baseline_source / name).read_bytes() if args.audio_baseline_source else
                            subprocess.check_output(['git', 'show', 'b043ecc:mpc-skin/plugins/Fatstack/src/' + name],
                                                    cwd=SKIN.parent))

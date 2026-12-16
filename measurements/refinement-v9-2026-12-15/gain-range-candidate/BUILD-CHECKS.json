@@ -1,0 +1,86 @@
+{
+  "status": "PRIVATE_RANGE_ONLY_CANDIDATE_BUILT_NOT_YET_REFERENCE_VALIDATED",
+  "source_sha256": "094ab6adf4a71f3d5a1e1dfc22bfb137eb2d880c4c1735dfb26636ef736d7b5b",
+  "source_lock_unchanged": true,
+  "mac_configure": {
+    "tool_chunk_id": "6114f7",
+    "returncode": 0,
+    "generator": "Unix Makefiles",
+    "first_attempt": {
+      "tool_chunk_id": "1fe800",
+      "exit_code": 127,
+      "reason": "cmake absent from PATH; used pinned SDK Python CMake executable; no source changes."
+    }
+  },
+  "mac_build": {
+    "tool_chunk_id": "bbc213",
+    "exit_code": 0,
+    "warnings": "Existing JUCE deprecated converter/float-equality warnings retained."
+  },
+  "sdk_build": {
+    "tool_chunk_id": "11b7f9",
+    "exit_code": 0,
+    "targets": [
+      "native",
+      "arm32",
+      "arm64"
+    ],
+    "validator_errors": 0,
+    "validator_warnings": 0,
+    "compiler_warnings": "Existing unused kneeStart/kneeSpan constants."
+  },
+  "sdk_host": {
+    "tool_chunk_id": "a9bb8d",
+    "passed": 19,
+    "warnings": 0,
+    "failures": 0,
+    "generic_owned_audio_ran": true,
+    "no_reference_or_scored_cohort_renders": true
+  },
+  "metadata_preparation_attempt1": {
+    "tool_chunk_id": "19f41c",
+    "exception": "JSONDecodeError: JUCE moduleinfo includes trailing commas. Signature had already been applied/verified; no audio ran.",
+    "additive_fix": "Reuse the reviewed in-memory trailing-comma parser from v8 bind.py; metadata bytes unchanged."
+  },
+  "identity_class_pairs_match_raw208": [
+    [
+      "Audio Module Class",
+      "ABCDEF019182FAEB436E6C74436E4673"
+    ],
+    [
+      "Component Controller Class",
+      "ABCDEF011234ABCD436E6C74436E4673"
+    ]
+  ],
+  "moduleinfo_unchanged_after_signing": true,
+  "signatures_and_architectures": [
+    {
+      "command": [
+        "/usr/bin/codesign",
+        "--verify",
+        "--deep",
+        "--strict",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-range-candidate/project/build-mac/FATSTACK_artefacts/Release/VST3/Fatstack.vst3"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/lipo",
+        "-archs",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-range-candidate/project/build-mac/FATSTACK_artefacts/Release/VST3/Fatstack.vst3/Contents/MacOS/Fatstack"
+      ],
+      "returncode": 0,
+      "stdout": "x86_64 arm64\n",
+      "stderr": ""
+    }
+  ],
+  "files": {
+    "project/build-mac/FATSTACK_artefacts/Release/VST3/Fatstack.vst3/Contents/MacOS/Fatstack": "c26ab51002dd778a214003dc5a8d845ebe8e715b4fab93e15d2c877992fa953c",
+    "project/build-mac/FATSTACK_artefacts/Release/VST3/Fatstack.vst3/Contents/Resources/moduleinfo.json": "51fed2c6543e95bc41dd5c766e1479b4136107a9b2a55e056556a83cf43483ab",
+    "project/plugins/Fatstack/build/native/fatstack.dylib": "fac18839fb017c026eee1244d60601df8c83c48653f29bf810dcc4445766a37b"
+  },
+  "no_install_or_publication": true
+}

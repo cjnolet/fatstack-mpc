@@ -10,6 +10,7 @@ void* canonical_create();
 void canonical_destroy(void*);
 void canonical_prepare(void*, double, int);
 void canonical_set(void*, int, float);
+void canonical_set_normalised(void*, int, float);
 void canonical_reset(void*);
 void canonical_process(void*, const float* const*, float* const*, int, int);
 }
@@ -36,6 +37,7 @@ int main() {
         require(skin.param(16).id == "ui_mix_popup" && !skin.param(16).automatable,
                 "Appended Mix popup identity/automation changed");
         require(skin.param(0).min == -24 && skin.param(0).max == 12, "Skin Output range changed");
+        require(skin.param(3).min == -36 && skin.param(3).max == 36, "Gain range differs from reference range");
         skin.set(0, 0); skin.set(4, 0); skin.set(5, 0); skin.set(6, 100);
         canonical_set(canonical, 0, 0);
         canonical_prepare(canonical, rate, 512); skin.prepare(rate, 512);
@@ -44,6 +46,7 @@ int main() {
         const std::array<int, 6> events = {17, 257, rate / 5 + 11, rate * 2 / 5 + 29, rate * 3 / 5 + 7, rate * 4 / 5 + 23};
         const float values[][3] = {{100, 0, 0}, {13.25f, 6.75f, -9}, {37.3f, 43.1f, 9},
                                   {82.75f, 91.3f, -24}, {0, 100, 0}, {53.5f, 22.5f, 3}};
+        const float gainNormalised[] = {0.f, std::nextafter(.317f,0.f), .9082025289535522f, 1.f, std::nextafter(.5f,0.f), .071f};
         const int blocks[] = {1, 17, 32, 128, 157, 512, 31};
         std::array<std::array<float, 512>, 2> input{}, copied{}, reference{}, separate{};
         std::array<std::array<float, 32>, 2> delayed{};
@@ -51,10 +54,12 @@ int main() {
         uint32_t random = 123456789;
         for (int offset = 0; offset < total;) {
             if (event < events.size() && offset == events[event]) {
-                for (int i = 0; i < 3; ++i) {
+                for (int i = 0; i < 2; ++i) {
                     skin.set(i + 1, values[event][i]);
                     canonical_set(canonical, i + 1, values[event][i]);
                 }
+                skin.setNormalised(3, gainNormalised[event]);
+                canonical_set_normalised(canonical, 3, gainNormalised[event]);
                 if (event == 4) {
                     skin.reset(); canonical_reset(canonical);
                     for (auto& channel : delayed) channel.fill(0);

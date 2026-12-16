@@ -188,7 +188,7 @@ public:
     static mpc::PluginInfo makeInfo() {
         mpc::PluginInfo info;
         info.name = "Fatstack"; info.vendor = "FreqHeads";
-        info.uniqueId = MPC_FOURCC('C', 'n', 'F', 's'); info.version = 208;
+        info.uniqueId = MPC_FOURCC('C', 'n', 'F', 's'); info.version = 209;
         info.isInstrument = false; info.numInputs = 2; info.numOutputs = 2;
         return info;
     }
@@ -197,7 +197,7 @@ public:
         addParam(floatParam("output", "Output", -24.f, 6.f, 0.f, "dB", 1));
         addParam(floatParam("fatness", "Fatness", 0.f, 100.f, 0.f, "%", 0));
         addParam(floatParam("color", "Color", 0.f, 100.f, 0.f, "%", 0));
-        addParam(floatParam("gain", "Gain", -24.f, 24.f, 0.f, "dB", 1));
+        addParam(floatParam("gain", "Gain", -36.f, 36.f, 0.f, "dB", 1));
         addProgram("Init", {0, 0, 0, 0});
         addProgram("House Bass", {-3, 55, 35, 0});
         addProgram("Drum Bus", {-3, 35, 55, 0});

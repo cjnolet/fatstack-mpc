@@ -1,5 +1,7 @@
 # FATSTACK 0.2 response model
 
+Current status: raw0.2.9 corrects Gain to −36…+36dB and preserves decoded Gain targets through the desktop adapter. The [Gain report](../measurements/refinement-v9-2026-12-15/README.md) records validation and remaining errors. The [reference matching policy](REFERENCE-MATCHING-POLICY.md) supersedes historical static-control requirements discussed below; all supported measured reference behavior is now the target.
+
 The response model is independently developed from black-box audio measurements. Version 0.2.1 adapts the public BSD-3-Clause fastapprox routines by Paul Mineiro for float gain and power arithmetic; [source attribution and full license](../plugins/Fatstack/Content/THIRD_PARTY_NOTICES.txt) accompany both package formats. No proprietary plugin code or firmware was copied. High-pass and peaking-EQ equations use the standard RBJ Audio EQ Cookbook forms; the measured parameters, fitting scripts, and probes are recorded with the results. The MPC SDK is MIT-licensed. The desktop wrapper uses JUCE under its published licensing terms.
 
 ## Signal path
@@ -11,7 +13,7 @@ The response model is independently developed from black-box audio measurements.
 5. Makeup relative to the measured +1 dB linear path is `fast_db(makeupDbState) / fast_db(1)`, where the dB target is `1 + 39 * rawFatness`. Threshold and makeup have independent states. The algebraically equivalent settled input-drive/makeup split from 0.2.0 fails during control changes, so 0.2.1 models them explicitly.
 6. Soft limiter, followed by the independent Output control. The limiter retains its measured pass-through normalization P; the nominal Output=0 dB point now decodes to exact unity instead of a float mapping residue. With ceiling `C = 0.9885520935058594`, normalized knee `k` is a separate float FMA/snap state targeting `0.9f + 0.1f*Color`. Knee start is `T=C*k` and span `S=C-T`. Below T the signal is unchanged; above it the output magnitude is `T + S*tanh((abs(x)-T)/S)`. At `k=1`, the result is hard clipped at C. Version 0.2.3 corrects the old fixed-width limiter.
 
-The total uncompressed drive is approximately 39 dB across Fatness's range. Gain remains an input control with the existing -24..+24 dB range. Independent measurements support the reference's normalized Gain mapping of approximately -36..+36 dB; the overlapping range is used for comparisons.
+The total uncompressed drive is approximately 39 dB across Fatness's range. Gain remains an input control and now spans −36…+36dB in raw0.2.9. Earlier versions used −24…+24dB and restricted displayed-value comparisons to the overlap; the v9 correction validates equal normalized positions across the wider span.
 
 ## Control and initialization behavior
 

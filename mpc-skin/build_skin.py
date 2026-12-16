@@ -22,7 +22,7 @@ OUTPUT_UNITY = -OUTPUT_MIN_DB / (OUTPUT_MAX_DB - OUTPUT_MIN_DB)
 OUTPUT_BOUNDS = (1130, 218, 148, 230)
 OUTPUT_THUMB_HEIGHT, OUTPUT_TRAVEL = 38, 192
 KNOB_SIZE = 244
-MAIN_KNOBS = ((206, 'FATNESS', 1, False), (470, 'COLOR', 2, False), (729, 'GAIN', 3, True))
+MAIN_KNOBS = ((206, 'GAIN', 3, True), (470, 'FATNESS', 1, False), (729, 'COLOR', 2, False))
 MAIN_Y = 185
 METER_MIN_DB, METER_MAX_DB = -60, 6
 METER_TICKS_DB = (-60, -48, -36, -24, -18, -12, -6, 0, 6)
@@ -251,6 +251,13 @@ def main():
     original = Image.open(ARTWORK/'user-reference.png').convert('RGBA')
     background.paste(original.crop((0, 0, original.width, 270)), (0, 0))
     background = background.resize(CANVAS, Image.Resampling.LANCZOS)
+    # Slice the existing caption tiles with their original artwork and type.
+    # Parameter IDs stay fixed; only the visible control order changes.
+    caption_source_x = {1: 206, 2: 470, 3: 729}
+    captions = {parameter: background.crop((x+30, 404, x+214, 441))
+                for parameter, x in caption_source_x.items()}
+    for x, _, parameter, _ in MAIN_KNOBS:
+        background.paste(captions[parameter], (x+30, 404))
     background.save(SKINS/BACKGROUND)
     strip('main-uni.png', knob_frame)
     strip('main-bi.png', lambda value: knob_frame(value, True))
@@ -376,7 +383,7 @@ def main():
                              ('componentDefinition', root), ('qlinkBoundsData', []))]))
     (SKINS/'TUI.json').write_text(ui.dump_json(obj(('pageData', page)))+'\n')
     mapping = {str(q): -1 for q in range(1, 17)}
-    mapping.update({'13': 1, '14': 2, '15': 3, '16': 0, '9': 4, '10': 5, '11': 6})
+    mapping.update({'13': 3, '14': 1, '15': 2, '16': 0, '9': 4, '10': 5, '11': 6})
     qlinks = {f'Q-Link {q}': mapping[str(q)] for q in range(1, 17)}
     q = {'version': 4, 'info': {'version': 1, 'type': 'CompleteDescription'},
          'Screen Mode Q-Links': {'version': 4, 'map': [{'Tab': 1, 'SubTab': 1, 'Bank Direction': 'RowTopDown', 'Q-Links': qlinks}]},
@@ -384,7 +391,9 @@ def main():
     (SKINS/'Q-Links.json').write_text(json.dumps(q, indent=2)+'\n')
     # Build-time preview uses these same assets and positions, at reference settings.
     preview = background.copy()
-    for (x, name, _, bipolar), (value, text) in zip(MAIN_KNOBS, ((.8, '80%'), (.65, '65%'), (19/48, '-5.0 dB'))):
+    preview_values = {1: (.8, '80%'), 2: (.65, '65%'), 3: (31/72, '-5.0 dB')}
+    for x, name, parameter, bipolar in MAIN_KNOBS:
+        value, text = preview_values[parameter]
         preview.alpha_composite(knob_frame(value, bipolar), (x, MAIN_Y))
         ImageDraw.Draw(preview).text((x+122, 470), text, font=font(30), anchor='mm', fill=YELLOW)
     for x, _ in METERS:

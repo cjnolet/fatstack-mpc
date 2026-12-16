@@ -1,0 +1,67 @@
+{
+  "gates": {
+    "all_plain_recalls_within_2e_minus5_db": false,
+    "all_factory_gain_exact_zero": true,
+    "all_sdk_UIDs_stable": true,
+    "desktop_parameter_ids_names_stable": true,
+    "desktop_description_UID_stable": true,
+    "VST3_component_controller_CIDs_stable": true,
+    "all_frozen_inputs_unchanged": true
+  },
+  "summary": [
+    {
+      "report": "ui20-sdk.json",
+      "cases": 82,
+      "maximum_plain_delta_db": 5.0067901611e-05,
+      "exact_plain_recalls": 39,
+      "all_within_declared_tolerance": false,
+      "factory_gain_zero": true
+    },
+    {
+      "report": "new209-own-sdk.json",
+      "cases": 82,
+      "maximum_plain_delta_db": 5.7220458984375e-06,
+      "exact_plain_recalls": 78,
+      "all_within_declared_tolerance": true,
+      "factory_gain_zero": true
+    },
+    {
+      "report": "raw208-sdk.json",
+      "cases": 82,
+      "maximum_plain_delta_db": 5.0067901611e-05,
+      "exact_plain_recalls": 39,
+      "all_within_declared_tolerance": false,
+      "factory_gain_zero": true
+    },
+    {
+      "report": "raw208-desktop-recalled.json",
+      "cases": 41,
+      "maximum_plain_delta_db": 2.861022950106928e-06,
+      "exact_plain_recalls": 19,
+      "all_within_declared_tolerance": true,
+      "factory_gain_zero": true
+    },
+    {
+      "report": "new209-own-desktop-recalled.json",
+      "cases": 41,
+      "maximum_plain_delta_db": 5.722045901990214e-06,
+      "exact_plain_recalls": 39,
+      "all_within_declared_tolerance": true,
+      "factory_gain_zero": true
+    }
+  ],
+  "old_CIDs": [
+    "ABCDEF019182FAEB436E6C74436E4673",
+    "ABCDEF011234ABCD436E6C74436E4673"
+  ],
+  "new_CIDs": [
+    "ABCDEF019182FAEB436E6C74436E4673",
+    "ABCDEF011234ABCD436E6C74436E4673"
+  ],
+  "limitations": [
+    "State/UI compatibility only; no audio and no reference interaction.",
+    "Float range remapping may change low bits of recalled dB values. SDK v2 near0 tolerance may retain old norm.",
+    "External normalized automation rescales after range expansion. Old/new recall is not sample-identical session compatibility."
+  ],
+  "host_sha256": "1e3ff209681f007c8ffea5db533c80384f46fbabc3cedf47d9117cf509522a81"
+}

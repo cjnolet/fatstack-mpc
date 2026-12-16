@@ -1,0 +1,43 @@
+{
+  "rows": [
+    {
+      "stage": "sdk-all",
+      "command": [
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/.sdk-tools/zigenv/bin/python",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/tools/build.py",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-ui21/project/mpc-skin/plugins/Fatstack",
+        "--target",
+        "all"
+      ],
+      "returncode": 0,
+      "seconds": 37.3047484169947,
+      "log_sha256": "cd028b8dab1b3ce0227ecdf0a453c102ebddc8777c22834b8e89bcef8e7f732c"
+    },
+    {
+      "stage": "sdk-validator",
+      "command": [
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/.sdk-tools/zigenv/bin/python",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/tools/validate.py",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-ui21/project/mpc-skin/plugins/Fatstack"
+      ],
+      "returncode": 0,
+      "seconds": 0.0434189579973463,
+      "log_sha256": "89fbf5a0e554522f2d0bc24a621098ab059991f0e42b2b8e3e224a7d970f83a2"
+    },
+    {
+      "stage": "sdk-host-sim",
+      "command": [
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/.sdk-tools/host_sim",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-ui21/project/mpc-skin/plugins/Fatstack/build/native/fatstack.dylib",
+        "test",
+        "--seconds",
+        "3",
+        "--wav",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-ui21/host-sim.wav"
+      ],
+      "returncode": 1,
+      "seconds": 0.23977466599899344,
+      "log_sha256": "1258e95f56686c0dce30325aa621a2b7f9d732af3d97c39edefd6ebea15262df"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "command": [
+    "/usr/bin/clang++",
+    "-std=c++17",
+    "-O3",
+    "-ffp-contract=off",
+    "-fno-fast-math",
+    "-DNDEBUG",
+    "-arch",
+    "arm64",
+    "-mmacosx-version-min=11.0",
+    "-fvisibility=hidden",
+    "-shared",
+    "-dynamiclib",
+    "-isysroot",
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+    "-isystem",
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+    "-I/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-range-candidate/native209-build/framework",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-range-candidate/native209-build/bridge.cpp",
+    "-o",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-range-candidate/native209-build/render.dylib"
+  ],
+  "returncode": 0,
+  "stdout": "",
+  "stderr": "",
+  "native_sha256": "965f0f399e36c6ad15b4e6feb9eb5eb7fc14920bee74bca0af7774bed2f9d1b7",
+  "compiled_never_loaded": true,
+  "source_lock_sha256": "f0e7640523b575f3aa24c5c19b5042865aa44256e7119e1a58d6e6f665929b6a"
+}

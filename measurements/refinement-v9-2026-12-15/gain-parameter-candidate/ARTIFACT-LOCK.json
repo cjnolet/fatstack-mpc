@@ -1,0 +1,102 @@
+{
+  "status": "H2_COMPILED_SIGNED_NOT_YET_AUDIO_VALIDATED",
+  "source_lock_unchanged": true,
+  "mac_configure_chunk": "ecf64f",
+  "mac_build_chunk": "a092ff",
+  "parameter_compile_chunk": "15a986",
+  "parameter_property_chunk": "8ef894",
+  "native_compile_chunk": "32cde8",
+  "candidate_executable_sha256": "60dca9648164b7601dc1b03803ab8b590214eafc6c70cbbbcbbd2c8afd071eaa",
+  "native_predictor_sha256": "4af1d673e8f003e7adc243eaef0119b3a8123c9a8f79d1cddf5a3a109bab02fc",
+  "native_predictor_compiled_never_loaded": true,
+  "parameter_properties": {
+    "status": "PASS",
+    "generated_image_words": 1065353217,
+    "ordinary_inverse_misses": 2912710,
+    "nearest_fallback_controls": 23,
+    "nonfinite_controls": 3
+  },
+  "actual_class_pairs": [
+    [
+      "Audio Module Class",
+      "ABCDEF019182FAEB436E6C74436E4673"
+    ],
+    [
+      "Component Controller Class",
+      "ABCDEF011234ABCD436E6C74436E4673"
+    ]
+  ],
+  "moduleinfo_unchanged_after_signing": true,
+  "signature_architecture_checks": [
+    {
+      "command": [
+        "/usr/bin/codesign",
+        "--force",
+        "--deep",
+        "--sign",
+        "-",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-parameter-candidate/project/build-mac/FATSTACK_artefacts/Release/VST3/Fatstack.vst3"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-parameter-candidate/project/build-mac/FATSTACK_artefacts/Release/VST3/Fatstack.vst3: replacing existing signature\n"
+    },
+    {
+      "command": [
+        "/usr/bin/codesign",
+        "--verify",
+        "--deep",
+        "--strict",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-parameter-candidate/project/build-mac/FATSTACK_artefacts/Release/VST3/Fatstack.vst3"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/lipo",
+        "-archs",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-parameter-candidate/project/build-mac/FATSTACK_artefacts/Release/VST3/Fatstack.vst3/Contents/MacOS/Fatstack"
+      ],
+      "returncode": 0,
+      "stdout": "x86_64 arm64\n",
+      "stderr": ""
+    }
+  ],
+  "candidate_files": {
+    "project/build-mac/FATSTACK_artefacts/Release/VST3/Fatstack.vst3/Contents/Info.plist": "0bec40e4e8ba42487c092432e4c1e801139d8f5ea9fdd7a25f483f032ca51120",
+    "project/build-mac/FATSTACK_artefacts/Release/VST3/Fatstack.vst3/Contents/MacOS/Fatstack": "60dca9648164b7601dc1b03803ab8b590214eafc6c70cbbbcbbd2c8afd071eaa",
+    "project/build-mac/FATSTACK_artefacts/Release/VST3/Fatstack.vst3/Contents/PkgInfo": "d06a80ba92de0833d0ed03de1b02b7c8913f126d9e8c8931b190765dd5d83b11",
+    "project/build-mac/FATSTACK_artefacts/Release/VST3/Fatstack.vst3/Contents/Resources/Content/LICENSE.txt": "c0b6de314037f114f69e8ab36d80e78ab50eb6c0a5f77e60ce028a2f6f188349",
+    "project/build-mac/FATSTACK_artefacts/Release/VST3/Fatstack.vst3/Contents/Resources/Content/THIRD_PARTY_NOTICES.txt": "cc96faa40cc54a694603c171edc3b19fa973acc4de3c2f012aec41227c037592",
+    "project/build-mac/FATSTACK_artefacts/Release/VST3/Fatstack.vst3/Contents/Resources/moduleinfo.json": "51fed2c6543e95bc41dd5c766e1479b4136107a9b2a55e056556a83cf43483ab",
+    "project/build-mac/FATSTACK_artefacts/Release/VST3/Fatstack.vst3/Contents/_CodeSignature/CodeResources": "5be4c29d76d3a1592a6cb7c89b50f54bf968f1589871e97a1fb4e3d717652ebb"
+  },
+  "native_source_files": {
+    "native209-build/FastApproxMath.h": "045045860b5fbb610c57577b8781e4450ddf5c80eace18657dce2f45b2df6ed4",
+    "native209-build/FloatGainMapping.h": "04ab6e7f012c8677919fbc17dac1b23def030954ed98313dda9c5cd18d37a54c",
+    "native209-build/LICENSE": "c0b6de314037f114f69e8ab36d80e78ab50eb6c0a5f77e60ce028a2f6f188349",
+    "native209-build/bridge.cpp": "cb6e63770045f65b4cbe4b551c151840b9006af7799c85cfddd9302585e734f9",
+    "native209-build/framework/LICENSE": "b395c28b72e886a8fa4e7a7f317913750e53f5aad8937ef5dd348713a65a6ab9",
+    "native209-build/framework/dsp/adsr.h": "f62ae32b8cc3f9406a84d64d0e9a9e24e8d70aa7c6f9ff0be9062a44f36f5daf",
+    "native209-build/framework/dsp/biquad.h": "b54cc9fea9a1eb9bab6dda1eb3181dadb5441a4e11cc3c248657dde648113edd",
+    "native209-build/framework/dsp/delay_line.h": "393f9388a3897f7207e529c2485bd5457bbb222713283f42b32d2ddc7acede74",
+    "native209-build/framework/dsp/lfo.h": "83e2363d62cecc431922eec0a9b64700e77cf5f8859c63a6f80979a68666419e",
+    "native209-build/framework/dsp/math.h": "50a2145418ac4178bd0bef8cd15c677a3e9c8a13892e7a0561fa5936af7ddd84",
+    "native209-build/framework/dsp/midi_cc.h": "8512e104ca031bc497caf013f00ae8802d7d1fa3c026f39eb65f39f9e2a681e3",
+    "native209-build/framework/dsp/noise.h": "72ce013f479bb89c8c9639068d02c9a3e394e445003104d9fbfd882b52c8d721",
+    "native209-build/framework/dsp/onepole.h": "c04fdbe3a6ce4c096acc5d8e5817f852ffe7670e0ed3c410fd0cbfcc50ceddaf",
+    "native209-build/framework/dsp/oscillator.h": "90b3dcd1ad8fb857dacd65e11baa382bc759661f6ceb775d758aa8c16d76faae",
+    "native209-build/framework/dsp/smoother.h": "078c47e9cf98d917c53af9fad6e4927cdad18154ff1e7fdf46a497e224fa1667",
+    "native209-build/framework/dsp/svf.h": "241f716bd1978a77ac74541cdb8fb04ddee2e0d8ff91039304b903868238e8bf",
+    "native209-build/framework/dsp/tempo.h": "27dbeefab54ae4b8a67eb23b2ed43133eb23ec5149781e4b32020a4b20beba04",
+    "native209-build/framework/dsp/voice.h": "c88325927f79b0746084e19808ddf9ddac8a197e21827ff66890e1dd27a73208",
+    "native209-build/framework/dsp/wav.h": "ca8d303156997d48472414addd9b9711fad7ff8736c1e225222bf1847919d44e",
+    "native209-build/framework/mpc_plugin.h": "d77aaf02e97d1e25ca852e4577c22f1a3edbae06d7c597fcb3c69ea296e27492",
+    "native209-build/framework/mpc_resources.h": "335f07fadc43bce2210a18b7c77cc841d89ad072c3efb18f7ee1702cecaecd6c",
+    "native209-build/framework/mpc_vst2_abi.h": "470da1cf9b615b26d6752876e2097c14106fa1a6f665c0fb11a5035f24a1ac07",
+    "native209-build/model.cpp": "094ab6adf4a71f3d5a1e1dfc22bfb137eb2d880c4c1735dfb26636ef736d7b5b"
+  },
+  "scope": "No raw audio processing change; Gain-only lossless inverse and desktop sync. Actual reference validation and legacy state tests still needed."
+}

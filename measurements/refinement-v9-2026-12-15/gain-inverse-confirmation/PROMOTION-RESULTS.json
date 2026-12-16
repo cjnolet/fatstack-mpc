@@ -1,0 +1,398 @@
+{
+  "original_freeze_sha256": "903e907868763a52286dfaf91a10ed562c530273ccc40b6e9819a5581c56a0bc",
+  "results_sha256": "ccdaf192db0c1fb9ed6fd9fa4ac1d25f1896ba9b769e2de2be1fad37b8f87873",
+  "criteria": {
+    "status": "ROOT_APPROVED_BEFORE_FRESH_FREEZE_OR_AUDIO",
+    "architecture": "Each42ARMoutputsbitwiseexactitsnativepredictor;Intelall42within1e-6FSARM;metadata/finitechecksrequired.",
+    "anchors_and_lower_probe": "All30anchorand6lowerdiscriminatorH2ARMoutputsbyteidenticalH1ARM.",
+    "observable_upper_probe": "All6upperdiscriminatorcompleteuntrimmedANDdeclaredheldwindowRMSerrorsstrictlyimproveversusH1.",
+    "no_per_record_RMS_regression": true,
+    "per_record_maximum_increase_limit_fs": 1e-06,
+    "no_lost_complete_1e_minus6_pass": true,
+    "H2_all42_complete_1e_minus6_counts_and_failures": "Prominentreportedlimitation,notagatingcriterionforthisparameterencodingcorrection;knownnongain44.1kHPstartup/F0residualsremaininprimary.",
+    "matched_history_guards": "All63H2ARM/Intel/referenceGainpairsandtheircenteranchorspassheldfullvs2halfwaveform2e-7FS,headroom.4FS,activity1.25*idle,andfixed2xlevel.005dB.",
+    "fixed72_level_error_limit_abs_db": 0.005,
+    "within_record_periodicity_is_observational_only": true,
+    "whole_raw_prefix_wake_live_tail_always_retained": true,
+    "no_whole_plugin_or_reference_math_graph_identity_claim": true
+  },
+  "gates": {
+    "architecture_and_metadata": true,
+    "all36_anchors_lower_probe_byte_identical_H1": true,
+    "all6_observable_upper_complete_RMS_strictly_improves": true,
+    "all6_observable_upper_held_RMS_strictly_improves": true,
+    "no_complete_RMS_regression": true,
+    "no_maximum_increase_above_1e_minus6": true,
+    "no_lost_complete_1e_minus6_pass": true,
+    "all63_matched_history_mapping_and_center_guards": true,
+    "all63_fixed72_dB_span_within_point005_dB": true
+  },
+  "all_gates_pass": true,
+  "H2_complete_1e_minus6_passes": 41,
+  "H2_complete_1e_minus6_conditions": 42,
+  "unresolved_complete_raw_accuracy_failures": [
+    {
+      "key": "r44100/G4/full.wav",
+      "rate": 44100,
+      "case": "G4",
+      "probe": "full.wav",
+      "complete_raw_metric": {
+        "max_abs_error": 6.192922592163086e-05,
+        "rmse": 1.477993589259211e-06,
+        "relative_rms_db": -95.43434717788863,
+        "mean_signed_error": 3.8184327332170265e-08,
+        "expected_rms": 0.08737554732821223,
+        "audio_bytes_equal": false,
+        "equal_samples": 224246,
+        "different_samples": 724352,
+        "numerically_equal_samples": 224246,
+        "samples": 948598,
+        "passes_1e_minus6": false,
+        "samples_over_1e_minus6": 3070,
+        "maximum_at_frame_channel": [
+          353927,
+          1
+        ]
+      },
+      "window_reference_accuracy": {
+        "prefix": {
+          "h1-arm64": {
+            "max_abs_error": 1.000000045813705e-18,
+            "rmse": 1.000000045813705e-18,
+            "relative_rms_db": 0.0,
+            "mean_signed_error": 0.0,
+            "expected_rms": 1.000000045813705e-18,
+            "audio_bytes_equal": false,
+            "equal_samples": 0,
+            "different_samples": 706048,
+            "numerically_equal_samples": 0,
+            "samples": 706048,
+            "passes_1e_minus6": true,
+            "samples_over_1e_minus6": 0,
+            "maximum_at_frame_channel": [
+              0,
+              0
+            ]
+          },
+          "h2-arm64": {
+            "max_abs_error": 1.000000045813705e-18,
+            "rmse": 1.000000045813705e-18,
+            "relative_rms_db": 0.0,
+            "mean_signed_error": 0.0,
+            "expected_rms": 1.000000045813705e-18,
+            "audio_bytes_equal": false,
+            "equal_samples": 0,
+            "different_samples": 706048,
+            "numerically_equal_samples": 0,
+            "samples": 706048,
+            "passes_1e_minus6": true,
+            "samples_over_1e_minus6": 0,
+            "maximum_at_frame_channel": [
+              0,
+              0
+            ]
+          },
+          "h2-x86_64": {
+            "max_abs_error": 1.000000045813705e-18,
+            "rmse": 1.000000045813705e-18,
+            "relative_rms_db": 0.0,
+            "mean_signed_error": 0.0,
+            "expected_rms": 1.000000045813705e-18,
+            "audio_bytes_equal": false,
+            "equal_samples": 0,
+            "different_samples": 706048,
+            "numerically_equal_samples": 0,
+            "samples": 706048,
+            "passes_1e_minus6": true,
+            "samples_over_1e_minus6": 0,
+            "maximum_at_frame_channel": [
+              0,
+              0
+            ]
+          }
+        },
+        "first128": {
+          "h1-arm64": {
+            "max_abs_error": 5.960464477539063e-08,
+            "rmse": 1.3938759963117321e-08,
+            "relative_rms_db": -153.12520192187037,
+            "mean_signed_error": 9.313225746154785e-10,
+            "expected_rms": 0.6316612499037549,
+            "audio_bytes_equal": false,
+            "equal_samples": 242,
+            "different_samples": 14,
+            "numerically_equal_samples": 242,
+            "samples": 256,
+            "passes_1e_minus6": true,
+            "samples_over_1e_minus6": 0,
+            "maximum_at_frame_channel": [
+              58,
+              1
+            ]
+          },
+          "h2-arm64": {
+            "max_abs_error": 5.960464477539063e-08,
+            "rmse": 1.3938759963117321e-08,
+            "relative_rms_db": -153.12520192187037,
+            "mean_signed_error": 9.313225746154785e-10,
+            "expected_rms": 0.6316612499037549,
+            "audio_bytes_equal": false,
+            "equal_samples": 242,
+            "different_samples": 14,
+            "numerically_equal_samples": 242,
+            "samples": 256,
+            "passes_1e_minus6": true,
+            "samples_over_1e_minus6": 0,
+            "maximum_at_frame_channel": [
+              58,
+              1
+            ]
+          },
+          "h2-x86_64": {
+            "max_abs_error": 5.960464477539063e-08,
+            "rmse": 1.3938759963117321e-08,
+            "relative_rms_db": -153.12520192187037,
+            "mean_signed_error": 9.313225746154785e-10,
+            "expected_rms": 0.6316612499037549,
+            "audio_bytes_equal": false,
+            "equal_samples": 242,
+            "different_samples": 14,
+            "numerically_equal_samples": 242,
+            "samples": 256,
+            "passes_1e_minus6": true,
+            "samples_over_1e_minus6": 0,
+            "maximum_at_frame_channel": [
+              58,
+              1
+            ]
+          }
+        },
+        "first4096": {
+          "h1-arm64": {
+            "max_abs_error": 6.192922592163086e-05,
+            "rmse": 1.5904450940105866e-05,
+            "relative_rms_db": -86.951306693263,
+            "mean_signed_error": 4.421549046895734e-06,
+            "expected_rms": 0.3540658294780367,
+            "audio_bytes_equal": false,
+            "equal_samples": 4978,
+            "different_samples": 3214,
+            "numerically_equal_samples": 4978,
+            "samples": 8192,
+            "passes_1e_minus6": false,
+            "samples_over_1e_minus6": 3070,
+            "maximum_at_frame_channel": [
+              903,
+              1
+            ]
+          },
+          "h2-arm64": {
+            "max_abs_error": 6.192922592163086e-05,
+            "rmse": 1.5904450940105866e-05,
+            "relative_rms_db": -86.951306693263,
+            "mean_signed_error": 4.421549046895734e-06,
+            "expected_rms": 0.3540658294780367,
+            "audio_bytes_equal": false,
+            "equal_samples": 4978,
+            "different_samples": 3214,
+            "numerically_equal_samples": 4978,
+            "samples": 8192,
+            "passes_1e_minus6": false,
+            "samples_over_1e_minus6": 3070,
+            "maximum_at_frame_channel": [
+              903,
+              1
+            ]
+          },
+          "h2-x86_64": {
+            "max_abs_error": 6.192922592163086e-05,
+            "rmse": 1.5904450940105866e-05,
+            "relative_rms_db": -86.951306693263,
+            "mean_signed_error": 4.421549046895734e-06,
+            "expected_rms": 0.3540658294780367,
+            "audio_bytes_equal": false,
+            "equal_samples": 4978,
+            "different_samples": 3214,
+            "numerically_equal_samples": 4978,
+            "samples": 8192,
+            "passes_1e_minus6": false,
+            "samples_over_1e_minus6": 3070,
+            "maximum_at_frame_channel": [
+              903,
+              1
+            ]
+          }
+        },
+        "live": {
+          "h1-arm64": {
+            "max_abs_error": 6.192922592163086e-05,
+            "rmse": 3.065556718027627e-06,
+            "relative_rms_db": -95.43433330009442,
+            "mean_signed_error": 1.6426906935224425e-07,
+            "expected_rms": 0.1812283017247364,
+            "audio_bytes_equal": false,
+            "equal_samples": 217286,
+            "different_samples": 3214,
+            "numerically_equal_samples": 217286,
+            "samples": 220500,
+            "passes_1e_minus6": false,
+            "samples_over_1e_minus6": 3070,
+            "maximum_at_frame_channel": [
+              903,
+              1
+            ]
+          },
+          "h2-arm64": {
+            "max_abs_error": 6.192922592163086e-05,
+            "rmse": 3.065556718027627e-06,
+            "relative_rms_db": -95.43433330009442,
+            "mean_signed_error": 1.6426906935224425e-07,
+            "expected_rms": 0.1812283017247364,
+            "audio_bytes_equal": false,
+            "equal_samples": 217286,
+            "different_samples": 3214,
+            "numerically_equal_samples": 217286,
+            "samples": 220500,
+            "passes_1e_minus6": false,
+            "samples_over_1e_minus6": 3070,
+            "maximum_at_frame_channel": [
+              903,
+              1
+            ]
+          },
+          "h2-x86_64": {
+            "max_abs_error": 6.192922592163086e-05,
+            "rmse": 3.065556718027627e-06,
+            "relative_rms_db": -95.43433330009442,
+            "mean_signed_error": 1.6426906935224425e-07,
+            "expected_rms": 0.1812283017247364,
+            "audio_bytes_equal": false,
+            "equal_samples": 217286,
+            "different_samples": 3214,
+            "numerically_equal_samples": 217286,
+            "samples": 220500,
+            "passes_1e_minus6": false,
+            "samples_over_1e_minus6": 3070,
+            "maximum_at_frame_channel": [
+              903,
+              1
+            ]
+          }
+        },
+        "held": {
+          "h1-arm64": {
+            "max_abs_error": 0.0,
+            "rmse": 0.0,
+            "relative_rms_db": -584.6647913622162,
+            "mean_signed_error": 0.0,
+            "expected_rms": 0.17109588641504447,
+            "audio_bytes_equal": true,
+            "equal_samples": 88200,
+            "different_samples": 0,
+            "numerically_equal_samples": 88200,
+            "samples": 88200,
+            "passes_1e_minus6": true,
+            "samples_over_1e_minus6": 0,
+            "maximum_at_frame_channel": [
+              0,
+              0
+            ]
+          },
+          "h2-arm64": {
+            "max_abs_error": 0.0,
+            "rmse": 0.0,
+            "relative_rms_db": -584.6647913622162,
+            "mean_signed_error": 0.0,
+            "expected_rms": 0.17109588641504447,
+            "audio_bytes_equal": true,
+            "equal_samples": 88200,
+            "different_samples": 0,
+            "numerically_equal_samples": 88200,
+            "samples": 88200,
+            "passes_1e_minus6": true,
+            "samples_over_1e_minus6": 0,
+            "maximum_at_frame_channel": [
+              0,
+              0
+            ]
+          },
+          "h2-x86_64": {
+            "max_abs_error": 0.0,
+            "rmse": 0.0,
+            "relative_rms_db": -584.6647913622162,
+            "mean_signed_error": 0.0,
+            "expected_rms": 0.17109588641504447,
+            "audio_bytes_equal": true,
+            "equal_samples": 88200,
+            "different_samples": 0,
+            "numerically_equal_samples": 88200,
+            "samples": 88200,
+            "passes_1e_minus6": true,
+            "samples_over_1e_minus6": 0,
+            "maximum_at_frame_channel": [
+              0,
+              0
+            ]
+          }
+        },
+        "tail": {
+          "h1-arm64": {
+            "max_abs_error": 9.995346772484481e-10,
+            "rmse": 1.1335739058257793e-10,
+            "relative_rms_db": -139.1210776950233,
+            "mean_signed_error": 1.119031619939931e-11,
+            "expected_rms": 0.0010244805671716527,
+            "audio_bytes_equal": false,
+            "equal_samples": 6960,
+            "different_samples": 15090,
+            "numerically_equal_samples": 6960,
+            "samples": 22050,
+            "passes_1e_minus6": true,
+            "samples_over_1e_minus6": 0,
+            "maximum_at_frame_channel": [
+              2947,
+              1
+            ]
+          },
+          "h2-arm64": {
+            "max_abs_error": 9.995346772484481e-10,
+            "rmse": 1.1335739058257793e-10,
+            "relative_rms_db": -139.1210776950233,
+            "mean_signed_error": 1.119031619939931e-11,
+            "expected_rms": 0.0010244805671716527,
+            "audio_bytes_equal": false,
+            "equal_samples": 6960,
+            "different_samples": 15090,
+            "numerically_equal_samples": 6960,
+            "samples": 22050,
+            "passes_1e_minus6": true,
+            "samples_over_1e_minus6": 0,
+            "maximum_at_frame_channel": [
+              2947,
+              1
+            ]
+          },
+          "h2-x86_64": {
+            "max_abs_error": 9.995346772484481e-10,
+            "rmse": 1.1335739058257793e-10,
+            "relative_rms_db": -139.1210776950233,
+            "mean_signed_error": 1.119031619939931e-11,
+            "expected_rms": 0.0010244805671716527,
+            "audio_bytes_equal": false,
+            "equal_samples": 6960,
+            "different_samples": 15090,
+            "numerically_equal_samples": 6960,
+            "samples": 22050,
+            "passes_1e_minus6": true,
+            "samples_over_1e_minus6": 0,
+            "maximum_at_frame_channel": [
+              2947,
+              1
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "scope": "FinitefreshGain-onlyinverseconfirmation;doesnotpromoteproductorclaimwholeplugin/referencegraphidentity."
+}

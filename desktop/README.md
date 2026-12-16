@@ -33,7 +33,11 @@ The earlier 0.2.7 update gives the JUCE linear ranges an explicit fused normaliz
 
 Raw0.2.8 improves scalar audio rounding and preserves the exact Color identity subspace. Its [fresh actual-plugin validation](../measurements/refinement-v8-2026-12-15/UNITY-PROMOTION.md) passes all nine declared gates, with three bit-exact quiet reference controls and 35,693,880 matching native/Apple Silicon/Intel sample values. Broader Color/automation differences remain. The [current matching policy](../docs/REFERENCE-MATCHING-POLICY.md) supersedes the historical static-control requirement linked above. Product name/vendor are Fatstack/FreqHeads; VST3 class IDs and the FATSTACK XML state tag remain compatible.
 
-To install, copy `Fatstack.vst3` into `~/Library/Audio/Plug-Ins/VST3/`, then rescan plugins in your DAW. The build does not install automatically.
+Raw 0.2.9 corrects Gain from −24…+24 to −36…+36 dB. FloatGainMapping supplies a stateless inverse of the explicit float FMA mapping so JUCE's plain/normalized conversion preserves representable Gain targets. Exhaustive parameter-only testing covers all 1,065,353,217 normalized float words in [0,1]. All 41 tested new saved Gain values recall exactly through five actual VST3 reloads; old208→new values differ by at most 1.90735e−6 dB. Existing normalized automation rescales with the expanded range, even when saved plain state migrates successfully.
+
+The [fresh Gain confirmation](../measurements/refinement-v9-2026-12-15/gain-inverse-confirmation/REPORT.md) passes all nine frozen encoding gates, with 42/42 exact held windows and 41/42 complete recordings within 1e−6 FS. The 44.1 kHz/+36 dB startup failure and broad Color/dynamics errors remain. Apple Silicon, Intel and native predictions match bit for bit over 56,624,372 sample values per role in that cohort. Reused actual automation checks retain the four hot-reference failures and confirm no regression; they are not new independent validation.
+
+The signed universal local 0.2.9 bundle was copied byte for byte from the validated H2 artifact and verified again with strict codesign. No installation was performed. To install after deciding to use this local candidate, copy `Fatstack.vst3` into `~/Library/Audio/Plug-Ins/VST3/`, then rescan plugins in your DAW. The build does not install automatically.
 
 ## Offline comparison host
 

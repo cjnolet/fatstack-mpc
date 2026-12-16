@@ -1,3 +1,11 @@
+# Local 0.2.21 layout
+
+The approved main order is Gain left (x206, parameter3), Fatness middle (x470, parameter1), Color right (x729, parameter2). Screen Q-Links13–16 map to3/1/2/0: Gain/Fatness/Color/Output. Parameter IDs/order and MPC Sample Knob FX mappings remain unchanged. Gain now spans −36…+36dB; the preview's −5dB value uses31/72.
+
+The nine-file donor is committed as07839e23e3720a9cfef8b4f24d22d90377c93a11. Its layout is applied minimally to current UI20, preserving the newer wrapper and raw209 core. Caption tiles move exactly; pixels outside those three regions and the other28 runtime PNGs match UI20. The four previews use illustrative values, including Auto GainOn; the actual default staysOff.
+
+Native/ARM builds and local skin/integration tests pass. UI21 is not hardware validated, installed or published. See [current integration](INTEGRATION.md) and [layout audit](../measurements/refinement-v9-2026-12-15/gain-ui21/LAYOUT-AUDIT.json). All sections below retain historical layout/version provenance; their positions and Q-Links describe their original release.
+
 # Local 0.2.20 integration
 
 The 0.2.19 TUI, all29 PNG assets,17 IDs and popup worker are copied unchanged, except the wrapper/package version is0.2.20. The generated audio core is refreshed from accepted raw0.2.8. Local integration checks pass; separate hardware testing remains pending. The sections below are historical interface provenance; their older core/version/validation statements describe those releases.

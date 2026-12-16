@@ -13,6 +13,9 @@ void canonical_prepare(void* instance, double rate, int frames) {
 void canonical_set(void* instance, int index, float plain) {
     static_cast<Fatstack*>(instance)->set(index, plain);
 }
+void canonical_set_normalised(void* instance, int index, float normalised) {
+    static_cast<Fatstack*>(instance)->setNormalised(index, normalised);
+}
 void canonical_reset(void* instance) { static_cast<Fatstack*>(instance)->reset(); }
 void canonical_process(void* instance, const float* const* inputs, float* const* outputs,
                        int channels, int frames) {

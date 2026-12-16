@@ -1,0 +1,59 @@
+{
+  "syntax_parsed": [
+    "analysis.py",
+    "driver.py",
+    "freeze.py",
+    "prepare.py"
+  ],
+  "jobs": 6,
+  "conditions_per_role": 16,
+  "actual_outputs": 64,
+  "native_outputs": 32,
+  "actual_role_order": [
+    "fatstack",
+    "candidate-arm64",
+    "candidate-x86_64",
+    "reference"
+  ],
+  "native_roles": [
+    "native208",
+    "native209"
+  ],
+  "new_inputs_only": true,
+  "no_native_or_actual_outputs": true,
+  "input_diagnostics": [
+    {
+      "rate": 48000,
+      "input_exact_half_relation_max_error": 0.0,
+      "input_quartersecond_repeat_max_error": 0.0
+    },
+    {
+      "rate": 96000,
+      "input_exact_half_relation_max_error": 0.0,
+      "input_quartersecond_repeat_max_error": 0.0
+    }
+  ],
+  "raw_metric_known_vector_checked": {
+    "max_abs_error": 0.5,
+    "rmse": 0.25,
+    "relative_rms_db": -6.989700043360188,
+    "mean_signed_error": 0.125,
+    "expected_rms": 0.5590169943749475,
+    "audio_bytes_equal": false,
+    "equal_samples": 1,
+    "different_samples": 3,
+    "numerically_equal_samples": 3,
+    "samples": 4,
+    "passes_1e_minus6": false,
+    "samples_over_1e_minus6": 1,
+    "maximum_at_frame_channel": [
+      1,
+      0
+    ]
+  },
+  "discriminating_parameter_words": {
+    "48": 4,
+    "72": 8
+  },
+  "rev0_input_failure_preserved": true
+}

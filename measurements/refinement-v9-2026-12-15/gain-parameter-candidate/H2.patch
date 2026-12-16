@@ -1,0 +1,32 @@
+--- range-only/PluginProcessor.cpp
++++ exact-inverse/PluginProcessor.cpp
+@@ -1,5 +1,6 @@
+ #include <juce_audio_utils/juce_audio_utils.h>
+ #include "mpc_plugin.h"
++#include "../plugins/Fatstack/src/FloatGainMapping.h"
+ #include <cmath>
+ 
+ // Reuse the MPC processor directly, suppressing only its VST2 entry points.
+@@ -17,6 +18,10 @@
+ 
+ juce::NormalisableRange<float> parameterRange(const mpc::Param& p)
+ {
++    if (p.id == "gain")
++        return {p.min, p.max,
++            [](float start, float end, float normalized) { return linearPlain(start, end, normalized); },
++            [](float, float, float plain) { return fatstackParameters::gainNormalised(plain); }};
+     return {p.min, p.max,
+         [](float start, float end, float normalized) { return linearPlain(start, end, normalized); },
+         [](float start, float end, float plain) { return (plain - start) / (end - start); }};
+@@ -132,7 +137,10 @@
+     void syncParameters()
+     {
+         for (size_t i = 0; i < parameters.size(); ++i)
+-            dsp.set(static_cast<int>(i), parameters[i]->get());
++            if (i == 3)
++                dsp.setNormalised(3, fatstackParameters::gainNormalised(parameters[i]->get()));
++            else
++                dsp.set(static_cast<int>(i), parameters[i]->get());
+     }
+     Fatstack dsp;
+     std::array<juce::AudioParameterFloat*, 4> parameters{};

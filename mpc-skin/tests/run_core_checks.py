@@ -19,6 +19,8 @@ def fingerprints():
              SKIN / 'plugins/Fatstack/src/Fatstack.cpp',
              SKIN / 'plugins/Fatstack/src/FatstackCore.h',
              SKIN / 'plugins/Fatstack/src/FastApproxMath.h',
+             SKIN / 'plugins/Fatstack/src/FloatGainMapping.h',
+             REPOSITORY / 'plugins/Fatstack/src/FloatGainMapping.h',
              SKIN / 'plugins/Fatstack/plugin.json', SKIN / 'CORE-SYNC.json',
              SKIN / 'sync_core.py', *sorted((SKIN / 'tests').glob('*.cpp')),
              *sorted((SKIN / 'tests').glob('*.py'))]

@@ -38,22 +38,40 @@
   "local_candidate_device_operations_performed": false,
   "record_scope": "Top-level legacy deployment fields are historical. current_local_integration records the latest committed local source/build; no installation or release is implied.",
   "current_local_integration": {
-    "version": "0.2.20",
-    "root_dsp_version": "0.2.8",
-    "root_dsp_commit": "4d2bcb28d8d6a8e59811488e58a554bc6bcf1a39",
-    "root_dsp_sha256": "3f53c1836f6db809ad06b54a6d879a044a6ec0235cca815382773bee091ae3e1",
-    "generated_core_sha256": "d041c4c21e38e68b1bad056ba763398826cf517ad2774f13f4931faa3ab617b8",
-    "wrapper_source_baseline_git_tip": "3ae67c084f2f8125f668c0824359324d420dbfbc",
-    "wrapper_change": "info.version219to220 only; generated core separately refreshed from raw208",
+    "version": "0.2.21",
+    "root_dsp_version": "0.2.9",
+    "root_dsp_baseline_commit": "4d2bcb28d8d6a8e59811488e58a554bc6bcf1a39",
+    "root_dsp_sha256": "094ab6adf4a71f3d5a1e1dfc22bfb137eb2d880c4c1735dfb26636ef736d7b5b",
+    "generated_core_sha256": "58c9c0de17c722fe618760b23cd22659c9cba7861740140efb6a82873e0e81f9",
+    "gain_helper_sha256": "04ab6e7f012c8677919fbc17dac1b23def030954ed98313dda9c5cd18d37a54c",
+    "desktop_adapter_sha256": "6cf6cec2f32e39aac59e4e125699416a0bbf02c18512730a2cf57688b92ad5c0",
+    "wrapper_source_baseline_git_tip": "1c395691d314054e343bd14843034448789d2838",
+    "layout_donor_commit": "07839e23e3720a9cfef8b4f24d22d90377c93a11",
+    "wrapper_change": "version221; Gain−36..+36; normalized Gain forwarding; bounded recognized old-range MPCPv2 Gain repair before UI refresh",
     "wrapper_parameter_count": 17,
     "skin_png_count": 29,
-    "same_UI19_runtime_artwork_and_layout": true,
+    "main_knob_order": [
+      "Gain",
+      "Fatness",
+      "Color"
+    ],
+    "screen_qlinks_13_to_16": [
+      "Gain",
+      "Fatness",
+      "Color",
+      "Output"
+    ],
+    "other28_runtime_pngs_byte_identical_UI20": true,
     "defaults": {
       "oversampling": "4x",
       "auto_gain": "Off",
       "mix_percent": 100
     },
     "latency_frames": 32,
+    "gain_range_db": [
+      -36,
+      36
+    ],
     "output_range_db": [
       -24,
       12
@@ -63,23 +81,56 @@
       6
     ],
     "factory_programs_preserve_output": true,
-    "local_candidate_evidence": "../measurements/refinement-v8-2026-12-15/ui20-integration/REPORT.md",
-    "source_evidence_manifest_sha256": "cd2ca2d52da9c244092df363b9f05982f563022a62649788c74e2d181f196e72",
-    "package_filename": "fatstack-0.2.20-mpc.zip",
-    "package_sha256": "e13d4c98c90fbfb8b51f018644f1f6e754524a88022862156f5f15bceae4559d",
-    "package_bytes": 22045528,
+    "reference_core_parity_configuration": {
+      "oversampling": "1x",
+      "auto_gain": "Off",
+      "mix_percent": 100,
+      "output_db": 0,
+      "internal_only_delay_accounting_frames": 32
+    },
+    "local_candidate_evidence": "../measurements/refinement-v9-2026-12-15/gain-ui21/REPORT.md",
+    "source_evidence_manifest_sha256": "61ff6add611e33985ea41032922a5d60d48e5ceb893999b05364e19920d02b02",
+    "package_filename": "fatstack-0.2.21-mpc.zip",
+    "package_sha256": "5914e1447ed1f32d1872678c65f731e8c2c84ab0b376821e05d68532226b5eee",
+    "package_bytes": 22048589,
+    "package_members_byte_verified": 39,
     "native_arm32_arm64_builds": "PASS",
     "sdk_validator": {
       "errors": 0,
       "warnings": 0
     },
-    "native_and_sanitized_hosts": "PASS; same-core/like-compiler audio controls; ASan retains DSO mappings, every effect closes and worker joins, native unload coverage retained",
+    "native_and_sanitized_integration_hosts": "PASS; historical and independent negative controls retained",
+    "generic_sdk_host": "FAIL four volatile-meter state equalities, reproduced unchanged UI20; meter-aware persistent-control host PASS",
     "canonical_parity_samples": 2293095,
-    "meter_exact_audio_samples_per_build": 11624580,
-    "popup_exact_audio_samples_per_build": 379696,
+    "canonical_parity_max_error": 0,
+    "dedicated_gain_state_checks_per_native_and_sanitized_run": 101238,
+    "unfused_gain_supplement_checks_per_run": 3788,
+    "old_state_plain_db_error_gate": 2e-05,
+    "normalized_automation_compatibility": "Rescales with expanded Gain range; review old automation.",
+    "raw_reference_gain_confirmation": {
+      "conditions": 42,
+      "held_windows_bitwise_exact": 42,
+      "complete_within_1e_minus6_FS": 41,
+      "complete_bitwise_exact": 0,
+      "all9_encoding_gates_pass": true,
+      "whole_plugin_identity_established": false
+    },
     "device_operations_performed": false,
     "release_or_catalog_publication_performed": false,
-    "hardware_status": "Exact0.2.20 untested on hardware. UI0.2.18 interface confirmation on MPC XL OS3.11.0.12 is historical source evidence."
+    "hardware_status": "Exact0.2.21 untested on hardware. Earlier UI0.2.18 interface confirmation remains historical.",
+    "preview_status": "Offline illustrative settings include AutoGainOn; actual defaultOff.",
+    "wrapper_info_version": 221,
+    "root_dsp_info_version": 209,
+    "wrapper_sha256": "34026ad38ceab9428d5bdb0e7c5368da04368eae6c5e9c39d5e5eb0bb1ac08dd",
+    "source_checkpoint_base_commit": "1c395691d314054e343bd14843034448789d2838",
+    "qlinks_13_to_16_parameter_indices": [
+      3,
+      1,
+      2,
+      0
+    ],
+    "MPC_Sample_KnobFX_mapping_unchanged": true,
+    "parameter_ids_order_and_CnFs_UID_unchanged": true
   },
   "historical_local_integrations": [
     {
@@ -105,6 +156,50 @@
       "device_operations_performed": false,
       "hardware_status": "Built locally only; no device installation/restart. User paused device operations for OS update.",
       "catalog_or_remote_publication_performed": false
+    },
+    {
+      "version": "0.2.20",
+      "root_dsp_version": "0.2.8",
+      "root_dsp_commit": "4d2bcb28d8d6a8e59811488e58a554bc6bcf1a39",
+      "root_dsp_sha256": "3f53c1836f6db809ad06b54a6d879a044a6ec0235cca815382773bee091ae3e1",
+      "generated_core_sha256": "d041c4c21e38e68b1bad056ba763398826cf517ad2774f13f4931faa3ab617b8",
+      "wrapper_source_baseline_git_tip": "3ae67c084f2f8125f668c0824359324d420dbfbc",
+      "wrapper_change": "info.version219to220 only; generated core separately refreshed from raw208",
+      "wrapper_parameter_count": 17,
+      "skin_png_count": 29,
+      "same_UI19_runtime_artwork_and_layout": true,
+      "defaults": {
+        "oversampling": "4x",
+        "auto_gain": "Off",
+        "mix_percent": 100
+      },
+      "latency_frames": 32,
+      "output_range_db": [
+        -24,
+        12
+      ],
+      "meter_range_dbfs": [
+        -60,
+        6
+      ],
+      "factory_programs_preserve_output": true,
+      "local_candidate_evidence": "../measurements/refinement-v8-2026-12-15/ui20-integration/REPORT.md",
+      "source_evidence_manifest_sha256": "cd2ca2d52da9c244092df363b9f05982f563022a62649788c74e2d181f196e72",
+      "package_filename": "fatstack-0.2.20-mpc.zip",
+      "package_sha256": "e13d4c98c90fbfb8b51f018644f1f6e754524a88022862156f5f15bceae4559d",
+      "package_bytes": 22045528,
+      "native_arm32_arm64_builds": "PASS",
+      "sdk_validator": {
+        "errors": 0,
+        "warnings": 0
+      },
+      "native_and_sanitized_hosts": "PASS; same-core/like-compiler audio controls; ASan retains DSO mappings, every effect closes and worker joins, native unload coverage retained",
+      "canonical_parity_samples": 2293095,
+      "meter_exact_audio_samples_per_build": 11624580,
+      "popup_exact_audio_samples_per_build": 379696,
+      "device_operations_performed": false,
+      "release_or_catalog_publication_performed": false,
+      "hardware_status": "Exact0.2.20 untested on hardware. UI0.2.18 interface confirmation on MPC XL OS3.11.0.12 is historical source evidence."
     }
   ]
 }

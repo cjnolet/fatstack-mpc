@@ -1,0 +1,95 @@
+{
+  "status": "UNFROZEN_INPUT_GENERATION_PREFLIGHT_FAILED",
+  "failed_assertion": "Literalquartersecondperiodandfullhalfinputcopy were not exact; independent time-domain sin evaluation introduces float32 ULP differences.",
+  "input_evidence": [
+    {
+      "rate": 48000,
+      "full_vs_twice_half_max_abs": 2.3283064365386963e-10,
+      "held_full_vs_twice_half_max_abs": 2.3283064365386963e-10
+    },
+    {
+      "rate": 96000,
+      "full_vs_twice_half_max_abs": 2.3283064365386963e-10,
+      "held_full_vs_twice_half_max_abs": 2.3283064365386963e-10
+    }
+  ],
+  "prior_input_inventory": {
+    "new_inputs_only": true,
+    "files": [
+      {
+        "family": "static",
+        "rate": 48000,
+        "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-audit/inputs/static/48000/probe.wav",
+        "sha256": "c45ccc5a8c5ad4f740f7ab06961ebbc68543b6a2116294b1cfae3a78e0fd425d",
+        "frames": 288000,
+        "channels": 2,
+        "dtype": "float32",
+        "peak": 0.0035000001080334187,
+        "rms": 0.0019023026098004174,
+        "raw_audio_sha256": "79cf6a0011ce9999b1741d8a3e8768147956e3f9d071a961df22a4d1cd829f3d"
+      },
+      {
+        "family": "quiet-events",
+        "rate": 48000,
+        "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-audit/inputs/quiet-events/48000/probe.wav",
+        "sha256": "ea6942d90594fa1c9ac70321df5bb39a242ce2321154c9da4307a15d05177323",
+        "frames": 480000,
+        "channels": 2,
+        "dtype": "float32",
+        "peak": 0.0035000001080334187,
+        "rms": 0.0024062436183431915,
+        "raw_audio_sha256": "b494dfee92695024292be5a90ccdec1bbc683ff886c23f2884f73a2ec0ac6e81"
+      },
+      {
+        "family": "hot-events",
+        "rate": 48000,
+        "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-audit/inputs/hot-events/48000/probe.wav",
+        "sha256": "5f07ecfe2081ce6794b41be3620cbd335641233059aec8f29164f504803e3690",
+        "frames": 288000,
+        "channels": 2,
+        "dtype": "float32",
+        "peak": 0.7799999713897705,
+        "rms": 0.1193659504423574,
+        "raw_audio_sha256": "4c9ef9c173a5acedc7f6f62fc843235a8cea50bc11883953f2a6c6e412511820"
+      },
+      {
+        "family": "static",
+        "rate": 96000,
+        "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-audit/inputs/static/96000/probe.wav",
+        "sha256": "e031ddeec449d7de2faa5861ec310024642a933e017a557e39e82f562f1958cb",
+        "frames": 576000,
+        "channels": 2,
+        "dtype": "float32",
+        "peak": 0.0035000001080334187,
+        "rms": 0.0019023026102959523,
+        "raw_audio_sha256": "091dab4da6d163748d9b73c01aac68c56c6e77b892bab44339b76e7d05f01aeb"
+      },
+      {
+        "family": "quiet-events",
+        "rate": 96000,
+        "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-audit/inputs/quiet-events/96000/probe.wav",
+        "sha256": "3270d7308271b8804ebff0469086bda4159a6fe8fc516f6bab439ed16dc6e066",
+        "frames": 960000,
+        "channels": 2,
+        "dtype": "float32",
+        "peak": 0.0035000001080334187,
+        "rms": 0.0024062436189698447,
+        "raw_audio_sha256": "f6e2421e459458f9b25b03952c8ba7d040c30d4186170bddaf548ac8515a9492"
+      },
+      {
+        "family": "hot-events",
+        "rate": 96000,
+        "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-audit/inputs/hot-events/96000/probe.wav",
+        "sha256": "2fb325f1d426c87dae400d9b52ff6e6466454420f63c5a16eec2d1c627ab9521",
+        "frames": 576000,
+        "channels": 2,
+        "dtype": "float32",
+        "peak": 0.7799999713897705,
+        "rms": 0.13288617323462956,
+        "raw_audio_sha256": "546a31e4c0768dc012a091113ef3a1707c99bf466815dc52ac16875d7bde39c2"
+      }
+    ]
+  },
+  "correction": "Preparequiet now tiles onequartersecond float32 block, then applies exacthalf to second3s. Regenerateunfrozeninputsonly.",
+  "no_model_or_plugin_audio_existed": true
+}

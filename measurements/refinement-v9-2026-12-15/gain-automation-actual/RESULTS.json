@@ -1,0 +1,1333 @@
+{
+  "freeze_sha256": "5ca64040cc2db8542093d4cf01cfcfcab9cf924a3c69aaef28b4f1887cd76200",
+  "actual_outputs": 12,
+  "new_reference_outputs": 0,
+  "new_inputs_or_conditions": 0,
+  "scope": "Reusedactualregressiononly;oldinputs/plans/referenceandknownH2nativegoldensunchanged.",
+  "gates_per_role": {
+    "h2-arm64": {
+      "all6_actual_byte_equal_known_H2_native": true,
+      "quiet2_byte_equal_old_reference": true,
+      "hot4_byte_equal_H1_actual": true
+    },
+    "h2-x86_64": {
+      "all6_actual_byte_equal_known_H2_native": true,
+      "quiet2_byte_equal_old_reference": true,
+      "hot4_byte_equal_H1_actual": true
+    }
+  },
+  "all_gates_pass": true,
+  "actual_channel_words_per_role": {
+    "h2-arm64": 6336000,
+    "h2-x86_64": 6336000
+  },
+  "records": [
+    {
+      "role": "h2-arm64",
+      "name": "quiet-events-48000",
+      "family": "quiet-events",
+      "rate": 48000,
+      "frames": 480000,
+      "block": 128,
+      "case": "offgrid",
+      "key": "quiet-events-48000/offgrid/probe.wav",
+      "actual_vs_known_H2_native": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "relative_rms_db": -570.7189730161541,
+        "mean_signed_error": 0.0,
+        "expected_rms": 0.034351732942328156,
+        "audio_bytes_equal": true,
+        "equal_samples": 960000,
+        "different_samples": 0,
+        "numerically_equal_samples": 960000,
+        "samples": 960000,
+        "passes_1e_minus6": true,
+        "samples_over_1e_minus6": 0,
+        "maximum_at_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "actual_vs_old_reference": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "relative_rms_db": -570.7189730161541,
+        "mean_signed_error": 0.0,
+        "expected_rms": 0.034351732942328156,
+        "audio_bytes_equal": true,
+        "equal_samples": 960000,
+        "different_samples": 0,
+        "numerically_equal_samples": 960000,
+        "samples": 960000,
+        "passes_1e_minus6": true,
+        "samples_over_1e_minus6": 0,
+        "maximum_at_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "actual_vs_H1_actual": {
+        "max_abs_error": 9.5367431640625e-07,
+        "rmse": 2.740632850665101e-08,
+        "relative_rms_db": -121.96195559548067,
+        "mean_signed_error": 3.656827812411241e-11,
+        "expected_rms": 0.03435173199870492,
+        "audio_bytes_equal": false,
+        "equal_samples": 951798,
+        "different_samples": 8202,
+        "numerically_equal_samples": 951798,
+        "samples": 960000,
+        "passes_1e_minus6": true,
+        "samples_over_1e_minus6": 0,
+        "maximum_at_frame_channel": [
+          331372,
+          1
+        ]
+      },
+      "raw_audio_sha256": "a714a8c76099b1f321818bf97c70f0b0d8280728523cda02f7722799fd8c35ea"
+    },
+    {
+      "role": "h2-arm64",
+      "name": "hot-events-48000",
+      "family": "hot-events",
+      "rate": 48000,
+      "frames": 288000,
+      "block": 128,
+      "case": "F0",
+      "key": "hot-events-48000/F0/probe.wav",
+      "actual_vs_known_H2_native": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "relative_rms_db": -589.8116383065437,
+        "mean_signed_error": 0.0,
+        "expected_rms": 0.3094438924232101,
+        "audio_bytes_equal": true,
+        "equal_samples": 576000,
+        "different_samples": 0,
+        "numerically_equal_samples": 576000,
+        "samples": 576000,
+        "passes_1e_minus6": true,
+        "samples_over_1e_minus6": 0,
+        "maximum_at_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "actual_vs_old_reference": {
+        "max_abs_error": 7.367134094238281e-05,
+        "rmse": 1.418773752492269e-05,
+        "relative_rms_db": -86.77307193819513,
+        "mean_signed_error": -1.3613903589374396e-08,
+        "expected_rms": 0.30943308149670407,
+        "audio_bytes_equal": false,
+        "equal_samples": 403004,
+        "different_samples": 172996,
+        "numerically_equal_samples": 403004,
+        "samples": 576000,
+        "passes_1e_minus6": false,
+        "samples_over_1e_minus6": 133269,
+        "maximum_at_frame_channel": [
+          58148,
+          1
+        ]
+      },
+      "actual_vs_H1_actual": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "relative_rms_db": -589.8116383065437,
+        "mean_signed_error": 0.0,
+        "expected_rms": 0.3094438924232101,
+        "audio_bytes_equal": true,
+        "equal_samples": 576000,
+        "different_samples": 0,
+        "numerically_equal_samples": 576000,
+        "samples": 576000,
+        "passes_1e_minus6": true,
+        "samples_over_1e_minus6": 0,
+        "maximum_at_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "raw_audio_sha256": "a318d1252f82bfbf269e5e8e959fd51370a1fac5e9dbc8585945607eae025c3a"
+    },
+    {
+      "role": "h2-arm64",
+      "name": "hot-events-48000",
+      "family": "hot-events",
+      "rate": 48000,
+      "frames": 288000,
+      "block": 128,
+      "case": "F71",
+      "key": "hot-events-48000/F71/probe.wav",
+      "actual_vs_known_H2_native": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "relative_rms_db": -596.1897399751874,
+        "mean_signed_error": 0.0,
+        "expected_rms": 0.644892013793311,
+        "audio_bytes_equal": true,
+        "equal_samples": 576000,
+        "different_samples": 0,
+        "numerically_equal_samples": 576000,
+        "samples": 576000,
+        "passes_1e_minus6": true,
+        "samples_over_1e_minus6": 0,
+        "maximum_at_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "actual_vs_old_reference": {
+        "max_abs_error": 3.236532211303711e-05,
+        "rmse": 4.709400286122273e-06,
+        "relative_rms_db": -102.73039349040684,
+        "mean_signed_error": 5.644968193781413e-09,
+        "expected_rms": 0.6448894621343739,
+        "audio_bytes_equal": false,
+        "equal_samples": 217006,
+        "different_samples": 358994,
+        "numerically_equal_samples": 217006,
+        "samples": 576000,
+        "passes_1e_minus6": false,
+        "samples_over_1e_minus6": 250650,
+        "maximum_at_frame_channel": [
+          233883,
+          0
+        ]
+      },
+      "actual_vs_H1_actual": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "relative_rms_db": -596.1897399751874,
+        "mean_signed_error": 0.0,
+        "expected_rms": 0.644892013793311,
+        "audio_bytes_equal": true,
+        "equal_samples": 576000,
+        "different_samples": 0,
+        "numerically_equal_samples": 576000,
+        "samples": 576000,
+        "passes_1e_minus6": true,
+        "samples_over_1e_minus6": 0,
+        "maximum_at_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "raw_audio_sha256": "0a83ae5252e7db08dd9f1142df17c21eb6a9548f943c41d72df16d96e1de4fa1"
+    },
+    {
+      "role": "h2-arm64",
+      "name": "quiet-events-96000",
+      "family": "quiet-events",
+      "rate": 96000,
+      "frames": 960000,
+      "block": 128,
+      "case": "offgrid",
+      "key": "quiet-events-96000/offgrid/probe.wav",
+      "actual_vs_known_H2_native": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "relative_rms_db": -570.7161531647446,
+        "mean_signed_error": 0.0,
+        "expected_rms": 0.0343405825519228,
+        "audio_bytes_equal": true,
+        "equal_samples": 1920000,
+        "different_samples": 0,
+        "numerically_equal_samples": 1920000,
+        "samples": 1920000,
+        "passes_1e_minus6": true,
+        "samples_over_1e_minus6": 0,
+        "maximum_at_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "actual_vs_old_reference": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "relative_rms_db": -570.7161531647446,
+        "mean_signed_error": 0.0,
+        "expected_rms": 0.0343405825519228,
+        "audio_bytes_equal": true,
+        "equal_samples": 1920000,
+        "different_samples": 0,
+        "numerically_equal_samples": 1920000,
+        "samples": 1920000,
+        "passes_1e_minus6": true,
+        "samples_over_1e_minus6": 0,
+        "maximum_at_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "actual_vs_H1_actual": {
+        "max_abs_error": 9.611248970031738e-07,
+        "rmse": 2.8243750356425883e-08,
+        "relative_rms_db": -121.69770564597184,
+        "mean_signed_error": -8.447973539234728e-12,
+        "expected_rms": 0.03434058162023787,
+        "audio_bytes_equal": false,
+        "equal_samples": 1902610,
+        "different_samples": 17390,
+        "numerically_equal_samples": 1902610,
+        "samples": 1920000,
+        "passes_1e_minus6": true,
+        "samples_over_1e_minus6": 0,
+        "maximum_at_frame_channel": [
+          660022,
+          0
+        ]
+      },
+      "raw_audio_sha256": "c217db54c6c494ea04f6b04e103b62dcb9add3ce52f76db2a12ca7d20816c11d"
+    },
+    {
+      "role": "h2-arm64",
+      "name": "hot-events-96000",
+      "family": "hot-events",
+      "rate": 96000,
+      "frames": 576000,
+      "block": 128,
+      "case": "F0",
+      "key": "hot-events-96000/F0/probe.wav",
+      "actual_vs_known_H2_native": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "relative_rms_db": -589.922263198001,
+        "mean_signed_error": 0.0,
+        "expected_rms": 0.31341022405519325,
+        "audio_bytes_equal": true,
+        "equal_samples": 1152000,
+        "different_samples": 0,
+        "numerically_equal_samples": 1152000,
+        "samples": 1152000,
+        "passes_1e_minus6": true,
+        "samples_over_1e_minus6": 0,
+        "maximum_at_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "actual_vs_old_reference": {
+        "max_abs_error": 7.319450378417969e-05,
+        "rmse": 1.4256694013190682e-05,
+        "relative_rms_db": -86.84158768306622,
+        "mean_signed_error": 1.831944371479735e-08,
+        "expected_rms": 0.3133994375634386,
+        "audio_bytes_equal": false,
+        "equal_samples": 811246,
+        "different_samples": 340754,
+        "numerically_equal_samples": 811246,
+        "samples": 1152000,
+        "passes_1e_minus6": false,
+        "samples_over_1e_minus6": 267723,
+        "maximum_at_frame_channel": [
+          91302,
+          1
+        ]
+      },
+      "actual_vs_H1_actual": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "relative_rms_db": -589.922263198001,
+        "mean_signed_error": 0.0,
+        "expected_rms": 0.31341022405519325,
+        "audio_bytes_equal": true,
+        "equal_samples": 1152000,
+        "different_samples": 0,
+        "numerically_equal_samples": 1152000,
+        "samples": 1152000,
+        "passes_1e_minus6": true,
+        "samples_over_1e_minus6": 0,
+        "maximum_at_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "raw_audio_sha256": "38ebcc3c2cdefe17875f978b853cd0119c675e741c8c44efae0c118c52bbcf84"
+    },
+    {
+      "role": "h2-arm64",
+      "name": "hot-events-96000",
+      "family": "hot-events",
+      "rate": 96000,
+      "frames": 576000,
+      "block": 128,
+      "case": "F71",
+      "key": "hot-events-96000/F71/probe.wav",
+      "actual_vs_known_H2_native": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "relative_rms_db": -596.3359788537368,
+        "mean_signed_error": 0.0,
+        "expected_rms": 0.6558415731233768,
+        "audio_bytes_equal": true,
+        "equal_samples": 1152000,
+        "different_samples": 0,
+        "numerically_equal_samples": 1152000,
+        "samples": 1152000,
+        "passes_1e_minus6": true,
+        "samples_over_1e_minus6": 0,
+        "maximum_at_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "actual_vs_old_reference": {
+        "max_abs_error": 3.820657730102539e-05,
+        "rmse": 4.7035077780498665e-06,
+        "relative_rms_db": -102.88750809691913,
+        "mean_signed_error": 6.714011579174358e-09,
+        "expected_rms": 0.6558390492468961,
+        "audio_bytes_equal": false,
+        "equal_samples": 443995,
+        "different_samples": 708005,
+        "numerically_equal_samples": 443995,
+        "samples": 1152000,
+        "passes_1e_minus6": false,
+        "samples_over_1e_minus6": 503641,
+        "maximum_at_frame_channel": [
+          12504,
+          0
+        ]
+      },
+      "actual_vs_H1_actual": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "relative_rms_db": -596.3359788537368,
+        "mean_signed_error": 0.0,
+        "expected_rms": 0.6558415731233768,
+        "audio_bytes_equal": true,
+        "equal_samples": 1152000,
+        "different_samples": 0,
+        "numerically_equal_samples": 1152000,
+        "samples": 1152000,
+        "passes_1e_minus6": true,
+        "samples_over_1e_minus6": 0,
+        "maximum_at_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "raw_audio_sha256": "7b1217ff0a13bd0ecb263b70c485785560fab0213efed2a14e60dc35e4e299dd"
+    },
+    {
+      "role": "h2-x86_64",
+      "name": "quiet-events-48000",
+      "family": "quiet-events",
+      "rate": 48000,
+      "frames": 480000,
+      "block": 128,
+      "case": "offgrid",
+      "key": "quiet-events-48000/offgrid/probe.wav",
+      "actual_vs_known_H2_native": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "relative_rms_db": -570.7189730161541,
+        "mean_signed_error": 0.0,
+        "expected_rms": 0.034351732942328156,
+        "audio_bytes_equal": true,
+        "equal_samples": 960000,
+        "different_samples": 0,
+        "numerically_equal_samples": 960000,
+        "samples": 960000,
+        "passes_1e_minus6": true,
+        "samples_over_1e_minus6": 0,
+        "maximum_at_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "actual_vs_old_reference": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "relative_rms_db": -570.7189730161541,
+        "mean_signed_error": 0.0,
+        "expected_rms": 0.034351732942328156,
+        "audio_bytes_equal": true,
+        "equal_samples": 960000,
+        "different_samples": 0,
+        "numerically_equal_samples": 960000,
+        "samples": 960000,
+        "passes_1e_minus6": true,
+        "samples_over_1e_minus6": 0,
+        "maximum_at_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "actual_vs_H1_actual": {
+        "max_abs_error": 9.5367431640625e-07,
+        "rmse": 2.740632850665101e-08,
+        "relative_rms_db": -121.96195559548067,
+        "mean_signed_error": 3.656827812411241e-11,
+        "expected_rms": 0.03435173199870492,
+        "audio_bytes_equal": false,
+        "equal_samples": 951798,
+        "different_samples": 8202,
+        "numerically_equal_samples": 951798,
+        "samples": 960000,
+        "passes_1e_minus6": true,
+        "samples_over_1e_minus6": 0,
+        "maximum_at_frame_channel": [
+          331372,
+          1
+        ]
+      },
+      "raw_audio_sha256": "a714a8c76099b1f321818bf97c70f0b0d8280728523cda02f7722799fd8c35ea"
+    },
+    {
+      "role": "h2-x86_64",
+      "name": "hot-events-48000",
+      "family": "hot-events",
+      "rate": 48000,
+      "frames": 288000,
+      "block": 128,
+      "case": "F0",
+      "key": "hot-events-48000/F0/probe.wav",
+      "actual_vs_known_H2_native": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "relative_rms_db": -589.8116383065437,
+        "mean_signed_error": 0.0,
+        "expected_rms": 0.3094438924232101,
+        "audio_bytes_equal": true,
+        "equal_samples": 576000,
+        "different_samples": 0,
+        "numerically_equal_samples": 576000,
+        "samples": 576000,
+        "passes_1e_minus6": true,
+        "samples_over_1e_minus6": 0,
+        "maximum_at_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "actual_vs_old_reference": {
+        "max_abs_error": 7.367134094238281e-05,
+        "rmse": 1.418773752492269e-05,
+        "relative_rms_db": -86.77307193819513,
+        "mean_signed_error": -1.3613903589374396e-08,
+        "expected_rms": 0.30943308149670407,
+        "audio_bytes_equal": false,
+        "equal_samples": 403004,
+        "different_samples": 172996,
+        "numerically_equal_samples": 403004,
+        "samples": 576000,
+        "passes_1e_minus6": false,
+        "samples_over_1e_minus6": 133269,
+        "maximum_at_frame_channel": [
+          58148,
+          1
+        ]
+      },
+      "actual_vs_H1_actual": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "relative_rms_db": -589.8116383065437,
+        "mean_signed_error": 0.0,
+        "expected_rms": 0.3094438924232101,
+        "audio_bytes_equal": true,
+        "equal_samples": 576000,
+        "different_samples": 0,
+        "numerically_equal_samples": 576000,
+        "samples": 576000,
+        "passes_1e_minus6": true,
+        "samples_over_1e_minus6": 0,
+        "maximum_at_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "raw_audio_sha256": "a318d1252f82bfbf269e5e8e959fd51370a1fac5e9dbc8585945607eae025c3a"
+    },
+    {
+      "role": "h2-x86_64",
+      "name": "hot-events-48000",
+      "family": "hot-events",
+      "rate": 48000,
+      "frames": 288000,
+      "block": 128,
+      "case": "F71",
+      "key": "hot-events-48000/F71/probe.wav",
+      "actual_vs_known_H2_native": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "relative_rms_db": -596.1897399751874,
+        "mean_signed_error": 0.0,
+        "expected_rms": 0.644892013793311,
+        "audio_bytes_equal": true,
+        "equal_samples": 576000,
+        "different_samples": 0,
+        "numerically_equal_samples": 576000,
+        "samples": 576000,
+        "passes_1e_minus6": true,
+        "samples_over_1e_minus6": 0,
+        "maximum_at_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "actual_vs_old_reference": {
+        "max_abs_error": 3.236532211303711e-05,
+        "rmse": 4.709400286122273e-06,
+        "relative_rms_db": -102.73039349040684,
+        "mean_signed_error": 5.644968193781413e-09,
+        "expected_rms": 0.6448894621343739,
+        "audio_bytes_equal": false,
+        "equal_samples": 217006,
+        "different_samples": 358994,
+        "numerically_equal_samples": 217006,
+        "samples": 576000,
+        "passes_1e_minus6": false,
+        "samples_over_1e_minus6": 250650,
+        "maximum_at_frame_channel": [
+          233883,
+          0
+        ]
+      },
+      "actual_vs_H1_actual": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "relative_rms_db": -596.1897399751874,
+        "mean_signed_error": 0.0,
+        "expected_rms": 0.644892013793311,
+        "audio_bytes_equal": true,
+        "equal_samples": 576000,
+        "different_samples": 0,
+        "numerically_equal_samples": 576000,
+        "samples": 576000,
+        "passes_1e_minus6": true,
+        "samples_over_1e_minus6": 0,
+        "maximum_at_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "raw_audio_sha256": "0a83ae5252e7db08dd9f1142df17c21eb6a9548f943c41d72df16d96e1de4fa1"
+    },
+    {
+      "role": "h2-x86_64",
+      "name": "quiet-events-96000",
+      "family": "quiet-events",
+      "rate": 96000,
+      "frames": 960000,
+      "block": 128,
+      "case": "offgrid",
+      "key": "quiet-events-96000/offgrid/probe.wav",
+      "actual_vs_known_H2_native": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "relative_rms_db": -570.7161531647446,
+        "mean_signed_error": 0.0,
+        "expected_rms": 0.0343405825519228,
+        "audio_bytes_equal": true,
+        "equal_samples": 1920000,
+        "different_samples": 0,
+        "numerically_equal_samples": 1920000,
+        "samples": 1920000,
+        "passes_1e_minus6": true,
+        "samples_over_1e_minus6": 0,
+        "maximum_at_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "actual_vs_old_reference": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "relative_rms_db": -570.7161531647446,
+        "mean_signed_error": 0.0,
+        "expected_rms": 0.0343405825519228,
+        "audio_bytes_equal": true,
+        "equal_samples": 1920000,
+        "different_samples": 0,
+        "numerically_equal_samples": 1920000,
+        "samples": 1920000,
+        "passes_1e_minus6": true,
+        "samples_over_1e_minus6": 0,
+        "maximum_at_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "actual_vs_H1_actual": {
+        "max_abs_error": 9.611248970031738e-07,
+        "rmse": 2.8243750356425883e-08,
+        "relative_rms_db": -121.69770564597184,
+        "mean_signed_error": -8.447973539234728e-12,
+        "expected_rms": 0.03434058162023787,
+        "audio_bytes_equal": false,
+        "equal_samples": 1902610,
+        "different_samples": 17390,
+        "numerically_equal_samples": 1902610,
+        "samples": 1920000,
+        "passes_1e_minus6": true,
+        "samples_over_1e_minus6": 0,
+        "maximum_at_frame_channel": [
+          660022,
+          0
+        ]
+      },
+      "raw_audio_sha256": "c217db54c6c494ea04f6b04e103b62dcb9add3ce52f76db2a12ca7d20816c11d"
+    },
+    {
+      "role": "h2-x86_64",
+      "name": "hot-events-96000",
+      "family": "hot-events",
+      "rate": 96000,
+      "frames": 576000,
+      "block": 128,
+      "case": "F0",
+      "key": "hot-events-96000/F0/probe.wav",
+      "actual_vs_known_H2_native": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "relative_rms_db": -589.922263198001,
+        "mean_signed_error": 0.0,
+        "expected_rms": 0.31341022405519325,
+        "audio_bytes_equal": true,
+        "equal_samples": 1152000,
+        "different_samples": 0,
+        "numerically_equal_samples": 1152000,
+        "samples": 1152000,
+        "passes_1e_minus6": true,
+        "samples_over_1e_minus6": 0,
+        "maximum_at_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "actual_vs_old_reference": {
+        "max_abs_error": 7.319450378417969e-05,
+        "rmse": 1.4256694013190682e-05,
+        "relative_rms_db": -86.84158768306622,
+        "mean_signed_error": 1.831944371479735e-08,
+        "expected_rms": 0.3133994375634386,
+        "audio_bytes_equal": false,
+        "equal_samples": 811246,
+        "different_samples": 340754,
+        "numerically_equal_samples": 811246,
+        "samples": 1152000,
+        "passes_1e_minus6": false,
+        "samples_over_1e_minus6": 267723,
+        "maximum_at_frame_channel": [
+          91302,
+          1
+        ]
+      },
+      "actual_vs_H1_actual": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "relative_rms_db": -589.922263198001,
+        "mean_signed_error": 0.0,
+        "expected_rms": 0.31341022405519325,
+        "audio_bytes_equal": true,
+        "equal_samples": 1152000,
+        "different_samples": 0,
+        "numerically_equal_samples": 1152000,
+        "samples": 1152000,
+        "passes_1e_minus6": true,
+        "samples_over_1e_minus6": 0,
+        "maximum_at_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "raw_audio_sha256": "38ebcc3c2cdefe17875f978b853cd0119c675e741c8c44efae0c118c52bbcf84"
+    },
+    {
+      "role": "h2-x86_64",
+      "name": "hot-events-96000",
+      "family": "hot-events",
+      "rate": 96000,
+      "frames": 576000,
+      "block": 128,
+      "case": "F71",
+      "key": "hot-events-96000/F71/probe.wav",
+      "actual_vs_known_H2_native": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "relative_rms_db": -596.3359788537368,
+        "mean_signed_error": 0.0,
+        "expected_rms": 0.6558415731233768,
+        "audio_bytes_equal": true,
+        "equal_samples": 1152000,
+        "different_samples": 0,
+        "numerically_equal_samples": 1152000,
+        "samples": 1152000,
+        "passes_1e_minus6": true,
+        "samples_over_1e_minus6": 0,
+        "maximum_at_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "actual_vs_old_reference": {
+        "max_abs_error": 3.820657730102539e-05,
+        "rmse": 4.7035077780498665e-06,
+        "relative_rms_db": -102.88750809691913,
+        "mean_signed_error": 6.714011579174358e-09,
+        "expected_rms": 0.6558390492468961,
+        "audio_bytes_equal": false,
+        "equal_samples": 443995,
+        "different_samples": 708005,
+        "numerically_equal_samples": 443995,
+        "samples": 1152000,
+        "passes_1e_minus6": false,
+        "samples_over_1e_minus6": 503641,
+        "maximum_at_frame_channel": [
+          12504,
+          0
+        ]
+      },
+      "actual_vs_H1_actual": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "relative_rms_db": -596.3359788537368,
+        "mean_signed_error": 0.0,
+        "expected_rms": 0.6558415731233768,
+        "audio_bytes_equal": true,
+        "equal_samples": 1152000,
+        "different_samples": 0,
+        "numerically_equal_samples": 1152000,
+        "samples": 1152000,
+        "passes_1e_minus6": true,
+        "samples_over_1e_minus6": 0,
+        "maximum_at_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "raw_audio_sha256": "7b1217ff0a13bd0ecb263b70c485785560fab0213efed2a14e60dc35e4e299dd"
+    }
+  ],
+  "whole_raw_reference_1e_minus6_passes": 4,
+  "whole_raw_reference_conditions": 12,
+  "unresolved_hot_reference_failures": [
+    {
+      "role": "h2-arm64",
+      "name": "hot-events-48000",
+      "family": "hot-events",
+      "rate": 48000,
+      "frames": 288000,
+      "block": 128,
+      "case": "F0",
+      "key": "hot-events-48000/F0/probe.wav",
+      "actual_vs_known_H2_native": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "relative_rms_db": -589.8116383065437,
+        "mean_signed_error": 0.0,
+        "expected_rms": 0.3094438924232101,
+        "audio_bytes_equal": true,
+        "equal_samples": 576000,
+        "different_samples": 0,
+        "numerically_equal_samples": 576000,
+        "samples": 576000,
+        "passes_1e_minus6": true,
+        "samples_over_1e_minus6": 0,
+        "maximum_at_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "actual_vs_old_reference": {
+        "max_abs_error": 7.367134094238281e-05,
+        "rmse": 1.418773752492269e-05,
+        "relative_rms_db": -86.77307193819513,
+        "mean_signed_error": -1.3613903589374396e-08,
+        "expected_rms": 0.30943308149670407,
+        "audio_bytes_equal": false,
+        "equal_samples": 403004,
+        "different_samples": 172996,
+        "numerically_equal_samples": 403004,
+        "samples": 576000,
+        "passes_1e_minus6": false,
+        "samples_over_1e_minus6": 133269,
+        "maximum_at_frame_channel": [
+          58148,
+          1
+        ]
+      },
+      "actual_vs_H1_actual": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "relative_rms_db": -589.8116383065437,
+        "mean_signed_error": 0.0,
+        "expected_rms": 0.3094438924232101,
+        "audio_bytes_equal": true,
+        "equal_samples": 576000,
+        "different_samples": 0,
+        "numerically_equal_samples": 576000,
+        "samples": 576000,
+        "passes_1e_minus6": true,
+        "samples_over_1e_minus6": 0,
+        "maximum_at_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "raw_audio_sha256": "a318d1252f82bfbf269e5e8e959fd51370a1fac5e9dbc8585945607eae025c3a"
+    },
+    {
+      "role": "h2-arm64",
+      "name": "hot-events-48000",
+      "family": "hot-events",
+      "rate": 48000,
+      "frames": 288000,
+      "block": 128,
+      "case": "F71",
+      "key": "hot-events-48000/F71/probe.wav",
+      "actual_vs_known_H2_native": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "relative_rms_db": -596.1897399751874,
+        "mean_signed_error": 0.0,
+        "expected_rms": 0.644892013793311,
+        "audio_bytes_equal": true,
+        "equal_samples": 576000,
+        "different_samples": 0,
+        "numerically_equal_samples": 576000,
+        "samples": 576000,
+        "passes_1e_minus6": true,
+        "samples_over_1e_minus6": 0,
+        "maximum_at_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "actual_vs_old_reference": {
+        "max_abs_error": 3.236532211303711e-05,
+        "rmse": 4.709400286122273e-06,
+        "relative_rms_db": -102.73039349040684,
+        "mean_signed_error": 5.644968193781413e-09,
+        "expected_rms": 0.6448894621343739,
+        "audio_bytes_equal": false,
+        "equal_samples": 217006,
+        "different_samples": 358994,
+        "numerically_equal_samples": 217006,
+        "samples": 576000,
+        "passes_1e_minus6": false,
+        "samples_over_1e_minus6": 250650,
+        "maximum_at_frame_channel": [
+          233883,
+          0
+        ]
+      },
+      "actual_vs_H1_actual": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "relative_rms_db": -596.1897399751874,
+        "mean_signed_error": 0.0,
+        "expected_rms": 0.644892013793311,
+        "audio_bytes_equal": true,
+        "equal_samples": 576000,
+        "different_samples": 0,
+        "numerically_equal_samples": 576000,
+        "samples": 576000,
+        "passes_1e_minus6": true,
+        "samples_over_1e_minus6": 0,
+        "maximum_at_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "raw_audio_sha256": "0a83ae5252e7db08dd9f1142df17c21eb6a9548f943c41d72df16d96e1de4fa1"
+    },
+    {
+      "role": "h2-arm64",
+      "name": "hot-events-96000",
+      "family": "hot-events",
+      "rate": 96000,
+      "frames": 576000,
+      "block": 128,
+      "case": "F0",
+      "key": "hot-events-96000/F0/probe.wav",
+      "actual_vs_known_H2_native": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "relative_rms_db": -589.922263198001,
+        "mean_signed_error": 0.0,
+        "expected_rms": 0.31341022405519325,
+        "audio_bytes_equal": true,
+        "equal_samples": 1152000,
+        "different_samples": 0,
+        "numerically_equal_samples": 1152000,
+        "samples": 1152000,
+        "passes_1e_minus6": true,
+        "samples_over_1e_minus6": 0,
+        "maximum_at_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "actual_vs_old_reference": {
+        "max_abs_error": 7.319450378417969e-05,
+        "rmse": 1.4256694013190682e-05,
+        "relative_rms_db": -86.84158768306622,
+        "mean_signed_error": 1.831944371479735e-08,
+        "expected_rms": 0.3133994375634386,
+        "audio_bytes_equal": false,
+        "equal_samples": 811246,
+        "different_samples": 340754,
+        "numerically_equal_samples": 811246,
+        "samples": 1152000,
+        "passes_1e_minus6": false,
+        "samples_over_1e_minus6": 267723,
+        "maximum_at_frame_channel": [
+          91302,
+          1
+        ]
+      },
+      "actual_vs_H1_actual": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "relative_rms_db": -589.922263198001,
+        "mean_signed_error": 0.0,
+        "expected_rms": 0.31341022405519325,
+        "audio_bytes_equal": true,
+        "equal_samples": 1152000,
+        "different_samples": 0,
+        "numerically_equal_samples": 1152000,
+        "samples": 1152000,
+        "passes_1e_minus6": true,
+        "samples_over_1e_minus6": 0,
+        "maximum_at_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "raw_audio_sha256": "38ebcc3c2cdefe17875f978b853cd0119c675e741c8c44efae0c118c52bbcf84"
+    },
+    {
+      "role": "h2-arm64",
+      "name": "hot-events-96000",
+      "family": "hot-events",
+      "rate": 96000,
+      "frames": 576000,
+      "block": 128,
+      "case": "F71",
+      "key": "hot-events-96000/F71/probe.wav",
+      "actual_vs_known_H2_native": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "relative_rms_db": -596.3359788537368,
+        "mean_signed_error": 0.0,
+        "expected_rms": 0.6558415731233768,
+        "audio_bytes_equal": true,
+        "equal_samples": 1152000,
+        "different_samples": 0,
+        "numerically_equal_samples": 1152000,
+        "samples": 1152000,
+        "passes_1e_minus6": true,
+        "samples_over_1e_minus6": 0,
+        "maximum_at_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "actual_vs_old_reference": {
+        "max_abs_error": 3.820657730102539e-05,
+        "rmse": 4.7035077780498665e-06,
+        "relative_rms_db": -102.88750809691913,
+        "mean_signed_error": 6.714011579174358e-09,
+        "expected_rms": 0.6558390492468961,
+        "audio_bytes_equal": false,
+        "equal_samples": 443995,
+        "different_samples": 708005,
+        "numerically_equal_samples": 443995,
+        "samples": 1152000,
+        "passes_1e_minus6": false,
+        "samples_over_1e_minus6": 503641,
+        "maximum_at_frame_channel": [
+          12504,
+          0
+        ]
+      },
+      "actual_vs_H1_actual": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "relative_rms_db": -596.3359788537368,
+        "mean_signed_error": 0.0,
+        "expected_rms": 0.6558415731233768,
+        "audio_bytes_equal": true,
+        "equal_samples": 1152000,
+        "different_samples": 0,
+        "numerically_equal_samples": 1152000,
+        "samples": 1152000,
+        "passes_1e_minus6": true,
+        "samples_over_1e_minus6": 0,
+        "maximum_at_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "raw_audio_sha256": "7b1217ff0a13bd0ecb263b70c485785560fab0213efed2a14e60dc35e4e299dd"
+    },
+    {
+      "role": "h2-x86_64",
+      "name": "hot-events-48000",
+      "family": "hot-events",
+      "rate": 48000,
+      "frames": 288000,
+      "block": 128,
+      "case": "F0",
+      "key": "hot-events-48000/F0/probe.wav",
+      "actual_vs_known_H2_native": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "relative_rms_db": -589.8116383065437,
+        "mean_signed_error": 0.0,
+        "expected_rms": 0.3094438924232101,
+        "audio_bytes_equal": true,
+        "equal_samples": 576000,
+        "different_samples": 0,
+        "numerically_equal_samples": 576000,
+        "samples": 576000,
+        "passes_1e_minus6": true,
+        "samples_over_1e_minus6": 0,
+        "maximum_at_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "actual_vs_old_reference": {
+        "max_abs_error": 7.367134094238281e-05,
+        "rmse": 1.418773752492269e-05,
+        "relative_rms_db": -86.77307193819513,
+        "mean_signed_error": -1.3613903589374396e-08,
+        "expected_rms": 0.30943308149670407,
+        "audio_bytes_equal": false,
+        "equal_samples": 403004,
+        "different_samples": 172996,
+        "numerically_equal_samples": 403004,
+        "samples": 576000,
+        "passes_1e_minus6": false,
+        "samples_over_1e_minus6": 133269,
+        "maximum_at_frame_channel": [
+          58148,
+          1
+        ]
+      },
+      "actual_vs_H1_actual": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "relative_rms_db": -589.8116383065437,
+        "mean_signed_error": 0.0,
+        "expected_rms": 0.3094438924232101,
+        "audio_bytes_equal": true,
+        "equal_samples": 576000,
+        "different_samples": 0,
+        "numerically_equal_samples": 576000,
+        "samples": 576000,
+        "passes_1e_minus6": true,
+        "samples_over_1e_minus6": 0,
+        "maximum_at_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "raw_audio_sha256": "a318d1252f82bfbf269e5e8e959fd51370a1fac5e9dbc8585945607eae025c3a"
+    },
+    {
+      "role": "h2-x86_64",
+      "name": "hot-events-48000",
+      "family": "hot-events",
+      "rate": 48000,
+      "frames": 288000,
+      "block": 128,
+      "case": "F71",
+      "key": "hot-events-48000/F71/probe.wav",
+      "actual_vs_known_H2_native": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "relative_rms_db": -596.1897399751874,
+        "mean_signed_error": 0.0,
+        "expected_rms": 0.644892013793311,
+        "audio_bytes_equal": true,
+        "equal_samples": 576000,
+        "different_samples": 0,
+        "numerically_equal_samples": 576000,
+        "samples": 576000,
+        "passes_1e_minus6": true,
+        "samples_over_1e_minus6": 0,
+        "maximum_at_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "actual_vs_old_reference": {
+        "max_abs_error": 3.236532211303711e-05,
+        "rmse": 4.709400286122273e-06,
+        "relative_rms_db": -102.73039349040684,
+        "mean_signed_error": 5.644968193781413e-09,
+        "expected_rms": 0.6448894621343739,
+        "audio_bytes_equal": false,
+        "equal_samples": 217006,
+        "different_samples": 358994,
+        "numerically_equal_samples": 217006,
+        "samples": 576000,
+        "passes_1e_minus6": false,
+        "samples_over_1e_minus6": 250650,
+        "maximum_at_frame_channel": [
+          233883,
+          0
+        ]
+      },
+      "actual_vs_H1_actual": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "relative_rms_db": -596.1897399751874,
+        "mean_signed_error": 0.0,
+        "expected_rms": 0.644892013793311,
+        "audio_bytes_equal": true,
+        "equal_samples": 576000,
+        "different_samples": 0,
+        "numerically_equal_samples": 576000,
+        "samples": 576000,
+        "passes_1e_minus6": true,
+        "samples_over_1e_minus6": 0,
+        "maximum_at_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "raw_audio_sha256": "0a83ae5252e7db08dd9f1142df17c21eb6a9548f943c41d72df16d96e1de4fa1"
+    },
+    {
+      "role": "h2-x86_64",
+      "name": "hot-events-96000",
+      "family": "hot-events",
+      "rate": 96000,
+      "frames": 576000,
+      "block": 128,
+      "case": "F0",
+      "key": "hot-events-96000/F0/probe.wav",
+      "actual_vs_known_H2_native": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "relative_rms_db": -589.922263198001,
+        "mean_signed_error": 0.0,
+        "expected_rms": 0.31341022405519325,
+        "audio_bytes_equal": true,
+        "equal_samples": 1152000,
+        "different_samples": 0,
+        "numerically_equal_samples": 1152000,
+        "samples": 1152000,
+        "passes_1e_minus6": true,
+        "samples_over_1e_minus6": 0,
+        "maximum_at_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "actual_vs_old_reference": {
+        "max_abs_error": 7.319450378417969e-05,
+        "rmse": 1.4256694013190682e-05,
+        "relative_rms_db": -86.84158768306622,
+        "mean_signed_error": 1.831944371479735e-08,
+        "expected_rms": 0.3133994375634386,
+        "audio_bytes_equal": false,
+        "equal_samples": 811246,
+        "different_samples": 340754,
+        "numerically_equal_samples": 811246,
+        "samples": 1152000,
+        "passes_1e_minus6": false,
+        "samples_over_1e_minus6": 267723,
+        "maximum_at_frame_channel": [
+          91302,
+          1
+        ]
+      },
+      "actual_vs_H1_actual": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "relative_rms_db": -589.922263198001,
+        "mean_signed_error": 0.0,
+        "expected_rms": 0.31341022405519325,
+        "audio_bytes_equal": true,
+        "equal_samples": 1152000,
+        "different_samples": 0,
+        "numerically_equal_samples": 1152000,
+        "samples": 1152000,
+        "passes_1e_minus6": true,
+        "samples_over_1e_minus6": 0,
+        "maximum_at_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "raw_audio_sha256": "38ebcc3c2cdefe17875f978b853cd0119c675e741c8c44efae0c118c52bbcf84"
+    },
+    {
+      "role": "h2-x86_64",
+      "name": "hot-events-96000",
+      "family": "hot-events",
+      "rate": 96000,
+      "frames": 576000,
+      "block": 128,
+      "case": "F71",
+      "key": "hot-events-96000/F71/probe.wav",
+      "actual_vs_known_H2_native": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "relative_rms_db": -596.3359788537368,
+        "mean_signed_error": 0.0,
+        "expected_rms": 0.6558415731233768,
+        "audio_bytes_equal": true,
+        "equal_samples": 1152000,
+        "different_samples": 0,
+        "numerically_equal_samples": 1152000,
+        "samples": 1152000,
+        "passes_1e_minus6": true,
+        "samples_over_1e_minus6": 0,
+        "maximum_at_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "actual_vs_old_reference": {
+        "max_abs_error": 3.820657730102539e-05,
+        "rmse": 4.7035077780498665e-06,
+        "relative_rms_db": -102.88750809691913,
+        "mean_signed_error": 6.714011579174358e-09,
+        "expected_rms": 0.6558390492468961,
+        "audio_bytes_equal": false,
+        "equal_samples": 443995,
+        "different_samples": 708005,
+        "numerically_equal_samples": 443995,
+        "samples": 1152000,
+        "passes_1e_minus6": false,
+        "samples_over_1e_minus6": 503641,
+        "maximum_at_frame_channel": [
+          12504,
+          0
+        ]
+      },
+      "actual_vs_H1_actual": {
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "relative_rms_db": -596.3359788537368,
+        "mean_signed_error": 0.0,
+        "expected_rms": 0.6558415731233768,
+        "audio_bytes_equal": true,
+        "equal_samples": 1152000,
+        "different_samples": 0,
+        "numerically_equal_samples": 1152000,
+        "samples": 1152000,
+        "passes_1e_minus6": true,
+        "samples_over_1e_minus6": 0,
+        "maximum_at_frame_channel": [
+          0,
+          0
+        ]
+      },
+      "raw_audio_sha256": "7b1217ff0a13bd0ecb263b70c485785560fab0213efed2a14e60dc35e4e299dd"
+    }
+  ],
+  "hot_reference_residuals_unchanged_from_H1": true,
+  "metadata_caveat": "Initialpublichostcachenormalizedwordsandrequestedeventwordscheckedexactly. Eventmetadataisrequestedvalues;hosteventreadbacktolerance1e-5isnotclaimedexactreadback.",
+  "not_whole_plugin_identity": true
+}
