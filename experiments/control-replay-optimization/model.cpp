@@ -192,6 +192,27 @@ float smoothFloatSteps(float seed, float target, float decay, uint64_t steps) {
     }
     return state;
 }
+struct ReplayPair {float first,second;};
+inline ReplayPair replayPair(float seedA,float targetA,float seedB,float targetB,float decay,uint64_t steps) {
+    float a=seedA,b=seedB;
+    if(!steps)return {a,b};
+    const bool doneA=replayDefinitelyAbsorbed(seedA,targetA,decay,steps);
+    const bool doneB=replayDefinitelyAbsorbed(seedB,targetB,decay,steps);
+    if(doneA&&doneB)return {targetA,targetB};
+    if(doneA)a=targetA;
+    if(doneB)b=targetB;
+    for(uint64_t n=0;n<steps;) {
+        const uint64_t count=std::min(uint64_t(8),steps-n);
+        for(uint64_t i=0;i<count;++i) {
+            a=smoothFloat(a,targetA,decay);
+            b=smoothFloat(b,targetB,decay);
+        }
+        n+=count;
+        // Extra iterations after absorption are exact target-word operations.
+        if(std::memcmp(&a,&targetA,4)==0&&std::memcmp(&b,&targetB,4)==0)break;
+    }
+    return {a,b};
+}
 }
 
 
@@ -460,8 +481,15 @@ public:
             if(compWasAsleep && compAwake) {
                 if(compQuiet>=static_cast<uint64_t>(sampleRate)) { makeupDbState=targetMakeupDb;thresholdState=targetThreshold; }
                 else {
-                    if(!makeupHistory.matches(compQuiet)) makeupDbState=smoothFloatSteps(1.f,targetMakeupDb,controlDecay,compQuiet);
-                    if(!thresholdHistory.matches(compQuiet)) thresholdState=smoothFloatSteps(1.f,targetThreshold,controlDecay,compQuiet);
+                    const bool replayMakeup=!makeupHistory.matches(compQuiet);
+                    const bool replayThreshold=!thresholdHistory.matches(compQuiet);
+                    if(replayMakeup && replayThreshold) {
+                        const auto pair=replayPair(1.f,targetMakeupDb,1.f,targetThreshold,controlDecay,compQuiet);
+                        makeupDbState=pair.first;thresholdState=pair.second;
+                    } else {
+                        if(replayMakeup) makeupDbState=smoothFloatSteps(1.f,targetMakeupDb,controlDecay,compQuiet);
+                        if(replayThreshold) thresholdState=smoothFloatSteps(1.f,targetThreshold,controlDecay,compQuiet);
+                    }
                 }
             }
             for(int n=0;n<count;++n) {

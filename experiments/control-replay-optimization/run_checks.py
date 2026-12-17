@@ -29,6 +29,10 @@ def main():
     first = model.index('struct ReplayHistory')
     last = model.index('\n};', first) + 4
     assert (ROOT / 'history-functions.h').read_text().endswith(model[first:last])
+    first = model.index('struct ReplayPair')
+    marker = '    return {a,b};\n}\n'
+    last = model.index(marker, first) + len(marker)
+    assert (ROOT / 'PairReplay.h').read_text().endswith(model[first:last])
     flags = ['-std=c++17', '-O2', '-fno-fast-math', '-ffp-contract=off',
              '-fno-associative-math']
     if sys.platform == 'darwin':
@@ -42,7 +46,7 @@ def main():
             env['ASAN_OPTIONS'] = 'detect_leaks=0:halt_on_error=1'
         env['UBSAN_OPTIONS'] = 'halt_on_error=1'
     records = []
-    for name, extra in [('check_certificate', [str(args.cases)]), ('check_history', [])]:
+    for name, extra in [('check_certificate', [str(args.cases)]), ('check_history', []), ('check_pair', [])]:
         exe = build / name
         command = [args.compiler, *flags, str(ROOT / (name + '.cpp')), '-o', str(exe)]
         subprocess.run(command, check=True, env=env)

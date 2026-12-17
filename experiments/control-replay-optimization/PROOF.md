@@ -42,6 +42,14 @@ The box is smaller than `t/2`. Float32 spacing throughout it is at least half th
 
 If requested N is at least the resulting finite integer bound, returning the exact target operand is identical to executing the original replay. Otherwise the original loop executes unchanged. No approximation, truncation of a nonabsorbed trajectory or change to the reset seed occurs.
 
+## 3. Replay the independent makeup and threshold states together
+
+When both provenance checks require replay, the two independent controls share the same compQuiet count. The candidate evaluates their unchanged smoothFloat steps in one loop, in batches of up to eight, instead of separate complete loops. Neither state's values enter the other recurrence. Each final result is therefore the same literal replay by induction.
+
+The exact target word is absorbing. Performing up to seven additional target-word operations after one state finishes cannot change its final word, including signed zero. Each absorption certificate can independently replace a lane with its proved final target; the other lane's computation remains unchanged. Checks occur only after a completed batch, and N=0 still returns both original seed words. Ordinary active processing loops are untouched.
+
+The source performs this pairing only when both controls need replay. A valid live-history state is not overwritten by an unrelated seed replay. This introduces no SIMD-specific source or architecture requirement; the compiler may execute the independent operations in parallel.
+
 ## Limits
 
 Neither shortcut proves a small callback cost for **every** possible prefix and target change. In particular, a target change immediately before a shorter wake can invalidate reuse while N remains below the conservative absorption bound. That case still executes the inherited replay. Additional shorter-prefix timing must be kept separate from the original 0.75-second fixture. Passing the latter alone cannot establish general real-time safety or justify deploying H3.

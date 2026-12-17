@@ -40,10 +40,35 @@
      float state=seed;
      for(uint64_t n=0;n<steps;++n) {
          state=smoothFloat(state,target,decay);
-@@ -163,6 +194,25 @@
+@@ -161,8 +192,48 @@
+     }
+     return state;
  }
- }
- 
+-}
+-
++struct ReplayPair {float first,second;};
++inline ReplayPair replayPair(float seedA,float targetA,float seedB,float targetB,float decay,uint64_t steps) {
++    float a=seedA,b=seedB;
++    if(!steps)return {a,b};
++    const bool doneA=replayDefinitelyAbsorbed(seedA,targetA,decay,steps);
++    const bool doneB=replayDefinitelyAbsorbed(seedB,targetB,decay,steps);
++    if(doneA&&doneB)return {targetA,targetB};
++    if(doneA)a=targetA;
++    if(doneB)b=targetB;
++    for(uint64_t n=0;n<steps;) {
++        const uint64_t count=std::min(uint64_t(8),steps-n);
++        for(uint64_t i=0;i<count;++i) {
++            a=smoothFloat(a,targetA,decay);
++            b=smoothFloat(b,targetB,decay);
++        }
++        n+=count;
++        // Extra iterations after absorption are exact target-word operations.
++        if(std::memcmp(&a,&targetA,4)==0&&std::memcmp(&b,&targetB,4)==0)break;
++    }
++    return {a,b};
++}
++}
++
 +
 +
 +// Provenance for the ordinary smoother that already runs during silence.
@@ -66,7 +91,7 @@
  
  // Each stereo stage wakes on its input and sleeps only after one second
  // with both input and output below the measured public -100 dB boundary.
-@@ -280,6 +330,7 @@
+@@ -280,6 +351,7 @@
  
          measuredHpPhase[0]=measuredHpPhase[1]=0;
          idleGates = {};
@@ -74,7 +99,7 @@
          envelope = 0; thresholdState = 1.f;
          activated = false; frameCount = 0; startupPhase = 0;
          for (auto& channel : filters) for (auto& filter : channel) filter.reset();
-@@ -305,6 +356,9 @@
+@@ -305,6 +377,9 @@
          const float targetMakeupDb=std::fma(39.f,static_cast<float>(fatness),1.f);
          const float targetKnee=std::fma(.1f,static_cast<float>(color),.9f);
          const float targetThreshold=static_cast<float>(db(-34*fatness));
@@ -84,7 +109,7 @@
          struct Controls {
              double inGain, fatGain, rawMakeup, outGain;
              float threshold,knee;
-@@ -389,12 +443,13 @@
+@@ -389,12 +464,13 @@
              const bool gainAwake=idleGates[3].begin(a[0],a[1],count);
              if(gainWasAsleep && gainAwake) {
                  if(gainQuiet>=static_cast<uint64_t>(sampleRate)) inputGainState=static_cast<float>(targetInputGain);
@@ -99,18 +124,25 @@
              for(int ch=0;ch<2;++ch)for(int n=0;n<count;++n)
                  b[ch][n]=gainAwake?a[ch][n]*p[n].inGain:a[ch][n];
              idleGates[3].end(a[0],a[1],b[0],b[1],count,sampleRate);
-@@ -405,8 +460,8 @@
+@@ -405,8 +481,15 @@
              if(compWasAsleep && compAwake) {
                  if(compQuiet>=static_cast<uint64_t>(sampleRate)) { makeupDbState=targetMakeupDb;thresholdState=targetThreshold; }
                  else {
 -                    makeupDbState=smoothFloatSteps(1.f,targetMakeupDb,controlDecay,compQuiet);
 -                    thresholdState=smoothFloatSteps(1.f,targetThreshold,controlDecay,compQuiet);
-+                    if(!makeupHistory.matches(compQuiet)) makeupDbState=smoothFloatSteps(1.f,targetMakeupDb,controlDecay,compQuiet);
-+                    if(!thresholdHistory.matches(compQuiet)) thresholdState=smoothFloatSteps(1.f,targetThreshold,controlDecay,compQuiet);
++                    const bool replayMakeup=!makeupHistory.matches(compQuiet);
++                    const bool replayThreshold=!thresholdHistory.matches(compQuiet);
++                    if(replayMakeup && replayThreshold) {
++                        const auto pair=replayPair(1.f,targetMakeupDb,1.f,targetThreshold,controlDecay,compQuiet);
++                        makeupDbState=pair.first;thresholdState=pair.second;
++                    } else {
++                        if(replayMakeup) makeupDbState=smoothFloatSteps(1.f,targetMakeupDb,controlDecay,compQuiet);
++                        if(replayThreshold) thresholdState=smoothFloatSteps(1.f,targetThreshold,controlDecay,compQuiet);
++                    }
                  }
              }
              for(int n=0;n<count;++n) {
-@@ -433,6 +488,7 @@
+@@ -433,6 +516,7 @@
                      }
                  }
              }
@@ -118,7 +150,7 @@
              idleGates[4].end(a[0],a[1],b[0],b[1],count,sampleRate);
              for(int ch=0;ch<2;++ch)std::copy(b[ch],b[ch]+count,a[ch]);
              const bool limitAwake=idleGates[5].begin(a[0],a[1],count);
-@@ -467,6 +523,7 @@
+@@ -467,6 +551,7 @@
      }
      // HP1, HP2, Color, Input Gain, compressor/makeup, limiter.
      std::array<IdleGate,6> idleGates{};
