@@ -66,6 +66,16 @@ The boundary is inclusive exactly when `((D-k)&1) == T`. An even stride preserve
 
 Outside a common binade, `IntegerReplay.h` can derive a fixed integer rounding bias for each state-index parity while both the state and rounded subtraction remain in fixed binades. It checks exact representability of the derived constants, integer arithmetic bounds and binade boundaries. Exact floor/ceiling limits bound a constant-stride run; explicit Float32 endpoint operations verify its final boundary. Even strides and two-odd-step cycles are handled separately. This more expensive shortcut is attempted only for small decay coefficients and sufficiently stable strides; otherwise the batched original float steps continue.
 
+## Stereo filter lanes preserve the scalar transition
+
+`StereoBiquad.h` places LEFT and RIGHT in separate SIMD lanes. Coefficients are shared exactly as in the scalar loop. Every initial multiply and subsequent explicit FMA has the same operands, precision and order within its lane. No horizontal arithmetic or cross-channel state is introduced. The new loop interleaves independent per-channel transitions; it does not reorder arithmetic within either channel.
+
+The measured Float kernel retains its separate first multiply, Float coefficient/state casts and all four following FMAs. A nonfinite result resets only its own channel, with the same positive-zero output and state words. For zero frames nothing changes. A one-frame block uses the scalar kernel, preserving arbitrary old Double state copies; after two measured samples all four carried values have the same Float representation as the original loop. The last coefficient object is preserved.
+
+The Double kernel retains `fma(b0, x, b1*x1)` and its three subsequent FMAs. A channel satisfying the exact unity condition returns the original input word. Its y2 receives old x1, as in the scalar shortcut, including when numeric equality joins opposite signed zeros. A mixed pair selects the original transition independently for each lane. The coefficient accessor only reads the already prepared frame coefficients and has no observable side effects.
+
+Float SIMD is available with Clang elementwise FMA; Double SIMD is enabled on AArch64/x86-64. Other paths retain the original scalar loop. The source/build checks cover both ARM binaries; exact audio and kernel execution were measured on native ARM Mac, not ARM32 or MPC hardware. Kernel tests compare every output and complete final filter object under default and denormal-flushing modes, including 0/1/2-frame blocks, changing coefficients, independent clipping resets and mixed unity/signed-zero state. The numerical proof and measurements use the calibrated processor's normal FP environment; arbitrary host rounding-mode changes are not claimed as reference behavior.
+
 ## Validation limits
 
 Construction checks compare these kernels with literal replay over supported rates, random targets, signed zeros, step boundaries and exact rounding ties. Full processor checks test both normal and sanitizer builds with distinct original/optimized class names, preventing weak-symbol interposition. Recorded full outputs are compared as Float32 words, with no alignment shift, normalization or fitted delay.

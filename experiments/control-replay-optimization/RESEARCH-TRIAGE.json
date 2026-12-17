@@ -1,0 +1,315 @@
+{
+  "region_replay": {
+    "status": "NOT_PROMOTED_NO_USEFUL_CPU_GAIN_ESTABLISHED",
+    "helper_sha256": "bb4585362c350aca5b1cb24f5d2350d6658cda242a969bda48f6ef3f4d988cf1",
+    "construction_v1": [
+      {
+        "command": [
+          "clang++",
+          "-std=c++17",
+          "-O2",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-fno-associative-math",
+          "-nostdinc++",
+          "-isysroot",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+          "-isystem",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+          "/Users/cnolet/Documents/New project 2/FATSTACK-cpu-optimization-20261216-side/region-replay-20261217/check_region.cpp",
+          "-o",
+          "/Users/cnolet/Documents/New project 2/FATSTACK-cpu-optimization-20261216-side/region-replay-20261217/region"
+        ],
+        "returncode": 0,
+        "stdout": "PASS region cases=10000 covered=9955 walked_steps=3076155\n",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "clang++",
+          "-std=c++17",
+          "-O2",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-fno-associative-math",
+          "-nostdinc++",
+          "-isysroot",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+          "-isystem",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+          "/Users/cnolet/Documents/New project 2/FATSTACK-cpu-optimization-20261216-side/region-replay-20261217/helpers/check_integer.cpp",
+          "-o",
+          "/Users/cnolet/Documents/New project 2/FATSTACK-cpu-optimization-20261216-side/region-replay-20261217/integer"
+        ],
+        "returncode": 0,
+        "stdout": "PASS cases=10000 requested_steps=2885974390\nrate 8000 slow_us 13.258 fast_us 9.579\nrate 44100 slow_us 63.673 fast_us 36.435\nrate 48000 slow_us 69.094 fast_us 38.538\nrate 96000 slow_us 129.977 fast_us 63.862\nrate 176400 slow_us 226.627 fast_us 94.912\nrate 192000 slow_us 249.698 fast_us 105.665\nrate 352800 slow_us 427.915 fast_us 141.231\nrate 384000 slow_us 453.979 fast_us 147.819\nrate 768000 slow_us 863.504 fast_us 228.171\nrate 1536000 slow_us 1582.196 fast_us 374.658\nrate 3072000 slow_us 2891.504 fast_us 601.938\n",
+        "stderr": ""
+      }
+    ],
+    "construction_v2": [
+      {
+        "command": [
+          "clang++",
+          "-std=c++17",
+          "-O2",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-fno-associative-math",
+          "-nostdinc++",
+          "-isysroot",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+          "-isystem",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+          "/Users/cnolet/Documents/New project 2/FATSTACK-cpu-optimization-20261216-side/region-replay-20261217/check_region.cpp",
+          "-o",
+          "/Users/cnolet/Documents/New project 2/FATSTACK-cpu-optimization-20261216-side/region-replay-20261217/region"
+        ],
+        "returncode": 0,
+        "stdout": "PASS region cases=10000 covered=9955 walked_steps=3076155\n",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "clang++",
+          "-std=c++17",
+          "-O2",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-fno-associative-math",
+          "-nostdinc++",
+          "-isysroot",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+          "-isystem",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+          "/Users/cnolet/Documents/New project 2/FATSTACK-cpu-optimization-20261216-side/region-replay-20261217/helpers/check_integer.cpp",
+          "-o",
+          "/Users/cnolet/Documents/New project 2/FATSTACK-cpu-optimization-20261216-side/region-replay-20261217/integer"
+        ],
+        "returncode": 0,
+        "stdout": "PASS cases=10000 requested_steps=2885974390\nrate 8000 slow_us 18.365 fast_us 13.208\nrate 44100 slow_us 88.569 fast_us 49.771\nrate 48000 slow_us 100.246 fast_us 52.938\nrate 96000 slow_us 180.875 fast_us 87.227\nrate 176400 slow_us 314.508 fast_us 129.702\nrate 192000 slow_us 337.344 fast_us 137.850\nrate 352800 slow_us 590.794 fast_us 191.260\nrate 384000 slow_us 631.133 fast_us 204.375\nrate 768000 slow_us 1183.902 fast_us 312.938\nrate 1536000 slow_us 2188.052 fast_us 506.973\nrate 3072000 slow_us 3980.506 fast_us 795.256\n",
+        "stderr": ""
+      }
+    ],
+    "timing_scope": "Helper microbenchmarks, not paired callback acceptance; no full processor promotion."
+  },
+  "settled_control_cache": {
+    "status": "NOT_PROMOTED_SMALL_GAIN_AND_RETAINED_STRESS_OUTLIERS",
+    "source_sha256": "6f8549f8c9c2cd4bc99621679b42662dbfddb0fd7c45d3f3f1ebf7b17b17541d",
+    "probe": {
+      "rows": [
+        {
+          "case": "wrapper_MPC_documented-r44100-x1-b32",
+          "quiet_seconds": 0.08,
+          "phase": "first_hot",
+          "max_ns": {
+            "previous": 14167,
+            "candidate": 22167
+          },
+          "median_ns": {
+            "previous": 13667,
+            "candidate": 13958
+          }
+        },
+        {
+          "case": "wrapper_MPC_documented-r44100-x1-b32",
+          "quiet_seconds": 0.08,
+          "phase": "active",
+          "max_ns": {
+            "previous": 4375,
+            "candidate": 17000
+          },
+          "median_ns": {
+            "previous": 3209.0,
+            "candidate": 3312.5
+          }
+        },
+        {
+          "case": "wrapper_MPC_documented-r44100-x1-b32",
+          "quiet_seconds": 0.75,
+          "phase": "first_hot",
+          "max_ns": {
+            "previous": 5292,
+            "candidate": 5167
+          },
+          "median_ns": {
+            "previous": 5000,
+            "candidate": 4791
+          }
+        },
+        {
+          "case": "wrapper_MPC_documented-r44100-x1-b32",
+          "quiet_seconds": 0.75,
+          "phase": "active",
+          "max_ns": {
+            "previous": 14459,
+            "candidate": 4042
+          },
+          "median_ns": {
+            "previous": 3250.0,
+            "candidate": 3083.0
+          }
+        },
+        {
+          "case": "wrapper_MPC_documented-r44100-x1-b128",
+          "quiet_seconds": 0.08,
+          "phase": "first_hot",
+          "max_ns": {
+            "previous": 27250,
+            "candidate": 23500
+          },
+          "median_ns": {
+            "previous": 22833,
+            "candidate": 22875
+          }
+        },
+        {
+          "case": "wrapper_MPC_documented-r44100-x1-b128",
+          "quiet_seconds": 0.08,
+          "phase": "active",
+          "max_ns": {
+            "previous": 21125,
+            "candidate": 15333
+          },
+          "median_ns": {
+            "previous": 11875.0,
+            "candidate": 11500.0
+          }
+        },
+        {
+          "case": "wrapper_MPC_documented-r44100-x1-b128",
+          "quiet_seconds": 0.75,
+          "phase": "first_hot",
+          "max_ns": {
+            "previous": 17875,
+            "candidate": 16500
+          },
+          "median_ns": {
+            "previous": 14750,
+            "candidate": 14542
+          }
+        },
+        {
+          "case": "wrapper_MPC_documented-r44100-x1-b128",
+          "quiet_seconds": 0.75,
+          "phase": "active",
+          "max_ns": {
+            "previous": 19417,
+            "candidate": 17250
+          },
+          "median_ns": {
+            "previous": 12020.5,
+            "candidate": 11500.0
+          }
+        },
+        {
+          "case": "wrapper_MPC_documented-r44100-x8-b32",
+          "quiet_seconds": 0.08,
+          "phase": "first_hot",
+          "max_ns": {
+            "previous": 132917,
+            "candidate": 107125
+          },
+          "median_ns": {
+            "previous": 107208,
+            "candidate": 103583
+          }
+        },
+        {
+          "case": "wrapper_MPC_documented-r44100-x8-b32",
+          "quiet_seconds": 0.08,
+          "phase": "active",
+          "max_ns": {
+            "previous": 45625,
+            "candidate": 41625
+          },
+          "median_ns": {
+            "previous": 37229.0,
+            "candidate": 36812.5
+          }
+        },
+        {
+          "case": "wrapper_MPC_documented-r44100-x8-b32",
+          "quiet_seconds": 0.75,
+          "phase": "first_hot",
+          "max_ns": {
+            "previous": 38542,
+            "candidate": 35542
+          },
+          "median_ns": {
+            "previous": 35083,
+            "candidate": 33875
+          }
+        },
+        {
+          "case": "wrapper_MPC_documented-r44100-x8-b32",
+          "quiet_seconds": 0.75,
+          "phase": "active",
+          "max_ns": {
+            "previous": 51500,
+            "candidate": 48000
+          },
+          "median_ns": {
+            "previous": 37958.0,
+            "candidate": 35833.5
+          }
+        },
+        {
+          "case": "raw_full_ABI-r384000-x1-b32",
+          "quiet_seconds": 0.08,
+          "phase": "first_hot",
+          "max_ns": {
+            "previous": 73625,
+            "candidate": 108959
+          },
+          "median_ns": {
+            "previous": 71041,
+            "candidate": 73417
+          }
+        },
+        {
+          "case": "raw_full_ABI-r384000-x1-b32",
+          "quiet_seconds": 0.08,
+          "phase": "active",
+          "max_ns": {
+            "previous": 2584,
+            "candidate": 5083
+          },
+          "median_ns": {
+            "previous": 1750.0,
+            "candidate": 1791.0
+          }
+        },
+        {
+          "case": "raw_full_ABI-r384000-x1-b32",
+          "quiet_seconds": 0.75,
+          "phase": "first_hot",
+          "max_ns": {
+            "previous": 3708,
+            "candidate": 7583
+          },
+          "median_ns": {
+            "previous": 3541,
+            "candidate": 3500
+          }
+        },
+        {
+          "case": "raw_full_ABI-r384000-x1-b32",
+          "quiet_seconds": 0.75,
+          "phase": "active",
+          "max_ns": {
+            "previous": 2083,
+            "candidate": 7416
+          },
+          "median_ns": {
+            "previous": 1750.0,
+            "candidate": 1625.0
+          }
+        }
+      ],
+      "all_audio_exact_to_previous": true,
+      "capture_count": 112,
+      "not_MPC_hardware": true
+    },
+    "scope": "Exploratory native callbacks only; not the final source or a broad audio validation."
+  }
+}

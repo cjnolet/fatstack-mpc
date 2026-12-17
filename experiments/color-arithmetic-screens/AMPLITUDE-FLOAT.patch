@@ -1,0 +1,11 @@
+--- baseline/model.cpp
++++ candidate/model.cpp
+@@ -140,7 +140,7 @@
+ Coefficients colorFilter(double rate, double frequency, double gainDb) {
+     // Measured constant-bandwidth peak; formulas follow the RBJ EQ cookbook.
+     const double w = 2 * pi * std::min(frequency, rate * .45) / rate, sine = std::sin(w), cosine = std::cos(w);
+-    const double amplitude = std::pow(10.0, gainDb / 40);
++    const double amplitude = static_cast<double>(std::pow(10.f, static_cast<float>(gainDb) / 40.f));
+     const double alpha = sine * std::sinh((std::log(2.0) / 2) * 1.893 * w / sine);
+     const double scale = 1 / (1 + alpha / amplitude);
+     return {std::fma(alpha, amplitude, 1.0) * scale, -2 * cosine * scale,
