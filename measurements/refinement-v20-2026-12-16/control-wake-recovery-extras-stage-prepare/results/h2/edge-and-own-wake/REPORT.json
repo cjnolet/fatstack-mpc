@@ -1,0 +1,44 @@
+{
+  "operation": "run:h2:edge-and-own-wake",
+  "source_lock_sha256": "02624b61db98d8c7fb3fa06d8b8dfd81884d00e863c14ed200d9919162927e5e",
+  "run_receipt_sha256": "270b542d2910f02a274ce287123b505272549242fe786a69761f2bfe79dcc989",
+  "report": {
+    "db_lookup_max_relative_error": 3.57965457276066e-09,
+    "compression_lookup_max_relative_error": 1.273717509242545e-08,
+    "limiter_lookup_max_absolute_error": 3.628647060605061e-08,
+    "stress_frames": 1863400,
+    "sample_checks": 3726800,
+    "inplace_sample_checks": 304920,
+    "inplace_maximum_absolute_error": 0,
+    "output_peak": 1.972420692443848,
+    "sanitizers": "address,undefined",
+    "status": "PASS"
+  },
+  "edge": {
+    "edge_frames": 5050660,
+    "edge_process_calls": 58460,
+    "edge_sample_comparisons": 7575990,
+    "edge_guard_checks": 2829312,
+    "zero_frame_null_buffer_calls": 484,
+    "mono_to_stereo_sample_checks": 1262665,
+    "rate_io_cases": 44,
+    "edge_inplace_maximum_absolute_error": 0,
+    "status": "PASS"
+  },
+  "own_wake_and_fixtures": {
+    "own_wake_cases": 9,
+    "first_wake_sample_checks": 18,
+    "first_wake_max_error": 0,
+    "own_wake_reset_alias_sample_checks": 1920,
+    "idle_contract_checks": 35,
+    "frozen_public_fixture_cases": 32,
+    "fixture_sample_checks": 734476,
+    "fixture_exact_samples": 728064,
+    "fixture_max_raw_error": 1.000000045813705e-18,
+    "fixture_alias_checks": 367238,
+    "fixture_alias_max_error": 0,
+    "status": "PASS"
+  },
+  "original_assertions_and_declared_fixture_tolerances_unchanged": true,
+  "no_production_promotion_or_reference_identity_claim": true
+}

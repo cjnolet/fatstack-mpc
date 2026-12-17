@@ -1,0 +1,19 @@
+{
+  "presentation_only": true,
+  "attempts": [
+    {
+      "interpreter": "pinned SDK Python",
+      "script": "plot_startup.py",
+      "failure": "ModuleNotFoundError: No module named matplotlib",
+      "failed_before_audio_read": true
+    },
+    {
+      "interpreter": "PATH python3",
+      "command": "import matplotlib; import numpy; import scipy",
+      "failure": "ModuleNotFoundError: No module named matplotlib",
+      "failed_before_audio_read": true
+    }
+  ],
+  "no_model_metrics_gates_or_runtime_change": true,
+  "no_figure_produced": true
+}

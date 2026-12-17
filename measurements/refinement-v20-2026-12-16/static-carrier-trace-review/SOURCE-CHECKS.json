@@ -1,0 +1,102 @@
+{
+  "status": "INDEPENDENT_SOURCE_METADATA_CHECKS_PASS_NO_EXECUTION_AUTHORITY",
+  "all_source_metadata_checks_pass": true,
+  "source_preparation_sha256": "3fd25e564accaea02eeba799e2e6e3fb258a24e09659d33d4f67b2da81cd8770",
+  "source_lock_sha256": "b1dcece4f8364421a7560828976e8a9b8d7e930ac44f5a414a741914679c4321",
+  "locked_packet_source_files_verified": 14,
+  "reused_instrumentation_source_files_verified": 39,
+  "reused_toolchain_hashes_verified_without_execution": 3,
+  "references_verified": {
+    "instrumentation_preparation": {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/owned-startup-trace/SOURCE-PREPARATION.json",
+      "sha256": "0e6601a9d81608cd7977c9c1c8ef5def277936a6215c6db281bb06cb67a5c4fc"
+    },
+    "instrumented_model": {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/owned-startup-trace/instrumented/model.cpp",
+      "sha256": "728a9ed3faf0df6e0e54b31ea60754ab4c3c27cd8dd886cd67d6eae55cb014e4"
+    },
+    "instrumented_bridge": {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/owned-startup-trace/instrumented/bridge.cpp",
+      "sha256": "40a76571f641e6ad12ecda02e68fa286f8d6faab046d3b95bc89160bafbf09d4"
+    },
+    "canonical_model": {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/owned-startup-trace/canonical209/model.cpp",
+      "sha256": "094ab6adf4a71f3d5a1e1dfc22bfb137eb2d880c4c1735dfb26636ef736d7b5b"
+    },
+    "trace_columns": {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/owned-startup-trace/TRACE-COLUMNS.json",
+      "sha256": "48a90048b8e8baa50c99cf99905035e6e6b2e20b16dac23c3fe2585341b04128"
+    },
+    "original_build_commands": {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/owned-startup-trace/BUILD-COMMANDS.json",
+      "sha256": "8b454b1f34ffc641acd7ab0a7a989bcebc61a7bac98f183d531232f6ed1f0bf4"
+    },
+    "original_range_header": {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/owned-startup-trace/source209/OwnedStartupTrace.h",
+      "sha256": "531ceca3631d1d752e6f9f60f97bc9ae5782975099bc53e83125c8a20cd45421"
+    },
+    "static_metadata": {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v19-2026-12-16/static-history-diagnostic-jsonfix/RECORDS-METADATA.json",
+      "sha256": "6c490c7110baae238344c123cb4f6584816bde4d77fbd339112c99e1f9c0eefa"
+    },
+    "python_runtime": {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v19-2026-12-16/automation-localization/PYTHON-RUNTIME.json",
+      "sha256": "a923361c83dc26e38d56236b3997c0bdeabcd8221bbc366dd39d8a4983f6f73e"
+    },
+    "original_references": {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/owned-startup-trace/REFERENCES.json",
+      "sha256": "7d7c315ad0c3c16985f840f8cc62ec98e7ed9dd714e5208b34b42b5978bbfe28"
+    },
+    "artifact_lock": {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v19-2026-12-16/automation-localization/ARTIFACT-LOCK.json",
+      "sha256": "39054c78eee015fa5c217772cf1c29055962771a881ed9e4bc91a4732e390890"
+    },
+    "accepted_runtime_baseline": {
+      "path": "/Users/cnolet/.codex/worktrees/fatstack-scalar-028/FATSTACK/measurements/refinement-v17-2026-12-16/closeout/RUNTIME-BASELINE.json",
+      "sha256": "ff43226a7b2ca4fce7b8fc14853b55354dcb42b3c699ebe3994c42fbd0293be6"
+    }
+  },
+  "AST_parse_only_no_prepared_imports": {
+    "common.py": {
+      "sha256": "969111e7d726952acfb85f23ff2743b5cf74d591195f5e6cb832448b901b3506",
+      "AST_parse_pass": true,
+      "top_level_imports": [
+        "from pathlib import Path",
+        "import hashlib",
+        "import importlib.metadata",
+        "import json",
+        "import platform",
+        "import struct",
+        "import subprocess",
+        "import sys"
+      ]
+    },
+    "worker.py": {
+      "sha256": "3dccdc1b8af9652643ecfaf8dc65eea50368317de2b38f209ac38ba97704b1b6",
+      "AST_parse_pass": true,
+      "top_level_imports": [
+        "import argparse",
+        "import os",
+        "import sys",
+        "import common as c"
+      ]
+    },
+    "run.py": {
+      "sha256": "3520714139790d15ab42ac643d426c30a16d10ac872b4c185e11fdd1c953c569",
+      "AST_parse_pass": true,
+      "top_level_imports": [
+        "import argparse",
+        "import subprocess",
+        "import sys",
+        "import common as c"
+      ]
+    }
+  },
+  "20_original_case_metadata_bindings_and_initial_Float32_words_verified": true,
+  "PCM_and_trace_files_not_opened_even_for_hashing": true,
+  "two_header_deltas_exact_range_only": true,
+  "two_strict_build_commands_exact_overlay_and_output_only": true,
+  "all_76_columns_retained": true,
+  "future_stage_outputs_absent": true,
+  "no_prepared_import_compile_DSP_PCM_trace_Git_or_device_execution": true
+}

@@ -1,0 +1,46 @@
+{
+  "rows": [
+    {
+      "name": "candidate",
+      "command": [
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/.sdk-tools/host_sim",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/control-wake-recovery-mpc/project/mpc-skin/plugins/Fatstack/build/native/fatstack.dylib",
+        "test",
+        "--seconds",
+        "3"
+      ],
+      "returncode": 1,
+      "expected_only_volatile_meter_state_failure": true,
+      "failures": [
+        "param 7 \"In L\": saved 0.72669 but after effSetChunk it is 0.82522 (\"-5.5\")",
+        "param 8 \"In R\": saved 0.72669 but after effSetChunk it is 0.82522 (\"-5.5\")",
+        "param 9 \"Out L\": saved 0.73415 but after effSetChunk it is 0.68083 (\"-15.1\")",
+        "param 10 \"Out R\": saved 0.73415 but after effSetChunk it is 0.68083 (\"-15.1\")",
+        "state round-trip: 4 parameter(s) did not come back from the saved chunk"
+      ],
+      "log_sha256": "12beb08525267a9ac4865408ac79d6af7beb8bb02b933d182e6cd514d1950072"
+    },
+    {
+      "name": "full-ui21-h0",
+      "command": [
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/.sdk-tools/host_sim",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/control-wake-recovery-mpc/baselines/full-ui21-h0/build/native/fatstack.dylib",
+        "test",
+        "--seconds",
+        "3"
+      ],
+      "returncode": 1,
+      "expected_only_volatile_meter_state_failure": true,
+      "failures": [
+        "param 7 \"In L\": saved 0.72669 but after effSetChunk it is 0.82522 (\"-5.5\")",
+        "param 8 \"In R\": saved 0.72669 but after effSetChunk it is 0.82522 (\"-5.5\")",
+        "param 9 \"Out L\": saved 0.73415 but after effSetChunk it is 0.68083 (\"-15.1\")",
+        "param 10 \"Out R\": saved 0.73415 but after effSetChunk it is 0.68083 (\"-15.1\")",
+        "state round-trip: 4 parameter(s) did not come back from the saved chunk"
+      ],
+      "log_sha256": "3eb8acdf3cd739c278c88ab8c9febdb16d8fb1493348f932f4e6624c2862d4ee"
+    }
+  ],
+  "same_known_failure_reproduced_in_candidate_and_frozen_UI21": true,
+  "SDK_and_product_sources_unchanged": true
+}

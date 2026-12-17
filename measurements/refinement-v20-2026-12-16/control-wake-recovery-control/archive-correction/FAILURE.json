@@ -1,0 +1,18 @@
+{
+  "stage": "archive-storage-whitespace-check",
+  "returncode": 2,
+  "command": [
+    "/usr/bin/git",
+    "-C",
+    "/Users/cnolet/.codex/worktrees/fatstack-scalar-028/FATSTACK",
+    "diff",
+    "--cached",
+    "--check"
+  ],
+  "log_sha256": "84336735167c443dd3a0f2f1770fd875c3e000ba5e86ae50278e202bac436691",
+  "bytes": 54498201,
+  "cause": "Literal CRLF host metadata was preserved as plain UTF8; Git flags carriage returns at line endings.",
+  "scientific_data_and_DSP_unchanged": true,
+  "original_archive": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-v20-portable-checkpoint-20261216",
+  "correction": "Store CR-containing UTF8 as deterministic gzip, preserving exact logical bytes; no whitespace stripping."
+}

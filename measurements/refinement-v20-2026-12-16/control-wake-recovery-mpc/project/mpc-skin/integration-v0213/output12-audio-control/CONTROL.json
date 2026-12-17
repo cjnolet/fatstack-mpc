@@ -1,0 +1,33 @@
+{
+  "purpose": "Old non-recovery wrapper with identical raw206 core and the same requested -24..+12 Output range, so normalized endpoints and default gain agree. No DSP math or tolerance changes.",
+  "parent_control": "integration-v0212/same-core-audio-control",
+  "only_wrapper_change": "floatParam Output max 10 -> 12",
+  "command": [
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/.sdk-tools/zigenv/bin/python",
+    "-m",
+    "ziglang",
+    "c++",
+    "-std=c++17",
+    "-fPIC",
+    "-shared",
+    "-fvisibility=hidden",
+    "-fvisibility-inlines-hidden",
+    "-ffunction-sections",
+    "-fdata-sections",
+    "-Wall",
+    "-Wextra",
+    "-O2",
+    "-I/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/framework",
+    "-I/Users/cnolet/Documents/New project 2/FATSTACK-openmpc-registration-20261215/mpc-skin/integration-v0213/output12-audio-control/src",
+    "-o",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-openmpc-registration-20261215/mpc-skin/integration-v0213/output12-audio-control/fatstack-v0210-core206.dylib",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-openmpc-registration-20261215/mpc-skin/integration-v0213/output12-audio-control/src/Fatstack.cpp"
+  ],
+  "returncode": 0,
+  "sources_sha256": {
+    "Fatstack.cpp": "7f8097d2d1dbfc59e19ba2b83fdebfc4aaa6ee2587701489cbab3abf49bb4bc0",
+    "FastApproxMath.h": "045045860b5fbb610c57577b8781e4450ddf5c80eace18657dce2f45b2df6ed4",
+    "FatstackCore.h": "7f22d850643119147db289adc8eeef4f5602421f89d7e5c564e39fe8907fabc9"
+  },
+  "binary_sha256": "0de1e0ac58e2ab2bcb1f1931b67a3ebd499538dbf68c99747cffe939ce85b983"
+}

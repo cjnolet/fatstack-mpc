@@ -1,0 +1,36 @@
+{
+  "O2_ASan_UBSan_unchanged_runner_used": true,
+  "all_original_canonical_and_frozen_MPC_origin_files_unchanged": true,
+  "all_source_bytes_unchanged_after_outcomes": true,
+  "both_existing_check_groups_pass_before_new_assertion_in_both_controls": true,
+  "expected_negative_exit": 1,
+  "expected_negative_message": "FAIL Long-idle Gain wake must use current Gain before first audio sample",
+  "generated_core_identical_H2_both_controls": true,
+  "negative_first_failure": {
+    "block": 64,
+    "channel": 0,
+    "early_word": "0x28452ebe",
+    "frame": 0,
+    "late_word": "0x2b409523",
+    "rate": 44100
+  },
+  "negative_model_sha256": "094ab6adf4a71f3d5a1e1dfc22bfb137eb2d880c4c1735dfb26636ef736d7b5b",
+  "negative_remaining_new_cases_not_run_due_expected_fail_fast": true,
+  "no_canonical_SDK_Git_or_device_mutation": true,
+  "no_new_reference_private_state_short_silence_or_sonic_identity_claim": true,
+  "no_sanitizer_error": true,
+  "only_control_source_difference": [
+    "plugins/Fatstack/src/Fatstack.cpp"
+  ],
+  "portable_canonical_relative": "mpc-skin/tests/core_parity.cpp",
+  "portable_patch_sha256": "4bd344a93e0709227d9b6dd008e33b2d95a613c3e5fc4bd508f45c788374b3c8",
+  "portable_test_sha256": "99da402ad251749938e8612ed009711125c6e80341a9a21e50cceb56d34cbc3a",
+  "portable_test_source": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/control-wake-regression/project/mpc-skin/tests/core_parity.cpp",
+  "positive_exact_Float32_word_checks": 4626,
+  "positive_long_idle_cases": 9,
+  "positive_model_sha256": "677e45b706936d68c1b422796b3e2656cdaa491eb0a1277d6c6347b493c9e8d6",
+  "positive_nonzero_finite_exact_no_shift_or_normalization": true,
+  "property_sha256": "fed3486215364253631291d966e44a23e136fda6e02e3b63a17497ec6d906451",
+  "source_freeze_sha256": "e5be5e91b16c8bfa6d1403de04f15ddff5bbfa9a9398c31109a83542ffb564ae",
+  "status": "PASS_H2_POSITIVE_AND_SPECIFIC_OLD_H0_NEGATIVE_PUBLIC_AUDIO_REGRESSION"
+}

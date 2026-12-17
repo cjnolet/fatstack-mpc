@@ -1,0 +1,73 @@
+{
+  "stages": [
+    "controls",
+    "known",
+    "fresh"
+  ],
+  "freeze_file": "AUDITOR-FROZEN-STAGE.json",
+  "GO_file": "ROOT-GO-STAGE.json",
+  "all_modes_required_fields": [
+    "stage",
+    "authorized:true",
+    "auditor_freeze_sha256",
+    "source_lock_sha256",
+    "independent_source_review:{path,sha256}"
+  ],
+  "known_and_fresh_extra_fields": [
+    "controls_sha256",
+    "controls_runtime_receipt_sha256",
+    "data_artifacts:{exact mode keys below:{path,sha256}}"
+  ],
+  "fresh_on_known_failure_extra_field": "rejected_model_observations_only:true",
+  "known_data_artifacts": {
+    "source_freeze": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/control-wake-recovery/SOURCE-FROZEN.json",
+    "frozen_before": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/control-wake-recovery/FROZEN-BEFORE.json",
+    "baseline_adoption": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/control-wake-recovery/BASELINE-ADOPTION.json",
+    "refactor_adoption": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/control-wake-recovery/REFACTOR-PROOF-ADOPTION.json",
+    "bookkeeping_proof": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/control-wake-recovery/BOOKKEEPING-PARITY.json",
+    "bookkeeping_outputs": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/control-wake-recovery/BOOKKEEPING-OUTPUTS.json",
+    "bookkeeping_compile": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/control-wake-recovery/COMPILE-bookkeeping.json",
+    "candidate_compile": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/control-wake-recovery/COMPILE-control-wake-recovery.json",
+    "prediction_lock": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/control-wake-recovery/PREFIX-PREDICTIONS-FROZEN.json",
+    "prediction_GO": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/control-wake-recovery/ROOT-GO-prefix-predictions.json",
+    "candidate_GO": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/control-wake-recovery/ROOT-GO-candidate930.json",
+    "raw_results": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/control-wake-recovery/RAW-RESULTS.json",
+    "closed_baseline_proof": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v15-2026-12-16/broad-checks/BASELINE-PARITY.json",
+    "prefix_source_freeze": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/gain-wake-probe/SOURCE-FROZEN.json",
+    "prefix_synthetic_receipt": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/gain-wake-probe/RECEIPT-synthetic.json",
+    "prefix_inputs_receipt": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/gain-wake-probe/RECEIPT-inputs.json",
+    "prefix_native_receipt": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/gain-wake-probe/RECEIPT-native.json",
+    "prefix_actual_receipt": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/gain-wake-probe/RECEIPT-actual.json",
+    "candidate_outputs": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/control-wake-recovery/CANDIDATE-OUTPUTS.json"
+  },
+  "fresh_data_artifacts": {
+    "source_freeze": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/control-wake-recovery/SOURCE-FROZEN.json",
+    "frozen_before": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/control-wake-recovery/FROZEN-BEFORE.json",
+    "baseline_adoption": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/control-wake-recovery/BASELINE-ADOPTION.json",
+    "refactor_adoption": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/control-wake-recovery/REFACTOR-PROOF-ADOPTION.json",
+    "bookkeeping_proof": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/control-wake-recovery/BOOKKEEPING-PARITY.json",
+    "bookkeeping_outputs": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/control-wake-recovery/BOOKKEEPING-OUTPUTS.json",
+    "bookkeeping_compile": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/control-wake-recovery/COMPILE-bookkeeping.json",
+    "candidate_compile": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/control-wake-recovery/COMPILE-control-wake-recovery.json",
+    "prediction_lock": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/control-wake-recovery/PREFIX-PREDICTIONS-FROZEN.json",
+    "prediction_GO": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/control-wake-recovery/ROOT-GO-prefix-predictions.json",
+    "candidate_GO": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/control-wake-recovery/ROOT-GO-candidate930.json",
+    "raw_results": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/control-wake-recovery/RAW-RESULTS.json",
+    "closed_baseline_proof": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v15-2026-12-16/broad-checks/BASELINE-PARITY.json",
+    "prefix_source_freeze": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/gain-wake-probe/SOURCE-FROZEN.json",
+    "prefix_synthetic_receipt": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/gain-wake-probe/RECEIPT-synthetic.json",
+    "prefix_inputs_receipt": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/gain-wake-probe/RECEIPT-inputs.json",
+    "prefix_native_receipt": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/gain-wake-probe/RECEIPT-native.json",
+    "prefix_actual_receipt": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/gain-wake-probe/RECEIPT-actual.json",
+    "prefix_reference_receipt": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/gain-wake-probe/RECEIPT-reference.json",
+    "prefix_reference_GO": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/gain-wake-probe/ROOT-GO-reference.json",
+    "prefix_reference_authorization": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/gain-wake-probe/AUTHORIZATION-reference.json",
+    "input_bytes_lock": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/gain-wake-probe/INPUT-BYTES-LOCK.json",
+    "prefix_comparisons": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/control-wake-recovery/PREFIX-COMPARISONS.json",
+    "prefix_assess_GO": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/control-wake-recovery/ROOT-GO-prefix-assess.json",
+    "known_independent_audit": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/control-wake-recovery-data-review/known-results/AUDIT.json",
+    "known_independent_complete": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/control-wake-recovery-data-review/known-results/COMPLETE.json",
+    "known_independent_runtime": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/control-wake-recovery-data-review/RUNTIME-known.json"
+  },
+  "no_future_artifact_existence_or_hash_checked_during_preparation": true
+}

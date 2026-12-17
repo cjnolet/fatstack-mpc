@@ -1,0 +1,53 @@
+{
+  "commands": {
+    "cold": [
+      "/Library/Developer/CommandLineTools/usr/bin/clang++",
+      "-std=c++17",
+      "-O3",
+      "-fno-fast-math",
+      "-ffp-contract=off",
+      "-fno-associative-math",
+      "-dynamiclib",
+      "-nostdinc++",
+      "-isysroot",
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+      "-isystem",
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+      "-I",
+      "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/static-carrier-trace/ranges/cold",
+      "-I",
+      "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/owned-startup-trace/source209",
+      "-I",
+      "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/owned-startup-trace/source209/framework",
+      "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/owned-startup-trace/instrumented/bridge.cpp",
+      "-o",
+      "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/static-carrier-trace/build/cold/render.dylib"
+    ],
+    "silent-first": [
+      "/Library/Developer/CommandLineTools/usr/bin/clang++",
+      "-std=c++17",
+      "-O3",
+      "-fno-fast-math",
+      "-ffp-contract=off",
+      "-fno-associative-math",
+      "-dynamiclib",
+      "-nostdinc++",
+      "-isysroot",
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+      "-isystem",
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+      "-I",
+      "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/static-carrier-trace/ranges/silent-first",
+      "-I",
+      "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/owned-startup-trace/source209",
+      "-I",
+      "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/owned-startup-trace/source209/framework",
+      "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/owned-startup-trace/instrumented/bridge.cpp",
+      "-o",
+      "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/static-carrier-trace/build/silent-first/render.dylib"
+    ]
+  },
+  "same_owned_model_bridge_and_strict_flags_by_reference": true,
+  "only_header_range_overlay_include_and_output_paths_change": true,
+  "no_build_or_instrumented_core_fork": true
+}

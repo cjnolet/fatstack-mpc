@@ -1,0 +1,35 @@
+{
+  "H2_expected": "Existing checks and new9case property PASS",
+  "blocks": [
+    64,
+    127,
+    128
+  ],
+  "both_Gain_normalised_set_to_zero_at_prefix_plus_one_before_any_nonzero_audio": true,
+  "early_initial_Gain_normalised": 0.0,
+  "exact_word_checks": 4626,
+  "initial_plain_Output_Fatness_Color": [
+    0,
+    0,
+    0
+  ],
+  "late_initial_Gain_normalised": 0.5,
+  "negative_wrapper_and_generated_H2_core_unchanged": true,
+  "no_new_reference_acquisition_or_model_retune": true,
+  "no_private_gate_state_or_coefficients_inspected": true,
+  "no_shift_gain_normalization_or_tolerance": true,
+  "no_short_silence_assertion": true,
+  "obligation": "All257x2 returned Float32 words identical for each of9rate/block cases; outputs finite and at least one sample nonzero",
+  "old094_canonical_bridge_only_expected": "Existing checks PASS, then FAIL specifically Long-idle Gain wake must use current Gain before first audio sample",
+  "one_additional_positive_zero_frame": true,
+  "prefix_frames": "ceil(rate/128)*128+128, processed with chosen block maximum",
+  "probe_frames": 257,
+  "probe_left": "float(16+n%7)*(1.f/65536.f)",
+  "probe_right": "-float(12+n%11)*(1.f/65536.f)",
+  "rates": [
+    44100,
+    48000,
+    96000
+  ],
+  "status": "PREDECLARED_PUBLIC_AUDIO_PROPERTY_BEFORE_ANY_EXECUTION"
+}

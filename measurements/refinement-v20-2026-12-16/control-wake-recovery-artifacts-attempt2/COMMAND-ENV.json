@@ -1,0 +1,60 @@
+{
+  "cause": "Nested JUCE juceaide bootstrap invokes separate CMake without outer CMAKE_CXX_FLAGS; compiler cannot find standard algorithm header",
+  "commands": {
+    "configure": [
+      "/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/.sdk-tools/zigenv/lib/python3.13/site-packages/cmake/data/bin/cmake",
+      "-S",
+      "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/control-wake-recovery-artifacts/project/desktop",
+      "-B",
+      "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/control-wake-recovery-artifacts-attempt2/build-mac",
+      "-G",
+      "Unix Makefiles",
+      "-DCMAKE_BUILD_TYPE=Release",
+      "-DCMAKE_OSX_ARCHITECTURES=arm64;x86_64",
+      "-DCMAKE_OSX_DEPLOYMENT_TARGET=11.0",
+      "-DCMAKE_C_COMPILER=/usr/bin/cc",
+      "-DCMAKE_CXX_COMPILER=/usr/bin/c++",
+      "-DJUCE_DIR=/Users/cnolet/Documents/New project 2/FATSTACK-build/JUCE",
+      "-DMPC_SDK_DIR=/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/control-wake-recovery-artifacts/sdk"
+    ],
+    "vst3": [
+      "/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/.sdk-tools/zigenv/lib/python3.13/site-packages/cmake/data/bin/cmake",
+      "--build",
+      "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/control-wake-recovery-artifacts-attempt2/build-mac",
+      "--config",
+      "Release",
+      "--target",
+      "FATSTACK_VST3",
+      "--parallel",
+      "2"
+    ]
+  },
+  "environment_override_for_both_commands": {
+    "CPLUS_INCLUDE_PATH": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1"
+  },
+  "environment_policy": "Root copies current environment then replaces only CPLUS_INCLUDE_PATH with exact declared value; no shell interpolation",
+  "future_Root_GO_must_bind_original_source_freeze_and_this_metadata": true,
+  "native_recipe_unchanged_use_original_reviewed_native_command": true,
+  "new_build_directory": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/control-wake-recovery-artifacts-attempt2/build-mac",
+  "no_CMAKE_CXX_FLAGS_or_other_arithmetic_flag_changes": true,
+  "no_configure_build_helper_plugin_or_audio_executed": true,
+  "not_yet_empirically_verified": true,
+  "original_failed_build_preserved": true,
+  "original_packet": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/control-wake-recovery-artifacts",
+  "original_source_freeze_sha256": "b36483519339519d59932073612d794aeacb09a89cf637dd9e9282309c9ae4a8",
+  "original_source_lock_sha256": "23a03feb921d529cc7805c4520aa2e04e223c1a7cb0641a4a76b53b9cba09e49",
+  "pins": {
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/algorithm": "70fcd53ababec96782501626024832388d14af7d3748121483ee4c6cb891e12d",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/JUCE/extras/Build/juceaide/CMakeLists.txt": "0b73757d1096cb8943b57872eec36ad17b3bd3a873cde8ea51374cb4a157e46a",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/control-wake-recovery-artifacts/BUILD-COMMANDS.json": "1f3e9f1fef1206c9834c2b25e32d63ebefc4bc8398cfb185bc68771ca4f5a9ca",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/control-wake-recovery-artifacts/SOURCE-FROZEN.json": "b36483519339519d59932073612d794aeacb09a89cf637dd9e9282309c9ae4a8",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/control-wake-recovery-artifacts/SOURCE-LOCK.json": "23a03feb921d529cc7805c4520aa2e04e223c1a7cb0641a4a76b53b9cba09e49",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/control-wake-recovery-artifacts/build-configure.log": "aea9820d16393622a88b9bd9a1702ab1aabbb7ef208c8d08f28e7816c610925e",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/control-wake-recovery-artifacts/build-mac/JUCE/tools/CMakeCache.txt": "415310d0a63b398c1009bb2bd82ebd39deb69e02a5dd46b4c569cea61eb7d0ea",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v9-2026-12-15/gain-parameter-candidate/project/build-mac/CMakeFiles/4.5.1/CMakeCXXCompiler.cmake": "51905bc4e30847b4a2ef6cfbe3744ba132580124c5be613b5a5eb1be8fc2f2ed"
+  },
+  "same_H2_source_sha256": "677e45b706936d68c1b422796b3e2656cdaa491eb0a1277d6c6347b493c9e8d6",
+  "same_sources_JUCE_SDK_compiler_architectures_version_and_FP_flags": true,
+  "source_support": "JUCE extras/Build/juceaide/CMakeLists.txt:64-141 does not unset CPLUS_INCLUDE_PATH and invokes nested CMake with inherited environment",
+  "status": "SOURCE_ONLY_ATTEMPT2_COMMAND_ENV_CORRECTION_NOT_GO"
+}

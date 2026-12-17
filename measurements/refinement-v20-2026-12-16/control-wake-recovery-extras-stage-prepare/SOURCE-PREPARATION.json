@@ -1,0 +1,49 @@
+{
+  "status": "ORIGINAL_STAGE_HARNESS_ADAPTER_SOURCE_READY_NO_EXECUTION",
+  "files": {
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/control-wake-recovery-extras-stage-prepare/REFERENCES.json": "259b6d513c614f45257c0d9a0d8c44bbcbbe9becbab27a1c89ed7359dc0dd8e6",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/control-wake-recovery-extras-stage-prepare/BUILD-COMMANDS.json": "45d0c835584be1507e18de502c8bb059b1576c5ce766bcf0d65d88f111784c7d",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/control-wake-recovery-extras-stage-prepare/FIXTURE-CONTRACT.json": "9284c9912d52e30b0cf8005695a031a5894dc114e750c6a3ecdd04dbd797d7e6",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/control-wake-recovery-extras-stage-prepare/runner.py": "8b5ccf13220f600d86465828a81e86d106c84e19872370cdc896aa3517041d08",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/control-wake-recovery-extras-stage-prepare/README.md": "3bd69be5925b595130a51155d881b4d9ede675e77dbe58166d4e26acc4c49bf5",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/control-wake-recovery-extras-stage-prepare/ASSERTION-MAP.md": "ecce0dab0402972f4f85c4ffc949b40ad37d66cd34b46dbeed20e00afcea403b",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/control-wake-recovery-extras-stage-prepare/SOURCE-CHECKS.json": "feee8acf4a3b75344af3e13264dd42045b14e7f04176855d0e3c81336444a4fc",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/control-wake-recovery-extras-stage-prepare/ADAPTER-GO-SCHEMA.json": "ba30638daadee38a966ced795fef12bf90671dab86cb81acfe51952417b4a9de",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/control-wake-recovery-extras-stage-prepare/harnesses/h0-baseline.cpp": "cf6f4899b64a282aafa0580d129ee10dbd732cc6135e7193d1a3f87d7f137a05",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/control-wake-recovery-extras-stage-prepare/harnesses/h0-edge-and-own-wake.cpp": "7abe0b5c6d6e006b023a01d55627275f79387de2004b0ba2711309c423f19e8d",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/control-wake-recovery-extras-stage-prepare/harnesses/h2-baseline.cpp": "398ee81dc6c417a49cbb4dba9b6218f9bd43d4e835033e923c3db1f31ec81770",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/control-wake-recovery-extras-stage-prepare/harnesses/h2-edge-and-own-wake.cpp": "f55244525ef0c8f2b31eac26f62a55a4b7bb8afe5a34d8535293313069858a33"
+  },
+  "exact_original_body_reuse": [
+    "tools/test_model_v2.py:CPP",
+    "V5/native-candidate/run_checks.py:EDGE_CPP",
+    "V6/candidate/sanitizer/run_checks.py:HELPERS",
+    "V6/candidate/sanitizer/run_checks.py:WAKE_CPP"
+  ],
+  "core_bindings": [
+    "accepted raw209 H0 canonical snapshot byreference",
+    "fixed H2 control-wake-recovery source byreference"
+  ],
+  "only_Cpp_substitutions": "Core include and original fixture path literals; original assertions/constants/seeds/loops untouched.",
+  "fixture_metadata_only_declared_hashes": true,
+  "original_fixture_cases": 32,
+  "original_ownwake_cases": 9,
+  "original_idle_contracts": 35,
+  "original_zero_frame_null_buffer_calls": 484,
+  "no_old_Gain_endpoint_incompatibility_found_source_only": "All original finite Gain settings in -24..+24 are within accepted -36..+36; no empirical harness compatibility claimed.",
+  "invalid_call_boundary": "Original zero/null/invalid-rate/nonfinite tests retained. No explicit zero I/O-count or negative-frame test exists in these harnesses and none is claimed.",
+  "fixed_operations": [
+    "build:h0:baseline",
+    "build:h0:edge-and-own-wake",
+    "build:h2:baseline",
+    "build:h2:edge-and-own-wake",
+    "run:h0:baseline",
+    "run:h0:edge-and-own-wake",
+    "run:h2:baseline",
+    "run:h2:edge-and-own-wake"
+  ],
+  "extras_orchestrator_owns_Root_eligibility_freeze_and_GO": true,
+  "no_import_compile_build_DSO_DSP_PCM_WAVhash_or_synthetic_test_execution": true,
+  "no_new_model_production_Git_or_device_action": true,
+  "no_sourcefreeze_or_GO_created": true
+}

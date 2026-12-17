@@ -3,6 +3,8 @@
 #define MPC_PLUGIN_ENTRY(PluginClass)
 #include "../plugins/Fatstack/src/Fatstack.cpp"
 #include <iostream>
+#include <cstring>
+#include <memory>
 #include <stdexcept>
 
 extern "C" {
@@ -17,6 +19,66 @@ void canonical_process(void*, const float* const*, float* const*, int, int);
 
 void require(bool valid, const char* message) {
     if (!valid) throw std::runtime_error(message);
+}
+
+void longIdleGainRegression() {
+    int cases = 0;
+    size_t words = 0;
+    for (int rate : {44100, 48000, 96000}) for (int block : {64, 127, 128}) {
+        const int prefix = ((rate + 127) / 128) * 128 + 128;
+        using Audio = std::array<std::array<float, 257>, 2>;
+        auto render = [&](float initialGain) {
+            std::unique_ptr<void, decltype(&canonical_destroy)> instance(canonical_create(), canonical_destroy);
+            canonical_set(instance.get(), 0, 0);
+            canonical_set(instance.get(), 1, 0);
+            canonical_set(instance.get(), 2, 0);
+            canonical_set_normalised(instance.get(), 3, initialGain);
+            canonical_prepare(instance.get(), rate, block);
+            canonical_reset(instance.get());
+            std::array<std::array<float, 128>, 2> zero{}, discarded{};
+            const float* quietInput[] = {zero[0].data(), zero[1].data()};
+            float* quietOutput[] = {discarded[0].data(), discarded[1].data()};
+            for (int offset = 0; offset < prefix; offset += block)
+                canonical_process(instance.get(), quietInput, quietOutput, 2, std::min(block, prefix - offset));
+            // Keep the late setter off the 128-frame prefix boundary, before
+            // any nonzero input. This is still one continuous long silence.
+            canonical_process(instance.get(), quietInput, quietOutput, 2, 1);
+            canonical_set_normalised(instance.get(), 3, 0.f); // Exact -36 dB.
+            Audio input{}, output{};
+            for (int n = 0; n < 257; ++n) {
+                // Exact binary fractions: low level, with enough pre-Gain
+                // activity to wake the measured input stage in the live chunk.
+                input[0][n] = float(16 + n % 7) * (1.f / 65536.f);
+                input[1][n] = -float(12 + n % 11) * (1.f / 65536.f);
+            }
+            for (int offset = 0; offset < 257; offset += block) {
+                const float* in[] = {input[0].data() + offset, input[1].data() + offset};
+                float* out[] = {output[0].data() + offset, output[1].data() + offset};
+                canonical_process(instance.get(), in, out, 2, std::min(block, 257 - offset));
+            }
+            return output;
+        };
+        const Audio early = render(0.f), late = render(.5f); // -36 dB versus 0 dB histories.
+        bool nonzero = false;
+        for (int ch = 0; ch < 2; ++ch) for (int n = 0; n < 257; ++n) {
+            require(std::isfinite(early[ch][n]) && std::isfinite(late[ch][n]), "Nonfinite long-idle Gain output");
+            nonzero = nonzero || early[ch][n] != 0;
+            if (std::memcmp(&early[ch][n], &late[ch][n], sizeof(float)) != 0) {
+                uint32_t earlyWord = 0, lateWord = 0;
+                std::memcpy(&earlyWord, &early[ch][n], sizeof(float));
+                std::memcpy(&lateWord, &late[ch][n], sizeof(float));
+                std::cerr << "LONG_IDLE_GAIN_MISMATCH rate=" << rate << " block=" << block
+                          << " frame=" << n << " channel=" << ch << " early_word=0x" << std::hex
+                          << earlyWord << " late_word=0x" << lateWord << std::dec << '\n';
+                require(false, "Long-idle Gain wake must use current Gain before first audio sample");
+            }
+            ++words;
+        }
+        require(nonzero, "Long-idle Gain regression rendered only zero audio");
+        ++cases;
+    }
+    std::cout << "PASS " << cases << " public-audio long-idle Gain history cases; " << words
+              << " exact Float32 word checks, finite nonzero output, no shift or normalization\n";
 }
 
 int main() {
@@ -122,6 +184,7 @@ int main() {
         }
     }
     std::cout << "PASS 8x at 96/192/384 kHz host rates (0.768/1.536/3.072 MHz processing), finite output\n";
+    longIdleGainRegression();
     return 0;
  } catch (const std::exception& error) { std::cerr << "FAIL " << error.what() << '\n'; return 1; }
 }

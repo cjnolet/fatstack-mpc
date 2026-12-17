@@ -1,0 +1,62 @@
+{
+  "status": "ROOT_OWNS_NEW_HOST_ACQUISITION_NO_BUILD_AUTHORITY",
+  "configure_argv": [
+    "cmake",
+    "-S",
+    "/Users/cnolet/.codex/worktrees/fatstack-scalar-028/FATSTACK/desktop",
+    "-B",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/color-notification-probe/build/current-offline-render",
+    "-G",
+    "Unix Makefiles",
+    "-DCMAKE_MAKE_PROGRAM=/usr/bin/make",
+    "-DJUCE_DIR=/Users/cnolet/Documents/New project 2/FATSTACK-build/JUCE",
+    "-DMPC_SDK_DIR=/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk",
+    "-DCMAKE_BUILD_TYPE=Release",
+    "-DCMAKE_OSX_ARCHITECTURES=arm64",
+    "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+    "-DCMAKE_C_COMPILER=/Library/Developer/CommandLineTools/usr/bin/clang",
+    "-DCMAKE_CXX_COMPILER=/Library/Developer/CommandLineTools/usr/bin/clang++",
+    "-DCMAKE_CXX_FLAGS=-ffp-contract=off -fno-fast-math -fno-associative-math"
+  ],
+  "build_argv": [
+    "cmake",
+    "--build",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/color-notification-probe/build/current-offline-render",
+    "--config",
+    "Release",
+    "--target",
+    "FatstackRender",
+    "--parallel",
+    "4"
+  ],
+  "historical_host_source_binary_provenance": "Unresolved; old frozen binary is only a metadata pointer and is forbidden for this acquisition.",
+  "future_Root_GOs_must_bind": "HOST-ADMISSION.json path+SHA, its newly built actual binary SHA and fixed study source lock before any measurement. Root verifies original canonical source hashes, exact byte-copy/compiled-source provenance, complete dependency inventory, compile/link commands and final binary. Historical host is forbidden.",
+  "same_value_delivery_claim": "Inspected source unconditionally marks the Color Float changed and enqueues a sample-offset0 point; plugin handling remains unknown. This claim attaches to this experiment only after new build provenance passes.",
+  "canonical_bytecopy_source_allowed": true,
+  "source_rule": "Direct canonical source or an exact reviewed canonical byte-copy is accepted; CMake -S need not name canonical path. Bind canonical origin hashes, actual compiled source paths/SHA, SNAPSHOT copy provenance and actual HOST-BUILD receipt.",
+  "Root_reported_host_build_pointer_only": {
+    "project": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/control-wake-recovery-artifacts/project/desktop",
+    "receipt": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/control-wake-recovery-artifacts-attempt2/HOST-BUILD.json",
+    "source_copy_manifest": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/control-wake-recovery-artifacts/snapshot/SNAPSHOT.json",
+    "not_opened_or_hashed": true
+  },
+  "expected_binary_for_optional_direct_recipe": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/color-notification-probe/build/current-offline-render/FatstackRender_artefacts/Release/FatstackRender",
+  "admission_receipt": "Root creates HOST-ADMISSION.json later from actual build/copy evidence; no admission is authored during source preparation.",
+  "required_admission_fields": [
+    "new_current_host_build:true",
+    "fresh_build_directory:true",
+    "old_host_not_used_for_execution:true",
+    "canonical_bytes_or_verified_copy:true",
+    "source_copy_provenance_verified:true",
+    "binary:{actual path,sha256}",
+    "reviewed_delivery_sources:{exact original canonical/JUCE path:sha256 map matching REFERENCES}",
+    "compiled_source_bindings:{each origin:{actual compiled path,sha256 equal to origin}}",
+    "actual_HOST_BUILD_receipt:{path,sha256}",
+    "actual_copy_provenance_manifest:{path,sha256} when copied",
+    "source_hashes_before_after_match:true",
+    "complete_source_dependency_inventory_pinned:true",
+    "compiler_SDK_CMake_JUCE_identity_pinned:true",
+    "compile_commands_and_link_commands_pinned:true",
+    "files:{all actual build/copy/source/dependency/command/log/binary evidence paths:sha256}"
+  ]
+}

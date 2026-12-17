@@ -1,0 +1,76 @@
+{
+  "scope": "Read-only independent source/control contract review; no plugin/test edits and no original-repository/device writes. Runtime host tests are owned by the integration agent.",
+  "checks": {
+    "canonical_source_is_frozen_raw206": true,
+    "canonical_info_version206": true,
+    "wrapper_8ba_code_unchanged_except211to212": true,
+    "control_wrapper_is_exact_b043": true,
+    "same_core_header": true,
+    "same_math_header": true,
+    "control_source_hashes_match_record": true,
+    "control_binary_matches_record": true,
+    "meter_idle.cpp_assertions_byte_identical_to8ba": true,
+    "meter_clipping.cpp_assertions_byte_identical_to8ba": true,
+    "generated_core_adapter_exactly_matches_expected_transform": true
+  },
+  "raw_source_sha256": "c6f67baa4009195b02f52ef749c23173df394e5e8076b35b53e7954ca5ac9167",
+  "generated_core_sha256": "7f22d850643119147db289adc8eeef4f5602421f89d7e5c564e39fe8907fabc9",
+  "current_wrapper_sha256": "e00b08cb98464e2f7f258b1176232449a1fa3973ba9dc591c34df2c8aa9a93cc",
+  "meter_idle_sha256": "e28444dff6341c94467a9e79bc7687f84d0e8cfe94ebca8e486e51e311a3168c",
+  "meter_clipping_sha256": "7f5d888dd6e9274f18711e88861864a5ea8387f0aa37f5ed1570257a4648e34f",
+  "runner_sha256": "b7aeabfbfe7c212ae84d3579b829c06466de8d0134da9b13552d830d6611bfa2",
+  "same_core_control": {
+    "purpose": "Frozen non-recovery b043wrapper with core206; same SDK native FP/compiler flags as212 for exact audio control",
+    "command": [
+      "/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/.sdk-tools/zigenv/bin/python",
+      "-m",
+      "ziglang",
+      "c++",
+      "-std=c++17",
+      "-fPIC",
+      "-shared",
+      "-fvisibility=hidden",
+      "-fvisibility-inlines-hidden",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-Wall",
+      "-Wextra",
+      "-O2",
+      "-I/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/framework",
+      "-I/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/mpc-skin/integration-v0212/same-core-audio-control/src",
+      "-o",
+      "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/mpc-skin/integration-v0212/same-core-audio-control/fatstack-v0210-core206.dylib",
+      "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/mpc-skin/integration-v0212/same-core-audio-control/src/Fatstack.cpp"
+    ],
+    "returncode": 0,
+    "sources_sha256": {
+      "Fatstack.cpp": "56a28716536935eea3c53382bd938557552333ccb036be78a394f38d786218ec",
+      "FastApproxMath.h": "045045860b5fbb610c57577b8781e4450ddf5c80eace18657dce2f45b2df6ed4",
+      "FatstackCore.h": "7f22d850643119147db289adc8eeef4f5602421f89d7e5c564e39fe8907fabc9"
+    },
+    "binary_sha256": "016e9996284cfbf0e00078840d14bbbd3884b3df87e63a57dc85127b9267697d"
+  },
+  "runtime_contract": {
+    "rate_block_cases": 9,
+    "meter_recovery_episodes": 54,
+    "exact_audio_samples_each_native_or_sanitized_run": 11624580,
+    "clip_signed_adjacent_float_stereo_rate_cases": 30,
+    "assertions_relaxed": false
+  },
+  "runtime_result_status": "PASS: independently read and verified integration-owned final native/sanitizer/core evidence",
+  "runtime_evidence": {
+    "compiled_host_results_sha256": "1b2254ab3e0289b5f6ff045e7475721158885421a99baa6c192c9e0e285236d6",
+    "compiled_host_checks": 17,
+    "core_checks_results_sha256": "edd0af682fa87257a4ff53c3348366408fc3c8b87528218241a09c2c6e9e38b6",
+    "core_checks": 6,
+    "native_exact_audio_samples": 11624580,
+    "sanitized_exact_audio_samples": 11624580,
+    "recovery_episodes_each": 54,
+    "canonical_wrapper_parity_samples": 2293095,
+    "canonical_wrapper_parity_maximum_error": 0,
+    "strict_clip_cases": 30,
+    "historical_and_same_core_recovery_negative_controls_failed_as_expected": true,
+    "historical_core_audio_mismatch_failed_as_expected": true,
+    "source_and_control_hashes_still_match": true
+  }
+}

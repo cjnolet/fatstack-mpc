@@ -1,0 +1,73 @@
+{
+  "status": "SOURCE_ONLY_LATENCY_ASSESSMENT_AND_CONDITIONAL_PLAN_NO_EXECUTION_AUTHORITY",
+  "H2_structurally_adds_audio_transport_buffering": false,
+  "conclusion_scope": "The explicit H2 source diff adds no audio storage, delay, index shift or reporting change. This is not a newly measured onset, reported-host or device latency result.",
+  "candidate_model": {
+    "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/control-wake-recovery/control-wake-recovery/model.cpp",
+    "sha256": "677e45b706936d68c1b422796b3e2656cdaa491eb0a1277d6c6347b493c9e8d6",
+    "locations": "IdleGate chunk scan and timeout; stage snaps around 377-395; same-index output store at 429."
+  },
+  "source_bindings": [
+    {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/control-wake-recovery/PHYSICAL-DIFF.patch",
+      "sha256": "8b8d1466c7a2cf7000848243301a46750f7204afdde5e3b7551693215fe08cf4",
+      "locations": "Complete physical addition: expired Gain and compressor wake snaps."
+    },
+    {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/control-wake-recovery/TOTAL-DIFF.patch",
+      "sha256": "d5a943930fbe2c8b31f01c5127e1f0b28db43bd0b52e6c3e586cd597232c6b4f",
+      "locations": "Complete changes: asleep quiet bookkeeping, smoother relocation and physical snaps; no new audio storage or output timing."
+    },
+    {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/control-wake-recovery/control-wake-recovery/bridge.cpp",
+      "sha256": "cb6e63770045f65b4cbe4b551c151840b9006af7799c85cfddd9302585e734f9",
+      "locations": "render_schedule lines 19-64; input/output pointer offsets 47-48 and unchanged index copying 59-61. No latency reporting API."
+    },
+    {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/control-wake-recovery/canonical209/bridge.cpp",
+      "sha256": "cb6e63770045f65b4cbe4b551c151840b9006af7799c85cfddd9302585e734f9",
+      "locations": "Accepted bridge, byte-identical to H2 bridge."
+    },
+    {
+      "path": "/Users/cnolet/.codex/worktrees/fatstack-scalar-028/FATSTACK/desktop/PluginProcessor.cpp",
+      "sha256": "6cf6cec2f32e39aac59e4e125699416a0bbf02c18512730a2cf57688b92ad5c0",
+      "locations": "prepareToPlay/reset/processBlock lines 66-92; no setLatencySamples call."
+    },
+    {
+      "path": "/Users/cnolet/.codex/worktrees/fatstack-scalar-028/FATSTACK/desktop/OfflineRender.cpp",
+      "sha256": "c81f3869ffac099310134d8da7080adcd07a2f02ee7c2871c91a54d92e438653",
+      "locations": "Actual public getLatencySamples at 288; manifest latency_samples at 352; latency_compensation=false at 376."
+    },
+    {
+      "path": "/Users/cnolet/.codex/worktrees/fatstack-scalar-028/FATSTACK/mpc-skin/plugins/Fatstack/src/Fatstack.cpp",
+      "sha256": "34026ad38ceab9428d5bdb0e7c5368da04368eae6c5e9c39d5e5eb0bb1ac08dd",
+      "locations": "Separate UI21 wrapper: latency32 at 14; direct delay at 82-83; reported32/version221 at 98."
+    },
+    {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/owned-startup-trace/source209/framework/mpc_plugin.h",
+      "sha256": "d77aaf02e97d1e25ca852e4577c22f1a3edbae06d7c597fcb3c69ea296e27492",
+      "locations": "PluginInfo default latency0 at 307; setLatency and IOChanged at 399-402; VST2 initialDelay at 800."
+    },
+    {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v15-2026-12-16/latency-check-review/SUMMARY.json",
+      "sha256": "aa986804b2f742cd3514a789205b2d4d53c5d8732dc25eaf27043b8e440dbe0e",
+      "locations": "Admitted historical reported-host/onset/peak metadata and coverage; not a new H2 result."
+    },
+    {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v15-2026-12-16/latency-check/PROTOCOL.json",
+      "sha256": "216aae993b904bb1e8d9f6928507a6762d831e90558aa4e11613dc9056065c84",
+      "locations": "Existing fixed 54-condition matched-pulse/control plan, significance threshold and no alignment contract."
+    }
+  ],
+  "conditional_plan_requires_H2_sonic_acceptance_and_separate_Root_GO": true,
+  "plan_reuses_existing_frozen_inputs_and_reference_caches": true,
+  "additional_reference_or_new_audio_executed_or_prepared": false,
+  "public_reported_latency_must_be_read_from_actual_built_plugin": true,
+  "native_bridge_cannot_supply_reported_latency": true,
+  "all_original_sample_coordinates_preserved_no_fitted_alignment": true,
+  "peak_phase_group_delay_and_discrepancy_maxima_not_latency": true,
+  "nondefault_Gain_idle_snap_onset_coverage_not_established_by_neutral54": true,
+  "Gain_prefix_panel_is_not_a_matched_pulse_control_latency_experiment": true,
+  "MPC_wrapper32_and_physical_IO_are_separate_contracts": true,
+  "no_prepared_import_render_DSP_audio_trace_array_latency_math_candidate_GO_Git_or_device_execution": true
+}

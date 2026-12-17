@@ -1,0 +1,68 @@
+[
+  {
+    "check": "openmpc-convert",
+    "command": [
+      "/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/.sdk-tools/zigenv/bin/python",
+      "-B",
+      "/Users/cnolet/Documents/New project 2/OpenMPC-registration-20261215/tools/sdk_release.py",
+      "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/mpc-skin/plugins/Fatstack/build/Corey Nolet - VST - FATSTACK",
+      "--version",
+      "0.2.14",
+      "--id",
+      "fatstack",
+      "--repo",
+      "cjnolet/fatstack-mpc",
+      "--license",
+      "MIT",
+      "-o",
+      "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/mpc-skin/dist/openmpc-0.2.14",
+      "--requires",
+      "MPC OS 3.10.1 or later"
+    ],
+    "returncode": 0
+  },
+  {
+    "check": "openmpc-sdkzip",
+    "command": [
+      "/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/.sdk-tools/zigenv/bin/python",
+      "-B",
+      "/Users/cnolet/Documents/New project 2/OpenMPC-registration-20261215/tools/sdk_zip.py",
+      "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/mpc-skin/dist/openmpc-0.2.14/FATSTACK-0.2.14-mpc-sdk.zip",
+      "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/mpc-skin/dist/openmpc-0.2.14/FATSTACK-0.2.14-mpc-armv7.zip",
+      "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/mpc-skin/dist/openmpc-0.2.14/FATSTACK-0.2.14-mpc-aarch64.zip"
+    ],
+    "returncode": 0
+  },
+  {
+    "check": "catalog-check-armv7",
+    "command": [
+      "/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/.sdk-tools/zigenv/bin/python",
+      "-B",
+      "/Users/cnolet/Documents/New project 2/OpenMPC-registration-20261215/tools/catalog_check.py",
+      "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/mpc-skin/dist/openmpc-0.2.14/FATSTACK-0.2.14-mpc-armv7.zip",
+      "--catalog",
+      "--require-portable",
+      "--expect-id",
+      "fatstack",
+      "--expect-repo",
+      "cjnolet/fatstack-mpc"
+    ],
+    "returncode": 0
+  },
+  {
+    "check": "catalog-check-aarch64",
+    "command": [
+      "/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/.sdk-tools/zigenv/bin/python",
+      "-B",
+      "/Users/cnolet/Documents/New project 2/OpenMPC-registration-20261215/tools/catalog_check.py",
+      "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/mpc-skin/dist/openmpc-0.2.14/FATSTACK-0.2.14-mpc-aarch64.zip",
+      "--catalog",
+      "--require-portable",
+      "--expect-id",
+      "fatstack",
+      "--expect-repo",
+      "cjnolet/fatstack-mpc"
+    ],
+    "returncode": 0
+  }
+]

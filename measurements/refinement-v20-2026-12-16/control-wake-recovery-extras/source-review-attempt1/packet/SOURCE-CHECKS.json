@@ -1,0 +1,82 @@
+{
+  "status": "SOURCE_METADATA_AND_AST_CHECKS_PASS_NO_EXECUTION_AUTHORITY",
+  "all_source_metadata_checks_pass": true,
+  "scripts": {
+    "common.py": {
+      "sha256": "1ea9f3c9583a7fc6362f09ba32955c40dde29df37aac9eabeee173e9b90bfe5f",
+      "AST_parse_pass": true,
+      "top_level_imports": [
+        "from pathlib import Path",
+        "import hashlib",
+        "import importlib.metadata",
+        "import json",
+        "import platform",
+        "import struct",
+        "import subprocess",
+        "import sys"
+      ]
+    },
+    "finish_source.py": {
+      "sha256": "e3e5c20c993897e0d7f8578f8a4c1e3abd55f763f68682015ab570e7292b9c02",
+      "AST_parse_pass": true,
+      "top_level_imports": [
+        "from pathlib import Path",
+        "import ast",
+        "import hashlib",
+        "import json"
+      ]
+    },
+    "metrics.py": {
+      "sha256": "36993342789331e4199e93e11b3c212967baa6f4d506f85fcba3e38be38fbba8",
+      "AST_parse_pass": true,
+      "top_level_imports": [
+        "import math",
+        "import numpy as np"
+      ]
+    },
+    "prepare_source.py": {
+      "sha256": "0a16e757f03d441d1a284aec91b690418ebf891613d7c8f92b237d3b9e448259",
+      "AST_parse_pass": true,
+      "top_level_imports": [
+        "from pathlib import Path",
+        "import ast",
+        "import hashlib",
+        "import json",
+        "import struct"
+      ]
+    },
+    "run.py": {
+      "sha256": "2a57f083a0ec0bdc6c7ee65b773d97f0dbf632bc86dc03d2ee40fad6871bc93e",
+      "AST_parse_pass": true,
+      "top_level_imports": [
+        "import argparse",
+        "import subprocess",
+        "import sys",
+        "import common as c"
+      ]
+    },
+    "worker.py": {
+      "sha256": "a5b86c791fdc03ed93471ba50328e1f9d84a30bd12b217fd23d6434b3c2469c9",
+      "AST_parse_pass": true,
+      "top_level_imports": [
+        "import argparse",
+        "import os",
+        "import sys",
+        "import common as c"
+      ]
+    }
+  },
+  "metadata_reference_bindings_verified": 50,
+  "adapter_source_lock_sha256": "02624b61db98d8c7fb3fa06d8b8dfd81884d00e863c14ed200d9919162927e5e",
+  "adapter_lock_entries_verified": 13,
+  "adapter_original_source_header_metadata_bindings_verified": 33,
+  "records_per_role": 152,
+  "batches_per_role": 23,
+  "declared_audio_file_pins_not_opened_or_rehashed": 324,
+  "Gain_original_positions_events_windows_and_42held_39live_obligations_preserved": true,
+  "quiet_active_original_two_13event_conditions_preserved": true,
+  "admitted_latency_54conditions_108records_preserved": true,
+  "raw_metric_AST_identical": true,
+  "onset_diagnostic_core_AST_identical_except_constant_binding_and_unused_argument": true,
+  "no_prepared_import_numeric_DSP_build_audio_trace_Git_GO_or_device_execution": true
+}

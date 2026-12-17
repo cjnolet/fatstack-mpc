@@ -1,0 +1,63 @@
+{
+  "status": "PASS",
+  "source_changed_during_checks": false,
+  "source_files_sha256": {
+    "plugins/Fatstack/src/Fatstack.cpp": "677e45b706936d68c1b422796b3e2656cdaa491eb0a1277d6c6347b493c9e8d6",
+    "plugins/Fatstack/src/FastApproxMath.h": "045045860b5fbb610c57577b8781e4450ddf5c80eace18657dce2f45b2df6ed4",
+    "mpc-skin/plugins/Fatstack/src/Fatstack.cpp": "34026ad38ceab9428d5bdb0e7c5368da04368eae6c5e9c39d5e5eb0bb1ac08dd",
+    "mpc-skin/plugins/Fatstack/src/FatstackCore.h": "b8d758ef954c40d65d143b772231b857eab9a59d6d78f8ef2abc92af553c0f88",
+    "mpc-skin/plugins/Fatstack/src/FastApproxMath.h": "045045860b5fbb610c57577b8781e4450ddf5c80eace18657dce2f45b2df6ed4",
+    "mpc-skin/plugins/Fatstack/src/FloatGainMapping.h": "04ab6e7f012c8677919fbc17dac1b23def030954ed98313dda9c5cd18d37a54c",
+    "plugins/Fatstack/src/FloatGainMapping.h": "04ab6e7f012c8677919fbc17dac1b23def030954ed98313dda9c5cd18d37a54c",
+    "mpc-skin/plugins/Fatstack/plugin.json": "a9e64a3cbaaa04494b7807aa34080a7d8e9b600e3d688db40349de6552f733c7",
+    "mpc-skin/CORE-SYNC.json": "5a4158df576e4b15e02f187dbb9af7857eb84074388428172e4589fcac268e08",
+    "mpc-skin/sync_core.py": "596e24ab1167275e0411e2e67fc0163cd24144d6ac17a9b4d968b0879fc64592",
+    "mpc-skin/tests/autogain.cpp": "905e38a33911f98780f2b0c836fd58b13db96e548b62182206b3e28b5678c815",
+    "mpc-skin/tests/canonical_bridge.cpp": "9ecc270a724db70d371caae2db024b52e683f9e67d8ee07f9f582636b0638082",
+    "mpc-skin/tests/core_parity.cpp": "99da402ad251749938e8612ed009711125c6e80341a9a21e50cceb56d34cbc3a",
+    "mpc-skin/tests/features.cpp": "a9233abce84b096cf2ff134198e9bc8e9388836aaa55732aff596a7cae73277d",
+    "mpc-skin/tests/meter_clipping.cpp": "7bfb4bdc13f3cc80c43d7835fcea827fd74cf76fc3de6f219178402122a8f5e4",
+    "mpc-skin/tests/meter_idle.cpp": "dd9f49fb7ab15fdfed88171e288831811d87e4263017b42cdee7b5668bfaae35",
+    "mpc-skin/tests/meter_notifications.cpp": "c5697e2fd1700f9b68f372ac81b01f5fb1cf7765dd474295a7df5079a04d64de",
+    "mpc-skin/tests/oversampling_menu_host.cpp": "f72aa4ff6f147cc2359ee6fca139984261b804882d37d793fc2dcf547e5feaed",
+    "mpc-skin/tests/preset_host.cpp": "f2e46051bb0661ed455f36144d6bd12741adde33afa4052a83829b847481d8a9",
+    "mpc-skin/tests/core_sync.py": "17dc464b4db50c245dcf99c6d488f424c1a120fae4932fd5bdbfca2cf8ce6075",
+    "mpc-skin/tests/meter_aware_host.py": "4ec5839faa46c2661cdcd30da67104e0677f642cd258c983d8bfb48854bb7092",
+    "mpc-skin/tests/run_core_checks.py": "ec3ebee7b069db0f3d7405ea83fe63b71ee56f5b8c24af399d01ae7c80644ec0",
+    "mpc-skin/tests/run_menu_checks.py": "2b37a782d8fcdabd8ea2d66ba1b13408ebd286d5ee5fccbd8463e549c8184f85",
+    "mpc-skin/tests/run_plugin_hosts.py": "4fde1cd3a3e823c1779bb988684e28e1dc242579cd9023124834ade68b773255",
+    "mpc-skin/tests/skin_regressions.py": "3a8a528baca740d48b5b8dc0307244041809d0bf83f6ec21258010c64cca7cac"
+  },
+  "wrapper_package_version": "0.2.21",
+  "checks": [
+    {
+      "test": "core_parity",
+      "commands": [
+        [
+          "clang++",
+          "-std=c++17",
+          "-O2",
+          "-ffp-contract=off",
+          "-fsanitize=address,undefined",
+          "-fno-omit-frame-pointer",
+          "-isystem",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+          "-I/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/framework",
+          "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/control-wake-regression/project/mpc-skin/tests/core_parity.cpp",
+          "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/control-wake-regression/project/mpc-skin/tests/canonical_bridge.cpp",
+          "-o",
+          "/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/fatstack-core-checks-k2zl5k81/core_parity"
+        ],
+        [
+          "/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/fatstack-core-checks-k2zl5k81/core_parity"
+        ]
+      ],
+      "exit_codes": [
+        0,
+        0
+      ],
+      "elapsed_seconds": 6.1169854999752715,
+      "status": "PASS"
+    }
+  ]
+}

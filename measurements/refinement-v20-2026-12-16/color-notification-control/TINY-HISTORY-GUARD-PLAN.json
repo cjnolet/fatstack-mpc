@@ -1,0 +1,11 @@
+{
+  "status": "PREDECLARED_BEFORE_ANY_COLOR_ACQUISITION_PCM_READ",
+  "role_and_variant": "Reference ORIGINAL baselines only, both A/B; no Color-variant difference is interpreted or even computed here.",
+  "comparison_source": "Each new original against corresponding old declared reference cache; known one-file fresh-process context differs from old multi-probe host order.",
+  "first_pulse_words": "At each original absolute onset, retain raw LEFT Float32 word for all six cases/both repeats and old cache. Retain signed ordered Float-word history distance for positive_full and negative_full (silent-first minus cold); do not call Float-word distance a sample delay.",
+  "DeltaD_definition": "For each sign and history D=signOutputLEFT-zeroOutputLEFT in Float64; DeltaD=D_silent-D_cold over the source-declared same-relative window pulse-128 through full16384+37 tail (16549 samples). Source prefix mapping only; no fitted alignment.",
+  "qualification": "Exact old first-pulse words for all cases/repeats AND all16549 old/new LEFT DeltaD Float64 words exact for both signs/repeats. Save every lossless old/new DeltaD NPY and SHA, raw words and peaks regardless of pass.",
+  "guard_does_not_relax_or_replace_primary_controls": "All reference original/cache peak<=1e-9 and full A/B controls must pass FIRST. A 1e-9 peak bound alone does not demonstrate preservation of the old tiny16-word history contrast.",
+  "failure_interpretation": "Primary acquisitions may be valid in the new process context while this guard fails. That failure forbids claiming this study explains/reproduces the old tiny history phenomenon. No variant interpretation follows without separate Root review/GO.",
+  "no_new_reference_or_candidate_or_forcing_model": true
+}

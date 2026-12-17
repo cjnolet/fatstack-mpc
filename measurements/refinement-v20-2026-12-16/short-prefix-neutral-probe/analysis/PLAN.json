@@ -1,0 +1,16 @@
+{
+  "Root_delegated_GO_received_before_preparation": true,
+  "scope": "Closed analysis only; no new native/reference runs, fit, graph, source change, ramp or threshold choice.",
+  "primary": "All48 H0/reference and all48 H2/reference, complete recordings first; unchanged Q primary() math, stereo/channels, original fixed windows/event intervals, absolute witnesses.",
+  "focus": "All16 neutral records at all8prefixes and both repeats; full/first20ms/first100ms; complete H0/H2 Float32 word equality for all48 records including neutral16.",
+  "fixed_windows": {
+    "prefix": "[0,prefix)",
+    "first20ms": "[prefix,prefix+882)",
+    "first100ms": "[prefix,prefix+4410)",
+    "post100ms": "[prefix+4410,EOF)"
+  },
+  "secondary_after_primary_persisted": "All3 roles H0/H2/reference, all48 records, construction-defined suffix against prefix353024 with same repeat/arm; full suffix, first882/4410, two channel words at live243. No estimated shift.",
+  "interpretation_limits": "Neutral baseline constrains public-control interventions; it does not uniquely identify private Gain/HP/state, internal latency, or filter coefficients. Complete raw scores stay primary.",
+  "all_failures_repeats_and_controls_retained": true,
+  "STOP_after_analysis_Root_owns_source_promotion_commit": true
+}

@@ -1,0 +1,58 @@
+{
+  "JUCE_manifest_helper_executes_metadata_only_factory_not_candidate_library_load": true,
+  "commands": {
+    "configure": [
+      "/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/.sdk-tools/zigenv/lib/python3.13/site-packages/cmake/data/bin/cmake",
+      "-S",
+      "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/control-wake-recovery-artifacts/project/desktop",
+      "-B",
+      "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/control-wake-recovery-artifacts/build-mac",
+      "-G",
+      "Unix Makefiles",
+      "-DCMAKE_BUILD_TYPE=Release",
+      "-DCMAKE_OSX_ARCHITECTURES=arm64;x86_64",
+      "-DCMAKE_OSX_DEPLOYMENT_TARGET=11.0",
+      "-DCMAKE_C_COMPILER=/usr/bin/cc",
+      "-DCMAKE_CXX_COMPILER=/usr/bin/c++",
+      "-DJUCE_DIR=/Users/cnolet/Documents/New project 2/FATSTACK-build/JUCE",
+      "-DMPC_SDK_DIR=/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/control-wake-recovery-artifacts/sdk"
+    ],
+    "native": [
+      "/Library/Developer/CommandLineTools/usr/bin/clang++",
+      "-std=c++17",
+      "-O3",
+      "-fno-fast-math",
+      "-ffp-contract=off",
+      "-fno-associative-math",
+      "-dynamiclib",
+      "-nostdinc++",
+      "-isysroot",
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+      "-isystem",
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+      "-I",
+      "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/control-wake-recovery-artifacts/project/plugins/Fatstack/src",
+      "-I",
+      "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/control-wake-recovery-artifacts/sdk/framework",
+      "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/control-wake-recovery-artifacts/native/bridge.cpp",
+      "-o",
+      "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/control-wake-recovery-artifacts/native/render.dylib"
+    ],
+    "vst3": [
+      "/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/.sdk-tools/zigenv/lib/python3.13/site-packages/cmake/data/bin/cmake",
+      "--build",
+      "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/control-wake-recovery-artifacts/build-mac",
+      "--config",
+      "Release",
+      "--target",
+      "FATSTACK_VST3",
+      "--parallel",
+      "2"
+    ]
+  },
+  "expected_VST3_bundle": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/control-wake-recovery-artifacts/build-mac/FATSTACK_artefacts/Release/VST3/Fatstack.vst3",
+  "expected_native_library": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/control-wake-recovery-artifacts/native/render.dylib",
+  "future_Root_freeze_and_stage_GO_required": true,
+  "no_host_reference_or_render_command_in_this_file": true,
+  "status": "SOURCE_ONLY_COMMANDS_NOT_EXECUTED"
+}

@@ -1,0 +1,31 @@
+{
+  "purpose": "Frozen non-recovery b043wrapper with core206; same SDK native FP/compiler flags as212 for exact audio control",
+  "command": [
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/.sdk-tools/zigenv/bin/python",
+    "-m",
+    "ziglang",
+    "c++",
+    "-std=c++17",
+    "-fPIC",
+    "-shared",
+    "-fvisibility=hidden",
+    "-fvisibility-inlines-hidden",
+    "-ffunction-sections",
+    "-fdata-sections",
+    "-Wall",
+    "-Wextra",
+    "-O2",
+    "-I/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/framework",
+    "-I/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/mpc-skin/integration-v0212/same-core-audio-control/src",
+    "-o",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/mpc-skin/integration-v0212/same-core-audio-control/fatstack-v0210-core206.dylib",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/mpc-skin/integration-v0212/same-core-audio-control/src/Fatstack.cpp"
+  ],
+  "returncode": 0,
+  "sources_sha256": {
+    "Fatstack.cpp": "56a28716536935eea3c53382bd938557552333ccb036be78a394f38d786218ec",
+    "FastApproxMath.h": "045045860b5fbb610c57577b8781e4450ddf5c80eace18657dce2f45b2df6ed4",
+    "FatstackCore.h": "7f22d850643119147db289adc8eeef4f5602421f89d7e5c564e39fe8907fabc9"
+  },
+  "binary_sha256": "016e9996284cfbf0e00078840d14bbbd3884b3df87e63a57dc85127b9267697d"
+}

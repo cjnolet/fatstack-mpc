@@ -176,7 +176,7 @@ struct IdleGate {
         return awake;
     }
     void end(const double* a,const double* b,const double* c,const double* d,int count,double rate) {
-        if (!awake) return;
+        if (!awake) { quiet+=static_cast<uint64_t>(count);return; }
         if (hot(a,b,count) || hot(c,d,count)) quiet=0;
         else quiet+=static_cast<uint64_t>(count);
         if (quiet >= static_cast<uint64_t>(rate)) awake=false;
@@ -314,12 +314,9 @@ public:
             const bool newActivation=!activated && IdleGate::hot(a[0],a[1],count);
             if(newActivation) { activated=true;startupPhase=highpassStartup?0:33; }
             for(int n=0;n<count;++n) {
-                makeupDbState=smoothFloat(makeupDbState,targetMakeupDb,controlDecay);
                 kneeState=smoothFloat(kneeState,targetKnee,controlDecay);
                 colorFrequencyState=smoothFloat(colorFrequencyState,static_cast<float>(targetFrequency),controlDecay);
                 colorGainState=smoothFloat(colorGainState,static_cast<float>(targetColorGain),controlDecay);
-                inputGainState=smoothFloat(inputGainState,static_cast<float>(targetInputGain),controlDecay);
-                thresholdState=smoothFloat(thresholdState,targetThreshold,controlDecay);
                 outputGain=std::fma(smooth,targetOutput-outputGain,outputGain);
                 // Absolute coefficient targets follow current controls.
                 // Settled targets do not accumulate a knob-path-dependent endpoint.
@@ -339,10 +336,7 @@ public:
 
 
                 if(activated && startupPhase<=32)++startupPhase;
-                p[n].inGain=fatstackMath::decibels(inputGainState);
-                p[n].rawMakeup=fatstackMath::decibels(makeupDbState);
-                p[n].fatGain=p[n].rawMakeup/double(fatstackMath::decibels(1.f));
-                p[n].outGain=outputGain;p[n].threshold=thresholdState;p[n].knee=kneeState;
+                p[n].outGain=outputGain;p[n].knee=kneeState;
                 ++frameCount;
             }
             bool hpAwake=false;
@@ -384,13 +378,26 @@ public:
                 idleGates[stage].end(a[0],a[1],b[0],b[1],count,sampleRate);
                 for(int ch=0;ch<2;++ch)std::copy(b[ch],b[ch]+count,a[ch]);
             }
+            const bool gainExpired=!idleGates[3].awake && idleGates[3].quiet>=static_cast<uint64_t>(sampleRate);
             const bool gainAwake=idleGates[3].begin(a[0],a[1],count);
+            if(gainExpired && gainAwake) inputGainState=static_cast<float>(targetInputGain);
+            for(int n=0;n<count;++n) {
+                inputGainState=smoothFloat(inputGainState,static_cast<float>(targetInputGain),controlDecay);
+                p[n].inGain=fatstackMath::decibels(inputGainState);
+            }
             for(int ch=0;ch<2;++ch)for(int n=0;n<count;++n)
                 b[ch][n]=gainAwake?a[ch][n]*p[n].inGain:a[ch][n];
             idleGates[3].end(a[0],a[1],b[0],b[1],count,sampleRate);
             for(int ch=0;ch<2;++ch)std::copy(b[ch],b[ch]+count,a[ch]);
+            const bool compExpired=!idleGates[4].awake && idleGates[4].quiet>=static_cast<uint64_t>(sampleRate);
             const bool compAwake=idleGates[4].begin(a[0],a[1],count);
+            if(compExpired && compAwake) { makeupDbState=targetMakeupDb;thresholdState=targetThreshold; }
             for(int n=0;n<count;++n) {
+                makeupDbState=smoothFloat(makeupDbState,targetMakeupDb,controlDecay);
+                thresholdState=smoothFloat(thresholdState,targetThreshold,controlDecay);
+                p[n].rawMakeup=fatstackMath::decibels(makeupDbState);
+                p[n].fatGain=p[n].rawMakeup/double(fatstackMath::decibels(1.f));
+                p[n].threshold=thresholdState;
                 // Keep the active reference-F0 calibration; sleeping HP stages
                 // expose the separately measured makeup/limiter normalization.
                 const double linear=hpAwake?linearGain:double(fatstackMath::decibels(1.f))*limiterUnityGain;

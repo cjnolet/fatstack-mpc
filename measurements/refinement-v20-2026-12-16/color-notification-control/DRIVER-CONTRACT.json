@@ -1,0 +1,52 @@
+{
+  "status": "DRAFT_SOURCE_ONLY_NO_MEASUREMENT_AUTHORITY",
+  "stages": [
+    "native",
+    "reference"
+  ],
+  "no_analysis_stage": true,
+  "fixed_sequence": "Native24 -> every full native/cache word control +12 A/B +12 variant controls -> separately authorized reference24 ->12 original/cache <=1e-9 peak +12 A/B +all metadata/input/latency controls -> original-baseline tiny-history qualification only -> STOP before variant interpretation.",
+  "control_freeze_schema": {
+    "control_source_lock_sha256": "this SOURCE-LOCK SHA",
+    "study_source_lock_sha256": "locked study63e9d585 SHA",
+    "draft_host_admission_sha256": "this draftSHA",
+    "independent_source_review": {
+      "path": "review JSON",
+      "sha256": "exact SHA"
+    },
+    "approved_host_admission": {
+      "path": "Root approved admission JSON outside locked study",
+      "sha256": "exact SHA"
+    }
+  },
+  "independent_review_fields": [
+    "all_required_source_controls_pass:true",
+    "control_source_lock_sha256:exact"
+  ],
+  "approved_admission_schema": "Root copies every DRAFT-HOST-ADMISSION field unchanged, replaces status with ROOT_APPROVED_FOR_THIS_STUDY and adds Root_approved:true and draft_admission_sha256. No other change; control host_check expands all pre-pinned/declared dependency/object manifests before/after stages.",
+  "Root_GO_common_fields": [
+    "stage:native|reference",
+    "authorized:true",
+    "control_freeze_sha256",
+    "control_source_lock_sha256",
+    "study_source_lock_sha256",
+    "approved_host_admission:{path,sha256}"
+  ],
+  "reference_GO_extra_fields": [
+    "native_receipt_sha256",
+    "native_runtime_sha256"
+  ],
+  "worker_authorization": "Native --go path alone is resolved to control/NATIVE-WORKER-AUTHORIZATION.json. Its full_pinned_Python_runtime_verified:true is generated only after actual all2343 file+exact identity+complete package-set validation, never copied from a Root boolean. Original native DSP/input/plan/repeat argv remain unchanged.",
+  "reference_command_resolution": "Replace only the predeclared host token with approved new binary. Immutable COMMANDS-RESOLVED-stage.json is written before first process; each process verifies study/control source/admission evidence again.",
+  "full_runtime_guard": "Actual all2343 pins, interpreter identity and exact NumPy/SciPy package file sets before and after every authorized stage, including failure; final receipt blocks dependent reference if Native postchecks/call_error fail.",
+  "input_views": "Create six original one-file symlink views only inside authorized reference stage after Native controls pass. No views created during preparation.",
+  "failure_handling": "Retain all attempted command/log/error, complete/partial role files, controls and runtime receipts. Fatal child failure stops without retry; control failure stops all interpretation. No gate/source/tolerance modification.",
+  "output_locations": [
+    "Original locked-study renders/native and renders/reference directories (runtime outputs only)",
+    "control/attempts-native|reference",
+    "control/RECEIPT-native|reference.json",
+    "control/RUNTIME-BEFORE-stage.json and RUNTIME-stage.json",
+    "control/tiny-history-guard/"
+  ],
+  "scope": "No PCM, bundle inventory/load, native/host render, driver import/run, views, freeze or GO at preparation; only authorized current-host provenance source/metadata/owned-binary hashes and AST metadata checks."
+}

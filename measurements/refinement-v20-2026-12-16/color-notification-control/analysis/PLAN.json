@@ -1,0 +1,16 @@
+{
+  "primary_pairs": 12,
+  "native_benchmark_groups": 12,
+  "native_reference_scores_per_group": [
+    "original",
+    "color_noop"
+  ],
+  "metrics": "For every full stereo/per-channel and each CASES pre_event/post_event/probe/extra_tail: differenceFloat64, maxabsFS, sqrt(mean(diff\u00b2)), exact Float32 word counts, first unequal word/channel/absolute frame. Primary difference=noop-original; benchmark=native-reference.",
+  "pre_event_control": "Every reference original/noop pre_event Float32 word must match before causal Color notification attribution; no tolerance.",
+  "null_rule": "All12 complete reference variant pairs word identical -> reject only this exact same-value no-op-sensitive hypothesis; no private architecture claim.",
+  "secondary": "For each sign/variant/A-B and history, D=reference sign minus matched zero in Float64, fixed pulse-128 through full16384+37tail (16549\u00d72). DeltaD=D_silent-D_cold. Save every lossless D/DeltaD and complete stereo/channel stats. Compare no-op/original derived D/DeltaD only as secondary known-construction diagnostics, never replacement primary.",
+  "native_variant": "Verify all12 native original/noop full words still identical; use native original as H0 against both references.",
+  "controls": "Passed receipts/runtime/sourceLocks/tiny guard/new-hostSHA bound before reading. Any control/pin/pre-event failure holds causal interpretation. Runtime/source/data hashes recheck after attempt incl failure.",
+  "no_retune_fit_delay_shift_normalization_model_or_source_change": true,
+  "Root_authorization": "Root explicitly delegated freezing/executing this fixed analysis in the task message; no additional approval required."
+}

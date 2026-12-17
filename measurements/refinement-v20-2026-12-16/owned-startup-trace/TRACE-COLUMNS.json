@@ -1,0 +1,467 @@
+{
+  "rows": 4410,
+  "columns": 76,
+  "begin_frame_inclusive": 353024,
+  "end_frame_exclusive": 357434,
+  "dtype": "Float64",
+  "columns_fixed_order": [
+    {
+      "index": 0,
+      "name": "frame_absolute",
+      "group": "timing",
+      "description": "Original processed-frame/callback/chunk coordinate; exact integer promoted to Float64."
+    },
+    {
+      "index": 1,
+      "name": "callback_begin",
+      "group": "timing",
+      "description": "Original processed-frame/callback/chunk coordinate; exact integer promoted to Float64."
+    },
+    {
+      "index": 2,
+      "name": "callback_length",
+      "group": "timing",
+      "description": "Original processed-frame/callback/chunk coordinate; exact integer promoted to Float64."
+    },
+    {
+      "index": 3,
+      "name": "chunk_begin",
+      "group": "timing",
+      "description": "Original processed-frame/callback/chunk coordinate; exact integer promoted to Float64."
+    },
+    {
+      "index": 4,
+      "name": "chunk_length",
+      "group": "timing",
+      "description": "Original processed-frame/callback/chunk coordinate; exact integer promoted to Float64."
+    },
+    {
+      "index": 5,
+      "name": "sample_in_chunk",
+      "group": "timing",
+      "description": "Original processed-frame/callback/chunk coordinate; exact integer promoted to Float64."
+    },
+    {
+      "index": 6,
+      "name": "raw_l",
+      "group": "audio",
+      "description": "Copied original raw value; final_output is the already-written Float32 output promoted exactly."
+    },
+    {
+      "index": 7,
+      "name": "raw_r",
+      "group": "audio",
+      "description": "Copied original raw value; final_output is the already-written Float32 output promoted exactly."
+    },
+    {
+      "index": 8,
+      "name": "after_hp1_l",
+      "group": "audio",
+      "description": "Copied original after_hp1 value; final_output is the already-written Float32 output promoted exactly."
+    },
+    {
+      "index": 9,
+      "name": "after_hp1_r",
+      "group": "audio",
+      "description": "Copied original after_hp1 value; final_output is the already-written Float32 output promoted exactly."
+    },
+    {
+      "index": 10,
+      "name": "after_hp2_l",
+      "group": "audio",
+      "description": "Copied original after_hp2 value; final_output is the already-written Float32 output promoted exactly."
+    },
+    {
+      "index": 11,
+      "name": "after_hp2_r",
+      "group": "audio",
+      "description": "Copied original after_hp2 value; final_output is the already-written Float32 output promoted exactly."
+    },
+    {
+      "index": 12,
+      "name": "after_color_l",
+      "group": "audio",
+      "description": "Copied original after_color value; final_output is the already-written Float32 output promoted exactly."
+    },
+    {
+      "index": 13,
+      "name": "after_color_r",
+      "group": "audio",
+      "description": "Copied original after_color value; final_output is the already-written Float32 output promoted exactly."
+    },
+    {
+      "index": 14,
+      "name": "after_gain_l",
+      "group": "audio",
+      "description": "Copied original after_gain value; final_output is the already-written Float32 output promoted exactly."
+    },
+    {
+      "index": 15,
+      "name": "after_gain_r",
+      "group": "audio",
+      "description": "Copied original after_gain value; final_output is the already-written Float32 output promoted exactly."
+    },
+    {
+      "index": 16,
+      "name": "after_comp_makeup_l",
+      "group": "audio",
+      "description": "Copied original after_comp_makeup value; final_output is the already-written Float32 output promoted exactly."
+    },
+    {
+      "index": 17,
+      "name": "after_comp_makeup_r",
+      "group": "audio",
+      "description": "Copied original after_comp_makeup value; final_output is the already-written Float32 output promoted exactly."
+    },
+    {
+      "index": 18,
+      "name": "after_limiter_l",
+      "group": "audio",
+      "description": "Copied original after_limiter value; final_output is the already-written Float32 output promoted exactly."
+    },
+    {
+      "index": 19,
+      "name": "after_limiter_r",
+      "group": "audio",
+      "description": "Copied original after_limiter value; final_output is the already-written Float32 output promoted exactly."
+    },
+    {
+      "index": 20,
+      "name": "final_output_l",
+      "group": "audio",
+      "description": "Copied original final_output value; final_output is the already-written Float32 output promoted exactly."
+    },
+    {
+      "index": 21,
+      "name": "final_output_r",
+      "group": "audio",
+      "description": "Copied original final_output value; final_output is the already-written Float32 output promoted exactly."
+    },
+    {
+      "index": 22,
+      "name": "p_in_gain",
+      "group": "applied_control",
+      "description": "Original p[n] field, assigned before its stage. Inactive-stage values are not assumed consumed."
+    },
+    {
+      "index": 23,
+      "name": "p_fat_gain",
+      "group": "applied_control",
+      "description": "Original p[n] field, assigned before its stage. Inactive-stage values are not assumed consumed."
+    },
+    {
+      "index": 24,
+      "name": "p_raw_makeup",
+      "group": "applied_control",
+      "description": "Original p[n] field, assigned before its stage. Inactive-stage values are not assumed consumed."
+    },
+    {
+      "index": 25,
+      "name": "p_out_gain",
+      "group": "applied_control",
+      "description": "Original p[n] field, assigned before its stage. Inactive-stage values are not assumed consumed."
+    },
+    {
+      "index": 26,
+      "name": "p_threshold",
+      "group": "applied_control",
+      "description": "Original p[n] field, assigned before its stage. Inactive-stage values are not assumed consumed."
+    },
+    {
+      "index": 27,
+      "name": "p_knee",
+      "group": "applied_control",
+      "description": "Original p[n] field, assigned before its stage. Inactive-stage values are not assumed consumed."
+    },
+    {
+      "index": 28,
+      "name": "state_input_gain_db",
+      "group": "state",
+      "description": "Original smoother state after its existing single update."
+    },
+    {
+      "index": 29,
+      "name": "state_makeup_db",
+      "group": "state",
+      "description": "Original smoother state after its existing single update."
+    },
+    {
+      "index": 30,
+      "name": "state_threshold",
+      "group": "state",
+      "description": "Original smoother state after its existing single update."
+    },
+    {
+      "index": 31,
+      "name": "state_knee",
+      "group": "state",
+      "description": "Original smoother state after its existing single update."
+    },
+    {
+      "index": 32,
+      "name": "state_color_frequency",
+      "group": "state",
+      "description": "Original smoother state after its existing single update."
+    },
+    {
+      "index": 33,
+      "name": "state_color_gain",
+      "group": "state",
+      "description": "Original smoother state after its existing single update."
+    },
+    {
+      "index": 34,
+      "name": "state_output_gain",
+      "group": "state",
+      "description": "Original smoother state after its existing single update."
+    },
+    {
+      "index": 35,
+      "name": "target_input_gain_db",
+      "group": "target",
+      "description": "Original callback-local target variable; no remapping or recalculation."
+    },
+    {
+      "index": 36,
+      "name": "target_makeup_db",
+      "group": "target",
+      "description": "Original callback-local target variable; no remapping or recalculation."
+    },
+    {
+      "index": 37,
+      "name": "target_threshold",
+      "group": "target",
+      "description": "Original callback-local target variable; no remapping or recalculation."
+    },
+    {
+      "index": 38,
+      "name": "target_knee",
+      "group": "target",
+      "description": "Original callback-local target variable; no remapping or recalculation."
+    },
+    {
+      "index": 39,
+      "name": "target_color_frequency",
+      "group": "target",
+      "description": "Original callback-local target variable; no remapping or recalculation."
+    },
+    {
+      "index": 40,
+      "name": "target_color_gain",
+      "group": "target",
+      "description": "Original callback-local target variable; no remapping or recalculation."
+    },
+    {
+      "index": 41,
+      "name": "target_output",
+      "group": "target",
+      "description": "Original callback-local target variable; no remapping or recalculation."
+    },
+    {
+      "index": 42,
+      "name": "envelope_before",
+      "group": "dynamics",
+      "description": "Copied existing detector/envelope/reduction variable at its original operation boundary."
+    },
+    {
+      "index": 43,
+      "name": "detector_linear",
+      "group": "dynamics",
+      "description": "Copied existing detector/envelope/reduction variable at its original operation boundary."
+    },
+    {
+      "index": 44,
+      "name": "detector_level",
+      "group": "dynamics",
+      "description": "Copied existing detector/envelope/reduction variable at its original operation boundary."
+    },
+    {
+      "index": 45,
+      "name": "envelope_after",
+      "group": "dynamics",
+      "description": "Copied existing detector/envelope/reduction variable at its original operation boundary."
+    },
+    {
+      "index": 46,
+      "name": "ratio",
+      "group": "dynamics",
+      "description": "Copied existing detector/envelope/reduction variable at its original operation boundary."
+    },
+    {
+      "index": 47,
+      "name": "reduction",
+      "group": "dynamics",
+      "description": "Copied existing detector/envelope/reduction variable at its original operation boundary."
+    },
+    {
+      "index": 48,
+      "name": "raw_new_activation",
+      "group": "activity",
+      "description": "Original bool result/state copied as0/1; stage awake is begin() whole-chunk applied status."
+    },
+    {
+      "index": 49,
+      "name": "raw_activated",
+      "group": "activity",
+      "description": "Original bool result/state copied as0/1; stage awake is begin() whole-chunk applied status."
+    },
+    {
+      "index": 50,
+      "name": "hp_any_awake",
+      "group": "activity",
+      "description": "Original bool result/state copied as0/1; stage awake is begin() whole-chunk applied status."
+    },
+    {
+      "index": 51,
+      "name": "hp1_awake",
+      "group": "activity",
+      "description": "Original bool result/state copied as0/1; stage awake is begin() whole-chunk applied status."
+    },
+    {
+      "index": 52,
+      "name": "hp2_awake",
+      "group": "activity",
+      "description": "Original bool result/state copied as0/1; stage awake is begin() whole-chunk applied status."
+    },
+    {
+      "index": 53,
+      "name": "color_awake",
+      "group": "activity",
+      "description": "Original bool result/state copied as0/1; stage awake is begin() whole-chunk applied status."
+    },
+    {
+      "index": 54,
+      "name": "gain_awake",
+      "group": "activity",
+      "description": "Original bool result/state copied as0/1; stage awake is begin() whole-chunk applied status."
+    },
+    {
+      "index": 55,
+      "name": "comp_awake",
+      "group": "activity",
+      "description": "Original bool result/state copied as0/1; stage awake is begin() whole-chunk applied status."
+    },
+    {
+      "index": 56,
+      "name": "limiter_awake",
+      "group": "activity",
+      "description": "Original bool result/state copied as0/1; stage awake is begin() whole-chunk applied status."
+    },
+    {
+      "index": 57,
+      "name": "hp1_phase_before",
+      "group": "phase",
+      "description": "Original measuredHpPhase at this sample before/after its existing optional increment."
+    },
+    {
+      "index": 58,
+      "name": "hp1_phase_after",
+      "group": "phase",
+      "description": "Original measuredHpPhase at this sample before/after its existing optional increment."
+    },
+    {
+      "index": 59,
+      "name": "hp2_phase_before",
+      "group": "phase",
+      "description": "Original measuredHpPhase at this sample before/after its existing optional increment."
+    },
+    {
+      "index": 60,
+      "name": "hp2_phase_after",
+      "group": "phase",
+      "description": "Original measuredHpPhase at this sample before/after its existing optional increment."
+    },
+    {
+      "index": 61,
+      "name": "hp1_coeff_b0",
+      "group": "coefficient",
+      "description": "Original filters[ch][stage].c member just assigned; record once from channel0. Assignment does not imply active processing."
+    },
+    {
+      "index": 62,
+      "name": "hp1_coeff_b1",
+      "group": "coefficient",
+      "description": "Original filters[ch][stage].c member just assigned; record once from channel0. Assignment does not imply active processing."
+    },
+    {
+      "index": 63,
+      "name": "hp1_coeff_b2",
+      "group": "coefficient",
+      "description": "Original filters[ch][stage].c member just assigned; record once from channel0. Assignment does not imply active processing."
+    },
+    {
+      "index": 64,
+      "name": "hp1_coeff_a1",
+      "group": "coefficient",
+      "description": "Original filters[ch][stage].c member just assigned; record once from channel0. Assignment does not imply active processing."
+    },
+    {
+      "index": 65,
+      "name": "hp1_coeff_a2",
+      "group": "coefficient",
+      "description": "Original filters[ch][stage].c member just assigned; record once from channel0. Assignment does not imply active processing."
+    },
+    {
+      "index": 66,
+      "name": "hp2_coeff_b0",
+      "group": "coefficient",
+      "description": "Original filters[ch][stage].c member just assigned; record once from channel0. Assignment does not imply active processing."
+    },
+    {
+      "index": 67,
+      "name": "hp2_coeff_b1",
+      "group": "coefficient",
+      "description": "Original filters[ch][stage].c member just assigned; record once from channel0. Assignment does not imply active processing."
+    },
+    {
+      "index": 68,
+      "name": "hp2_coeff_b2",
+      "group": "coefficient",
+      "description": "Original filters[ch][stage].c member just assigned; record once from channel0. Assignment does not imply active processing."
+    },
+    {
+      "index": 69,
+      "name": "hp2_coeff_a1",
+      "group": "coefficient",
+      "description": "Original filters[ch][stage].c member just assigned; record once from channel0. Assignment does not imply active processing."
+    },
+    {
+      "index": 70,
+      "name": "hp2_coeff_a2",
+      "group": "coefficient",
+      "description": "Original filters[ch][stage].c member just assigned; record once from channel0. Assignment does not imply active processing."
+    },
+    {
+      "index": 71,
+      "name": "color_coeff_b0",
+      "group": "coefficient",
+      "description": "Original filters[ch][stage].c member just assigned; record once from channel0. Assignment does not imply active processing."
+    },
+    {
+      "index": 72,
+      "name": "color_coeff_b1",
+      "group": "coefficient",
+      "description": "Original filters[ch][stage].c member just assigned; record once from channel0. Assignment does not imply active processing."
+    },
+    {
+      "index": 73,
+      "name": "color_coeff_b2",
+      "group": "coefficient",
+      "description": "Original filters[ch][stage].c member just assigned; record once from channel0. Assignment does not imply active processing."
+    },
+    {
+      "index": 74,
+      "name": "color_coeff_a1",
+      "group": "coefficient",
+      "description": "Original filters[ch][stage].c member just assigned; record once from channel0. Assignment does not imply active processing."
+    },
+    {
+      "index": 75,
+      "name": "color_coeff_a2",
+      "group": "coefficient",
+      "description": "Original filters[ch][stage].c member just assigned; record once from channel0. Assignment does not imply active processing."
+    }
+  ],
+  "no_stored_value_is_recalculated_for_trace": true,
+  "timing_integer_index_arithmetic_only": true
+}

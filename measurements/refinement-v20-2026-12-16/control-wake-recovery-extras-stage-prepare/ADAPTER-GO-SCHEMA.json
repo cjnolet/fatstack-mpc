@@ -1,0 +1,36 @@
+{
+  "runner": "runner.py --go EXTRAS/ROOT-GO-STAGE.json --operation ACTION:CORE:SUITE",
+  "go_parent": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/control-wake-recovery-extras",
+  "required_fields": {
+    "authorized": true,
+    "stage": "build-stage-guards for build, run-stage-guards for run",
+    "source_freeze_sha256": "Exact SHA of extras/SOURCE-FROZEN.json",
+    "stage_adapter_source_lock_sha256": "Exact SHA of adapter/SOURCE-LOCK.json",
+    "stage_adapter_allowed": "List containing this exact requested operation"
+  },
+  "operations": [
+    "build:h0:baseline",
+    "build:h0:edge-and-own-wake",
+    "build:h2:baseline",
+    "build:h2:edge-and-own-wake",
+    "run:h0:baseline",
+    "run:h0:edge-and-own-wake",
+    "run:h2:baseline",
+    "run:h2:edge-and-own-wake"
+  ],
+  "eligibility_owner": "Extras orchestrator source_check and Root sourcefreeze/GO; adapter adds no independent model/data eligibility rule.",
+  "output_pattern": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/control-wake-recovery-extras-stage-prepare/results/CORE/SUITE",
+  "build_outputs": [
+    "check",
+    "compile.log",
+    "COMPILE.json"
+  ],
+  "run_outputs": [
+    "stdout.log",
+    "stderr.log",
+    "RUN.json",
+    "REPORT.json only if all checks pass"
+  ],
+  "success_contract": "Caller must require runner exit0 and REPORT.json for run; a native-only returncode0 RUN receipt does not override subsequent report/sanitizer/coverage assertion failure.",
+  "no_GO_or_freeze_created": true
+}
