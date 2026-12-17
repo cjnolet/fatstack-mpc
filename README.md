@@ -12,7 +12,7 @@ Add weight, warmth, and punch to drums, bass, synths, and full mixes. Fatstack b
 - **Color** shapes the tone, brightness, and bite.
 - **Gain** controls how hard the signal drives the effect.
 
-On MPC, **Mix** blends the effect with your original signal, **Auto Gain** helps balance the level, and **Output** sets the final volume. **Oversampling** helps reduce unwanted high-frequency artifacts when you push the effect harder.
+On MPC, **Mix** blends the effect with your original signal, **Auto Gain** helps balance the level, and **Output** sets the final volume. **Oversampling** helps reduce unwanted high-frequency artifacts when you push the effect harder. It starts at 1×; 2×, 4×, and 8× are optional.
 
 ## Get Fatstack
 

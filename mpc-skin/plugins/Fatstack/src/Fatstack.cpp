@@ -105,7 +105,7 @@ public:
         addParam(floatParam("gain", "Gain", -24, 24, 0, "dB", 1));
         // Editable like the knobs and Mix: all engines are prepared in advance
         // and mode changes are crossfaded without allocation.
-        addParam(choiceParam("oversampling", "Oversampling", {"1x", "2x", "4x", "8x"}, 2));
+        addParam(choiceParam("oversampling", "Oversampling", {"1x", "2x", "4x", "8x"}, 0));
         addParam(boolParam("auto_gain", "Auto Gain", false));
         addParam(floatParam("mix", "Mix", 0, 100, 100, "%", 0));
         const char* ids[] = {"meter_in_l", "meter_in_r", "meter_out_l", "meter_out_r"};
@@ -129,13 +129,13 @@ public:
         // Output is neutral in the bank, but factory selection leaves the live
         // trim untouched. Saved chunks still restore every saved parameter.
         // Output, Fatness, Color, Gain, Oversampling, Auto Gain, Mix, meters, clip flags.
-        addProgram("Init", {0, 0, 0, 0, 2, 0, 100, -60, -60, -60, -60, 0, 0, 0, 0});
-        addProgram("House Bass", {0, 55, 35, 0, 2, 0, 100, -60, -60, -60, -60, 0, 0, 0, 0});
-        addProgram("Drum Bus", {0, 35, 55, 0, 2, 0, 100, -60, -60, -60, -60, 0, 0, 0, 0});
-        addProgram("Supersaw", {0, 50, 65, 0, 2, 0, 100, -60, -60, -60, -60, 0, 0, 0, 0});
-        addProgram("Festival Drop", {0, 80, 65, 0, 2, 0, 100, -60, -60, -60, -60, 0, 0, 0, 0});
-        addProgram("Warm Vocals", {0, 20, 35, 0, 2, 0, 100, -60, -60, -60, -60, 0, 0, 0, 0});
-        addProgram("Master Glue", {0, 12, 50, 0, 2, 0, 100, -60, -60, -60, -60, 0, 0, 0, 0});
+        addProgram("Init", {0, 0, 0, 0, 0, 0, 100, -60, -60, -60, -60, 0, 0, 0, 0});
+        addProgram("House Bass", {0, 55, 35, 0, 0, 0, 100, -60, -60, -60, -60, 0, 0, 0, 0});
+        addProgram("Drum Bus", {0, 35, 55, 0, 0, 0, 100, -60, -60, -60, -60, 0, 0, 0, 0});
+        addProgram("Supersaw", {0, 50, 65, 0, 0, 0, 100, -60, -60, -60, -60, 0, 0, 0, 0});
+        addProgram("Festival Drop", {0, 80, 65, 0, 0, 0, 100, -60, -60, -60, -60, 0, 0, 0, 0});
+        addProgram("Warm Vocals", {0, 20, 35, 0, 0, 0, 100, -60, -60, -60, -60, 0, 0, 0, 0});
+        addProgram("Master Glue", {0, 12, 50, 0, 0, 0, 100, -60, -60, -60, -60, 0, 0, 0, 0});
     }
     ~FatstackSkin() override { stopPopupWorker(); }
     void startPopupWorker() {
@@ -398,7 +398,7 @@ private:
     std::atomic<bool> popupWorkerRunning{false};
     std::thread popupWorker;
     size_t dryCursor = 0;
-    int capacity = 0, activeMode = 2, previousMode = 2, transition = 0;
+    int capacity = 0, activeMode = 0, previousMode = 0, transition = 0;
     int meterUpdateFrames = 0, meterUpdateInterval = 1470;
     static_assert(std::atomic<uint32_t>::is_always_lock_free, "Meter generation must be real-time safe");
     std::atomic<uint32_t> meterGeneration{0};
@@ -463,3 +463,4 @@ VstIntPtr fatstackSkinDispatcher(AEffect* effect, VstInt32 opcode, VstInt32 inde
         return effect; \
     }
 MPC_PLUGIN_ENTRY(FatstackSkin)
+

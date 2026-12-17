@@ -36,6 +36,7 @@ int main(int argc,char**argv) {
     using Entry=AEffect*(*)(audioMasterCallback);
     auto entry=reinterpret_cast<Entry>(dlsym(library,"VSTPluginMain"));require(entry,"Missing entry");
     AEffect* e=entry(callback);require(e&&e->numPrograms==7&&e->numParams>=11,"Factory bank identity changed");
+    require(e->getParameter(e,4)==0.f,"New instance must default to 1x oversampling");
     Screen model;screen=&model;
     e->dispatcher(e,effOpen,0,0,nullptr,0);
     e->dispatcher(e,effSetSampleRate,0,0,nullptr,48000);
@@ -64,6 +65,7 @@ int main(int argc,char**argv) {
         }
         require(e->dispatcher(e,effGetProgram,0,0,nullptr,0)==program,"Current program index is wrong");
         require(actual[0]==outputTrim,"Factory preset changed the user's Output trim");
+        require(actual[4]==0,"Factory preset must select 1x oversampling");
         require(actual[5]==0,"Factory preset unexpectedly enables Auto Gain");
         char name[64]{};e->dispatcher(e,effGetProgramName,0,0,name,0);
         require(names.insert(name).second&&states.insert(actual).second,"Factory presets have duplicate names/states");
@@ -107,6 +109,23 @@ int main(int argc,char**argv) {
     require(model.controls==before+7,"State load does not refresh screen values");
     for(int i=0;i<7;++i)require(std::abs(model.values[size_t(i)]-expected[size_t(i)])<1e-6,"Loaded chunk differs from cached UI");
     require(e->getParameter(e,0)==expected[0],"Saved chunk failed to restore its own Output trim");
+    // A new default must not rewrite an explicit oversampling value in a saved project.
+    for(int choice=0;choice<4;++choice) {
+        e->setParameter(e,4,float(choice)/3.f);
+        model.values[4]=e->getParameter(e,4);
+        const float savedMode=e->getParameter(e,4);
+        void* modeData=nullptr;
+        const auto modeSize=e->dispatcher(e,effGetChunk,0,0,&modeData,0);
+        require(modeSize>0&&modeData,"Oversampling state not saved");
+        const auto* modeBegin=static_cast<const uint8_t*>(modeData);
+        std::vector<uint8_t> modeChunk(modeBegin,modeBegin+modeSize);
+        e->setParameter(e,4,choice==0?1.f:0.f);
+        model.values[4]=e->getParameter(e,4);
+        require(e->dispatcher(e,effSetChunk,0,modeSize,modeChunk.data(),0)!=0,"Oversampling state not restored");
+        require(e->getParameter(e,4)==savedMode&&model.values[4]==savedMode,
+                "New 1x default overwrote a saved oversampling choice");
+    }
+    std::cout<<"PASS saved projects preserve all four explicit oversampling modes\n";
     const int invalidBefore=model.controls;
     e->dispatcher(e,effSetProgram,0,99,nullptr,0);
     char invalid[]={1,2,3};e->dispatcher(e,effSetChunk,0,3,invalid,0);
@@ -117,3 +136,4 @@ int main(int argc,char**argv) {
     return 0;
  }catch(const std::exception& error){std::cerr<<"FAIL "<<error.what()<<'\n';return 1;}
 }
+

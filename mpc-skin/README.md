@@ -6,7 +6,7 @@ Fatstack is a stereo saturation and peak-compression effect by FreqHeads. This b
 
 Oversampling opens a labeled 1x/2x/4x/8x popup. Choosing any row closes it, including the current selection. MIX opens a horizontal slider and closes about 400 ms after edits stop. Tapping outside cancels either popup. There are no X controls. Popup timing and screen refresh do not require host idle callbacks or audio processing.
 
-The approved artwork, all 17 parameter IDs/order, 32-frame latency, four-times oversampling default, Auto Gain Off, MIX 100%, -24 to +12 dB Output and -60 to +6 dBFS meters are retained. Factory presets preserve Output; saved chunks restore their own values. The current row in the Oversampling menu has a conditional transparent close target because native radio buttons emit no value-change event when reselected.
+The approved artwork, all 17 parameter IDs/order, 32-frame latency, 1x oversampling default, Auto Gain Off, MIX 100%, -24 to +12 dB Output and -60 to +6 dBFS meters are retained. Factory presets preserve Output; saved chunks restore their own values. The current row in the Oversampling menu has a conditional transparent close target because native radio buttons emit no value-change event when reselected.
 
 The release is pinned to the tested raw 0.2.6 DSP, with display-name/manufacturer metadata changes only. It does not incorporate separate later DSP research. Internal canonical parity does not establish an exact match to any commercial plugin.
 

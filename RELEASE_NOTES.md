@@ -1,5 +1,9 @@
 # Release notes
 
+## Unreleased
+
+New MPC instances and factory presets start at 1× oversampling. The 2×, 4× and 8× modes remain available, and saved projects retain their explicit oversampling choice.
+
 Historical build and validation information moved from the [README](README.md). Status statements describe the builds at the time these notes were recorded.
 
 ## MPC skin build 0.2.19
