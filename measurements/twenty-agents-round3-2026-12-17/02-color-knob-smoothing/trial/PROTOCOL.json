@@ -1,0 +1,15 @@
+{
+  "mechanism": "Float normalized Color state starts zero, advances with unchanged Float FMA/stagnation-snap controlDecay, then unchanged colorFrequency maps to Float Hz. Gain remains its original independent dB smoother. All helpers, activation, scheduling, limiter and DSP unchanged.",
+  "prior_scope": "Prior round1 log-frequency and power-amplitude control coordinates differ. Inspected research_sample_linear_v3.py smooths mapped Hz and gain; research_idle_gate_v5.py smooths mapped Hz/gain. Older normalized-knob smoothing may overlap conceptually; current exact graph retains c655 activation/shortwake helpers and independent gain law. No claim of new coordinate discovery.",
+  "selection_only": true,
+  "records": "shared159 exact c655 goldens",
+  "strict_gate": "all full raw RMS/peak nonregression, finite, exact159 H0, no lost1e-6 peak pass",
+  "engineering_gate": {
+    "finite_exact_baseline": true,
+    "no_lost_1e_6_pass": true,
+    "maximum_each_rms_peak_increase_FS": 1e-06,
+    "meaningful": "at least one nonsilent H0 RMS>1e-5 improves both RMS and peak >=1%",
+    "negative_controls": "All Color initial/event targets zero must remain H0/H1 byte exact"
+  },
+  "fitting_alignment_normalization_trimming": false
+}

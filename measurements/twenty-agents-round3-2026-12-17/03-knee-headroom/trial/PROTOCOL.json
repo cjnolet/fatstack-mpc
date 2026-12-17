@@ -1,0 +1,16 @@
+{
+  "experiment": "03-knee-headroom",
+  "mechanism": "Float headroom h=1-knee, target=.1f*(1.f-float(color)), initial h=.1f. Existing smoothFloat FMA decay and stagnation snap; reconstruct knee=1.f-h. Same real arithmetic law, altered finite trajectory. All limiter audio/shaping, other controls, short/long idle helpers unchanged.",
+  "prior_scope": [
+    "Round1 15 normalized Color decode changes only public parameter decoding, no knee coordinate change.",
+    "Round1 05 limiter boundaries changes audio Float boundaries, preserving double table and knee controls.",
+    "Round2 08 rational-knee changes tanh shape only and explicitly preserves knee smoothing.",
+    "Earlier sample-accuracy dynamics-v3 established baseline normalized-knee FMA/snap; this is a prospective alternative coordinate, not a new discovery of the baseline.",
+    "Searched prior measurement/parallel/round1/round2 code and patches for headroomState, kneeHeadroom, 1.f-knee and headroom smoothing; no exact duplicate found."
+  ],
+  "selection": "Shared159 known selection/regression records; complete raw stereo including startup/silence/events/tails. No fitting, trimming, alignment, gain normalization, reserved data or new reference acquisition.",
+  "strict_gate": "All159 baseline goldens exact, all finite, every full raw RMS and peak error nonregression; no lost 1e-6FS peak pass, at least one improvement.",
+  "engineering_gate": "All159 baseline goldens exact, all finite, no lost 1e-6FS peak pass; every record RMS and peak error increase <=1e-6FS; at least one non-silent record with H0 RMS>1e-5FS improves BOTH RMS and peak >=1%. No assigned exact negative-control subspace: Float subtraction changes rounded .9 at Color0 too; all silent/nonlimiting cases reported descriptively.",
+  "no_retuning": true,
+  "script_sha256": "604fcbabf8cb276facf240bbf84b9b7941c18b6f98455794a5d07af90663364d"
+}

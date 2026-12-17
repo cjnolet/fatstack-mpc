@@ -1,0 +1,23 @@
+{
+  "role": "diagnostic only; unchanged c655 H1, no DSP improvement claim",
+  "source_sha256": "c655edd3a7a0c4687ef8408e7b8e6c51e4543b8b76605ec5af94f9e021452be6",
+  "records": "all shared159 known selection/regression, all current c655 golden checks",
+  "primary": "complete raw stereo RMS/peak including startup, silence, automation, tails; no lag, alignment, windows, trim, gain fit or normalization",
+  "fft": "float64 full-record unwindowed rFFT separately by channel; weight DC=1, Nyquist=1 if even N, other bins=2; normalize by N^2 * channels for mean-square FS",
+  "decomposition": "per bin Emag2=(abs(Y)-abs(R))^2; Ephase2=2*(abs(Y)*abs(R)-real(Y*conj(R))); raw signed phase retained in aggregates, negative roundoff recorded and clipped to zero for descriptive percentages; closure reported against direct abs(Y-R)^2 and primary MSE",
+  "bands_Hz": [
+    0,
+    40,
+    100,
+    300,
+    1000,
+    3000,
+    10000,
+    "Nyquist"
+  ],
+  "band_edges": "left closed/right open, last band right closed; DC included; exact edge assigned upper band; all bins assigned once; sample-rate-specific Nyquist",
+  "aggregation": "sum band mean-square energies; pooled cohort mean-square weighted by complete stereo sample count; phase share uses clipped phase/(magnitude+clipped phase), null if zero",
+  "scope": "benchmark27 table by Fatness/Color/rate; all159 indexed; no optional fresh09/10 acquisition or analysis",
+  "prior": "v5/color endpoint biquad effective fits and v8/dense-lf transfer identification plus v22/raw-six driven-bin/window spectra reviewed; this is no-fit full-record error-energy accounting, no private coefficient inference",
+  "gates": "finite and exact H0 all159 goldens; unchanged H1 exactly H0; strict nonregression and no lost peak pass; prospective meaningful-improvement screen necessarily fails unchanged control (requires >=1% both RMS/peak on a nonsilent H0 RMS>1e-5 record)"
+}

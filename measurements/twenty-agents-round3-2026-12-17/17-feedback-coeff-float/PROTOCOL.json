@@ -1,0 +1,9 @@
+{
+  "mechanism": "Only emitted instantaneous Color denominator a1,a2 round binary64->binary32->binary64 immediately after existing interpolation. b0,b1,b2, targets, endpoints, interpolation, DF1 arithmetic/state/audio and all helpers unchanged.",
+  "prior_scope": "Round2/11 rounded all five emitted coefficients; round2/12 mixed DF1 used Float input/delay/output with Double coefficients and accumulation; round2/13 Float TDF2 state. v6 color-state used all Float coefficients/FMA/state; v6 color-ramp used all Float construction/accumulation. Older color-schedule tested full Double versus full Float realizations. No exact denominator-only emitted-cast duplicate found in reviewed sources; this isolates feedback precision, without claiming private implementation.",
+  "controls": "No new exact audio negative control imposed: unity Color target b==a can lose numerator/denominator cancellation when only denominator is rounded. Silence should remain exact zero and is checked descriptively. All unrelated source is unchanged.",
+  "strict_gate": "159 H0 goldens exact; all finite; no lost1e-6 peak pass; every record full raw stereo RMS/peak nonregression; at least one improvement.",
+  "engineering_gate": "159 H0 exact and all finite; no lost1e-6 peak pass; every full raw RMS and peak error increase <=1e-6 FS; at least one nonsilent H0 RMS>1e-5 FS record improves BOTH RMS and peak >=1%.",
+  "policy": "Known shared159 selection/regression only. No fit, sweep, tables, correction, alignment, normalization or trimming; no reference acquisition or private binary inspection. One frozen candidate, no tuning.",
+  "outer_script_sha256": "407595ec9007d0398c8701a71eb9e627afd79ccf7a5a839df690ec765269c557"
+}

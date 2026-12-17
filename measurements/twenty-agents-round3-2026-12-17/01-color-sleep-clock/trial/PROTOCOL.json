@@ -1,0 +1,10 @@
+{
+  "experiment": "01-color-sleep-clock",
+  "hypothesis": "Color control smoothers and coefficient interpolation advance only while its own activity gate is awake. Initial clock starts at zero and first own-awake sample snaps once after smoothing. Later wakes resume phase/endpoints without reset.",
+  "prior_scope": "V11 own-wake changes first snap only, leaving continuous global smoothing/phase; round2/15 resets expired Color AUDIO history only. V7 first-active clock resets global counter once. This changes complete Color control lifecycle only.",
+  "unchanged": "Knee/output/global clocks, HP, gain/comp shortwake replay, audio histories and all stage gates. No fitted correction.",
+  "selection": "shared159 known selection/regression; no fresh reference acquisition",
+  "strict": "Every record raw RMS/peak nonregression, exact all159 H0 goldens, finite and no lost1e-6 peak passes.",
+  "engineering": "Exact H0 goldens, finite, no lost1e-6 passes; every record both RMS and peak increase <=1e-6FS; >=1 nonsilent H0 RMS>1e-5FS record improves BOTH RMS and peak >=1%; all wholly silent inputs exact H0/H1 negative controls.",
+  "freeze": "run.py and protocol hashed in OUTER-FREEZE.json before runner compiles or renders. No tuning after output."
+}

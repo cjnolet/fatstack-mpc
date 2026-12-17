@@ -1,0 +1,29 @@
+--- current main H0
++++ private candidate H1
+@@ -613,7 +613,7 @@
+         makeupDbState = 1;
+         kneeState = .9f;
+         colorGainState = 0; inputGainState = 0;
+-        colorFrequencyState = 40;
++        colorFrequencyState = 40; colorKnobState = 0;
+         outputGain = db(value(0));
+     }
+ 
+@@ -642,7 +642,8 @@
+             if(newActivation) { activated=true;startupPhase=highpassStartup?0:33; }
+             for(int n=0;n<count;++n) {
+                 kneeState=smoothFloat(kneeState,targetKnee,controlDecay);
+-                colorFrequencyState=smoothFloat(colorFrequencyState,static_cast<float>(targetFrequency),controlDecay);
++                colorKnobState=smoothFloat(colorKnobState,static_cast<float>(color),controlDecay);
++                colorFrequencyState=static_cast<float>(colorFrequency(colorKnobState));
+                 colorGainState=smoothFloat(colorGainState,static_cast<float>(targetColorGain),controlDecay);
+                 outputGain+=smooth*(targetOutput-outputGain);
+                 if((frameCount&31u)==0) {
+@@ -784,6 +785,7 @@
+     Coefficients highpassInitial, colorStart, colorEnd;
+     double sampleRate = 44100, smooth = .001, controlSmooth = .002, attack = .005, release = .001, envelope = 0;
+     double outputGain = 1, linearGain = 1.1219815517;
++    float colorKnobState = 0;
+     float inputGainState = 0, colorFrequencyState = 40, colorGainState = 0, makeupDbState = 1, controlDecay = .99773406982421875f;
+     float kneeState = .9f;
+     float thresholdState = 1;

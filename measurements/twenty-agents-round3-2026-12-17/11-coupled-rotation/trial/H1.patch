@@ -1,0 +1,42 @@
+--- current main H0
++++ private candidate H1
+@@ -86,7 +86,29 @@
+ struct Biquad {
+     Coefficients c;
+     double x1 = 0, x2 = 0, y1 = 0, y2 = 0;
+-    void reset() { x1 = x2 = y1 = y2 = 0; }
++    double rotationU = 0, rotationV = 0;
++    void reset() { x1 = x2 = y1 = y2 = rotationU = rotationV = 0; }
++    double processRotation(double x) {
++        const double alpha = -c.a1 * .5;
++        const double betaSquared = c.a2 - alpha * alpha;
++        // Identity needs no rotating state; near-real poles make alpha/beta ill-conditioned.
++        if ((c.b0 == 1 && c.b1 == c.a1 && c.b2 == c.a2)
++            || !(c.a2 > 1e-12 && betaSquared > 1e-12)) {
++            rotationU = rotationV = 0;
++            return process(x);
++        }
++        const double beta = std::sqrt(betaSquared);
++        const double residual = c.b2 - c.b0 * c.a2;
++        const double cu = c.b1 - c.b0 * c.a1 + residual * alpha / c.a2;
++        const double cv = residual * beta / c.a2;
++        const double y = c.b0 * x + cu * rotationU + cv * rotationV;
++        const double nextU = alpha * rotationU - beta * rotationV + x;
++        const double nextV = beta * rotationU + alpha * rotationV - alpha / beta * x;
++        rotationU = nextU; rotationV = nextV;
++        // Actual input/output histories allow original DF1 fallback on degeneracy.
++        x2 = x1; x1 = x; y2 = y1; y1 = y;
++        return y;
++    }
+ 
+     // Float state and this explicit FMA order match causally isolated reference stages.
+     double processMeasured(float x) {
+@@ -696,7 +718,7 @@
+                     filters[ch][stage].c=stage<2?p[n].hp[stage]:p[n].eq;
+                     b[ch][n]=!awake?a[ch][n]:(stage<2 && identifiedHpPair)
+                         ?filters[ch][stage].processMeasured(static_cast<float>(a[ch][n]))
+-                        :filters[ch][stage].process(a[ch][n]);
++                        :stage==2 ? filters[ch][stage].processRotation(a[ch][n]) : filters[ch][stage].process(a[ch][n]);
+                 }
+                 idleGates[stage].end(a[0],a[1],b[0],b[1],count,sampleRate);
+                 for(int ch=0;ch<2;++ch)std::copy(b[ch],b[ch]+count,a[ch]);

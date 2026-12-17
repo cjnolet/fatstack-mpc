@@ -1,0 +1,19 @@
+{
+  "experiment": "13-detector-delay",
+  "hypothesis": "Two-tap arithmetic mean of current and previous linked peak detector levels drives unchanged attack/release follower; half-sample FIR detector scheduling.",
+  "candidate_count": 1,
+  "initial_state": 0,
+  "state_semantics": "Previous linked double level reset to zero on reset; updated every processed frame regardless of compressor gate; persists across callbacks and gates; invalid/missing I/O retains existing early-return behavior. No audio delay or added latency.",
+  "unchanged": "All controls, threshold, reduction, audio indexing, makeup, short wake and long idle helpers unchanged; 17 parameters and wrapper32 latency unchanged.",
+  "prior_review": {
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v10-2026-12-15/startup-planning/RELEASE-CLOCK-REPORT.md": "627af73fd1461544c35bfa15054c1a1e155782e42070144437b33b020e6994cf",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v10-2026-12-15/startup-planning/envelope_clock.py": "0f85f6f299690bd025ab125135ad51c863bf9b867d1e67f61148935d91713790"
+  },
+  "prior_scope": "Prior v10 scalar previous-envelope clock is algebraically identical to originally assigned previous-level one-sample detector recurrence for fixed attack/release and zero initial state. That rejected constraint graph is not rerun as novel. This distinct bounded two-tap averaging graph uses both current and previous levels and tests half-sample detector integration with full actual native outputs.",
+  "selection": "All shared159 known records; complete raw stereo, startup/idle/automation/tails. No independent validation or fitting.",
+  "strict_gate": "Every-record RMS/peak nonregression; finite; all159 H0 goldens exact; no lost1e-6 peak pass; at least one RMS improvement.",
+  "engineering_gate": "Finite/exact baseline; no lost1e-6 pass; every RMS and peak error increase <=1e-6 FS; at least one nonsilent H0 RMS>1e-5 record improves BOTH RMS and peak >=1%; exact digital-silence controls.",
+  "outer_script_sha256": "f524a7528993ca528f708ffc7abfbe266f633381087ed95041927d60e8765f57",
+  "candidate_sha256": "ee67f04cf11c2bc08a2440ce9fb1d98bf03218da7667dd541636d0c0a3f711c4",
+  "no_tuning": true
+}

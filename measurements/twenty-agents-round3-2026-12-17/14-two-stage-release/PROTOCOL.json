@@ -1,0 +1,10 @@
+{
+  "mechanism": "Two cascaded amplitude-domain detector envelopes. First uses original asymmetric attack/release on linked stereo peak; second instant attack if first>=second, otherwise original release. Ratio uses second. Both initialize zero. All other DSP/control/gates/helpers unchanged.",
+  "fit": "None; one fixed candidate, no tuning.",
+  "prior_scope": "Round1/2 tables have no cascade amplitude release test. Older model-v2 iteration2 tools/research_model_refine_v2.py modes 1-4 test symmetric energy integration before squared or amplitude detector, squared envelope plus smoothed gain, or smoothed level-dependent gain. Those fitted warm Python families are related but not this fixed two-stage amplitude detector with instantaneous second attack and original second release.",
+  "data": "Known shared159 selection/regression; no fresh reference acquisitions or independent validation.",
+  "strict": "Every full raw stereo RMS and peak error must not increase; all finite; all 159 H0 goldens exact; no lost 1e-6 peak pass; at least one RMS improvement.",
+  "engineering": "All finite and H0 exact; no lost 1e-6 pass; every RMS/peak error increase <=1e-6FS; at least one nonsilent record with H0 RMS>1e-5FS improves BOTH RMS and peak by >=1%.",
+  "negative_controls": "Exact silence records must have byte-identical H0/H1 raw audio. No exact non-silent control subspace claimed.",
+  "preserved": "17 parameters, IDs/ranges/UI/presets/default1x/wrapper32 latency; original fixed44100 timing basis, stereo linking, threshold, makeup, limiter, idle gates, initial-short-wake and long-idle helpers."
+}

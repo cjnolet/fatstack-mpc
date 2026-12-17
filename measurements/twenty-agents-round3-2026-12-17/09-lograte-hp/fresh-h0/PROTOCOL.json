@@ -1,0 +1,11 @@
+{
+  "hypothesis": "Interpolate first four physical HP frequency/Q parameters linearly in log(sampleRate), clamped between same existing anchors; preserve original interpolation in existing +/-0.5Hz anchor windows. Scalar parameters[4] remains original linear-rate law exactly. No fitting.",
+  "prior_scope": "Distinct from round1 measured96k inverse/forward bilinear warp and off-anchor scalar, and round2 float-design with unchanged physical interpolation.",
+  "selection": "Shared159 + known16 references; no independent validation. Extra16 H0 freshly compiled c655, never older H2.",
+  "strict_gate": "All finite, exact159 current H0 and fresh16 H0 goldens; every complete raw RMS and peak nonregression, no lost1e-6FS pass; exact anchor controls.",
+  "engineering_screen": "All finite/exact H0/no lost pass; each RMS and peak error increase<=1e-6FS; at least one nonsilent H0 RMS>1e-5FS improves BOTH RMS and peak >=1%; exact anchor controls.",
+  "candidate_sha256": "7f00a9bc077fc25e1a97b5cf065b6437a5dc3ee7cf2bc3f2fa674ffb084b390e",
+  "run_script_sha256": "e715bb07b21110d5718eeeddc45d3aff4728a3facd20a5f0ee8fb3f2a9fb2905",
+  "records_source_sha256": "bbfa3656bb0ccbe4fa87b36f586750a55b9f191653775d41e7a5686da452d703",
+  "role": "H0 only; both labels baseline"
+}

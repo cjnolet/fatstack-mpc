@@ -1,0 +1,39 @@
+--- current main H0
++++ private candidate H1
+@@ -82,6 +82,27 @@
+ Coefficients interpolate(const Coefficients& a, const Coefficients& b, double t) {
+     return {a.b0 + t * (b.b0 - a.b0), a.b1 + t * (b.b1 - a.b1), a.b2 + t * (b.b2 - a.b2),
+             a.a1 + t * (b.a1 - a.a1), a.a2 + t * (b.a2 - a.a2)};
++}
++// Color-only root-coordinate ramp; original interpolation handles degenerate roots.
++Coefficients interpolateColorRoots(const Coefficients& a, const Coefficients& b, double t) {
++    if(t==0) return a;
++    if(t==1) return b;
++    if(a.b0==b.b0 && a.b1==b.b1 && a.b2==b.b2 && a.a1==b.a1 && a.a2==b.a2) return a;
++    auto roots=[](const Coefficients& c, double& rp, double& tp, double& rz, double& tz) {
++        if(!(c.a2>0) || c.b0==0 || !(c.b2/c.b0>0)) return false;
++        rp=std::sqrt(c.a2); rz=std::sqrt(c.b2/c.b0);
++        const double cp=-c.a1/(2*rp), cz=-c.b1/(2*c.b0*rz);
++        if(!std::isfinite(rp) || !std::isfinite(rz) || !(std::abs(cp)<1) || !(std::abs(cz)<1)) return false;
++        tp=std::acos(cp);tz=std::acos(cz);
++        return std::isfinite(tp) && std::isfinite(tz);
++    };
++    double arp,atp,arz,atz,brp,btp,brz,btz;
++    if(!roots(a,arp,atp,arz,atz) || !roots(b,brp,btp,brz,btz)) return interpolate(a,b,t);
++    const double rp=std::exp(std::log(arp)+t*(std::log(brp)-std::log(arp)));
++    const double rz=std::exp(std::log(arz)+t*(std::log(brz)-std::log(arz)));
++    const double tp=atp+t*(btp-atp),tz=atz+t*(btz-atz);
++    const double b0=a.b0+t*(b.b0-a.b0);
++    return {b0,-2*b0*rz*std::cos(tz),b0*rz*rz,-2*rp*std::cos(tp),rp*rp};
+ }
+ struct Biquad {
+     Coefficients c;
+@@ -651,7 +672,7 @@
+                 }
+                 if(newActivation && n==0)
+                     colorStart=colorEnd=colorFilter(sampleRate,colorFrequencyState,colorGainState);
+-                p[n].eq=interpolate(colorStart,colorEnd,double(frameCount&31u)/32);
++                p[n].eq=interpolateColorRoots(colorStart,colorEnd,double(frameCount&31u)/32);
+                 for(int k=0;k<2;++k) {
+                     p[n].hp[k]=highpassTarget[k];
+                     if(highpassStartup && (!activated || startupPhase<=32))

@@ -1,0 +1,22 @@
+--- current main H0
++++ private candidate H1
+@@ -745,8 +745,17 @@
+                 const double level=std::max(std::abs(a[0][n]),std::abs(a[1][n]))*linear;
+                 envelope+=(level>envelope?attack:release)*(level-envelope);
+                 const double ratio=envelope/(p[n].threshold*detectorNormalization);
+-                const double reduction=activated && ratio>1
+-                    ?fatstackMath::pow(static_cast<float>(std::min(ratio,double(std::numeric_limits<float>::max()))),-.9f):1;
++                // Fixed conventional 6 dB symmetric compressor knee around ratio 1.
++                double reduction=1;
++                if(activated && ratio>0) {
++                    const double levelDb=20.0*std::log10(ratio);
++                    if(levelDb>=3.0)
++                        reduction=fatstackMath::pow(static_cast<float>(std::min(ratio,double(std::numeric_limits<float>::max()))),-.9f);
++                    else if(levelDb>-3.0) {
++                        const double reductionDb=-.9*(levelDb+3.0)*(levelDb+3.0)/12.0;
++                        reduction=std::pow(10.0,reductionDb/20.0);
++                    }
++                }
+                 for(int ch=0;ch<2;++ch)
+                     b[ch][n]=compAwake?a[ch][n]*linear*reduction*p[n].fatGain/limiterUnityGain:a[ch][n];
+             }

@@ -1,0 +1,563 @@
+[
+  {
+    "experiment": "01-color-sleep-clock",
+    "tested_mechanism": "Color sleep clock",
+    "disposition": "Reject both screens",
+    "summary": {
+      "decision": "REJECT_OR_NO_BENEFIT",
+      "records": 159,
+      "rms_improved": 5,
+      "rms_regressed": 10,
+      "peak_regressed": 0,
+      "baseline_passes": 53,
+      "candidate_passes": 53
+    }
+  },
+  {
+    "experiment": "02-color-knob-smoothing",
+    "tested_mechanism": "Knob-before-Hz smoothing",
+    "disposition": "Reject both screens",
+    "summary": {
+      "decision": "REJECT_OR_NO_BENEFIT",
+      "records": 159,
+      "rms_improved": 7,
+      "rms_regressed": 70,
+      "peak_regressed": 56,
+      "baseline_passes": 53,
+      "candidate_passes": 53
+    }
+  },
+  {
+    "experiment": "03-knee-headroom",
+    "tested_mechanism": "Headroom knee coordinate",
+    "disposition": "Reject both screens",
+    "summary": {
+      "records": 159,
+      "baseline_goldens_exact": 159,
+      "all_finite": true,
+      "rms_improved": 23,
+      "rms_regressed": 32,
+      "peak_regressed": 0,
+      "baseline_passes": 53,
+      "candidate_passes": 53,
+      "strict_pass": false,
+      "engineering_pass": false,
+      "strict_failure_count": 32,
+      "engineering_failure_count": 0,
+      "meaningful_improvement_ids": [],
+      "maximum_error_increases": {
+        "rms_FS": 2.69608148306677e-09,
+        "peak_FS": 0.0
+      },
+      "negative_controls": [
+        {
+          "id": "v7/v7ref84/0859",
+          "exact": true
+        },
+        {
+          "id": "v7/v7ref84/0860",
+          "exact": true
+        },
+        {
+          "id": "v7/v7ref84/0861",
+          "exact": true
+        },
+        {
+          "id": "v7/v7ref84/0862",
+          "exact": true
+        },
+        {
+          "id": "v7/v7ref84/0890",
+          "exact": true
+        },
+        {
+          "id": "v7/v7ref84/0891",
+          "exact": true
+        },
+        {
+          "id": "v7/v7ref84/0892",
+          "exact": true
+        },
+        {
+          "id": "v7/v7ref84/0893",
+          "exact": true
+        },
+        {
+          "id": "v7/v7ref84/0921",
+          "exact": true
+        },
+        {
+          "id": "v7/v7ref84/0922",
+          "exact": true
+        },
+        {
+          "id": "v7/v7ref84/0923",
+          "exact": true
+        },
+        {
+          "id": "v7/v7ref84/0924",
+          "exact": true
+        },
+        {
+          "id": "known930/main-r44100-immediate/grid_F0_C0_G1/probe.wav",
+          "exact": true
+        },
+        {
+          "id": "known930/main-r44100-immediate/grid_F0_C0_G2/probe.wav",
+          "exact": true
+        },
+        {
+          "id": "known930/main-r44100-immediate/grid_F0_C0_G3/probe.wav",
+          "exact": true
+        },
+        {
+          "id": "known930/main-r44100-delayed/grid_F0_C0_G1/probe.wav",
+          "exact": true
+        },
+        {
+          "id": "known930/main-r44100-delayed/grid_F0_C0_G2/probe.wav",
+          "exact": true
+        },
+        {
+          "id": "known930/main-r44100-delayed/grid_F0_C0_G3/probe.wav",
+          "exact": true
+        },
+        {
+          "id": "known930/main-r48000-immediate/grid_F0_C0_G1/probe.wav",
+          "exact": true
+        },
+        {
+          "id": "known930/main-r48000-immediate/grid_F0_C0_G2/probe.wav",
+          "exact": true
+        },
+        {
+          "id": "known930/main-r48000-immediate/grid_F0_C0_G3/probe.wav",
+          "exact": true
+        },
+        {
+          "id": "known930/main-r48000-delayed/grid_F0_C0_G1/probe.wav",
+          "exact": true
+        },
+        {
+          "id": "known930/main-r48000-delayed/grid_F0_C0_G2/probe.wav",
+          "exact": true
+        },
+        {
+          "id": "known930/main-r48000-delayed/grid_F0_C0_G3/probe.wav",
+          "exact": true
+        },
+        {
+          "id": "known930/main-r96000-immediate/grid_F0_C0_G1/probe.wav",
+          "exact": true
+        },
+        {
+          "id": "known930/main-r96000-immediate/grid_F0_C0_G2/probe.wav",
+          "exact": true
+        },
+        {
+          "id": "known930/main-r96000-immediate/grid_F0_C0_G3/probe.wav",
+          "exact": true
+        },
+        {
+          "id": "known930/main-r96000-delayed/grid_F0_C0_G1/probe.wav",
+          "exact": true
+        },
+        {
+          "id": "known930/main-r96000-delayed/grid_F0_C0_G2/probe.wav",
+          "exact": true
+        },
+        {
+          "id": "known930/main-r96000-delayed/grid_F0_C0_G3/probe.wav",
+          "exact": true
+        },
+        {
+          "id": "prefix48/p0/A/all_neutral/probe.wav",
+          "exact": true
+        },
+        {
+          "id": "prefix48/p256/A/all_neutral/probe.wav",
+          "exact": true
+        },
+        {
+          "id": "prefix48/p8192/A/all_neutral/probe.wav",
+          "exact": true
+        },
+        {
+          "id": "prefix48/p32768/A/all_neutral/probe.wav",
+          "exact": true
+        },
+        {
+          "id": "prefix48/p44032/A/all_neutral/probe.wav",
+          "exact": true
+        },
+        {
+          "id": "prefix48/p44288/A/all_neutral/probe.wav",
+          "exact": true
+        },
+        {
+          "id": "prefix48/p65536/A/all_neutral/probe.wav",
+          "exact": true
+        },
+        {
+          "id": "prefix48/p353024/A/all_neutral/probe.wav",
+          "exact": true
+        },
+        {
+          "id": "factorial16/A/color_gain_held",
+          "exact": true
+        },
+        {
+          "id": "factorial16/A/all_controls_held",
+          "exact": true
+        },
+        {
+          "id": "benchmark/44100/F0_C0_G0",
+          "exact": true
+        },
+        {
+          "id": "benchmark/44100/F50_C0_G0",
+          "exact": true
+        },
+        {
+          "id": "benchmark/44100/F100_C0_G0",
+          "exact": true
+        },
+        {
+          "id": "benchmark/48000/F0_C0_G0",
+          "exact": true
+        },
+        {
+          "id": "benchmark/48000/F50_C0_G0",
+          "exact": true
+        },
+        {
+          "id": "benchmark/48000/F100_C0_G0",
+          "exact": true
+        },
+        {
+          "id": "benchmark/96000/F0_C0_G0",
+          "exact": true
+        },
+        {
+          "id": "benchmark/96000/F50_C0_G0",
+          "exact": true
+        },
+        {
+          "id": "benchmark/96000/F100_C0_G0",
+          "exact": true
+        },
+        {
+          "id": "r44100/p256/F50_before1/expired_wake",
+          "exact": true
+        },
+        {
+          "id": "r44100/p256/F100_before65/expired_wake",
+          "exact": true
+        },
+        {
+          "id": "r44100/p8192/F50_before1/expired_wake",
+          "exact": true
+        },
+        {
+          "id": "r44100/p8192/F50_before1/continuous",
+          "exact": true
+        },
+        {
+          "id": "r44100/p8192/F100_before65/expired_wake",
+          "exact": true
+        },
+        {
+          "id": "r44100/p8192/F100_before65/continuous",
+          "exact": true
+        },
+        {
+          "id": "r48000/p256/F50_before1/expired_wake",
+          "exact": true
+        },
+        {
+          "id": "r48000/p256/F100_before65/expired_wake",
+          "exact": true
+        },
+        {
+          "id": "r48000/p8192/F50_before1/expired_wake",
+          "exact": true
+        },
+        {
+          "id": "r48000/p8192/F50_before1/continuous",
+          "exact": true
+        },
+        {
+          "id": "r48000/p8192/F100_before65/expired_wake",
+          "exact": true
+        },
+        {
+          "id": "r48000/p8192/F100_before65/continuous",
+          "exact": true
+        },
+        {
+          "id": "r96000/p256/F50_before1/expired_wake",
+          "exact": true
+        },
+        {
+          "id": "r96000/p256/F100_before65/expired_wake",
+          "exact": true
+        },
+        {
+          "id": "r96000/p8192/F50_before1/expired_wake",
+          "exact": true
+        },
+        {
+          "id": "r96000/p8192/F50_before1/continuous",
+          "exact": true
+        },
+        {
+          "id": "r96000/p8192/F100_before65/expired_wake",
+          "exact": true
+        },
+        {
+          "id": "r96000/p8192/F100_before65/continuous",
+          "exact": true
+        }
+      ],
+      "lost_pass_ids": []
+    }
+  },
+  {
+    "experiment": "04-color-df2",
+    "tested_mechanism": "Fused canonical DF2 Color",
+    "disposition": "Reject both screens",
+    "summary": {
+      "decision": "REJECT_OR_NO_BENEFIT",
+      "records": 159,
+      "rms_improved": 37,
+      "rms_regressed": 104,
+      "peak_regressed": 51,
+      "baseline_passes": 53,
+      "candidate_passes": 53
+    }
+  },
+  {
+    "experiment": "05-perchannel-envelope",
+    "tested_mechanism": "Shared-direction channel envelopes",
+    "disposition": "Reject both screens",
+    "summary": {
+      "decision": "REJECT_OR_NO_BENEFIT",
+      "records": 159,
+      "rms_improved": 0,
+      "rms_regressed": 81,
+      "peak_regressed": 76,
+      "baseline_passes": 53,
+      "candidate_passes": 53
+    }
+  },
+  {
+    "experiment": "06-attenuation-smoothing",
+    "tested_mechanism": "Attenuation-domain smoothing",
+    "disposition": "Reject both screens",
+    "summary": {
+      "decision": "REJECT_OR_NO_BENEFIT",
+      "records": 159,
+      "rms_improved": 1,
+      "rms_regressed": 119,
+      "peak_regressed": 118,
+      "baseline_passes": 53,
+      "candidate_passes": 32
+    }
+  },
+  {
+    "experiment": "07-compressor-softknee",
+    "tested_mechanism": "6dB compressor knee",
+    "disposition": "Reject both screens",
+    "summary": {
+      "decision": "REJECT_OR_NO_BENEFIT",
+      "records": 159,
+      "rms_improved": 1,
+      "rms_regressed": 93,
+      "peak_regressed": 91,
+      "baseline_passes": 53,
+      "candidate_passes": 49
+    }
+  },
+  {
+    "experiment": "08-hermite-limiter",
+    "tested_mechanism": "Hermite limiter knee",
+    "disposition": "Reject both screens",
+    "summary": {
+      "decision": "REJECT_OR_NO_BENEFIT",
+      "records": 159,
+      "rms_improved": 0,
+      "rms_regressed": 114,
+      "peak_regressed": 106,
+      "baseline_passes": 53,
+      "candidate_passes": 31
+    }
+  },
+  {
+    "experiment": "09-lograte-hp",
+    "tested_mechanism": "Log-rate HP interpolation",
+    "disposition": "Selection passed; fresh35 failed",
+    "summary": {
+      "decision": "PROMISING_SELECTION_ONLY",
+      "records": 175,
+      "rms_improved": 4,
+      "rms_regressed": 0,
+      "peak_regressed": 0,
+      "baseline_passes": 61,
+      "candidate_passes": 61
+    }
+  },
+  {
+    "experiment": "10-offrate-decay",
+    "tested_mechanism": "Fastapprox off-rate control decay",
+    "disposition": "Engineering selection passed; fresh20 failed",
+    "summary": {
+      "decision": "REJECT_OR_NO_BENEFIT",
+      "records": 175,
+      "rms_improved": 3,
+      "rms_regressed": 1,
+      "peak_regressed": 0,
+      "baseline_passes": 61,
+      "candidate_passes": 61
+    }
+  },
+  {
+    "experiment": "11-coupled-rotation",
+    "tested_mechanism": "Coupled rotation Color",
+    "disposition": "Reject both screens",
+    "summary": {
+      "decision": "REJECT_OR_NO_BENEFIT",
+      "records": 159,
+      "rms_improved": 6,
+      "rms_regressed": 71,
+      "peak_regressed": 51,
+      "baseline_passes": 53,
+      "candidate_passes": 53
+    }
+  },
+  {
+    "experiment": "12-polezero-ramp",
+    "tested_mechanism": "Pole/zero coefficient ramp",
+    "disposition": "Reject both screens",
+    "summary": {
+      "decision": "REJECT_OR_NO_BENEFIT",
+      "records": 159,
+      "rms_improved": 23,
+      "rms_regressed": 54,
+      "peak_regressed": 19,
+      "baseline_passes": 53,
+      "candidate_passes": 53
+    }
+  },
+  {
+    "experiment": "13-detector-delay",
+    "tested_mechanism": "Two-tap detector averaging",
+    "disposition": "Reject both screens",
+    "summary": {
+      "decision": "REJECT_OR_NO_BENEFIT",
+      "records": 159,
+      "rms_improved": 1,
+      "rms_regressed": 80,
+      "peak_regressed": 70,
+      "baseline_passes": 53,
+      "candidate_passes": 53
+    }
+  },
+  {
+    "experiment": "14-two-stage-release",
+    "tested_mechanism": "Two-stage release",
+    "disposition": "Reject both screens",
+    "summary": {
+      "decision": "REJECT_OR_NO_BENEFIT",
+      "records": 159,
+      "rms_improved": 0,
+      "rms_regressed": 81,
+      "peak_regressed": 81,
+      "baseline_passes": 53,
+      "candidate_passes": 53
+    }
+  },
+  {
+    "experiment": "15-threshold-db",
+    "tested_mechanism": "Threshold dB smoothing",
+    "disposition": "Reject both screens",
+    "summary": {
+      "decision": "REJECT_OR_NO_BENEFIT",
+      "records": 159,
+      "rms_improved": 7,
+      "rms_regressed": 64,
+      "peak_regressed": 63,
+      "baseline_passes": 53,
+      "candidate_passes": 53
+    }
+  },
+  {
+    "experiment": "16-makeup-amplitude",
+    "tested_mechanism": "Makeup amplitude smoothing",
+    "disposition": "Reject both screens",
+    "summary": {
+      "decision": "REJECT_OR_NO_BENEFIT",
+      "records": 159,
+      "rms_improved": 0,
+      "rms_regressed": 82,
+      "peak_regressed": 73,
+      "baseline_passes": 53,
+      "candidate_passes": 50
+    }
+  },
+  {
+    "experiment": "17-feedback-coeff-float",
+    "tested_mechanism": "Float feedback coefficients",
+    "disposition": "Reject both screens",
+    "summary": {
+      "decision": "REJECT_OR_NO_BENEFIT",
+      "records": 159,
+      "rms_improved": 39,
+      "rms_regressed": 102,
+      "peak_regressed": 104,
+      "baseline_passes": 53,
+      "candidate_passes": 18
+    }
+  },
+  {
+    "experiment": "18-feedforward-coeff-float",
+    "tested_mechanism": "Float feedforward coefficients",
+    "disposition": "Reject both screens",
+    "summary": {
+      "decision": "REJECT_OR_NO_BENEFIT",
+      "records": 159,
+      "rms_improved": 41,
+      "rms_regressed": 100,
+      "peak_regressed": 107,
+      "baseline_passes": 53,
+      "candidate_passes": 18
+    }
+  },
+  {
+    "experiment": "19-bandedge-color",
+    "tested_mechanism": "Prewarped band-edge Color",
+    "disposition": "Reject both screens",
+    "summary": {
+      "decision": "REJECT_OR_NO_BENEFIT",
+      "records": 159,
+      "rms_improved": 29,
+      "rms_regressed": 111,
+      "peak_regressed": 53,
+      "baseline_passes": 53,
+      "candidate_passes": 53
+    }
+  },
+  {
+    "experiment": "20-error-localization",
+    "tested_mechanism": "Spectral error diagnostic",
+    "disposition": "Diagnostic; unchanged native source",
+    "summary": {
+      "decision": "REJECT_OR_NO_BENEFIT",
+      "records": 159,
+      "rms_improved": 0,
+      "rms_regressed": 0,
+      "peak_regressed": 0,
+      "baseline_passes": 53,
+      "candidate_passes": 53
+    }
+  }
+]

@@ -1,0 +1,14 @@
+{
+  "experiment": "11 double coupled rotation Color",
+  "mechanism": "u=alpha*u-beta*v+x;v=beta*u+alpha*v-alpha/beta*x with simultaneous old states; y=b0*x+cu*u+cv*v before state update",
+  "precision": "all double, no explicit FMA; strict runner flags",
+  "equivalence": "generic fixed normalized transfer, zero/equivalent initial state only. Retain rotation coordinates across coefficient variation, no similarity remapping.",
+  "degeneracy": "Exact numerator=denominator identity or a2<=1e-12 or betaSquared<=1e-12 uses original DF1 and clears rotation coordinates. Avoid division by zero or ill-conditioned near-real pole; entering rotation starts zero after fallback. DF1 actual x/y histories tracked while rotating.",
+  "unchanged": "HP, coefficient targets/clocks/interpolation, long/short idle helpers, parameters, latency",
+  "negative_control": "Records with initial Color=0 and no event changing Color retain original DF1 bit exact",
+  "prior_scope": "Both earlier tables; round2 12DF1mixed,13TDF2mixed,14doubleTPTSVF exact reports; round1 07residual report. Rotation coordinates differ from those audio histories and from v16 coupled coefficient accumulation.",
+  "strict_gate": "all159 exact H0goldens, finite, every-record RMS/peak nonregression, no lost1e-6 peak pass, some improvement",
+  "engineering_screen": "all159 exact H0goldens, finite, no lost1e-6 peak pass; every-record RMS/peak error increase <=1e-6FS; >=1 nonsilent H0RMS>1e-5 record improves both RMS and peak >=1%; exact negative controls",
+  "selection_only": true,
+  "audio": "all fullraw stereo; no trimming/alignment/normalization/fitting"
+}

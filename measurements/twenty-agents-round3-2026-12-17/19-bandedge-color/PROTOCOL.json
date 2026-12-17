@@ -1,0 +1,9 @@
+{
+  "mechanism": "One global Color bandwidth definition: h=2^(1.893/2), edges f/h and min(f*h,.45rate), gcenter=tan(w/2), Q=gcenter/(tan(pi*edgeH/rate)-tan(pi*edgeL/rate)), alpha=sin(w)/(2Q). Retain nominal center,8C gain,BW1.893, target clocks,state/audio and all helpers. No fit.",
+  "prior_scope": "Reviewed round1 and round2 experiment tables, round2/03 constant-Q and /04 fitted scalar BW, and old measurements .md/.py/.cpp keyword search prewarp/bandedge. Only earlier HP tan-prewarp mention found, no exact digital Color band-edge prewarp implementation. Constant-Q removes w/sin globally; scalar fit retains RBJ local warp. This is a distinct bounded bandwidth-definition alternative, not a claim of exact same BW.",
+  "controls": "No exact nonzero negative-control required: Color0 arithmetic cancellation can change words. Silence should remain exact and is checked. Low-frequency Q tends 1/(h-1/h), same RBJ low-frequency limit. Keeping nominal center instead of sqrt(gl*gh) does not enforce both warped edge half-gain locations; upper-edge cap can produce asymmetry. All unrelated source unchanged.",
+  "strict_gate": "159 H0 goldens exact; all finite; no lost1e-6 peak pass; every record full raw stereo RMS/peak nonregression; at least one improvement.",
+  "engineering_gate": "159 H0 exact and all finite; no lost1e-6 peak pass; every full raw RMS and peak error increase <=1e-6 FS; at least one nonsilent H0 RMS>1e-5 FS record improves BOTH RMS and peak >=1%.",
+  "policy": "Known shared159 selection/regression only. No fit, sweep, tables, correction, alignment, normalization or trimming; no reference acquisition or private binary inspection. One frozen candidate, no tuning.",
+  "outer_script_sha256": "22f5c6960ed4e81a538fbb4628670356191243a3df8c03409a00b00eb81bf13b"
+}

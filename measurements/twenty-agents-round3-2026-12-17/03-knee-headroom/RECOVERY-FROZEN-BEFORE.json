@@ -1,0 +1,52 @@
+{
+  "storage_only": true,
+  "script_sha256": "2fb6f5fb3dde27aaaeab63453ff3e4739d80c247c28f52b3dab9e51a01bb7ee7",
+  "original_freeze_sha256": "b2b30d19040b6b802e49dcb271d78024ee946c418dd75f340fd0c75be743db60",
+  "protocol_sha256": "8de05db60d00155ef796c0adcf183999a6271e6eab7c637c527ab63c49f622a5",
+  "libraries": {
+    "H0": {
+      "command": [
+        "/Library/Developer/CommandLineTools/usr/bin/clang++",
+        "-std=c++17",
+        "-O3",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-fno-associative-math",
+        "-dynamiclib",
+        "-nostdinc++",
+        "-isysroot",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+        "-isystem",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+        "-I/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/framework",
+        "/Users/cnolet/Documents/New project 2/fatstack-twenty-round3-20261217/03-knee-headroom/trial/build/H0/bridge.cpp",
+        "-o",
+        "/Users/cnolet/Documents/New project 2/fatstack-twenty-round3-20261217/03-knee-headroom/trial/build/H0/render.dylib"
+      ],
+      "library_sha256": "eef5884de1ee769db2ad80bbdc3e4c5e95b26030c83ec7283582f0e3a23bf8d7"
+    },
+    "H1": {
+      "command": [
+        "/Library/Developer/CommandLineTools/usr/bin/clang++",
+        "-std=c++17",
+        "-O3",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-fno-associative-math",
+        "-dynamiclib",
+        "-nostdinc++",
+        "-isysroot",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+        "-isystem",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+        "-I/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/framework",
+        "/Users/cnolet/Documents/New project 2/fatstack-twenty-round3-20261217/03-knee-headroom/trial/build/H1/bridge.cpp",
+        "-o",
+        "/Users/cnolet/Documents/New project 2/fatstack-twenty-round3-20261217/03-knee-headroom/trial/build/H1/render.dylib"
+      ],
+      "library_sha256": "2a17c4b9099cfc5eeb762f933b2cb6bc0b337dba7e70f0e1457259e21e184fe8"
+    }
+  },
+  "failure": "Original np.save H0 index115 failed disk write; header-only115.npy preserved. Completed000-114 losslessly compressed and byte-verified; no candidate tuning.",
+  "negative_control_correction": "Original protocol prose erroneously suggested Color0 changes: 1.f-.1f equals .9f exactly. Add stronger exact H0/H1 check for histories with Color constantly0. This corrects interpretation after partial outputs, not source or thresholds."
+}

@@ -1,0 +1,17 @@
+--- current main H0
++++ private candidate H1
+@@ -558,6 +558,14 @@
+         double parameters[5] = {};
+         for (int i = 0; i < 5; ++i)
+             parameters[i] = anchors[lower][i] + fraction * (anchors[lower + 1][i] - anchors[lower][i]);
++        // Equal octave changes of host rate receive equal interpolation weight.
++        // Keep existing anchor windows and scalar calibration exactly unchanged.
++        const bool logHpAnchor = std::abs(sampleRate-44100.)<.5 || std::abs(sampleRate-48000.)<.5 || std::abs(sampleRate-96000.)<.5;
++        if (!logHpAnchor) {
++            const double hpFraction = std::clamp((std::log(sampleRate) - std::log(rates[lower])) / (std::log(rates[lower + 1]) - std::log(rates[lower])), 0.0, 1.0);
++            for (int i = 0; i < 4; ++i)
++                parameters[i] = anchors[lower][i] + hpFraction * (anchors[lower + 1][i] - anchors[lower][i]);
++        }
+         highpassTarget[0] = highpass(sampleRate, parameters[0], parameters[1]);
+         highpassTarget[1] = highpass(sampleRate, parameters[2], parameters[3]);
+         linearGain = db(parameters[4]);
