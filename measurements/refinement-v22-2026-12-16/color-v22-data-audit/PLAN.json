@@ -1,0 +1,16 @@
+{
+  "status": "ROOT_AUTHORIZED_INDEPENDENT_READ_ONLY_KNOWN_DATA_AUDIT",
+  "scope": [
+    "completed_color_terminal_path_observation",
+    "completed_color_terminal_prefix_audio",
+    "two_completed_six_record_screens"
+  ],
+  "rules": "No producer code/metrics import, DSP/model/plugin/library loading, new reference/native render, reserved data or frozen-packet mutation. Only additive audit artifacts here. Pin own source before every WAV/buffer read.",
+  "metrics": "Direct NumPy Float64 differences, max abs and sqrt(sum squares/complete sample count), Float32/Float64 word views; complete stereo/perchannel/fixedwindow/tails, caches and AB; rounded Float64 interactions explicitly diagnostic. Compare stored metrics exactly without tolerance fallback.",
+  "additional_checks": "Actual file hashes before/after, source/freeze/GO/runtime receipts, exact metadata/events/EOF/zero latency without alignment; active-only output activity, silent-input+0/suffix identity, two-word failed isolation residual; both six-baseline parity and retained screen gate failure.",
+  "python_runtime": {
+    "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v19-2026-12-16/automation-localization/PYTHON-RUNTIME.json",
+    "sha256": "a923361c83dc26e38d56236b3997c0bdeabcd8221bbc366dd39d8a4983f6f73e"
+  },
+  "data_access_not_yet_performed": true
+}

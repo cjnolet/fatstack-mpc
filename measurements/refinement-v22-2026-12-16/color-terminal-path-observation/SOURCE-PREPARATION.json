@@ -1,0 +1,40 @@
+{
+  "status": "READY_FOR_INDEPENDENT_ROOT_REVIEW_NEW_OBSERVATIONAL_DESIGN_ONLY",
+  "source_lock_sha256": "830f0779c95d5087daf7d16128ffbf26d63964b046509a75e24823d6acc3812c",
+  "protocol_sha256": "2ed5751b3a8859adc68d6f65d182aeb132fae53739ec6c6fbe895daff616b74b",
+  "adoption_sha256": "031822e282031329d9d13679784ca88ba0a3fc6865356ce804bc08a707e4a916",
+  "source_checks_sha256": "e170cb736c4c7e192b598ff028ebf6ff90387b743e37b93276b4e1d50ed9f96b",
+  "python_source_sha256": {
+    "common.py": "d35fe045b72b1aa2bf87de90dca356bf76676ceecaa837916bccf76b6f134d61",
+    "acquire.py": "afb0193a6d551572d6f2d308f972f8bee4a353ea3b8f24a7619404a5ab39fcd6",
+    "analyze.py": "b2b7e9dd1382b5270f6dde5fb065548d2c57c1577eafa99d14063642653a821e"
+  },
+  "prior_failed_freeze_sha256": "9c6bbe476c89775a585542690f3b86fcc95e7428c669c6b70722973f9212ac17",
+  "prior_source_lock_sha256": "128e1632e03252ed19edeb42d3c546f93f7a89d22f046672b2d22d55c75830fb",
+  "locked_source_and_metadata_entries": 164,
+  "adopted_retained_files": 32,
+  "adopted_native_WAVs": 6,
+  "adopted_returned_buffers": 6,
+  "new_reference_recordings": 6,
+  "old_exact_isolation_gate_remains_FAILED": true,
+  "no_native_rerender_or_input_regeneration": true,
+  "source_preparation_scope": "Only stdlib source/metadata/text/AST/hash preparation ran. No prepared executor import/execution, no input/cache/native-buffer PCM or native/host/plugin binary read, no generated input, numerical/DSP/model/native rerender/reference capture, build, Git command, push or device action.",
+  "no_freeze_or_GO_created": true,
+  "future_stage_commands_requiring_separate_GOs": {
+    "reference": [
+      "python",
+      "-B",
+      "acquire.py"
+    ],
+    "analysis": [
+      "python",
+      "-B",
+      "analyze.py"
+    ]
+  },
+  "activity_protocol": {
+    "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v22-2026-12-16/color-terminal-path-study/ROOT-ACTIVITY-PROTOCOL.json",
+    "sha256": "be2b3390abb62a702a6e9e202d56e119097e19da5521c7d22b52f28a101d6a3b"
+  },
+  "activity_not_yet_assessed_or_passed": true
+}

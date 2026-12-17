@@ -1,0 +1,65 @@
+{
+  "source_compile_receipt": {
+    "path": "/Users/cnolet/.codex/worktrees/fatstack-scalar-028/FATSTACK/measurements/refinement-v20-2026-12-16/control-wake-recovery/COMPILE-control-wake-recovery.json",
+    "sha256": "9cd6a9a966645cf7220e0abfe6925fcecf95d08af98657f467f9d79d56f41c3d"
+  },
+  "commands": {
+    "baseline": [
+      "/Library/Developer/CommandLineTools/usr/bin/clang++",
+      "-std=c++17",
+      "-O3",
+      "-fno-fast-math",
+      "-ffp-contract=off",
+      "-fno-associative-math",
+      "-dynamiclib",
+      "-nostdinc++",
+      "-isysroot",
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+      "-isystem",
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+      "-I",
+      "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v19-2026-12-16/sleep-target-snap/source209",
+      "-I",
+      "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v19-2026-12-16/sleep-target-snap/source209/framework",
+      "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v22-2026-12-16/color-identity-start-current/models/baseline/bridge.cpp",
+      "-o",
+      "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v22-2026-12-16/color-identity-start-current/models/baseline/render.dylib"
+    ],
+    "identity-start-current": [
+      "/Library/Developer/CommandLineTools/usr/bin/clang++",
+      "-std=c++17",
+      "-O3",
+      "-fno-fast-math",
+      "-ffp-contract=off",
+      "-fno-associative-math",
+      "-dynamiclib",
+      "-nostdinc++",
+      "-isysroot",
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+      "-isystem",
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+      "-I",
+      "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v19-2026-12-16/sleep-target-snap/source209",
+      "-I",
+      "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v19-2026-12-16/sleep-target-snap/source209/framework",
+      "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v22-2026-12-16/color-identity-start-current/models/identity-start-current/bridge.cpp",
+      "-o",
+      "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v22-2026-12-16/color-identity-start-current/models/identity-start-current/render.dylib"
+    ]
+  },
+  "source_compiler_and_FP_flags_unchanged": true,
+  "compiler_flags": [
+    "-std=c++17",
+    "-O3",
+    "-fno-fast-math",
+    "-ffp-contract=off",
+    "-fno-associative-math",
+    "-dynamiclib",
+    "-nostdinc++"
+  ],
+  "environment_override": {
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "execution_python": "/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/.sdk-tools/zigenv/bin/python",
+  "no_command_executed": true
+}

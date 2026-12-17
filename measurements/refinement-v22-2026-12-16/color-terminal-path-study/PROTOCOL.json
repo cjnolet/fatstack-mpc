@@ -1,0 +1,266 @@
+{
+  "status": "SOURCE_PREPARED_SINGLE_TERMINAL_PATH_STUDY_NOT_FROZEN_NO_GO",
+  "prior_coverage_status": "Confirmed bounded noncoverage in the exact named V6/V12 protocols; review SHA a3bdc7f3d958c0fe6637caffde5a22cd6e38d8f873f55e14b56bacbcb0c531cc. This is not universal novelty.",
+  "target": "Largest established H2 Color-associated complete-RMS class: held96k immediate Color25, exact F100/Gnorm1 original failing input.",
+  "one_intervention": "Initial terminalC25 versus initialC100 followed by Color100->25 after1s sustained audio. BOTH conditioned arms send the same Color25 setter atframe96000; only the descending arm changesvalue. Original cache case has noevent. No DSPgraph/grid selected.",
+  "native_control_order": [
+    "Output",
+    "Fatness",
+    "Color",
+    "Gain"
+  ],
+  "native_initial_C25": {
+    "values": [
+      0.800000011920929,
+      1.0,
+      0.25,
+      1.0
+    ],
+    "Float32_words": [
+      "0x3f4ccccd",
+      "0x3f800000",
+      "0x3e800000",
+      "0x3f800000"
+    ]
+  },
+  "native_initial_C100": {
+    "values": [
+      0.800000011920929,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "Float32_words": [
+      "0x3f4ccccd",
+      "0x3f800000",
+      "0x3f800000",
+      "0x3f800000"
+    ]
+  },
+  "native_descending_event": {
+    "frame": 96000,
+    "values": [
+      0.800000011920929,
+      1.0,
+      0.25,
+      1.0
+    ],
+    "changed_indices": [
+      2
+    ],
+    "note": "Existing native bridge synchronizes a full vector; onlyColor differs. No interpretation of Gnorm1 in dB."
+  },
+  "reference_control_order_public_IDs": [
+    "0",
+    "1",
+    "2"
+  ],
+  "reference_initial_C25": {
+    "0": 1.0,
+    "1": 0.25,
+    "2": 1.0
+  },
+  "reference_initial_C100": {
+    "0": 1.0,
+    "1": 1.0,
+    "2": 1.0
+  },
+  "reference_descending_event": {
+    "frame": 96000,
+    "parameters": {
+      "1": 0.25
+    }
+  },
+  "reference_initial_C25_events": [
+    {
+      "frame": 96000,
+      "parameters": {
+        "1": 0.25
+      }
+    }
+  ],
+  "rate": 96000,
+  "block": 128,
+  "warmup_cycles": 0,
+  "reported_latency_samples_expected": 0,
+  "latency_compensation": false,
+  "cases_per_role": 3,
+  "cases": [
+    "original_cache_control",
+    "initial25_conditioned",
+    "descend100_to25_conditioned"
+  ],
+  "fresh_repeats": [
+    "A",
+    "B"
+  ],
+  "complete_outputs_per_role": 6,
+  "roles": [
+    "native_H2",
+    "reference"
+  ],
+  "waveform_source_rule": "Original case is the exact unchanged declared624000frame stereoFloat32 source. The two conditioned arms share ONE identical generated conditioning+source composite; no original file is edited/read during preparation.",
+  "conditioning": {
+    "duration_frames": 864000,
+    "duration_seconds": 9,
+    "pre_transition_frames": [
+      0,
+      96000
+    ],
+    "post_transition_frames": [
+      96000,
+      864000
+    ],
+    "post_transition_seconds": 8,
+    "sample_definition": "For n=0..863999, amplitudea=2^-14 exactly; LEFT period4[a,a,-a,-a], RIGHT period4[a,-a,a,-a]; indexed by nmod4 fromphase0. No sin, random seed, normalization, clipping or resampling.",
+    "Float32_period_words_LEFT": [
+      "0x38800000",
+      "0x38800000",
+      "0xb8800000",
+      "0xb8800000"
+    ],
+    "Float32_period_words_RIGHT": [
+      "0x38800000",
+      "0xb8800000",
+      "0x38800000",
+      "0xb8800000"
+    ],
+    "private_activity_limit": "Sustained public audio/output must be verified; this does not expose or prove private gate ownership. Ordinary filter/envelope/audio-state carryover remains a possible explanation.",
+    "prospective_duration_reason": "Eight fixed seconds after genuine change matches existing conditioning scale and gives a long common terminal-control interval; chosen before model predictions or new reference. It is not fitted or private-settling proof."
+  },
+  "suffix": {
+    "begin": 864000,
+    "end": 1488000,
+    "frames": 624000,
+    "source_path": "/Users/cnolet/Documents/New project 2/FATSTACK-three-knob-benchmark-20261215-01a27bbe/inputs/r96000/immediate/probe.wav",
+    "declared_source_container_sha256": "f2eda41d26d794688a24ada5ee3023ee13521c0d884f8bd0ecf37b78d26b7925",
+    "copy_rule": "Every decoded source stereoFloat32 word copied byte-identically in order; no padding/shift/gain/trim or tail omission."
+  },
+  "event_and_callback_cuts": "Both conditionedarms send one publicColorID1=.25 setter at96000, redundant ininitial25 andgenuine indescending. Same128alignedcallbacks andsetterpresence. Originalcachecase has noevent. Suffix864000/EOF1488000 andoriginalEOF624000 remain128aligned.",
+  "comparisons": {
+    "primary": "All six complete native/reference stereo recordings perrole, original coordinates/channels/levels, fullpeak/RMS/word witnesses and all declared windows. The old original cache control remains a complete624000frame case.",
+    "conditioned_windows": {
+      "before_transition": [
+        0,
+        96000
+      ],
+      "post_transition_conditioning": [
+        96000,
+        864000
+      ],
+      "last2s_conditioning": [
+        672000,
+        864000
+      ],
+      "original_suffix": [
+        864000,
+        1488000
+      ],
+      "suffix_first100ms": [
+        864000,
+        873600
+      ],
+      "suffix_post100ms": [
+        873600,
+        1488000
+      ]
+    },
+    "cross_path_secondary": "Compare conditioned arms only at declared equal coordinates; fullstreamdiff includes intentional preeventColor difference. Lateconditioning+source-suffix rawword/numericcomparisons answer terminalpath question; they never replace primary fullrecorderrors. No privatecoefficient/audio-node inference."
+  },
+  "pre_reference_controls": [
+    "NewRoot source/currentH2/build/host/runtime pins and independent protocol/source review before any inputread",
+    "All original input/cache/manifest hashes verified frommetadata before decode; complete generatedprefix/copy invariants verified",
+    "All6 native complete predictions frozen permanently before any reference capture",
+    "Native originalAB completewords exact to acceptedH2 cache; every nativeAB pair wordexact",
+    "Owned H2 lateconditioning and complete suffix crosspath words exact after ordinary carryover under the fixed waveform; otherwise retain construction failure and do not acquire reference for this proposed separation",
+    "No latewindow, conditioningduration, endpoint, level or target changes after predictions"
+  ],
+  "reference_controls": [
+    "Original failingcaseAB must reproduce complete declared historical reference cache words exactly, with no tolerance fallback",
+    "Every fullAB pair wordexact; manifest initial/event requestwords/order/cuts/rate/block/warmup/latency/input/EOF exact",
+    "Original andconditionedcase artifacts/runtime/source checks beforeandafter; any failure stops interpretation, no retry/trim/subset"
+  ],
+  "outcomes": {
+    "controls_fail": "No causal interpretation; all full/partial outputs and failures retained",
+    "owned_late_invariance_fails": "The simple terminalpath contrast has not separated ordinary owned carryover; no new reference under this plan and no graph selection",
+    "reference_late_path_difference_with_owned_invariance": "Operational path-conditioned terminalC25 publicresponse; not proof of nonsnappingcontrols, coefficients, topology or isolatedEQ. Preserve ordinaryprivatefilter/envelopestate caveat.",
+    "reference_late_paths_identical_but_errors_persist": "This descendingapproach route does not explain the persistent held discrepancy; no fixedlaw identified.",
+    "paths_identical_and_common_conditioning_removes_original_failure": "Common audio/initializationcontext affects the observed class; do not mislabel as proof that staticlawiswrong or thatallColorerrorisfixed.",
+    "difference_only_during_conditioning": "Characterizes transition/carryover here; does not establish persistentheldpathseparation."
+  },
+  "retention_and_limits": "All complete original/new streams, bothchannels, exact callbacks/events/EOF and failedcontrols retained; no fit/alignment/normalization/metric substitution, coefficient table, optimization or source fix. This is a publicbehavior discriminator, not accuracy promotion or freshunseenvalidation. Prior nulls/rejections and eventual full930nonregression remain.",
+  "bounded_prior_review": {
+    "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v22-2026-12-16/color-source-prior-review/REVIEW.md",
+    "sha256": "a3bdc7f3d958c0fe6637caffde5a22cd6e38d8f873f55e14b56bacbcb0c531cc"
+  },
+  "native_initial_C25_events": [
+    {
+      "frame": 96000,
+      "values": [
+        0.800000011920929,
+        1.0,
+        0.25,
+        1.0
+      ],
+      "changed_indices": [],
+      "note": "Same full nativevector event/callback as descendingarm; no requestedFloat32 value changes."
+    }
+  ],
+  "matched_notification_control": "Root prospectively added the same terminalColor setter to botharms. This controls eventpresence inside the new strong-drive terminalpath contrast; it does not reacquire the old low-level no-op study or addcases.",
+  "case_names": [
+    "original_cache_control",
+    "initial25_conditioned",
+    "descend100_to25_conditioned"
+  ],
+  "stages": [
+    "inputs",
+    "native",
+    "reference",
+    "analysis"
+  ],
+  "stage_GOs": {
+    "common": [
+      "stage",
+      "authorized:true",
+      "source_lock_sha256",
+      "source_freeze_sha256",
+      "protocol_sha256",
+      "prerequisites"
+    ],
+    "prerequisites": {
+      "inputs": [],
+      "native": [
+        "inputs"
+      ],
+      "reference": [
+        "inputs",
+        "native"
+      ],
+      "analysis": [
+        "inputs",
+        "native",
+        "reference"
+      ]
+    },
+    "each_prerequisite": {
+      "receipt_sha256": "RECEIPT-STAGE SHA",
+      "runtime_sha256": "RUNTIME-STAGE SHA; allpass and no call/post error"
+    }
+  },
+  "freeze_schema": {
+    "source_lock_sha256": "final lockSHA",
+    "protocol_sha256": "PROTOCOL SHA",
+    "head_binding_sha256": "HEAD-BINDING SHA",
+    "canonical_H2_checkpoint": "d5460f88308110b7e2b17388835e67e10063689a",
+    "independent_review": {
+      "path": "Root approved source review JSON",
+      "sha256": "exact SHA; all_required_source_controls_pass:true and matching source_lock_sha256"
+    }
+  },
+  "executor_binding": "Reuse existing source-pinned d2f3 host and2de53 H2 native library only. Every Python worker uses-B. Expand actual2343Python/package and hostcompiledcopy/object/source/toolchain provenance plus current58source hashes/modes and actuald546HEAD before/after eachstage, including failures.",
+  "same_value_setter_control": "Both conditioned arms have exactly the same Color25 event at96000; redundant only in initial25. Original cache control has no event. It controls notification presence, adds no case, and does not repeat the old tiny no-op experiment.",
+  "native_control_stop": "Original cacheAB andall3AB completewords exact; bothrepeats whole-stereo last2s_conditioning andcomplete original_suffix crosspathwordexact. Any failed owned carryover/invariance control stops reference and interpretation, with no tolerance/window/prefix rescue.",
+  "reference_control_stop": "Original complete624000frame reference cacheAB wordexact with no fallback; all3AB completewords exact; all source/input/manifest/rate/block/warmup/latency/initial/event/EOF controls pass before separateanalysisGO.",
+  "no_execution_at_source_preparation": true,
+  "source_preparation_scope": "Source, report, metadata, text, AST and file-hash work only. Input-generator source is prepared but has not run. No input generation or input/cache PCM read; no native/host/plugin binary read or load, DSP/numerical/model/reference execution, build, Git command, promotion, push or device action from this preparation."
+}

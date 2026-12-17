@@ -1,0 +1,109 @@
+{
+  "status": "SOURCE_ONLY_EXISTING_DATA_DIAGNOSTIC_NO_EXECUTION",
+  "fixed_graph": "Exact already compiled REJECTED94eb111a6960ca1afb90c47f7e271d45614cc55ead4426f21a67e9dfe5fce812; no source/model/library change.",
+  "original_strict_screen": "FAILED; all three Color100 full-RMS regressions remain disqualifying. This diagnostic neither retries that six-screen nor relaxes its gates. Old outcome and post-runtime audit remain pinned.",
+  "purpose": "Describe where partial improvement and regressions generalize or fail across the existing known Color/rate/history/level EQ panel; not unseen validation or promotion.",
+  "selection": "ALL84 unique known930 suite=color_eq84 records, with original inputs/controls/events/lifecycle/rate/block/frames/windows. No favorable subset, reserved data or new reference.",
+  "panel": {
+    "low_records": 72,
+    "high_records": 12,
+    "rates": [
+      44100,
+      48000,
+      96000
+    ],
+    "histories": [
+      "immediate",
+      "delayed"
+    ],
+    "low_Colors": [
+      0.0,
+      0.125,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "low_levels": [
+      "full",
+      "half"
+    ],
+    "high_Colors": [
+      0.0,
+      1.0
+    ],
+    "high_windows": [
+      "tone_low",
+      "tone_high"
+    ],
+    "block": 128
+  },
+  "fixed_artifacts": {
+    "baseline": {
+      "model": "baseline",
+      "compile_receipt": {
+        "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v22-2026-12-16/color-raw-six-double-normalization/COMPILE-baseline.json",
+        "sha256": "2355c8f55ba04a15d3131700eca0371f7ed37512264c0fef6b82692e7074d48d"
+      },
+      "library": {
+        "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v22-2026-12-16/color-raw-six-double-normalization/models/baseline/render.dylib",
+        "sha256": "1a0936a75c14f4feee5aca1d4b54d674b85321fc4e156ff9848b0096eeda5080"
+      },
+      "model_source_sha256": "677e45b706936d68c1b422796b3e2656cdaa491eb0a1277d6c6347b493c9e8d6",
+      "bridge_sha256": "cb6e63770045f65b4cbe4b551c151840b9006af7799c85cfddd9302585e734f9"
+    },
+    "candidate": {
+      "model": "raw-six-double-normalization",
+      "compile_receipt": {
+        "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v22-2026-12-16/color-raw-six-double-normalization/COMPILE-raw-six-double-normalization.json",
+        "sha256": "6fb24babb345202b8a3eef2d248cb5d93b6901ea22348d391a789c1824944541"
+      },
+      "library": {
+        "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v22-2026-12-16/color-raw-six-double-normalization/models/raw-six-double-normalization/render.dylib",
+        "sha256": "b2252bb81de436a9f3e29fe29eca23e8d3bf9ed6d20701b942f5d925a4afd3fd"
+      },
+      "model_source_sha256": "94eb111a6960ca1afb90c47f7e271d45614cc55ead4426f21a67e9dfe5fce812",
+      "bridge_sha256": "cb6e63770045f65b4cbe4b551c151840b9006af7799c85cfddd9302585e734f9"
+    }
+  },
+  "baseline_prerequisite": "Render all84 complete outputs with the freshly compiled raw677 H2baseline from the94eb packet. Require EVERY Float32 stereo word equal the corresponding currentH2 accepted cache AND full/per-channel/allwindow scores equal knownH2 after metrics before candidate load/render. Legacy raw094 golden is not the baseline.",
+  "stage_GOs": [
+    "baseline",
+    "candidate",
+    "analysis"
+  ],
+  "GO_contract": "Each explicit Root GO binds source lock/freeze/protocol, original failedscreen hash, diagnostic_only=true, prior_screen_failure_not_waived=true and exact prerequisite receipt/runtime hashes. No automatic stage/retry. Candidate acquisition completion is never scientific acceptance.",
+  "rendering": "Reuse exact26xx audited shared_metrics API/load/render/rawsha/score/save; no build command exists. All full stereo samples, original levels/positions/prefixes/startups/events/active intervals/tails stay primary. Retain failed unsanitized buffers, statuses, nonfinites and all completed/partial files.",
+  "raw_primary": "ALL84 currentH2 vsreference and candidate vsreference complete/perchannel/originalwindow metrics, exactword counts/Floatdistances/passloss/regression flags are retained. Candidate rawregression flags are descriptive and cannot waive the failed6screen.",
+  "spectrum": {
+    "source": "Original V14analysis.py math and FREQUENCIES.json definitions; existing full-window FFTs are secondary diagnostics only.",
+    "roles": [
+      "baseline",
+      "candidate",
+      "reference"
+    ],
+    "low": "All72LOW coherent multisine records: all96 originaldrivenbins, both settledperiods, bothchannels, separateabsoluteH=Y/X and matchedColor/C0 complexresponses. Preserve real/imag/magnitude/phase/defined for everypoint.",
+    "C0": "Match role/rate/history/level/period/channel and exact input-period wordhash. Color/C0 is secondary; C0 flatselfratio is not whole-plugin unity.",
+    "phase": "Circular phase of complexratio, no phase subtraction/unwrap/fitted alignment.",
+    "stationarity": "Absolute Hperiod1/Hperiod0 at original .01dB/.1degree limits; keep ALL failures and undefined rows.",
+    "common_level": "Absolute Hfull/Hhalf at original .05dB/.5degree limits; keep ALL failures and undefined rows.",
+    "high": "ALL12HIGH controls retain both tone_low/tone_high windows, bothperiods/channels,1kHz fundamental and harmonicorders2..20 THD for input/output. No96bin validtransfer claim on unexcited HIGH bins.",
+    "original_tables": [
+      "guards.csv",
+      "absolute-response.csv",
+      "transfer.csv",
+      "peak-width.csv",
+      "stationarity.csv",
+      "common-level.csv",
+      "period-waveform.csv",
+      "linearity-waveform.csv",
+      "high-thd.csv",
+      "low-unexcited.csv"
+    ],
+    "reference_errors": "Additional absolute-error.csv and color-c0-error.csv compare baseline/reference andcandidate/reference via the same complexratio definitions, exact conditionmatches, allperiods/channels/undefinedpoints. No new threshold or acceptancegate.",
+    "all_other_guards": "Retain original complete input/output dualmono wordguards, low headroom/activity, full/half wordcontrols, unexcited-power residuals, periodwaveform differences and measured-grid peakwidth/censoring. Every failure stays in result metadata; noaveraging/fit/guardrescue."
+  },
+  "data_controls": "All original input/reference/currentH2cache/manifest container hashes and newoutput hashes verified before/after authorized use. Source/actualHEAD/modes/full liveinterpreter/packageinventory/compiler/SDK/strictFP/source/runtime/compile/buildstage proof for BOTH fixed libraries rechecked before/after.",
+  "interpretation": "No filtering to stationary/pass-only/onechannel/oneperiod cases, no score trimming, fittedgain, normalizationcorrection, endpointfit or private-coefficient inference. A completed diagnostic is not stability proof, sonic identity or acceptance.",
+  "containment": "No actualVST3 build, newnativebuild, model/source change, capture, newreference, product/Git/device/release/promotion. Sourcepreparation opens only text/metadata; binary/PCM verification and allnumerics await Root stage GO."
+}

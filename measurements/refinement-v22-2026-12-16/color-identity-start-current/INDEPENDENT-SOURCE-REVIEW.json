@@ -1,0 +1,34 @@
+{
+  "reviewer": "/root/v12_storage_verify/h3_mpc_performance_contract",
+  "reviewed_source_freeze_sha256": "eb3eef180d42913a79af40256b95c792a5c29108f2f552239c500482ebf568f1",
+  "candidate_sha256": "dfd0df0bfee8935954bb04ae910dba6eaf12f21bc14ab2786ce4f05df4f0449a",
+  "source_only_review_no_execution": true,
+  "code_and_guard_blockers_found": false,
+  "checks": [
+    "Exact named V16 coefficient block, reset and field transplant.",
+    "Only full nine-line first-activation snapshot omitted.",
+    "Inverse transplant restores entire H2.",
+    "Unknown-rate fallback equals H2 apart from indentation.",
+    "Prior successful build/baseline stage audit prerequisites close the previous guard gap.",
+    "Python source AST checks and all prior local freeze pins pass."
+  ],
+  "requested_metadata_clarification": "Identity is reset seed; silent frames and ordinary global32 motion continue. No activation-triggered full snapshot/delta clear.",
+  "clarification_applied_without_code_or_gate_change": true,
+  "unchanged_code_and_data_hashes": {
+    "models/baseline/model.cpp": "677e45b706936d68c1b422796b3e2656cdaa491eb0a1277d6c6347b493c9e8d6",
+    "models/baseline/bridge.cpp": "cb6e63770045f65b4cbe4b551c151840b9006af7799c85cfddd9302585e734f9",
+    "models/identity-start-current/model.cpp": "dfd0df0bfee8935954bb04ae910dba6eaf12f21bc14ab2786ce4f05df4f0449a",
+    "models/identity-start-current/bridge.cpp": "cb6e63770045f65b4cbe4b551c151840b9006af7799c85cfddd9302585e734f9",
+    "prepare.py": "5af933228cf4222958390226b7a7e64a64160abf7b76fc18484d79632a45773b",
+    "run.py": "04a4a03a90febdb22091bbddf977d17b945ebcb7eb4650d8d39c644ffb2eeb25",
+    "shared_metrics.py": "2609575cbe24e1133c7848dff5e46a95bdaffc2d17f8f21acb704abe61058290",
+    "RECORDS.json": "a3a15211039d6c721eacd63415fadee27986a32dc9ca6ff2b9b5e0ec59080c5c",
+    "DATA-PINS.json": "a0f26e2d0334c7f7c60647db25f7db4629f5bf56a6b4a52e7d6de2b1fb69008d",
+    "BUILD-COMMANDS.json": "c324640ba31dfd31ffe4db804d4dfb46204f5cd799fad05136c984d6f58124e5",
+    "HEAD-BINDING.json": "2e7b3e102beba98f44c2fd52e5112f7bdb630341bb4ea22fac1f7237a35d2b70",
+    "H2-TO-IDENTITY-START.patch": "200c3676659dedb3beec75f82b66d85df6b9df248c4c4ed4c2e4af03d3eadb16",
+    "H2-TO-V16-LAW.patch": "f9537b7f18bc0739dc369069aecb3b7665cd2cf03a5a6f9ec29ca9c57c757cc4",
+    "V16-LAW-TO-IDENTITY-START.patch": "9cf3594a1f9680e14b421d68b5fd37e1bf71d5dc0580ae5ce8502cd609081dfb",
+    "GUARD-SOURCE-DELTA.patch": "3afad6e70d314ee4bd7caee080d3f8d430b4453544551e820dec33c6ff9ae375"
+  }
+}

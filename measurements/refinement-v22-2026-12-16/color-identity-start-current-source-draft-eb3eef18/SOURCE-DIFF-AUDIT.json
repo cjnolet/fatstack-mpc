@@ -1,0 +1,36 @@
+{
+  "status": "EXACT_SOURCE_DIFF_AUDIT_ONLY_NO_MODEL_EXECUTION",
+  "H2_source": {
+    "path": "/Users/cnolet/.codex/worktrees/fatstack-scalar-028/FATSTACK/plugins/Fatstack/src/Fatstack.cpp",
+    "sha256": "677e45b706936d68c1b422796b3e2656cdaa491eb0a1277d6c6347b493c9e8d6"
+  },
+  "named_V16_source": {
+    "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v16-2026-12-16/current-corrector-runtime/current-corrector/model.cpp",
+    "sha256": "0987871d4e063ea1161576e9294b57bf117b24c75259e1dd39632805569eeb19"
+  },
+  "transplanted_V16_law_on_H2_sha256": "50a608438fd3490c110a0091ca44505ab8eb334be829c0bbecefde4a2a0c2fc7",
+  "candidate_sha256": "dfd0df0bfee8935954bb04ae910dba6eaf12f21bc14ab2786ce4f05df4f0449a",
+  "transplant_exact_three_named_source_blocks": true,
+  "V16_coefficient_program_and_reset_fields_copied_byte_exact": true,
+  "reverse_transplant_reproduces_entire_H2_source": true,
+  "candidate_reverse_only_omitted_snapshot_reproduces_V16_law_on_H2": true,
+  "no_new_control_function_or_target_math": true,
+  "both_Color_Float_FMA_control_stagnation_snaps_retained": true,
+  "no_H3_or_c760_change": true,
+  "unchanged_bridge_sha256": "cb6e63770045f65b4cbe4b551c151840b9006af7799c85cfddd9302585e734f9",
+  "unchanged_metrics_sha256": "2609575cbe24e1133c7848dff5e46a95bdaffc2d17f8f21acb704abe61058290",
+  "same_six_record_metadata_sha256": "a3a15211039d6c721eacd63415fadee27986a32dc9ca6ff2b9b5e0ec59080c5c",
+  "same_DATA_PINS_sha256": "a0f26e2d0334c7f7c60647db25f7db4629f5bf56a6b4a52e7d6de2b1fb69008d",
+  "same_prospective_screen_gates": {
+    "each_of_three_C25_full_peak_at_least_one_percent_improved": "candidate_peak <= 0.99 * H2_peak",
+    "each_of_three_C25_full_RMS_at_least_one_percent_improved": "candidate_RMS <= 0.99 * H2_RMS",
+    "all_six_no_strict_full_peak_regression": "candidate_peak <= H2_peak",
+    "all_six_no_strict_full_RMS_regression": "candidate_RMS <= H2_RMS",
+    "all_six_no_old_exact_loss": true,
+    "all_six_no_old_numeric_pass_loss": true
+  },
+  "unknown_rate_fallback_preserved_in_exact_V16_block": true,
+  "first_activation_modifies_neither_current_nor_delta_in_measured_rate_candidate": true,
+  "current_and_delta_other_updates_are_exact_original_V16_source": true,
+  "no_build_compile_or_scalar_audio_reference_execution": true
+}

@@ -1,0 +1,6 @@
+                    if(newActivation && n==0) {
+                        colorRawTarget=colorRawPrevious=rawColorFilter(sampleRate,colorFrequencyState,colorGainState);
+                        for(size_t i=0;i<colorRawCurrent.size();++i)
+                            colorRawCurrent[i]=static_cast<float>(colorRawTarget[i]);
+                        colorRawDelta={};
+                    }

@@ -1,0 +1,82 @@
+{
+  "status": "INDEPENDENT_FIFTH_SCREEN_AUDIT_PASS_PRODUCT_SCREEN_REMAINS_REJECTED",
+  "source_pin_sha256": "e968c0a4391a0feb0f5e1bf72b14c35cac0053f6582f3106346cb5054199731c",
+  "audit_source_sha256": "7650e3e600cf4559f6afcaf060f67cdd740e252f0ad5b2593cdb2dffa543c69f",
+  "result_sha256": "45cdf8e82290a67cb9082b848aee2f2d824c697e53960fcc8e46e22ac799e85f",
+  "all_pass": true,
+  "issues": [],
+  "baseline_complete_cache_exact": 6,
+  "rows": [
+    {
+      "key": "main-r96000-immediate/grid_F0_C1_G4/probe.wav",
+      "baseline_peak": 0.05583369731903076,
+      "candidate_peak": 0.13927346467971802,
+      "baseline_RMS": 0.007646978890291327,
+      "candidate_RMS": 0.01937777843098199,
+      "failed_gates": [
+        "no_strict_full_peak_regression",
+        "no_strict_full_RMS_regression",
+        "C25_full_peak_at_least_one_percent_improved",
+        "C25_full_RMS_at_least_one_percent_improved"
+      ]
+    },
+    {
+      "key": "main-r96000-immediate/grid_F2_C1_G4/probe.wav",
+      "baseline_peak": 0.08891165256500244,
+      "candidate_peak": 0.2222137451171875,
+      "baseline_RMS": 0.010526717170490878,
+      "candidate_RMS": 0.026629401762068718,
+      "failed_gates": [
+        "no_strict_full_peak_regression",
+        "no_strict_full_RMS_regression",
+        "C25_full_peak_at_least_one_percent_improved",
+        "C25_full_RMS_at_least_one_percent_improved"
+      ]
+    },
+    {
+      "key": "main-r96000-immediate/grid_F4_C1_G4/probe.wav",
+      "baseline_peak": 0.11674286425113678,
+      "candidate_peak": 0.29824767261743546,
+      "baseline_RMS": 0.014240506440888165,
+      "candidate_RMS": 0.0358267088191352,
+      "failed_gates": [
+        "no_strict_full_peak_regression",
+        "no_strict_full_RMS_regression",
+        "C25_full_peak_at_least_one_percent_improved",
+        "C25_full_RMS_at_least_one_percent_improved"
+      ]
+    },
+    {
+      "key": "main-r96000-immediate/grid_F0_C4_G4/probe.wav",
+      "baseline_peak": 0.00010114908218383789,
+      "candidate_peak": 9.506940841674805e-05,
+      "baseline_RMS": 1.7103531864489417e-05,
+      "candidate_RMS": 1.735984294061316e-05,
+      "failed_gates": [
+        "no_strict_full_RMS_regression"
+      ]
+    },
+    {
+      "key": "main-r96000-immediate/grid_F2_C4_G4/probe.wav",
+      "baseline_peak": 6.759166717529297e-05,
+      "candidate_peak": 5.841255187988281e-05,
+      "baseline_RMS": 4.187064232649527e-06,
+      "candidate_RMS": 4.115449045103377e-06,
+      "failed_gates": []
+    },
+    {
+      "key": "main-r96000-immediate/grid_F4_C4_G4/probe.wav",
+      "baseline_peak": 0.00010281801223754883,
+      "candidate_peak": 0.00010371208190917969,
+      "baseline_RMS": 5.6153357540740994e-06,
+      "candidate_RMS": 5.452030681401797e-06,
+      "failed_gates": [
+        "no_strict_full_peak_regression"
+      ]
+    }
+  ],
+  "complete_windows": "All6 before/after full/perchannel and fixedfirst100ms/post100ms/referenceRMS/tails recomputed from complete WAVs; no fittedshift/gain/trimming.",
+  "source_and_compile_fingerprints": "Frozen source/headers, model/bridge/library/log/GO links and stage/runtime audit statuses verified; own2343file runtime pins and all data checked again afterward.",
+  "no_waiver": "Candidate failure and valid source/runtime remain separate. No new model/reference/render/build/source mutation. Prior audits unchanged.",
+  "known_data_not_blind_validation": true
+}

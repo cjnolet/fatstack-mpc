@@ -1,0 +1,80 @@
+{
+  "status": "SOURCE_PREPARED_BEFORE_NEW_INPUTS_PREDICTIONS_REFERENCE_NO_FREEZE_OR_GO",
+  "question": "Is nonzero externally supplied pre-suffix audio necessary for the observed terminal Color25 public path contrast in this fixed protocol?",
+  "one_intervention": "External prefix audio: retained active period4 versus literal +0 stereo. Every duration, setter, suffix, parameter and block cut is unchanged.",
+  "cases": [
+    "original_cache_control",
+    "initial25_conditioned",
+    "descend100_to25_conditioned",
+    "initial25_silent_prefix",
+    "descend100_to25_silent_prefix"
+  ],
+  "fresh_repeats": [
+    "A",
+    "B"
+  ],
+  "outputs_per_role": 10,
+  "rate": 96000,
+  "block": 128,
+  "warmup_cycles": 0,
+  "latency_compensation": false,
+  "reported_latency_samples_expected": 0,
+  "control_order": "Original cache A/B first, then active initial25 A/B, active descending A/B; all six fresh outputs must match complete historical cache words before either silent arm. Enforced independently for native and reference.",
+  "existing_inputs": "Exact original624000frame input and exact shared active1488000frame input adopted by hash. No regeneration or copying.",
+  "new_silent_input": {
+    "frames": 1488000,
+    "prefix": [
+      0,
+      864000
+    ],
+    "prefix_words": "All1728000 interleaved Float32 words exactly0x00000000",
+    "suffix": [
+      864000,
+      1488000
+    ],
+    "suffix_rule": "All1248000 stereoFloat32 suffix words identical to the complete624000frame original file in order; no shift/gain/trim/padding/resampling. One generated file shared by both silent arms."
+  },
+  "setters": "Both active and both silent arms have one public ColorID1=.25 event at96000; redundant in initial25, genuine in descending. Native fullvector events inherited; original cache case has none.",
+  "activity_contracts": {
+    "active": "Pinned old output-only protocol applies ONLY to the two active positive-control arms: every128frame block of [0,96000) and [672000,864000), both repeats, pooled stereo output peak strictly>1e-5FS.",
+    "silent": "Bit-exact +0 input prefix only. Do not require plugin outputs zero or assume private inactivity; internal forcing or carryover can exist. No output-activity threshold is transplanted to silent arms."
+  },
+  "native_stage": "Ten fresh complete predictions with all fiveAB pairs exact and six original/active cache checks exact. Freeze all outputs/postruntime before reference. No native late-path equality requirement for the new contrast.",
+  "reference_stage": "Ten fresh complete captures; six cache controls exact before silent captures. All5AB pairs, manifests/input/initial/events/cuts/rate/block/warmup/EOF/latency exact. No tolerance fallback.",
+  "primary_analysis": "Ten complete native/reference pairs, full stereo/per-channel and all fixed inherited windows with raw peak/RMS/word/numeric witnesses. No normalization, fit, alignment, lag, clipping correction or subtraction of any native/path residual.",
+  "secondary_analysis": "Eight same-prefix descending-minus-initial public path contrasts (2prefixes\u00d72roles\u00d72repeats), eight same-Color-path active-versus-silent prefix contrasts, four role/repeat interactions. Preserve original coordinates and full streams/all fixed windows.",
+  "interaction_arithmetic": "Explicit diagnostic Float64 graph: da=RN64(float64(desc_active)-float64(initial_active)); ds=RN64(float64(desc_silent)-float64(initial_silent)); use unchanged metric(da,ds) to score RN64(da-ds), plus per-channel/fixedwindows. These derived Float64 words are not original Float32 audio or exact rational-cancellation claims; no interaction/residual subtraction from primary.",
+  "inference_limits": {
+    "silent_contrast_survives": "Nonzero externally supplied prefix audio is not necessary in this protocol; this does not establish control-only memory/private state, since internal forcing, lifecycle and other carryover remain possible.",
+    "silent_contrast_absent": "The observed contrast depends on external active prehistory here, without assigning a private stage or mechanism.",
+    "both": "No coefficient/control-only/private-ownership inference or replacement algorithm. Known tiny native carryover and old failed exact-isolation gate remain visible; all primary accuracy failures stay failures.",
+    "word_only_contrast": "Word-only/signed-zero differences are reported separately from numeric amplitude differences; numeric absence never implies word identity."
+  },
+  "retention": "Complete outputs, native returned mmap buffers, commands, logs, manifests, controls, activity results and partial failures kept. No retry, alteredwindows/duration/level/threshold, subset or tolerance rescue.",
+  "runtime": "Reuse pinned prior common.environment_check: actual d546HEAD, all58canonical hashes/modes, full2343Python/package and expanded admitted host/source/compiledobject/toolchain/native provenance before and after every stage. Workers use-B; -O/-OO explicitly rejected.",
+  "stages": [
+    "inputs",
+    "native",
+    "reference",
+    "analysis"
+  ],
+  "freeze_schema": {
+    "source_lock_sha256": "exact final lockSHA",
+    "protocol_sha256": "exact SHA",
+    "adoption_sha256": "exact SHA",
+    "independent_review": {
+      "path": "Root review JSON",
+      "sha256": "exact SHA with all_required_source_controls_pass true and matching source_lock_sha256"
+    }
+  },
+  "GO_schema": {
+    "stage": "inputs/native/reference/analysis",
+    "authorized": true,
+    "source_lock_sha256": "exact SHA",
+    "source_freeze_sha256": "exact SHA",
+    "protocol_sha256": "exact SHA",
+    "adoption_sha256": "exact SHA",
+    "prerequisites": "inputs:none; native:inputs; reference:inputs+native; analysis:inputs+native+reference. Each prior stage binds exact receipt/runtimeSHA; allpass and no call/posterror required."
+  },
+  "no_inputs_models_binaries_reference_build_Git_product_or_device_actions_executed_in_source_preparation": true
+}

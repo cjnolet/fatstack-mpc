@@ -1,0 +1,26 @@
+{
+  "status": "ROOT_AUTHORIZED_ADDITIVE_KNOWN_DATA_PCM_AUDIT_FIFTH_SCREEN",
+  "screens": [
+    "color-raw-six-identity-start"
+  ],
+  "source_reuse": {
+    "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v22-2026-12-16/color-v22-raw-six-data-audit/audit-v2.py",
+    "sha256": "e342eec29cef16fcc088dd9e08cd7b5f64df41087fc3ccf8b03b63c302263558",
+    "changes": "Only enabled screen and own artifact source/version names; NumPy metrics, exact gate agreement, aggregate failure and source/compile/runtime checks unchanged."
+  },
+  "no_new_models_or_variants": "No producer code/metrics/DSP/plugin/native library load, capture/render/build, graph change, phase audit, reserved data or frozen packet mutation. Native dylib fingerprints are read as byte hashes only under this audit authorization.",
+  "metrics": "All six before/after complete stereo/perchannel/fixedwindows/tails, peak/RMS/referenceRMS/wordcounts plus exact baselinecache and raw payload hashes; frozen strict gates recomputed, no tolerance or waiver. Known data not blind validation.",
+  "python_runtime": {
+    "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v19-2026-12-16/automation-localization/PYTHON-RUNTIME.json",
+    "sha256": "a923361c83dc26e38d56236b3997c0bdeabcd8221bbc366dd39d8a4983f6f73e"
+  },
+  "pin_created_before_any_new_PCM_or_library_hash_access": true,
+  "audit_scope_correction": {
+    "prior_source": "dac6a73d7524e099ef7b190ffe8a07d9b5b8532b285d104eaff078a779e6cf4a",
+    "prior_result": "26ec3a07030d2684f7f7edf1696ed19c2e4e4ef99dd9b03edb1e673284a2e2aa",
+    "reason": "Earlier screens happened to fail every row, but raw-six screens pass C25 and fail C100. The independent auditor must verify each gate exactly and aggregate failure; an all-rows-fail assertion is not a product gate.",
+    "only_logic_change": "Remove requirement each row has a failed gate; require at least one failed gate across all six rows, matching frozen aggregate screen result. All metric/source/hash/runtime logic unchanged.",
+    "no_candidate_gate_metric_threshold_or_data_change": true
+  },
+  "prior_sources_results_preserved": true
+}

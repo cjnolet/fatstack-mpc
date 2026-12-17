@@ -1,0 +1,55 @@
+{
+  "status": "SOURCE_ONLY_COLLECTOR_SELECTION_GAP_CORRECTED_BEFORE_ANY_COLLECTION",
+  "initial_draft_collector_sha256": "330235cc48088ab4a789c933f26bb86b403eb1e2b2219cbebe73391bfbe8b23c",
+  "corrected_collector_sha256": "0a3b8ccda554d763722e416f54dd5f15c6839e00ebf715fa0eea384f33a0e807",
+  "corrected_selection_sha256": "1669deda02b1ab6765e8de3192aecf805921fa0426abe0b07431542a885a87c5",
+  "corrected_source_freeze_sha256": "098ae44e9ec2b4b2d4ae46c4a7395d666222db4aa014b31c203b0b4539a1e4b0",
+  "correction": "Added11 explicit raw float/PCM suffixes to retained-only classification so raw payloads cannot be copied merely because their bytes decode as UTF8. Scientific model/data or collection results were not changed.",
+  "initial_draft_and_corrected_source_bytes_preserved": {
+    "initial-source-only-draft/collect.py": {
+      "sha256": "330235cc48088ab4a789c933f26bb86b403eb1e2b2219cbebe73391bfbe8b23c",
+      "source_alias": "/Users/cnolet/Documents/New project 2/FATSTACK-v22-archive-preparation/superseded-before-raw-payload-exclusion/collect.py",
+      "mode": 33188,
+      "byte_exact": true
+    },
+    "initial-source-only-draft/SELECTION.json": {
+      "sha256": "e93616773e13d31f7d3a23ee098986b7a5aa8d6867ce17cb8ccac8ab1b9ab3ca",
+      "source_alias": "/Users/cnolet/Documents/New project 2/FATSTACK-v22-archive-preparation/superseded-before-raw-payload-exclusion/SELECTION.json",
+      "mode": 33188,
+      "byte_exact": true
+    },
+    "initial-source-only-draft/SOURCE-FREEZE.json": {
+      "sha256": "405c62bb0a7fa92510d327216547f4b08875151c57a46cac21ba918b37caba42",
+      "source_alias": "/Users/cnolet/Documents/New project 2/FATSTACK-v22-archive-preparation/superseded-before-raw-payload-exclusion/SOURCE-FREEZE.json",
+      "mode": 33188,
+      "byte_exact": true
+    },
+    "corrected-source-only-collector/collect.py": {
+      "sha256": "0a3b8ccda554d763722e416f54dd5f15c6839e00ebf715fa0eea384f33a0e807",
+      "source_alias": "/Users/cnolet/Documents/New project 2/FATSTACK-v22-archive-preparation/collect.py",
+      "mode": 33188,
+      "byte_exact": true
+    },
+    "corrected-source-only-collector/SELECTION.json": {
+      "sha256": "1669deda02b1ab6765e8de3192aecf805921fa0426abe0b07431542a885a87c5",
+      "source_alias": "/Users/cnolet/Documents/New project 2/FATSTACK-v22-archive-preparation/SELECTION.json",
+      "mode": 33188,
+      "byte_exact": true
+    },
+    "corrected-source-only-collector/SOURCE-FREEZE.json": {
+      "sha256": "098ae44e9ec2b4b2d4ae46c4a7395d666222db4aa014b31c203b0b4539a1e4b0",
+      "source_alias": "/Users/cnolet/Documents/New project 2/FATSTACK-v22-archive-preparation/SOURCE-FREEZE.json",
+      "mode": 33188,
+      "byte_exact": true
+    }
+  },
+  "independent_source_review": {
+    "reviewer": "/root/v12_storage_verify/h3_mpc_performance_contract",
+    "status": "PASS after raw payload correction; no remaining source blocker",
+    "collector_sha256": "0a3b8ccda554d763722e416f54dd5f15c6839e00ebf715fa0eea384f33a0e807",
+    "all_required_source_controls_pass": true,
+    "scope": "Source/text/AST/hash only; no collector import/execution, collection/payload hashing or PCM/binary access."
+  },
+  "collection_status": "NOT_RUN; requires explicitRootGO after allV22writers stop. This evidencefolder is the final additiveV22write by v12 before thatGO.",
+  "no_Git_canonical_product_or_device_action": true
+}

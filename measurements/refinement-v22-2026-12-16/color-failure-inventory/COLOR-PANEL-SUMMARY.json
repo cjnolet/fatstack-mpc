@@ -1,0 +1,149 @@
+{
+  "status": "COMPLETED_KNOWN_PANEL_METADATA_ONLY_NO_NEW_SCORING_OF_PCM",
+  "Color_EQ84": {
+    "current_H2_complete_scores": {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/control-wake-recovery/RAW-RESULTS.json",
+      "sha256": "1c67e3f9f48372c9091b5bca903f6092dbb0615904a583c5cc0cd2391a852eb8"
+    },
+    "subset_suite": "color_eq84",
+    "entries": 84,
+    "peak_tolerance_passes": 49,
+    "numeric_tolerance_passes": 32,
+    "whole_word_exact": 0,
+    "worst_complete_peak_FS": 0.0016032159328460693,
+    "worst_complete_RMS_FS": 3.475440724246954e-05,
+    "worst_key": "color-eq/r44100-immediate-low/C0125/full.wav",
+    "declared_settled_window_for_worst_startup_record": {
+      "peak_FS": 1.40088377520442e-06,
+      "RMS_FS": 4.2654028730188756e-07
+    },
+    "warning": "The complete peak is atframe401; do not labelthat complete score a settled-only residual."
+  },
+  "Color_C0_relative_response": {
+    "report": {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v14-2026-12-16/color-response-summary/REPORT.md",
+      "sha256": "5bea7a2175880820df03fd6e11df2a02c47b0780d41f7058a9f065675a4c4bc7"
+    },
+    "type": "post-hoc descriptive secondary transfer, notprimary score ornew gate",
+    "maxima_dB": [
+      {
+        "Color": 0.125,
+        "immediate": 0.05232023,
+        "silent_first": 0.04930524
+      },
+      {
+        "Color": 0.25,
+        "immediate": 0.2579824,
+        "silent_first": 0.01015125
+      },
+      {
+        "Color": 0.5,
+        "immediate": 0.00266872,
+        "silent_first": 0.00024181
+      },
+      {
+        "Color": 0.75,
+        "immediate": 0.00058663,
+        "silent_first": 8.54e-05
+      },
+      {
+        "Color": 1,
+        "immediate": 0.0001079,
+        "silent_first": 9.395e-05
+      }
+    ],
+    "largest_C25_rate_Hz": 96000,
+    "largest_C25_magnitude_frequency_Hz": 20.5,
+    "largest_C25_phase_degrees": 1.51612,
+    "largest_phase_frequency_Hz": 95.5,
+    "retained_absolute_stationarity_failures": 400,
+    "absolute_stationarity_bin_checks": 27648,
+    "reference_relative_period_drift_max_dB": 0.01215937,
+    "reference_relative_period_drift_max_degrees": 0.1149871,
+    "private_stationarity_not_established": true
+  },
+  "Color25_guarded": {
+    "primary_score": {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v19-2026-12-16/static-history-diagnostic-jsonfix/analysis/RESULTS.json",
+      "sha256": "b4229a486b7afe45fdc1b4ac9c8db669f85d44e26d29f7a4c6dd3f173478fbbd"
+    },
+    "diagnostics": {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v19-2026-12-16/static-history-diagnostic-jsonfix/analysis/DIAGNOSTICS.json",
+      "sha256": "c2b6ec59e89693df7966c91a8f59fee916291a57adba5dedbddc8c56a75ab7f2"
+    },
+    "cold_quarter_positive_full_complete": {
+      "peak_FS": 0.00026293090922990814,
+      "RMS_FS": 3.303428635676349e-05,
+      "peak_absolute_frame": 15447,
+      "peak_channel": "RIGHT"
+    },
+    "cold_late_probe_peaks_FS": {
+      "LEFT": 2.442916008e-10,
+      "RIGHT": 7.46130233153508e-08
+    },
+    "silent_first_late_probe_peaks_FS": {
+      "LEFT": 6.098760386e-12,
+      "RIGHT": 2.400810217e-09
+    },
+    "tiny_matchedzero_LEFT_history_DeltaD_peak_FS": 2.383092612201288e-10,
+    "first_pulse_positive_full_words": {
+      "cold": "0x36002884",
+      "silent_first": "0x36002894"
+    },
+    "word_distance_not_time_samples": 16,
+    "channel_caveat": "Large local background-history maximum7.2733922e-8 isRIGHT, notLEFTforcing; LEFTbackgroundmax1.16169245e-20."
+  },
+  "Color25_to100_active_transition": {
+    "report": {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v17-2026-12-16/README.md",
+      "sha256": "8f43a56dd8140259bbed91fde71481086ceefafe64d998f4254ae7381f2178e8"
+    },
+    "source_scope": "96k,F0,oneupward25->100transition with conditional scalar/retention instrument",
+    "eligible_proxy_ages": 147,
+    "all147_reference_H0_proxy_words_differ": true,
+    "worst_post_step_peak_FS": 3.365744305483531e-08,
+    "whole_record_peak_range_FS": [
+      0.00013146545461495407,
+      0.00026293090922990814
+    ],
+    "whole_record_RMS_range_FS": [
+      1.6001092079702642e-05,
+      3.178924609774684e-05
+    ],
+    "warning": "Whole scores mostlyinclude priorC25history; do not rankthem as onlypoststep error or callproxy aprivatecoefficient."
+  },
+  "same_value_Color_notification": {
+    "completion": {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/color-notification-control/analysis/FINAL-RECEIPT.json",
+      "sha256": "328e1513259ed22866f4a61550c0cca30c408bbd9891749a2c674a424c0ae553"
+    },
+    "summary": {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/color-notification-control/analysis/SUMMARY.json",
+      "sha256": "3b1384eac8f49ca0e5274004bf81016de0d9dc3682a2bed9e97eb1518fe37eab"
+    },
+    "all12_complete_reference_pairs_word_exact": true,
+    "scope": "Null only this exactsamevalueevent atfixedboundary; do not repeat."
+  },
+  "whole_RIGHT_polarity": {
+    "completion": {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v21-2026-12-16/color-next-discriminator-review/COMPLETE-analysis.json",
+      "sha256": "5be7365ca38e88573ef28143d222bf94a83d89b74814607ba7851c469948aeaf"
+    },
+    "interpretation": {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v21-2026-12-16/color-next-discriminator-review/analysis/INTERPRETATION.json",
+      "sha256": "ea2decd16a16bb797acd19f9e9ac51ee653f5bfa930ea6f0e1a63dd4df8fe94e"
+    },
+    "disposition": "NULL_ONLY_FOR_SIGN_SENSITIVE_LEFT_COMPONENT_IN_THIS_EXACT_PROTOCOL",
+    "scope": "Does not exclude magnitudelinked dynamics/controlhistory; do not repeat."
+  },
+  "neutral_Q_control": {
+    "report": {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v20-2026-12-16/short-prefix-neutral-probe/analysis/REPORT.md",
+      "sha256": "99f602abdf64b03124d7746c96da7eadd207000bee70736a74034ae8937ab492"
+    },
+    "first100ms_exact_all16": true,
+    "complete_not_exact_to_reference": true,
+    "not_the96k_heldColor25fixture": true
+  },
+  "known_limits": "Conditional owned-source/model exclusions remain bounded. No global proofofreferencefixedcoefficients/LTI, no privatearchitecture/phaseclock inference, no scorecancellation replacescomplete originals."
+}

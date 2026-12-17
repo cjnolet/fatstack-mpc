@@ -1,0 +1,32 @@
+{
+  "status": "SOURCE_ONLY_EXACT_FIVE_CAST_REMOVAL",
+  "old_graph_stays_REJECTED": true,
+  "old_source_sha256": "a39313a58670363bc7308fe8f03b5d821c50f8fc3d0397fe64415bba72ac06e4",
+  "candidate_sha256": "e0d0494b8e36845f969b264e880443e55401cc08e9640fb86fd3246d3648b0d5",
+  "edits": [
+    {
+      "before": "static_cast<float>(static_cast<double>(colorRawCurrent[0])/rawA0)",
+      "after": "(static_cast<double>(colorRawCurrent[0])/rawA0)"
+    },
+    {
+      "before": "static_cast<float>(static_cast<double>(colorRawCurrent[1])/rawA0)",
+      "after": "(static_cast<double>(colorRawCurrent[1])/rawA0)"
+    },
+    {
+      "before": "static_cast<float>(static_cast<double>(colorRawCurrent[2])/rawA0)",
+      "after": "(static_cast<double>(colorRawCurrent[2])/rawA0)"
+    },
+    {
+      "before": "static_cast<float>(static_cast<double>(colorRawCurrent[4])/rawA0)",
+      "after": "(static_cast<double>(colorRawCurrent[4])/rawA0)"
+    },
+    {
+      "before": "static_cast<float>(static_cast<double>(colorRawCurrent[5])/rawA0)",
+      "after": "(static_cast<double>(colorRawCurrent[5])/rawA0)"
+    }
+  ],
+  "inverse_entire_old_source_exact": true,
+  "no_other_source_bytes_changed": true,
+  "same_six_records_strict_gates_and_guards": true,
+  "no_scalar_PCM_compile_or_render_execution": true
+}

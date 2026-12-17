@@ -1,0 +1,33 @@
+{
+  "status": "PROSPECTIVE_ADDITIONAL_PUBLIC_OUTPUT_ACTIVITY_CONTROL",
+  "roles": [
+    "native",
+    "reference"
+  ],
+  "conditioned_cases": [
+    "initial25_conditioned",
+    "descend100_to25_conditioned"
+  ],
+  "repeats": [
+    "A",
+    "B"
+  ],
+  "windows": {
+    "before_transition": [
+      0,
+      96000
+    ],
+    "last2s_conditioning": [
+      672000,
+      864000
+    ]
+  },
+  "block_frames": 128,
+  "minimum_pooled_stereo_absolute_peak_FS_strictly_greater_than": 1e-05,
+  "every_complete_declared_block_must_pass": true,
+  "require_input_sample_rate": 96000,
+  "no_private_gate_inference": true,
+  "native_pass_required_before_reference": true,
+  "reference_pass_required_before_analysis": true,
+  "no_input_opened_at_declaration": true
+}

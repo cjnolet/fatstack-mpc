@@ -1,0 +1,283 @@
+{
+  "status": "PASS_INDEPENDENT_KNOWN_DATA_AUDIT_NO_DISCREPANCIES",
+  "audit_source_pin_sha256": "1c71213fb8280becc5c3dccacada6cb4ab7e0bbcfced53af038e5ecaaafa96cd",
+  "audit_source_sha256": "ade34dfeb88b585645ef1d7dee0a51b0134312759ba337595699666fe3d2d7de",
+  "artifacts": {
+    "PLAN.json": "e9a812c0cf18d04713974244331b5cf492b13b623df4c2aec99edd946ede249f",
+    "RESULTS-observation.json": "94b197e0bafbd28477bc8856cbbd896cc1a470ff25529b98317ff5e292f3519c",
+    "RESULTS-prefix.json": "2e5cc2e70c69deeb2cf5f7ce149b05defa8f18e9b033de4b4aef3c8ed763bfb2",
+    "RESULTS-screens.json": "572db5fb841bbad0d428b465a0cd6855e906008bda6774ac9eb92c8979231c34",
+    "ATTEMPT-1-runtime-guard.json": "d1888e67010ef557946ba693d3f6457731a600226d1ab4bbe7a74a558f49b6c2"
+  },
+  "all3_audits_pass": true,
+  "all3_issue_lists_empty": true,
+  "primary_pairs": {
+    "observation": 6,
+    "prefix": 10,
+    "screen_baseline_and_candidate_pairs": 24
+  },
+  "screen_counts": {
+    "color-control-stagnation-audio-screen": {
+      "records": 6,
+      "exact_baseline_caches": 6,
+      "candidate_failed_rows": 6,
+      "peak_regressions": 6,
+      "RMS_regressions": 6
+    },
+    "color-identity-start-current": {
+      "records": 6,
+      "exact_baseline_caches": 6,
+      "candidate_failed_rows": 6,
+      "peak_regressions": 5,
+      "RMS_regressions": 4
+    }
+  },
+  "key_independent_path_metrics": [
+    {
+      "audit": "observation",
+      "prefix": "active",
+      "role": "native",
+      "repeat": "A",
+      "suffix": {
+        "peak_FS": 2.3283064365386963e-10,
+        "rms_FS": 2.0882352624417565e-13,
+        "reference_rms_FS": 0.7528363159090916,
+        "words": 1248000,
+        "equal_words": 1247998,
+        "word_exact": false,
+        "numeric_nonzero_count": 2,
+        "small_word_differences": [
+          {
+            "frame": 928910,
+            "channel": 1,
+            "a_word": "0x3b474e42",
+            "b_word": "0x3b474e41"
+          },
+          {
+            "frame": 935975,
+            "channel": 1,
+            "a_word": "0xb97b1089",
+            "b_word": "0xb97b108a"
+          }
+        ]
+      }
+    },
+    {
+      "audit": "observation",
+      "prefix": "active",
+      "role": "native",
+      "repeat": "B",
+      "suffix": {
+        "peak_FS": 2.3283064365386963e-10,
+        "rms_FS": 2.0882352624417565e-13,
+        "reference_rms_FS": 0.7528363159090916,
+        "words": 1248000,
+        "equal_words": 1247998,
+        "word_exact": false,
+        "numeric_nonzero_count": 2,
+        "small_word_differences": [
+          {
+            "frame": 928910,
+            "channel": 1,
+            "a_word": "0x3b474e42",
+            "b_word": "0x3b474e41"
+          },
+          {
+            "frame": 935975,
+            "channel": 1,
+            "a_word": "0xb97b1089",
+            "b_word": "0xb97b108a"
+          }
+        ]
+      }
+    },
+    {
+      "audit": "observation",
+      "prefix": "active",
+      "role": "reference",
+      "repeat": "A",
+      "suffix": {
+        "peak_FS": 0.06270307302474976,
+        "rms_FS": 0.008245276267967845,
+        "reference_rms_FS": 0.7527152675139744,
+        "words": 1248000,
+        "equal_words": 477840,
+        "word_exact": false,
+        "numeric_nonzero_count": 770160,
+        "small_word_differences": null
+      }
+    },
+    {
+      "audit": "observation",
+      "prefix": "active",
+      "role": "reference",
+      "repeat": "B",
+      "suffix": {
+        "peak_FS": 0.06270307302474976,
+        "rms_FS": 0.008245276267967845,
+        "reference_rms_FS": 0.7527152675139744,
+        "words": 1248000,
+        "equal_words": 477840,
+        "word_exact": false,
+        "numeric_nonzero_count": 770160,
+        "small_word_differences": null
+      }
+    },
+    {
+      "audit": "prefix",
+      "prefix": "active",
+      "role": "native",
+      "repeat": "A",
+      "suffix": {
+        "peak_FS": 2.3283064365386963e-10,
+        "rms_FS": 2.0882352624417565e-13,
+        "reference_rms_FS": 0.7528363159090916,
+        "words": 1248000,
+        "equal_words": 1247998,
+        "word_exact": false,
+        "numeric_nonzero_count": 2,
+        "small_word_differences": [
+          {
+            "frame": 928910,
+            "channel": 1,
+            "a_word": "0x3b474e42",
+            "b_word": "0x3b474e41"
+          },
+          {
+            "frame": 935975,
+            "channel": 1,
+            "a_word": "0xb97b1089",
+            "b_word": "0xb97b108a"
+          }
+        ]
+      }
+    },
+    {
+      "audit": "prefix",
+      "prefix": "active",
+      "role": "native",
+      "repeat": "B",
+      "suffix": {
+        "peak_FS": 2.3283064365386963e-10,
+        "rms_FS": 2.0882352624417565e-13,
+        "reference_rms_FS": 0.7528363159090916,
+        "words": 1248000,
+        "equal_words": 1247998,
+        "word_exact": false,
+        "numeric_nonzero_count": 2,
+        "small_word_differences": [
+          {
+            "frame": 928910,
+            "channel": 1,
+            "a_word": "0x3b474e42",
+            "b_word": "0x3b474e41"
+          },
+          {
+            "frame": 935975,
+            "channel": 1,
+            "a_word": "0xb97b1089",
+            "b_word": "0xb97b108a"
+          }
+        ]
+      }
+    },
+    {
+      "audit": "prefix",
+      "prefix": "active",
+      "role": "reference",
+      "repeat": "A",
+      "suffix": {
+        "peak_FS": 0.06270307302474976,
+        "rms_FS": 0.008245276267967845,
+        "reference_rms_FS": 0.7527152675139744,
+        "words": 1248000,
+        "equal_words": 477840,
+        "word_exact": false,
+        "numeric_nonzero_count": 770160,
+        "small_word_differences": null
+      }
+    },
+    {
+      "audit": "prefix",
+      "prefix": "active",
+      "role": "reference",
+      "repeat": "B",
+      "suffix": {
+        "peak_FS": 0.06270307302474976,
+        "rms_FS": 0.008245276267967845,
+        "reference_rms_FS": 0.7527152675139744,
+        "words": 1248000,
+        "equal_words": 477840,
+        "word_exact": false,
+        "numeric_nonzero_count": 770160,
+        "small_word_differences": null
+      }
+    },
+    {
+      "audit": "prefix",
+      "prefix": "silent",
+      "role": "native",
+      "repeat": "A",
+      "suffix": {
+        "peak_FS": 0.0,
+        "rms_FS": 0.0,
+        "reference_rms_FS": 0.7528383610959299,
+        "words": 1248000,
+        "equal_words": 1248000,
+        "word_exact": true,
+        "numeric_nonzero_count": 0,
+        "small_word_differences": []
+      }
+    },
+    {
+      "audit": "prefix",
+      "prefix": "silent",
+      "role": "native",
+      "repeat": "B",
+      "suffix": {
+        "peak_FS": 0.0,
+        "rms_FS": 0.0,
+        "reference_rms_FS": 0.7528383610959299,
+        "words": 1248000,
+        "equal_words": 1248000,
+        "word_exact": true,
+        "numeric_nonzero_count": 0,
+        "small_word_differences": []
+      }
+    },
+    {
+      "audit": "prefix",
+      "prefix": "silent",
+      "role": "reference",
+      "repeat": "A",
+      "suffix": {
+        "peak_FS": 0.0,
+        "rms_FS": 0.0,
+        "reference_rms_FS": 0.752834555121968,
+        "words": 1248000,
+        "equal_words": 1248000,
+        "word_exact": true,
+        "numeric_nonzero_count": 0,
+        "small_word_differences": []
+      }
+    },
+    {
+      "audit": "prefix",
+      "prefix": "silent",
+      "role": "reference",
+      "repeat": "B",
+      "suffix": {
+        "peak_FS": 0.0,
+        "rms_FS": 0.0,
+        "reference_rms_FS": 0.752834555121968,
+        "words": 1248000,
+        "equal_words": 1248000,
+        "word_exact": true,
+        "numeric_nonzero_count": 0,
+        "small_word_differences": []
+      }
+    }
+  ],
+  "initial_invocation_guard_failure_retained": "Wrong resolved interpreter invocation stopped before NumPy import/PCM read; corrected to manifest invocation_python, with audit source/pin/scientific plan unchanged.",
+  "limits": "Known selection/data audit, not blind validation or product improvement. Same numpy/scipy decoding/runtime, independent direct reductions and no producer metric/code import. No model/plugin/native library/reference capture/render/build/Git/device action. Original failed isolation remains failed; no tolerance/subtraction from primary."
+}

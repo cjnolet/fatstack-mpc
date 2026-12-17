@@ -1,0 +1,43 @@
+{
+  "status": "SOURCE_ONLY_STOP_NO_TRUSTWORTHY_COMMON_PUBLIC_PROJECTION_IDENTIFIED",
+  "hypothesis": "Remove stagnation target snap only from Color frequency/gain controls; retain inherited Float FMA and all other source operations.",
+  "candidate": "source/color-controls-no-snap.cpp",
+  "baseline": "source/baseline.cpp",
+  "change_count_two_control_call_sites_only": true,
+  "unchanged": "Gain/Fatness/threshold/knee/output control recurrences, targets/decays, source decode, phase, coefficient targets/interpolation, raw activation, all wake/gate rules, audio arithmetic and topology.",
+  "explicit_exclusions": [
+    "expired-wake target initialization",
+    "graph grid",
+    "alternate precision or rounding graphs",
+    "new target formula",
+    "full audio trial",
+    "private reference coefficient inference"
+  ],
+  "question": "Can this isolated graph satisfy necessary late first-response observations after cold startup at C1 and C25, while its unchanged baseline projection reproduces the owned public anchors?",
+  "projection_status": "Not established from bounded existing V12/V17 sources. No coefficient-only/public-output identity or runner is authored.",
+  "existing_reusable_arithmetic": {
+    "source": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v12-2026-12-16/color-state-law/finite_controls.py",
+    "functions": [
+      "frequency",
+      "smooth",
+      "target",
+      "positive_controls"
+    ],
+    "scope": "Target/control arithmetic only; do not reuse its rejected coefficient recurrence or import/execute before Root GO."
+  },
+  "existing_public_transform": {
+    "source": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v17-2026-12-16/color-transient-feedthrough/scalar_math.py",
+    "function": "raw_proxy",
+    "scope": "Exact power-of-two scaling of observed output words only; no private b0 or new owned model projection."
+  },
+  "required_before_any_prediction": [
+    "Root source review and explicit GO bound to this packet",
+    "Bounded source binding of one owned coefficient/control-to-public-first-output projection, including exact stages, rounding, all background terms and gate/state premises",
+    "Baseline projected raw/public words reproduce stored owned C25 anchors and an independently sourced owned C1 public anchor; fail-stop on mismatch",
+    "Retain original target/control positive controls with their exact prior meanings"
+  ],
+  "future_stop_rule": "If the common projection cannot be established, retain this preparation as stopped rather than calculating a scalar result or treating reference proxies as private coefficients.",
+  "future_interpretation": "A cold-anchor contradiction can rule out this isolated graph and constrains a later expired-reset composition cold branch only if that branch exactly shares this graph. A match is necessary evidence only, not private-model identification or sonic equivalence.",
+  "history_limit": "This isolated no-snap graph cannot itself explain the established cold/silent history contrast: at the late fixed-control anchors its control law has no own wake reset; no claimed history repair follows. A later expired-reset composition is a separate unselected graph.",
+  "no_new_prediction_compile_audio_reference_execution": true
+}

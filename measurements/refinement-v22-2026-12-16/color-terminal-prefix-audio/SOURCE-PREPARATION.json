@@ -1,0 +1,54 @@
+{
+  "status": "READY_FOR_INDEPENDENT_ROOT_SOURCE_REVIEW_ONLY",
+  "source_lock_sha256": "383db8853ec9c2b4a26fa1cf7501e48230ee3e48859e52f4d81c43106755f444",
+  "protocol_sha256": "1b7db1ff89de1cb0d41b39333bc96046ca014ea34259070b9fb2761631af13cd",
+  "adoption_sha256": "10731cc9f7a105d01c9df292b98b2cf490224417bf49c45b95aa31569531dc4f",
+  "cases_sha256": "8f0ce51dde9e4c1774a6d628125e40d9687ffa7adef06dc21613f7fe7e44dfff",
+  "references_sha256": "592fca5392ba8a942a8bb4fbfa3fb95b7662fdf15203530246f4e8606673b8e0",
+  "source_checks_sha256": "6c144a872e3dba245e78d99631a2e80854ad6030cce4429c5c4868cfbf80f067",
+  "python_source_sha256": {
+    "common.py": "16e4b7cf9a0d9db43f03227d1a06849a50613d0f2955a4cf177a326a8c84aa5e",
+    "acquire.py": "5ffe8fb66ea8270c5e61c40f5800cdb3897730d8b30d94d60a6300c46a975117",
+    "analyze.py": "24d50ce4216c312036d08856a651e1f1513973918a6e219d58d0508c91c189fb"
+  },
+  "locked_source_and_metadata_files": 196,
+  "actual_adopted_prior_entries": 117,
+  "prior_observation_actual_adopted_entries": 63,
+  "new_cases": 5,
+  "fresh_repeats": [
+    "A",
+    "B"
+  ],
+  "complete_outputs_per_role": 10,
+  "control_gates": "OriginalA/B and bothactiveA/B complete native/ref cachewords exact before silent arms; all5AB pairs exact perrole; active-only output activity; silent positive-zero inputprefix/exact suffix; all actual metadata/runtime/HEAD/latency controls.",
+  "Root_supplied_canonical_H2_checkpoint": "d5460f88308110b7e2b17388835e67e10063689a",
+  "H2_source_sha256": "677e45b706936d68c1b422796b3e2656cdaa491eb0a1277d6c6347b493c9e8d6",
+  "no_inputs_or_prepared_execution_or_Git_product_device_actions": true,
+  "no_freeze_or_GO_created": true,
+  "source_preparation_scope": "Transient stdlib source/text/metadata/AST/hash preparation only. No prepared executor imported or run, input/cache/buffer PCM or native/host/plugin binary read, generated input, DSP/model/native/reference execution, build, Git/product/push/device action or reserved-data access.",
+  "future_stage_commands_requiring_separate_GOs": {
+    "inputs": [
+      "python",
+      "-B",
+      "acquire.py",
+      "inputs"
+    ],
+    "native": [
+      "python",
+      "-B",
+      "acquire.py",
+      "native"
+    ],
+    "reference": [
+      "python",
+      "-B",
+      "acquire.py",
+      "reference"
+    ],
+    "analysis": [
+      "python",
+      "-B",
+      "analyze.py"
+    ]
+  }
+}

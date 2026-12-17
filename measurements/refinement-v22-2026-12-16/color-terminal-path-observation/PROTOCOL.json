@@ -1,0 +1,92 @@
+{
+  "status": "SOURCE_PREPARED_NEW_OBSERVATIONAL_DESIGN_BEFORE_ANY_REFERENCE_DATA_NO_FREEZE_OR_GO",
+  "question": "How do the complete public responses to these two terminal Color25 paths compare, while retaining the known H2 native carryover?",
+  "prior_exact_isolation_gate": "FAILED; last2s conditioning exact but suffix differs in two RIGHT samples per repeat. This remains failed and is not an observational acceptance gate.",
+  "known_native_suffix_residual": {
+    "samples_per_repeat": 2,
+    "channel": 1,
+    "absolute_frames": [
+      928910,
+      935975
+    ],
+    "peak_FS": 2.3283064365386963e-10,
+    "stereo_rms_FS": 2.0882352624417565e-13,
+    "suffix_first100ms_word_exact": true
+  },
+  "design_change": "A distinct public-response observation, prospectively defined before reference acquisition, using unchanged failed-study inputs, plans and six exact native recordings. No new conditioner/model/native rerender or relaxed candidate acceptance.",
+  "same_inputs_plans_and_native_data": true,
+  "cases": [
+    "original_cache_control",
+    "initial25_conditioned",
+    "descend100_to25_conditioned"
+  ],
+  "new_reference_outputs": 6,
+  "fresh_repeats": [
+    "A",
+    "B"
+  ],
+  "rate": 96000,
+  "block": 128,
+  "warmup_cycles": 0,
+  "latency_compensation": false,
+  "reported_latency_samples_expected": 0,
+  "adoption": {
+    "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v22-2026-12-16/color-terminal-path-observation/ADOPTION.json",
+    "sha256": "031822e282031329d9d13679784ca88ba0a3fc6865356ce804bc08a707e4a916"
+  },
+  "hard_reference_controls": [
+    "Original unchanged cache case A and B complete historical reference words exact before conditioned captures",
+    "All three reference A/B pairs complete stereo words exact",
+    "All manifests/input/cuts/initial values/events/rate/block/warmup/EOF/latency exact",
+    "Full source/HEAD/Python/host/native dependency checks before and after acquisition and analysis; failed capture retained with no retry/subset rescue",
+    "Same pinned prospective public-output activity check passes on adopted native before reference, and reference before analysis; never assumed already passed."
+  ],
+  "analysis_primary": "All six complete native/reference recordings, each full stereo/per-channel and all unchanged fixed windows, raw peak/RMS/word/numeric witnesses. No fit/alignment/gain normalization/trimming or subtraction of known native residual.",
+  "analysis_secondary": "Both native and reference conditioned path differences over full streams and all fixed windows, plus construction-defined suffix/original-control correspondences. Known native residual and FAILED old gate displayed beside reference path results.",
+  "inference_limit": "No private-state, coefficient, control-only or isolated causal inference from any reference path difference, even when larger than the native residual. Ordinary private carryover remains possible. No sonic-identity, fixed-Color-law or candidate promotion claim.",
+  "outcomes": {
+    "reference_controls_fail": "Retain all outputs and errors; hold observation and interpretation.",
+    "reference_paths_differ": "Report public path-dependent output only, magnitude and coordinates beside known native carryover; no private cause inferred.",
+    "reference_paths_match": "Null only for these fixed public paths, input and windows; known native carryover and prior held accuracy failures remain."
+  },
+  "stages": [
+    "reference",
+    "analysis"
+  ],
+  "freeze_schema": {
+    "source_lock_sha256": "exact final SHA",
+    "protocol_sha256": "exact SHA",
+    "adoption_sha256": "exact SHA",
+    "independent_review": {
+      "path": "Root source review JSON",
+      "sha256": "exact SHA; all_required_source_controls_pass true and matching source_lock_sha256"
+    }
+  },
+  "stage_GO_schema": {
+    "stage": "reference or analysis",
+    "authorized": true,
+    "source_lock_sha256": "exact SHA",
+    "source_freeze_sha256": "exact FROZEN-BEFORE SHA",
+    "protocol_sha256": "exact SHA",
+    "adoption_sha256": "exact SHA",
+    "prerequisites": {
+      "reference": {},
+      "analysis": {
+        "reference": {
+          "receipt_sha256": "exact SHA",
+          "runtime_sha256": "exact SHA"
+        }
+      }
+    }
+  },
+  "no_reference_data_exists_at_preparation": true,
+  "no_production_change_push_install_or_restart": true,
+  "public_output_activity_control": {
+    "protocol": {
+      "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v22-2026-12-16/color-terminal-path-study/ROOT-ACTIVITY-PROTOCOL.json",
+      "sha256": "be2b3390abb62a702a6e9e202d56e119097e19da5521c7d22b52f28a101d6a3b"
+    },
+    "status": "Previously declared, not yet assessed or passed; included prospectively in this distinct design before any reference data.",
+    "assessment": "Before any new reference process, assess adopted native outputs. After six reference outputs, assess reference outputs before receipt/analysis. Every128-frame block in [0,96000) and [672000,864000), both conditioned arms and A/B repeats, pooled stereo absolute peak must be strictly greater than1e-5 FS. Failure retained; no duration/window/threshold or stimulus changes. No private-gate inference."
+  }
+}

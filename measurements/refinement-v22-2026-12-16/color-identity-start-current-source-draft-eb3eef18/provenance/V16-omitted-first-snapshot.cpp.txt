@@ -1,0 +1,9 @@
+                    if(newActivation && n==0) {
+                        colorCorrectorTarget=colorFilter(sampleRate,colorFrequencyState,colorGainState);
+                        colorCorrectorCurrent={static_cast<float>(colorCorrectorTarget.b0),
+                                               static_cast<float>(colorCorrectorTarget.b1),
+                                               static_cast<float>(colorCorrectorTarget.b2),
+                                               static_cast<float>(colorCorrectorTarget.a1),
+                                               static_cast<float>(colorCorrectorTarget.a2)};
+                        colorCorrectorDelta.fill(0.);
+                    }

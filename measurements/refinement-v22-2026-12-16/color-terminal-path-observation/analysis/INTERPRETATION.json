@@ -1,0 +1,127 @@
+{
+  "disposition": "OBSERVATIONAL_REFERENCE_TERMINAL_C25_ORIGINAL_SUFFIX_NUMERIC_PATH_DIFFERENCE",
+  "reference_path_sensitivity": {
+    "full": {
+      "word_sensitive_pairs": 2,
+      "numeric_sensitive_pairs": 2
+    },
+    "last2s_conditioning": {
+      "word_sensitive_pairs": 2,
+      "numeric_sensitive_pairs": 2
+    },
+    "original_suffix": {
+      "word_sensitive_pairs": 2,
+      "numeric_sensitive_pairs": 2
+    },
+    "source_first100ms": {
+      "word_sensitive_pairs": 2,
+      "numeric_sensitive_pairs": 2
+    },
+    "source_post100ms": {
+      "word_sensitive_pairs": 2,
+      "numeric_sensitive_pairs": 2
+    }
+  },
+  "prior_exact_isolation_gate_remains_FAILED": true,
+  "known_native_stereo_residuals": [
+    {
+      "repeat": "A",
+      "window": "last2s_conditioning",
+      "channel": null,
+      "begin": 672000,
+      "end": 864000,
+      "words": 384000,
+      "unequal_words": 0,
+      "numeric_nonzero_words": 0,
+      "peak_FS": 0.0,
+      "rms_FS": 0.0,
+      "first_last_word_difference": null,
+      "first_last_numeric_difference": null
+    },
+    {
+      "repeat": "A",
+      "window": "original_suffix",
+      "channel": null,
+      "begin": 864000,
+      "end": 1488000,
+      "words": 1248000,
+      "unequal_words": 2,
+      "numeric_nonzero_words": 2,
+      "peak_FS": 2.3283064365386963e-10,
+      "rms_FS": 2.0882352624417565e-13,
+      "first_last_word_difference": {
+        "first_frame": 928910,
+        "last_frame": 935975
+      },
+      "first_last_numeric_difference": {
+        "first_frame": 928910,
+        "last_frame": 935975
+      }
+    },
+    {
+      "repeat": "A",
+      "window": "suffix_first100ms",
+      "channel": null,
+      "begin": 864000,
+      "end": 873600,
+      "words": 19200,
+      "unequal_words": 0,
+      "numeric_nonzero_words": 0,
+      "peak_FS": 0.0,
+      "rms_FS": 0.0,
+      "first_last_word_difference": null,
+      "first_last_numeric_difference": null
+    },
+    {
+      "repeat": "B",
+      "window": "last2s_conditioning",
+      "channel": null,
+      "begin": 672000,
+      "end": 864000,
+      "words": 384000,
+      "unequal_words": 0,
+      "numeric_nonzero_words": 0,
+      "peak_FS": 0.0,
+      "rms_FS": 0.0,
+      "first_last_word_difference": null,
+      "first_last_numeric_difference": null
+    },
+    {
+      "repeat": "B",
+      "window": "original_suffix",
+      "channel": null,
+      "begin": 864000,
+      "end": 1488000,
+      "words": 1248000,
+      "unequal_words": 2,
+      "numeric_nonzero_words": 2,
+      "peak_FS": 2.3283064365386963e-10,
+      "rms_FS": 2.0882352624417565e-13,
+      "first_last_word_difference": {
+        "first_frame": 928910,
+        "last_frame": 935975
+      },
+      "first_last_numeric_difference": {
+        "first_frame": 928910,
+        "last_frame": 935975
+      }
+    },
+    {
+      "repeat": "B",
+      "window": "suffix_first100ms",
+      "channel": null,
+      "begin": 864000,
+      "end": 873600,
+      "words": 19200,
+      "unequal_words": 0,
+      "numeric_nonzero_words": 0,
+      "peak_FS": 0.0,
+      "rms_FS": 0.0,
+      "first_last_word_difference": null,
+      "first_last_numeric_difference": null
+    }
+  ],
+  "null_scope": "Only these two public terminal-C25 paths, this input and declared windows; not universal history independence or sonic identity.",
+  "difference_scope": "Observed public path-conditioned output with known native carryover; ordinary private carryover remains possible at any magnitude. No isolated control/coefficient cause, private state or algorithm is identified.",
+  "full_native_reference_failures_remain_primary": true
+}

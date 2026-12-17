@@ -1,0 +1,63 @@
+{
+  "status": "READY_FOR_INDEPENDENT_ROOT_SOURCE_REVIEW_ONLY",
+  "source_lock_sha256": "128e1632e03252ed19edeb42d3c546f93f7a89d22f046672b2d22d55c75830fb",
+  "protocol_sha256": "0521d36faf82480ec3fd2cb3e885b4a7a8857da79f48d2685272fca797efb8d5",
+  "head_binding_sha256": "340172310480e8b1c19bdd3d3d41e219c44cd499eb9f02d4fd54ef027e26a7a9",
+  "cases_sha256": "70b6f302d93d51acd0c8ecf93223c4d3b6d28acf8709f9fa4ef6331762455130",
+  "references_sha256": "8616fa4962f9804993281638ac53b57b848d3bd98f7fc94abe53240b6c7f572d",
+  "source_checks_sha256": "057a94c5f087e4cf427438304d437e676232fcca84d34f3fa93df8d3dd880b9c",
+  "python_source_sha256": {
+    "common.py": "2cab73deb95b26f06b85c0c089c9e99a60259165ec8ce45819a70a43eae2c70b",
+    "acquire.py": "69b7b878bcfc86a3c81eb59d147bfd5dc555a02ceaefb209edec062724ca686a",
+    "analyze.py": "a6039b0003ec4aef236ceb39c6dce9836ce9075ebfe7a7d2ee738172323c1dc1"
+  },
+  "locked_source_metadata_and_declared_toolchain_files": 132,
+  "fixed_cases": [
+    "original_cache_control",
+    "initial25_conditioned",
+    "descend100_to25_conditioned"
+  ],
+  "outputs_per_role": 6,
+  "roles": [
+    "native",
+    "reference"
+  ],
+  "fresh_repeats": [
+    "A",
+    "B"
+  ],
+  "Root_supplied_canonical_H2_checkpoint": "d5460f88308110b7e2b17388835e67e10063689a",
+  "H2_source_sha256": "677e45b706936d68c1b422796b3e2656cdaa491eb0a1277d6c6347b493c9e8d6",
+  "native_library_sha256_declared_only": "2de53d92d06ffe3bb4f617b379d9a9aa9d4fd624b329704baf1b5e497734e9e0",
+  "host_binary_sha256_declared_only": "d2f3f34698eeaa659d55b68d9bcea9b9e06bc4b5ae6fb5201c20993209fea291",
+  "source_review": "Independent child source review found no concrete blocking issue. Root has independently read all three sources; the final lock still needs Root freeze and explicit stage GOs.",
+  "no_new_freeze_or_GO_created": true,
+  "no_prepared_code_or_audio_native_host_plugin_numerical_reference_execution": true,
+  "no_canonical_Git_device_or_H3_changes": true,
+  "preparation_scope": "Transient stdlib metadata, text, AST, hash and file-mode checks only. Input-generator source exists but was not run. No prepared executor imported or executed; no input/cache PCM or native/host/plugin binary opened, no DSP/numerical/model/reference execution, no build or Git command, no production change, push or device action.",
+  "future_stage_commands_requiring_separate_GOs": {
+    "inputs": [
+      "python",
+      "-B",
+      "acquire.py",
+      "inputs"
+    ],
+    "native": [
+      "python",
+      "-B",
+      "acquire.py",
+      "native"
+    ],
+    "reference": [
+      "python",
+      "-B",
+      "acquire.py",
+      "reference"
+    ],
+    "analysis": [
+      "python",
+      "-B",
+      "analyze.py"
+    ]
+  }
+}

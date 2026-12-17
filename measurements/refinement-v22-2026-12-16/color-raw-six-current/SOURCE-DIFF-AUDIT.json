@@ -1,0 +1,17 @@
+{
+  "status": "SOURCE_ONLY_EXACT_TRANSPLANT_AUDIT",
+  "H2_sha256": "677e45b706936d68c1b422796b3e2656cdaa491eb0a1277d6c6347b493c9e8d6",
+  "V16_raw_six_source": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v16-2026-12-16/raw-six-runtime-candidate/raw-six/model.cpp",
+  "V16_sha256": "f47146e233ce1f35cf755d90c49799047fcfb76acc09b0e6c35eaa23e7333206",
+  "candidate_sha256": "a39313a58670363bc7308fe8f03b5d821c50f8fc3d0397fe64415bba72ac06e4",
+  "function_reset_program_fields_byte_exact_from_V16": true,
+  "reverse_transplant_entire_H2_exact": true,
+  "only_difference_from_previous_origin_transplant": {
+    "before": "(colorRawTarget[i]-colorRawPrevious[i])/32.",
+    "after": "(colorRawTarget[i]-static_cast<double>(colorRawCurrent[i]))/32.",
+    "occurrences": 1
+  },
+  "previous_field_retained_but_no_longer_delta_operand": true,
+  "same_six_records_and_strict_gates": true,
+  "no_model_arithmetic_compile_PCM_or_render_execution": true
+}

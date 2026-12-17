@@ -1,0 +1,9 @@
+                // Absolute coefficient targets follow current controls.
+                // Settled targets do not accumulate a knob-path-dependent endpoint.
+                if((frameCount&31u)==0) {
+                    colorStart=colorEnd;
+                    colorEnd=colorFilter(sampleRate,colorFrequencyState,colorGainState);
+                }
+                if(newActivation && n==0)
+                    colorStart=colorEnd=colorFilter(sampleRate,colorFrequencyState,colorGainState);
+                p[n].eq=interpolate(colorStart,colorEnd,double(frameCount&31u)/32);

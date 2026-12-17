@@ -1,0 +1,63 @@
+{
+  "status": "SOURCE_ONLY_SEPARATE_KNOWN_DATA_INITIALIZATION_SUCCESSOR_BEFORE_OUTPUT",
+  "one_graph": "Based on rejected94eb raw-six Double-normalization/current-origin32 graph: remove ONLY identified-rate first-raw activation full raw-target/current snapshot and delta clear. Every ordinary evolution rule is unchanged.",
+  "baseline_raw_sha256": "677e45b706936d68c1b422796b3e2656cdaa491eb0a1277d6c6347b493c9e8d6",
+  "candidate_raw_sha256": "4fd0be9bf400e669142f73677be55877e799d3e36c4897207ae8854069bd4d86",
+  "unchanged": "94eb raw-six Float current, Double targets/current-origin deltas, identity RESET seed, global32 update/emission-before-add, Double normalization quotients, all H2 controls/snaps, Double Color audio/unity handling, stage gates/expiry/Gain/Fatness and unknown-rate absolute-Double fallback including its activation snapshot.",
+  "no_expiry_or_wake_rule_added": true,
+  "selection": "Six known930 static main records at96k/immediate/block128/Gain-normalized1: C25 and C100 at F0/F50/F100. Selection is fixed before candidate output.",
+  "record_keys": [
+    "main-r96000-immediate/grid_F0_C1_G4/probe.wav",
+    "main-r96000-immediate/grid_F2_C1_G4/probe.wav",
+    "main-r96000-immediate/grid_F4_C1_G4/probe.wav",
+    "main-r96000-immediate/grid_F0_C4_G4/probe.wav",
+    "main-r96000-immediate/grid_F2_C4_G4/probe.wav",
+    "main-r96000-immediate/grid_F4_C4_G4/probe.wav"
+  ],
+  "source_records": "RECORDS.json",
+  "data_pins": "DATA-PINS.json",
+  "baseline_gate": "Render all six complete baseline records; preserve outputs and exact word comparisons against the corresponding H2 caches. Every record must match every stereo Float32 word before candidate build/load/render; reconstruct existing full/per-channel/window scores with unchanged metrics.",
+  "screen_gates": {
+    "each_of_three_C25_full_peak_at_least_one_percent_improved": "candidate_peak <= 0.99 * H2_peak",
+    "each_of_three_C25_full_RMS_at_least_one_percent_improved": "candidate_RMS <= 0.99 * H2_RMS",
+    "all_six_no_strict_full_peak_regression": "candidate_peak <= H2_peak",
+    "all_six_no_strict_full_RMS_regression": "candidate_RMS <= H2_RMS",
+    "all_six_no_old_exact_loss": true,
+    "all_six_no_old_numeric_pass_loss": true
+  },
+  "numeric_pass": "peak<=1e-6 FS AND (RMS==0 OR referenceRMS>0 AND RMS/referenceRMS<=1e-5), unchanged from V20.",
+  "primary": "Every original stereo sample, raw level, original host/input/event/reset order, prefix, first100ms, post100ms and entire tail retained; no alignment, trimming, normalization, fitted gain, floor correction or sample offset.",
+  "execution_order": [
+    "Root source review and freeze-bound GO-build-baseline",
+    "build-baseline",
+    "Root freeze/compile-bound GO-baseline",
+    "baseline full six and baseline word/cache+metric gate",
+    "Root baseline-receipt-bound GO-build-candidate",
+    "build-candidate",
+    "Root baseline/build-receipt-bound GO-candidate",
+    "candidate all six complete recordings and fixed screen assessment"
+  ],
+  "freeze": "Both source graphs, bridge/helpers/header/SDK, executor/metrics/protocol/records, declared original data hashes, compiler/strict FP metadata, Python runtime and current protected runtime bytes are pinned before any build/render.",
+  "failure": "Any baseline failure blocks candidate. Any candidate screen failure ends this isolated graph. Preserve all completed/partial outputs and original failure. No variants, relaxations, retunes, automatic retries or new reference.",
+  "limits": [
+    "Known selection data only; not fresh or unseen validation.",
+    "No private b0 projection or reference coefficient inference.",
+    "This isolated graph does not itself establish repair of cold/silent history; expiry composition is excluded.",
+    "Passing this necessary screen is not sonic identity or promotion.",
+    "No source commit, product build/install or device operation is authorized by this packet.",
+    "This follow-up was selected after the prior known-data failure. It is not blinded validation. All original strict six gates remain; old failures remain rejected, and failure ends this source without automatic alternatives.",
+    "One explicitly authorized known-data initialization successor, not an automatic retry or gate waiver. No result is inferred before Root-reviewed execution.",
+    "Passing the same six necessary gates would still require coefficient stability and broader comparisons before any promotion."
+  ],
+  "prior_rejection": "All prior graphs remain rejected: V16 previous-target raw-six, V22 no-control-snap, normalized-five identity-start, raw-six Float-normalization current-origin a393, and raw-six Double-normalization94eb. C25 gains do not waive C100 RMS regressions or promote an old graph.",
+  "motivation": "One generic reset/activation policy distinction, motivated by public active-versus-zero-prefix context dependence and the historically unverified first-snapshot assumption. A different normalized-five identity-start graph did not establish the result for these raw-six coordinates. No DC ratio, fitted endpoint, parameter-specific branch, target/control/precision change or outcome is selected.",
+  "measured_rate_scope": "Same identifiedHpPair!=0 policy:44.1/48/96k, inherited unknown-rate absolute-Double fallback.",
+  "excluded_graphs": [
+    "H3 catchup",
+    "No Color-control stagnation snap",
+    "Normalized-five identity-start",
+    "Raw-six previous-target delta",
+    "Other initial seeds, target mappings, precisions, clocks, expiry rules, endpoint corrections or parameter branches"
+  ],
+  "initialization_interpretation": "Identity is assigned only at DSP reset. Global32 target/delta refreshes, coefficient emission and Float retained-current addition continue before and during first raw activation; the state can already have evolved during preactivation silence. This graph removes only the measured-rate raw-six activation-triggered full snapshot/delta clear. The unknown-rate fallback activation behavior is retained exactly."
+}

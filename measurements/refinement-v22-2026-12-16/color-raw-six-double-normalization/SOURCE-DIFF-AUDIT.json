@@ -1,0 +1,36 @@
+{
+  "status": "SOURCE_ONLY_EXACT_FIVE_CAST_REMOVAL",
+  "old_graph_stays_REJECTED": true,
+  "old_source_sha256": "a39313a58670363bc7308fe8f03b5d821c50f8fc3d0397fe64415bba72ac06e4",
+  "candidate_sha256": "94eb111a6960ca1afb90c47f7e271d45614cc55ead4426f21a67e9dfe5fce812",
+  "edits": [
+    {
+      "before": "static_cast<float>(static_cast<double>(colorRawCurrent[0])/rawA0)",
+      "after": "(static_cast<double>(colorRawCurrent[0])/rawA0)"
+    },
+    {
+      "before": "static_cast<float>(static_cast<double>(colorRawCurrent[1])/rawA0)",
+      "after": "(static_cast<double>(colorRawCurrent[1])/rawA0)"
+    },
+    {
+      "before": "static_cast<float>(static_cast<double>(colorRawCurrent[2])/rawA0)",
+      "after": "(static_cast<double>(colorRawCurrent[2])/rawA0)"
+    },
+    {
+      "before": "static_cast<float>(static_cast<double>(colorRawCurrent[4])/rawA0)",
+      "after": "(static_cast<double>(colorRawCurrent[4])/rawA0)"
+    },
+    {
+      "before": "static_cast<float>(static_cast<double>(colorRawCurrent[5])/rawA0)",
+      "after": "(static_cast<double>(colorRawCurrent[5])/rawA0)"
+    }
+  ],
+  "inverse_entire_old_source_exact": true,
+  "same_six_records_strict_gates_and_guards": true,
+  "no_scalar_PCM_compile_or_render_execution": true,
+  "only_five_executable_casts_and_one_comment_clarification_changed": true,
+  "comment_clarification": {
+    "before": "// Emit all five normalized Float coefficients before adding\n                    // delta; promotion into Coefficients is exact. Direct Double",
+    "after": "// Emit all five normalized Double coefficients before adding\n                    // delta; retain the full quotient in Coefficients. Direct Double"
+  }
+}

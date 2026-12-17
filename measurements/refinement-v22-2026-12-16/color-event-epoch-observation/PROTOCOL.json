@@ -1,0 +1,100 @@
+{
+  "status": "SOURCE_PREPARATION_ONLY_NO_INPUT_PCM_NATIVE_ACTUAL_REFERENCE_ANALYSIS_OR_BUILD_EXECUTION",
+  "question": "How does public Color25\u2192100 response timing relate to absolute sample phase, request age and callback context under matched empty-event cuts?",
+  "not_claimed": "No private coefficients, storage precision, unique internal clock, zero private state or new DSP graph is inferred.",
+  "fixed": {
+    "rate": 96000,
+    "block": 127,
+    "Fatness": 0,
+    "initial_Color": 0.25,
+    "final_Color": 1.0,
+    "own_Output_normalized": 0.800000011920929,
+    "same_Gain_noop": 168000,
+    "Color_event_frames": [
+      240000,
+      240013
+    ],
+    "all_common_callback_cuts": [
+      168000,
+      240000,
+      240013
+    ],
+    "pulse_ages": [
+      -1,
+      0,
+      1,
+      18,
+      19,
+      20,
+      31,
+      32,
+      33,
+      50,
+      51,
+      52,
+      63,
+      64,
+      65,
+      95,
+      96,
+      97,
+      127,
+      128,
+      129
+    ],
+    "pulse_amplitude": 7.62939453125e-06,
+    "EOF_exclusive": 276913,
+    "response_frames_including_pulse": 4096,
+    "extra_tail_frames": 37,
+    "scalars": [
+      "quarter",
+      "eighth"
+    ],
+    "Gain_normalized": [
+      0.3327597677707672,
+      0.2491404414176941
+    ],
+    "repeats": [
+      "repeat-a",
+      "repeat-b"
+    ],
+    "inputs_per_phase": 22,
+    "shared_physical_inputs": 44,
+    "outputs_per_role": 176
+  },
+  "matched_cut_design": "At240000/240013 swap the single genuine Color change and an EMPTY{} event. Both schedules include both cuts; {} has zero properties and invokes zero setters in exact admitted source. Same Gain event168000 retained. Native repeats complete current value vectors at every cut, and actual/native word parity must validate that representation.",
+  "guard_recipe": "Exact V17 absolute-time RIGHT sine117.04457092285156Hz,phase.37; .03125FS for24000frames then9.8e\u22126FS. Reuse exact original NumPy recipe and require first276900RIGHT words equal old V17 zero input after inputs GO; retain new13frame tail.",
+  "lifecycle": "Four fresh processes per role, one per phase/repeat; quarter then eighth; lexical probe order; fresh DSP/plugin per file; no warmup. Apply events before exact callback start; preserve every actual cut and <=64 internal native chunk.",
+  "primary": "All original Float32 stereo frames/levels/prefixes/cuts/startup/response/entireEOFtail remain primary. Full-record/per-channel/fixed-window actualH2-reference scores are written during reference stage before causal instrument assessment, including if a later instrument gate fails. No alignment, gain fit, normalization, tail omission or zero-background correction.",
+  "hard_controls": [
+    "All inputs finite/rate/shape/Float32 and only one exact LEFT pulse at each fixed coordinate; right guard invariant.",
+    "Scalar public math self-controls unchanged from V17 before native output; no new private arithmetic model selected.",
+    "Each role: full finite/headroom<.2FS; excited full stereo prefix word-exact to own matched zero; complete RIGHT word invariant.",
+    "Each role: full repeated pairs word-exact across both phases/gains/all22files.",
+    "Each role: exact crossphase zero-LEFT baseline stereo equality on[0,240000).",
+    "Each role: observed downstream strict-quiet prefix >=96000frames before its own earliest pulse; all output from that earliest pulse throughEOF strictly below idle boundary.",
+    "Each role: combined/LEFT first significant onset exactly at known pulse under fixed1e\u221212FS; no shift or fitted lag.",
+    "ONE role-global scalar/retention alternative across ALL phases, gains, repeats and required observations; unknown cells do not certify activity.",
+    "Strictly-prior certified commonRIGHT hot chunk before each pulse-containing actualchunk, conservative retention<96000 and fullEOF maximumquiet<96000.",
+    "All actual/reference manifest requested Float32 words AND ordered mapping keys, three events including literal{}, plugin/version/IDs, rate/block/no warmup/no compensation/declaredlatency0 preserved.",
+    "All176 actualH2 complete outputs word-exact to fresh native H2 predictions before ANY reference stage."
+  ],
+  "stages": [
+    "inputs",
+    "native",
+    "actual",
+    "reference",
+    "analysis"
+  ],
+  "GO_contract": "Separate ROOT-GO-stage files bind source lock/freeze/protocol and exact prerequisite receipt+runtime hashes. Each prior stage must have all_pass, no call/post runtime errors and no FAILURE. No automatic next stage or retry.",
+  "runtime_contract": "Reject Python-O using ordinary exception. Before/after every stage verify actual currentHEADd546,58 source/mode pins, live interpreter/packages/file sets, admitted host source/compile dependencies/object pins, nativeH2 source+compile+allimmutabledeps/library, exact actualH2 seven-file bundle and exact reference bundle inventory. No rebuild is part of this experiment.",
+  "bindings": "REFERENCES.json uses admitted hostd2f3f346, currentactualH2c0bbb4cd/raw677e45b7 and native2de53d92; old V17raw094/host245ccd artifacts are NOT execution bindings.",
+  "analysis": {
+    "equal_event_age": "Compare same fixed age while retaining both absolute pulse coordinates and differing RIGHT phase. This is not equal input or private state.",
+    "shared_absolute_time": "Use only exact intersection of existing absolute pulse times; require whole input raw hashes equal, retain distinct event ages/Color histories. No waveform shift.",
+    "sparse_panel": "Store all21 observed words/proxies per curve; do NOT call dense V17 increment_rows, fill gaps, infer unobserved per-sample increments, predict derivatives or choose target/precision laws.",
+    "proxy": "Unsubtracted raw firstLEFT sample scaled only by exact declared2^19/2^20; matchedzero and exact dyadic differences remain separate diagnostics.",
+    "limits": "Phase sensitivity can constrain public timing behavior, not uniquely identify a private clock. Phase0 null does not establish universal independence; no endpoint fit or model follows automatically."
+  },
+  "containment": "No new DSP/native build/model/precision graph, no stale result adoption, no reserved data, no product/Git/device/release/promotion. All earlier rejected graphs and failed gates remain rejected. Any failure retains completed outputs/failed buffer/temp files and blocks later gated stages."
+}

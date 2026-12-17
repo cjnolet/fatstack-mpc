@@ -1,0 +1,159 @@
+{
+  "disposition": "OBSERVED_REFERENCE_SUFFIX_NUMERIC_AND_WORD_PATH_CONTRAST_ABSENT_AFTER_SILENT_PREFIX_HERE",
+  "reference_path_sensitivity_by_prefix_kind": {
+    "active": {
+      "before_transition": {
+        "numeric_sensitive_pairs": 2,
+        "word_sensitive_pairs": 2
+      },
+      "post_transition_conditioning": {
+        "numeric_sensitive_pairs": 2,
+        "word_sensitive_pairs": 2
+      },
+      "last2s_conditioning": {
+        "numeric_sensitive_pairs": 2,
+        "word_sensitive_pairs": 2
+      },
+      "original_suffix": {
+        "numeric_sensitive_pairs": 2,
+        "word_sensitive_pairs": 2
+      },
+      "suffix_first100ms": {
+        "numeric_sensitive_pairs": 2,
+        "word_sensitive_pairs": 2
+      },
+      "suffix_post100ms": {
+        "numeric_sensitive_pairs": 2,
+        "word_sensitive_pairs": 2
+      }
+    },
+    "silent": {
+      "before_transition": {
+        "numeric_sensitive_pairs": 0,
+        "word_sensitive_pairs": 0
+      },
+      "post_transition_conditioning": {
+        "numeric_sensitive_pairs": 0,
+        "word_sensitive_pairs": 0
+      },
+      "last2s_conditioning": {
+        "numeric_sensitive_pairs": 0,
+        "word_sensitive_pairs": 0
+      },
+      "original_suffix": {
+        "numeric_sensitive_pairs": 0,
+        "word_sensitive_pairs": 0
+      },
+      "suffix_first100ms": {
+        "numeric_sensitive_pairs": 0,
+        "word_sensitive_pairs": 0
+      },
+      "suffix_post100ms": {
+        "numeric_sensitive_pairs": 0,
+        "word_sensitive_pairs": 0
+      }
+    }
+  },
+  "prior_exact_isolation_gate_remains_FAILED": true,
+  "known_prior_native_stereo_residuals": [
+    {
+      "repeat": "A",
+      "window": "last2s_conditioning",
+      "channel": null,
+      "begin": 672000,
+      "end": 864000,
+      "words": 384000,
+      "unequal_words": 0,
+      "numeric_nonzero_words": 0,
+      "peak_FS": 0.0,
+      "rms_FS": 0.0,
+      "first_last_word_difference": null,
+      "first_last_numeric_difference": null
+    },
+    {
+      "repeat": "A",
+      "window": "original_suffix",
+      "channel": null,
+      "begin": 864000,
+      "end": 1488000,
+      "words": 1248000,
+      "unequal_words": 2,
+      "numeric_nonzero_words": 2,
+      "peak_FS": 2.3283064365386963e-10,
+      "rms_FS": 2.0882352624417565e-13,
+      "first_last_word_difference": {
+        "first_frame": 928910,
+        "last_frame": 935975
+      },
+      "first_last_numeric_difference": {
+        "first_frame": 928910,
+        "last_frame": 935975
+      }
+    },
+    {
+      "repeat": "A",
+      "window": "suffix_first100ms",
+      "channel": null,
+      "begin": 864000,
+      "end": 873600,
+      "words": 19200,
+      "unequal_words": 0,
+      "numeric_nonzero_words": 0,
+      "peak_FS": 0.0,
+      "rms_FS": 0.0,
+      "first_last_word_difference": null,
+      "first_last_numeric_difference": null
+    },
+    {
+      "repeat": "B",
+      "window": "last2s_conditioning",
+      "channel": null,
+      "begin": 672000,
+      "end": 864000,
+      "words": 384000,
+      "unequal_words": 0,
+      "numeric_nonzero_words": 0,
+      "peak_FS": 0.0,
+      "rms_FS": 0.0,
+      "first_last_word_difference": null,
+      "first_last_numeric_difference": null
+    },
+    {
+      "repeat": "B",
+      "window": "original_suffix",
+      "channel": null,
+      "begin": 864000,
+      "end": 1488000,
+      "words": 1248000,
+      "unequal_words": 2,
+      "numeric_nonzero_words": 2,
+      "peak_FS": 2.3283064365386963e-10,
+      "rms_FS": 2.0882352624417565e-13,
+      "first_last_word_difference": {
+        "first_frame": 928910,
+        "last_frame": 935975
+      },
+      "first_last_numeric_difference": {
+        "first_frame": 928910,
+        "last_frame": 935975
+      }
+    },
+    {
+      "repeat": "B",
+      "window": "suffix_first100ms",
+      "channel": null,
+      "begin": 864000,
+      "end": 873600,
+      "words": 19200,
+      "unequal_words": 0,
+      "numeric_nonzero_words": 0,
+      "peak_FS": 0.0,
+      "rms_FS": 0.0,
+      "first_last_word_difference": null,
+      "first_last_numeric_difference": null
+    }
+  ],
+  "scope": "Necessity of nonzero externally supplied prefix audio in these fixed public histories only; a silent prefix does not prove zero private inputs/states or control-only causality. Internal forcing, filters, envelopes, lifecycle and control carryover remain possible.",
+  "all_complete_primary_accuracy_failures_retained": true,
+  "interaction_is_labeled_rounded_Float64_diagnostic_not_private_component_extraction": true
+}

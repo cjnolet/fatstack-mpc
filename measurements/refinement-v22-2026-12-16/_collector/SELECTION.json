@@ -1,0 +1,30 @@
+{
+  "status": "SOURCE_ONLY_WHOLE_TREE_RULES_PENDING_ROOT_GO_AND_STOPPED_WRITERS",
+  "source_root": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v22-2026-12-16",
+  "canonical_root": "/Users/cnolet/.codex/worktrees/fatstack-scalar-028/FATSTACK",
+  "selection": "ENTIRE source_root recursively, including root-level files and every success/failure/attempt/draft/superseded source/review/audit/metadata entry. No success-only filter and no frozen directory list that could omit the pending final README/audit.",
+  "pending_writers_gate": "No collection until Root confirms all studies/audits complete, final Root README written, all V22 writers stopped. Final exact path/signature inventory is captured at collection start and must remain identical after all byte hashes/copies.",
+  "portable_rules": "All regular non-NUL validUTF8 text, including source, JSON/JSONL, scientificCSV/TSV, logs, reviews, failures and drafts. Existing .csv.gz/.tsv.gz/.json.gz/.jsonl.gz/.txt.gz/.md.gz scientific text containers are validated and copied BYTE-EXACT, not recompressed. Unsupported/binary data are hash-inventoried only.",
+  "compression": "For non-precompressed portable text, deterministic gzip level9/mtime0 if >262144bytes, .patch/.diff/.log, CR, tab, trailing space/tab or blank line atEOF. Preserve original logical bytes with full roundtrip and logical/physical hashes, path aliases and file modes. Compression-path collision disambiguated with full sourceSHA; any remaining collision fails without overwrite.",
+  "retained_local_rules": "WAV/audio,NPY/NPZ and explicit raw-float/PCM suffixes(.f32/.f32le/.f32be/.f64/.f64le/.f64be/.pcm/.raw/.s16le/.s24le/.s32le), native/plugin libraries/executables, buildobjects/archives, images/PDF and other nontext stay local, full byte hashes/modes/path aliases only. Never decode PCM or import/load executable artifacts. Directory symlinks are never traversed; links are inventoried and file-target hashes recorded without copying.",
+  "destination": "Root GO must name a NEW isolated absolute destination outside source_root, canonical_root and this preparation folder. Suggested /private/tmp/fatstack-v22-archive-20261217-final; not created during source preparation.",
+  "verification": "Full regular/symlink inventory and modes before/after; full source posthashes; target bytehash/mode and decompress roundtrip for every portable entry; collector/selection/freeze/GO/review hashes+modes stable; all partial archives preserved on failure; no delete/overwrite/retry.",
+  "manifests": "ARCHIVE-MANIFEST.json binds portable logical/source/physical hashes/modes, original-to-archive aliases and full source listing. RETAINED-LOCAL.json binds noncopied payload bytehashes and links. COLLECTION-RECEIPT.json binds both generated indexes. These generated bookkeeping indexes remain plain JSON; compression rules apply to preserved source/scientific bytes. _collector contains exact collector/selection/freeze/GO/review sidecars.",
+  "Root_GO_schema": {
+    "authorized": true,
+    "collector_sha256": "exact collect.pySHA",
+    "selection_sha256": "exact SELECTION SHA",
+    "source_freeze_sha256": "exact SOURCE-FREEZE SHA",
+    "destination": "new isolated absolute path",
+    "all_V22_studies_and_audits_complete": true,
+    "all_V22_writers_stopped": true,
+    "final_Root_README_written": true,
+    "portable_copy_authorized": true,
+    "retained_local_full_byte_hashing_authorized": true,
+    "independent_source_review": {
+      "path": "review JSON",
+      "sha256": "exact SHA; all_required_source_controls_pass true and matching collector_sha256"
+    }
+  },
+  "no_collection_payload_read_binary_hash_Git_canonical_or_product_write_authorized_by_preparation": true
+}

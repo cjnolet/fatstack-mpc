@@ -1,0 +1,27 @@
+{
+  "scope": "Execution-guard closure only; no scientific or model changes",
+  "preserved_source_freeze_sha256": "e1d98d3612991a8c2867d7228f4fb1b86fd2c1236132a3caffb181a6e0d13e80",
+  "preservation_manifest_sha256": "db5022fda659b387972712472ca3032e171ddde4249ae323b1ac63f76afc46d9",
+  "guard_changes": [
+    "Ordinary exception rejects optimized Python before assertion guards can be disabled.",
+    "Actual canonical HEAD must equal observed d5460f8, and every protected runtime hash is checked.",
+    "Full live interpreter/package identity and exact package file-set checks reuse existing V21 manifest semantics.",
+    "Baseline parity is closed to this source freeze, baseline build/render GO receipts, baseline compile/library/log and exact six output/cache/score records before candidate."
+  ],
+  "unchanged_artifacts": {
+    "models/baseline/model.cpp": "677e45b706936d68c1b422796b3e2656cdaa491eb0a1277d6c6347b493c9e8d6",
+    "models/baseline/bridge.cpp": "cb6e63770045f65b4cbe4b551c151840b9006af7799c85cfddd9302585e734f9",
+    "models/no-color-control-snap/model.cpp": "c76079b54a2a95016ec7dbc80107d617a33f77de8d1f9c86d208afc4c9772795",
+    "models/no-color-control-snap/bridge.cpp": "cb6e63770045f65b4cbe4b551c151840b9006af7799c85cfddd9302585e734f9",
+    "shared_metrics.py": "2609575cbe24e1133c7848dff5e46a95bdaffc2d17f8f21acb704abe61058290",
+    "RECORDS.json": "a3a15211039d6c721eacd63415fadee27986a32dc9ca6ff2b9b5e0ec59080c5c",
+    "DATA-PINS.json": "a0f26e2d0334c7f7c60647db25f7db4629f5bf56a6b4a52e7d6de2b1fb69008d",
+    "PROTOCOL.json": "f1870d5a733ae8855563c5599a41c6eab7693f7480c9ce1a13714f810b142958",
+    "BUILD-COMMANDS.json": "7bdf3f1788d706adf0ad3a53c75adc36b21dbad0dccf21eba1710f538925750d",
+    "HEAD-BINDING.json": "2e7b3e102beba98f44c2fd52e5112f7bdb630341bb4ea22fac1f7237a35d2b70",
+    "CANDIDATE.patch": "01d551e02a671a8b27086e5b97822ca7b6b54450ef3be2d9b5a49f05bfd36a2b"
+  },
+  "candidate_sha256": "c76079b54a2a95016ec7dbc80107d617a33f77de8d1f9c86d208afc4c9772795",
+  "new_Python_source_AST_parsed_without_module_import": true,
+  "no_build_load_PCM_metrics_or_reference_execution": true
+}

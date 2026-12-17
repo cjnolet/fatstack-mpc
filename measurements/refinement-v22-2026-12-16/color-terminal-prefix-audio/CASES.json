@@ -1,0 +1,292 @@
+{
+  "cases": [
+    {
+      "name": "original_cache_control",
+      "input_group": "original",
+      "frames": 624000,
+      "native_initial": [
+        0.800000011920929,
+        1.0,
+        0.25,
+        1.0
+      ],
+      "native_events": [],
+      "reference_parameters": {
+        "0": 1.0,
+        "1": 0.25,
+        "2": 1.0
+      },
+      "reference_events": [],
+      "fixed_analysis_intervals": {
+        "first100ms": [
+          0,
+          9600
+        ],
+        "post100ms": [
+          9600,
+          624000
+        ]
+      },
+      "prefix_kind": "none",
+      "cache_case_name": "original_cache_control"
+    },
+    {
+      "name": "initial25_conditioned",
+      "input_group": "conditioned",
+      "frames": 1488000,
+      "native_initial": [
+        0.800000011920929,
+        1.0,
+        0.25,
+        1.0
+      ],
+      "native_events": [
+        {
+          "frame": 96000,
+          "values": [
+            0.800000011920929,
+            1.0,
+            0.25,
+            1.0
+          ]
+        }
+      ],
+      "reference_parameters": {
+        "0": 1.0,
+        "1": 0.25,
+        "2": 1.0
+      },
+      "reference_events": [
+        {
+          "frame": 96000,
+          "parameters": {
+            "1": 0.25
+          }
+        }
+      ],
+      "fixed_analysis_intervals": {
+        "before_transition": [
+          0,
+          96000
+        ],
+        "post_transition_conditioning": [
+          96000,
+          864000
+        ],
+        "last2s_conditioning": [
+          672000,
+          864000
+        ],
+        "original_suffix": [
+          864000,
+          1488000
+        ],
+        "suffix_first100ms": [
+          864000,
+          873600
+        ],
+        "suffix_post100ms": [
+          873600,
+          1488000
+        ]
+      },
+      "prefix_kind": "active",
+      "cache_case_name": "initial25_conditioned"
+    },
+    {
+      "name": "descend100_to25_conditioned",
+      "input_group": "conditioned",
+      "frames": 1488000,
+      "native_initial": [
+        0.800000011920929,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "native_events": [
+        {
+          "frame": 96000,
+          "values": [
+            0.800000011920929,
+            1.0,
+            0.25,
+            1.0
+          ]
+        }
+      ],
+      "reference_parameters": {
+        "0": 1.0,
+        "1": 1.0,
+        "2": 1.0
+      },
+      "reference_events": [
+        {
+          "frame": 96000,
+          "parameters": {
+            "1": 0.25
+          }
+        }
+      ],
+      "fixed_analysis_intervals": {
+        "before_transition": [
+          0,
+          96000
+        ],
+        "post_transition_conditioning": [
+          96000,
+          864000
+        ],
+        "last2s_conditioning": [
+          672000,
+          864000
+        ],
+        "original_suffix": [
+          864000,
+          1488000
+        ],
+        "suffix_first100ms": [
+          864000,
+          873600
+        ],
+        "suffix_post100ms": [
+          873600,
+          1488000
+        ]
+      },
+      "prefix_kind": "active",
+      "cache_case_name": "descend100_to25_conditioned"
+    },
+    {
+      "name": "initial25_silent_prefix",
+      "input_group": "silent",
+      "frames": 1488000,
+      "native_initial": [
+        0.800000011920929,
+        1.0,
+        0.25,
+        1.0
+      ],
+      "native_events": [
+        {
+          "frame": 96000,
+          "values": [
+            0.800000011920929,
+            1.0,
+            0.25,
+            1.0
+          ]
+        }
+      ],
+      "reference_parameters": {
+        "0": 1.0,
+        "1": 0.25,
+        "2": 1.0
+      },
+      "reference_events": [
+        {
+          "frame": 96000,
+          "parameters": {
+            "1": 0.25
+          }
+        }
+      ],
+      "fixed_analysis_intervals": {
+        "before_transition": [
+          0,
+          96000
+        ],
+        "post_transition_conditioning": [
+          96000,
+          864000
+        ],
+        "last2s_conditioning": [
+          672000,
+          864000
+        ],
+        "original_suffix": [
+          864000,
+          1488000
+        ],
+        "suffix_first100ms": [
+          864000,
+          873600
+        ],
+        "suffix_post100ms": [
+          873600,
+          1488000
+        ]
+      },
+      "prefix_kind": "silent",
+      "cache_case_name": null
+    },
+    {
+      "name": "descend100_to25_silent_prefix",
+      "input_group": "silent",
+      "frames": 1488000,
+      "native_initial": [
+        0.800000011920929,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "native_events": [
+        {
+          "frame": 96000,
+          "values": [
+            0.800000011920929,
+            1.0,
+            0.25,
+            1.0
+          ]
+        }
+      ],
+      "reference_parameters": {
+        "0": 1.0,
+        "1": 1.0,
+        "2": 1.0
+      },
+      "reference_events": [
+        {
+          "frame": 96000,
+          "parameters": {
+            "1": 0.25
+          }
+        }
+      ],
+      "fixed_analysis_intervals": {
+        "before_transition": [
+          0,
+          96000
+        ],
+        "post_transition_conditioning": [
+          96000,
+          864000
+        ],
+        "last2s_conditioning": [
+          672000,
+          864000
+        ],
+        "original_suffix": [
+          864000,
+          1488000
+        ],
+        "suffix_first100ms": [
+          864000,
+          873600
+        ],
+        "suffix_post100ms": [
+          873600,
+          1488000
+        ]
+      },
+      "prefix_kind": "silent",
+      "cache_case_name": null
+    }
+  ],
+  "repeats": [
+    "A",
+    "B"
+  ],
+  "outputs_per_role": 10,
+  "order_original_then_all_active_controls_before_new_silent_arms": true
+}
