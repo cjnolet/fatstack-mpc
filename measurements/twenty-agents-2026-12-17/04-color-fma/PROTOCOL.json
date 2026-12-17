@@ -1,0 +1,8 @@
+{
+  "hypothesis": "Only Double Biquad::process changes expression order to rounded initial b1*x1, fma(b0,x,y), fma(b2,x2,y), fma(-a1,y1,y), fma(-a2,y2,y). This is an isolated current-main operation-order backport, not whole H2 or Float states.",
+  "unchanged": "All Double coefficients/states, targets, clocks, parameter ranges/mapping, measured Float HP processMeasured, detector/limiter and source outside this five-line chain remain unchanged.",
+  "selection": "Shared141 known matched-control records: main114 cache anchors plus27 benchmark Color Gain0 records. No unseen claim; no sealed inputs.",
+  "primary": "Complete raw stereo; no fitting, alignment, normalization, trimming or recording-specific correction.",
+  "gates": "All114 H0 cache anchors must match full words; all finite; every record RMS and peak must not regress and no 1e-6 pass loss. Any regression rejects automatic adoption. At least 1% RMS and peak improvement on a nonzero Color benchmark required for promising status.",
+  "native_scope": "Private source compiler/harness only, no product actions. Explicit std::fma under -ffp-contract=off and -fno-fast-math tests native operation precision. No actual VST3 parity or audible identity claim."
+}

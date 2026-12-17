@@ -1,0 +1,44 @@
+[
+  {
+    "label": "sync_generate",
+    "command": [
+      "/Users/cnolet/Documents/New project 2/focus-dynamics-mpc/.venv/bin/python",
+      "/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/17-release-expm1/actual-short-wake-integration/qa/project/mpc-skin/sync_core.py"
+    ],
+    "environment": {
+      "SDKROOT": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk"
+    }
+  },
+  {
+    "label": "sync_check",
+    "command": [
+      "/Users/cnolet/Documents/New project 2/focus-dynamics-mpc/.venv/bin/python",
+      "/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/17-release-expm1/actual-short-wake-integration/qa/project/mpc-skin/sync_core.py",
+      "--check"
+    ],
+    "environment": {
+      "SDKROOT": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk"
+    }
+  },
+  {
+    "label": "core_checks",
+    "command": [
+      "/Users/cnolet/Documents/New project 2/focus-dynamics-mpc/.venv/bin/python",
+      "/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/17-release-expm1/actual-short-wake-integration/qa/project/mpc-skin/tests/run_core_checks.py",
+      "--sdk",
+      "/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk",
+      "--output",
+      "/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/17-release-expm1/actual-short-wake-integration/qa/core-checks",
+      "--tests",
+      "core_sync",
+      "core_parity",
+      "features",
+      "autogain",
+      "skin",
+      "meter_clipping"
+    ],
+    "environment": {
+      "SDKROOT": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk"
+    }
+  }
+]

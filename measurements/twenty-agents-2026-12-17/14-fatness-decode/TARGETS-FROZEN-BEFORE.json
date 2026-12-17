@@ -1,0 +1,23 @@
+{
+  "purpose": "Supplemental exact native parameter target ledger, no new audio candidate. Frozen before executable target outputs.",
+  "source_sha256": "5ceec5bff923ce0d411f642ab9aac8c82a9f67c4cbe27d1807d834928bd80faf",
+  "script_sha256": "44535258db68e3b8d7d7ecee4e67eba4d9c44852bdfaab363d0f4075fab3da6a",
+  "command": [
+    "/Library/Developer/CommandLineTools/usr/bin/clang++",
+    "-std=c++17",
+    "-O3",
+    "-fno-fast-math",
+    "-ffp-contract=off",
+    "-fno-associative-math",
+    "-nostdinc++",
+    "-isysroot",
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+    "-isystem",
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+    "-I/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/framework",
+    "/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/14-fatness-decode/targets.cpp",
+    "-o",
+    "/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/14-fatness-decode/targets-native"
+  ],
+  "known_audio_results_already_observed": true
+}

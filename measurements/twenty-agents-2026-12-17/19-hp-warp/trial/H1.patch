@@ -1,0 +1,40 @@
+--- current main H0
++++ private candidate H1
+@@ -111,6 +111,20 @@
+     const double cosine = std::cos(w), alpha = std::sin(w) / (2 * q), scale = 1 / (1 + alpha);
+     return {(1 + cosine) * .5 * scale, -(1 + cosine) * scale,
+             (1 + cosine) * .5 * scale, -2 * cosine * scale, (1 - alpha) * scale};
++}
++// One measured96k analog transfer, mapped to all unmeasured rates.
++Coefficients warpMeasuredHighpass(double rate, float b0, float a1, float a2) {
++    constexpr double measuredRate=96000.;
++    const double A=(1.-double(a1)+double(a2))/(4.*measuredRate*measuredRate);
++    const double B=(1.-double(a2))/measuredRate;
++    const double C=1.+double(a1)+double(a2);
++    const double N=double(b0)/(measuredRate*measuredRate);
++    const double K=2.*rate;
++    const double d0=A*K*K+B*K+C;
++    const float nb=static_cast<float>(N*K*K/d0);
++    const float na1=static_cast<float>((-2.*A*K*K+2.*C)/d0);
++    const float na2=static_cast<float>((A*K*K-B*K+C)/d0);
++    return {nb,-2.f*nb,nb,na1,na2};
+ }
+ double colorFrequency(double color) {
+     if (color <= 0) return 40;
+@@ -245,6 +259,16 @@
+             measuredSecondB0=fatstackMath::fromBits(0x3f7fa00c);
+             measuredSecondA1=fatstackMath::fromBits(0xbfff9ffc);
+             measuredSecondA2=fatstackMath::fromBits(0x3f7f4039);
++        }
++
++        if(!identifiedHpPair) {
++            identifiedHpPair=4;
++            const Coefficients first=warpMeasuredHighpass(sampleRate,
++                fatstackMath::fromBits(0x3f7fc004),fatstackMath::fromBits(0xbfffbffd),fatstackMath::fromBits(0x3f7f8016));
++            const Coefficients second=warpMeasuredHighpass(sampleRate,
++                fatstackMath::fromBits(0x3f7fa00c),fatstackMath::fromBits(0xbfff9ffc),fatstackMath::fromBits(0x3f7f4039));
++            measuredB0=first.b0;measuredA1=first.a1;measuredA2=first.a2;
++            measuredSecondB0=second.b0;measuredSecondA1=second.a1;measuredSecondA2=second.a2;
+         }
+ 
+         measuredHpPhase[0]=measuredHpPhase[1]=0;

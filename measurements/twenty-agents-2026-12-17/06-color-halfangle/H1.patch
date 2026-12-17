@@ -1,0 +1,14 @@
+--- main bebedec7
++++ private double Color half-angle trig
+@@ -118,7 +118,10 @@
+ }
+ Coefficients colorFilter(double rate, double frequency, double gainDb) {
+     // Measured constant-bandwidth peak; formulas follow the RBJ EQ cookbook.
+-    const double w = 2 * pi * std::min(frequency, rate * .45) / rate, sine = std::sin(w), cosine = std::cos(w);
++    const double w = 2 * pi * std::min(frequency, rate * .45) / rate;
++    const double g = std::tan(w / 2);
++    const double gSquared = g * g, denominator = 1 + gSquared;
++    const double sine = 2 * g / denominator, cosine = (1 - gSquared) / denominator;
+     const double amplitude = std::pow(10.0, gainDb / 40);
+     const double alpha = sine * std::sinh((std::log(2.0) / 2) * 1.893 * w / sine);
+     const double scale = 1 / (1 + alpha / amplitude);

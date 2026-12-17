@@ -1,0 +1,29 @@
+--- current-main
++++ color-exact-unity
+@@ -104,6 +104,15 @@
+         const double y = c.b0 * x + c.b1 * x1 + c.b2 * x2 - c.a1 * y1 - c.a2 * y2;
+         x2 = x1; x1 = x; y2 = y1; y1 = y;
+         return y;
++    }
++    // Preserve the exact identity subspace without generating a numerical tail.
++    // Unequal audio state may contain a real tail and uses the original kernel.
++    double processUnityAware(double x) {
++        if(c.b0==1. && c.b1==c.a1 && c.b2==c.a2 && x1==y1 && x2==y2) {
++            x2=y2=x1;x1=y1=x;
++            return x;
++        }
++        return process(x);
+     }
+ };
+ Coefficients highpass(double rate, double frequency, double q) {
+@@ -344,7 +353,9 @@
+                     filters[ch][stage].c=stage<2?p[n].hp[stage]:p[n].eq;
+                     b[ch][n]=!awake?a[ch][n]:(stage<2 && identifiedHpPair)
+                         ?filters[ch][stage].processMeasured(static_cast<float>(a[ch][n]))
+-                        :filters[ch][stage].process(a[ch][n]);
++                        :(stage==2 && identifiedHpPair)
++                            ?filters[ch][stage].processUnityAware(a[ch][n])
++                            :filters[ch][stage].process(a[ch][n]);
+                 }
+                 idleGates[stage].end(a[0],a[1],b[0],b[1],count,sampleRate);
+                 for(int ch=0;ch<2;++ch)std::copy(b[ch],b[ch]+count,a[ch]);

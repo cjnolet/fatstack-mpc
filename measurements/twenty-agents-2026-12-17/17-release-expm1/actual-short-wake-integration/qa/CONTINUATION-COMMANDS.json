@@ -1,0 +1,37 @@
+[
+  {
+    "label": "skin_meter",
+    "command": [
+      "/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/.sdk-tools/zigenv/bin/python",
+      "/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/17-release-expm1/actual-short-wake-integration/qa/project/mpc-skin/tests/run_core_checks.py",
+      "--sdk",
+      "/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk",
+      "--output",
+      "/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/17-release-expm1/actual-short-wake-integration/qa/skin-meter-checks",
+      "--tests",
+      "skin",
+      "meter_clipping"
+    ],
+    "environment": {
+      "SDKROOT": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk"
+    },
+    "reason": "Preserved first skin failure: initial numpy Python lacks PIL. Existing SDK python provides PIL. Remaining unchanged checks use SDK python; no test weakened."
+  },
+  {
+    "label": "raw_sanitizer",
+    "command": [
+      "/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/.sdk-tools/zigenv/bin/python",
+      "/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/17-release-expm1/actual-short-wake-integration/qa/project/tools/test_model_v2.py",
+      "--sdk",
+      "/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk",
+      "--source",
+      "/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/17-release-expm1/actual-short-wake-integration/qa/project/plugins/Fatstack/src/Fatstack.cpp",
+      "--report",
+      "/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/17-release-expm1/actual-short-wake-integration/qa/RAW-SANITIZER-RESULTS.json"
+    ],
+    "environment": {
+      "SDKROOT": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk"
+    },
+    "reason": "Preserved first skin failure: initial numpy Python lacks PIL. Existing SDK python provides PIL. Remaining unchanged checks use SDK python; no test weakened."
+  }
+]

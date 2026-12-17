@@ -1,0 +1,13 @@
+# Fixed c655 actual SDK ABI timing followup
+
+PASS bounded native actual SDK VST2 ABI screen:25/25nominal deadline configurations,175candidate and175baseline callbacks, sevenpairedreps. All350 full32×2callback arrays exactly match corresponding earlier scalar CPUcaptures before ANY deadline statistics were calculated. Finite, actualABI entry/processReplacing, parameter readbacks and zero declaredlatency verified. No lifecycle containment failure.
+
+Identical source: main H0bebedec73e662b133d753cf9fd158788d7734a311f5c66e1614b392fe77102dd and final H1c655edd3a7a0c4687ef8408e7b8e6c51e4543b8b76605ec5af94f9e021452be6. No fourth graph, no compiler/instruction retuning. Same rate/prefixB32schedule as scalar: rates44.1/48/96/192/384k × zero prefixes.005/.02/.08/.25/.75s floored to32, initialF0/G0→F100/G+12 immediately before constant L.137/R-.193 firsthot callback. No extra posttarget quiet callback. Pair orderalternates everyrepeat; freshplugin each observation. Standard SDK lifecycle open/rate/block/parameters/resume/start and realhoststub processlevel2. Time brackets actual SDK processReplacing including internalProcess; setup, inputprep, copies, fileIO excluded.
+
+At384kHz the candidate max firsthot costs were5709/18000/65375/65542/65417ns for the fiveprefixes, deadline83333ns. Minimum observed margin21.34960%. No half-headroom requirement declared. Every observation retained;0baseline orcandidate deadlinefailures; no repeated runs/outlier removal. Different native compilation/ABI paths can have different cost; this does not overwrite the earlier directprocess run's2.2%minimum margin.
+
+FROZEN-BEFORE hashes sources, protocol, harness/generator/evaluator, entire SDKheader dependencyset, scalar expectedarrays+mapping and fixedcompiler flags before compilation/execution. BUILD.json records exact commands/library/harness hashes. CAPTURES.json retains allrawtimings/runmetadata; timed-output.f32 stores planar stereo, each call's output_word_offset maps to64words; audio.npy retains same350arrays in interleaved32×2 layout in CAPTURES calls order. PARITY-BEFORE-METRICS.json maps each to original scalar-index and records exactwordgate. RESULTS.json preserves all25maxima and failurelist(empty).
+
+This establishes only the declared bounded native raw SDK ABI screen. It does not establish exhaustive realtime safety, scheduling robustness, JUCE/oversampling wrapper or MPC hardware performance. No product/Git/device modifications or promotion. Scalar709d andb4 timingfailure sets and slim directprocess c655run remain intact.
+
+Reproduce prepare.py then run.py in a fresh owned directory, preserving source-root relationships. No re-run performed after seeing these measurements.

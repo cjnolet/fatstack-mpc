@@ -1,0 +1,50 @@
+--- current main H0
++++ private candidate H1
+@@ -130,6 +130,16 @@
+     const float next = std::fma(decay, state - target, target);
+     return next == state ? target : next; // Intentional stagnation detection.
+ }
++// Scalar exact reset-seed replay, with no cap or approximated trajectory.
++// Test absorption after a real step to preserve opposite signed zero.
++float replayShortWake(float seed,float target,float decay,uint64_t steps) {
++    for(uint64_t n=0;n<steps;++n) {
++        seed=smoothFloat(seed,target,decay);
++        if(std::memcmp(&seed,&target,sizeof(float))==0) break;
++    }
++    return seed;
++}
++
+ }
+ 
+ 
+@@ -349,9 +359,13 @@
+                 idleGates[stage].end(a[0],a[1],b[0],b[1],count,sampleRate);
+                 for(int ch=0;ch<2;++ch)std::copy(b[ch],b[ch]+count,a[ch]);
+             }
++            const bool gainWasAsleep=!idleGates[3].awake;
++            const uint64_t gainQuiet=idleGates[3].quiet;
+             const bool gainExpired=!idleGates[3].awake && idleGates[3].quiet>=static_cast<uint64_t>(sampleRate);
+             const bool gainAwake=idleGates[3].begin(a[0],a[1],count);
+-            if(gainExpired && gainAwake) inputGainState=static_cast<float>(targetInputGain);
++            if(gainWasAsleep && gainAwake) inputGainState=gainExpired
++                ?static_cast<float>(targetInputGain)
++                :replayShortWake(0.f,static_cast<float>(targetInputGain),controlDecay,gainQuiet);
+             for(int n=0;n<count;++n) {
+                 inputGainState=smoothFloat(inputGainState,static_cast<float>(targetInputGain),controlDecay);
+                 p[n].inGain=fatstackMath::decibels(inputGainState);
+@@ -360,9 +374,14 @@
+                 b[ch][n]=gainAwake?a[ch][n]*p[n].inGain:a[ch][n];
+             idleGates[3].end(a[0],a[1],b[0],b[1],count,sampleRate);
+             for(int ch=0;ch<2;++ch)std::copy(b[ch],b[ch]+count,a[ch]);
++            const bool compWasAsleep=!idleGates[4].awake;
++            const uint64_t compQuiet=idleGates[4].quiet;
+             const bool compExpired=!idleGates[4].awake && idleGates[4].quiet>=static_cast<uint64_t>(sampleRate);
+             const bool compAwake=idleGates[4].begin(a[0],a[1],count);
+-            if(compExpired && compAwake) { makeupDbState=targetMakeupDb;thresholdState=targetThreshold; }
++            if(compWasAsleep && compAwake) {
++                makeupDbState=compExpired?targetMakeupDb:replayShortWake(1.f,targetMakeupDb,controlDecay,compQuiet);
++                thresholdState=compExpired?targetThreshold:replayShortWake(1.f,targetThreshold,controlDecay,compQuiet);
++            }
+             for(int n=0;n<count;++n) {
+                 makeupDbState=smoothFloat(makeupDbState,targetMakeupDb,controlDecay);
+                 thresholdState=smoothFloat(thresholdState,targetThreshold,controlDecay);

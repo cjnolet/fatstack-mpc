@@ -1,0 +1,148 @@
+[0/2] Re-checking globbed directories...
+[1/55] Building C object CMakeFiles/FATSTACK.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_graphics/juce_graphics_Sheenbidi.c.o
+[2/55] Building CXX object CMakeFiles/FATSTACK.dir/PluginProcessor.cpp.o
+In file included from /Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/17-release-expm1/actual-short-wake-integration/H0/project/desktop/PluginProcessor.cpp:2:
+/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/framework/mpc_plugin.h:226:25: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+  226 |                 if (max == min) return 0.0f;
+      |                     ~~~ ^  ~~~
+In file included from /Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/17-release-expm1/actual-short-wake-integration/H0/project/desktop/PluginProcessor.cpp:7:
+/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/17-release-expm1/actual-short-wake-integration/H0/project/desktop/../plugins/Fatstack/src/Fatstack.cpp:131:17: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+  131 |     return next == state ? target : next; // Intentional stagnation detection.
+      |            ~~~~ ^  ~~~~~
+/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/17-release-expm1/actual-short-wake-integration/H0/project/desktop/../plugins/Fatstack/src/Fatstack.cpp:304:47: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  304 |                     p[n].hp[k]=highpassTarget[k];
+      |                                ~~~~~~~~~~~~~~ ^
+/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/17-release-expm1/actual-short-wake-integration/H0/project/desktop/../plugins/Fatstack/src/Fatstack.cpp:306:79: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  306 |                         p[n].hp[k]=interpolate(highpassInitial,highpassTarget[k],
+      |                                                                ~~~~~~~~~~~~~~ ^
+/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/17-release-expm1/actual-short-wake-integration/H0/project/desktop/../plugins/Fatstack/src/Fatstack.cpp:317:44: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  317 |                 const bool awake=idleGates[stage].begin(a[0],a[1],count);
+      |                                  ~~~~~~~~~ ^~~~~
+/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/17-release-expm1/actual-short-wake-integration/H0/project/desktop/../plugins/Fatstack/src/Fatstack.cpp:344:33: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  344 |                     filters[ch][stage].c=stage<2?p[n].hp[stage]:p[n].eq;
+      |                     ~~~~~~~     ^~~~~
+/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/17-release-expm1/actual-short-wake-integration/H0/project/desktop/../plugins/Fatstack/src/Fatstack.cpp:344:29: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  344 |                     filters[ch][stage].c=stage<2?p[n].hp[stage]:p[n].eq;
+      |                     ~~~~~~~ ^~
+/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/17-release-expm1/actual-short-wake-integration/H0/project/desktop/../plugins/Fatstack/src/Fatstack.cpp:346:38: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  346 |                         ?filters[ch][stage].processMeasured(static_cast<float>(a[ch][n]))
+      |                          ~~~~~~~     ^~~~~
+/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/17-release-expm1/actual-short-wake-integration/H0/project/desktop/../plugins/Fatstack/src/Fatstack.cpp:346:34: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  346 |                         ?filters[ch][stage].processMeasured(static_cast<float>(a[ch][n]))
+      |                          ~~~~~~~ ^~
+/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/17-release-expm1/actual-short-wake-integration/H0/project/desktop/../plugins/Fatstack/src/Fatstack.cpp:347:38: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  347 |                         :filters[ch][stage].process(a[ch][n]);
+      |                          ~~~~~~~     ^~~~~
+/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/17-release-expm1/actual-short-wake-integration/H0/project/desktop/../plugins/Fatstack/src/Fatstack.cpp:347:34: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  347 |                         :filters[ch][stage].process(a[ch][n]);
+      |                          ~~~~~~~ ^~
+/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/17-release-expm1/actual-short-wake-integration/H0/project/desktop/../plugins/Fatstack/src/Fatstack.cpp:349:27: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  349 |                 idleGates[stage].end(a[0],a[1],b[0],b[1],count,sampleRate);
+      |                 ~~~~~~~~~ ^~~~~
+/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/17-release-expm1/actual-short-wake-integration/H0/project/desktop/../plugins/Fatstack/src/Fatstack.cpp:401:38: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+  401 |         if (index == 0 && normalized == param(0).toNormalised(0.f)) return 0;
+      |                           ~~~~~~~~~~ ^  ~~~~~~~~~~~~~~~~~~~~~~~~~~
+13 warnings generated.
+[3/55] Building CXX object CMakeFiles/FATSTACK.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_audio_processors/juce_audio_processors.mm.o
+[4/55] Building CXX object CMakeFiles/FATSTACK.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_core/juce_core_CompilationTime.cpp.o
+[5/55] Building CXX object CMakeFiles/FATSTACK.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_gui_extra/juce_gui_extra.mm.o
+[6/55] Building CXX object CMakeFiles/FATSTACK.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_events/juce_events.mm.o
+[7/55] Building CXX object CMakeFiles/FATSTACK.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_audio_processors_headless/juce_audio_processors_headless_ara.cpp.o
+[8/55] Building CXX object CMakeFiles/FATSTACK.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_audio_processors_headless/juce_audio_processors_headless_lv2_libs.cpp.o
+[9/55] Building CXX object CMakeFiles/FATSTACK.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_data_structures/juce_data_structures.mm.o
+[10/55] Building CXX object CMakeFiles/FATSTACK.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_audio_processors_headless/juce_audio_processors_headless.mm.o
+[11/55] Building CXX object CMakeFiles/FATSTACK.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_audio_basics/juce_audio_basics.mm.o
+[12/55] Building CXX object CMakeFiles/FATSTACK.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_core/juce_core.mm.o
+[13/55] Building CXX object CMakeFiles/FATSTACK.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_audio_utils/juce_audio_utils.mm.o
+[14/55] Building CXX object CMakeFiles/FATSTACK.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_graphics/juce_graphics_Harfbuzz.cpp.o
+[15/55] Copying OS X Content FATSTACK_artefacts/Release/VST3/Fatstack.vst3/Contents/Resources/Content/THIRD_PARTY_NOTICES.txt
+[16/55] Building CXX object CMakeFiles/FATSTACK.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_graphics/juce_graphics.mm.o
+[17/55] Building CXX object CMakeFiles/FATSTACK_vst3_helper.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_audio_plugin_client/VST3/juce_VST3ManifestHelper.mm.o
+In file included from /Users/cnolet/Documents/New project 2/FATSTACK-build/JUCE/modules/juce_audio_plugin_client/VST3/juce_VST3ManifestHelper.mm:35:
+In file included from /Users/cnolet/Documents/New project 2/FATSTACK-build/JUCE/modules/juce_audio_plugin_client/VST3/juce_VST3ManifestHelper.cpp:47:
+In file included from /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/functional:601:
+In file included from /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/vector:363:
+In file included from /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/locale:203:
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__locale_dir/wstring_convert.h:179:1: warning: 'wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t>' is deprecated [-Wdeprecated-declarations]
+  179 | wstring_convert<_Codecvt, _Elem, _WideAlloc, _ByteAlloc>::to_bytes(const _Elem* __frm, const _Elem* __frm_end) {
+      | ^
+/Users/cnolet/Documents/New project 2/FATSTACK-build/JUCE/modules/juce_audio_processors_headless/format_types/VST3_SDK/public.sdk/source/common/commonstringconvert.cpp:72:22: note: in instantiation of member function 'std::wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t>::to_bytes' requested here
+   72 |         return converter ().to_bytes (reinterpret_cast<const UTF16Type*> (str.data ()),
+      |                             ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__locale_dir/wstring_convert.h:34:7: note: 'wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t>' has been explicitly marked deprecated here
+   34 | class _LIBCPP_DEPRECATED_IN_CXX17 wstring_convert {
+      |       ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__config:540:41: note: expanded from macro '_LIBCPP_DEPRECATED_IN_CXX17'
+  540 | #    define _LIBCPP_DEPRECATED_IN_CXX17 _LIBCPP_DEPRECATED
+      |                                         ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__config:504:49: note: expanded from macro '_LIBCPP_DEPRECATED'
+  504 | #      define _LIBCPP_DEPRECATED __attribute__((__deprecated__))
+      |                                                 ^
+1 warning generated.
+[18/55] Linking CXX executable FATSTACK_vst3_helper
+[19/55] Building CXX object CMakeFiles/FatstackValidate.dir/Validate.cpp.o
+[20/55] Building CXX object CMakeFiles/FATSTACK.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_audio_formats/juce_audio_formats.mm.o
+[21/55] Building CXX object CMakeFiles/FatstackValidate.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_audio_utils/juce_audio_utils.mm.o
+[22/55] Building CXX object CMakeFiles/FATSTACK.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_audio_devices/juce_audio_devices.mm.o
+[23/55] Building C object CMakeFiles/FatstackValidate.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_graphics/juce_graphics_Sheenbidi.c.o
+[24/55] Building CXX object CMakeFiles/FATSTACK.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_gui_basics/juce_gui_basics.mm.o
+[25/55] Building CXX object CMakeFiles/FatstackValidate.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_gui_extra/juce_gui_extra.mm.o
+[26/55] Linking CXX static library FATSTACK_artefacts/Release/libFatstack_SharedCode.a
+[27/55] Generating FATSTACK_artefacts/JuceLibraryCode/FATSTACK_VST3/PkgInfo
+[28/55] Building CXX object CMakeFiles/FATSTACK_VST3.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX_utils.cpp.o
+[29/55] Building CXX object CMakeFiles/FATSTACK_VST3.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_ARA.cpp.o
+[30/55] Building CXX object CMakeFiles/FATSTACK_VST3.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_Standalone.cpp.o
+[31/55] Building CXX object CMakeFiles/FATSTACK_VST3.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_Unity.cpp.o
+[32/55] Building CXX object CMakeFiles/FATSTACK_VST3.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX.mm.o
+[33/55] Building CXX object CMakeFiles/FatstackValidate.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_audio_processors/juce_audio_processors.mm.o
+[34/55] Building CXX object CMakeFiles/FATSTACK_VST3.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_AU_1.mm.o
+[35/55] Building CXX object CMakeFiles/FATSTACK_VST3.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_AU_2.mm.o
+[36/55] Building CXX object CMakeFiles/FATSTACK_VST3.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_AUv3.mm.o
+[37/55] Building CXX object CMakeFiles/FATSTACK_VST3.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_LV2.mm.o
+[38/55] Building CXX object CMakeFiles/FATSTACK_VST3.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST2.mm.o
+[39/55] Building CXX object CMakeFiles/FatstackValidate.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_core/juce_core_CompilationTime.cpp.o
+[40/55] Building CXX object CMakeFiles/FatstackValidate.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_events/juce_events.mm.o
+[41/55] Building CXX object CMakeFiles/FatstackValidate.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_data_structures/juce_data_structures.mm.o
+[42/55] Building CXX object CMakeFiles/FatstackValidate.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_audio_processors_headless/juce_audio_processors_headless_ara.cpp.o
+[43/55] Building CXX object CMakeFiles/FatstackValidate.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_audio_processors_headless/juce_audio_processors_headless_lv2_libs.cpp.o
+[44/55] Building CXX object CMakeFiles/FATSTACK_VST3.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST3.mm.o
+[45/55] Building CXX object CMakeFiles/FatstackValidate.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_core/juce_core.mm.o
+[46/55] Building CXX object CMakeFiles/FatstackValidate.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_audio_basics/juce_audio_basics.mm.o
+[47/55] Building CXX object CMakeFiles/FatstackValidate.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_audio_processors_headless/juce_audio_processors_headless.mm.o
+In file included from /Users/cnolet/Documents/New project 2/FATSTACK-build/JUCE/modules/juce_audio_processors_headless/juce_audio_processors_headless.mm:35:
+In file included from /Users/cnolet/Documents/New project 2/FATSTACK-build/JUCE/modules/juce_audio_processors_headless/juce_audio_processors_headless.cpp:47:
+In file included from /Users/cnolet/Documents/New project 2/FATSTACK-build/JUCE/modules/juce_audio_processors_headless/juce_audio_processors_headless.h:66:
+In file included from /Users/cnolet/Documents/New project 2/FATSTACK-build/JUCE/modules/juce_audio_basics/juce_audio_basics.h:66:
+In file included from /Users/cnolet/Documents/New project 2/FATSTACK-build/JUCE/modules/juce_core/juce_core.h:215:
+In file included from /Users/cnolet/Documents/New project 2/FATSTACK-build/JUCE/modules/juce_core/system/juce_StandardHeader.h:68:
+In file included from /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/functional:601:
+In file included from /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/vector:363:
+In file included from /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/locale:203:
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__locale_dir/wstring_convert.h:179:1: warning: 'wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t>' is deprecated [-Wdeprecated-declarations]
+  179 | wstring_convert<_Codecvt, _Elem, _WideAlloc, _ByteAlloc>::to_bytes(const _Elem* __frm, const _Elem* __frm_end) {
+      | ^
+/Users/cnolet/Documents/New project 2/FATSTACK-build/JUCE/modules/juce_audio_processors_headless/format_types/VST3_SDK/public.sdk/source/common/commonstringconvert.cpp:72:22: note: in instantiation of member function 'std::wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t>::to_bytes' requested here
+   72 |         return converter ().to_bytes (reinterpret_cast<const UTF16Type*> (str.data ()),
+      |                             ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__locale_dir/wstring_convert.h:34:7: note: 'wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t>' has been explicitly marked deprecated here
+   34 | class _LIBCPP_DEPRECATED_IN_CXX17 wstring_convert {
+      |       ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__config:540:41: note: expanded from macro '_LIBCPP_DEPRECATED_IN_CXX17'
+  540 | #    define _LIBCPP_DEPRECATED_IN_CXX17 _LIBCPP_DEPRECATED
+      |                                         ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__config:504:49: note: expanded from macro '_LIBCPP_DEPRECATED'
+  504 | #      define _LIBCPP_DEPRECATED __attribute__((__deprecated__))
+      |                                                 ^
+1 warning generated.
+[48/55] Linking CXX CFBundle shared module FATSTACK_artefacts/Release/VST3/Fatstack.vst3/Contents/MacOS/Fatstack
+/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/17-release-expm1/actual-short-wake-integration/H0/build2/FATSTACK_artefacts/Release/VST3/Fatstack.vst3: code has no resources but signature indicates they must be present
+-- Replacing invalid signature with ad-hoc signature
+/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/17-release-expm1/actual-short-wake-integration/H0/build2/FATSTACK_artefacts/Release/VST3/Fatstack.vst3: replacing existing signature
+removing moduleinfo.json
+creating /Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/17-release-expm1/actual-short-wake-integration/H0/build2/FATSTACK_artefacts/Release/VST3/Fatstack.vst3
+[49/55] Building CXX object CMakeFiles/FatstackValidate.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_graphics/juce_graphics_Harfbuzz.cpp.o
+[50/55] Building CXX object CMakeFiles/FatstackValidate.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_graphics/juce_graphics.mm.o
+[51/55] Building CXX object CMakeFiles/FatstackValidate.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_audio_devices/juce_audio_devices.mm.o
+[52/55] Building CXX object CMakeFiles/FatstackValidate.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_audio_formats/juce_audio_formats.mm.o
+[53/55] Building CXX object CMakeFiles/FatstackValidate.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_gui_basics/juce_gui_basics.mm.o
+[54/55] Linking CXX executable FatstackValidate_artefacts/Release/FatstackValidate

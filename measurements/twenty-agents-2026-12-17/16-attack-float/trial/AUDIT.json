@@ -1,0 +1,113 @@
+{
+  "summary": {
+    "decision": "REJECT_OR_NO_BENEFIT",
+    "records": 141,
+    "rms_improved": 38,
+    "rms_regressed": 32,
+    "peak_regressed": 0,
+    "baseline_passes": 49,
+    "candidate_passes": 49
+  },
+  "exact_main114_H0": 114,
+  "all_finite": true,
+  "rms_unchanged": 71,
+  "peak_improved": 0,
+  "peak_unchanged": 141,
+  "changed_records": 70,
+  "lost_passes": 0,
+  "gained_passes": 0,
+  "largest_rms_regression": {
+    "index": 129,
+    "id": "benchmark/48000/F100_C0_G0",
+    "cohort": "benchmark27",
+    "arrays": {
+      "H0": "audio/H0/129.npy",
+      "H1": "audio/H1/129.npy"
+    },
+    "models": {
+      "H0": {
+        "finite": true,
+        "frames": 312000,
+        "stereo_rms_FS": 6.902289837891122e-07,
+        "stereo_max_FS": 1.996755599975586e-05,
+        "channel_rms_FS": [
+          6.804122222363955e-07,
+          6.999080710753386e-07
+        ],
+        "channel_max_FS": [
+          1.9729137420654297e-05,
+          1.996755599975586e-05
+        ],
+        "pass_1e_6": false,
+        "exact_reference": false
+      },
+      "H1": {
+        "finite": true,
+        "frames": 312000,
+        "stereo_rms_FS": 6.910968225315214e-07,
+        "stereo_max_FS": 1.996755599975586e-05,
+        "channel_rms_FS": [
+          6.814013662659731e-07,
+          7.006581293877676e-07
+        ],
+        "channel_max_FS": [
+          1.9729137420654297e-05,
+          1.996755599975586e-05
+        ],
+        "pass_1e_6": false,
+        "exact_reference": false
+      }
+    },
+    "delta_rms_FS": 8.678387424092106e-10,
+    "delta_max_FS": 0.0,
+    "pass_change": 0,
+    "changed_samples": 230
+  },
+  "largest_rms_improvement": {
+    "index": 2,
+    "id": "v7/v7ref84/0861",
+    "cohort": "main114",
+    "arrays": {
+      "H0": "audio/H0/002.npy",
+      "H1": "audio/H1/002.npy"
+    },
+    "models": {
+      "H0": {
+        "finite": true,
+        "frames": 105857,
+        "stereo_rms_FS": 1.9756875049005836e-06,
+        "stereo_max_FS": 6.008148193359375e-05,
+        "channel_rms_FS": [
+          2.5301129288498807e-06,
+          1.1854158769420818e-06
+        ],
+        "channel_max_FS": [
+          6.008148193359375e-05,
+          3.069639205932617e-05
+        ],
+        "pass_1e_6": false,
+        "exact_reference": false
+      },
+      "H1": {
+        "finite": true,
+        "frames": 105857,
+        "stereo_rms_FS": 1.9747624919115867e-06,
+        "stereo_max_FS": 6.008148193359375e-05,
+        "channel_rms_FS": [
+          2.5286479381035128e-06,
+          1.1854591532590535e-06
+        ],
+        "channel_max_FS": [
+          6.008148193359375e-05,
+          3.069639205932617e-05
+        ],
+        "pass_1e_6": false,
+        "exact_reference": false
+      }
+    },
+    "delta_rms_FS": -9.25012988996894e-10,
+    "delta_max_FS": 0.0,
+    "pass_change": 0,
+    "changed_samples": 6
+  }
+}

@@ -1,0 +1,17 @@
+--- current main H0
++++ private candidate H1
+@@ -120,7 +120,13 @@
+     // Measured constant-bandwidth peak; formulas follow the RBJ EQ cookbook.
+     const double w = 2 * pi * std::min(frequency, rate * .45) / rate, sine = std::sin(w), cosine = std::cos(w);
+     const double amplitude = std::pow(10.0, gainDb / 40);
+-    const double alpha = sine * std::sinh((std::log(2.0) / 2) * 1.893 * w / sine);
++    // Isolated public fastapprox sinh realization; BSD-3-Clause notice in FastApproxMath.h.
++    const double sinhArgument = (std::log(2.0) / 2) * 1.893 * w / sine;
++    const float exponent = static_cast<float>(sinhArgument / std::log(2.0));
++    const float positive = fatstackMath::exp2(exponent);
++    const float negative = fatstackMath::exp2(-exponent);
++    const float sinhApproximation = (positive - negative) * .5f;
++    const double alpha = sine * static_cast<double>(sinhApproximation);
+     const double scale = 1 / (1 + alpha / amplitude);
+     return {(1 + alpha * amplitude) * scale, -2 * cosine * scale,
+             (1 - alpha * amplitude) * scale, -2 * cosine * scale, (1 - alpha / amplitude) * scale};

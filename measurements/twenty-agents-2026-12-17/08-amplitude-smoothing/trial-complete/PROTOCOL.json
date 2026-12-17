@@ -1,0 +1,11 @@
+{
+  "hypothesis": "One conventional distinct state-coordinate alternative: smooth Float power gain P=A^2=10^(gainDb/20), reset P=1; RBJ amplitude sqrt(P).",
+  "prior_review": "v6 research_color_transient_v6.py mode2 already smooths Float linear RBJ amplitude with reset1, FMA/snap and global32 interpolation in feedthrough diagnostics. Therefore original linear-amplitude coordinate is not novel; this trial uses linear power-gain coordinate, not target quantization only. Searches of retained tools/measurement notes found no exact Color power-state candidate.",
+  "prior_source": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/tools/research_color_transient_v6.py",
+  "prior_sha256": "eab41976b59c9ddab33f733b1424518c3a944aa6babd759be2cc0a99e4b7373d",
+  "precision_caveat": "This is state-coordinate plus Float target/storage precision. Target P=float(pow(10,double(float(8*color))/20)); coefficient A=sqrt(double(P)). This converges to the same mathematical response but not exactly baseline Double pow(gainFloat/40) words; do not claim bitwise same steady target.",
+  "fixed": "Existing recovered Float controlDecay, std::fma and stagnation snap; control update clock; frequency path; alpha/BW1.893; coefficient normalization, 32 interpolation, wake/sleep, audio and all other controls.",
+  "fit": "None. One candidate. No alignment, fitting, trimming, normalization or correction tables.",
+  "evaluation": "All141 complete raw stereo records, including critical18 matched Gain0 Color25/100 and114 main anchors; exact H0 golden parity mandatory. Shared runner strict gate.",
+  "script_sha256": "6045bed6746c1f13d39a4ab241b179b7be55744b0084171a5aee600fe2492f3c"
+}

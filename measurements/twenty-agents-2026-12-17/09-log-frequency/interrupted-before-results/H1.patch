@@ -1,0 +1,50 @@
+--- current main H0
++++ private candidate H1
+@@ -261,7 +261,7 @@
+         makeupDbState = 1;
+         kneeState = .9f;
+         colorGainState = 0; inputGainState = 0;
+-        colorFrequencyState = 40;
++        colorLog2FrequencyState = std::log2(40.f);
+         outputGain = db(value(0));
+     }
+ 
+@@ -270,6 +270,7 @@
+         const double fatness=std::clamp(value(1)*.01,0.0,1.0);
+         const double color=std::clamp(value(2)*.01,0.0,1.0);
+         const double targetFrequency=colorFrequency(color), targetColorGain=8*color;
++        const float targetLog2Frequency=std::log2(static_cast<float>(targetFrequency));
+         const double targetInputGain=value(3), targetOutput=db(value(0));
+         const float targetMakeupDb=1.f+39.f*static_cast<float>(fatness);
+         const float targetKnee=.9f+.1f*static_cast<float>(color);
+@@ -290,15 +291,18 @@
+             if(newActivation) { activated=true;startupPhase=highpassStartup?0:33; }
+             for(int n=0;n<count;++n) {
+                 kneeState=smoothFloat(kneeState,targetKnee,controlDecay);
+-                colorFrequencyState=smoothFloat(colorFrequencyState,static_cast<float>(targetFrequency),controlDecay);
++                colorLog2FrequencyState=smoothFloat(colorLog2FrequencyState,targetLog2Frequency,controlDecay);
++                const float colorFrequencyHz=colorLog2FrequencyState==targetLog2Frequency
++                    ? static_cast<float>(targetFrequency)
++                    : static_cast<float>(std::exp2(static_cast<double>(colorLog2FrequencyState)));
+                 colorGainState=smoothFloat(colorGainState,static_cast<float>(targetColorGain),controlDecay);
+                 outputGain+=smooth*(targetOutput-outputGain);
+                 if((frameCount&31u)==0) {
+                     colorStart=colorEnd;
+-                    colorEnd=colorFilter(sampleRate,colorFrequencyState,colorGainState);
++                    colorEnd=colorFilter(sampleRate,colorFrequencyHz,colorGainState);
+                 }
+                 if(newActivation && n==0)
+-                    colorStart=colorEnd=colorFilter(sampleRate,colorFrequencyState,colorGainState);
++                    colorStart=colorEnd=colorFilter(sampleRate,colorFrequencyHz,colorGainState);
+                 p[n].eq=interpolate(colorStart,colorEnd,double(frameCount&31u)/32);
+                 for(int k=0;k<2;++k) {
+                     p[n].hp[k]=highpassTarget[k];
+@@ -414,7 +418,7 @@
+     Coefficients highpassInitial, colorStart, colorEnd;
+     double sampleRate = 44100, smooth = .001, controlSmooth = .002, attack = .005, release = .001, envelope = 0;
+     double outputGain = 1, linearGain = 1.1219815517;
+-    float inputGainState = 0, colorFrequencyState = 40, colorGainState = 0, makeupDbState = 1, controlDecay = .99773406982421875f;
++    float inputGainState = 0, colorLog2FrequencyState = std::log2(40.f), colorGainState = 0, makeupDbState = 1, controlDecay = .99773406982421875f;
+     float kneeState = .9f;
+     float thresholdState = 1;
+     uint64_t frameCount = 0;

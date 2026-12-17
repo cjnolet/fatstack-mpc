@@ -1,0 +1,13 @@
+--- current main H0
++++ private candidate H1
+@@ -208,9 +208,7 @@
+             parameters[i] = anchors[lower][i] + fraction * (anchors[lower + 1][i] - anchors[lower][i]);
+         highpassTarget[0] = highpass(sampleRate, parameters[0], parameters[1]);
+         highpassTarget[1] = highpass(sampleRate, parameters[2], parameters[3]);
+-        linearGain = db(parameters[4]);
+-        if(std::abs(sampleRate-44100.)<.5 || std::abs(sampleRate-48000.)<.5 || std::abs(sampleRate-96000.)<.5)
+-            linearGain=double(fatstackMath::decibels(1.f))*limiterUnityGain;
++        linearGain=double(fatstackMath::decibels(1.f))*limiterUnityGain;
+         highpassInitial = highpass(sampleRate, sampleRate * .5 - 100.23505172518392, .67159662959165878);
+         highpassStartup = std::abs(sampleRate - 44100.0) < .5;
+         reset();

@@ -1,0 +1,14 @@
+{
+  "hypothesis": "Replace linear-Hz Float Color frequency state by Float log2-Hz state; convert smoothed coordinate to Float Hz for the unchanged Double RBJ target. Exact target coordinate returns original target Hz to preserve steady requested center.",
+  "precision": "Frequency state and log2 target remain Float; Float std::log2 input/output. New inverse uses Double std::exp2 then rounds to Float Hz, matching original Float Hz storage precision; no existing Double coefficients or target center formula changed.",
+  "timing": "Existing recovered 10ms controlDecay, explicit Float FMA/stagnation snap, global32 coefficient update/interpolation, activation all unchanged.",
+  "reset": "Float std::log2(40.f) in member and reset.",
+  "prior_review": [
+    "sample-accuracy-2026-12-14/linear/README.md: frequency/gain Float FMA snap with exact decay anchors; steady controls snap to exact target; prior supports linear-Hz, not log coordinates",
+    "sample-accuracy-2026-12-14/color-schedule/README.md: global32 phase and unchanged coefficient formula favored against per-host scheduling",
+    "sample-accuracy-2026-12-15/linear-v3/README.md: prior coefficient grids retain linear-Hz Float FMA controls; this is a coordinate alternative, not a rerun of a coefficient grid"
+  ],
+  "selection_only": true,
+  "fit_alignment_trim_gain_correction": false,
+  "gate": "Every fullraw RMS/peak nonregression and no lost pass; exact114 H0 golden words; all141 records. Reject any regression."
+}

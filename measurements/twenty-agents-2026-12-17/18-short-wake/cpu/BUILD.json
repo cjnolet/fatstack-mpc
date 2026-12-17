@@ -1,0 +1,46 @@
+[
+  {
+    "label": "H0",
+    "command": [
+      "/Library/Developer/CommandLineTools/usr/bin/clang++",
+      "-std=c++17",
+      "-O3",
+      "-fno-fast-math",
+      "-ffp-contract=off",
+      "-fno-associative-math",
+      "-dynamiclib",
+      "-nostdinc++",
+      "-isysroot",
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+      "-isystem",
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+      "-I/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/framework",
+      "/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/18-short-wake/cpu/H0/bridge.cpp",
+      "-o",
+      "/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/18-short-wake/cpu/H0/render.dylib"
+    ],
+    "sha256": "7952c1b3735ba11bf2561cefc5e3fa1838defeafbcaa88982363511ab4160f76"
+  },
+  {
+    "label": "H1",
+    "command": [
+      "/Library/Developer/CommandLineTools/usr/bin/clang++",
+      "-std=c++17",
+      "-O3",
+      "-fno-fast-math",
+      "-ffp-contract=off",
+      "-fno-associative-math",
+      "-dynamiclib",
+      "-nostdinc++",
+      "-isysroot",
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+      "-isystem",
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+      "-I/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/framework",
+      "/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/18-short-wake/cpu/H1/bridge.cpp",
+      "-o",
+      "/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/18-short-wake/cpu/H1/render.dylib"
+    ],
+    "sha256": "fe3ecfd1eaf79f5ce972742f7fe452074cf63b38e7c9e23386d45cbf366fe5cb"
+  }
+]

@@ -1,0 +1,32 @@
+--- current-main-bebedec7
++++ limiter-audio-boundaries-only
+@@ -22,6 +22,11 @@
+ constexpr double detectorNormalization = limiterUnityGain * limiterUnityGain;
+ constexpr double kneeStart = .9 * ceiling, kneeSpan = .1 * ceiling;
+ constexpr int tableSize = 4096;
++
++float measuredAudioFloat(double value) {
++    const double maximum = std::numeric_limits<float>::max();
++    return static_cast<float>(std::clamp(value, -maximum, maximum));
++}
+ 
+ struct Tables {
+     std::array<double, tableSize + 1> tanhValues{}, powerValues{}, exp2Values{};
+@@ -383,8 +388,15 @@
+             idleGates[4].end(a[0],a[1],b[0],b[1],count,sampleRate);
+             for(int ch=0;ch<2;++ch)std::copy(b[ch],b[ch]+count,a[ch]);
+             const bool limitAwake=idleGates[5].begin(a[0],a[1],count);
+-            for(int ch=0;ch<2;++ch)for(int n=0;n<count;++n)
+-                b[ch][n]=limitAwake?tables.limit(a[ch][n]*limiterUnityGain,p[n].knee):a[ch][n];
++            for(int ch=0;ch<2;++ch)for(int n=0;n<count;++n) {
++                if(limitAwake && identifiedHpPair) {
++                    const float input=measuredAudioFloat(a[ch][n]);
++                    const float driven=measuredAudioFloat(double(input)*static_cast<float>(limiterInputGain));
++                    b[ch][n]=static_cast<float>(tables.limit(double(driven)*ceiling,p[n].knee));
++                } else {
++                    b[ch][n]=limitAwake?tables.limit(a[ch][n]*limiterUnityGain,p[n].knee):a[ch][n];
++                }
++            }
+             idleGates[5].end(a[0],a[1],b[0],b[1],count,sampleRate);
+             for(int ch=0;ch<std::min(context.numOutputs,2);++ch)for(int n=0;n<count;++n)
+                 context.outputs[ch][offset+n]=static_cast<float>(b[ch][n]*p[n].outGain);

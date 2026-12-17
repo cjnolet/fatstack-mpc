@@ -1,0 +1,5 @@
+from pathlib import Path
+import subprocess,json,os,sys
+O=Path(__file__).resolve().parent;p=O/'project';sdk='/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk';env=os.environ.copy();env['SDKROOT']='/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk';commands=[]
+for label,cmd in [('sync_generate',[sys.executable,str(p/'mpc-skin/sync_core.py')]),('sync_check',[sys.executable,str(p/'mpc-skin/sync_core.py'),'--check']),('core_checks',[sys.executable,str(p/'mpc-skin/tests/run_core_checks.py'),'--sdk',sdk,'--output',str(O/'core-checks'),'--tests','core_sync','core_parity','features','autogain','skin','meter_clipping']),('raw_sanitizer',[sys.executable,str(p/'tools/test_model_v2.py'),'--sdk',sdk,'--source',str(p/'plugins/Fatstack/src/Fatstack.cpp'),'--report',str(O/'RAW-SANITIZER-RESULTS.json')])]:
+ commands.append({'label':label,'command':cmd,'environment':{'SDKROOT':env['SDKROOT']}});(O/'COMMANDS.json').write_text(json.dumps(commands,indent=2)+'\n');q=subprocess.run(cmd,env=env,text=True,capture_output=True);(O/(label+'.log')).write_text(q.stdout+q.stderr);print(label,q.returncode,flush=True);assert q.returncode==0,q.stdout+q.stderr

@@ -1,0 +1,11 @@
+--- current main H0
++++ private candidate H1
+@@ -192,7 +192,7 @@
+         if (std::abs(sampleRate - 48000) < .5) controlDecay = .997920989990234375f;
+         if (std::abs(sampleRate - 96000) < .5) controlDecay = .99896240234375f;
+         // The measured envelope uses a fixed 44.1 kHz timing basis at every rate.
+-        attack = .00839442;
++        attack = double(float(.00839442));
+         release = 1 - double(float(std::exp(-1 / (.0329 * 44100))));
+         // Per-rate response fits; interpolate physical parameters between anchors.
+         constexpr double rates[3] = {44100, 48000, 96000};

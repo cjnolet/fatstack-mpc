@@ -1,0 +1,20 @@
+--- current-main
++++ private-float-compressor
+@@ -377,8 +377,15 @@
+                 const double ratio=envelope/(p[n].threshold*detectorNormalization);
+                 const double reduction=activated && ratio>1
+                     ?fatstackMath::pow(static_cast<float>(std::min(ratio,double(std::numeric_limits<float>::max()))),-.9f):1;
+-                for(int ch=0;ch<2;++ch)
+-                    b[ch][n]=compAwake?a[ch][n]*linear*reduction*p[n].fatGain/limiterUnityGain:a[ch][n];
++                for(int ch=0;ch<2;++ch) {
++                    if(compAwake && identifiedHpPair) {
++                        const float input=static_cast<float>(a[ch][n]);
++                        const float reduced=static_cast<float>(double(input)*static_cast<float>(reduction));
++                        b[ch][n]=static_cast<float>(double(reduced)*static_cast<float>(p[n].rawMakeup));
++                    } else {
++                        b[ch][n]=compAwake?a[ch][n]*linear*reduction*p[n].fatGain/limiterUnityGain:a[ch][n];
++                    }
++                }
+             }
+             idleGates[4].end(a[0],a[1],b[0],b[1],count,sampleRate);
+             for(int ch=0;ch<2;++ch)std::copy(b[ch],b[ch]+count,a[ch]);

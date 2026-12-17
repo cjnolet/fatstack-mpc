@@ -1,0 +1,11 @@
+{
+  "hypothesis": "One general binary64 Color audio residual realization y=x+z; z=(b0-1)x+(b1-a1)x1+(b2-a2)x2-a1*z1-a2*z2.",
+  "scope": "Only Color audio realization changes. HP/raw audio/controls, target coefficient law and 32-frame schedule stay source identical. Existing reset clears residuals. No fitted constants or exact-unity branch.",
+  "distinction": "Prior DFI/TDF2 concern alternate full-output audio histories and operation graphs; v16 coupled-current concerns Float three-coordinate coefficient accumulation/reconstruction and target K. Here coefficients and their interpolation are unchanged; residual is double audio state only. Agent03 exact-unity branch differs because this recurrence applies for every Color setting.",
+  "gate": "Every complete raw stereo RMS and max nonregression, no lost 1e-6 FS passes; all finite; 114 cached current-main H0 anchors bit exact. 141 records selection only.",
+  "prior_review": [
+    "refinement-v16-2026-12-16/color-mechanism-review/PROPOSAL.md",
+    "refinement-v16-2026-12-16/color-mechanism-review/REPORT-CORRECTED.md"
+  ],
+  "candidate_count": 1
+}

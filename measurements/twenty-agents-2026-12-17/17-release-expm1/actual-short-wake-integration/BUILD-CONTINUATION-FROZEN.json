@@ -1,0 +1,8 @@
+{
+  "reason": "Initial CLT juceaide bootstrap lacked libc++ headers. Fresh build2 with SDK sysroot and standard header path; source frozen unchanged.",
+  "environment_overrides": {
+    "SDKROOT": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+    "CXXFLAGS": "-isystem /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+    "OBJCXXFLAGS": "-isystem /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1"
+  }
+}
