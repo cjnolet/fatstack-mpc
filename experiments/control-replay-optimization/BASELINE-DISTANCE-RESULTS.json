@@ -1,0 +1,2869 @@
+{
+  "status": "RETAINED_INTERMEDIATE_CANDIDATE",
+  "candidate_source_sha256": "f629a682c831303eb20fb2d89a1a481b736d662dac79aefc2ea3a06f772eed38",
+  "receipts_sha256": {
+    "SOURCE.json": "fb3cc1b06d7ab13ef389b57e3a065c17a12400ad92ab1f4684033af1929b2299",
+    "AUDIO-RESULTS.json": "a9eeefbe476e0b3fa9cb2f90f552ffcb8efb89b39aa489c2b97de3dd4d434ebf",
+    "PERFORMANCE-RESULTS.json": "f6757b5009470ab20733e8e4a15eee8f16edd18903f38586144dee902a8490bc",
+    "PREFIX-RESULTS.json": "b3d71b0e30728cc5e9e77e446a8e64df5f0abfae5bafb575333f1000ef11e78c",
+    "WAKE-PATH-RESULTS.json": "458212609008148d9baa1fe33e3c17c59f813e37fd3ce049d2784a3d898e5a89",
+    "CONTROL-PATTERN-RESULTS.json": "986065f9234b220c32321f8d877278e6fbd8770d9f80a3eb0f4eacdea6f996b4",
+    "SDK-BUILDS.json": "7239657ebea0fb7fcc7f793cc73857586c46ed8ba1e3bca6473e8e2614e4c5e4",
+    "ELF-VALIDATION.json": "3a4f6c346fdb405b980f850bb8bfdef4cb0bab8bcf2353e8a088ae7272b0c06c",
+    "sanitized/RESULTS.json": "fd08070bd75de284bf697fb2a511576ea4f6bf5dc8233a2794677311fdf9e369"
+  },
+  "audio": {
+    "source_sha256": "f629a682c831303eb20fb2d89a1a481b736d662dac79aefc2ea3a06f772eed38",
+    "all_pass": true,
+    "record_count": 1042,
+    "float32_words": 1394256824,
+    "elapsed_seconds": 58.42475091700908,
+    "no_new_reference_renders": true
+  },
+  "callbacks": {
+    "capture_count": 756,
+    "all_audio_exact_to_H3": true,
+    "original_63_conditions_pass": false,
+    "late_target_conditions_pass": true,
+    "all_conditions_pass": false,
+    "elapsed_seconds": 63.08946220800863,
+    "native_ARM_Mac_only_not_MPC_scheduling_proof": true,
+    "conditions": [
+      {
+        "case": "wrapper_MPC_documented-r44100-x1-b32",
+        "phase": "initial_short_wake",
+        "late_targets": false,
+        "config": {
+          "profile": "wrapper_MPC_documented",
+          "host_rate": 44100,
+          "oversampling": 1,
+          "block": 32
+        },
+        "max_ns": {
+          "H2": 7625,
+          "H3": 100875,
+          "carry": 9917
+        },
+        "median_ns": {
+          "H2": 6458,
+          "H3": 69833,
+          "carry": 6917
+        },
+        "deadline_ns": 725623.5827664399,
+        "headroom_limit_ns": 366624.29138321994,
+        "H2_baseline_meets_deadline": true,
+        "carry_meets_deadline": true,
+        "carry_keeps_half_H2_headroom": true,
+        "pass": true
+      },
+      {
+        "case": "wrapper_MPC_documented-r44100-x1-b32",
+        "phase": "active",
+        "late_targets": false,
+        "config": {
+          "profile": "wrapper_MPC_documented",
+          "host_rate": 44100,
+          "oversampling": 1,
+          "block": 32
+        },
+        "max_ns": {
+          "H2": 12458,
+          "H3": 27583,
+          "carry": 17334
+        },
+        "median_ns": {
+          "H2": 4166.5,
+          "H3": 4125.0,
+          "carry": 4541.0
+        },
+        "deadline_ns": 725623.5827664399,
+        "headroom_limit_ns": 369040.79138321994,
+        "H2_baseline_meets_deadline": true,
+        "carry_meets_deadline": true,
+        "carry_keeps_half_H2_headroom": true,
+        "pass": true
+      },
+      {
+        "case": "wrapper_MPC_documented-r44100-x1-b128",
+        "phase": "initial_short_wake",
+        "late_targets": false,
+        "config": {
+          "profile": "wrapper_MPC_documented",
+          "host_rate": 44100,
+          "oversampling": 1,
+          "block": 128
+        },
+        "max_ns": {
+          "H2": 21750,
+          "H3": 84750,
+          "carry": 20459
+        },
+        "median_ns": {
+          "H2": 17625,
+          "H3": 81833,
+          "carry": 17334
+        },
+        "deadline_ns": 2902494.3310657595,
+        "headroom_limit_ns": 1462122.1655328798,
+        "H2_baseline_meets_deadline": true,
+        "carry_meets_deadline": true,
+        "carry_keeps_half_H2_headroom": true,
+        "pass": true
+      },
+      {
+        "case": "wrapper_MPC_documented-r44100-x1-b128",
+        "phase": "active",
+        "late_targets": false,
+        "config": {
+          "profile": "wrapper_MPC_documented",
+          "host_rate": 44100,
+          "oversampling": 1,
+          "block": 128
+        },
+        "max_ns": {
+          "H2": 21458,
+          "H3": 17875,
+          "carry": 25834
+        },
+        "median_ns": {
+          "H2": 14792.0,
+          "H3": 14625.0,
+          "carry": 14625.0
+        },
+        "deadline_ns": 2902494.3310657595,
+        "headroom_limit_ns": 1461976.1655328798,
+        "H2_baseline_meets_deadline": true,
+        "carry_meets_deadline": true,
+        "carry_keeps_half_H2_headroom": true,
+        "pass": true
+      },
+      {
+        "case": "wrapper_MPC_documented-r44100-x2-b32",
+        "phase": "initial_short_wake",
+        "late_targets": false,
+        "config": {
+          "profile": "wrapper_MPC_documented",
+          "host_rate": 44100,
+          "oversampling": 2,
+          "block": 32
+        },
+        "max_ns": {
+          "H2": 12459,
+          "H3": 141084,
+          "carry": 12583
+        },
+        "median_ns": {
+          "H2": 11042,
+          "H3": 131542,
+          "carry": 11875
+        },
+        "deadline_ns": 725623.5827664399,
+        "headroom_limit_ns": 369041.29138321994,
+        "H2_baseline_meets_deadline": true,
+        "carry_meets_deadline": true,
+        "carry_keeps_half_H2_headroom": true,
+        "pass": true
+      },
+      {
+        "case": "wrapper_MPC_documented-r44100-x2-b32",
+        "phase": "active",
+        "late_targets": false,
+        "config": {
+          "profile": "wrapper_MPC_documented",
+          "host_rate": 44100,
+          "oversampling": 2,
+          "block": 32
+        },
+        "max_ns": {
+          "H2": 24250,
+          "H3": 18083,
+          "carry": 12917
+        },
+        "median_ns": {
+          "H2": 9958.5,
+          "H3": 10000.0,
+          "carry": 10437.5
+        },
+        "deadline_ns": 725623.5827664399,
+        "headroom_limit_ns": 374936.79138321994,
+        "H2_baseline_meets_deadline": true,
+        "carry_meets_deadline": true,
+        "carry_keeps_half_H2_headroom": true,
+        "pass": true
+      },
+      {
+        "case": "wrapper_MPC_documented-r44100-x2-b128",
+        "phase": "initial_short_wake",
+        "late_targets": false,
+        "config": {
+          "profile": "wrapper_MPC_documented",
+          "host_rate": 44100,
+          "oversampling": 2,
+          "block": 128
+        },
+        "max_ns": {
+          "H2": 53167,
+          "H3": 187916,
+          "carry": 47833
+        },
+        "median_ns": {
+          "H2": 41458,
+          "H3": 164541,
+          "carry": 42416
+        },
+        "deadline_ns": 2902494.3310657595,
+        "headroom_limit_ns": 1477830.6655328798,
+        "H2_baseline_meets_deadline": true,
+        "carry_meets_deadline": true,
+        "carry_keeps_half_H2_headroom": true,
+        "pass": true
+      },
+      {
+        "case": "wrapper_MPC_documented-r44100-x2-b128",
+        "phase": "active",
+        "late_targets": false,
+        "config": {
+          "profile": "wrapper_MPC_documented",
+          "host_rate": 44100,
+          "oversampling": 2,
+          "block": 128
+        },
+        "max_ns": {
+          "H2": 49250,
+          "H3": 51250,
+          "carry": 56250
+        },
+        "median_ns": {
+          "H2": 39875.0,
+          "H3": 39854.5,
+          "carry": 39916.0
+        },
+        "deadline_ns": 2902494.3310657595,
+        "headroom_limit_ns": 1475872.1655328798,
+        "H2_baseline_meets_deadline": true,
+        "carry_meets_deadline": true,
+        "carry_keeps_half_H2_headroom": true,
+        "pass": true
+      },
+      {
+        "case": "wrapper_MPC_documented-r44100-x4-b32",
+        "phase": "initial_short_wake",
+        "late_targets": false,
+        "config": {
+          "profile": "wrapper_MPC_documented",
+          "host_rate": 44100,
+          "oversampling": 4,
+          "block": 32
+        },
+        "max_ns": {
+          "H2": 28459,
+          "H3": 253916,
+          "carry": 24833
+        },
+        "median_ns": {
+          "H2": 21834,
+          "H3": 248458,
+          "carry": 22458
+        },
+        "deadline_ns": 725623.5827664399,
+        "headroom_limit_ns": 377041.29138321994,
+        "H2_baseline_meets_deadline": true,
+        "carry_meets_deadline": true,
+        "carry_keeps_half_H2_headroom": true,
+        "pass": true
+      },
+      {
+        "case": "wrapper_MPC_documented-r44100-x4-b32",
+        "phase": "active",
+        "late_targets": false,
+        "config": {
+          "profile": "wrapper_MPC_documented",
+          "host_rate": 44100,
+          "oversampling": 4,
+          "block": 32
+        },
+        "max_ns": {
+          "H2": 38917,
+          "H3": 36417,
+          "carry": 26541
+        },
+        "median_ns": {
+          "H2": 20292.0,
+          "H3": 20291.0,
+          "carry": 20292.0
+        },
+        "deadline_ns": 725623.5827664399,
+        "headroom_limit_ns": 382270.29138321994,
+        "H2_baseline_meets_deadline": true,
+        "carry_meets_deadline": true,
+        "carry_keeps_half_H2_headroom": true,
+        "pass": true
+      },
+      {
+        "case": "wrapper_MPC_documented-r44100-x4-b128",
+        "phase": "initial_short_wake",
+        "late_targets": false,
+        "config": {
+          "profile": "wrapper_MPC_documented",
+          "host_rate": 44100,
+          "oversampling": 4,
+          "block": 128
+        },
+        "max_ns": {
+          "H2": 85084,
+          "H3": 322375,
+          "carry": 89416
+        },
+        "median_ns": {
+          "H2": 83708,
+          "H3": 309916,
+          "carry": 84375
+        },
+        "deadline_ns": 2902494.3310657595,
+        "headroom_limit_ns": 1493789.1655328798,
+        "H2_baseline_meets_deadline": true,
+        "carry_meets_deadline": true,
+        "carry_keeps_half_H2_headroom": true,
+        "pass": true
+      },
+      {
+        "case": "wrapper_MPC_documented-r44100-x4-b128",
+        "phase": "active",
+        "late_targets": false,
+        "config": {
+          "profile": "wrapper_MPC_documented",
+          "host_rate": 44100,
+          "oversampling": 4,
+          "block": 128
+        },
+        "max_ns": {
+          "H2": 99583,
+          "H3": 100208,
+          "carry": 101458
+        },
+        "median_ns": {
+          "H2": 81791.0,
+          "H3": 81750.0,
+          "carry": 81792.0
+        },
+        "deadline_ns": 2902494.3310657595,
+        "headroom_limit_ns": 1501038.6655328798,
+        "H2_baseline_meets_deadline": true,
+        "carry_meets_deadline": true,
+        "carry_keeps_half_H2_headroom": true,
+        "pass": true
+      },
+      {
+        "case": "wrapper_MPC_documented-r44100-x8-b32",
+        "phase": "initial_short_wake",
+        "late_targets": false,
+        "config": {
+          "profile": "wrapper_MPC_documented",
+          "host_rate": 44100,
+          "oversampling": 8,
+          "block": 32
+        },
+        "max_ns": {
+          "H2": 42833,
+          "H3": 483708,
+          "carry": 44292
+        },
+        "median_ns": {
+          "H2": 42167,
+          "H3": 467042,
+          "carry": 42834
+        },
+        "deadline_ns": 725623.5827664399,
+        "headroom_limit_ns": 384228.29138321994,
+        "H2_baseline_meets_deadline": true,
+        "carry_meets_deadline": true,
+        "carry_keeps_half_H2_headroom": true,
+        "pass": true
+      },
+      {
+        "case": "wrapper_MPC_documented-r44100-x8-b32",
+        "phase": "active",
+        "late_targets": false,
+        "config": {
+          "profile": "wrapper_MPC_documented",
+          "host_rate": 44100,
+          "oversampling": 8,
+          "block": 32
+        },
+        "max_ns": {
+          "H2": 69625,
+          "H3": 60834,
+          "carry": 56000
+        },
+        "median_ns": {
+          "H2": 47375.0,
+          "H3": 47375.0,
+          "carry": 47375.0
+        },
+        "deadline_ns": 725623.5827664399,
+        "headroom_limit_ns": 397624.29138321994,
+        "H2_baseline_meets_deadline": true,
+        "carry_meets_deadline": true,
+        "carry_keeps_half_H2_headroom": true,
+        "pass": true
+      },
+      {
+        "case": "wrapper_MPC_documented-r44100-x8-b128",
+        "phase": "initial_short_wake",
+        "late_targets": false,
+        "config": {
+          "profile": "wrapper_MPC_documented",
+          "host_rate": 44100,
+          "oversampling": 8,
+          "block": 128
+        },
+        "max_ns": {
+          "H2": 192834,
+          "H3": 691583,
+          "carry": 183375
+        },
+        "median_ns": {
+          "H2": 177083,
+          "H3": 600209,
+          "carry": 177542
+        },
+        "deadline_ns": 2902494.3310657595,
+        "headroom_limit_ns": 1547664.1655328798,
+        "H2_baseline_meets_deadline": true,
+        "carry_meets_deadline": true,
+        "carry_keeps_half_H2_headroom": true,
+        "pass": true
+      },
+      {
+        "case": "wrapper_MPC_documented-r44100-x8-b128",
+        "phase": "active",
+        "late_targets": false,
+        "config": {
+          "profile": "wrapper_MPC_documented",
+          "host_rate": 44100,
+          "oversampling": 8,
+          "block": 128
+        },
+        "max_ns": {
+          "H2": 207291,
+          "H3": 371750,
+          "carry": 208208
+        },
+        "median_ns": {
+          "H2": 175125.0,
+          "H3": 176125.0,
+          "carry": 174958.0
+        },
+        "deadline_ns": 2902494.3310657595,
+        "headroom_limit_ns": 1554892.6655328798,
+        "H2_baseline_meets_deadline": true,
+        "carry_meets_deadline": true,
+        "carry_keeps_half_H2_headroom": true,
+        "pass": true
+      },
+      {
+        "case": "wrapper_48k_compatibility-r48000-x1-b32",
+        "phase": "initial_short_wake",
+        "late_targets": false,
+        "config": {
+          "profile": "wrapper_48k_compatibility",
+          "host_rate": 48000,
+          "oversampling": 1,
+          "block": 32
+        },
+        "max_ns": {
+          "H2": 5875,
+          "H3": 79250,
+          "carry": 5500
+        },
+        "median_ns": {
+          "H2": 4750,
+          "H3": 74000,
+          "carry": 5083
+        },
+        "deadline_ns": 666666.6666666666,
+        "headroom_limit_ns": 336270.8333333333,
+        "H2_baseline_meets_deadline": true,
+        "carry_meets_deadline": true,
+        "carry_keeps_half_H2_headroom": true,
+        "pass": true
+      },
+      {
+        "case": "wrapper_48k_compatibility-r48000-x1-b32",
+        "phase": "active",
+        "late_targets": false,
+        "config": {
+          "profile": "wrapper_48k_compatibility",
+          "host_rate": 48000,
+          "oversampling": 1,
+          "block": 32
+        },
+        "max_ns": {
+          "H2": 13291,
+          "H3": 8792,
+          "carry": 14667
+        },
+        "median_ns": {
+          "H2": 3583.0,
+          "H3": 3584.0,
+          "carry": 3750.0
+        },
+        "deadline_ns": 666666.6666666666,
+        "headroom_limit_ns": 339978.8333333333,
+        "H2_baseline_meets_deadline": true,
+        "carry_meets_deadline": true,
+        "carry_keeps_half_H2_headroom": true,
+        "pass": true
+      },
+      {
+        "case": "wrapper_48k_compatibility-r48000-x1-b128",
+        "phase": "initial_short_wake",
+        "late_targets": false,
+        "config": {
+          "profile": "wrapper_48k_compatibility",
+          "host_rate": 48000,
+          "oversampling": 1,
+          "block": 128
+        },
+        "max_ns": {
+          "H2": 18667,
+          "H3": 103541,
+          "carry": 18334
+        },
+        "median_ns": {
+          "H2": 16625,
+          "H3": 94584,
+          "carry": 16916
+        },
+        "deadline_ns": 2666666.6666666665,
+        "headroom_limit_ns": 1342666.8333333333,
+        "H2_baseline_meets_deadline": true,
+        "carry_meets_deadline": true,
+        "carry_keeps_half_H2_headroom": true,
+        "pass": true
+      },
+      {
+        "case": "wrapper_48k_compatibility-r48000-x1-b128",
+        "phase": "active",
+        "late_targets": false,
+        "config": {
+          "profile": "wrapper_48k_compatibility",
+          "host_rate": 48000,
+          "oversampling": 1,
+          "block": 128
+        },
+        "max_ns": {
+          "H2": 25750,
+          "H3": 24958,
+          "carry": 26750
+        },
+        "median_ns": {
+          "H2": 15250.0,
+          "H3": 15209.0,
+          "carry": 15209.0
+        },
+        "deadline_ns": 2666666.6666666665,
+        "headroom_limit_ns": 1346208.3333333333,
+        "H2_baseline_meets_deadline": true,
+        "carry_meets_deadline": true,
+        "carry_keeps_half_H2_headroom": true,
+        "pass": true
+      },
+      {
+        "case": "wrapper_48k_compatibility-r48000-x2-b32",
+        "phase": "initial_short_wake",
+        "late_targets": false,
+        "config": {
+          "profile": "wrapper_48k_compatibility",
+          "host_rate": 48000,
+          "oversampling": 2,
+          "block": 32
+        },
+        "max_ns": {
+          "H2": 12792,
+          "H3": 146042,
+          "carry": 13042
+        },
+        "median_ns": {
+          "H2": 12250,
+          "H3": 142958,
+          "carry": 12458
+        },
+        "deadline_ns": 666666.6666666666,
+        "headroom_limit_ns": 339729.3333333333,
+        "H2_baseline_meets_deadline": true,
+        "carry_meets_deadline": true,
+        "carry_keeps_half_H2_headroom": true,
+        "pass": true
+      },
+      {
+        "case": "wrapper_48k_compatibility-r48000-x2-b32",
+        "phase": "active",
+        "late_targets": false,
+        "config": {
+          "profile": "wrapper_48k_compatibility",
+          "host_rate": 48000,
+          "oversampling": 2,
+          "block": 32
+        },
+        "max_ns": {
+          "H2": 25083,
+          "H3": 27333,
+          "carry": 22333
+        },
+        "median_ns": {
+          "H2": 11167.0,
+          "H3": 11125.0,
+          "carry": 11166.0
+        },
+        "deadline_ns": 666666.6666666666,
+        "headroom_limit_ns": 345874.8333333333,
+        "H2_baseline_meets_deadline": true,
+        "carry_meets_deadline": true,
+        "carry_keeps_half_H2_headroom": true,
+        "pass": true
+      },
+      {
+        "case": "wrapper_48k_compatibility-r48000-x2-b128",
+        "phase": "initial_short_wake",
+        "late_targets": false,
+        "config": {
+          "profile": "wrapper_48k_compatibility",
+          "host_rate": 48000,
+          "oversampling": 2,
+          "block": 128
+        },
+        "max_ns": {
+          "H2": 47125,
+          "H3": 182042,
+          "carry": 51916
+        },
+        "median_ns": {
+          "H2": 45041,
+          "H3": 175333,
+          "carry": 45667
+        },
+        "deadline_ns": 2666666.6666666665,
+        "headroom_limit_ns": 1356895.8333333333,
+        "H2_baseline_meets_deadline": true,
+        "carry_meets_deadline": true,
+        "carry_keeps_half_H2_headroom": true,
+        "pass": true
+      },
+      {
+        "case": "wrapper_48k_compatibility-r48000-x2-b128",
+        "phase": "active",
+        "late_targets": false,
+        "config": {
+          "profile": "wrapper_48k_compatibility",
+          "host_rate": 48000,
+          "oversampling": 2,
+          "block": 128
+        },
+        "max_ns": {
+          "H2": 65416,
+          "H3": 65375,
+          "carry": 54708
+        },
+        "median_ns": {
+          "H2": 44750.0,
+          "H3": 44791.0,
+          "carry": 44792.0
+        },
+        "deadline_ns": 2666666.6666666665,
+        "headroom_limit_ns": 1366041.3333333333,
+        "H2_baseline_meets_deadline": true,
+        "carry_meets_deadline": true,
+        "carry_keeps_half_H2_headroom": true,
+        "pass": true
+      },
+      {
+        "case": "wrapper_48k_compatibility-r48000-x4-b32",
+        "phase": "initial_short_wake",
+        "late_targets": false,
+        "config": {
+          "profile": "wrapper_48k_compatibility",
+          "host_rate": 48000,
+          "oversampling": 4,
+          "block": 32
+        },
+        "max_ns": {
+          "H2": 22584,
+          "H3": 272000,
+          "carry": 24750
+        },
+        "median_ns": {
+          "H2": 21541,
+          "H3": 267625,
+          "carry": 21916
+        },
+        "deadline_ns": 666666.6666666666,
+        "headroom_limit_ns": 344625.3333333333,
+        "H2_baseline_meets_deadline": true,
+        "carry_meets_deadline": true,
+        "carry_keeps_half_H2_headroom": true,
+        "pass": true
+      },
+      {
+        "case": "wrapper_48k_compatibility-r48000-x4-b32",
+        "phase": "active",
+        "late_targets": false,
+        "config": {
+          "profile": "wrapper_48k_compatibility",
+          "host_rate": 48000,
+          "oversampling": 4,
+          "block": 32
+        },
+        "max_ns": {
+          "H2": 28125,
+          "H3": 39125,
+          "carry": 28667
+        },
+        "median_ns": {
+          "H2": 20375.0,
+          "H3": 20333.0,
+          "carry": 20292.0
+        },
+        "deadline_ns": 666666.6666666666,
+        "headroom_limit_ns": 347395.8333333333,
+        "H2_baseline_meets_deadline": true,
+        "carry_meets_deadline": true,
+        "carry_keeps_half_H2_headroom": true,
+        "pass": true
+      },
+      {
+        "case": "wrapper_48k_compatibility-r48000-x4-b128",
+        "phase": "initial_short_wake",
+        "late_targets": false,
+        "config": {
+          "profile": "wrapper_48k_compatibility",
+          "host_rate": 48000,
+          "oversampling": 4,
+          "block": 128
+        },
+        "max_ns": {
+          "H2": 102583,
+          "H3": 335250,
+          "carry": 90041
+        },
+        "median_ns": {
+          "H2": 83417,
+          "H3": 328500,
+          "carry": 85458
+        },
+        "deadline_ns": 2666666.6666666665,
+        "headroom_limit_ns": 1384624.8333333333,
+        "H2_baseline_meets_deadline": true,
+        "carry_meets_deadline": true,
+        "carry_keeps_half_H2_headroom": true,
+        "pass": true
+      },
+      {
+        "case": "wrapper_48k_compatibility-r48000-x4-b128",
+        "phase": "active",
+        "late_targets": false,
+        "config": {
+          "profile": "wrapper_48k_compatibility",
+          "host_rate": 48000,
+          "oversampling": 4,
+          "block": 128
+        },
+        "max_ns": {
+          "H2": 106417,
+          "H3": 99875,
+          "carry": 116625
+        },
+        "median_ns": {
+          "H2": 81833.0,
+          "H3": 81958.0,
+          "carry": 81875.0
+        },
+        "deadline_ns": 2666666.6666666665,
+        "headroom_limit_ns": 1386541.8333333333,
+        "H2_baseline_meets_deadline": true,
+        "carry_meets_deadline": true,
+        "carry_keeps_half_H2_headroom": true,
+        "pass": true
+      },
+      {
+        "case": "wrapper_48k_compatibility-r48000-x8-b32",
+        "phase": "initial_short_wake",
+        "late_targets": false,
+        "config": {
+          "profile": "wrapper_48k_compatibility",
+          "host_rate": 48000,
+          "oversampling": 8,
+          "block": 32
+        },
+        "max_ns": {
+          "H2": 48917,
+          "H3": 513000,
+          "carry": 50709
+        },
+        "median_ns": {
+          "H2": 42333,
+          "H3": 497958,
+          "carry": 42625
+        },
+        "deadline_ns": 666666.6666666666,
+        "headroom_limit_ns": 357791.8333333333,
+        "H2_baseline_meets_deadline": true,
+        "carry_meets_deadline": true,
+        "carry_keeps_half_H2_headroom": true,
+        "pass": true
+      },
+      {
+        "case": "wrapper_48k_compatibility-r48000-x8-b32",
+        "phase": "active",
+        "late_targets": false,
+        "config": {
+          "profile": "wrapper_48k_compatibility",
+          "host_rate": 48000,
+          "oversampling": 8,
+          "block": 32
+        },
+        "max_ns": {
+          "H2": 83042,
+          "H3": 57583,
+          "carry": 75750
+        },
+        "median_ns": {
+          "H2": 47395.5,
+          "H3": 47375.0,
+          "carry": 47375.0
+        },
+        "deadline_ns": 666666.6666666666,
+        "headroom_limit_ns": 374854.3333333333,
+        "H2_baseline_meets_deadline": true,
+        "carry_meets_deadline": true,
+        "carry_keeps_half_H2_headroom": true,
+        "pass": true
+      },
+      {
+        "case": "wrapper_48k_compatibility-r48000-x8-b128",
+        "phase": "initial_short_wake",
+        "late_targets": false,
+        "config": {
+          "profile": "wrapper_48k_compatibility",
+          "host_rate": 48000,
+          "oversampling": 8,
+          "block": 128
+        },
+        "max_ns": {
+          "H2": 199042,
+          "H3": 673458,
+          "carry": 202500
+        },
+        "median_ns": {
+          "H2": 181000,
+          "H3": 633666,
+          "carry": 183541
+        },
+        "deadline_ns": 2666666.6666666665,
+        "headroom_limit_ns": 1432854.3333333333,
+        "H2_baseline_meets_deadline": true,
+        "carry_meets_deadline": true,
+        "carry_keeps_half_H2_headroom": true,
+        "pass": true
+      },
+      {
+        "case": "wrapper_48k_compatibility-r48000-x8-b128",
+        "phase": "active",
+        "late_targets": false,
+        "config": {
+          "profile": "wrapper_48k_compatibility",
+          "host_rate": 48000,
+          "oversampling": 8,
+          "block": 128
+        },
+        "max_ns": {
+          "H2": 201792,
+          "H3": 230083,
+          "carry": 202125
+        },
+        "median_ns": {
+          "H2": 176750.0,
+          "H3": 175334.0,
+          "carry": 176625.0
+        },
+        "deadline_ns": 2666666.6666666665,
+        "headroom_limit_ns": 1434229.3333333333,
+        "H2_baseline_meets_deadline": true,
+        "carry_meets_deadline": true,
+        "carry_keeps_half_H2_headroom": true,
+        "pass": true
+      },
+      {
+        "case": "raw_full_ABI-r8000-x1-b32",
+        "phase": "initial_short_wake",
+        "late_targets": false,
+        "config": {
+          "profile": "raw_full_ABI",
+          "host_rate": 8000,
+          "oversampling": 1,
+          "block": 32
+        },
+        "max_ns": {
+          "H2": 3125,
+          "H3": 20250,
+          "carry": 5208
+        },
+        "median_ns": {
+          "H2": 3000,
+          "H3": 16292,
+          "carry": 3166
+        },
+        "deadline_ns": 4000000.0,
+        "headroom_limit_ns": 2001562.5,
+        "H2_baseline_meets_deadline": true,
+        "carry_meets_deadline": true,
+        "carry_keeps_half_H2_headroom": true,
+        "pass": true
+      },
+      {
+        "case": "raw_full_ABI-r8000-x1-b32",
+        "phase": "active",
+        "late_targets": false,
+        "config": {
+          "profile": "raw_full_ABI",
+          "host_rate": 8000,
+          "oversampling": 1,
+          "block": 32
+        },
+        "max_ns": {
+          "H2": 2625,
+          "H3": 2959,
+          "carry": 9750
+        },
+        "median_ns": {
+          "H2": 2167.0,
+          "H3": 2166.0,
+          "carry": 2167.0
+        },
+        "deadline_ns": 4000000.0,
+        "headroom_limit_ns": 2001312.5,
+        "H2_baseline_meets_deadline": true,
+        "carry_meets_deadline": true,
+        "carry_keeps_half_H2_headroom": true,
+        "pass": true
+      },
+      {
+        "case": "raw_full_ABI-r8000-x1-b128",
+        "phase": "initial_short_wake",
+        "late_targets": false,
+        "config": {
+          "profile": "raw_full_ABI",
+          "host_rate": 8000,
+          "oversampling": 1,
+          "block": 128
+        },
+        "max_ns": {
+          "H2": 9833,
+          "H3": 26583,
+          "carry": 10208
+        },
+        "median_ns": {
+          "H2": 9666,
+          "H3": 22917,
+          "carry": 9833
+        },
+        "deadline_ns": 16000000.0,
+        "headroom_limit_ns": 8004916.5,
+        "H2_baseline_meets_deadline": true,
+        "carry_meets_deadline": true,
+        "carry_keeps_half_H2_headroom": true,
+        "pass": true
+      },
+      {
+        "case": "raw_full_ABI-r8000-x1-b128",
+        "phase": "active",
+        "late_targets": false,
+        "config": {
+          "profile": "raw_full_ABI",
+          "host_rate": 8000,
+          "oversampling": 1,
+          "block": 128
+        },
+        "max_ns": {
+          "H2": 34667,
+          "H3": 21292,
+          "carry": 15791
+        },
+        "median_ns": {
+          "H2": 8667.0,
+          "H3": 8625.0,
+          "carry": 8708.0
+        },
+        "deadline_ns": 16000000.0,
+        "headroom_limit_ns": 8017333.5,
+        "H2_baseline_meets_deadline": true,
+        "carry_meets_deadline": true,
+        "carry_keeps_half_H2_headroom": true,
+        "pass": true
+      },
+      {
+        "case": "raw_full_ABI-r44100-x1-b32",
+        "phase": "initial_short_wake",
+        "late_targets": false,
+        "config": {
+          "profile": "raw_full_ABI",
+          "host_rate": 44100,
+          "oversampling": 1,
+          "block": 32
+        },
+        "max_ns": {
+          "H2": 4625,
+          "H3": 68583,
+          "carry": 5084
+        },
+        "median_ns": {
+          "H2": 4458,
+          "H3": 68458,
+          "carry": 4667
+        },
+        "deadline_ns": 725623.5827664399,
+        "headroom_limit_ns": 365124.29138321994,
+        "H2_baseline_meets_deadline": true,
+        "carry_meets_deadline": true,
+        "carry_keeps_half_H2_headroom": true,
+        "pass": true
+      },
+      {
+        "case": "raw_full_ABI-r44100-x1-b32",
+        "phase": "active",
+        "late_targets": false,
+        "config": {
+          "profile": "raw_full_ABI",
+          "host_rate": 44100,
+          "oversampling": 1,
+          "block": 32
+        },
+        "max_ns": {
+          "H2": 7292,
+          "H3": 3708,
+          "carry": 12708
+        },
+        "median_ns": {
+          "H2": 3167.0,
+          "H3": 3167.0,
+          "carry": 3187.5
+        },
+        "deadline_ns": 725623.5827664399,
+        "headroom_limit_ns": 366457.79138321994,
+        "H2_baseline_meets_deadline": true,
+        "carry_meets_deadline": true,
+        "carry_keeps_half_H2_headroom": true,
+        "pass": true
+      },
+      {
+        "case": "raw_full_ABI-r44100-x1-b128",
+        "phase": "initial_short_wake",
+        "late_targets": false,
+        "config": {
+          "profile": "raw_full_ABI",
+          "host_rate": 44100,
+          "oversampling": 1,
+          "block": 128
+        },
+        "max_ns": {
+          "H2": 17167,
+          "H3": 83042,
+          "carry": 19083
+        },
+        "median_ns": {
+          "H2": 14875,
+          "H3": 78833,
+          "carry": 14750
+        },
+        "deadline_ns": 2902494.3310657595,
+        "headroom_limit_ns": 1459830.6655328798,
+        "H2_baseline_meets_deadline": true,
+        "carry_meets_deadline": true,
+        "carry_keeps_half_H2_headroom": true,
+        "pass": true
+      },
+      {
+        "case": "raw_full_ABI-r44100-x1-b128",
+        "phase": "active",
+        "late_targets": false,
+        "config": {
+          "profile": "raw_full_ABI",
+          "host_rate": 44100,
+          "oversampling": 1,
+          "block": 128
+        },
+        "max_ns": {
+          "H2": 24292,
+          "H3": 25458,
+          "carry": 23208
+        },
+        "median_ns": {
+          "H2": 12375.0,
+          "H3": 12292.0,
+          "carry": 12354.5
+        },
+        "deadline_ns": 2902494.3310657595,
+        "headroom_limit_ns": 1463393.1655328798,
+        "H2_baseline_meets_deadline": true,
+        "carry_meets_deadline": true,
+        "carry_keeps_half_H2_headroom": true,
+        "pass": true
+      },
+      {
+        "case": "raw_full_ABI-r48000-x1-b32",
+        "phase": "initial_short_wake",
+        "late_targets": false,
+        "config": {
+          "profile": "raw_full_ABI",
+          "host_rate": 48000,
+          "oversampling": 1,
+          "block": 32
+        },
+        "max_ns": {
+          "H2": 3875,
+          "H3": 74917,
+          "carry": 3833
+        },
+        "median_ns": {
+          "H2": 3542,
+          "H3": 72625,
+          "carry": 3709
+        },
+        "deadline_ns": 666666.6666666666,
+        "headroom_limit_ns": 335270.8333333333,
+        "H2_baseline_meets_deadline": true,
+        "carry_meets_deadline": true,
+        "carry_keeps_half_H2_headroom": true,
+        "pass": true
+      },
+      {
+        "case": "raw_full_ABI-r48000-x1-b32",
+        "phase": "active",
+        "late_targets": false,
+        "config": {
+          "profile": "raw_full_ABI",
+          "host_rate": 48000,
+          "oversampling": 1,
+          "block": 32
+        },
+        "max_ns": {
+          "H2": 3042,
+          "H3": 6875,
+          "carry": 3000
+        },
+        "median_ns": {
+          "H2": 2833.0,
+          "H3": 2833.0,
+          "carry": 2834.0
+        },
+        "deadline_ns": 666666.6666666666,
+        "headroom_limit_ns": 334854.3333333333,
+        "H2_baseline_meets_deadline": true,
+        "carry_meets_deadline": true,
+        "carry_keeps_half_H2_headroom": true,
+        "pass": true
+      },
+      {
+        "case": "raw_full_ABI-r48000-x1-b128",
+        "phase": "initial_short_wake",
+        "late_targets": false,
+        "config": {
+          "profile": "raw_full_ABI",
+          "host_rate": 48000,
+          "oversampling": 1,
+          "block": 128
+        },
+        "max_ns": {
+          "H2": 12541,
+          "H3": 83042,
+          "carry": 12542
+        },
+        "median_ns": {
+          "H2": 12125,
+          "H3": 81417,
+          "carry": 12208
+        },
+        "deadline_ns": 2666666.6666666665,
+        "headroom_limit_ns": 1339603.8333333333,
+        "H2_baseline_meets_deadline": true,
+        "carry_meets_deadline": true,
+        "carry_keeps_half_H2_headroom": true,
+        "pass": true
+      },
+      {
+        "case": "raw_full_ABI-r48000-x1-b128",
+        "phase": "active",
+        "late_targets": false,
+        "config": {
+          "profile": "raw_full_ABI",
+          "host_rate": 48000,
+          "oversampling": 1,
+          "block": 128
+        },
+        "max_ns": {
+          "H2": 22250,
+          "H3": 12584,
+          "carry": 19166
+        },
+        "median_ns": {
+          "H2": 11167.0,
+          "H3": 11166.0,
+          "carry": 11125.0
+        },
+        "deadline_ns": 2666666.6666666665,
+        "headroom_limit_ns": 1344458.3333333333,
+        "H2_baseline_meets_deadline": true,
+        "carry_meets_deadline": true,
+        "carry_keeps_half_H2_headroom": true,
+        "pass": true
+      },
+      {
+        "case": "raw_full_ABI-r96000-x1-b32",
+        "phase": "initial_short_wake",
+        "late_targets": false,
+        "config": {
+          "profile": "raw_full_ABI",
+          "host_rate": 96000,
+          "oversampling": 1,
+          "block": 32
+        },
+        "max_ns": {
+          "H2": 3958,
+          "H3": 149167,
+          "carry": 4083
+        },
+        "median_ns": {
+          "H2": 3667,
+          "H3": 133584,
+          "carry": 3833
+        },
+        "deadline_ns": 333333.3333333333,
+        "headroom_limit_ns": 168645.66666666666,
+        "H2_baseline_meets_deadline": true,
+        "carry_meets_deadline": true,
+        "carry_keeps_half_H2_headroom": true,
+        "pass": true
+      },
+      {
+        "case": "raw_full_ABI-r96000-x1-b32",
+        "phase": "active",
+        "late_targets": false,
+        "config": {
+          "profile": "raw_full_ABI",
+          "host_rate": 96000,
+          "oversampling": 1,
+          "block": 32
+        },
+        "max_ns": {
+          "H2": 12209,
+          "H3": 12917,
+          "carry": 3250
+        },
+        "median_ns": {
+          "H2": 2833.0,
+          "H3": 2833.0,
+          "carry": 2833.0
+        },
+        "deadline_ns": 333333.3333333333,
+        "headroom_limit_ns": 172771.16666666666,
+        "H2_baseline_meets_deadline": true,
+        "carry_meets_deadline": true,
+        "carry_keeps_half_H2_headroom": true,
+        "pass": true
+      },
+      {
+        "case": "raw_full_ABI-r96000-x1-b128",
+        "phase": "initial_short_wake",
+        "late_targets": false,
+        "config": {
+          "profile": "raw_full_ABI",
+          "host_rate": 96000,
+          "oversampling": 1,
+          "block": 128
+        },
+        "max_ns": {
+          "H2": 12375,
+          "H3": 146333,
+          "carry": 12916
+        },
+        "median_ns": {
+          "H2": 12084,
+          "H3": 142333,
+          "carry": 12500
+        },
+        "deadline_ns": 1333333.3333333333,
+        "headroom_limit_ns": 672854.1666666666,
+        "H2_baseline_meets_deadline": true,
+        "carry_meets_deadline": true,
+        "carry_keeps_half_H2_headroom": true,
+        "pass": true
+      },
+      {
+        "case": "raw_full_ABI-r96000-x1-b128",
+        "phase": "active",
+        "late_targets": false,
+        "config": {
+          "profile": "raw_full_ABI",
+          "host_rate": 96000,
+          "oversampling": 1,
+          "block": 128
+        },
+        "max_ns": {
+          "H2": 20875,
+          "H3": 20333,
+          "carry": 24333
+        },
+        "median_ns": {
+          "H2": 11125.0,
+          "H3": 11125.0,
+          "carry": 11166.0
+        },
+        "deadline_ns": 1333333.3333333333,
+        "headroom_limit_ns": 677104.1666666666,
+        "H2_baseline_meets_deadline": true,
+        "carry_meets_deadline": true,
+        "carry_keeps_half_H2_headroom": true,
+        "pass": true
+      },
+      {
+        "case": "raw_full_ABI-r192000-x1-b32",
+        "phase": "initial_short_wake",
+        "late_targets": false,
+        "config": {
+          "profile": "raw_full_ABI",
+          "host_rate": 192000,
+          "oversampling": 1,
+          "block": 32
+        },
+        "max_ns": {
+          "H2": 3208,
+          "H3": 255084,
+          "carry": 3708
+        },
+        "median_ns": {
+          "H2": 3000,
+          "H3": 248125,
+          "carry": 3250
+        },
+        "deadline_ns": 166666.66666666666,
+        "headroom_limit_ns": 84937.33333333333,
+        "H2_baseline_meets_deadline": true,
+        "carry_meets_deadline": true,
+        "carry_keeps_half_H2_headroom": true,
+        "pass": true
+      },
+      {
+        "case": "raw_full_ABI-r192000-x1-b32",
+        "phase": "active",
+        "late_targets": false,
+        "config": {
+          "profile": "raw_full_ABI",
+          "host_rate": 192000,
+          "oversampling": 1,
+          "block": 32
+        },
+        "max_ns": {
+          "H2": 3375,
+          "H3": 2834,
+          "carry": 12834
+        },
+        "median_ns": {
+          "H2": 2166.0,
+          "H3": 2166.0,
+          "carry": 2167.0
+        },
+        "deadline_ns": 166666.66666666666,
+        "headroom_limit_ns": 85020.83333333333,
+        "H2_baseline_meets_deadline": true,
+        "carry_meets_deadline": true,
+        "carry_keeps_half_H2_headroom": true,
+        "pass": true
+      },
+      {
+        "case": "raw_full_ABI-r192000-x1-b128",
+        "phase": "initial_short_wake",
+        "late_targets": false,
+        "config": {
+          "profile": "raw_full_ABI",
+          "host_rate": 192000,
+          "oversampling": 1,
+          "block": 128
+        },
+        "max_ns": {
+          "H2": 10084,
+          "H3": 260917,
+          "carry": 10708
+        },
+        "median_ns": {
+          "H2": 9667,
+          "H3": 253000,
+          "carry": 9917
+        },
+        "deadline_ns": 666666.6666666666,
+        "headroom_limit_ns": 338375.3333333333,
+        "H2_baseline_meets_deadline": true,
+        "carry_meets_deadline": true,
+        "carry_keeps_half_H2_headroom": true,
+        "pass": true
+      },
+      {
+        "case": "raw_full_ABI-r192000-x1-b128",
+        "phase": "active",
+        "late_targets": false,
+        "config": {
+          "profile": "raw_full_ABI",
+          "host_rate": 192000,
+          "oversampling": 1,
+          "block": 128
+        },
+        "max_ns": {
+          "H2": 14792,
+          "H3": 242209,
+          "carry": 12583
+        },
+        "median_ns": {
+          "H2": 8625.0,
+          "H3": 8625.0,
+          "carry": 8667.0
+        },
+        "deadline_ns": 666666.6666666666,
+        "headroom_limit_ns": 340729.3333333333,
+        "H2_baseline_meets_deadline": true,
+        "carry_meets_deadline": true,
+        "carry_keeps_half_H2_headroom": true,
+        "pass": true
+      },
+      {
+        "case": "raw_full_ABI-r384000-x1-b32",
+        "phase": "initial_short_wake",
+        "late_targets": false,
+        "config": {
+          "profile": "raw_full_ABI",
+          "host_rate": 384000,
+          "oversampling": 1,
+          "block": 32
+        },
+        "max_ns": {
+          "H2": 5708,
+          "H3": 470042,
+          "carry": 3334
+        },
+        "median_ns": {
+          "H2": 3125,
+          "H3": 459208,
+          "carry": 3125
+        },
+        "deadline_ns": 83333.33333333333,
+        "headroom_limit_ns": 44520.666666666664,
+        "H2_baseline_meets_deadline": true,
+        "carry_meets_deadline": true,
+        "carry_keeps_half_H2_headroom": true,
+        "pass": true
+      },
+      {
+        "case": "raw_full_ABI-r384000-x1-b32",
+        "phase": "active",
+        "late_targets": false,
+        "config": {
+          "profile": "raw_full_ABI",
+          "host_rate": 384000,
+          "oversampling": 1,
+          "block": 32
+        },
+        "max_ns": {
+          "H2": 8250,
+          "H3": 3250,
+          "carry": 12584
+        },
+        "median_ns": {
+          "H2": 2166.0,
+          "H3": 2166.0,
+          "carry": 2167.0
+        },
+        "deadline_ns": 83333.33333333333,
+        "headroom_limit_ns": 45791.666666666664,
+        "H2_baseline_meets_deadline": true,
+        "carry_meets_deadline": true,
+        "carry_keeps_half_H2_headroom": true,
+        "pass": true
+      },
+      {
+        "case": "raw_full_ABI-r384000-x1-b128",
+        "phase": "initial_short_wake",
+        "late_targets": false,
+        "config": {
+          "profile": "raw_full_ABI",
+          "host_rate": 384000,
+          "oversampling": 1,
+          "block": 128
+        },
+        "max_ns": {
+          "H2": 9833,
+          "H3": 466875,
+          "carry": 11167
+        },
+        "median_ns": {
+          "H2": 9667,
+          "H3": 464000,
+          "carry": 9875
+        },
+        "deadline_ns": 333333.3333333333,
+        "headroom_limit_ns": 171583.16666666666,
+        "H2_baseline_meets_deadline": true,
+        "carry_meets_deadline": true,
+        "carry_keeps_half_H2_headroom": true,
+        "pass": true
+      },
+      {
+        "case": "raw_full_ABI-r384000-x1-b128",
+        "phase": "active",
+        "late_targets": false,
+        "config": {
+          "profile": "raw_full_ABI",
+          "host_rate": 384000,
+          "oversampling": 1,
+          "block": 128
+        },
+        "max_ns": {
+          "H2": 25958,
+          "H3": 10625,
+          "carry": 10958
+        },
+        "median_ns": {
+          "H2": 8625.0,
+          "H3": 8625.0,
+          "carry": 8666.0
+        },
+        "deadline_ns": 333333.3333333333,
+        "headroom_limit_ns": 179645.66666666666,
+        "H2_baseline_meets_deadline": true,
+        "carry_meets_deadline": true,
+        "carry_keeps_half_H2_headroom": true,
+        "pass": true
+      },
+      {
+        "case": "wrapper_extreme_cap_diagnostic_not_MPC_mode-r384000-x8-b32",
+        "phase": "initial_short_wake",
+        "late_targets": false,
+        "config": {
+          "profile": "wrapper_extreme_cap_diagnostic_not_MPC_mode",
+          "host_rate": 384000,
+          "oversampling": 8,
+          "block": 32
+        },
+        "max_ns": {
+          "H2": 49583,
+          "H3": 3016000,
+          "carry": 51250
+        },
+        "median_ns": {
+          "H2": 49167,
+          "H3": 2918000,
+          "carry": 49042
+        },
+        "deadline_ns": 83333.33333333333,
+        "headroom_limit_ns": 66458.16666666666,
+        "H2_baseline_meets_deadline": true,
+        "carry_meets_deadline": true,
+        "carry_keeps_half_H2_headroom": true,
+        "pass": true
+      },
+      {
+        "case": "wrapper_extreme_cap_diagnostic_not_MPC_mode-r384000-x8-b32",
+        "phase": "active",
+        "late_targets": false,
+        "config": {
+          "profile": "wrapper_extreme_cap_diagnostic_not_MPC_mode",
+          "host_rate": 384000,
+          "oversampling": 8,
+          "block": 32
+        },
+        "max_ns": {
+          "H2": 64042,
+          "H3": 54792,
+          "carry": 101042
+        },
+        "median_ns": {
+          "H2": 46458.5,
+          "H3": 47375.0,
+          "carry": 47375.0
+        },
+        "deadline_ns": 83333.33333333333,
+        "headroom_limit_ns": 73687.66666666666,
+        "H2_baseline_meets_deadline": true,
+        "carry_meets_deadline": false,
+        "carry_keeps_half_H2_headroom": false,
+        "pass": false
+      },
+      {
+        "case": "wrapper_extreme_cap_diagnostic_not_MPC_mode-r384000-x8-b128",
+        "phase": "initial_short_wake",
+        "late_targets": false,
+        "config": {
+          "profile": "wrapper_extreme_cap_diagnostic_not_MPC_mode",
+          "host_rate": 384000,
+          "oversampling": 8,
+          "block": 128
+        },
+        "max_ns": {
+          "H2": 190500,
+          "H3": 3106458,
+          "carry": 187542
+        },
+        "median_ns": {
+          "H2": 176708,
+          "H3": 3059917,
+          "carry": 177792
+        },
+        "deadline_ns": 333333.3333333333,
+        "headroom_limit_ns": 261916.66666666666,
+        "H2_baseline_meets_deadline": true,
+        "carry_meets_deadline": true,
+        "carry_keeps_half_H2_headroom": true,
+        "pass": true
+      },
+      {
+        "case": "wrapper_extreme_cap_diagnostic_not_MPC_mode-r384000-x8-b128",
+        "phase": "active",
+        "late_targets": false,
+        "config": {
+          "profile": "wrapper_extreme_cap_diagnostic_not_MPC_mode",
+          "host_rate": 384000,
+          "oversampling": 8,
+          "block": 128
+        },
+        "max_ns": {
+          "H2": 246833,
+          "H3": 252542,
+          "carry": 281750
+        },
+        "median_ns": {
+          "H2": 174834.0,
+          "H3": 174750.0,
+          "carry": 176542.0
+        },
+        "deadline_ns": 333333.3333333333,
+        "headroom_limit_ns": 290083.1666666666,
+        "H2_baseline_meets_deadline": true,
+        "carry_meets_deadline": true,
+        "carry_keeps_half_H2_headroom": true,
+        "pass": true
+      },
+      {
+        "case": "wrapper_MPC_documented-r44100-x4-b128-expired",
+        "phase": "expired_wake",
+        "late_targets": false,
+        "config": {
+          "profile": "wrapper_MPC_documented",
+          "host_rate": 44100,
+          "oversampling": 4,
+          "block": 128
+        },
+        "max_ns": {
+          "H2": 92417,
+          "H3": 92084,
+          "carry": 87708
+        },
+        "median_ns": {
+          "H2": 82708,
+          "H3": 83916,
+          "carry": 83000
+        },
+        "deadline_ns": 2902494.3310657595,
+        "headroom_limit_ns": 1497455.6655328798,
+        "H2_baseline_meets_deadline": true,
+        "carry_meets_deadline": true,
+        "carry_keeps_half_H2_headroom": true,
+        "pass": true
+      },
+      {
+        "case": "wrapper_MPC_documented-r44100-x4-b128-crossfade",
+        "phase": "crossfade",
+        "late_targets": false,
+        "config": {
+          "profile": "wrapper_MPC_documented",
+          "host_rate": 44100,
+          "oversampling": 4,
+          "block": 128
+        },
+        "max_ns": {
+          "H2": 287792,
+          "H3": 286333,
+          "carry": 274500
+        },
+        "median_ns": {
+          "H2": 256541.5,
+          "H3": 256187.5,
+          "carry": 256125.0
+        },
+        "deadline_ns": 2902494.3310657595,
+        "headroom_limit_ns": 1595143.1655328798,
+        "H2_baseline_meets_deadline": true,
+        "carry_meets_deadline": true,
+        "carry_keeps_half_H2_headroom": true,
+        "pass": true
+      },
+      {
+        "case": "wrapper_MPC_documented-r44100-x4-b128-crossfade",
+        "phase": "after_crossfade",
+        "late_targets": false,
+        "config": {
+          "profile": "wrapper_MPC_documented",
+          "host_rate": 44100,
+          "oversampling": 4,
+          "block": 128
+        },
+        "max_ns": {
+          "H2": 190417,
+          "H3": 186167,
+          "carry": 188416
+        },
+        "median_ns": {
+          "H2": 177666,
+          "H3": 174791,
+          "carry": 176458
+        },
+        "deadline_ns": 2902494.3310657595,
+        "headroom_limit_ns": 1546455.6655328798,
+        "H2_baseline_meets_deadline": true,
+        "carry_meets_deadline": true,
+        "carry_keeps_half_H2_headroom": true,
+        "pass": true
+      },
+      {
+        "case": "wrapper_MPC_documented-r44100-x8-b32-late-targets",
+        "phase": "initial_short_wake",
+        "late_targets": true,
+        "config": {
+          "profile": "wrapper_MPC_documented",
+          "host_rate": 44100,
+          "oversampling": 8,
+          "block": 32
+        },
+        "max_ns": {
+          "H2": 64833,
+          "H3": 468125,
+          "carry": 47375
+        },
+        "median_ns": {
+          "H2": 42208,
+          "H3": 464209,
+          "carry": 43834
+        },
+        "deadline_ns": 725623.5827664399,
+        "headroom_limit_ns": 395228.29138321994,
+        "H2_baseline_meets_deadline": true,
+        "carry_meets_deadline": true,
+        "carry_keeps_half_H2_headroom": true,
+        "pass": true
+      },
+      {
+        "case": "wrapper_MPC_documented-r44100-x8-b32-late-targets",
+        "phase": "active",
+        "late_targets": true,
+        "config": {
+          "profile": "wrapper_MPC_documented",
+          "host_rate": 44100,
+          "oversampling": 8,
+          "block": 32
+        },
+        "max_ns": {
+          "H2": 55458,
+          "H3": 60000,
+          "carry": 56416
+        },
+        "median_ns": {
+          "H2": 47354.0,
+          "H3": 46333.5,
+          "carry": 47500.0
+        },
+        "deadline_ns": 725623.5827664399,
+        "headroom_limit_ns": 390540.79138321994,
+        "H2_baseline_meets_deadline": true,
+        "carry_meets_deadline": true,
+        "carry_keeps_half_H2_headroom": true,
+        "pass": true
+      },
+      {
+        "case": "raw_full_ABI-r192000-x1-b32-late-targets",
+        "phase": "initial_short_wake",
+        "late_targets": true,
+        "config": {
+          "profile": "raw_full_ABI",
+          "host_rate": 192000,
+          "oversampling": 1,
+          "block": 32
+        },
+        "max_ns": {
+          "H2": 3250,
+          "H3": 256250,
+          "carry": 4334
+        },
+        "median_ns": {
+          "H2": 3083,
+          "H3": 246333,
+          "carry": 3959
+        },
+        "deadline_ns": 166666.66666666666,
+        "headroom_limit_ns": 84958.33333333333,
+        "H2_baseline_meets_deadline": true,
+        "carry_meets_deadline": true,
+        "carry_keeps_half_H2_headroom": true,
+        "pass": true
+      },
+      {
+        "case": "raw_full_ABI-r192000-x1-b32-late-targets",
+        "phase": "active",
+        "late_targets": true,
+        "config": {
+          "profile": "raw_full_ABI",
+          "host_rate": 192000,
+          "oversampling": 1,
+          "block": 32
+        },
+        "max_ns": {
+          "H2": 8375,
+          "H3": 9167,
+          "carry": 2709
+        },
+        "median_ns": {
+          "H2": 2166.0,
+          "H3": 2167.0,
+          "carry": 2167.0
+        },
+        "deadline_ns": 166666.66666666666,
+        "headroom_limit_ns": 87520.83333333333,
+        "H2_baseline_meets_deadline": true,
+        "carry_meets_deadline": true,
+        "carry_keeps_half_H2_headroom": true,
+        "pass": true
+      },
+      {
+        "case": "raw_full_ABI-r384000-x1-b32-late-targets",
+        "phase": "initial_short_wake",
+        "late_targets": true,
+        "config": {
+          "profile": "raw_full_ABI",
+          "host_rate": 384000,
+          "oversampling": 1,
+          "block": 32
+        },
+        "max_ns": {
+          "H2": 3417,
+          "H3": 473333,
+          "carry": 4500
+        },
+        "median_ns": {
+          "H2": 3084,
+          "H3": 458208,
+          "carry": 4250
+        },
+        "deadline_ns": 83333.33333333333,
+        "headroom_limit_ns": 43375.166666666664,
+        "H2_baseline_meets_deadline": true,
+        "carry_meets_deadline": true,
+        "carry_keeps_half_H2_headroom": true,
+        "pass": true
+      },
+      {
+        "case": "raw_full_ABI-r384000-x1-b32-late-targets",
+        "phase": "active",
+        "late_targets": true,
+        "config": {
+          "profile": "raw_full_ABI",
+          "host_rate": 384000,
+          "oversampling": 1,
+          "block": 32
+        },
+        "max_ns": {
+          "H2": 2708,
+          "H3": 3458,
+          "carry": 2416
+        },
+        "median_ns": {
+          "H2": 2125.0,
+          "H3": 2166.0,
+          "carry": 2166.0
+        },
+        "deadline_ns": 83333.33333333333,
+        "headroom_limit_ns": 43020.666666666664,
+        "H2_baseline_meets_deadline": true,
+        "carry_meets_deadline": true,
+        "carry_keeps_half_H2_headroom": true,
+        "pass": true
+      },
+      {
+        "case": "wrapper_extreme_cap_diagnostic_not_MPC_mode-r384000-x8-b32-late-targets",
+        "phase": "initial_short_wake",
+        "late_targets": true,
+        "config": {
+          "profile": "wrapper_extreme_cap_diagnostic_not_MPC_mode",
+          "host_rate": 384000,
+          "oversampling": 8,
+          "block": 32
+        },
+        "max_ns": {
+          "H2": 49250,
+          "H3": 2983208,
+          "carry": 52250
+        },
+        "median_ns": {
+          "H2": 48834,
+          "H3": 2930750,
+          "carry": 50250
+        },
+        "deadline_ns": 83333.33333333333,
+        "headroom_limit_ns": 66291.66666666666,
+        "H2_baseline_meets_deadline": true,
+        "carry_meets_deadline": true,
+        "carry_keeps_half_H2_headroom": true,
+        "pass": true
+      },
+      {
+        "case": "wrapper_extreme_cap_diagnostic_not_MPC_mode-r384000-x8-b32-late-targets",
+        "phase": "active",
+        "late_targets": true,
+        "config": {
+          "profile": "wrapper_extreme_cap_diagnostic_not_MPC_mode",
+          "host_rate": 384000,
+          "oversampling": 8,
+          "block": 32
+        },
+        "max_ns": {
+          "H2": 59750,
+          "H3": 70625,
+          "carry": 55208
+        },
+        "median_ns": {
+          "H2": 47375.0,
+          "H3": 46521.0,
+          "carry": 47354.5
+        },
+        "deadline_ns": 83333.33333333333,
+        "headroom_limit_ns": 71541.66666666666,
+        "H2_baseline_meets_deadline": true,
+        "carry_meets_deadline": true,
+        "carry_keeps_half_H2_headroom": true,
+        "pass": true
+      }
+    ]
+  },
+  "shorter_prefixes": {
+    "captures": 882,
+    "all_audio_exact_to_H3": true,
+    "all_deadlines_pass": false,
+    "all_half_headroom_pass": false,
+    "MPC_hardware_timing": false,
+    "conditions": [
+      {
+        "case": "wrapper_MPC_documented-r44100-x1-b32",
+        "prefix_frames": 192,
+        "prefix_ms": 4.353741496598639,
+        "maximum_ns": {
+          "H2": 5542,
+          "H3": 7625,
+          "certified": 7125
+        },
+        "deadline_ns": 725623.5827664399,
+        "certified_meets_deadline": true,
+        "certified_keeps_half_H2_headroom": true
+      },
+      {
+        "case": "wrapper_MPC_documented-r44100-x1-b32",
+        "prefix_frames": 864,
+        "prefix_ms": 19.591836734693878,
+        "maximum_ns": {
+          "H2": 5458,
+          "H3": 16000,
+          "certified": 14166
+        },
+        "deadline_ns": 725623.5827664399,
+        "certified_meets_deadline": true,
+        "certified_keeps_half_H2_headroom": true
+      },
+      {
+        "case": "wrapper_MPC_documented-r44100-x1-b32",
+        "prefix_frames": 1760,
+        "prefix_ms": 39.909297052154194,
+        "maximum_ns": {
+          "H2": 5250,
+          "H3": 27125,
+          "certified": 12208
+        },
+        "deadline_ns": 725623.5827664399,
+        "certified_meets_deadline": true,
+        "certified_keeps_half_H2_headroom": true
+      },
+      {
+        "case": "wrapper_MPC_documented-r44100-x1-b32",
+        "prefix_frames": 3520,
+        "prefix_ms": 79.81859410430839,
+        "maximum_ns": {
+          "H2": 5250,
+          "H3": 51500,
+          "certified": 16916
+        },
+        "deadline_ns": 725623.5827664399,
+        "certified_meets_deadline": true,
+        "certified_keeps_half_H2_headroom": true
+      },
+      {
+        "case": "wrapper_MPC_documented-r44100-x1-b32",
+        "prefix_frames": 5280,
+        "prefix_ms": 119.72789115646258,
+        "maximum_ns": {
+          "H2": 5708,
+          "H3": 74125,
+          "certified": 22542
+        },
+        "deadline_ns": 725623.5827664399,
+        "certified_meets_deadline": true,
+        "certified_keeps_half_H2_headroom": true
+      },
+      {
+        "case": "wrapper_MPC_documented-r44100-x1-b32",
+        "prefix_frames": 7936,
+        "prefix_ms": 179.95464852607708,
+        "maximum_ns": {
+          "H2": 5500,
+          "H3": 70875,
+          "certified": 21125
+        },
+        "deadline_ns": 725623.5827664399,
+        "certified_meets_deadline": true,
+        "certified_keeps_half_H2_headroom": true
+      },
+      {
+        "case": "wrapper_MPC_documented-r44100-x1-b32",
+        "prefix_frames": 11008,
+        "prefix_ms": 249.61451247165533,
+        "maximum_ns": {
+          "H2": 6125,
+          "H3": 69792,
+          "certified": 21750
+        },
+        "deadline_ns": 725623.5827664399,
+        "certified_meets_deadline": true,
+        "certified_keeps_half_H2_headroom": true
+      },
+      {
+        "case": "wrapper_48k_compatibility-r48000-x1-b32",
+        "prefix_frames": 224,
+        "prefix_ms": 4.666666666666667,
+        "maximum_ns": {
+          "H2": 4625,
+          "H3": 8333,
+          "certified": 6500
+        },
+        "deadline_ns": 666666.6666666666,
+        "certified_meets_deadline": true,
+        "certified_keeps_half_H2_headroom": true
+      },
+      {
+        "case": "wrapper_48k_compatibility-r48000-x1-b32",
+        "prefix_frames": 960,
+        "prefix_ms": 20.0,
+        "maximum_ns": {
+          "H2": 7417,
+          "H3": 31000,
+          "certified": 9834
+        },
+        "deadline_ns": 666666.6666666666,
+        "certified_meets_deadline": true,
+        "certified_keeps_half_H2_headroom": true
+      },
+      {
+        "case": "wrapper_48k_compatibility-r48000-x1-b32",
+        "prefix_frames": 1920,
+        "prefix_ms": 40.0,
+        "maximum_ns": {
+          "H2": 8167,
+          "H3": 38208,
+          "certified": 16250
+        },
+        "deadline_ns": 666666.6666666666,
+        "certified_meets_deadline": true,
+        "certified_keeps_half_H2_headroom": true
+      },
+      {
+        "case": "wrapper_48k_compatibility-r48000-x1-b32",
+        "prefix_frames": 3840,
+        "prefix_ms": 80.0,
+        "maximum_ns": {
+          "H2": 6584,
+          "H3": 70708,
+          "certified": 23792
+        },
+        "deadline_ns": 666666.6666666666,
+        "certified_meets_deadline": true,
+        "certified_keeps_half_H2_headroom": true
+      },
+      {
+        "case": "wrapper_48k_compatibility-r48000-x1-b32",
+        "prefix_frames": 5760,
+        "prefix_ms": 120.0,
+        "maximum_ns": {
+          "H2": 5500,
+          "H3": 72625,
+          "certified": 26209
+        },
+        "deadline_ns": 666666.6666666666,
+        "certified_meets_deadline": true,
+        "certified_keeps_half_H2_headroom": true
+      },
+      {
+        "case": "wrapper_48k_compatibility-r48000-x1-b32",
+        "prefix_frames": 8640,
+        "prefix_ms": 180.0,
+        "maximum_ns": {
+          "H2": 5208,
+          "H3": 90459,
+          "certified": 26375
+        },
+        "deadline_ns": 666666.6666666666,
+        "certified_meets_deadline": true,
+        "certified_keeps_half_H2_headroom": true
+      },
+      {
+        "case": "wrapper_48k_compatibility-r48000-x1-b32",
+        "prefix_frames": 12000,
+        "prefix_ms": 250.0,
+        "maximum_ns": {
+          "H2": 6375,
+          "H3": 113375,
+          "certified": 29333
+        },
+        "deadline_ns": 666666.6666666666,
+        "certified_meets_deadline": true,
+        "certified_keeps_half_H2_headroom": true
+      },
+      {
+        "case": "wrapper_MPC_documented-r44100-x8-b32",
+        "prefix_frames": 192,
+        "prefix_ms": 4.353741496598639,
+        "maximum_ns": {
+          "H2": 49875,
+          "H3": 99000,
+          "certified": 57208
+        },
+        "deadline_ns": 725623.5827664399,
+        "certified_meets_deadline": true,
+        "certified_keeps_half_H2_headroom": true
+      },
+      {
+        "case": "wrapper_MPC_documented-r44100-x8-b32",
+        "prefix_frames": 864,
+        "prefix_ms": 19.591836734693878,
+        "maximum_ns": {
+          "H2": 67584,
+          "H3": 201500,
+          "certified": 101041
+        },
+        "deadline_ns": 725623.5827664399,
+        "certified_meets_deadline": true,
+        "certified_keeps_half_H2_headroom": true
+      },
+      {
+        "case": "wrapper_MPC_documented-r44100-x8-b32",
+        "prefix_frames": 1760,
+        "prefix_ms": 39.909297052154194,
+        "maximum_ns": {
+          "H2": 58959,
+          "H3": 295542,
+          "certified": 132041
+        },
+        "deadline_ns": 725623.5827664399,
+        "certified_meets_deadline": true,
+        "certified_keeps_half_H2_headroom": true
+      },
+      {
+        "case": "wrapper_MPC_documented-r44100-x8-b32",
+        "prefix_frames": 3520,
+        "prefix_ms": 79.81859410430839,
+        "maximum_ns": {
+          "H2": 71625,
+          "H3": 443500,
+          "certified": 134292
+        },
+        "deadline_ns": 725623.5827664399,
+        "certified_meets_deadline": true,
+        "certified_keeps_half_H2_headroom": true
+      },
+      {
+        "case": "wrapper_MPC_documented-r44100-x8-b32",
+        "prefix_frames": 5280,
+        "prefix_ms": 119.72789115646258,
+        "maximum_ns": {
+          "H2": 45917,
+          "H3": 513375,
+          "certified": 135542
+        },
+        "deadline_ns": 725623.5827664399,
+        "certified_meets_deadline": true,
+        "certified_keeps_half_H2_headroom": true
+      },
+      {
+        "case": "wrapper_MPC_documented-r44100-x8-b32",
+        "prefix_frames": 7936,
+        "prefix_ms": 179.95464852607708,
+        "maximum_ns": {
+          "H2": 52667,
+          "H3": 510125,
+          "certified": 133834
+        },
+        "deadline_ns": 725623.5827664399,
+        "certified_meets_deadline": true,
+        "certified_keeps_half_H2_headroom": true
+      },
+      {
+        "case": "wrapper_MPC_documented-r44100-x8-b32",
+        "prefix_frames": 11008,
+        "prefix_ms": 249.61451247165533,
+        "maximum_ns": {
+          "H2": 51875,
+          "H3": 496875,
+          "certified": 138084
+        },
+        "deadline_ns": 725623.5827664399,
+        "certified_meets_deadline": true,
+        "certified_keeps_half_H2_headroom": true
+      },
+      {
+        "case": "raw_full_ABI-r192000-x1-b32",
+        "prefix_frames": 960,
+        "prefix_ms": 5.0,
+        "maximum_ns": {
+          "H2": 6709,
+          "H3": 16083,
+          "certified": 7083
+        },
+        "deadline_ns": 166666.66666666666,
+        "certified_meets_deadline": true,
+        "certified_keeps_half_H2_headroom": true
+      },
+      {
+        "case": "raw_full_ABI-r192000-x1-b32",
+        "prefix_frames": 3840,
+        "prefix_ms": 20.0,
+        "maximum_ns": {
+          "H2": 3416,
+          "H3": 67458,
+          "certified": 15583
+        },
+        "deadline_ns": 166666.66666666666,
+        "certified_meets_deadline": true,
+        "certified_keeps_half_H2_headroom": true
+      },
+      {
+        "case": "raw_full_ABI-r192000-x1-b32",
+        "prefix_frames": 7680,
+        "prefix_ms": 40.0,
+        "maximum_ns": {
+          "H2": 3292,
+          "H3": 104166,
+          "certified": 29333
+        },
+        "deadline_ns": 166666.66666666666,
+        "certified_meets_deadline": true,
+        "certified_keeps_half_H2_headroom": true
+      },
+      {
+        "case": "raw_full_ABI-r192000-x1-b32",
+        "prefix_frames": 15360,
+        "prefix_ms": 80.0,
+        "maximum_ns": {
+          "H2": 3167,
+          "H3": 189333,
+          "certified": 59750
+        },
+        "deadline_ns": 166666.66666666666,
+        "certified_meets_deadline": true,
+        "certified_keeps_half_H2_headroom": true
+      },
+      {
+        "case": "raw_full_ABI-r192000-x1-b32",
+        "prefix_frames": 23040,
+        "prefix_ms": 120.0,
+        "maximum_ns": {
+          "H2": 3375,
+          "H3": 242375,
+          "certified": 52417
+        },
+        "deadline_ns": 166666.66666666666,
+        "certified_meets_deadline": true,
+        "certified_keeps_half_H2_headroom": true
+      },
+      {
+        "case": "raw_full_ABI-r192000-x1-b32",
+        "prefix_frames": 34560,
+        "prefix_ms": 180.0,
+        "maximum_ns": {
+          "H2": 7208,
+          "H3": 257208,
+          "certified": 54291
+        },
+        "deadline_ns": 166666.66666666666,
+        "certified_meets_deadline": true,
+        "certified_keeps_half_H2_headroom": true
+      },
+      {
+        "case": "raw_full_ABI-r192000-x1-b32",
+        "prefix_frames": 48000,
+        "prefix_ms": 250.0,
+        "maximum_ns": {
+          "H2": 3667,
+          "H3": 255375,
+          "certified": 49833
+        },
+        "deadline_ns": 166666.66666666666,
+        "certified_meets_deadline": true,
+        "certified_keeps_half_H2_headroom": true
+      },
+      {
+        "case": "raw_full_ABI-r384000-x1-b32",
+        "prefix_frames": 1920,
+        "prefix_ms": 5.0,
+        "maximum_ns": {
+          "H2": 3209,
+          "H3": 31291,
+          "certified": 12125
+        },
+        "deadline_ns": 83333.33333333333,
+        "certified_meets_deadline": true,
+        "certified_keeps_half_H2_headroom": true
+      },
+      {
+        "case": "raw_full_ABI-r384000-x1-b32",
+        "prefix_frames": 7680,
+        "prefix_ms": 20.0,
+        "maximum_ns": {
+          "H2": 3042,
+          "H3": 98083,
+          "certified": 24958
+        },
+        "deadline_ns": 83333.33333333333,
+        "certified_meets_deadline": true,
+        "certified_keeps_half_H2_headroom": true
+      },
+      {
+        "case": "raw_full_ABI-r384000-x1-b32",
+        "prefix_frames": 15360,
+        "prefix_ms": 40.0,
+        "maximum_ns": {
+          "H2": 3125,
+          "H3": 197000,
+          "certified": 53959
+        },
+        "deadline_ns": 83333.33333333333,
+        "certified_meets_deadline": true,
+        "certified_keeps_half_H2_headroom": false
+      },
+      {
+        "case": "raw_full_ABI-r384000-x1-b32",
+        "prefix_frames": 30720,
+        "prefix_ms": 80.0,
+        "maximum_ns": {
+          "H2": 3583,
+          "H3": 377375,
+          "certified": 84583
+        },
+        "deadline_ns": 83333.33333333333,
+        "certified_meets_deadline": false,
+        "certified_keeps_half_H2_headroom": false
+      },
+      {
+        "case": "raw_full_ABI-r384000-x1-b32",
+        "prefix_frames": 46080,
+        "prefix_ms": 120.0,
+        "maximum_ns": {
+          "H2": 3542,
+          "H3": 462042,
+          "certified": 85292
+        },
+        "deadline_ns": 83333.33333333333,
+        "certified_meets_deadline": false,
+        "certified_keeps_half_H2_headroom": false
+      },
+      {
+        "case": "raw_full_ABI-r384000-x1-b32",
+        "prefix_frames": 69120,
+        "prefix_ms": 180.0,
+        "maximum_ns": {
+          "H2": 3250,
+          "H3": 459959,
+          "certified": 93250
+        },
+        "deadline_ns": 83333.33333333333,
+        "certified_meets_deadline": false,
+        "certified_keeps_half_H2_headroom": false
+      },
+      {
+        "case": "raw_full_ABI-r384000-x1-b32",
+        "prefix_frames": 96000,
+        "prefix_ms": 250.0,
+        "maximum_ns": {
+          "H2": 3166,
+          "H3": 485416,
+          "certified": 80959
+        },
+        "deadline_ns": 83333.33333333333,
+        "certified_meets_deadline": true,
+        "certified_keeps_half_H2_headroom": false
+      },
+      {
+        "case": "wrapper_extreme_cap_diagnostic_not_MPC_mode-r384000-x8-b32",
+        "prefix_frames": 1920,
+        "prefix_ms": 5.0,
+        "maximum_ns": {
+          "H2": 52125,
+          "H3": 243208,
+          "certified": 92209
+        },
+        "deadline_ns": 83333.33333333333,
+        "certified_meets_deadline": false,
+        "certified_keeps_half_H2_headroom": false
+      },
+      {
+        "case": "wrapper_extreme_cap_diagnostic_not_MPC_mode-r384000-x8-b32",
+        "prefix_frames": 7680,
+        "prefix_ms": 20.0,
+        "maximum_ns": {
+          "H2": 49167,
+          "H3": 854833,
+          "certified": 186958
+        },
+        "deadline_ns": 83333.33333333333,
+        "certified_meets_deadline": false,
+        "certified_keeps_half_H2_headroom": false
+      },
+      {
+        "case": "wrapper_extreme_cap_diagnostic_not_MPC_mode-r384000-x8-b32",
+        "prefix_frames": 15360,
+        "prefix_ms": 40.0,
+        "maximum_ns": {
+          "H2": 52417,
+          "H3": 1648125,
+          "certified": 248833
+        },
+        "deadline_ns": 83333.33333333333,
+        "certified_meets_deadline": false,
+        "certified_keeps_half_H2_headroom": false
+      },
+      {
+        "case": "wrapper_extreme_cap_diagnostic_not_MPC_mode-r384000-x8-b32",
+        "prefix_frames": 30720,
+        "prefix_ms": 80.0,
+        "maximum_ns": {
+          "H2": 53333,
+          "H3": 2729208,
+          "certified": 267583
+        },
+        "deadline_ns": 83333.33333333333,
+        "certified_meets_deadline": false,
+        "certified_keeps_half_H2_headroom": false
+      },
+      {
+        "case": "wrapper_extreme_cap_diagnostic_not_MPC_mode-r384000-x8-b32",
+        "prefix_frames": 46080,
+        "prefix_ms": 120.0,
+        "maximum_ns": {
+          "H2": 61417,
+          "H3": 3069166,
+          "certified": 255125
+        },
+        "deadline_ns": 83333.33333333333,
+        "certified_meets_deadline": false,
+        "certified_keeps_half_H2_headroom": false
+      },
+      {
+        "case": "wrapper_extreme_cap_diagnostic_not_MPC_mode-r384000-x8-b32",
+        "prefix_frames": 69120,
+        "prefix_ms": 180.0,
+        "maximum_ns": {
+          "H2": 50500,
+          "H3": 3031625,
+          "certified": 188750
+        },
+        "deadline_ns": 83333.33333333333,
+        "certified_meets_deadline": false,
+        "certified_keeps_half_H2_headroom": false
+      },
+      {
+        "case": "wrapper_extreme_cap_diagnostic_not_MPC_mode-r384000-x8-b32",
+        "prefix_frames": 96000,
+        "prefix_ms": 250.0,
+        "maximum_ns": {
+          "H2": 53875,
+          "H3": 3115292,
+          "certified": 50375
+        },
+        "deadline_ns": 83333.33333333333,
+        "certified_meets_deadline": true,
+        "certified_keeps_half_H2_headroom": true
+      }
+    ]
+  },
+  "isolated_controls": {
+    "capture_count": 504,
+    "all_audio_exact_to_H3": true,
+    "all_deadlines_pass": false,
+    "all_half_headroom_pass": false,
+    "native_ARM_Mac_not_MPC_hardware": true,
+    "conditions": [
+      {
+        "case": "wrapper_MPC_documented-r44100-x1-b32",
+        "pattern": "gain_only",
+        "prefix_frames": 864,
+        "prefix_ms": 19.591836734693878,
+        "max_ns": {
+          "H2": 5333,
+          "H3": 18083,
+          "optimized": 11334
+        },
+        "deadline_ns": 725623.5827664399,
+        "optimized_meets_deadline": true,
+        "optimized_keeps_half_H2_headroom": true
+      },
+      {
+        "case": "wrapper_MPC_documented-r44100-x1-b32",
+        "pattern": "gain_only",
+        "prefix_frames": 3520,
+        "prefix_ms": 79.81859410430839,
+        "max_ns": {
+          "H2": 5375,
+          "H3": 60583,
+          "optimized": 18500
+        },
+        "deadline_ns": 725623.5827664399,
+        "optimized_meets_deadline": true,
+        "optimized_keeps_half_H2_headroom": true
+      },
+      {
+        "case": "wrapper_MPC_documented-r44100-x1-b32",
+        "pattern": "gain_only",
+        "prefix_frames": 7936,
+        "prefix_ms": 179.95464852607708,
+        "max_ns": {
+          "H2": 6250,
+          "H3": 79500,
+          "optimized": 21167
+        },
+        "deadline_ns": 725623.5827664399,
+        "optimized_meets_deadline": true,
+        "optimized_keeps_half_H2_headroom": true
+      },
+      {
+        "case": "wrapper_MPC_documented-r44100-x1-b32",
+        "pattern": "fatness_only",
+        "prefix_frames": 864,
+        "prefix_ms": 19.591836734693878,
+        "max_ns": {
+          "H2": 6084,
+          "H3": 16625,
+          "optimized": 11625
+        },
+        "deadline_ns": 725623.5827664399,
+        "optimized_meets_deadline": true,
+        "optimized_keeps_half_H2_headroom": true
+      },
+      {
+        "case": "wrapper_MPC_documented-r44100-x1-b32",
+        "pattern": "fatness_only",
+        "prefix_frames": 3520,
+        "prefix_ms": 79.81859410430839,
+        "max_ns": {
+          "H2": 7417,
+          "H3": 89292,
+          "optimized": 18750
+        },
+        "deadline_ns": 725623.5827664399,
+        "optimized_meets_deadline": true,
+        "optimized_keeps_half_H2_headroom": true
+      },
+      {
+        "case": "wrapper_MPC_documented-r44100-x1-b32",
+        "pattern": "fatness_only",
+        "prefix_frames": 7936,
+        "prefix_ms": 179.95464852607708,
+        "max_ns": {
+          "H2": 7583,
+          "H3": 95959,
+          "optimized": 36250
+        },
+        "deadline_ns": 725623.5827664399,
+        "optimized_meets_deadline": true,
+        "optimized_keeps_half_H2_headroom": true
+      },
+      {
+        "case": "wrapper_MPC_documented-r44100-x8-b32",
+        "pattern": "gain_only",
+        "prefix_frames": 864,
+        "prefix_ms": 19.591836734693878,
+        "max_ns": {
+          "H2": 61334,
+          "H3": 201875,
+          "optimized": 86333
+        },
+        "deadline_ns": 725623.5827664399,
+        "optimized_meets_deadline": true,
+        "optimized_keeps_half_H2_headroom": true
+      },
+      {
+        "case": "wrapper_MPC_documented-r44100-x8-b32",
+        "pattern": "gain_only",
+        "prefix_frames": 3520,
+        "prefix_ms": 79.81859410430839,
+        "max_ns": {
+          "H2": 58250,
+          "H3": 485167,
+          "optimized": 154958
+        },
+        "deadline_ns": 725623.5827664399,
+        "optimized_meets_deadline": true,
+        "optimized_keeps_half_H2_headroom": true
+      },
+      {
+        "case": "wrapper_MPC_documented-r44100-x8-b32",
+        "pattern": "gain_only",
+        "prefix_frames": 7936,
+        "prefix_ms": 179.95464852607708,
+        "max_ns": {
+          "H2": 57958,
+          "H3": 473625,
+          "optimized": 130917
+        },
+        "deadline_ns": 725623.5827664399,
+        "optimized_meets_deadline": true,
+        "optimized_keeps_half_H2_headroom": true
+      },
+      {
+        "case": "wrapper_MPC_documented-r44100-x8-b32",
+        "pattern": "fatness_only",
+        "prefix_frames": 864,
+        "prefix_ms": 19.591836734693878,
+        "max_ns": {
+          "H2": 67333,
+          "H3": 206584,
+          "optimized": 97584
+        },
+        "deadline_ns": 725623.5827664399,
+        "optimized_meets_deadline": true,
+        "optimized_keeps_half_H2_headroom": true
+      },
+      {
+        "case": "wrapper_MPC_documented-r44100-x8-b32",
+        "pattern": "fatness_only",
+        "prefix_frames": 3520,
+        "prefix_ms": 79.81859410430839,
+        "max_ns": {
+          "H2": 64125,
+          "H3": 443083,
+          "optimized": 137041
+        },
+        "deadline_ns": 725623.5827664399,
+        "optimized_meets_deadline": true,
+        "optimized_keeps_half_H2_headroom": true
+      },
+      {
+        "case": "wrapper_MPC_documented-r44100-x8-b32",
+        "pattern": "fatness_only",
+        "prefix_frames": 7936,
+        "prefix_ms": 179.95464852607708,
+        "max_ns": {
+          "H2": 52959,
+          "H3": 494750,
+          "optimized": 171042
+        },
+        "deadline_ns": 725623.5827664399,
+        "optimized_meets_deadline": true,
+        "optimized_keeps_half_H2_headroom": true
+      },
+      {
+        "case": "raw_full_ABI-r192000-x1-b32",
+        "pattern": "gain_only",
+        "prefix_frames": 3840,
+        "prefix_ms": 20.0,
+        "max_ns": {
+          "H2": 3167,
+          "H3": 56334,
+          "optimized": 17292
+        },
+        "deadline_ns": 166666.66666666666,
+        "optimized_meets_deadline": true,
+        "optimized_keeps_half_H2_headroom": true
+      },
+      {
+        "case": "raw_full_ABI-r192000-x1-b32",
+        "pattern": "gain_only",
+        "prefix_frames": 15360,
+        "prefix_ms": 80.0,
+        "max_ns": {
+          "H2": 3459,
+          "H3": 200542,
+          "optimized": 44917
+        },
+        "deadline_ns": 166666.66666666666,
+        "optimized_meets_deadline": true,
+        "optimized_keeps_half_H2_headroom": true
+      },
+      {
+        "case": "raw_full_ABI-r192000-x1-b32",
+        "pattern": "gain_only",
+        "prefix_frames": 34560,
+        "prefix_ms": 180.0,
+        "max_ns": {
+          "H2": 3416,
+          "H3": 246750,
+          "optimized": 50542
+        },
+        "deadline_ns": 166666.66666666666,
+        "optimized_meets_deadline": true,
+        "optimized_keeps_half_H2_headroom": true
+      },
+      {
+        "case": "raw_full_ABI-r192000-x1-b32",
+        "pattern": "fatness_only",
+        "prefix_frames": 3840,
+        "prefix_ms": 20.0,
+        "max_ns": {
+          "H2": 2959,
+          "H3": 51625,
+          "optimized": 17292
+        },
+        "deadline_ns": 166666.66666666666,
+        "optimized_meets_deadline": true,
+        "optimized_keeps_half_H2_headroom": true
+      },
+      {
+        "case": "raw_full_ABI-r192000-x1-b32",
+        "pattern": "fatness_only",
+        "prefix_frames": 15360,
+        "prefix_ms": 80.0,
+        "max_ns": {
+          "H2": 3000,
+          "H3": 193792,
+          "optimized": 52084
+        },
+        "deadline_ns": 166666.66666666666,
+        "optimized_meets_deadline": true,
+        "optimized_keeps_half_H2_headroom": true
+      },
+      {
+        "case": "raw_full_ABI-r192000-x1-b32",
+        "pattern": "fatness_only",
+        "prefix_frames": 34560,
+        "prefix_ms": 180.0,
+        "max_ns": {
+          "H2": 3167,
+          "H3": 248041,
+          "optimized": 87958
+        },
+        "deadline_ns": 166666.66666666666,
+        "optimized_meets_deadline": true,
+        "optimized_keeps_half_H2_headroom": false
+      },
+      {
+        "case": "raw_full_ABI-r384000-x1-b32",
+        "pattern": "gain_only",
+        "prefix_frames": 7680,
+        "prefix_ms": 20.0,
+        "max_ns": {
+          "H2": 3292,
+          "H3": 102417,
+          "optimized": 27625
+        },
+        "deadline_ns": 83333.33333333333,
+        "optimized_meets_deadline": true,
+        "optimized_keeps_half_H2_headroom": true
+      },
+      {
+        "case": "raw_full_ABI-r384000-x1-b32",
+        "pattern": "gain_only",
+        "prefix_frames": 30720,
+        "prefix_ms": 80.0,
+        "max_ns": {
+          "H2": 3458,
+          "H3": 387291,
+          "optimized": 87917
+        },
+        "deadline_ns": 83333.33333333333,
+        "optimized_meets_deadline": false,
+        "optimized_keeps_half_H2_headroom": false
+      },
+      {
+        "case": "raw_full_ABI-r384000-x1-b32",
+        "pattern": "gain_only",
+        "prefix_frames": 69120,
+        "prefix_ms": 180.0,
+        "max_ns": {
+          "H2": 3500,
+          "H3": 480875,
+          "optimized": 92500
+        },
+        "deadline_ns": 83333.33333333333,
+        "optimized_meets_deadline": false,
+        "optimized_keeps_half_H2_headroom": false
+      },
+      {
+        "case": "raw_full_ABI-r384000-x1-b32",
+        "pattern": "fatness_only",
+        "prefix_frames": 7680,
+        "prefix_ms": 20.0,
+        "max_ns": {
+          "H2": 3125,
+          "H3": 100500,
+          "optimized": 41000
+        },
+        "deadline_ns": 83333.33333333333,
+        "optimized_meets_deadline": true,
+        "optimized_keeps_half_H2_headroom": true
+      },
+      {
+        "case": "raw_full_ABI-r384000-x1-b32",
+        "pattern": "fatness_only",
+        "prefix_frames": 30720,
+        "prefix_ms": 80.0,
+        "max_ns": {
+          "H2": 3375,
+          "H3": 389042,
+          "optimized": 94000
+        },
+        "deadline_ns": 83333.33333333333,
+        "optimized_meets_deadline": false,
+        "optimized_keeps_half_H2_headroom": false
+      },
+      {
+        "case": "raw_full_ABI-r384000-x1-b32",
+        "pattern": "fatness_only",
+        "prefix_frames": 69120,
+        "prefix_ms": 180.0,
+        "max_ns": {
+          "H2": 3625,
+          "H3": 470042,
+          "optimized": 132375
+        },
+        "deadline_ns": 83333.33333333333,
+        "optimized_meets_deadline": false,
+        "optimized_keeps_half_H2_headroom": false
+      }
+    ]
+  },
+  "adversarial_wake": {
+    "all_pass": true,
+    "cases": 300,
+    "float32_words_per_role": 31817712,
+    "roles_compared": [
+      "original_H3",
+      "optimized_release",
+      "optimized_witness"
+    ],
+    "witness_counts": {
+      "shared_replay": 231,
+      "consumed_by_comp": 135,
+      "discarded_before_comp_wake": 96
+    },
+    "elapsed_seconds": 2.467103832983412,
+    "model_sha256": "f629a682c831303eb20fb2d89a1a481b736d662dac79aefc2ea3a06f772eed38",
+    "no_reference_plugin_capture": true
+  }
+}

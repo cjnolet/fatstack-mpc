@@ -1,0 +1,119 @@
+--- distance/model.cpp
++++ warmup/model.cpp
+@@ -207,6 +207,20 @@
+ inline Pair pair(float a,float ta,float b,float tb,float d,uint64_t n){
+     if(!std::isfinite(a)||!std::isfinite(ta)||!std::isfinite(b)||!std::isfinite(tb)||!std::isfinite(d))
+         return {literal(a,ta,d,n),literal(b,tb,d,n)};
++#if defined(__clang__) && __has_builtin(__builtin_elementwise_fma)
++    typedef float Float2 __attribute__((ext_vector_type(2)));
++    Float2 state={a,b};const Float2 targets={ta,tb},decays={d,d};
++    while(n){
++        const uint64_t count=std::min(n,uint64_t(16));
++        for(uint64_t i=1;i<count;++i){const Float2 difference=state-targets;state=__builtin_elementwise_fma(decays,difference,targets);}
++        const Float2 previous=state,difference=state-targets;
++        state=__builtin_elementwise_fma(decays,difference,targets);
++        state=(state==previous)?targets:state;
++        n-=count;
++        a=state[0];b=state[1];
++        if(std::memcmp(&a,&ta,4)==0&&std::memcmp(&b,&tb,4)==0)break;
++    }
++#else
+     while(n){
+         const uint64_t count=std::min(n,uint64_t(16));
+         for(uint64_t i=1;i<count;++i){a=std::fma(d,a-ta,ta);b=std::fma(d,b-tb,tb);}
+@@ -217,6 +231,7 @@
+         n-=count;
+         if(std::memcmp(&a,&ta,4)==0&&std::memcmp(&b,&tb,4)==0)break;
+     }
++#endif
+     return {a,b};
+ }
+ }
+@@ -226,8 +241,8 @@
+ inline float value(uint32_t b){float x;std::memcpy(&x,&b,4);return x;}
+ inline uint32_t rounded(uint32_t distance,uint32_t mantissa,uint32_t parity){
+     const uint64_t p=uint64_t(distance)*mantissa;
+-    uint32_t q=uint32_t(p>>24);const uint32_t r=uint32_t(p)&0xffffffu;
+-    if(r>0x800000u||(r==0x800000u&&((q^parity)&1)))++q;
++    uint32_t q=uint32_t((p+0x800000u)>>24);
++    if((p&0xffffffu)==0x800000u&&((q^parity)&1))--q;
+     return q;
+ }
+ inline uint32_t lower(uint32_t distance,uint32_t stride,uint32_t a,uint32_t parity){
+@@ -242,6 +257,9 @@
+         if(q==distance||q==0)return 0; // Original stagnation snap / exact target.
+         if(steps==1)return q;
+         const uint32_t stride=distance-q;
++        if(uint64_t(stride)*a>(uint64_t(1)<<20)){
++            distance=q;--steps;continue;
++        }
+         if(!(stride&1)){
+             const uint32_t bound=lower(distance,stride,a,targetParity);
+             const uint64_t n=std::min(steps,uint64_t((distance-bound)/stride)+1);
+@@ -364,6 +382,12 @@
+     state=at(r.exponent,last);return 2*pairs;
+ }
+ 
++inline bool ready(float state,float target,float decay){
++    if(bits(state)==bits(target))return true;
++    if(state<0&&target<0){state=-state;target=-target;}
++    return expBits(decay)==0x3f000000u&&positive(state)&&positive(target)
++        &&expBits(state)==expBits(target)&&expBits(state)>=(24u<<23);
++}
+ inline float steps(float seed,float target,float decay,uint64_t count){
+     static_assert(sizeof(float)==4&&std::numeric_limits<float>::is_iec559,"IEEE binary32 required");
+     if(!count)return seed;
+@@ -380,12 +404,7 @@
+     const bool useRegions=normalDecay && coefficient<=2048u;
+     while(count){
+         if(normalDecay&&positive(state)&&positive(target)&&expBits(state)==expBits(target)&&expBits(state)>=(24u<<23)){
+-            const float next=std::fma(decay,state-target,target);
+-            const uint64_t stride=uint64_t(std::abs(index(state)-index(next)));
+-            if(!stride){state=target;break;}
+-            if(stride*coefficient<=(uint64_t(1)<<20)){
+-                state=distanceReplay::steps(state,target,decay,count);break;
+-            }
++            state=distanceReplay::steps(state,target,decay,count);break;
+         }
+         const uint64_t burst=std::min(count,uint64_t(16));
+         for(uint64_t i=1;i<burst;++i)state=std::fma(decay,state-target,target);
+@@ -430,11 +449,7 @@
+         consumed+=count;
+         const float gain=state[0];
+         if(std::memcmp(&gain,&gainTarget,4)==0)break;
+-        if(consumed<steps&&integerReplay::positive(std::abs(gain))&&integerReplay::expBits(gain)==integerReplay::expBits(gainTarget)){
+-            const float s=std::abs(gain),t=std::abs(gainTarget),next=std::fma(decay,s-t,t);
+-            const uint64_t stride=uint64_t(std::abs(integerReplay::index(s)-integerReplay::index(next)));
+-            if(stride*coefficient<=(uint64_t(1)<<20))break;
+-        }
++        if(consumed<steps&&integerReplay::ready(gain,gainTarget,decay))break;
+         if(consumed<steps&&coefficient>0&&coefficient<=2048){
+             const float s=std::abs(gain),t=std::abs(gainTarget),q=s-t;
+             const float next=std::fma(decay,q,t);
+@@ -461,7 +476,7 @@
+ float smoothFloatSteps(float seed, float target, float decay, uint64_t steps) {
+     static_assert(sizeof(float)==4, "Exact control replay requires 32-bit float words.");
+     if(replayDefinitelyAbsorbed(seed,target,decay,steps)) return target;
+-    return batchReplay::steps(seed,target,decay,steps);
++    return integerReplay::steps(seed,target,decay,steps);
+ }
+ struct ReplayPair {float first,second;};
+ inline ReplayPair replayPair(float seedA,float targetA,float seedB,float targetB,float decay,uint64_t steps) {
+@@ -471,8 +486,15 @@
+     if(doneA&&doneB)return {targetA,targetB};
+     if(doneA)return {targetA,integerReplay::steps(seedB,targetB,decay,steps)};
+     if(doneB)return {integerReplay::steps(seedA,targetA,decay,steps),targetB};
+-    const auto pair=batchReplay::pair(doneA?targetA:seedA,targetA,doneB?targetB:seedB,targetB,decay,steps);
+-    return {pair.a,pair.b};
++    float a=seedA,b=seedB;
++    while(steps){
++        if(integerReplay::ready(a,targetA,decay)&&integerReplay::ready(b,targetB,decay))
++            return {integerReplay::steps(a,targetA,decay,steps),integerReplay::steps(b,targetB,decay,steps)};
++        const uint64_t count=std::min(steps,uint64_t(64));
++        const auto pair=batchReplay::pair(a,targetA,b,targetB,decay,count);
++        a=pair.a;b=pair.b;steps-=count;
++    }
++    return {a,b};
+ }
+ }
+ 

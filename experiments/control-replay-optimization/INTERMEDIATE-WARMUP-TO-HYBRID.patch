@@ -1,0 +1,15 @@
+--- warmup/model.cpp
++++ hybrid/model.cpp
+@@ -449,7 +449,11 @@
+         consumed+=count;
+         const float gain=state[0];
+         if(std::memcmp(&gain,&gainTarget,4)==0)break;
+-        if(consumed<steps&&integerReplay::ready(gain,gainTarget,decay))break;
++        if(consumed<steps&&integerReplay::positive(std::abs(gain))&&integerReplay::expBits(gain)==integerReplay::expBits(gainTarget)){
++            const float s=std::abs(gain),t=std::abs(gainTarget),next=std::fma(decay,s-t,t);
++            const uint64_t stride=uint64_t(std::abs(integerReplay::index(s)-integerReplay::index(next)));
++            if(stride*coefficient<=(uint64_t(1)<<20))break;
++        }
+         if(consumed<steps&&coefficient>0&&coefficient<=2048){
+             const float s=std::abs(gain),t=std::abs(gainTarget),q=s-t;
+             const float next=std::fma(decay,q,t);

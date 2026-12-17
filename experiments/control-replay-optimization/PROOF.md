@@ -1,57 +1,75 @@
 # Exact replay optimization: reasoning and scope
 
-This is isolated work. The main checkout, Git index and installed MPC are untouched.
-The original H3 model is SHA-256 `6992c4cf69319d091e82a9c26aaf1653ecc0df0eb93c41a1ebe97da2522765b2`.
-The final candidate combines two optimizations and retains the original replay when neither applies.
+This experiment changes control-state reconstruction, not the audio transfer function. The original H3 source is SHA-256 `6992c4cf69319d091e82a9c26aaf1653ecc0df0eb93c41a1ebe97da2522765b2`. Sample equality below means equality to that experimental model, including its remaining differences from Sausage Fattener.
 
-## 1. Reuse an already computed, identical history
+The original control step is:
 
-The existing Gain, makeup and threshold loops run once per processed frame, even while their audio stage is asleep.
-From reset they start at the same seed words used by H3's replay: 0, 1 and 1 respectively.
-If every prior target word equals the current target, induction over the original smoother proves the live state equals the requested reset-seed replay after the same number of frames.
-
-`ReplayHistory` observes exact target bytes, counts the frames actually processed by each smoother and permanently invalidates reuse after a target-word change. It reuses a state only if its frame count equals that stage's own preceding quiet count. A change back to an old target does not revalidate it. Reset clears the provenance. Counter overflow invalidates it. No current sample is skipped or added; the existing loop supplies the next sample's step as before.
-
-The one-second expiry branch is unchanged. This reuse applies only in the original initial-short-wake branch. It has no audio lookup table, extra worker, lock, allocation, fitted correction or signal delay.
-
-## 2. Certify that the original recurrence has already absorbed the target
-
-The original step is:
-
-```
-q = roundFloat(state - target)
-next = roundFloatFMA(decay, q, target)
-state = (next == state) ? target : next
+```cpp
+q = roundFloat(state - target);
+next = roundFloatFMA(decay, q, target);
+state = next == state ? target : next;
 ```
 
-The target word is absorbing, including its zero sign, after a completed original step reaches it. The certificate uses conservative error/progress bounds to prove that this has happened before N; it does not estimate the output with an exponential or power function.
+The exact target word is absorbing after a completed original step, including signed-zero targets. Zero requested steps return the original seed. The shortcuts apply only to reset-state replay in the inherited initial-short-wake paths. Active audio loops, one-second expiry behavior, stage wake thresholds, reset seeds and signal latency remain unchanged.
 
-Certificate domain: finite seed/target with the same sign (or a zero seed), nonzero magnitudes in `[2^-64, 2^64]`, and the caller's supported binary32 decays from the unchanged 8 kHz to 3.072 MHz prepare logic. Signed-zero targets, opposite nonzero signs and other excluded values retain the original replay. All nonzero relevant differences and FMA results in the proof are normal Float32, so denormal flushing cannot change its rounding bound.
+## Reuse an identical live history
 
-Let epsilon = 2^-24 and gamma = 1 - decay - (1 + decay) * epsilon. The arithmetic forming gamma is exact in binary64 for the supported decays (all greater than 0.98). The explicit gamma/domain guards ensure it is positive with ample margin. For distance e from target magnitude t, the two original rounding boundaries give:
+The Gain, makeup and threshold loops run for every processed frame, including while their audio stage sleeps. Their reset seeds equal H3's reconstruction seeds: 0, 1 and 1. If all preceding target words are identical to the requested target and the frame count equals that stage's preceding quiet count, induction proves the live state equals the reset-seed replay.
+
+`ReplayHistory` tracks exact target bytes and the frames processed by that smoother. A target change permanently invalidates reuse until reset; returning to an old target does not restore it. Counter overflow invalidates it. Each stage checks its own quiet count. The normal processing loop still performs the next sample's step.
+
+## Certify finite-time absorption
+
+The certificate uses bounds on the original Float32 recurrence, not an exponential approximation. Its domain is finite same-sign seed and target (or zero seed), nonzero magnitudes in `[2^-64, 2^64]`, and the unchanged prepare logic's decays for rates from 8 kHz through internal 3.072 MHz. Signed-zero targets, opposite nonzero signs and excluded magnitudes do not receive this certificate.
+
+Let `epsilon = 2^-24` and `gamma = 1 - decay - (1 + decay) * epsilon`. Binary64 computes this gamma exactly for the supported Float32 decays. Domain guards ensure gamma is positive with ample margin. The original subtraction and FMA rounding boundaries give the distance bound:
 
 ```
-e_next <= (1 - gamma) * e + epsilon * t
+e_next <= (1 - gamma) * e + epsilon * abs(target)
 ```
 
-Also, `decay * (1 + epsilon) < 1`, so the raw result rounds inside the closed interval between the two existing Float32 endpoint words. A nonabsorbed step must move strictly toward the target by at least one representable word; a stagnating step returns the target operand itself.
+Also `decay * (1 + epsilon) < 1`, so the raw result rounds within the closed interval between the existing endpoint words. Each nonabsorbed step moves at least one representable word toward the target; stagnation returns the target itself.
 
-Define `box` as the upward-rounded binary64 value of `2 * epsilon * t / gamma`. Outside this box, distance contracts by at least `1 - gamma/2`. The box is invariant once entered. A block of `ceil(1.4/gamma)+2` original steps more than halves the distance because `exp(-0.7) < 1/2`. The code counts the required halvings by exact binary64 divisions by two from an upward-rounded initial distance.
+Define `box` as an upward-rounded binary64 bound on `2 * epsilon * abs(target) / gamma`. Outside this invariant box, distance contracts by at least `1 - gamma/2`. Blocks of `ceil(1.4/gamma)+2` steps more than halve it because `exp(-0.7) < 1/2`. The implementation counts required halvings with exact binary64 divisions by two from an upward-rounded initial distance.
 
-The box is smaller than `t/2`. Float32 spacing throughout it is at least half the target's binade spacing. After entry, `ceil(upward(box/minimumSpacing))+2` further steps suffice: each nonabsorbed step moves at least that spacing; stagnation absorbs immediately. This is a deliberately loose upper bound.
+The box is smaller than half the target magnitude, so Float32 spacing throughout it is at least half the target's binade spacing. After box entry, `ceil(upward(box/minimumSpacing))+2` steps suffice: each remaining step either advances by that spacing or snaps to the target. Only when the requested count meets this conservative finite bound can the certificate return the exact target word.
 
-If requested N is at least the resulting finite integer bound, returning the exact target operand is identical to executing the original replay. Otherwise the original loop executes unchanged. No approximation, truncation of a nonabsorbed trajectory or change to the reset seed occurs.
+## Batch stagnation repair and independent lanes
 
-## 3. Replay the independent makeup and threshold states together
+For supported decays the raw recurrence is monotone and a raw stagnation point remains a stagnation point. The candidate runs raw subtract/FMA steps in batches of up to 16, then checks the last input/output for equality. If stagnation occurred earlier, the raw state remains there until this check and is then replaced by the target. The original per-step rule would already have snapped to that same absorbing target. Otherwise every original arithmetic operation and its result are unchanged. The final batch never exceeds the requested count.
 
-When both provenance checks require replay, the two independent controls share the same compQuiet count. The candidate evaluates their unchanged smoothFloat steps in one loop, in batches of up to eight, instead of separate complete loops. Neither state's values enter the other recurrence. Each final result is therefore the same literal replay by induction.
+The same argument applies independently to explicit Float2 makeup/threshold lanes and Float4 Gain/makeup/threshold lanes. Clang's elementwise FMA preserves each lane's single FMA rounding; scalar fallbacks are retained. Nonfinite batch inputs use literal replay. Zero-length and signed-zero cases are checked separately.
 
-The exact target word is absorbing. Performing up to seven additional target-word operations after one state finishes cannot change its final word, including signed zero. Each absorption certificate can independently replace a lane with its proved final target; the other lane's computation remains unchanged. Checks occur only after a completed batch, and N=0 still returns both original seed words. Ordinary active processing loops are untouched.
+When both compressor controls need replay, Float2 batches advance until both states can use the exact integer distance kernel; each then finishes independently. If one certificate already proves absorption, only the other control is reconstructed.
 
-The source performs this pairing only when both controls need replay. A valid live-history state is not overwritten by an unrelated seed replay. This introduces no SIMD-specific source or architecture requirement; the compiler may execute the independent operations in parallel.
+## Shared speculative replay respects each audio stage
 
-## Limits
+A Float4 replay may compute Gain plus tentative makeup/threshold states while reconstructing Gain. This is allowed only when the compressor is still asleep, both stages have the same prior quiet count, both compressor histories require replay, and Gain itself requires nonabsorbed reconstruction.
 
-Neither shortcut proves a small callback cost for **every** possible prefix and target change. In particular, a target change immediately before a shorter wake can invalidate reuse while N remains below the conservative absorption bound. That case still executes the inherited replay. Additional shorter-prefix timing must be kept separate from the original 0.75-second fixture. Passing the latter alone cannot establish general real-time safety or justify deploying H3.
+Gain's final state is consumed before the real Gain audio stage. Tentative compressor states are consumed only after the compressor's own real wake, with matching quiet count and an exact consumed-step count. Otherwise they are discarded. They cannot force a compressor wake, replace a valid live state, or substitute Gain's wake time for the compressor's. Tests explicitly exercise consumed and discarded partials, delayed compressor wake and a changed target after a discarded partial.
 
-The separate `ExactReplay.h` lattice-run experiment is not included in this candidate. Its construction checks passed, but its fallback costs were still too high in several configurations; those measurements are retained rather than described as a finished fix.
+## Exact integer distance within one binade
+
+For positive normal Float32 state and target in the same binade, subtraction is exact by Sterbenz's lemma. Let `D` be the integer distance between their mantissa indices, `T` the target index's low bit, and `decay = M / 2^24`. The next distance is exactly `M*D/2^24` rounded to the parity selected by T. The implementation uses integer half-up rounding plus an exact-tie parity correction. If the rounded distance equals D, the original stagnation rule makes the next distance zero.
+
+The entry guard requires a Float32 exponent field of at least 24. Even a one-word difference is then normal, avoiding a disagreement with SDK denormal flushing. Negative same-sign controls are mirrored after an initial literal step; in this guarded normal domain sign symmetry is exact.
+
+With `A = 2^24 - M` and stride `k = D - nextD`, the lower constant-stride boundary follows from:
+
+```
+A * D >= 2^24 * k - 2^23
+```
+
+The boundary is inclusive exactly when `((D-k)&1) == T`. An even stride preserves parity. Two odd strides form an even two-step cycle. `DistanceReplay.h` calculates conservative exact run lengths for these parity cases and skips only those runs. For a rapidly changing stride, one exact integer step is cheaper than calculating division-based run bounds; this warmup is also exact and does not skip steps. All products fit within unsigned 64-bit arithmetic for 23-bit mantissa distances.
+
+## General-region constant-stride skipping
+
+Outside a common binade, `IntegerReplay.h` can derive a fixed integer rounding bias for each state-index parity while both the state and rounded subtraction remain in fixed binades. It checks exact representability of the derived constants, integer arithmetic bounds and binade boundaries. Exact floor/ceiling limits bound a constant-stride run; explicit Float32 endpoint operations verify its final boundary. Even strides and two-odd-step cycles are handled separately. This more expensive shortcut is attempted only for small decay coefficients and sufficiently stable strides; otherwise the batched original float steps continue.
+
+## Validation limits
+
+Construction checks compare these kernels with literal replay over supported rates, random targets, signed zeros, step boundaries and exact rounding ties. Full processor checks test both normal and sanitizer builds with distinct original/optimized class names, preventing weak-symbol interposition. Recorded full outputs are compared as Float32 words, with no alignment shift, normalization or fitted delay.
+
+Timing acceptance is separate: the callback deadline is frames divided by host sample rate, with an additional requirement to retain half the observed H2 baseline headroom. The wrapper's 32-frame signal latency grants no extra processing time. Raw latency remains zero. Timings are native ARM Mac proxies, not MPC hardware scheduling measurements. MPC's documented host rate is fixed at 44.1 kHz; high desktop rates and 384 kHz ×8 are separate compatibility/stress cases. Recorded failures remain failures and do not establish their cause.
+
+No output approximation, measured response table, worker, lock or replay-time allocation is introduced. Exact output checks and successful builds do not prove an all-input real-time bound or identity with Sausage Fattener. See RESULTS.json for the current acceptance status.
