@@ -1,0 +1,85 @@
+{
+  "purpose": "Diagnostic actual licensed reference full-waveform callback dependence at96k Color25, not coefficient fitting.",
+  "source": "Unchanged c655 current main, no candidate DSP modification.",
+  "seed": 202612170920,
+  "waveform": "fresh independent stereo multisine+seeded noise+asymmetric decaying transients; 96173 frames; no initial silence; three amplitude regions",
+  "blocks": [
+    31,
+    64,
+    96,
+    127,
+    128,
+    129
+  ],
+  "cases": [
+    {
+      "name": "fixed_F50_C25",
+      "parameters": {
+        "0": 0.5,
+        "1": 0.25,
+        "2": 0.5
+      }
+    },
+    {
+      "name": "fat_auto_C25",
+      "parameters": {
+        "0": 0.0,
+        "1": 0.25,
+        "2": 0.5
+      },
+      "events": [
+        {
+          "frame": 4097,
+          "parameters": {
+            "0": 0.5
+          }
+        },
+        {
+          "frame": 30017,
+          "parameters": {
+            "0": 1.0
+          }
+        },
+        {
+          "frame": 68333,
+          "parameters": {
+            "0": 0.25
+          }
+        }
+      ]
+    },
+    {
+      "name": "color_auto_F50",
+      "parameters": {
+        "0": 0.5,
+        "1": 0.0,
+        "2": 0.5
+      },
+      "events": [
+        {
+          "frame": 4097,
+          "parameters": {
+            "1": 0.25
+          }
+        },
+        {
+          "frame": 30017,
+          "parameters": {
+            "1": 0.75
+          }
+        },
+        {
+          "frame": 68333,
+          "parameters": {
+            "1": 0.25
+          }
+        }
+      ]
+    }
+  ],
+  "repeats": 2,
+  "primary": "All complete raw stereo samples; no lag/gain fitting, alignment, normalization, trimming.",
+  "prospective_interpretation": "Compare all reference callbacks to b128 in same case/repeat and repeat1 to repeat0. Report any bit changes; callback materially explains large errors only if reference cross-block RMS spread is comparable to native/reference RMS, rather than merely tiny rounding. Keep full metrics even if results vary.",
+  "freeze": "source/input/protocol locked before native predictions, all18 predictions locked before first reference acquisition.",
+  "automation_schedule": "public host and native bridge split at exact event frame, then resume block-size chunks from event frame. Color automated case includes C0/C75 portions; separate constant C25 and Fatness automated C25 cases isolate quarter setting."
+}

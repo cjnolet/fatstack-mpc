@@ -1,0 +1,22 @@
+{
+  "hypothesis": "At identified rates the compressor audio and immediately adjacent limiter audio use the two prior isolated Float32 boundary graphs jointly; their paired rounding may explain output differences better than either graph alone.",
+  "candidate": "Exact unmodified edits from prior agents02 compressor Float graph and05 limiter audio graph, jointly on current c655. No other edits.",
+  "unchanged": "Color, HP, parameters, control/envelope math, short/long idle recovery, fallback rate branches and +/-24dB Gain.",
+  "gate": "All159 complete raw RMS and peak nonregression, no lost1e-6 FS pass, finite; all current H0 goldens word exact. Any regression rejects.",
+  "data_status": "All159 are reused selection/regression data, not independent validation.",
+  "scoring": "Full native stereo, no alignment, trimming, normalization or gain fit.",
+  "prior_sources": {
+    "02-float-compressor": {
+      "/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/02-float-compressor/H0.cpp": "bebedec73e662b133d753cf9fd158788d7734a311f5c66e1614b392fe77102dd",
+      "/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/02-float-compressor/H1.cpp": "546497d2d37672ed93fcb8b09fc61103cf73342ff220ef6fce84926752cb74dd",
+      "/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/02-float-compressor/H1.patch": "56e36cf7021691aba51ce1b80963cf60d7c954b95b0dc5446b43e99ef94ab559"
+    },
+    "05-limiter-boundaries": {
+      "/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/05-limiter-boundaries/H0.cpp": "bebedec73e662b133d753cf9fd158788d7734a311f5c66e1614b392fe77102dd",
+      "/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/05-limiter-boundaries/H1.cpp": "0b0df878d2fb7010cc3065477cdd8509176c68bd8e7427aba4cf6f54593ebb77",
+      "/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/05-limiter-boundaries/H1.patch": "4ee480c2e8ae47ed37981cdadba7022bcdd31beb2056db0d621a6b92f552aead"
+    }
+  },
+  "script_sha256": "4b82c2b42fa5f4c1b03e166880114ffae66cf3ae148099572b04f4643e671ec7",
+  "single_candidate": true
+}

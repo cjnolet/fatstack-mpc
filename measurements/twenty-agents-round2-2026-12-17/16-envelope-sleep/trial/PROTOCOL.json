@@ -1,0 +1,11 @@
+{
+  "experiment": "16-envelope-sleep",
+  "hypothesis": "Compressor detector envelope freezes while compressor stage sleeps; active envelope arithmetic is unchanged.",
+  "patch": "Prefix the sole detector envelope recurrence with if(compAwake).",
+  "lifecycle_review": "prepare sets envelope=0; IdleGate begins asleep; begin wakes an entire at-most-64-frame chunk on hot input; end sleeps after one second of quiet input/output. Freeze uses that unchanged chunk compAwake value. No wake-time envelope reset or replay exists or is added.",
+  "preserve": "All active arithmetic, attack/release, detector level, reduction, control clocks, makeup/threshold updates, gate behavior, gain and compressor shortwake replay helpers, long-idle behavior except sleeping envelope recurrence, HP and Color stages.",
+  "prior_scope": "Prior 13-envelope-fma changed active recurrence arithmetic to explicit std::fma and found all141 outputs equal; this tests sleep lifecycle, not precision. Prior 16-attack-float and17-release-expm1 altered coefficients; neither change is used.",
+  "data_role": "All shared159 are reused selection/regression data, not independent unseen validation.",
+  "acceptance": "Finite; all159 current H0 goldens exact; every complete raw RMS and peak nonregression; no lost1e-6FS pass. No tuning after output.",
+  "script_sha256": "5a8b3c35c756ae29afe2fff4715a715070e5dbe5b03d99a6ea01daef50aae85a"
+}

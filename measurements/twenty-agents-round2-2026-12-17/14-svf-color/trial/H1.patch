@@ -1,0 +1,37 @@
+--- current main H0
++++ private candidate H1
+@@ -98,6 +98,24 @@
+         if(!std::isfinite(y)) { reset();return 0; }
+         x2=x1;x1=x;y2=y1;y1=y;
+         return y;
++    }
++
++    // Color-only trapezoidal state-variable realization, binary64 states.
++    double processColorSvf(double x) {
++        const double plus = 1 + c.a1 + c.a2;
++        const double minus = 1 - c.a1 + c.a2;
++        const double g = std::sqrt(plus / minus);
++        const double k = 2 * (1 - c.a2) / std::sqrt(plus * minus);
++        const double svA1 = 1 / (1 + g * (g + k));
++        const double svA2 = g * svA1;
++        const double svA3 = g * svA2;
++        const double v3 = x - y2;
++        const double v1 = svA1 * y1 + svA2 * v3;
++        const double v2 = y2 + svA2 * y1 + svA3 * v3;
++        y1 = 2 * v1 - y1;
++        y2 = 2 * v2 - y2;
++        const double m1 = (c.b0 - 1) / svA2;
++        return x + m1 * v1;
+     }
+ 
+     double process(double x) {
+@@ -696,7 +714,8 @@
+                     filters[ch][stage].c=stage<2?p[n].hp[stage]:p[n].eq;
+                     b[ch][n]=!awake?a[ch][n]:(stage<2 && identifiedHpPair)
+                         ?filters[ch][stage].processMeasured(static_cast<float>(a[ch][n]))
+-                        :filters[ch][stage].process(a[ch][n]);
++                        :(stage==2 ? filters[ch][stage].processColorSvf(a[ch][n])
++                                   : filters[ch][stage].process(a[ch][n]));
+                 }
+                 idleGates[stage].end(a[0],a[1],b[0],b[1],count,sampleRate);
+                 for(int ch=0;ch<2;++ch)std::copy(b[ch],b[ch]+count,a[ch]);

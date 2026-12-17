@@ -1,0 +1,16 @@
+{
+  "hypothesis": "Only extend Gain to measured +/-36dB and preserve explicit float target through normalized inverse from accepted research. Change only Gain decode, not other float parameters or DSP. One candidate, no fit.",
+  "selection": "Known main114 matched physical requested Gain plus v9 gain-audit16 equal normalized position static/endpoints and automation. Existing licensed-reference captures only. All original complete stereo samples scored; no alignment trimming or gain fit.",
+  "gates": "Baseline must equal all114 cached main outputs. Full raw max/RMS and every regression reported. Expanded endpoint comparisons separately from matched physical overlap. No automatic promotion: range modifies normalized automation meaning, migration/versioning required.",
+  "compatibility": "Old normalized n meant 48*n-24dB; new means 72*n-36dB. Preserve physical old normalized automation via n_new=.5+(n_old-.5)*2/3, subject to float quantization. Plain state values retain nearest representable new target. Host automation requires versioned parameter or explicit migration, unresolved.",
+  "scope": "Private native raw and desktop-style adapter build; wrapper source backport present but full JUCE actual-plugin not built.",
+  "before_output": true,
+  "prospective_successor_gates": {
+    "baseline_cache": "Every shared141 H0 output word exact against current c655 goldens",
+    "neutral": "All unchanged Gain0 controls H0/H1 word exact",
+    "overlap_encoding": "decoded physical Gain deviation <=2e-5dB",
+    "overlap_reference": "Each full raw peak and RMS H1-H0 <=1e-6FS",
+    "expanded": "Expanded +/-36 cohort improves; all hot failures retained"
+  },
+  "prior_gate": "Previous strict any-RMS nonregression gate remains FAILED; this is a distinct prospective practical numeric successor, not reclassification of that study."
+}

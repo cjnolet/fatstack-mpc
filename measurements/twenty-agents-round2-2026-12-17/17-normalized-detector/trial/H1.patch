@@ -1,0 +1,14 @@
+--- current main H0
++++ private candidate H1
+@@ -743,8 +743,9 @@
+                 // expose the separately measured makeup/limiter normalization.
+                 const double linear=hpAwake?linearGain:double(fatstackMath::decibels(1.f))*limiterUnityGain;
+                 const double level=std::max(std::abs(a[0][n]),std::abs(a[1][n]))*linear;
+-                envelope+=(level>envelope?attack:release)*(level-envelope);
+-                const double ratio=envelope/(p[n].threshold*detectorNormalization);
++                const double normalizedLevel=level/(p[n].threshold*detectorNormalization);
++                envelope+=(normalizedLevel>envelope?attack:release)*(normalizedLevel-envelope);
++                const double ratio=envelope;
+                 const double reduction=activated && ratio>1
+                     ?fatstackMath::pow(static_cast<float>(std::min(ratio,double(std::numeric_limits<float>::max()))),-.9f):1;
+                 for(int ch=0;ch<2;++ch)

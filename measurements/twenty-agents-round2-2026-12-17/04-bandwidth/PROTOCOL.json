@@ -1,0 +1,21 @@
+{
+  "mechanism": "One global physical RBJ Color bandwidth in octaves; only literal 1.893 changes. No output gain fit.",
+  "train_indices": [
+    41,
+    42,
+    45,
+    46
+  ],
+  "train_ids": [
+    "v7/v7ref84/0903",
+    "v7/v7ref84/0904",
+    "v7/v7ref84/0907",
+    "v7/v7ref84/0908"
+  ],
+  "known_validation": "All other 155 shared records; all44100/96000, all event histories, 48k Color0,.019,.089,.25,1 held out. Existing known selection/regression data, not independent unseen validation.",
+  "objective": "Arithmetic mean across four train records of full raw stereo mean squared reference error. No alignment, normalization, trimming, weighting, or output gain.",
+  "selection": "Evaluate fixed grid [1.890,1.892,1.893,1.894,1.896]. If minimum grid point interior, fit quadratic through its two neighbors and itself; evaluate vertex only if curvature positive and vertex within neighbors and differs from all grid values. Select minimum objective NONBASELINE value from grid/vertex, ties smaller distance to1.893 then smaller value. Baseline retained for comparison and rejection; freeze selected literal before known-validation output. No postvalidation tuning.",
+  "strict_gate": "Finite; all159 H0 goldens exact; every fullraw peak and RMS nonregression, no lost1e-6FS pass. Any failure rejects.",
+  "prospective_additional_engineering_gate": "Each record candidate RMS and peak error increase <=1e-6FS and no lost1e-6FS passes. Strict outcome remains explicit.",
+  "prior_work": "Prior20 experiments04 FMA,06 half-angle,07 residual,11 public sinh changed numerical realization; here preserve all arithmetic and fit scalar bandwidth only. Prior v8 posthoc-high-color-public-nodes/probe.py treated1.893 as coarse model; no prior coefficient or reference-node fit imported."
+}

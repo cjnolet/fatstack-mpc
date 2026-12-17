@@ -1,0 +1,37 @@
+--- current main H0
++++ private candidate H1
+@@ -86,7 +86,8 @@
+ struct Biquad {
+     Coefficients c;
+     double x1 = 0, x2 = 0, y1 = 0, y2 = 0;
+-    void reset() { x1 = x2 = y1 = y2 = 0; }
++    float colorZ1 = 0, colorZ2 = 0;
++    void reset() { x1 = x2 = y1 = y2 = 0; colorZ1 = colorZ2 = 0; }
+ 
+     // Float state and this explicit FMA order match causally isolated reference stages.
+     double processMeasured(float x) {
+@@ -97,6 +98,16 @@
+         y=std::fma(-static_cast<float>(c.a2),static_cast<float>(y2),y);
+         if(!std::isfinite(y)) { reset();return 0; }
+         x2=x1;x1=x;y2=y1;y1=y;
++        return y;
++    }
++
++    // Mixed Color TDF2: round only the two stored audio states.
++    double processColorMixed(double x) {
++        const double y = c.b0 * x + static_cast<double>(colorZ1);
++        const double nextZ1 = c.b1 * x - c.a1 * y + static_cast<double>(colorZ2);
++        const double nextZ2 = c.b2 * x - c.a2 * y;
++        colorZ1 = static_cast<float>(nextZ1);
++        colorZ2 = static_cast<float>(nextZ2);
+         return y;
+     }
+ 
+@@ -696,6 +707,7 @@
+                     filters[ch][stage].c=stage<2?p[n].hp[stage]:p[n].eq;
+                     b[ch][n]=!awake?a[ch][n]:(stage<2 && identifiedHpPair)
+                         ?filters[ch][stage].processMeasured(static_cast<float>(a[ch][n]))
++                        :stage==2?filters[ch][stage].processColorMixed(a[ch][n])
+                         :filters[ch][stage].process(a[ch][n]);
+                 }
+                 idleGates[stage].end(a[0],a[1],b[0],b[1],count,sampleRate);

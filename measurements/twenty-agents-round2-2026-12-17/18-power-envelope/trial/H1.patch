@@ -1,0 +1,23 @@
+--- current main H0
++++ private candidate H1
+@@ -546,6 +546,8 @@
+         // The measured envelope uses a fixed 44.1 kHz timing basis at every rate.
+         attack = .00839442;
+         release = 1 - double(float(std::exp(-1 / (.0329 * 44100))));
++        attack = 1 - (1 - attack) * (1 - attack);
++        release = 1 - (1 - release) * (1 - release);
+         // Per-rate response fits; interpolate physical parameters between anchors.
+         constexpr double rates[3] = {44100, 48000, 96000};
+         constexpr double anchors[3][5] = {
+@@ -743,8 +745,9 @@
+                 // expose the separately measured makeup/limiter normalization.
+                 const double linear=hpAwake?linearGain:double(fatstackMath::decibels(1.f))*limiterUnityGain;
+                 const double level=std::max(std::abs(a[0][n]),std::abs(a[1][n]))*linear;
+-                envelope+=(level>envelope?attack:release)*(level-envelope);
+-                const double ratio=envelope/(p[n].threshold*detectorNormalization);
++                const double powerLevel=level*level;
++                envelope+=(powerLevel>envelope?attack:release)*(powerLevel-envelope);
++                const double ratio=std::sqrt(std::max(envelope,0.0))/(p[n].threshold*detectorNormalization);
+                 const double reduction=activated && ratio>1
+                     ?fatstackMath::pow(static_cast<float>(std::min(ratio,double(std::numeric_limits<float>::max()))),-.9f):1;
+                 for(int ch=0;ch<2;++ch)
