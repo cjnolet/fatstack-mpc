@@ -1,0 +1,20 @@
+--- current main H0
++++ private candidate H1
+@@ -120,7 +120,7 @@
+     // Measured constant-bandwidth peak; formulas follow the RBJ EQ cookbook.
+     const double w = 2 * pi * std::min(frequency, rate * .45) / rate, sine = std::sin(w), cosine = std::cos(w);
+     const double amplitude = std::pow(10.0, gainDb / 40);
+-    const double alpha = sine * std::sinh((std::log(2.0) / 2) * 1.893 * w / sine);
++    const double alpha = sine * std::sinh((std::log(2.0) / 2) * 2.05 * w / sine);
+     const double scale = 1 / (1 + alpha / amplitude);
+     return {(1 + alpha * amplitude) * scale, -2 * cosine * scale,
+             (1 - alpha * amplitude) * scale, -2 * cosine * scale, (1 - alpha / amplitude) * scale};
+@@ -621,7 +621,7 @@
+         if (context.numInputs < 1 || context.numOutputs < 1) return;
+         const double fatness=std::clamp(value(1)*.01,0.0,1.0);
+         const double color=std::clamp(value(2)*.01,0.0,1.0);
+-        const double targetFrequency=colorFrequency(color), targetColorGain=8*color;
++        const double targetFrequency=colorFrequency(color), targetColorGain=7.6*color;
+         const double targetInputGain=value(3), targetOutput=db(value(0));
+         const float targetMakeupDb=1.f+39.f*static_cast<float>(fatness);
+         const float targetKnee=.9f+.1f*static_cast<float>(color);

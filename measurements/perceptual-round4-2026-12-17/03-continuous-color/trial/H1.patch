@@ -1,0 +1,11 @@
+--- current main H0
++++ private candidate H1
+@@ -651,7 +651,7 @@
+                 }
+                 if(newActivation && n==0)
+                     colorStart=colorEnd=colorFilter(sampleRate,colorFrequencyState,colorGainState);
+-                p[n].eq=interpolate(colorStart,colorEnd,double(frameCount&31u)/32);
++                p[n].eq=colorFilter(sampleRate,colorFrequencyState,colorGainState);
+                 for(int k=0;k<2;++k) {
+                     p[n].hp[k]=highpassTarget[k];
+                     if(highpassStartup && (!activated || startupPhase<=32))

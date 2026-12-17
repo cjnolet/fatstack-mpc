@@ -1,0 +1,22 @@
+--- current main H0
++++ private candidate H1
+@@ -558,8 +558,8 @@
+         double parameters[5] = {};
+         for (int i = 0; i < 5; ++i)
+             parameters[i] = anchors[lower][i] + fraction * (anchors[lower + 1][i] - anchors[lower][i]);
+-        highpassTarget[0] = highpass(sampleRate, parameters[0], parameters[1]);
+-        highpassTarget[1] = highpass(sampleRate, parameters[2], parameters[3]);
++        highpassTarget[0] = highpass(sampleRate, 20.0, 2.0 / 3.0);
++        highpassTarget[1] = highpass(sampleRate, 30.0, 2.0 / 3.0);
+         linearGain = db(parameters[4]);
+         if(std::abs(sampleRate-44100.)<.5 || std::abs(sampleRate-48000.)<.5 || std::abs(sampleRate-96000.)<.5)
+             linearGain=double(fatstackMath::decibels(1.f))*limiterUnityGain;
+@@ -569,7 +569,7 @@
+     }
+     void reset() override {
+ 
+-        identifiedHpPair=highpassStartup?1:std::abs(sampleRate-48000.)<.5?2:std::abs(sampleRate-96000.)<.5?3:0;
++        identifiedHpPair=0;
+         if(identifiedHpPair==1) {
+             measuredB0=fatstackMath::fromBits(0x38529c89);
+             measuredA1=fatstackMath::fromBits(0x3ffd47f6);

@@ -1,0 +1,19 @@
+{
+  "experiment": "07-float-coefficient-walk",
+  "candidate_count": 1,
+  "fit": "none; no tables, residue fitting, gain/alignment/normalization/trimming",
+  "historical_family": "Deliberate reevaluation of V12 retained-double previous-target / five independent Float CURRENT. V12 coefficient-only graph used float(double(C)+D), contradicted C1 loop feedthrough and was rejected. This authorized declared variant uses C += float(D), not an exact replay; target/audio arithmetic remains baseline c655.",
+  "prior_sources": [
+    "FATSTACK-build/fatstack-mpc/measurements/refinement-v12-2026-12-16/color-state-law/REPORT.md",
+    "FATSTACK-build/fatstack-mpc/measurements/refinement-v12-2026-12-16/color-state-law/PROPOSAL.md",
+    "fatstack-twenty-agents-20261217/07-color-residual/REPORT.md",
+    "fatstack-twenty-round2-20261217/EXPERIMENT-TABLE.md",
+    "fatstack-twenty-round3-20261217/REPORT.md"
+  ],
+  "graph": "Global frameCount modulo32 unchanged. On every boundary: previousTarget=target; target=unchanged double RBJ; double delta=(target-previousTarget)/32 componentwise. Current five independent floats, emitted promoted to double, then each C += float(delta) under strict no contraction. Never reset current at boundary. First raw activation uses float(current RBJ target), P=T, D=0. Continue silence updates, unchanged global activation/block behavior. Unchanged double DF1 Color audio, HP, controls, gain/compressor/limiter helpers and wrapper.",
+  "data": "All159 known selection/regression records; no new capture or unseen validation",
+  "decision": "Frozen shared prospective proxy screen; old strict raw gate retained for provenance; no inaudibility claim",
+  "outer_script_sha256": "202141d8a4b94871ab5a9bc899baa73dfa6eccb43f6e0ba739a2ad663b279590",
+  "perceptual_sha256": "9a7abb2144d5f3ab79516e82026ac1a8b62b1cf48e4254970e6340240b6f5c08",
+  "protocol_sha256": "8d798a1a6a571cc88cccd1e730944697e21775b5d3f6b0690a96935ed05add2d"
+}

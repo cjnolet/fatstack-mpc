@@ -1,0 +1,50 @@
+--- current main H0
++++ private candidate H1
+@@ -612,7 +612,7 @@
+         }
+         makeupDbState = 1;
+         kneeState = .9f;
+-        colorGainState = 0; inputGainState = 0;
++        colorGainState = 0; inputGainState = 0; inputAmplitudeState = 1;
+         colorFrequencyState = 40;
+         outputGain = db(value(0));
+     }
+@@ -623,6 +623,7 @@
+         const double color=std::clamp(value(2)*.01,0.0,1.0);
+         const double targetFrequency=colorFrequency(color), targetColorGain=8*color;
+         const double targetInputGain=value(3), targetOutput=db(value(0));
++        const float targetInputAmplitude=fatstackMath::decibels(static_cast<float>(targetInputGain));
+         const float targetMakeupDb=1.f+39.f*static_cast<float>(fatness);
+         const float targetKnee=.9f+.1f*static_cast<float>(color);
+         const float targetThreshold=static_cast<float>(db(-34*fatness));
+@@ -714,9 +715,21 @@
+                     inputGainState=integerReplay::steps(partialReplay.gain,static_cast<float>(targetInputGain),controlDecay,gainQuiet-partialReplay.consumed);
+                 } else inputGainState=replayShortWake(0.f,static_cast<float>(targetInputGain),controlDecay,gainQuiet);
+             }
++            // Separate amplitude-coordinate wake replay; retain dB bundle replay above.
++            if(gainWasAsleep && gainAwake) {
++                if(gainExpired) inputAmplitudeState=targetInputAmplitude;
++                else {
++                    inputAmplitudeState=1.f;
++                    for(uint64_t i=0;i<gainQuiet;++i) {
++                        inputAmplitudeState=smoothFloat(inputAmplitudeState,targetInputAmplitude,controlDecay);
++                        if(inputAmplitudeState==targetInputAmplitude) break;
++                    }
++                }
++            }
+             for(int n=0;n<count;++n) {
+                 inputGainState=smoothFloat(inputGainState,static_cast<float>(targetInputGain),controlDecay);
+-                p[n].inGain=fatstackMath::decibels(inputGainState);
++                inputAmplitudeState=smoothFloat(inputAmplitudeState,targetInputAmplitude,controlDecay);
++                p[n].inGain=inputAmplitudeState;
+             }
+             for(int ch=0;ch<2;++ch)for(int n=0;n<count;++n)
+                 b[ch][n]=gainAwake?a[ch][n]*p[n].inGain:a[ch][n];
+@@ -784,6 +797,7 @@
+     Coefficients highpassInitial, colorStart, colorEnd;
+     double sampleRate = 44100, smooth = .001, controlSmooth = .002, attack = .005, release = .001, envelope = 0;
+     double outputGain = 1, linearGain = 1.1219815517;
++    float inputAmplitudeState = 1;
+     float inputGainState = 0, colorFrequencyState = 40, colorGainState = 0, makeupDbState = 1, controlDecay = .99773406982421875f;
+     float kneeState = .9f;
+     float thresholdState = 1;

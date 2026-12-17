@@ -1,0 +1,12 @@
+{
+  "mechanism": "Replace only 4096-interval double tanh lookup interpolation in the existing normalized soft limiter with std::tanh(argument). Preserve argument>=8 saturation, start/span/ceiling, linear branch, sign, Float knee state, all controls, other arithmetic and shortwake helpers. Unused table retained to avoid other source changes.",
+  "deliberate_reevaluation": "Previously rejected analytical double std::tanh limiter, same fixed mechanism. Prior 1056-record trial failed per-corpus/rate mean-RMS gates at v7 44.1/48kHz; old failure stands. No novelty claim.",
+  "prior_review": "Earlier twenty-agent tables, round2 rational knee report and round3 Hermite limiter report/table reviewed. Analytical-tanh prior README and source reviewed. Related Float table/boundary and changed-knee experiments are not this change.",
+  "hypothesis": "Lookup interpolation has negligible practical hearing significance; evaluate under frozen new proxy. Tiny 1e-8FS numerical gains alone are not useful evidence of improvement.",
+  "records": "All159 known selection/regression records; require all159 H0 golden words exact and all318 outputs finite.",
+  "fitting": false,
+  "parameter_search_budget": 0,
+  "alignment_gain_normalization_trimming": false,
+  "prospective_proxy": "Frozen shared/perceptual.py and PERCEPTUAL-PROTOCOL.md; material improvement and p95 guards exactly as shared code. No promotion unless material and guard-pass.",
+  "limitations": "Exploratory proxy only, not proof of inaudibility. No listening invented. No product adoption/fresh references/wrapper/MPC/CPU tests warranted without material improvement."
+}

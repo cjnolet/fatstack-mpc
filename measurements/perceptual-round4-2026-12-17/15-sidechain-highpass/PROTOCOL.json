@@ -1,0 +1,10 @@
+{
+  "experiment": "15 detector-only first-order 10 Hz highpass",
+  "physical_hypothesis": "Additional conventional sidechain subsonic suppression changes detector energy; fixed 10 Hz, no fitted parameters.",
+  "recurrence": "per-channel double y=a*(yPrevious+x-xPrevious), a=exp(-2*pi*10/sampleRate), both histories zero reset, unconditionally every compressor frame including sleep; level=max(abs(yL),abs(yR))*existing linear",
+  "audio": "Original compressor audio inputs unchanged before original reduction; controls, threshold, makeup, gates and shortwake helpers preserved.",
+  "budget": "one fixed candidate; no fitting or retuning",
+  "prior_review": "Reviewed three earlier experiment tables. Related pre-Color detector alternatives in dynamics-v3/color_detector_check.py use separate C0 F0 reference to bypass Color, worsening tones .277 FS/noise .040 FS. Added detector HP is a different fixed filter on existing post-Color/post-Gain input, not bypass of Color or existing audio HP. Historical failures retained. No novelty claimed for general sidechain filtering.",
+  "selection": "all159 known regression/selection records, not unseen validation",
+  "screen": "shared PERCEPTUAL-PROTOCOL.md; heuristic screening only, no inaudibility claim"
+}

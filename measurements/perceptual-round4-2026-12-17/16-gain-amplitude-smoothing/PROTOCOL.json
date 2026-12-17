@@ -1,0 +1,16 @@
+{
+  "name": "16-inputgain-linear-amplitude",
+  "candidate_budget": 1,
+  "fitting": "none",
+  "records": "all159 known selection/regression only",
+  "mechanism": "Float linear amplitude initialized1, public fastdecibels target, baseline FMA/decay/stagnation; own Gain quiet/expired replay with scalar reset1. Original dB state and bundle comp replay untouched. Baseline sample clock retained.",
+  "metrics": "fullraw unaligned unnormalized RMS/peak + immutable shared/perceptual.py screen",
+  "screen": "PERCEPTUAL-PROTOCOL.md; no inaudibility inference",
+  "prior_review": [
+    "round1/round2/round3 experiment tables",
+    "round1/01 Gain mapping and round2/01 wide Gain and02 state (range/state not coordinate)",
+    "round1/08 Color power-amplitude; round3/16 makeup amplitude (different stage)",
+    "tools/research_sample_gain.py modes0..7: db-coordinate Float/Double and combined topology, no linear amplitude state there"
+  ],
+  "validation": "known selection159 only; no new references or listening"
+}

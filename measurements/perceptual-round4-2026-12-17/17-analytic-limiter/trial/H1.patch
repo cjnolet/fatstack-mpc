@@ -1,0 +1,14 @@
+--- current main H0
++++ private candidate H1
+@@ -71,10 +71,7 @@
+         if (magnitude <= start) return value;
+         const double argument = (magnitude - start) / span;
+         if (argument >= 8) return std::copysign(ceiling, value);
+-        const double position = argument * (tableSize / 8.0);
+-        const auto index = static_cast<size_t>(position);
+-        const double fraction = position - double(index);
+-        const double shaped = tanhValues[index] + fraction * (tanhValues[index + 1] - tanhValues[index]);
++        const double shaped = std::tanh(argument);
+         return std::copysign(start + span * shaped, value);
+     }
+ };

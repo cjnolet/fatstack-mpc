@@ -1,0 +1,12 @@
+{
+  "experiment": "03 continuous Color coefficients",
+  "hypothesis": "Recompute unchanged double RBJ coefficients every sample from existing Float smoothed Hz/gain, replacing previous-target 32-sample coefficient interpolation, reduces transient-shape reference discrepancy.",
+  "fixed_candidate": true,
+  "fitting": "none; one candidate; no tuning after output",
+  "preserved": "Original DF1 audio kernel, target functions, Float smoothing, all controls/gates/HP/comp/limiter/shortwake; obsolete endpoint bookkeeping retained and cannot influence output.",
+  "data": "All 159 known selection/regression records; not unseen validation.",
+  "primary": "Full unaligned, unnormalized stereo raw RMS and peak against reference. Old strict results retained for provenance, not automatic perceptual veto.",
+  "perceptual": "Use root shared/perceptual.py unchanged when supplied; screening proxy only, no inaudibility claim; no candidate gain/time fit.",
+  "prior": "Reviewed all three twenty-worker tables and round2/11 emitted Float coefficient rounding, round1/10 smoothstep, round3/12 polezero ramp; older v4 global32 coefficient arithmetic and v6 float32 accumulated ramp studies retain32 schedule. Deliberate reevaluation of timing topology rather than claim of novel untested graph.",
+  "outer_script_sha256": "558e7db3bd2857132a18297d05f29af2a8474d5a690f05dd0db91ff549ea3d47"
+}
