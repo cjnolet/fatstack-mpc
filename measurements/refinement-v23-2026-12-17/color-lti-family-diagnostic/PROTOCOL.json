@@ -1,0 +1,61 @@
+{
+  "status": "SOURCE_PREPARED_NEW_HEAD_BOUND_CLASS_DIAGNOSTIC_NO_FIT_OR_ROOT_GO",
+  "question": "How well does one fixed real normalized-five-coefficient biquad approximate the observed reference Color/C0 weighting within each declared rate/history/Color context?",
+  "scientific_scope": "Known-data descriptive LTI-family diagnostic, not literal private-coefficient extraction, a production endpoint table, an exact private-state hypothesis, or candidate/product work. Effective measured FFT ratios may include other state/arithmetic/forcing/nonlinear interactions.",
+  "input": "Existing admitted transfer.csv reference rows only, all72LOW cases;96 original bins,36 rate/history/Color groups,8 curves/group. No PCM/FFT recomputation or high-level case selection.",
+  "coordinates": {
+    "rates": [
+      44100,
+      48000,
+      96000
+    ],
+    "histories": [
+      "immediate",
+      "silent-first"
+    ],
+    "colors": [
+      0,
+      0.125,
+      0.25,
+      0.5,
+      0.75,
+      1
+    ],
+    "levels": [
+      "full",
+      "half"
+    ],
+    "periods": [
+      0,
+      1
+    ],
+    "channels": [
+      0,
+      1
+    ],
+    "LEFT_channel": 0,
+    "bins": 96,
+    "reference_rows_expected": 27648,
+    "groups": 36,
+    "curves_per_group": 8
+  },
+  "fixed_training_slice": {
+    "period": 0,
+    "level": "full",
+    "channel": 0,
+    "all96bins": true
+  },
+  "model": "Hhat(f)=(b0+b1*z+b2*z^2)/(1+a1*z+a2*z^2), z=exp(-i*2*pi*f/fs), c=[b0,b1,b2,a1,a2] real binary64. No b1=a1 or other coupling is enforced.",
+  "fit": "Complex equation-error least squares: complexA=[1,z,z^2,-H*z,-H*z^2], rhs=H; stack96real rows followed by96imag rows into192x5 realA/rhs. numpy.linalg.lstsq(A,rhs,rcond=None), one call/group. No column weighting/scaling, ridge, nonlinear optimization, grid, delay, seed, bin selection or coefficient rounding.",
+  "SVD": "Retain all singular values/rank and explicit default cutoff eps*max(A.shape)*smax; independently retain right-singular vectors/nullspace for nonuniqueness description. Report condition with infinity explicit. Rank-deficient solutions are minimum-norm representatives, not unique inferred parameters.",
+  "C0": "Ideal self-ratio unity is structurally rank-deficient: normalized unity admits common numerator/denominator factors. Fit the same unrestricted equations, report actual numeric rank and coefficient representative unchanged, never enforce identity/coupling/rank. C0 cannot establish private denominator or whole-plugin unity.",
+  "stability": "Report binary64 representative denominator poles, maxradius/unit-circle margin and strict real-Jury inequalities. Stability applies to the selected representative only; unstable or nonunique LS output is not a rejection theorem for every stable family member. No clipping/refitting or alternative representative search.",
+  "evaluation": "Freeze each group training representative and evaluate every2periodx2levelx2channel curve, all96bins. Retain per-bin measured/predicted complex values, denominator values, algebraic and transfer residuals, magnitude dB/circular phase residuals and defined flags. Summaries use all96 bins only; any undefined/nonfinite bin makes that full-curve summary undefined, never drops a row. Derived nonfinite residuals and guarded division failures are serialized as explicit finite/defined flags plus null components/nonfinite tokens; no NaN/Infinity numeric field, alternate formula, coefficient change or bin dropping. Full-summary arithmetic finiteness is separately flagged.",
+  "invalid_training": "If any of96 training rows is undefined/nonfinite, retain full group/curve data and mark FIT_NOT_ATTEMPTED_TRAINING_UNDEFINED. No partial fit, imputation or alternate slice. Missing/duplicate coordinates/hash/schema issues are technical failures that stop analysis.",
+  "limits": "One equation-error LS fit is not the global minimum transfer-error fit and is not an exhaustive nonlinear stable-family exclusion. Finite-bin agreement cannot prove LTI/private topology; nonzero residual cannot identify another private term or distinguish measurement nonstationarity/rounding/forcing. No acceptance threshold/model selection, no smoothing-law or product coefficient output.",
+  "stationarity": "Carry every originalV14 and completedV22 observational/stationarity/common-level failure witness verbatim into results, all roles, plus source hashes. Existing failures remain failures; no hiding/averaging/rounding, and fit residuals never replace them.",
+  "raw_scores": "No gain/shift/delay/normalization correction to any raw waveform or score; this task does not read or change PCM/raw-score artifacts.",
+  "execution": "Only after Root newHEAD binding, final source lock, independent source review, freeze and explicit analysisGO. Full source/currentHEAD/58hash+mode and pinned2343Python/package checks before/after, with exact input table/metadata hashes and retained failure artifacts.",
+  "no_execution_during_preparation": true,
+  "current_checkpoint": "e5ca2137289f1c07e018ded9d94fc9cdd44d66e1; new documentation/research commit, unchanged accepted raw677/runtime58files. Historical compiled artifacts retain their original provenance and are not used by this diagnostic."
+}

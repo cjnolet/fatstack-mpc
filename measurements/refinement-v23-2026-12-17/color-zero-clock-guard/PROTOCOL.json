@@ -1,0 +1,118 @@
+{
+  "status": "SOURCE_ONLY_CLOCK_GUARD_DISCRIMINATOR_NO_EXECUTION_AUTHORITY",
+  "question": "Does the observed zeroLEFT floor track a changedRIGHTsigned-edge period, hostcallbackpacking, both orneither inthispubliccontext? No newDSPcandidate.",
+  "contexts": {
+    "A": {
+      "RIGHT_halfperiod": 96,
+      "RIGHT_period": 192,
+      "block": 128,
+      "role": "Fresh reproduce4previouszeroLEFTcachecontrols beforeB/C"
+    },
+    "B": {
+      "RIGHT_halfperiod": 97,
+      "RIGHT_period": 194,
+      "block": 128
+    },
+    "C": {
+      "RIGHT_halfperiod": 97,
+      "RIGHT_period": 194,
+      "block": 64,
+      "input": "Same exactfile/path/words asB"
+    }
+  },
+  "roles": [
+    "native",
+    "actual",
+    "reference"
+  ],
+  "outputs_and_freshprocesses_per_role": 12,
+  "shared_inputs": 2,
+  "colors_user_percent": [
+    0,
+    25
+  ],
+  "parameters_user": {
+    "Fatness_percent": 0,
+    "Gain_dB": 0,
+    "actual_Output_dB": 0
+  },
+  "parameters_normalized": {
+    "native_and_actual": {
+      "Output": ".8Float32exact0dBanchor",
+      "Fatness": 0,
+      "Color": [
+        0,
+        0.25
+      ],
+      "Gain": 0.5
+    },
+    "reference": {
+      "0_Fatness": 0,
+      "1_Color": [
+        0,
+        0.25
+      ],
+      "2_Gain": 0.5
+    },
+    "Gain_range_dB": [
+      -36,
+      36
+    ]
+  },
+  "rate": 96000,
+  "frames": 480037,
+  "warmup_cycles": 0,
+  "latency_compensation": false,
+  "events": [],
+  "LEFT": "LiteralpositiveFloat32zero for every frame in everycontext. No LEFTpulse/onset assumed.",
+  "RIGHT": "ExactFloat32\u00b12^-6 square fromframe0throughEOF; 96samplehalfperiod inA,97 inB/C. A adopted unchanged byhash. NewB/Cgenerated only afterinputGO. FullRIGHTmagnitudes identical betweenA/B/C; signededgepositions change.",
+  "timing": "Keepfull windows conditioning[0,192000), middle[192000,384000),tail[384000,480037); nochosenwindow impliesstationarity. Bothblock64/128 endwith37frames and shareallglobal32/64cuts; sourcepreparationsourcearithmetic checksboundaries, notprivateclock.",
+  "lifecycle": "One newprocess for every file, eachsingletonplan/input/case/DSP. Same orderedinitialsetters/prepare/reset/Float32EOF lifecycle.12nativePythonprocesses or12admittedhostinvocations perrole. No priorwaveform inprocess. External/sharedprocessservices notassumedreset.",
+  "A_cache_gate": "For EACHrole, renderA4first and immediately require eachcomplete stereo outputwordexact tothatrole correspondingoldAfile. Source/receipts adopted byhash. No tolerancefallback. All4Awordchecks mustpass before FIRST B/Cprocess launch. Nativeandactualoldcachechecks mandatory too. Failstopsstage withoutcapturingB/C.",
+  "technical_gates": [
+    "Finalsource/rootreview/freeze andseparate5stageGOs; currente5HEAD/all58hash+fullmode, Python/package andadmittedhost/native/actual/referenceprovenance before/after.",
+    "Each12jobs unique, exactlyonecase/oneinput/oneDSPcall, noevents; inputdirs singleton; exactinputs format/shape/LEFTzeros/RIGHTmagnitudes/B-Cidentity.",
+    "All4Aoldcachefullwordcontrols beforeB/C for native/actual/reference.",
+    "All12 actual/native complete stereo words exact beforeanyreference.",
+    "All6ABrepeatpairs perrole completewordexact; all12files finiteFloat32/480037frames plusdeclaredrate/block/warmup/requestedparameterwords/order/IDs/plugin/version/EOF/no compensation."
+  ],
+  "observations_not_technical_gates": [
+    "AllzeroLEFT/nonzeroLEFT/RIGHTwaveforms, prefix/tail/fullfixedwindows, firstlast16LEFTwords, exact/numeric/nonzero onsets, inherited1e-12crossings, headroom/publicoutputactivity retained. RIGHT makescombinedinputonset0; LEFT hasnoonset.",
+    "Reportedlatency perfile, deviationfromhistorical0 retained withoutalignment orcompensation.",
+    "Completecontextcontrasts B-A,C-B,C-A andpublicphase32/64/128/192/194means/RMS retained. Null/non-null/phase association nevergates scientificresult."
+  ],
+  "primary_scores": "All12 completeoriginalstereo andchannelactual/reference plusnative/reference rawmetrics, fullfixedwindows/exactwordcounts/zero-inclusiveFloatdistance/RMS/peak/count>1e-6; nocontextcontrast subtracted orusedasaccuracyimprovement.",
+  "limits": [
+    "A-B changesRIGHTsignededgepositions withsameRIGHTmagnitudes, but maychangefilteredRIGHT/state/dynamics; notpureprivateforcingisolation.",
+    "B-C usesidenticalinputwords andglobal32/64cuts, changeshostcallbackpacking/count andanycallback-boundary effects. No uniqueprivateclock causality, internalboundary, RNGorfeedbackplacement claim.",
+    "Outputperiodicity mayreflectforcing, floatingpointlimitcycle, RIGHTinteraction orotherstate. KnownpriorV13ingressbias/V8outputbias remainrejected; no biasfit/coefficientgrid/newmodel.",
+    "Fixedknowncontextnotgloballyunseenvalidation; nooutcome establishesidentity orpromotion."
+  ],
+  "retention": "Originals untouched. Allcomplete/partialoutputs/nativebuffers/logs/manifests/cachecomparisons/source-runtimereceipts retained. Noautomaticretry/relaxation/subset/guardretune.",
+  "stages": [
+    "inputs",
+    "native",
+    "actual",
+    "reference",
+    "analysis"
+  ],
+  "freeze_required": [
+    "source_lock_sha256",
+    "protocol_sha256",
+    "head_binding_sha256",
+    "records_per_role=12",
+    "shared_inputs=2",
+    "independent_review.path/SHA withall_required_source_controls_pass=true+matchinglock/protocol"
+  ],
+  "GO_required": [
+    "authorized=true",
+    "stage",
+    "source_lock_sha256",
+    "source_freeze_sha256",
+    "protocol_sha256",
+    "prerequisites exactreceipt/runtimeSHAfor everypriorstage allpass/noerror"
+  ],
+  "outer_tool_timeout_ms": 10800000,
+  "internal_job_timeout_seconds": 600,
+  "sourceonly_no_new_audio_or_models_executed": true
+}

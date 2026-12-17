@@ -1,0 +1,107 @@
+{
+  "all_pass": true,
+  "source_before_sha256": "ca19ea8c0340a1488f7a457174377316e7ab36209c081b45879c275492a47843",
+  "audit_results_sha256": "800792cf43925c8d2f13b588ba788e7a9c19359ef3bf37cf05704f55e8e15151",
+  "audit_source_sha256": "49b5ae176cabd6f60d10446bee174d4dadec56f9f747a73875dcccf1fe70511b",
+  "checks": [
+    {
+      "role": "native",
+      "all18_attempts_logs_outputs_match": true,
+      "native_worker18_pass": true
+    },
+    {
+      "role": "actual",
+      "all18_attempts_logs_outputs_match": true,
+      "native_worker18_pass": false
+    },
+    {
+      "role": "reference",
+      "all18_attempts_logs_outputs_match": true,
+      "native_worker18_pass": false
+    }
+  ],
+  "raw_outputs": 54,
+  "derived_Float64_arrays": 54,
+  "input_files": 3,
+  "all111_declared_payload_hashes_and_all_Float64_words_exact": true,
+  "AB_pairs_exact": 27,
+  "actual_native_full_pairs_exact": 18,
+  "primary_comparison_dictionaries_exact": 36,
+  "all_raw_channel_fixedwindow_observation_activity_and_derived_metrics_exact": true,
+  "reported_latency_values": [
+    0
+  ],
+  "reported_latency_files": 36,
+  "roles": {
+    "native": {
+      "excited_records": 12,
+      "LEFT_first_numeric_difference": [
+        192000
+      ],
+      "LEFT_first_word_difference": [
+        192000
+      ],
+      "LEFT_first_fixed_1e_minus12_crossing": [
+        192000
+      ],
+      "zero_LEFT_nonzero_counts": [
+        0
+      ],
+      "prefix_exact_matched_zero": true,
+      "RIGHT_exact_matched_zero": true,
+      "LEFT_S_peak": 0.0,
+      "LEFT_Z_peak": 0.0,
+      "LEFT_E_peak": 0.0
+    },
+    "actual": {
+      "excited_records": 12,
+      "LEFT_first_numeric_difference": [
+        192000
+      ],
+      "LEFT_first_word_difference": [
+        192000
+      ],
+      "LEFT_first_fixed_1e_minus12_crossing": [
+        192000
+      ],
+      "zero_LEFT_nonzero_counts": [
+        0
+      ],
+      "prefix_exact_matched_zero": true,
+      "RIGHT_exact_matched_zero": true,
+      "LEFT_S_peak": 0.0,
+      "LEFT_Z_peak": 0.0,
+      "LEFT_E_peak": 0.0
+    },
+    "reference": {
+      "excited_records": 12,
+      "LEFT_first_numeric_difference": [
+        192000
+      ],
+      "LEFT_first_word_difference": [
+        192000
+      ],
+      "LEFT_first_fixed_1e_minus12_crossing": [
+        192000
+      ],
+      "zero_LEFT_nonzero_counts": [
+        480037
+      ],
+      "prefix_exact_matched_zero": true,
+      "RIGHT_exact_matched_zero": true,
+      "LEFT_S_peak": 6.5060652178206e-12,
+      "LEFT_Z_peak": 1.8283002878576732e-14,
+      "LEFT_E_peak": 6.5055326600957555e-12
+    }
+  },
+  "no_producer_import_new_model_capture_build_library_load_or_source_packet_change": true,
+  "limits": [
+    "Known experiment context F0/Gain0dB/96k/block128 only.",
+    "LEFT S/E are tiny public contrasts; RIGHT was not inverted and is not an oddness test.",
+    "Nonzero zero/even traces do not identify private forcing, precision, topology or a unique mechanism.",
+    "Tiny LEFT S/E do not explain the much larger Color25 complete raw error.",
+    "Package/toolchain/plugin runtime guards were not rerun; existing runtime/authorization/attempt records and artifact hashes were independently checked."
+  ],
+  "report_sha256": "2047af8327e259198857753b8ab424b34b2f0e74aa26c7c91fb5dab6b67b9df4",
+  "all36_manifest_plugin_versions_parameter_ID_order_normalized_words_and_singleton_files_verified": true
+}

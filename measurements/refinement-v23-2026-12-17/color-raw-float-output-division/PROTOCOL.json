@@ -1,0 +1,91 @@
+{
+  "status": "SOURCE_ONLY_ONE_FLOAT_RAW6_DOT_THEN_OUTPUT_DIVISION",
+  "one_graph": "At inherited identified rates only, snapshot all6 raw Float coefficients before current add; exact raw unity/equal-history shortcut before casting; otherwise Float MUL+4FloatFMAs then oneFloatdivide/currenta0, Float-valued input/output state in existing Double containers.",
+  "baseline_raw_sha256": "677e45b706936d68c1b422796b3e2656cdaa491eb0a1277d6c6347b493c9e8d6",
+  "candidate_raw_sha256": "02347bd1a9c59c7af3aee00a203053046438df430d85b4f550468f5da761327c",
+  "unchanged": "All94eb raw target/current-origin delta/global32/first-raw full snapshot/control snaps/gates/setters/reset/HP/nonlinear/gain stages/parameters and unknown-rate absolute-Double fallback.",
+  "no_expiry_or_wake_rule_added": true,
+  "selection": "Six known930 static main records at96k/immediate/block128/Gain-normalized1: C25 and C100 at F0/F50/F100. Selection is fixed before candidate output.",
+  "record_keys": [
+    "main-r96000-immediate/grid_F0_C1_G4/probe.wav",
+    "main-r96000-immediate/grid_F2_C1_G4/probe.wav",
+    "main-r96000-immediate/grid_F4_C1_G4/probe.wav",
+    "main-r96000-immediate/grid_F0_C4_G4/probe.wav",
+    "main-r96000-immediate/grid_F2_C4_G4/probe.wav",
+    "main-r96000-immediate/grid_F4_C4_G4/probe.wav"
+  ],
+  "source_records": "RECORDS.json",
+  "data_pins": "DATA-PINS.json",
+  "baseline_gate": "Render all six complete baseline records; preserve outputs and exact word comparisons against the corresponding H2 caches. Every record must match every stereo Float32 word before candidate build/load/render; reconstruct existing full/per-channel/window scores with unchanged metrics.",
+  "screen_gates": {
+    "each_of_three_C25_full_peak_at_least_one_percent_improved": "candidate_peak <= 0.99 * H2_peak",
+    "each_of_three_C25_full_RMS_at_least_one_percent_improved": "candidate_RMS <= 0.99 * H2_RMS",
+    "all_six_no_strict_full_peak_regression": "candidate_peak <= H2_peak",
+    "all_six_no_strict_full_RMS_regression": "candidate_RMS <= H2_RMS",
+    "all_six_no_old_exact_loss": true,
+    "all_six_no_old_numeric_pass_loss": true,
+    "all_six_no_old_peak_pass_loss": true
+  },
+  "numeric_pass": "peak<=1e-6 FS AND (RMS==0 OR referenceRMS>0 AND RMS/referenceRMS<=1e-5), unchanged from V20.",
+  "primary": "Every original stereo sample, raw level, original host/input/event/reset order, prefix, first100ms, post100ms and entire tail retained; no alignment, trimming, normalization, fitted gain, floor correction or sample offset.",
+  "execution_order": [
+    "Root source review and freeze-bound GO-build-baseline",
+    "build-baseline",
+    "Root freeze/compile-bound GO-baseline",
+    "baseline full six and baseline word/cache+metric gate",
+    "Root baseline-receipt-bound GO-build-candidate",
+    "build-candidate",
+    "Root baseline/build-receipt-bound GO-candidate",
+    "candidate all six complete recordings and fixed screen assessment"
+  ],
+  "freeze": "Both source graphs, bridge/helpers/header/SDK, executor/metrics/protocol/records, declared original data hashes, compiler/strict FP metadata, Python runtime and current protected runtime bytes are pinned before any build/render.",
+  "failure": "Any baseline failure blocks candidate. Any candidate screen failure ends this isolated graph. Preserve all completed/partial outputs and original failure. No variants, relaxations, retunes, automatic retries or new reference.",
+  "limits": [
+    "Known selection data only; not fresh or unseen validation.",
+    "No private b0 projection or reference coefficient inference.",
+    "This isolated graph does not itself establish repair of cold/silent history; expiry composition is excluded.",
+    "Passing this necessary screen is not sonic identity or promotion.",
+    "No source commit, product build/install or device operation is authorized by this packet.",
+    "This follow-up was selected after the prior known-data failure. It is not blinded validation. All original strict six gates remain; old failures remain rejected, and failure ends this source without automatic alternatives."
+  ],
+  "prior_rejection": "All five V22 graphs remainREJECTED, including94eb strictsix failure and independently verified84full-record/spectral regression. Newarchitecture does not waive/relabel any failure.",
+  "motivation": "One generic standard raw6audio realization not executed by named normalized5FloatDFI/TDF2 or older direct-form families; conditional C1Float support motivates the fixed arithmetic order without proving private precision. No free scale or precision/order grid.",
+  "measured_rate_scope": "Same identifiedHpPair!=0 policy:44.1/48/96k, inherited unknown-rate absolute-Double fallback.",
+  "excluded_graphs": [
+    "Anysecondcandidate",
+    "Double/raw audio variant",
+    "AnyotherFloatorder",
+    "Coefficientscale orfittedgain",
+    "Target/currentdelta/clock/firstsnapshotchange",
+    "Color-value-specificpath",
+    "Expiry/wakechanges"
+  ],
+  "initialization_interpretation": "Raw identity is the reset seed. Global32 target/delta updates, emission and addition continue before activation. First raw activation RETAINS the inherited full raw-coefficient snapshot from current smoothed controls and delta clear; no initialization choice is changed from V16 raw-six.",
+  "origin_raw_sha256": "94eb111a6960ca1afb90c47f7e271d45614cc55ead4426f21a67e9dfe5fce812",
+  "canonical_checkpoint": "e5ca2137289f1c07e018ded9d94fc9cdd44d66e1",
+  "root_freeze_contract": {
+    "source_frozen_required": [
+      "source_lock_sha256",
+      "independent_review.path",
+      "independent_review.sha256"
+    ],
+    "review_required": [
+      "all_required_source_controls_pass=true",
+      "source_lock_sha256",
+      "protocol_sha256"
+    ],
+    "each_stage_GO_binds": [
+      "authorized=true",
+      "stage",
+      "source_freeze_sha256",
+      "source_lock_sha256",
+      "protocol_sha256",
+      "stage-specific compile/parity pins"
+    ]
+  },
+  "after_screen_only_if_passes": "Public C1 immediate/delayed/no-loop/one-loop/four-loop raw anchors mandatory, then full broader/history regression and independent validation; separate source/protocol/review/RootGO. No old normalizedFloat projection is proof of privateb0. No automatic following stage, promotion, sourcecommit, productbuild ordevice action.",
+  "graph": [
+    "Unity test rawb0==rawa0 && rawb1==rawa1 && rawb2==rawa2 && exactx1==y1 && exactx2==y2 before casts; preserve input and shift equal histories.",
+    "Otherwise input=Float(x); t=RN32(rawb0*input); t=FMA32(rawb1,Float(x1),t); t=FMA32(rawb2,Float(x2),t); t=FMA32(-rawa1,Float(y1),t); t=FMA32(-rawa2,Float(y2),t); y=RN32(t/rawa0); shift/save Floatinput/Floaty without added sanitization."
+  ]
+}

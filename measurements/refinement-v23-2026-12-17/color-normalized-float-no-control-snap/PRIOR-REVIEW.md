@@ -1,0 +1,9 @@
+# Bounded composition audit
+
+No inspected executed composition both removes the target-on-stagnation snap from Color frequency/gain and uses Float coefficient-current/audio processing. This is bounded noncoverage, not proof of novelty everywhere or evidence of improvement.
+
+V3/V4 coefficient accumulation experiments retain the Color control snap, including comments about "without endpoint snapping" that concern coefficient accumulation. V6 Float-current/audio wholegraphs likewise call snapping smoothFloat for frequency/gain. V8 H2 retains that snap and absolute Double interpolation. V15's Float nonunity fallback changes audio only. V18 is the closest coherent source: Float normalized-five current, Double targets/current-origin deltas, Float audio, but both Color snaps retained. V22's no-control-snap graph retains Double coefficient/audio processing and failed all six peak/RMS comparisons. The V23 raw-six Float-dot/output-division graph retains Color snaps and is rejected. All old rejections remain rejected.
+
+The isolated V6 C1 fixed-coefficient kernel's six exact excited windows are conditional audio-kernel evidence, explicitly not a target-generation law or zero-history match. It cannot select between canonical Double targets and V6's separate Float-trig/fastapprox target calculator. This packet retains the canonical target calculator/model through the V18 subgraph; it does not claim that calculator is the reference's law.
+
+The only new executable candidate is the V18 Color subgraph on complete accepted H2, followed by removal of the two Color control snaps. The snap-on-H2 intermediate is uncompiled provenance only and has no bridge or build command. No precision/order/target grid, model fit, new reference, broad or reserved data access occurred during preparation. Named source/report pins are in PRIOR-TEXT-PINS.json.

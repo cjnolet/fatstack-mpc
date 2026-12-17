@@ -1,0 +1,125 @@
+{
+  "status": "SOURCE_PREPARED_NO_INPUT_GENERATION_OR_EXECUTION_AUTHORITY",
+  "question": "At fixed F0/Gain0dB, does the complete public LEFT +/- dyadic broadband response have an even component and does the matched zero-LEFT response describe that component?",
+  "roles": [
+    "native",
+    "actual",
+    "reference"
+  ],
+  "outputs_per_role": 18,
+  "shared_inputs": 3,
+  "rate": 96000,
+  "block": 128,
+  "warmup_cycles": 0,
+  "latency_compensation": false,
+  "timing": {
+    "conditioning_LEFT_positive_zero": [
+      0,
+      192000
+    ],
+    "LEFT_broadband": [
+      192000,
+      384000
+    ],
+    "LEFT_tail_positive_zero": [
+      384000,
+      480037
+    ],
+    "frames": 480037,
+    "conditioning_age_seconds": 2,
+    "stimulus_seconds": 2,
+    "tail_seconds": "1+37/96000",
+    "no_endpoint_stationarity_claim_from_duration": true
+  },
+  "parameters_user_units": {
+    "Fatness_percent": 0,
+    "Color_percent": [
+      0,
+      25,
+      100
+    ],
+    "Gain_dB": 0,
+    "actual_Output_dB": 0
+  },
+  "parameters_normalized": {
+    "reference": {
+      "Fatness_ID0": 0,
+      "Color_ID1": [
+        0,
+        0.25,
+        1
+      ],
+      "Gain_ID2": 0.5
+    },
+    "actual": {
+      "Output": ".8 rounded to Float32 (0dB anchor of -24..+6)",
+      "Fatness": 0,
+      "Color": [
+        0,
+        0.25,
+        1
+      ],
+      "Gain": 0.5
+    },
+    "native_order": [
+      "Output=.8",
+      "Fatness=0",
+      "Color=0/.25/1",
+      "Gain=.5"
+    ],
+    "Gain_range_dB": [
+      -36,
+      36
+    ]
+  },
+  "LEFT_generator": "xorshift32 seed0xC0F23A17; each sample state^=state<<13 masked32, ^=state>>17, ^=state<<5 masked32, mask32; signed(high16-32768)*2^-21; overwrite first active sample with+2^-6. Negative probe flips every active LEFT sign bit, including active zeros; outside active interval all3 LEFT inputs literal+0. Zero probe LEFT is literal+0 throughout. No existing waveform read.",
+  "RIGHT_guard": "Exact two-level Float32 square, +2^-6 for96samples then -2^-6 for96, from frame0 to EOF. All3 input RIGHT words identical. This retains public activity witnesses without certifying private stage wake/state.",
+  "lifecycle": "Two fresh processes A/B per role; lexical negative,positive,zero input order within cases c000,c025,c100; fresh DSP/plugin per file, identical initial setters, no automation events, fixed128 callbacks/last partial. No branch or retune after output.",
+  "technical_gates": [
+    "Source/review/freeze/RootstageGO/currente5HEAD/58hash+mode/runtime/host/native/actual/reference provenance before and after each stage.",
+    "All3inputs exact finite Float32 stereo and declared signed/zero/RIGHT/support/age/callback controls.",
+    "All18outputs finite Float32 stereo with full declared frame count; manifests requested words/order/IDs/plugin/version/rate/block/warmup/events/EOF and no compensation exact.",
+    "All9A/B complete stereo pairs per role wordexact.",
+    "All18 actual FATSTACK recordings wordexact to already frozen native predictions before any reference acquisition; no tolerance fallback."
+  ],
+  "observational_findings_not_validity_gates": [
+    "Nonzero matched-zero LEFT traces, signed zeros, preprobe bias/onsets, RIGHT changes between LEFT inputs, quarter-FS headroom status, public output activity/quiet chunks and changes in reported latency are retained findings, not failed away.",
+    "Input known LEFT onset192000 retained; report raw LEFT zero/nonzero words and +/-minusmatchedzero earliest word/numeric differences and fixed inherited1e-12 significance crossings, with exact preprobe comparison and no lag estimation. Combined raw onset may be0 from RIGHT.",
+    "Reported plugin latency recorded perfile and compared with historical0; never used to align or compensate. No MPC physical I/O latency claim."
+  ],
+  "primary_scores": "Complete original stereo and channel native/reference and actual/reference errors on all18records; full conditioning/stimulus/tail windows fixed. Preserve peak/RMS/relativeRMS/exactwordcounts/nearzero-inclusive orderedFloatdistance/count>1e-6. No even/zero subtraction, gain, alignment, fitted delay, normalization, clipping correction or sample exclusion applied.",
+  "secondary_contrasts": "For each role/repeat/Color, retain full stereo Float64 arrays S=RN64(float64(positive)+float64(negative)); Z=RN64(2*float64(zero)); E=RN64(S-Z), with full/channel/fixedwindow peak/RMS/nonzero counts. LEFT only is an input-polarity test; RIGHT is not inverted, so its S is not an oddness test. Derived contrasts never replace/correct raw scores.",
+  "interpretive_limits": [
+    "A sign-even response or input-independent component is a public observation, not denormal-policy/private topology/coefficient/state recovery.",
+    "Cancellation of S by2zero supports an additive description in this context only; neither small nor nonzero residual identifies a unique forcing process.",
+    "Odd quantization, time-varying linear response, shared magnitude dynamics and other mechanisms can survive a null. No outcome chooses DSP architecture or establishes sonic identity.",
+    "C0 is a complete plugin control, never assumed wholepath unity. All prior scientific failures and sparse signed-impulse/RIGHT-polarity results remain unchanged."
+  ],
+  "stages": [
+    "inputs",
+    "native",
+    "actual",
+    "reference",
+    "analysis"
+  ],
+  "freeze_required": [
+    "source_lock_sha256",
+    "protocol_sha256",
+    "head_binding_sha256",
+    "records_per_role=18",
+    "shared_inputs=3",
+    "independent_review.path/SHA (all_required_source_controls_pass=true and matching lock/protocol)"
+  ],
+  "GO_required": [
+    "authorized=true",
+    "stage",
+    "source_lock_sha256",
+    "source_freeze_sha256",
+    "protocol_sha256",
+    "prerequisites: exact receipt/runtimeSHA for every earlier stage; allpass, no call/posterror"
+  ],
+  "failure": "One attempt/stage. Technical failure stops all later stages; preserve outputs/partial native buffers/logs/manifests/errors and postaudits. No automatic retry, subset, extra color/level/rate, new model, output-dependent retune, sourcebuild, device or production action. Scientific observations remain reportable regardless of sign/null outcome.",
+  "outer_tool_budget_ms": 1800000,
+  "internal_worker_or_host_timeout_seconds": 600,
+  "no_execution_during_preparation": true
+}

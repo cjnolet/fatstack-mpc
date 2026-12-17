@@ -1,0 +1,42 @@
+{
+  "retrospective_source_and_symbolic_math_review": true,
+  "preexecution_independent_peer_review": false,
+  "review_pass": true,
+  "source_before_sha256": "0fb8a90f48d2bdf40c709d55e4a525aa49828b577bd09f7131e8fe9f6448a3a4",
+  "analyze_source_sha256": "e03b21a6d2f5076af2eb61d15f9136583f9df90286428c987ce4b93f0209ac53",
+  "protocol_sha256": "345a1357ae6797a810a332d4f437940c3598e09f23987dae5f5fe62d263750b6",
+  "results_sha256": "df6672010b5b28063b75b93422e001face97fd2ed3b8e0ec9752c79d3d30b81e",
+  "all_six_declared_source_metadata_pins_match_now": true,
+  "no_new_numerical_reduction_fit_PCM_or_model_execution": true,
+  "derivation": {
+    "ideal_normalized_a1": "-2*cos(w)/(1+alpha/A)",
+    "ideal_normalized_a2": "(1-alpha/A)/(1+alpha/A)",
+    "cosine": "-a1/(1+a2)",
+    "gain_ratio": "(b0-b2)/(1-a2)=A^2",
+    "gain_dB": "20*log10(gain_ratio)=40*log10(A)",
+    "alpha": "A*(1-a2)/(1+a2)",
+    "BW": "(2/ln(2))*(sin(w)/w)*asinh(alpha/sin(w))",
+    "coupling_required_for_exact_ideal_family": [
+      "b1=a1",
+      "b0+b2=1+a2"
+    ]
+  },
+  "source_controls": {
+    "all36_groups_retained_in_source_loop": true,
+    "C0_or_rank_below5_ideal_inversion_skipped": true,
+    "identifiability_condition_nonuniqueness_and_representative_stability_retained": true,
+    "coupling_residuals_retained_not_enforced": true,
+    "DC_and_Nyquist_are_unmeasured_representative_extrapolations": true,
+    "undefined_inversions_retained_without_repair": true,
+    "no_refit_projection_of_coefficients_export_or_raw_score_change": true,
+    "current_HEAD_58hash_mode_checks_present_before_and_after": true
+  },
+  "interpretation": "No algebra or interpretation blocker found under the declared descriptive scope. The mapped frequency/gain/BW are ideal parameter coordinates of the chosen effective representative, not measured peak/width endpoints or recovered private implementation parameters.",
+  "limitations": [
+    "Exact ideal-family equations require both coupling equalities; nonzero residuals mean the complete representative need not be an ideal peaking EQ.",
+    "RBJ bandwidth is the inversion parameter of the stated alpha formula, not an independently measured minus3dB width.",
+    "Rank/conditioning/stability descriptors are not uncertainty bounds or evidence of a unique physical realization.",
+    "This review did not rerun the calculation, recompute table values or audit measured data."
+  ],
+  "no_frozen_source_mutation": true
+}

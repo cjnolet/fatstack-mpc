@@ -1,0 +1,18 @@
+{
+  "status": "ROOT_AUTHORIZED_EXISTING_DATA_DESCRIPTIVE_ANALYSIS",
+  "records": "All18zeroLEFT stereo WAVs:3roles\u00d73Colors\u00d72repeats, plus sharedzeroLEFTinput; complete480037frames each.",
+  "reductions": [
+    "Complete/conditioning/matchedstimulus/tail; five fixed1secondwindows and last37frames; perchannel exact signs/zeros/subnormals/min/max/mean/RMS/peak.",
+    "First16 and last16 exactFloat32 words/values forLEFT.",
+    "Every64samplechunk exactfirst/last words and statistics; all64/128/192/384phase slices for every fixedwindow; firstdifferences at/onoff64/128/96/192boundaries.",
+    "ABwordequality and Color-minusC0 descriptive rawdifferences only. No fitting/projection or changes toaccuracy scores."
+  ],
+  "limits": [
+    "zeroLEFT has activeRIGHT\u00b11/64square(period192), notzeroSTEREO. Shared64/128phase can alias192guard; no privateclock attribution.",
+    "Homogeneousfloatrecurrences can have limitcycles; sustainedfloor alone cannot distinguishfeedbackforcing frominitialconditions.",
+    "Constantbias/alternatingfeedback/nonzeroinitialstate/crosstalk are hypotheses only; no biaschosen/fitted or newmodel/capture.",
+    "PriorV13Floatingresscallbackalternating1e-18program and V8outputbias already rejected; not repeated."
+  ],
+  "root_execution_authorization": "Root explicitly authorizes necessaryrawPCMreads/descriptiveplots/reductions after declaredsource+inputhashpins, no extra peerchain.",
+  "no_new_reference_model_variant_product_or_rawscore_correction": true
+}

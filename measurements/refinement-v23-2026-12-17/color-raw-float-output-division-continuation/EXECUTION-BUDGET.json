@@ -1,0 +1,14 @@
+{
+  "scope": "All four future outer tool invocations in this continuation",
+  "outer_tool_timeout_ms": 600000,
+  "stages": [
+    "build-baseline",
+    "baseline",
+    "build-candidate",
+    "candidate"
+  ],
+  "internal_compile_subprocess_timeout_seconds": 180,
+  "internal_compile_timeout_and_all_executor_bytes_unchanged": true,
+  "no_source_check_reshaping_or_guard_weakening": true,
+  "root_must_use_declared_outer_budget": true
+}

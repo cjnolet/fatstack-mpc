@@ -1,0 +1,27 @@
+{
+  "all_required_clock_evidence_reviewed": true,
+  "files": {
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v23-2026-12-17/color-zero-clock-guard/RECEIPT-inputs.json": "fd04e57724a35e2d521362c8145dfcf981b810e87e2d74b0a3dd6a8b5ffc19a4",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v23-2026-12-17/color-zero-clock-guard/RUNTIME-inputs.json": "3bf18da883e29e4fc6c4b54310f775854bf6a9e9a0364d28cb27e5c85970d88c",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v23-2026-12-17/color-zero-clock-guard/RECEIPT-native.json": "3e6f03013568a77ebf749f41b0d6b72cf6838ef15f327067404d338e761242b5",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v23-2026-12-17/color-zero-clock-guard/RUNTIME-native.json": "3bf18da883e29e4fc6c4b54310f775854bf6a9e9a0364d28cb27e5c85970d88c",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v23-2026-12-17/color-zero-clock-guard/RECEIPT-actual.json": "29844c1c61ede0513eaf74c2ed54c85ae7580381da3d5a3b1be3a8312842d6b8",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v23-2026-12-17/color-zero-clock-guard/RUNTIME-actual.json": "3bf18da883e29e4fc6c4b54310f775854bf6a9e9a0364d28cb27e5c85970d88c",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v23-2026-12-17/color-zero-clock-guard/RECEIPT-reference.json": "49e4aee784209d85d56d784945a5f1d5f682371ae71cc7694798a63d2e6c1c7d",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v23-2026-12-17/color-zero-clock-guard/RUNTIME-reference.json": "3bf18da883e29e4fc6c4b54310f775854bf6a9e9a0364d28cb27e5c85970d88c",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v23-2026-12-17/color-zero-clock-guard/RECEIPT-analysis.json": "74ec167a8534ca78731a61d2f4ea1ea1d99a15094c93acd5b96dd9c56ebb1b71",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v23-2026-12-17/color-zero-clock-guard/RUNTIME-analysis.json": "3bf18da883e29e4fc6c4b54310f775854bf6a9e9a0364d28cb27e5c85970d88c",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v23-2026-12-17/color-zero-clock-guard/analysis/RESULTS.json": "5e02de0e69dbf7f7f3a67475d9076be5cf6e14147a5f135744c446b9b40c2a84",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v23-2026-12-17/color-zero-clock-period256-addendum/analysis/FIRST-CONTEXT-DIFFERENCES.json": "1f51c8575ee14382963f223ba54ddd038a92f2e26bc67d695e4b9b037a5e911e",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v23-2026-12-17/color-zero-clock-period256-addendum/COMPLETE.json": "7c12594db3a8748cc2c36f319ae555f4d49e3db1d55196765178a0b361283b4a",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v23-2026-12-17/color-zero-clock-period256-addendum/RUNTIME.json": "33da44e702a148bc61b839a3232899d3deb9bb399c2a9faaff95ed21f37b60fb"
+  },
+  "findings": [
+    "All four fresh oldA cache controls are wordexact in eachrole; all12 actual/native recordings wordexact beforeReference",
+    "Changing RIGHT period192 to194 leaves complete reference LEFT words identical atC0/C25 in bothrepeats",
+    "Changing hostblock128 to64 with sameRIGHT194 input produces first LEFT word/numeric difference atframe64 in all4 referencecases",
+    "All24 actual/reference manifest latencies zero, no compensation or shift"
+  ],
+  "decision": "One fixed source hypothesis may be tested. These observations are consistent with its callback component; they do not identify internal32clock, placement, precision or privateforcing. All data are known selection evidence.",
+  "protocol_wording_qualification": "Candidate deliberately adds a deterministic parametric bias. No waveform injection means no measured or fitted output trace is inserted; no private-topology identification is claimed."
+}

@@ -1,0 +1,30 @@
+{
+  "independent_audit_pass": true,
+  "candidate_remains_REJECTED": true,
+  "no_dictionary_hash_or_gate_differences": true,
+  "source_before_sha256": "644bff7adad779893051aad48cfa17075b12a15c7e4c0d224425ea9af6897b37",
+  "audit_results_sha256": "aba030017316967fe06454e30f02665e426a6b46fb9e26bc5c3a9deba9c6acf2",
+  "metadata_consistency_sha256": "2c7a35c1657e41c81e90b86024ad5966f6be1b5ea49107751729abbb8074eea4",
+  "report_sha256": "9aa82599e287833371f0264ea5bba2d67e3149f742066c0f7baef6b6bc1922b7",
+  "all_failed_gates": [
+    {
+      "key": "main-r96000-immediate/grid_F0_C4_G4/probe.wav",
+      "failed_gate": "no_strict_full_RMS_regression"
+    },
+    {
+      "key": "main-r96000-immediate/grid_F2_C4_G4/probe.wav",
+      "failed_gate": "no_strict_full_RMS_regression"
+    },
+    {
+      "key": "main-r96000-immediate/grid_F4_C4_G4/probe.wav",
+      "failed_gate": "no_strict_full_RMS_regression"
+    }
+  ],
+  "output_buffers": 12,
+  "output_Float32_words": 14976000,
+  "unique_PCM_files": 25,
+  "root_peer_source_review_before_execution": true,
+  "no_alignment_gain_fit_delay_trim_producer_import_new_model_or_reference_execution": true,
+  "no_false_pass_or_latent_receipt_failure_found": true,
+  "runtime_verification_not_reexecuted_only_receipts_checked": true
+}

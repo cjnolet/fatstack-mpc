@@ -1,0 +1,91 @@
+{
+  "jobs": [
+    {
+      "name": "repeat-a",
+      "block": 128,
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v23-2026-12-17/color-left-polarity-zero/inputs",
+      "own_plan": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v23-2026-12-17/color-left-polarity-zero/own-plan.json",
+      "reference_plan": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v23-2026-12-17/color-left-polarity-zero/reference-plan.json",
+      "native_calls": [
+        {
+          "case": "c000",
+          "initial": [
+            0.8,
+            0.0,
+            0.0,
+            0.5
+          ],
+          "event_frames": [],
+          "event_values": []
+        },
+        {
+          "case": "c025",
+          "initial": [
+            0.8,
+            0.0,
+            0.25,
+            0.5
+          ],
+          "event_frames": [],
+          "event_values": []
+        },
+        {
+          "case": "c100",
+          "initial": [
+            0.8,
+            0.0,
+            1.0,
+            0.5
+          ],
+          "event_frames": [],
+          "event_values": []
+        }
+      ]
+    },
+    {
+      "name": "repeat-b",
+      "block": 128,
+      "input": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v23-2026-12-17/color-left-polarity-zero/inputs",
+      "own_plan": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v23-2026-12-17/color-left-polarity-zero/own-plan.json",
+      "reference_plan": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v23-2026-12-17/color-left-polarity-zero/reference-plan.json",
+      "native_calls": [
+        {
+          "case": "c000",
+          "initial": [
+            0.8,
+            0.0,
+            0.0,
+            0.5
+          ],
+          "event_frames": [],
+          "event_values": []
+        },
+        {
+          "case": "c025",
+          "initial": [
+            0.8,
+            0.0,
+            0.25,
+            0.5
+          ],
+          "event_frames": [],
+          "event_values": []
+        },
+        {
+          "case": "c100",
+          "initial": [
+            0.8,
+            0.0,
+            1.0,
+            0.5
+          ],
+          "event_frames": [],
+          "event_values": []
+        }
+      ]
+    }
+  ],
+  "fresh_process_per_repeat_role": true,
+  "fresh_plugin_or_DSP_per_file": true,
+  "order": "repeat-a then repeat-b; cases c000,c025,c100; files negative,positive,zero lexically"
+}

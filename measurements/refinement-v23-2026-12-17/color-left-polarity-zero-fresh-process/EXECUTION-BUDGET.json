@@ -1,0 +1,9 @@
+{
+  "outer_tool_timeout_ms": 14400000,
+  "internal_worker_and_host_timeout_seconds": 600,
+  "sequential_jobs_per_native_actual_reference_stage": 18,
+  "declared_job_allowance_seconds": 10800,
+  "full_source_runtime_audit_allowance_seconds": 3600,
+  "scope": "Every future outer stage tool call; Root must set actual timeout and may yield frequently. Inputs/analysis need no worker but use same maximum.",
+  "no_guard_or_internal_timeout_weakening": true
+}

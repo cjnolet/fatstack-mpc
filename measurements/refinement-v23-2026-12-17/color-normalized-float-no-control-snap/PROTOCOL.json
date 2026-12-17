@@ -1,0 +1,92 @@
+{
+  "status": "SOURCE_ONLY_ONE_NORMALIZED5_FLOAT_COLOR_CURRENT_AUDIO_NO_COLOR_CONTROL_STAGNATION_SNAP",
+  "one_graph": "V18 Color-only normalized-five Float current with retained canonical Double RBJ targets and current-origin Double deltas; existing Float MUL plus four explicit Float FMA audio; remove target-on-stagnation only from Color frequency/gain smoothers.",
+  "baseline_raw_sha256": "677e45b706936d68c1b422796b3e2656cdaa491eb0a1277d6c6347b493c9e8d6",
+  "candidate_raw_sha256": "e5d59919e12baa5900e322a093ba95154fff02b15299e481b738de105ddf2fe7",
+  "unchanged": "Complete accepted H2 except four V18 Color-only source blocks and the two Color control calls. Retain canonical target calculator, global32 clock, first raw activation snapshot/delta clear, exact-unity shortcut before cast, measured-rate scope and unknown-rate Double fallback; retain H2 Gain/compressor own-wake behavior, all other controls, stages, gates, reset/setters and parameters.",
+  "no_expiry_or_wake_rule_added": true,
+  "selection": "Six known930 static main records at96k/immediate/block128/Gain-normalized1: C25 and C100 at F0/F50/F100. Selection is fixed before candidate output.",
+  "record_keys": [
+    "main-r96000-immediate/grid_F0_C1_G4/probe.wav",
+    "main-r96000-immediate/grid_F2_C1_G4/probe.wav",
+    "main-r96000-immediate/grid_F4_C1_G4/probe.wav",
+    "main-r96000-immediate/grid_F0_C4_G4/probe.wav",
+    "main-r96000-immediate/grid_F2_C4_G4/probe.wav",
+    "main-r96000-immediate/grid_F4_C4_G4/probe.wav"
+  ],
+  "source_records": "RECORDS.json",
+  "data_pins": "DATA-PINS.json",
+  "baseline_gate": "Render all six complete baseline records; preserve outputs and exact word comparisons against the corresponding H2 caches. Every record must match every stereo Float32 word before candidate build/load/render; reconstruct existing full/per-channel/window scores with unchanged metrics.",
+  "screen_gates": {
+    "each_of_three_C25_full_peak_at_least_one_percent_improved": "candidate_peak <= 0.99 * H2_peak",
+    "each_of_three_C25_full_RMS_at_least_one_percent_improved": "candidate_RMS <= 0.99 * H2_RMS",
+    "all_six_no_strict_full_peak_regression": "candidate_peak <= H2_peak",
+    "all_six_no_strict_full_RMS_regression": "candidate_RMS <= H2_RMS",
+    "all_six_no_old_exact_loss": true,
+    "all_six_no_old_numeric_pass_loss": true,
+    "all_six_no_old_peak_pass_loss": true
+  },
+  "numeric_pass": "peak<=1e-6 FS AND (RMS==0 OR referenceRMS>0 AND RMS/referenceRMS<=1e-5), unchanged from V20.",
+  "primary": "Every original stereo sample, raw level, original host/input/event/reset order, prefix, first100ms, post100ms and entire tail retained; no alignment, trimming, normalization, fitted gain, floor correction or sample offset.",
+  "execution_order": [
+    "Root source review and freeze-bound GO-build-baseline",
+    "build-baseline",
+    "Root freeze/compile-bound GO-baseline",
+    "baseline full six and baseline word/cache+metric gate",
+    "Root baseline-receipt-bound GO-build-candidate",
+    "build-candidate",
+    "Root baseline/build-receipt-bound GO-candidate",
+    "candidate all six complete recordings and fixed screen assessment"
+  ],
+  "freeze": "Both source graphs, bridge/helpers/header/SDK, executor/metrics/protocol/records, declared original data hashes, compiler/strict FP metadata, Python runtime and current protected runtime bytes are pinned before any build/render.",
+  "failure": "Any baseline failure blocks candidate. Any candidate screen failure ends this isolated graph. Preserve all completed/partial outputs and original failure. No variants, relaxations, retunes, automatic retries or new reference.",
+  "limits": [
+    "Known selection data only; not fresh or unseen validation.",
+    "No private b0 projection or reference coefficient inference.",
+    "This isolated graph does not itself establish repair of cold/silent history; expiry composition is excluded.",
+    "Passing this necessary screen is not sonic identity or promotion.",
+    "No source commit, product build/install or device operation is authorized by this packet.",
+    "This follow-up was selected after the prior known-data failure. It is not blinded validation. All original strict six gates remain; old failures remain rejected, and failure ends this source without automatic alternatives."
+  ],
+  "measured_rate_scope": "Same identifiedHpPair!=0 policy:44.1/48/96k, inherited unknown-rate absolute-Double fallback.",
+  "canonical_checkpoint": "e5ca2137289f1c07e018ded9d94fc9cdd44d66e1",
+  "root_freeze_contract": {
+    "source_frozen_required": [
+      "source_lock_sha256",
+      "independent_review.path",
+      "independent_review.sha256"
+    ],
+    "review_required": [
+      "all_required_source_controls_pass=true",
+      "source_lock_sha256",
+      "protocol_sha256"
+    ],
+    "each_stage_GO_binds": [
+      "authorized=true",
+      "stage",
+      "source_freeze_sha256",
+      "source_lock_sha256",
+      "protocol_sha256",
+      "stage-specific compile/parity pins"
+    ]
+  },
+  "prior_rejection": "All executed V3/V4/V6/V8/V15/V18/V22/V23 failures remain rejected. Bounded source audit found no executed Color-control-no-snap AND Float-current/audio composition. This independently declared composition is not a retry or waiver of a frozen rejected graph.",
+  "rationale": "The conditional isolated V6 C1 fixed-coefficient kernel supports investigating Float DFI audio, but does not select a target calculator. Retain the canonical target calculator/model as in V18, without claiming it is a known reference target law. V18 Float current/audio retained control snaps; V22 no-control-snap retained Double coefficient/audio. Their combination is an untested compositional hypothesis.",
+  "graph": [
+    "At identifiedHpPair!=0, canonical Double colorFilter targets every global32 boundary; each delta=(Double target-Double(Float current))/32.",
+    "At first raw activation snapshot all five target components to Float current and clear all Double deltas.",
+    "Emit all five Float currents before update; update each by Float(Double(current)+Double delta).",
+    "Exact unity/equal-history shortcut before any Float cast; otherwise existing processMeasured Float MUL and four explicit Float FMAs with unchanged histories and finite reset.",
+    "Only Color frequency/gain controls use existing Float FMA expression without target-on-stagnation replacement. smoothFloat helper and every other caller remain unchanged.",
+    "Unknown rates retain H2 absolute Double coefficient interpolation and Double audio kernel; the Color-only no-snap controls apply consistently at all rates."
+  ],
+  "initialization_interpretation": "Normalized identity seed; global32 target/delta updates and emission continue before activation. First raw activation retains the V18 full current snapshot and delta clear. No new wake or expiry rule.",
+  "excluded_graphs": [
+    "Any second candidate or precision/order/target grid",
+    "Any target calculator alternative or fitted coefficient/table",
+    "Any Gain/knee/makeup/threshold snap change",
+    "Any stage expiry/wake change",
+    "Any new reference capture, data fit or reserved-data evaluation"
+  ],
+  "after_screen_only_if_passes": "Separate protocol/review/Root GO required for public C1 immediate/delayed/no-loop/one-loop/four-loop anchors and broader history regression. This screen alone cannot authorize promotion or establish identity."
+}

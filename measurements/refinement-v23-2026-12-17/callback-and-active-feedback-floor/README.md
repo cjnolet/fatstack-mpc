@@ -1,0 +1,9 @@
+# One callback-ingress plus active-feedback forcing composition
+
+SOURCE ONLY; no execution authority. Root must review this packet and the pending clock/guard experiment before any freeze/GO/build. One fixed literal1.e-18f, one ingress clock, one coherent per-stage active32 feedback law; no target or precision/order grid. See PROTOCOL.json for exact operations and limits.
+
+All original H2 methods remain byte-for-byte present. Three added helper entries express biased HP, biased Double Color and unity-aware Color dispatch; the original unity-coefficient tail and unknown-rate arithmetic have no additional +0. The V13 ingress toggle/add/reset is transplanted verbatim inside the existing measured-rate scope. Stage counters advance per awake stereo frame, hold through sleep, reset with DSP, and do not retune by setting/history.
+
+Twelve known records are selected before output. The six fresh C0 records use their original complete/channel/conditioning/broadband/tail metrics. The historical six use their original metrics. A freshlybuilt H2 must reproduce every cache word and original dictionary across all12 before candidate construction at runtime. Each C0 complete peak and RMS must improve at least1%; every12 complete peak/RMS must strictly avoid regression, with no old exact/numeric/peak-pass loss. This missing-forcing screen does not claim a large C25 correction or reinterpret prior six-record failures.
+
+Root creates the source freeze/review and four stage GOs. Use declared virtualenv Python -B; internal compiler timeout180s, outertool600000ms. Baseline/candidate outputs, every failure and final audits are retained; one attempt/stage. No raw waveform was opened or computed in preparation, and no freeze/GO/receipt/library/audio was adopted as this candidate's execution. All old scientific failures remain rejected. Passing still requires full broader/rates/state/long-tail/latency/actual parity and independent validation before promotion.
