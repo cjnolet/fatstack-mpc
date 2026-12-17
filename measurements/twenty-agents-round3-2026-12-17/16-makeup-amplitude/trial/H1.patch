@@ -1,0 +1,47 @@
+--- current main H0
++++ private candidate H1
+@@ -610,7 +610,7 @@
+                 channel[section].c = highpassStartup ? highpassInitial : highpassTarget[section];
+             channel[2].c = {};
+         }
+-        makeupDbState = 1;
++        makeupDbState = 1; makeupAmpState = fatstackMath::decibels(1.f);
+         kneeState = .9f;
+         colorGainState = 0; inputGainState = 0;
+         colorFrequencyState = 40;
+@@ -624,6 +624,7 @@
+         const double targetFrequency=colorFrequency(color), targetColorGain=8*color;
+         const double targetInputGain=value(3), targetOutput=db(value(0));
+         const float targetMakeupDb=1.f+39.f*static_cast<float>(fatness);
++        const float targetMakeupAmp=fatstackMath::decibels(targetMakeupDb);
+         const float targetKnee=.9f+.1f*static_cast<float>(color);
+         const float targetThreshold=static_cast<float>(db(-34*fatness));
+         struct Controls {
+@@ -727,6 +728,7 @@
+             const bool compExpired=!idleGates[4].awake && idleGates[4].quiet>=static_cast<uint64_t>(sampleRate);
+             const bool compAwake=idleGates[4].begin(a[0],a[1],count);
+             if(compWasAsleep && compAwake) {
++                makeupAmpState=compExpired ? targetMakeupAmp : replayShortWake(fatstackMath::decibels(1.f),targetMakeupAmp,controlDecay,compQuiet);
+                 if(compExpired) {makeupDbState=targetMakeupDb;thresholdState=targetThreshold;}
+                 else {
+                     const auto pair=replayCompShortWake(targetMakeupDb,targetThreshold,controlDecay,compQuiet,gainQuiet,havePartialReplay,partialReplay);
+@@ -735,8 +737,9 @@
+             }
+             for(int n=0;n<count;++n) {
+                 makeupDbState=smoothFloat(makeupDbState,targetMakeupDb,controlDecay);
++                makeupAmpState=smoothFloat(makeupAmpState,targetMakeupAmp,controlDecay);
+                 thresholdState=smoothFloat(thresholdState,targetThreshold,controlDecay);
+-                p[n].rawMakeup=fatstackMath::decibels(makeupDbState);
++                p[n].rawMakeup=makeupAmpState;
+                 p[n].fatGain=p[n].rawMakeup/double(fatstackMath::decibels(1.f));
+                 p[n].threshold=thresholdState;
+                 // Keep the active reference-F0 calibration; sleeping HP stages
+@@ -784,7 +787,7 @@
+     Coefficients highpassInitial, colorStart, colorEnd;
+     double sampleRate = 44100, smooth = .001, controlSmooth = .002, attack = .005, release = .001, envelope = 0;
+     double outputGain = 1, linearGain = 1.1219815517;
+-    float inputGainState = 0, colorFrequencyState = 40, colorGainState = 0, makeupDbState = 1, controlDecay = .99773406982421875f;
++    float inputGainState = 0, colorFrequencyState = 40, colorGainState = 0, makeupDbState = 1, makeupAmpState = fatstackMath::decibels(1.f), controlDecay = .99773406982421875f;
+     float kneeState = .9f;
+     float thresholdState = 1;
+     uint64_t frameCount = 0;

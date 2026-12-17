@@ -1,0 +1,11 @@
+{
+  "name": "05 common-direction per-channel envelopes, stereo max gain link",
+  "mechanism": "Choose existing attack or release coefficient by max(absL,absR)*linear > previous max(channelEnvelopeL,channelEnvelopeR); update each channel envelope towards its own abs(channel)*linear using that shared coefficient; then take maximum for unchanged reduction.",
+  "prior_scope": "Exact originally assigned independent attack/release per-channel envelopes then max was already executed by sample-accuracy-2026-12-15/dynamics-v3/stereo_link_check.py mode1. It uses separately chosen follower coefficients, inverse-limiter reconstructed baseline and short event windows at44100/96000. Modes2/3/4 respectively average followers, average pre-follower, RMS pre-follower. This candidate instead shares coefficient selection globally while retaining two channel memories. No novelty claim for per-channel followers.",
+  "invariants": "c655 short-initial-silence and long-idle helper text unchanged; all timing constants, makeup, reduction, calibration, gates, limiter, controls unchanged. No fitting, alignment, gain normalization, trimming or output lookup.",
+  "data": "All159 shared known selection/regression records. Not independent validation.",
+  "strict_gate": "Finite,159 H0 goldens byte exact, every record full raw RMS and peak nonregression, no lost1e-6 peak pass, some benefit.",
+  "engineering_screen": "Finite/exact baseline, no lost1e-6 pass, every record RMS and peak error increase <=1e-6FS; at least one nonsilent record with H0 RMS>1e-5FS improves both RMS/peak >=1%; exact H0/H1 negative controls on identical-channel input records.",
+  "negative_controls": "Identical-channel inputs including silence must retain exact native H0/H1 outputs; same per-channel state/input and arithmetic reproduce scalar envelope.",
+  "outer_script_sha256": "9b539bedcd38eb76cffa3b8eb5778754ab871cbf6c581732f151e5574fff0b6d"
+}

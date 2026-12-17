@@ -1,0 +1,10 @@
+{
+  "hypothesis": "Replace only nominal off-anchor controlDecay std::exp with existing public fastapprox exp2(Float). Exact expression fatstackMath::exp2(static_cast<float>((-1.0 / (.010 * sampleRate)) * 1.44269504088896340736)); binary64 exponent then one cast to float; log2(e) nearest double literal. Original44100/48000/96000 +/-0.5Hz overrides follow unchanged. All scalar/audio math, short wake and long idle unchanged. No fitting.",
+  "prior_scope": "Round1 offrate-public-scalar changed linearGain reduction scalar; this changes only off-anchor control smoothing decay and preserves that scalar. Distinct from HP warp/design and reduction variants.",
+  "selection": "Shared159 + known16 references; no independent validation. Extra16 baseline generated freshly from c655 H0 in this native trial; no old H2 goldens used.",
+  "strict_gate": "All finite, exact159 current H0; every complete raw RMS and peak nonregression, no lost1e-6FS pass; exact H0/H1 anchor controls.",
+  "engineering_screen": "All finite/exact H0/no lost pass; each RMS and peak error increase<=1e-6FS; at least one nonsilent H0 RMS>1e-5FS improves BOTH RMS and peak >=1%; exact anchor controls.",
+  "candidate_sha256": "7592f809248d32b6d57c9f496d4d90d2cd78e39e11a4d5f538c794e69b5240a6",
+  "run_script_sha256": "a2949a23c1d80396e96d7fe34246aa934acb626ed9dc17f7f4f0247c49e4661c",
+  "records_source_sha256": "bbfa3656bb0ccbe4fa87b36f586750a55b9f191653775d41e7a5686da452d703"
+}

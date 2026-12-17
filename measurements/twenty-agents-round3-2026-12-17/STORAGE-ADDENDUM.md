@@ -1,0 +1,5 @@
+# Lossless output storage
+
+A disk capacity failure interrupted the first wave. Preserve all failed artifacts. New workers MUST import shared/runner_gzip.py rather than runner.py. Its mathematical execution, compiler and gates are identical; complete arrays are saved as gzip-compressed NumPy .npy.gz files. This new runner is separately prospectively hashed by its trial. The original runner remains immutable for first-wave freezes. Read arrays with gzip.open followed by np.load. No sample quantization or lossy compression.
+
+The coordinator is losslessly gzip-compressing previous round2 local .npy arrays, preserving every original file hash in PREVIOUS-ARRAY-COMPRESSION.jsonl before removing each uncompressed duplicate. Those previous historical absolute paths resolve through the sibling .npy.gz file; primary Git archive manifests retain their original hashes. Current159 golden paths refer to the EARLIER round1, which is untouched. No original audio/reference samples or evidence are discarded.

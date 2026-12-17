@@ -1,0 +1,8 @@
+{
+  "mechanism": "Cubic Hermite t+t^2-t^3 for 0<t<1; clamp at1; original linear below knee; same start/span/ceiling and all other DSP including short-wake unchanged",
+  "fit": false,
+  "records": "all known shared159, full raw stereo with startup/automation/silence/tails",
+  "strict": "finite/exact159 H0 goldens, every-record RMS and peak nonregression, no lost1e-6 peak pass",
+  "engineering": "finite/exact159 H0 goldens; no lost1e-6 pass; all RMS and peak error increases <=1e-6FS; >=1 nonsilent H0 RMS>1e-5 record improves BOTH RMS and peak >=1%; silence exact negative controls",
+  "prior_scope": "Prior rational knee u*(27+u*u)/(27+9*u*u), analytical tanh and table/float variants differ. Prior two twenty tables reviewed. Old cubic search pending source identification; no cubic matches in measurements sources."
+}

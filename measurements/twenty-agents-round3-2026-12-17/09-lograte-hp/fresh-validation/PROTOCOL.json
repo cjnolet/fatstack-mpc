@@ -1,0 +1,22 @@
+{
+  "source": "Exact selected source; no tuning after selection or fresh outputs.",
+  "seed": 202612170903,
+  "rates": [
+    46000,
+    64000,
+    72000,
+    88200,
+    92000,
+    48000,
+    96000
+  ],
+  "cases_per_rate": 5,
+  "frames": "1.15*rate +139",
+  "waveform": "New independent stereo phases/noise/transients;13.7ms initial digital silence, asymmetric decays, low tones, amplitude dip, zero tail after1.03s.",
+  "primary": "Complete raw stereo, no alignment, normalization, trimming or fitted gain.",
+  "strict_gate": "finite/exact c655 H0; every record RMS/peak nonregression; no lost1e-6FS peak pass; anchors word-exact.",
+  "engineering_screen": "finite/exact c655 H0; no lost1e-6FS pass; every RMS/peak error increase<=1e-6FS; at least one nonsilent H0 RMS>1e-5FS improves both RMS and peak >=1%; anchors exact.",
+  "interpretation": "Genuinely fresh validation of fixed selected source, not fitting; any failure retained, no tuning. Fresh H0 recomputed against same exact selected-baseline binary as an execution check, not cached reference accuracy.",
+  "freeze_order": "Source/protocol/scripts/inputs before predictions, then all H0/H1 predictions before any reference acquisition.",
+  "public_host": "Static public plugin parameters0 Fatness,1 Color,2 Gain; host splits events at exact frame; block128; no warmup/latency compensation."
+}

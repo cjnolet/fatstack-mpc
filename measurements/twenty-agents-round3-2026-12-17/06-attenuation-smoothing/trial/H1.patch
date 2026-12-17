@@ -1,0 +1,35 @@
+--- current main H0
++++ private candidate H1
+@@ -601,7 +601,7 @@
+ 
+         measuredHpPhase[0]=measuredHpPhase[1]=0;
+         idleGates = {};
+-        envelope = 0; thresholdState = 1.f;
++        attenuation = 1; thresholdState = 1.f;
+         activated = false; frameCount = 0; startupPhase = 0;
+         for (auto& channel : filters) for (auto& filter : channel) filter.reset();
+         colorStart = colorEnd = {};
+@@ -743,10 +743,11 @@
+                 // expose the separately measured makeup/limiter normalization.
+                 const double linear=hpAwake?linearGain:double(fatstackMath::decibels(1.f))*limiterUnityGain;
+                 const double level=std::max(std::abs(a[0][n]),std::abs(a[1][n]))*linear;
+-                envelope+=(level>envelope?attack:release)*(level-envelope);
+-                const double ratio=envelope/(p[n].threshold*detectorNormalization);
+-                const double reduction=activated && ratio>1
++                const double ratio=level/(p[n].threshold*detectorNormalization);
++                const double desiredAttenuation=activated && ratio>1
+                     ?fatstackMath::pow(static_cast<float>(std::min(ratio,double(std::numeric_limits<float>::max()))),-.9f):1;
++                attenuation+=(desiredAttenuation<attenuation?attack:release)*(desiredAttenuation-attenuation);
++                const double reduction=attenuation;
+                 for(int ch=0;ch<2;++ch)
+                     b[ch][n]=compAwake?a[ch][n]*linear*reduction*p[n].fatGain/limiterUnityGain:a[ch][n];
+             }
+@@ -782,7 +783,7 @@
+     std::array<std::array<Biquad, 3>, 2> filters{};
+     std::array<Coefficients, 2> highpassTarget{};
+     Coefficients highpassInitial, colorStart, colorEnd;
+-    double sampleRate = 44100, smooth = .001, controlSmooth = .002, attack = .005, release = .001, envelope = 0;
++    double sampleRate = 44100, smooth = .001, controlSmooth = .002, attack = .005, release = .001, attenuation = 1;
+     double outputGain = 1, linearGain = 1.1219815517;
+     float inputGainState = 0, colorFrequencyState = 40, colorGainState = 0, makeupDbState = 1, controlDecay = .99773406982421875f;
+     float kneeState = .9f;

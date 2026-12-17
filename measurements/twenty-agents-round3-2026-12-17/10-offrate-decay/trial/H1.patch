@@ -1,0 +1,11 @@
+--- current main H0
++++ private candidate H1
+@@ -539,7 +539,7 @@
+         controlSmooth = 1 - std::exp(-1 / (.010 * sampleRate));
+         // Float decay values recovered independently from quiet automation.
+         // Other rates use the nominal 10 ms decay until measured.
+-        controlDecay = static_cast<float>(std::exp(-1 / (.010 * sampleRate)));
++        controlDecay = fatstackMath::exp2(static_cast<float>((-1.0 / (.010 * sampleRate)) * 1.44269504088896340736));
+         if (std::abs(sampleRate - 44100) < .5) controlDecay = .99773406982421875f;
+         if (std::abs(sampleRate - 48000) < .5) controlDecay = .997920989990234375f;
+         if (std::abs(sampleRate - 96000) < .5) controlDecay = .99896240234375f;

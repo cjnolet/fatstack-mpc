@@ -1,0 +1,18 @@
+{
+  "hypothesis": "Canonical Color DFII double coefficient/state/audio, explicit FMA feedback and feedforward. first=fma(-a1,w1,x);w=fma(-a2,w2,first);y=b0*w;y=fma(b1,w1,y);y=fma(b2,w2,y). Delay update w2=w1,w1=w. HP untouched.",
+  "selection": "shared159 known selection/regression, no unseen validation",
+  "strict": "all finite, all159 H0 goldens exact; every-record fullraw RMS/peak nonregression; no lost1e-6 peak pass",
+  "engineering": "all finite/all159 H0 exact/no lost1e-6 peak pass; every-record RMS/peak increase <=1e-6FS; at least one nonsilent H0 RMS>1e-5 improves BOTH RMS and peak >=1%; Color0 throughout exact negative controls",
+  "negative_controls": "initial Color0 and all Color events absent or zero must have identical H0/H1 full output hashes",
+  "prior_review": [
+    "round1 and round2 experiment tables",
+    "round1 04-color-fma REPORT: double DFI FMA",
+    "round2 13-tdf2-mixed REPORT/run: float-state TDFII",
+    "v15 exact-color-tdf2 REPORT: fixed Float TDFII conditional graph",
+    "sample-accuracy-2026-12-14/color-schedule README and tools/research_sample_color_schedule.py: canonical DFII double separately rounded mode2 already tested"
+  ],
+  "change_before_freeze": "Assigned ordinary canonical DFII double duplicates prior six-form study. Switched BEFORE freeze to explicit four-FMA canonical DFII; prior double Color FMA was DFI. No claim that topology alone is novel.",
+  "fitting": "none; single frozen candidate; no tuning after output",
+  "unchanged": "HP, controls/coefficient targets/interpolation/clocks, initial-idle and long-idle helpers,17 parameters/UI/presets/default1x/wrapper latency",
+  "run_script_sha256": "3c3fb3366ae3a9a4635e95d3bc6c45d2e07bd603686c58a4deabb6a028608bfa"
+}

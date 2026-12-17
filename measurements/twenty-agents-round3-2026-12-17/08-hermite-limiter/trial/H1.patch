@@ -1,0 +1,17 @@
+--- current main H0
++++ private candidate H1
+@@ -70,11 +70,9 @@
+         const double magnitude = std::abs(value);
+         if (magnitude <= start) return value;
+         const double argument = (magnitude - start) / span;
+-        if (argument >= 8) return std::copysign(ceiling, value);
+-        const double position = argument * (tableSize / 8.0);
+-        const auto index = static_cast<size_t>(position);
+-        const double fraction = position - double(index);
+-        const double shaped = tanhValues[index] + fraction * (tanhValues[index + 1] - tanhValues[index]);
++        if (argument >= 1) return std::copysign(ceiling, value);
++        // Cubic Hermite: endpoint values 0,1 and endpoint slopes 1,0.
++        const double shaped = argument + argument * argument - argument * argument * argument;
+         return std::copysign(start + span * shaped, value);
+     }
+ };

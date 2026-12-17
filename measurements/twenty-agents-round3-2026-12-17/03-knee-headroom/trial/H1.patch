@@ -1,0 +1,47 @@
+--- current main H0
++++ private candidate H1
+@@ -611,7 +611,7 @@
+             channel[2].c = {};
+         }
+         makeupDbState = 1;
+-        kneeState = .9f;
++        headroomState = .1f;
+         colorGainState = 0; inputGainState = 0;
+         colorFrequencyState = 40;
+         outputGain = db(value(0));
+@@ -624,7 +624,7 @@
+         const double targetFrequency=colorFrequency(color), targetColorGain=8*color;
+         const double targetInputGain=value(3), targetOutput=db(value(0));
+         const float targetMakeupDb=1.f+39.f*static_cast<float>(fatness);
+-        const float targetKnee=.9f+.1f*static_cast<float>(color);
++        const float targetHeadroom=.1f*(1.f-static_cast<float>(color));
+         const float targetThreshold=static_cast<float>(db(-34*fatness));
+         struct Controls {
+             double inGain, fatGain, rawMakeup, outGain;
+@@ -641,7 +641,7 @@
+             const bool newActivation=!activated && IdleGate::hot(a[0],a[1],count);
+             if(newActivation) { activated=true;startupPhase=highpassStartup?0:33; }
+             for(int n=0;n<count;++n) {
+-                kneeState=smoothFloat(kneeState,targetKnee,controlDecay);
++                headroomState=smoothFloat(headroomState,targetHeadroom,controlDecay);
+                 colorFrequencyState=smoothFloat(colorFrequencyState,static_cast<float>(targetFrequency),controlDecay);
+                 colorGainState=smoothFloat(colorGainState,static_cast<float>(targetColorGain),controlDecay);
+                 outputGain+=smooth*(targetOutput-outputGain);
+@@ -661,7 +661,7 @@
+ 
+ 
+                 if(activated && startupPhase<=32)++startupPhase;
+-                p[n].outGain=outputGain;p[n].knee=kneeState;
++                p[n].outGain=outputGain;p[n].knee=1.f-headroomState;
+                 ++frameCount;
+             }
+             bool hpAwake=false;
+@@ -785,7 +785,7 @@
+     double sampleRate = 44100, smooth = .001, controlSmooth = .002, attack = .005, release = .001, envelope = 0;
+     double outputGain = 1, linearGain = 1.1219815517;
+     float inputGainState = 0, colorFrequencyState = 40, colorGainState = 0, makeupDbState = 1, controlDecay = .99773406982421875f;
+-    float kneeState = .9f;
++    float headroomState = .1f;
+     float thresholdState = 1;
+     uint64_t frameCount = 0;
+     int startupPhase = 0;

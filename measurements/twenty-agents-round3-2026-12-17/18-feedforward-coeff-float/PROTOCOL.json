@@ -1,0 +1,13 @@
+{
+  "experiment": "18-feedforward-coeff-float",
+  "mechanism": "Only emitted instantaneous Color numerator b0,b1,b2 cast to Float after existing Double interpolation and promoted back to Double coefficient storage. a1,a2 remain Double. Target math, interpolation endpoints, interpolation operation, DF1 state/audio, all clocks/helpers and all other DSP untouched.",
+  "hypothesis": "Diagnostic isolation of numerator cancellation precision, complementary to denominator-only scope; no private implementation claim.",
+  "candidate_count": 1,
+  "fit": false,
+  "prior_scope": "Reviewed both earlier20 experiment tables, round2/11 report and exact run.py (all five emitted coefficients Float), round2/12 mixed DF1 script (Float delays/audio with Double coefficients/accumulation), round2/20 joint scope, older SOURCE-trial_color_ramp_v6.py (Float target construction, accumulated Float ramp, Float DFI/FMA, first wake and zero-gain target jointly). Numerator-only emitted coefficient rounding is a bounded isolation of existing precision hypothesis, not a newly discovered general graph. Round3/17 denominator-only scope known from assignment; no17 outputs inspected and no retuning.",
+  "data": "All shared159 known selection/regression records, current c655 H0 goldens; no fresh reference acquisition or unseen validation.",
+  "strict_gate": "All finite, all159 H0 goldens exact, every complete raw stereo RMS/peak nonregression and no lost1e-6FS peak pass, at least one RMS improvement.",
+  "engineering_gate": "All finite, all159 H0 exact, no lost1e-6FS pass; each full RMS and peak increase <=1e-6FS; at least one nonsilent H0 RMS>1e-5FS record improves BOTH RMS and peak >=1%. Preserve exact silence controls.",
+  "negative_controls": "All input-silence records must remain H0/H1 sample-byte exact. No blanket Color0 exactness asserted: numerator-only rounding can break cancellation against unchanged Double denominators.",
+  "preserved": "17 parameters/IDs/ranges/UI/presets/default1x/wrapper32frame latency, short-initial-silence and long-idle helpers, target math, a1/a2, DF1 state/audio, other stages. No fitting, correction tables, trimming, alignment or normalization."
+}

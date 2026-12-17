@@ -1,0 +1,10 @@
+{
+  "candidate": "Fixed production-coefficient feedforward linear-gain attenuation smoothing",
+  "rule": "Stereo instantaneous level/(smoothed threshold*normalization), existing public float pow(ratio,-.9) above unity, unity otherwise. Double attenuation state initialized/reset to 1. Attack when desired<state, release otherwise. Original coefficients unchanged.",
+  "prior_scope": "V5 domain_linear_gain already tested this topology with independently fitted attack .01526066517510429/release .0004594656072866297 in an isolated reference-F0 path, twice-through steady startup; rejected on independent validation. This bounded variant instead fixes original c655 attack/release, starts cold unity, and evaluates complete native current graph including moving threshold, startup, silence, idle, automation. No topology novelty claimed. Round1/2 tables and round2 power/log reports reviewed.",
+  "unchanged": "Makeup, HP, Color, limiter, controls and clocks, short-initial-idle and long-idle helpers, parameter IDs/ranges, default 1x and wrapper latency.",
+  "strict_gate": "All159 H0 goldens exact and finite; every-record peak and RMS nonregression; no lost 1e-6 FS peak pass. At least one RMS improvement needed.",
+  "engineering_screen": "Finite/exact baseline; no lost 1e-6 pass; every record RMS and peak error increase <=1e-6 FS; at least one nonsilent H0 RMS>1e-5 FS record improves BOTH RMS and peak >=1%; silence exact negative controls.",
+  "data": "All159 shared known selection/regression records; no independent validation claim; complete raw stereo no trim/alignment/normalization/output fit.",
+  "freeze": "This script and protocol/source frozen before compile/output. One fixed candidate; no fitting or revision after results."
+}

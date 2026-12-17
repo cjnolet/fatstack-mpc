@@ -1,0 +1,10 @@
+{
+  "mechanism": "Threshold smoothing in decibels: targetDb=float(-34*fatness), Float-FMA smoothFloat from reset0; emitted threshold is current public decibels(stateDb), with exact 1.f when stateDb==0. Original linear threshold still executes only to leave makeup replay unchanged. New coordinate replays exact smoothFloat seed0 for own compQuiet on short wake, and snaps to dB target on own expired wake before normal sample stepping. No normalization moved across envelope.",
+  "fit": "None; one fixed candidate, no tuning.",
+  "prior_scope": "Round1 normalized Fatness decode changes parameter decoding; round2 normalized detector changes detector before envelope. Old sample startup threshold_predict mode1 smooths Fatness, converts with standard pow then ALSO smooths linear threshold; v8 dynamics-isolation compares standard/public target laws times four LINEAR smoother graphs. Related prior work, not this isolated dB-threshold state and public decode with unchanged makeup/envelope.",
+  "data": "Known shared159 selection/regression; no fresh reference acquisitions or independent validation.",
+  "strict": "Every full raw stereo RMS and peak error must not increase; all finite; all159 H0 goldens exact; no lost1e-6 peak pass; at least one RMS improvement.",
+  "engineering": "All finite and H0 exact; no lost1e-6 pass; every RMS/peak error increase <=1e-6FS; at least one nonsilent record with H0 RMS>1e-5FS improves BOTH RMS and peak by >=1%.",
+  "negative_controls": "All silence and all records with initial Fatness0 and every event Fatness absent or0 must remain byte exact H0/H1.",
+  "preserved": "17 parameters, IDs/ranges/UI/presets/default1x/wrapper32 latency; makeup, knee, envelope, stereo linking, fixed timing, all original gates/replay helpers and other math unchanged."
+}

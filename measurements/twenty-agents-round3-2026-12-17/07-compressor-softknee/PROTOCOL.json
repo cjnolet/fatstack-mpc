@@ -1,0 +1,12 @@
+{
+  "experiment": "07-compressor-softknee",
+  "hypothesis": "Fixed standard symmetric 6 dB quadratic compressor knee centered on ratio 1, slope -.9 above threshold",
+  "formula": "levelDB=20*std::log10(ratio); inactive or levelDB<=-3 -> 1; levelDB>=3 -> unchanged public Float pow(ratio,-.9f); otherwise reductionDB=-.9*(levelDB+3)^2/12; reduction=std::pow(10.0,reductionDB/20.0)",
+  "prior_scope": "Earlier round1 float compressor and round2 normalized/power/log envelopes altered arithmetic or envelope state. Round2 rational knee was a limiter tanh approximation, not compressor knee. Historical bounded soft-knee textual search found no exact duplicate; prior standard-log compressor retained hard threshold and changed gain approximation.",
+  "fixed": "Detector envelope, attack/release, makeup, threshold controls, time, startup/idle helpers, all gates, limiter and remaining source unchanged. No fit or output normalization.",
+  "strict_gate": "All159 H0 goldens exact, finite, no lost1e-6FS pass, every-record RMS and peak nonregression with at least one RMS improvement.",
+  "engineering_gate": "Finite,159 H0 exact,no lost1e-6FS pass, all RMS and peak error increases <=1e-6 FS; at least one nonsilent record with H0 RMS>1e-5 FS improves BOTH RMS and peak >=1%.",
+  "negative_controls": "Entirely silent input records H0/H1 word exact. No claim that all low-level records avoid knee.",
+  "data": "Known shared159 selection/regression; full raw stereo including startup, silence, automation and tails. No alignment, gain fitting, trimming, or held-out validation claim.",
+  "outer_script_sha256": "417d09115a6386876768097bc6ebff9109525c6cab0687ab7bde5ffe952964db"
+}

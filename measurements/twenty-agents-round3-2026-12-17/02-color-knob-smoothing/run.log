@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/Users/cnolet/Documents/New project 2/fatstack-twenty-round3-20261217/02-color-knob-smoothing/run.py", line 22, in <module>
+    r=runner.trial(HERE/'trial',c,protocol)
+  File "/Users/cnolet/Documents/New project 2/fatstack-twenty-round3-20261217/shared/runner.py", line 34, in trial
+    run=subprocess.run(cmd,capture_output=True,text=True);(d/'compile.log').write_text(run.stdout+run.stderr);assert run.returncode==0,run.stderr
+                                                                                                                     ^^^^^^^^^^^^^^^^^
+AssertionError: Rename failed: /var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/bridge-f4cbcb-eafabb23.o.tmp (exists) -> /var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/bridge-f4cbcb.o (exists): No space left on device
+ld: open() failed, errno=28 (No space left on device) for '/Users/cnolet/Documents/New project 2/fatstack-twenty-round3-20261217/02-color-knob-smoothing/trial/build/H0/render.dylib'
+clang++: error: linker command failed with exit code 1 (use -v to see invocation)
+

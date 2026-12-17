@@ -1,0 +1,10 @@
+{
+  "mechanism": "Compressor makeup Float state in linear amplitude: seed fastdecibels(1.f), target fastdecibels(1.f+39.f*fatness), same smoothFloat FMA/stagnation recurrence and decay. rawMakeup=ampstate, fatGain=ampstate/double(fastdecibels(1.f)). Own compressor compQuiet/compExpired governs wake: expired snap target, short wake exact replayShortWake(seed,target,decay,compQuiet). Original dB makeup state and bundled helpers retained unchanged to preserve threshold replay exactly; original per-sample update clock preserved.",
+  "fit": "None; one fixed candidate, no tuning.",
+  "prior_scope": "Round1/2 tables reviewed. Round1/08 tested Color power gain after identifying a prior Color amplitude smoother; neither concerns compressor makeup. Older research_sample_threshold.py and research_sample_gain.py retain absolute-dB makeup recurrence; research_dynamics_v5.py uses settled fastdecibels makeup. No exact makeup linear-amplitude recurrence found in reviewed prior sources. This explicitly tests a new coordinate under unchanged timing and target words.",
+  "data": "Known shared159 selection/regression only; no fresh reference acquisition or independent validation.",
+  "strict": "Every full raw stereo RMS and peak error must not increase; all finite; all 159 H0 goldens exact; no lost 1e-6 peak pass; at least one RMS improvement.",
+  "engineering": "All finite and H0 exact; no lost 1e-6 pass; every RMS/peak error increase <=1e-6FS; at least one nonsilent record with H0 RMS>1e-5FS improves BOTH RMS and peak by >=1%; exact F0 controls preserved.",
+  "negative_controls": "All records with initial Fatness==0 and all event Fatness values remaining zero must be byte-identical H0/H1; silence also exact.",
+  "preserved": "17 parameters, IDs/ranges/UI/presets/default1x/wrapper32 latency; threshold and all old replay helpers, compressor gates, fixed44100 timing, stereo detector, limiter, input gain, HP, Color unchanged."
+}
