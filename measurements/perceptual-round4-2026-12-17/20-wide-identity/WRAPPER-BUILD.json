@@ -1,0 +1,40 @@
+[
+  {
+    "command": [
+      "/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/.sdk-tools/zigenv/bin/cmake",
+      "-S",
+      "/Users/cnolet/Documents/New project 2/fatstack-perceptual-round4-20261217/20-wide-identity/project/desktop",
+      "-B",
+      "/Users/cnolet/Documents/New project 2/fatstack-perceptual-round4-20261217/20-wide-identity/wrapper-build",
+      "-G",
+      "Ninja",
+      "-DCMAKE_MAKE_PROGRAM=/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/.sdk-tools/zigenv/bin/ninja",
+      "-DCMAKE_BUILD_TYPE=Release",
+      "-DJUCE_DIR=/Users/cnolet/Documents/New project 2/FATSTACK-build/JUCE",
+      "-DMPC_SDK_DIR=/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk"
+    ],
+    "returncode": 0,
+    "seconds": 9.630774021148682
+  },
+  {
+    "command": [
+      "/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/.sdk-tools/zigenv/bin/cmake",
+      "--build",
+      "/Users/cnolet/Documents/New project 2/fatstack-perceptual-round4-20261217/20-wide-identity/wrapper-build",
+      "--target",
+      "FATSTACK_VST3",
+      "WideStateCheck",
+      "--parallel",
+      "3"
+    ],
+    "returncode": 0,
+    "seconds": 66.44720387458801
+  },
+  {
+    "command": [
+      "/Users/cnolet/Documents/New project 2/fatstack-perceptual-round4-20261217/20-wide-identity/wrapper-build/WideStateCheck_artefacts/Release/WideStateCheck"
+    ],
+    "returncode": 0,
+    "seconds": 0.27608585357666016
+  }
+]

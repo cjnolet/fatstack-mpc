@@ -1,0 +1,11 @@
+--- current main H0
++++ private candidate H1
+@@ -621,7 +621,7 @@
+         if (context.numInputs < 1 || context.numOutputs < 1) return;
+         const double fatness=std::clamp(value(1)*.01,0.0,1.0);
+         const double color=std::clamp(value(2)*.01,0.0,1.0);
+-        const double targetFrequency=colorFrequency(color), targetColorGain=8*color;
++        const double targetFrequency=colorFrequency(color), targetColorGain=8.4*color;
+         const double targetInputGain=value(3), targetOutput=db(value(0));
+         const float targetMakeupDb=1.f+39.f*static_cast<float>(fatness);
+         const float targetKnee=.9f+.1f*static_cast<float>(color);

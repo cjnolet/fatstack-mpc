@@ -1,0 +1,36 @@
+--- current main H0
++++ private candidate H1
+@@ -602,6 +602,8 @@
+         measuredHpPhase[0]=measuredHpPhase[1]=0;
+         idleGates = {};
+         envelope = 0; thresholdState = 1.f;
++        detectorHPPreviousInput[0]=detectorHPPreviousInput[1]=0;
++        detectorHPPreviousOutput[0]=detectorHPPreviousOutput[1]=0;
+         activated = false; frameCount = 0; startupPhase = 0;
+         for (auto& channel : filters) for (auto& filter : channel) filter.reset();
+         colorStart = colorEnd = {};
+@@ -742,7 +744,15 @@
+                 // Keep the active reference-F0 calibration; sleeping HP stages
+                 // expose the separately measured makeup/limiter normalization.
+                 const double linear=hpAwake?linearGain:double(fatstackMath::decibels(1.f))*limiterUnityGain;
+-                const double level=std::max(std::abs(a[0][n]),std::abs(a[1][n]))*linear;
++                const double detectorHPCoefficient=std::exp(-2*3.14159265358979323846*10/sampleRate);
++                double detectorHP[2];
++                for(int ch=0;ch<2;++ch) {
++                    const double input=a[ch][n];
++                    detectorHP[ch]=detectorHPCoefficient*(detectorHPPreviousOutput[ch]+input-detectorHPPreviousInput[ch]);
++                    detectorHPPreviousInput[ch]=input;
++                    detectorHPPreviousOutput[ch]=detectorHP[ch];
++                }
++                const double level=std::max(std::abs(detectorHP[0]),std::abs(detectorHP[1]))*linear;
+                 envelope+=(level>envelope?attack:release)*(level-envelope);
+                 const double ratio=envelope/(p[n].threshold*detectorNormalization);
+                 const double reduction=activated && ratio>1
+@@ -782,6 +792,7 @@
+     std::array<std::array<Biquad, 3>, 2> filters{};
+     std::array<Coefficients, 2> highpassTarget{};
+     Coefficients highpassInitial, colorStart, colorEnd;
++    double detectorHPPreviousInput[2]={0,0}, detectorHPPreviousOutput[2]={0,0};
+     double sampleRate = 44100, smooth = .001, controlSmooth = .002, attack = .005, release = .001, envelope = 0;
+     double outputGain = 1, linearGain = 1.1219815517;
+     float inputGainState = 0, colorFrequencyState = 40, colorGainState = 0, makeupDbState = 1, controlDecay = .99773406982421875f;

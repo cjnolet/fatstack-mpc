@@ -1,0 +1,21 @@
+{
+  "command": [
+    "/Library/Developer/CommandLineTools/usr/bin/clang++",
+    "-std=c++17",
+    "-O3",
+    "-fno-fast-math",
+    "-ffp-contract=off",
+    "-fno-associative-math",
+    "-dynamiclib",
+    "-nostdinc++",
+    "-isysroot",
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+    "-isystem",
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+    "-I/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/framework",
+    "/Users/cnolet/Documents/New project 2/fatstack-perceptual-round4-20261217/11-fit-compressor-curve/fit-build/bridge.cpp",
+    "-o",
+    "/Users/cnolet/Documents/New project 2/fatstack-perceptual-round4-20261217/11-fit-compressor-curve/fit-build/render.dylib"
+  ],
+  "library_sha256": "bc20440913cf1b2947e986b61b39def30a326504374587412049cfc1d658fcaf"
+}

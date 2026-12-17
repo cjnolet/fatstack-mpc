@@ -1,0 +1,159 @@
+[0/2] Re-checking globbed directories...
+[1/54] Building CXX object CMakeFiles/FATSTACK.dir/PluginProcessor.cpp.o
+In file included from /Users/cnolet/Documents/New project 2/fatstack-perceptual-round4-20261217/20-wide-identity/project/desktop/PluginProcessor.cpp:2:
+/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/framework/mpc_plugin.h:226:25: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+  226 |                 if (max == min) return 0.0f;
+      |                     ~~~ ^  ~~~
+In file included from /Users/cnolet/Documents/New project 2/fatstack-perceptual-round4-20261217/20-wide-identity/project/desktop/PluginProcessor.cpp:3:
+/Users/cnolet/Documents/New project 2/fatstack-perceptual-round4-20261217/20-wide-identity/project/desktop/../plugins/Fatstack/src/FloatGainMapping.h:29:37: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+   29 |         if (other < error || (other == error && (distance < bestDistance
+      |                               ~~~~~ ^  ~~~~~
+/Users/cnolet/Documents/New project 2/fatstack-perceptual-round4-20261217/20-wide-identity/project/desktop/../plugins/Fatstack/src/FloatGainMapping.h:30:26: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+   30 |             || (distance == bestDistance && candidate < best)))) {
+      |                 ~~~~~~~~ ^  ~~~~~~~~~~~~
+In file included from /Users/cnolet/Documents/New project 2/fatstack-perceptual-round4-20261217/20-wide-identity/project/desktop/PluginProcessor.cpp:8:
+/Users/cnolet/Documents/New project 2/fatstack-perceptual-round4-20261217/20-wide-identity/project/desktop/../plugins/Fatstack/src/Fatstack.cpp:132:17: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+  132 |     return next == state ? target : next; // Intentional stagnation detection.
+      |            ~~~~ ^  ~~~~~
+/Users/cnolet/Documents/New project 2/fatstack-perceptual-round4-20261217/20-wide-identity/project/desktop/../plugins/Fatstack/src/Fatstack.cpp:193:80: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+  193 | inline float scalar(float s,float t,float d){float n=std::fma(d,s-t,t);return n==s?t:n;}
+      |                                                                               ~^ ~
+/Users/cnolet/Documents/New project 2/fatstack-perceptual-round4-20261217/20-wide-identity/project/desktop/../plugins/Fatstack/src/Fatstack.cpp:231:24: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+  231 |     if(expBits(y)!=e||y==s||y==t)return false;
+      |                       ~^ ~
+/Users/cnolet/Documents/New project 2/fatstack-perceptual-round4-20261217/20-wide-identity/project/desktop/../plugins/Fatstack/src/Fatstack.cpp:231:30: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+  231 |     if(expBits(y)!=e||y==s||y==t)return false;
+      |                             ~^ ~
+/Users/cnolet/Documents/New project 2/fatstack-perceptual-round4-20261217/20-wide-identity/project/desktop/../plugins/Fatstack/src/Fatstack.cpp:311:17: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+  311 |         if(state==previous)state=target;
+      |            ~~~~~^ ~~~~~~~~
+/Users/cnolet/Documents/New project 2/fatstack-perceptual-round4-20261217/20-wide-identity/project/desktop/../plugins/Fatstack/src/Fatstack.cpp:317:29: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+  317 |         const float next=raw==state?target:raw;
+      |                          ~~~^ ~~~~~
+/Users/cnolet/Documents/New project 2/fatstack-perceptual-round4-20261217/20-wide-identity/project/desktop/../plugins/Fatstack/src/Fatstack.cpp:342:13: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+  342 |         if(s==previous)s=t;
+      |            ~^ ~~~~~~~~
+/Users/cnolet/Documents/New project 2/fatstack-perceptual-round4-20261217/20-wide-identity/project/desktop/../plugins/Fatstack/src/Fatstack.cpp:360:21: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+  360 |         state=(state==previous)?targets:state;
+      |                ~~~~~^ ~~~~~~~~
+/Users/cnolet/Documents/New project 2/fatstack-perceptual-round4-20261217/20-wide-identity/project/desktop/../plugins/Fatstack/src/Fatstack.cpp:396:21: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+  396 |         state=(state==previous)?targets:state;
+      |                ~~~~~^ ~~~~~~~~
+/Users/cnolet/Documents/New project 2/fatstack-perceptual-round4-20261217/20-wide-identity/project/desktop/../plugins/Fatstack/src/Fatstack.cpp:435:13: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+  435 |        || (s!=0 && s<0x1p-64)
+      |            ~^ ~
+/Users/cnolet/Documents/New project 2/fatstack-perceptual-round4-20261217/20-wide-identity/project/desktop/../plugins/Fatstack/src/Fatstack.cpp:436:16: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+  436 |        || (seed!=0 && std::signbit(seed)!=std::signbit(target))) return false;
+      |            ~~~~^ ~
+/Users/cnolet/Documents/New project 2/fatstack-perceptual-round4-20261217/20-wide-identity/project/desktop/../plugins/Fatstack/src/Fatstack.cpp:657:47: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  657 |                     p[n].hp[k]=highpassTarget[k];
+      |                                ~~~~~~~~~~~~~~ ^
+/Users/cnolet/Documents/New project 2/fatstack-perceptual-round4-20261217/20-wide-identity/project/desktop/../plugins/Fatstack/src/Fatstack.cpp:659:79: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  659 |                         p[n].hp[k]=interpolate(highpassInitial,highpassTarget[k],
+      |                                                                ~~~~~~~~~~~~~~ ^
+/Users/cnolet/Documents/New project 2/fatstack-perceptual-round4-20261217/20-wide-identity/project/desktop/../plugins/Fatstack/src/Fatstack.cpp:670:44: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  670 |                 const bool awake=idleGates[stage].begin(a[0],a[1],count);
+      |                                  ~~~~~~~~~ ^~~~~
+/Users/cnolet/Documents/New project 2/fatstack-perceptual-round4-20261217/20-wide-identity/project/desktop/../plugins/Fatstack/src/Fatstack.cpp:697:33: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  697 |                     filters[ch][stage].c=stage<2?p[n].hp[stage]:p[n].eq;
+      |                     ~~~~~~~     ^~~~~
+/Users/cnolet/Documents/New project 2/fatstack-perceptual-round4-20261217/20-wide-identity/project/desktop/../plugins/Fatstack/src/Fatstack.cpp:697:29: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  697 |                     filters[ch][stage].c=stage<2?p[n].hp[stage]:p[n].eq;
+      |                     ~~~~~~~ ^~
+/Users/cnolet/Documents/New project 2/fatstack-perceptual-round4-20261217/20-wide-identity/project/desktop/../plugins/Fatstack/src/Fatstack.cpp:699:38: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  699 |                         ?filters[ch][stage].processMeasured(static_cast<float>(a[ch][n]))
+      |                          ~~~~~~~     ^~~~~
+/Users/cnolet/Documents/New project 2/fatstack-perceptual-round4-20261217/20-wide-identity/project/desktop/../plugins/Fatstack/src/Fatstack.cpp:699:34: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  699 |                         ?filters[ch][stage].processMeasured(static_cast<float>(a[ch][n]))
+      |                          ~~~~~~~ ^~
+/Users/cnolet/Documents/New project 2/fatstack-perceptual-round4-20261217/20-wide-identity/project/desktop/../plugins/Fatstack/src/Fatstack.cpp:700:38: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  700 |                         :filters[ch][stage].process(a[ch][n]);
+      |                          ~~~~~~~     ^~~~~
+/Users/cnolet/Documents/New project 2/fatstack-perceptual-round4-20261217/20-wide-identity/project/desktop/../plugins/Fatstack/src/Fatstack.cpp:700:34: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  700 |                         :filters[ch][stage].process(a[ch][n]);
+      |                          ~~~~~~~ ^~
+/Users/cnolet/Documents/New project 2/fatstack-perceptual-round4-20261217/20-wide-identity/project/desktop/../plugins/Fatstack/src/Fatstack.cpp:702:27: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  702 |                 idleGates[stage].end(a[0],a[1],b[0],b[1],count,sampleRate);
+      |                 ~~~~~~~~~ ^~~~~
+/Users/cnolet/Documents/New project 2/fatstack-perceptual-round4-20261217/20-wide-identity/project/desktop/../plugins/Fatstack/src/Fatstack.cpp:772:38: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+  772 |         if (index == 0 && normalized == param(0).toNormalised(0.f)) return 0;
+      |                           ~~~~~~~~~~ ^  ~~~~~~~~~~~~~~~~~~~~~~~~~~
+25 warnings generated.
+[2/54] Building CXX object CMakeFiles/FATSTACK.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_audio_processors/juce_audio_processors.mm.o
+[3/54] Building CXX object CMakeFiles/FATSTACK.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_gui_extra/juce_gui_extra.mm.o
+[4/54] Building C object CMakeFiles/FATSTACK.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_graphics/juce_graphics_Sheenbidi.c.o
+[5/54] Building CXX object CMakeFiles/FATSTACK.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_graphics/juce_graphics_Harfbuzz.cpp.o
+[6/54] Building CXX object CMakeFiles/FATSTACK.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_graphics/juce_graphics.mm.o
+[7/54] Building CXX object CMakeFiles/FATSTACK.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_core/juce_core_CompilationTime.cpp.o
+[8/54] Building CXX object CMakeFiles/FATSTACK.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_events/juce_events.mm.o
+[9/54] Building CXX object CMakeFiles/FATSTACK.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_data_structures/juce_data_structures.mm.o
+[10/54] Building CXX object CMakeFiles/FATSTACK.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_audio_processors_headless/juce_audio_processors_headless_ara.cpp.o
+[11/54] Building CXX object CMakeFiles/FATSTACK.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_audio_processors_headless/juce_audio_processors_headless_lv2_libs.cpp.o
+[12/54] Building CXX object CMakeFiles/FATSTACK.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_gui_basics/juce_gui_basics.mm.o
+[13/54] Building CXX object CMakeFiles/FATSTACK.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_audio_processors_headless/juce_audio_processors_headless.mm.o
+[14/54] Building CXX object CMakeFiles/FATSTACK.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_audio_basics/juce_audio_basics.mm.o
+[15/54] Building CXX object CMakeFiles/FATSTACK.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_core/juce_core.mm.o
+[16/54] Building CXX object CMakeFiles/FATSTACK.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_audio_utils/juce_audio_utils.mm.o
+[17/54] Building CXX object CMakeFiles/FATSTACK_vst3_helper.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_audio_plugin_client/VST3/juce_VST3ManifestHelper.mm.o
+In file included from /Users/cnolet/Documents/New project 2/FATSTACK-build/JUCE/modules/juce_audio_plugin_client/VST3/juce_VST3ManifestHelper.mm:35:
+In file included from /Users/cnolet/Documents/New project 2/FATSTACK-build/JUCE/modules/juce_audio_plugin_client/VST3/juce_VST3ManifestHelper.cpp:47:
+In file included from /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/functional:601:
+In file included from /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/vector:363:
+In file included from /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/locale:203:
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__locale_dir/wstring_convert.h:179:1: warning: 'wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t>' is deprecated [-Wdeprecated-declarations]
+  179 | wstring_convert<_Codecvt, _Elem, _WideAlloc, _ByteAlloc>::to_bytes(const _Elem* __frm, const _Elem* __frm_end) {
+      | ^
+/Users/cnolet/Documents/New project 2/FATSTACK-build/JUCE/modules/juce_audio_processors_headless/format_types/VST3_SDK/public.sdk/source/common/commonstringconvert.cpp:72:22: note: in instantiation of member function 'std::wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t>::to_bytes' requested here
+   72 |         return converter ().to_bytes (reinterpret_cast<const UTF16Type*> (str.data ()),
+      |                             ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__locale_dir/wstring_convert.h:34:7: note: 'wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t>' has been explicitly marked deprecated here
+   34 | class _LIBCPP_DEPRECATED_IN_CXX17 wstring_convert {
+      |       ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__config:540:41: note: expanded from macro '_LIBCPP_DEPRECATED_IN_CXX17'
+  540 | #    define _LIBCPP_DEPRECATED_IN_CXX17 _LIBCPP_DEPRECATED
+      |                                         ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__config:504:49: note: expanded from macro '_LIBCPP_DEPRECATED'
+  504 | #      define _LIBCPP_DEPRECATED __attribute__((__deprecated__))
+      |                                                 ^
+1 warning generated.
+[18/54] Linking CXX executable FATSTACK_vst3_helper
+[19/54] Building CXX object CMakeFiles/FATSTACK.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_audio_devices/juce_audio_devices.mm.o
+[20/54] Building CXX object CMakeFiles/WideStateCheck.dir/StateCheck.cpp.o
+[21/54] Building CXX object CMakeFiles/FATSTACK.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_audio_formats/juce_audio_formats.mm.o
+[22/54] Linking CXX static library "FATSTACK_artefacts/Release/libFatstack Wide Experimental_SharedCode.a"
+[23/54] Generating FATSTACK_artefacts/JuceLibraryCode/FATSTACK_VST3/PkgInfo
+[24/54] Building CXX object CMakeFiles/FATSTACK_VST3.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX_utils.cpp.o
+[25/54] Building CXX object CMakeFiles/FATSTACK_VST3.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_ARA.cpp.o
+[26/54] Building CXX object CMakeFiles/FATSTACK_VST3.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_Standalone.cpp.o
+[27/54] Building CXX object CMakeFiles/FATSTACK_VST3.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_Unity.cpp.o
+[28/54] Building CXX object CMakeFiles/FATSTACK_VST3.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX.mm.o
+[29/54] Building CXX object CMakeFiles/FATSTACK_VST3.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_AU_1.mm.o
+[30/54] Building CXX object CMakeFiles/FATSTACK_VST3.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_AU_2.mm.o
+[31/54] Building CXX object CMakeFiles/FATSTACK_VST3.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_AUv3.mm.o
+[32/54] Building CXX object CMakeFiles/FATSTACK_VST3.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_LV2.mm.o
+[33/54] Building CXX object CMakeFiles/FATSTACK_VST3.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST2.mm.o
+[34/54] Building CXX object CMakeFiles/WideStateCheck.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_audio_utils/juce_audio_utils.mm.o
+[35/54] Building CXX object CMakeFiles/WideStateCheck.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_audio_processors/juce_audio_processors.mm.o
+[36/54] Building CXX object CMakeFiles/WideStateCheck.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_gui_extra/juce_gui_extra.mm.o
+[37/54] Building CXX object CMakeFiles/FATSTACK_VST3.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST3.mm.o
+[38/54] Building C object CMakeFiles/WideStateCheck.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_graphics/juce_graphics_Sheenbidi.c.o
+[39/54] Building CXX object CMakeFiles/WideStateCheck.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_graphics/juce_graphics_Harfbuzz.cpp.o
+[40/54] Building CXX object CMakeFiles/WideStateCheck.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_graphics/juce_graphics.mm.o
+[41/54] Building CXX object CMakeFiles/WideStateCheck.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_core/juce_core_CompilationTime.cpp.o
+[42/54] Building CXX object CMakeFiles/WideStateCheck.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_events/juce_events.mm.o
+[43/54] Building CXX object CMakeFiles/WideStateCheck.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_gui_basics/juce_gui_basics.mm.o
+[44/54] Building CXX object CMakeFiles/WideStateCheck.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_audio_processors_headless/juce_audio_processors_headless_ara.cpp.o
+[45/54] Building CXX object CMakeFiles/WideStateCheck.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_audio_processors_headless/juce_audio_processors_headless_lv2_libs.cpp.o
+[46/54] Building CXX object CMakeFiles/WideStateCheck.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_data_structures/juce_data_structures.mm.o
+[47/54] Building CXX object CMakeFiles/WideStateCheck.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_audio_processors_headless/juce_audio_processors_headless.mm.o
+[48/54] Building CXX object CMakeFiles/WideStateCheck.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_audio_basics/juce_audio_basics.mm.o
+[49/54] Building CXX object CMakeFiles/WideStateCheck.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_core/juce_core.mm.o
+[50/54] Linking CXX CFBundle shared module "FATSTACK_artefacts/Release/VST3/Fatstack Wide Experimental.vst3/Contents/MacOS/Fatstack Wide Experimental"
+/Users/cnolet/Documents/New project 2/fatstack-perceptual-round4-20261217/20-wide-identity/wrapper-build/FATSTACK_artefacts/Release/VST3/Fatstack Wide Experimental.vst3: code has no resources but signature indicates they must be present
+-- Replacing invalid signature with ad-hoc signature
+/Users/cnolet/Documents/New project 2/fatstack-perceptual-round4-20261217/20-wide-identity/wrapper-build/FATSTACK_artefacts/Release/VST3/Fatstack Wide Experimental.vst3: replacing existing signature
+removing moduleinfo.json
+creating /Users/cnolet/Documents/New project 2/fatstack-perceptual-round4-20261217/20-wide-identity/wrapper-build/FATSTACK_artefacts/Release/VST3/Fatstack Wide Experimental.vst3
+[51/54] Building CXX object CMakeFiles/WideStateCheck.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_audio_devices/juce_audio_devices.mm.o
+[52/54] Building CXX object CMakeFiles/WideStateCheck.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_audio_formats/juce_audio_formats.mm.o
+[53/54] Linking CXX executable WideStateCheck_artefacts/Release/WideStateCheck

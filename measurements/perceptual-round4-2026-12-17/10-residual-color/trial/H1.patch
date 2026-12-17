@@ -1,0 +1,29 @@
+--- current main H0
++++ private candidate H1
+@@ -86,7 +86,16 @@
+ struct Biquad {
+     Coefficients c;
+     double x1 = 0, x2 = 0, y1 = 0, y2 = 0;
+-    void reset() { x1 = x2 = y1 = y2 = 0; }
++    double dry1 = 0, dry2 = 0, residual1 = 0, residual2 = 0;
++    void reset() { x1 = x2 = y1 = y2 = 0; dry1 = dry2 = residual1 = residual2 = 0; }
++
++    double processColorResidual(double x) {
++        const double residual = (c.b0 - 1) * x + (c.b1 - c.a1) * dry1
++            + (c.b2 - c.a2) * dry2 - c.a1 * residual1 - c.a2 * residual2;
++        dry2 = dry1; dry1 = x;
++        residual2 = residual1; residual1 = residual;
++        return x + residual;
++    }
+ 
+     // Float state and this explicit FMA order match causally isolated reference stages.
+     double processMeasured(float x) {
+@@ -696,7 +705,7 @@
+                     filters[ch][stage].c=stage<2?p[n].hp[stage]:p[n].eq;
+                     b[ch][n]=!awake?a[ch][n]:(stage<2 && identifiedHpPair)
+                         ?filters[ch][stage].processMeasured(static_cast<float>(a[ch][n]))
+-                        :filters[ch][stage].process(a[ch][n]);
++                        :stage==2?filters[ch][stage].processColorResidual(a[ch][n]):filters[ch][stage].process(a[ch][n]);
+                 }
+                 idleGates[stage].end(a[0],a[1],b[0],b[1],count,sampleRate);
+                 for(int ch=0;ch<2;++ch)std::copy(b[ch],b[ch]+count,a[ch]);

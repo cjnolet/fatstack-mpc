@@ -1,0 +1,227 @@
+--- a/plugins/Fatstack/src/Fatstack.cpp
++++ b/plugins/Fatstack/src/Fatstack.cpp
+@@ -1,5 +1,6 @@
+ #include "mpc_plugin.h"
+ #include "FastApproxMath.h"
++#include "FloatGainMapping.h"
+ #include <algorithm>
+ #include <array>
+ #include <cmath>
+@@ -524,7 +525,7 @@
+         addParam(floatParam("output", "Output", -24.f, 6.f, 0.f, "dB", 1));
+         addParam(floatParam("fatness", "Fatness", 0.f, 100.f, 0.f, "%", 0));
+         addParam(floatParam("color", "Color", 0.f, 100.f, 0.f, "%", 0));
+-        addParam(floatParam("gain", "Gain", -24.f, 24.f, 0.f, "dB", 1));
++        addParam(floatParam("gain", "Gain", -36.f, 36.f, 0.f, "dB", 1));
+         addProgram("Init", {0, 0, 0, 0});
+         addProgram("House Bass", {-3, 55, 35, 0});
+         addProgram("Drum Bus", {-3, 35, 55, 0});
+@@ -764,7 +765,7 @@
+ private:
+     double value(int index) const {
+         const float normalized = getNormalised(index);
+-        const double result = param(index).toPlain(normalized);
++        const double result = index == 3 ? fatstackParameters::gainPlain(normalized) : param(index).toPlain(normalized);
+         if (!std::isfinite(result)) return double(param(index).def);
+         // Decode the exact nominal 0 dB anchor without a float FMA residue.
+         // Adjacent automation values keep their ordinary continuous mapping.
+--- a/desktop/PluginProcessor.cpp
++++ b/desktop/PluginProcessor.cpp
+@@ -1,11 +1,20 @@
+ #include <juce_audio_utils/juce_audio_utils.h>
+ #include "mpc_plugin.h"
++#include "../plugins/Fatstack/src/FloatGainMapping.h"
+ 
+ // Reuse the MPC processor directly, suppressing only its VST2 entry points.
+ #undef MPC_PLUGIN_ENTRY
+ #define MPC_PLUGIN_ENTRY(PluginClass)
+ #include "../plugins/Fatstack/src/Fatstack.cpp"
+ 
++namespace {
++juce::NormalisableRange<float> parameterRange(const mpc::Param& p) {
++    if (p.id == "gain") return {p.min,p.max,
++        [](float,float,float n){ return fatstackParameters::gainPlain(n); },
++        [](float,float,float plain){ return fatstackParameters::gainNormalised(plain); }};
++    return {p.min,p.max};
++}
++}
+ class FatstackProcessor final : public juce::AudioProcessor
+ {
+ public:
+@@ -19,7 +28,7 @@
+             const auto& p = dsp.param(i);
+             auto* parameter = new juce::AudioParameterFloat(
+                 juce::ParameterID(p.id, 1), p.name,
+-                juce::NormalisableRange<float>(p.min, p.max), p.def,
++                parameterRange(p), p.def,
+                 juce::AudioParameterFloatAttributes().withLabel(p.unit));
+             addParameter(parameter);
+             parameters[static_cast<size_t>(i)] = parameter;
+@@ -111,7 +120,8 @@
+     void syncParameters()
+     {
+         for (size_t i = 0; i < parameters.size(); ++i)
+-            dsp.set(static_cast<int>(i), parameters[i]->get());
++            if (i == 3) dsp.setNormalised(3, fatstackParameters::gainNormalised(parameters[i]->get()));
++            else dsp.set(static_cast<int>(i), parameters[i]->get());
+     }
+     Fatstack dsp;
+     std::array<juce::AudioParameterFloat*, 4> parameters{};
+--- /dev/null
++++ b/plugins/Fatstack/src/FloatGainMapping.h
+@@ -0,0 +1,36 @@
++// Copyright (c) 2026 Corey Nolet. MIT licensed; see project LICENSE.
++#pragma once
++#include <algorithm>
++#include <cmath>
++
++namespace fatstackParameters {
++// This is the existing explicit float Gain decoding operation.
++inline float gainPlain(float normalized) {
++    if (!std::isfinite(normalized)) return 0.f;
++    return std::fma(72.f, std::clamp(normalized, 0.f, 1.f), -36.f);
++}
++// Keep a representable plain target through a normalized parameter interface.
++// The ordinary inverse can miss its float preimage by one normalized ULP.
++// No table, target offset or audio correction is used. For older plain values
++// outside the generated image, select the nearest representable dB target.
++inline float gainNormalised(float plain) {
++    if (!std::isfinite(plain)) return .5f;
++    if (plain <= -36.f) return 0.f;
++    if (plain >= 36.f) return 1.f;
++    const float initial = std::clamp((plain + 36.f) / 72.f, 0.f, 1.f);
++    const float candidates[] = {initial, std::nextafter(initial, 0.f),
++                               std::nextafter(initial, 1.f)};
++    float best = initial;
++    double error = std::abs(double(gainPlain(best)) - double(plain));
++    for (float candidate : candidates) {
++        const double other = std::abs(double(gainPlain(candidate)) - double(plain));
++        const double distance = std::abs(double(candidate) - double(initial));
++        const double bestDistance = std::abs(double(best) - double(initial));
++        if (other < error || (other == error && (distance < bestDistance
++            || (distance == bestDistance && candidate < best)))) {
++            best = candidate; error = other;
++        }
++    }
++    return best;
++}
++}
+--- desktop original/desktop/PluginProcessor.cpp
++++ private identity/desktop/PluginProcessor.cpp
+@@ -1,6 +1,6 @@
+ #include <juce_audio_utils/juce_audio_utils.h>
+ #include "mpc_plugin.h"
+-#include <cmath>
++#include "../plugins/Fatstack/src/FloatGainMapping.h"
+ 
+ // Reuse the MPC processor directly, suppressing only its VST2 entry points.
+ #undef MPC_PLUGIN_ENTRY
+@@ -8,21 +8,13 @@
+ #include "../plugins/Fatstack/src/Fatstack.cpp"
+ 
+ namespace {
+-// Keep the ARM float mapping explicit on every architecture. This preserves
+-// the existing normalized/plain roundtrip and saved-state representation.
+-float linearPlain(float start, float end, float normalized)
+-{
+-    return std::fma(end - start, normalized, start);
+-}
+-
+-juce::NormalisableRange<float> parameterRange(const mpc::Param& p)
+-{
+-    return {p.min, p.max,
+-        [](float start, float end, float normalized) { return linearPlain(start, end, normalized); },
+-        [](float start, float end, float plain) { return (plain - start) / (end - start); }};
++juce::NormalisableRange<float> parameterRange(const mpc::Param& p) {
++    if (p.id == "gain") return {p.min,p.max,
++        [](float,float,float n){ return fatstackParameters::gainPlain(n); },
++        [](float,float,float plain){ return fatstackParameters::gainNormalised(plain); }};
++    return {p.min,p.max};
+ }
+ }
+-
+ class FatstackProcessor final : public juce::AudioProcessor
+ {
+ public:
+@@ -46,15 +38,11 @@
+         {
+             factory.setProgram(static_cast<int>(program));
+             for (size_t parameter = 0; parameter < parameters.size(); ++parameter)
+-                {
+-                const auto& p = factory.param(static_cast<int>(parameter));
+-                factoryValues[program][parameter] = linearPlain(
+-                    p.min, p.max, factory.getNormalised(static_cast<int>(parameter)));
+-            }
++                factoryValues[program][parameter] = factory.get(static_cast<int>(parameter));
+         }
+     }
+ 
+-    const juce::String getName() const override { return "FATSTACK"; }
++    const juce::String getName() const override { return "Fatstack Wide Experimental"; }
+     bool acceptsMidi() const override { return false; }
+     bool producesMidi() const override { return false; }
+     double getTailLengthSeconds() const override { return 0.5; }
+@@ -108,7 +96,8 @@
+     }
+     void getStateInformation(juce::MemoryBlock& dest) override
+     {
+-        juce::XmlElement state("FATSTACK");
++        juce::XmlElement state("FATSTACK_WIDE_EXPERIMENTAL");
++        state.setAttribute("schemaVersion", 1);
+         state.setAttribute("program", currentProgram.load());
+         for (size_t i = 0; i < parameters.size(); ++i)
+             state.setAttribute(dsp.param(static_cast<int>(i)).id.c_str(), parameters[i]->get());
+@@ -117,7 +106,7 @@
+     void setStateInformation(const void* data, int size) override
+     {
+         const auto state = getXmlFromBinary(data, size);
+-        if (state == nullptr || !state->hasTagName("FATSTACK")) return;
++        if (state == nullptr || !state->hasTagName("FATSTACK_WIDE_EXPERIMENTAL") || state->getIntAttribute("schemaVersion", -1) != 1) return;
+         for (size_t i = 0; i < parameters.size(); ++i)
+         {
+             const auto& p = dsp.param(static_cast<int>(i));
+@@ -132,7 +121,8 @@
+     void syncParameters()
+     {
+         for (size_t i = 0; i < parameters.size(); ++i)
+-            dsp.set(static_cast<int>(i), parameters[i]->get());
++            if (i == 3) dsp.setNormalised(3, fatstackParameters::gainNormalised(parameters[i]->get()));
++            else dsp.set(static_cast<int>(i), parameters[i]->get());
+     }
+     Fatstack dsp;
+     std::array<juce::AudioParameterFloat*, 4> parameters{};
+--- desktop original/desktop/CMakeLists.txt
++++ private identity/desktop/CMakeLists.txt
+@@ -9,18 +9,17 @@
+ add_subdirectory("${JUCE_DIR}" "${CMAKE_BINARY_DIR}/JUCE" EXCLUDE_FROM_ALL)
+ juce_add_plugin(FATSTACK
+     COMPANY_NAME "Corey Nolet"
+-    BUNDLE_ID "com.coreynolet.fatstack"
++    BUNDLE_ID "com.coreynolet.fatstack.wide.experimental"
+     PLUGIN_MANUFACTURER_CODE Cnlt
+-    PLUGIN_CODE CnFs
++    PLUGIN_CODE CnFw
+     FORMATS VST3
+-    PRODUCT_NAME "FATSTACK"
++    PRODUCT_NAME "Fatstack Wide Experimental"
+     IS_SYNTH FALSE
+     NEEDS_MIDI_INPUT FALSE
+     NEEDS_MIDI_OUTPUT FALSE
+     COPY_PLUGIN_AFTER_BUILD FALSE
+     VST3_CATEGORIES Fx Distortion)
+ target_sources(FATSTACK PRIVATE PluginProcessor.cpp)
+-juce_add_bundle_resources_directory(FATSTACK_VST3 "${CMAKE_CURRENT_SOURCE_DIR}/../plugins/Fatstack/Content")
+ target_include_directories(FATSTACK PRIVATE "${MPC_SDK_DIR}/framework")
+ target_compile_features(FATSTACK PRIVATE cxx_std_17)
+ target_compile_definitions(FATSTACK PUBLIC
+@@ -43,3 +42,10 @@
+ target_compile_definitions(FatstackRender PRIVATE
+     JUCE_PLUGINHOST_VST3=1 JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0)
+ target_link_libraries(FatstackRender PRIVATE juce::juce_audio_utils)
++
++juce_add_console_app(WideStateCheck PRODUCT_NAME "WideStateCheck")
++target_sources(WideStateCheck PRIVATE StateCheck.cpp)
++target_include_directories(WideStateCheck PRIVATE "${MPC_SDK_DIR}/framework")
++target_compile_features(WideStateCheck PRIVATE cxx_std_17)
++target_compile_definitions(WideStateCheck PRIVATE JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0)
++target_link_libraries(WideStateCheck PRIVATE juce::juce_audio_utils)

@@ -1,0 +1,14 @@
+{
+  "hypothesis": "Fixed common nominal 20/30 Hz Q=2/3 double-coefficient/state HP at every rate may reduce LF history/phase discrepancies despite raw regressions.",
+  "candidate": "Only two HP target designs and identifiedHpPair=0 change. Keep existing 44.1k highpassInitial, startup ramp timing, linearGain including calibrated anchors, controls, color, dynamics, wake/idle and all remaining arithmetic unchanged.",
+  "prior_work": "Deliberate perceptual reevaluation of an old related nominal family, not a new discovery. Earlier sample-rates nominal Float32 off-anchor hypothesis was rejected on all eight 88.2/192k records. Current candidate uses double HP at all rates and is not asserted identical to that older Float graph. Round1/2/3 experiment tables reviewed.",
+  "budget": "Exactly one fixed candidate, no fitting or retuning. Compile current source; do not reuse historical arrays.",
+  "data": "All current159 known selection/regression records, no independent validation or fresh capture.",
+  "primary": "Every raw stereo sample without alignment, normalization, gain fit or trimming; preserve strict historical raw gate and every loss.",
+  "prospective_proxy": "Immutable shared/perceptual.py plus root PERCEPTUAL-PROTOCOL.md. Pooled loss reduction >=.02dB and5%, OR baseline spectral p95>.5dB improved >=.25dB; reject promotion if any spectral/envelope/ILD p95 increases>.25dB. Proxy is not an audibility certificate.",
+  "candidate_sha256": "e961604471a59a8fd38b60b2802d8221b6925a65ecf8cc3829d67116b923164d",
+  "outer_script_sha256": "308daa175d81d5cd7c5154cd6870d8c55ccfd741e4317661851bb5f91085ed4c",
+  "proxy_sha256": "9a7abb2144d5f3ab79516e82026ac1a8b62b1cf48e4254970e6340240b6f5c08",
+  "perceptual_protocol_sha256": "8d798a1a6a571cc88cccd1e730944697e21775b5d3f6b0690a96935ed05add2d",
+  "before_outputs": true
+}

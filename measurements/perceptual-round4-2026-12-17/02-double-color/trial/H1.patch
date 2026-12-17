@@ -1,0 +1,32 @@
+--- current main H0
++++ private candidate H1
+@@ -114,7 +114,7 @@
+ }
+ double colorFrequency(double color) {
+     if (color <= 0) return 40;
+-    return 40.f + 6680.f * fatstackMath::pow(static_cast<float>(color), 3.219f);
++    return 40.0 + 6680.0 * std::pow(color, 3.219);
+ }
+ Coefficients colorFilter(double rate, double frequency, double gainDb) {
+     // Measured constant-bandwidth peak; formulas follow the RBJ EQ cookbook.
+@@ -642,8 +642,8 @@
+             if(newActivation) { activated=true;startupPhase=highpassStartup?0:33; }
+             for(int n=0;n<count;++n) {
+                 kneeState=smoothFloat(kneeState,targetKnee,controlDecay);
+-                colorFrequencyState=smoothFloat(colorFrequencyState,static_cast<float>(targetFrequency),controlDecay);
+-                colorGainState=smoothFloat(colorGainState,static_cast<float>(targetColorGain),controlDecay);
++                colorFrequencyState=targetFrequency + double(controlDecay)*(colorFrequencyState-targetFrequency);
++                colorGainState=targetColorGain + double(controlDecay)*(colorGainState-targetColorGain);
+                 outputGain+=smooth*(targetOutput-outputGain);
+                 if((frameCount&31u)==0) {
+                     colorStart=colorEnd;
+@@ -784,7 +784,8 @@
+     Coefficients highpassInitial, colorStart, colorEnd;
+     double sampleRate = 44100, smooth = .001, controlSmooth = .002, attack = .005, release = .001, envelope = 0;
+     double outputGain = 1, linearGain = 1.1219815517;
+-    float inputGainState = 0, colorFrequencyState = 40, colorGainState = 0, makeupDbState = 1, controlDecay = .99773406982421875f;
++    double colorFrequencyState = 40, colorGainState = 0;
++    float inputGainState = 0, makeupDbState = 1, controlDecay = .99773406982421875f;
+     float kneeState = .9f;
+     float thresholdState = 1;
+     uint64_t frameCount = 0;

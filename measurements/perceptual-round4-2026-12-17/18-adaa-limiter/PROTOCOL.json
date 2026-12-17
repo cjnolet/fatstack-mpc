@@ -1,0 +1,17 @@
+{
+  "hypothesis": "Fixed first-order ADAA of existing normalized tanh limiter; no claim reference uses ADAA",
+  "candidate_count": 1,
+  "fitting": false,
+  "known_selection_records": 159,
+  "initial_previous_input": 0,
+  "gates": "previous-input state advances on every limiter-awake sample, freezes asleep; persists across process/frame boundaries",
+  "primitive": "Even exact analytic tanh primitive; both endpoints use CURRENT knee. Hard-clip endpoint exact primitive. Stable logcosh. Close-input analytic midpoint fallback at relative 1e-7.",
+  "phase": "ADAA has intrinsic half-sample averaging and frequency/phase behavior, including below knee. Retained in all primary scores; wrapper delay remains32 frames.",
+  "preserve": "All other stages/controls/parameters/gates/wrapper unchanged",
+  "primary": "Full raw, no fitting/output gain/normalization/alignment/trimming",
+  "perceptual_protocol": "/Users/cnolet/Documents/New project 2/fatstack-perceptual-round4-20261217/PERCEPTUAL-PROTOCOL.md",
+  "prior": "Reviewed round1/2/3 tables, rational knee and Hermite reports. Prior memoryless shape/boundary/precision changes differ from this stateful ADAA. No exhaustive historical novelty claim.",
+  "controls": "Compiled constant, linear ramp, sign symmetry, hard clip, near-equal inputs, current changing knee finite/bounded; before159 outputs.",
+  "script_sha256": "6970bb8b5ba1393e4e87b5596bac9a12b362313e1d20b5cf4a0eaa0e33a38fa0",
+  "proxy_sha256": "9a7abb2144d5f3ab79516e82026ac1a8b62b1cf48e4254970e6340240b6f5c08"
+}

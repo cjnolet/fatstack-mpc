@@ -1,0 +1,3 @@
+# Parameter-scope clarification
+
+The inherited common contract's reference to17 parameters was inaccurate for the tested raw DSP and desktop processor. They expose FOUR owned IDs in order: output,fatness,color,gain. The actual VST3 host enumerates SIX controls after JUCE Bypass and Program are included. Experiment20 preserves the actual owned IDs/order within its distinct new identity; it does not invent additional parameters. Existing plugin interfaces, MPC wrapper and main runtime remain untouched. The new Wide build is a desktop coexistence prototype, not an MPC release or an in-place automation migration.

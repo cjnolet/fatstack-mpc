@@ -1,0 +1,15 @@
+{
+  "experiment": "08-float-color-audio",
+  "hypothesis": "Float coefficient/audio residue may reduce existing low-Color 96k discrepancy despite many raw word differences.",
+  "candidate": "Only awake Color stage uses existing Biquad::processMeasured(float input), rounding coefficients/history/MAC to Float with its explicit chained DF1/FMA. Original Double Color target/control/interpolation unchanged.",
+  "preserved": "HP dispatch and measured pair behavior, control/target/clocks, gain/compressor/shortwake helpers, all17 IDs/UI/ranges/presets, 1x and 32-frame wrapper. No special per-setting unity correction.",
+  "prior_coverage": "Deliberate perceptual reevaluation of oldV15/allFloat Color DF1/FMA family, not a novel untested mechanism. V15 fallback-only Float audio failed eight of nine broad gates across930 known conditions, per refinement-v18 composition-prior-review/REVIEW.md. V6 float state path and round2 instant-float were also tested; historical raw failures remain failures.",
+  "fit": "None; one fixed candidate, no tuning or validation-driven revision.",
+  "data": "All159 known selection/regression records; no unseen validation.",
+  "selection": "Shared frozen perceptual proxy screening criteria; retain every raw/proxy regression. Old strict raw gate is provenance, new goal is perceptual agreement, not raw exactness. No metric proves inaudibility; human blinded ABX required.",
+  "forbidden": "No gain/time fit, alignment, trimming, normalization, per-setting corrections, reference capture or proprietary inspection.",
+  "outer_script_sha256": "e1347f0d829d5018d94fdb5f38dcd04249d1f6c758d614506f13b2c0ae9e6546",
+  "perceptual_sha256": "9a7abb2144d5f3ab79516e82026ac1a8b62b1cf48e4254970e6340240b6f5c08",
+  "common_sha256": "63de69cb6ba26cbb411a0bc127c8a26aa6447aa6b3a6ad9f10ae4651e4cd5da3",
+  "perceptual_protocol_sha256": "8d798a1a6a571cc88cccd1e730944697e21775b5d3f6b0690a96935ed05add2d"
+}
