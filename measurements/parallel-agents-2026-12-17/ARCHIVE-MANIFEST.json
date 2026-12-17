@@ -1,0 +1,934 @@
+{
+  "source": "/Users/cnolet/Documents/New project 2/fatstack-parallel-20261217",
+  "source_baseline": "e5ca2137289f1c07e018ded9d94fc9cdd44d66e1",
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 100,
+      "sha256": "ff7542693cb90404b834253fc2eb5a3b57779ff074263e09914e9b8cc25e8cb6"
+    },
+    {
+      "path": "COLOR-METRIC-AUDIT.json",
+      "bytes": 9902,
+      "sha256": "e3e50634268efe7dff5d08683869ab8e27e8c7fdc1153a908ddb6ebf4e69f902"
+    },
+    {
+      "path": "COMPLETION-MANIFEST.json",
+      "bytes": 6570,
+      "sha256": "9264b847ba8dddbc335f88be5c8874177f0f291c3224d4ffc79390ab4bfcac66"
+    },
+    {
+      "path": "DYNAMICS-METRIC-AUDIT.json",
+      "bytes": 42764,
+      "sha256": "b347b920caea3f66256ac0b7087b0dc61226678eb6ec66abd6d710c116bf584d"
+    },
+    {
+      "path": "README.md",
+      "bytes": 6462,
+      "sha256": "01e7dbcb3c2c28266f19291f468dbccfbbff702e5a6387ff72e321422b295782"
+    },
+    {
+      "path": "SESSION-BASELINE.json",
+      "bytes": 16188,
+      "sha256": "1580867b0f4c121ecf54d1de083c33ebcba1f17e1fcdafefd92fab1fb25643ca"
+    },
+    {
+      "path": "SOURCE-AUDIT.json",
+      "bytes": 307,
+      "sha256": "5985f0b74c64726e7e7391fac60fa07a9641950dd174ab5b6df0cc7c37bd6ff9"
+    },
+    {
+      "path": "STARTUP-METRIC-AUDIT.json",
+      "bytes": 16615,
+      "sha256": "4b37f36485fc3ba6c74955d3ea3cee954bdf3b542da412bd516f576b7690464a"
+    },
+    {
+      "path": "audit_color.py",
+      "bytes": 1864,
+      "sha256": "4d0f2449327791fbd7200fb49163856d5972309cd0c39dfc2a4a72c6ff7d85e7"
+    },
+    {
+      "path": "audit_dynamics.py",
+      "bytes": 1902,
+      "sha256": "ed6268a401df29ffb5b4f2413b1438d545b0b2f9a6db7b3f16579412727b1e9f"
+    },
+    {
+      "path": "audit_startup.py",
+      "bytes": 3071,
+      "sha256": "0f78cb99f4b2aff5b5cd477cae0768d8210823991ad77da7eb48ae3b7175d8fe"
+    },
+    {
+      "path": "color-scheduling/FROZEN-BEFORE.json",
+      "bytes": 4706,
+      "sha256": "d3bfaf894a22b7e501af53cca871d27d45eab67f03042e5a71a6f04fb981d4b6"
+    },
+    {
+      "path": "color-scheduling/H0/BUILD.json",
+      "bytes": 1000,
+      "sha256": "969a302a6b0101f1624d21bf0967de005996bde86de6e9789b8ce65af5558867"
+    },
+    {
+      "path": "color-scheduling/H0/FastApproxMath.h",
+      "bytes": 3173,
+      "sha256": "045045860b5fbb610c57577b8781e4450ddf5c80eace18657dce2f45b2df6ed4"
+    },
+    {
+      "path": "color-scheduling/H0/FloatGainMapping.h",
+      "bytes": 1649,
+      "sha256": "04ab6e7f012c8677919fbc17dac1b23def030954ed98313dda9c5cd18d37a54c"
+    },
+    {
+      "path": "color-scheduling/H0/bridge.cpp",
+      "bytes": 2404,
+      "sha256": "cb6e63770045f65b4cbe4b551c151840b9006af7799c85cfddd9302585e734f9"
+    },
+    {
+      "path": "color-scheduling/H0/compile.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "color-scheduling/H0/framework/dsp/adsr.h",
+      "bytes": 4284,
+      "sha256": "f62ae32b8cc3f9406a84d64d0e9a9e24e8d70aa7c6f9ff0be9062a44f36f5daf"
+    },
+    {
+      "path": "color-scheduling/H0/framework/dsp/biquad.h",
+      "bytes": 5783,
+      "sha256": "b54cc9fea9a1eb9bab6dda1eb3181dadb5441a4e11cc3c248657dde648113edd"
+    },
+    {
+      "path": "color-scheduling/H0/framework/dsp/delay_line.h",
+      "bytes": 3673,
+      "sha256": "393f9388a3897f7207e529c2485bd5457bbb222713283f42b32d2ddc7acede74"
+    },
+    {
+      "path": "color-scheduling/H0/framework/dsp/lfo.h",
+      "bytes": 3390,
+      "sha256": "83e2363d62cecc431922eec0a9b64700e77cf5f8859c63a6f80979a68666419e"
+    },
+    {
+      "path": "color-scheduling/H0/framework/dsp/math.h",
+      "bytes": 5700,
+      "sha256": "50a2145418ac4178bd0bef8cd15c677a3e9c8a13892e7a0561fa5936af7ddd84"
+    },
+    {
+      "path": "color-scheduling/H0/framework/dsp/midi_cc.h",
+      "bytes": 5309,
+      "sha256": "8512e104ca031bc497caf013f00ae8802d7d1fa3c026f39eb65f39f9e2a681e3"
+    },
+    {
+      "path": "color-scheduling/H0/framework/dsp/noise.h",
+      "bytes": 2163,
+      "sha256": "72ce013f479bb89c8c9639068d02c9a3e394e445003104d9fbfd882b52c8d721"
+    },
+    {
+      "path": "color-scheduling/H0/framework/dsp/onepole.h",
+      "bytes": 1976,
+      "sha256": "c04fdbe3a6ce4c096acc5d8e5817f852ffe7670e0ed3c410fd0cbfcc50ceddaf"
+    },
+    {
+      "path": "color-scheduling/H0/framework/dsp/oscillator.h",
+      "bytes": 5460,
+      "sha256": "90b3dcd1ad8fb857dacd65e11baa382bc759661f6ceb775d758aa8c16d76faae"
+    },
+    {
+      "path": "color-scheduling/H0/framework/dsp/smoother.h",
+      "bytes": 2899,
+      "sha256": "078c47e9cf98d917c53af9fad6e4927cdad18154ff1e7fdf46a497e224fa1667"
+    },
+    {
+      "path": "color-scheduling/H0/framework/dsp/svf.h",
+      "bytes": 3069,
+      "sha256": "241f716bd1978a77ac74541cdb8fb04ddee2e0d8ff91039304b903868238e8bf"
+    },
+    {
+      "path": "color-scheduling/H0/framework/dsp/tempo.h",
+      "bytes": 3468,
+      "sha256": "27dbeefab54ae4b8a67eb23b2ed43133eb23ec5149781e4b32020a4b20beba04"
+    },
+    {
+      "path": "color-scheduling/H0/framework/dsp/voice.h",
+      "bytes": 5889,
+      "sha256": "c88325927f79b0746084e19808ddf9ddac8a197e21827ff66890e1dd27a73208"
+    },
+    {
+      "path": "color-scheduling/H0/framework/dsp/wav.h",
+      "bytes": 3710,
+      "sha256": "ca8d303156997d48472414addd9b9711fad7ff8736c1e225222bf1847919d44e"
+    },
+    {
+      "path": "color-scheduling/H0/framework/mpc_plugin.h",
+      "bytes": 38792,
+      "sha256": "d77aaf02e97d1e25ca852e4577c22f1a3edbae06d7c597fcb3c69ea296e27492"
+    },
+    {
+      "path": "color-scheduling/H0/framework/mpc_resources.h",
+      "bytes": 7386,
+      "sha256": "335f07fadc43bce2210a18b7c77cc841d89ad072c3efb18f7ee1702cecaecd6c"
+    },
+    {
+      "path": "color-scheduling/H0/framework/mpc_vst2_abi.h",
+      "bytes": 16841,
+      "sha256": "470da1cf9b615b26d6752876e2097c14106fa1a6f665c0fb11a5035f24a1ac07"
+    },
+    {
+      "path": "color-scheduling/H0/model.cpp",
+      "bytes": 25279,
+      "sha256": "677e45b706936d68c1b422796b3e2656cdaa491eb0a1277d6c6347b493c9e8d6"
+    },
+    {
+      "path": "color-scheduling/H0.cpp",
+      "bytes": 25279,
+      "sha256": "677e45b706936d68c1b422796b3e2656cdaa491eb0a1277d6c6347b493c9e8d6"
+    },
+    {
+      "path": "color-scheduling/H1/BUILD.json",
+      "bytes": 1000,
+      "sha256": "6dee2e792b7c40fa32d0d31b19b7583e0355b5dc45ad079567183513b95fa986"
+    },
+    {
+      "path": "color-scheduling/H1/FastApproxMath.h",
+      "bytes": 3173,
+      "sha256": "045045860b5fbb610c57577b8781e4450ddf5c80eace18657dce2f45b2df6ed4"
+    },
+    {
+      "path": "color-scheduling/H1/FloatGainMapping.h",
+      "bytes": 1649,
+      "sha256": "04ab6e7f012c8677919fbc17dac1b23def030954ed98313dda9c5cd18d37a54c"
+    },
+    {
+      "path": "color-scheduling/H1/bridge.cpp",
+      "bytes": 2404,
+      "sha256": "cb6e63770045f65b4cbe4b551c151840b9006af7799c85cfddd9302585e734f9"
+    },
+    {
+      "path": "color-scheduling/H1/compile.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "color-scheduling/H1/framework/dsp/adsr.h",
+      "bytes": 4284,
+      "sha256": "f62ae32b8cc3f9406a84d64d0e9a9e24e8d70aa7c6f9ff0be9062a44f36f5daf"
+    },
+    {
+      "path": "color-scheduling/H1/framework/dsp/biquad.h",
+      "bytes": 5783,
+      "sha256": "b54cc9fea9a1eb9bab6dda1eb3181dadb5441a4e11cc3c248657dde648113edd"
+    },
+    {
+      "path": "color-scheduling/H1/framework/dsp/delay_line.h",
+      "bytes": 3673,
+      "sha256": "393f9388a3897f7207e529c2485bd5457bbb222713283f42b32d2ddc7acede74"
+    },
+    {
+      "path": "color-scheduling/H1/framework/dsp/lfo.h",
+      "bytes": 3390,
+      "sha256": "83e2363d62cecc431922eec0a9b64700e77cf5f8859c63a6f80979a68666419e"
+    },
+    {
+      "path": "color-scheduling/H1/framework/dsp/math.h",
+      "bytes": 5700,
+      "sha256": "50a2145418ac4178bd0bef8cd15c677a3e9c8a13892e7a0561fa5936af7ddd84"
+    },
+    {
+      "path": "color-scheduling/H1/framework/dsp/midi_cc.h",
+      "bytes": 5309,
+      "sha256": "8512e104ca031bc497caf013f00ae8802d7d1fa3c026f39eb65f39f9e2a681e3"
+    },
+    {
+      "path": "color-scheduling/H1/framework/dsp/noise.h",
+      "bytes": 2163,
+      "sha256": "72ce013f479bb89c8c9639068d02c9a3e394e445003104d9fbfd882b52c8d721"
+    },
+    {
+      "path": "color-scheduling/H1/framework/dsp/onepole.h",
+      "bytes": 1976,
+      "sha256": "c04fdbe3a6ce4c096acc5d8e5817f852ffe7670e0ed3c410fd0cbfcc50ceddaf"
+    },
+    {
+      "path": "color-scheduling/H1/framework/dsp/oscillator.h",
+      "bytes": 5460,
+      "sha256": "90b3dcd1ad8fb857dacd65e11baa382bc759661f6ceb775d758aa8c16d76faae"
+    },
+    {
+      "path": "color-scheduling/H1/framework/dsp/smoother.h",
+      "bytes": 2899,
+      "sha256": "078c47e9cf98d917c53af9fad6e4927cdad18154ff1e7fdf46a497e224fa1667"
+    },
+    {
+      "path": "color-scheduling/H1/framework/dsp/svf.h",
+      "bytes": 3069,
+      "sha256": "241f716bd1978a77ac74541cdb8fb04ddee2e0d8ff91039304b903868238e8bf"
+    },
+    {
+      "path": "color-scheduling/H1/framework/dsp/tempo.h",
+      "bytes": 3468,
+      "sha256": "27dbeefab54ae4b8a67eb23b2ed43133eb23ec5149781e4b32020a4b20beba04"
+    },
+    {
+      "path": "color-scheduling/H1/framework/dsp/voice.h",
+      "bytes": 5889,
+      "sha256": "c88325927f79b0746084e19808ddf9ddac8a197e21827ff66890e1dd27a73208"
+    },
+    {
+      "path": "color-scheduling/H1/framework/dsp/wav.h",
+      "bytes": 3710,
+      "sha256": "ca8d303156997d48472414addd9b9711fad7ff8736c1e225222bf1847919d44e"
+    },
+    {
+      "path": "color-scheduling/H1/framework/mpc_plugin.h",
+      "bytes": 38792,
+      "sha256": "d77aaf02e97d1e25ca852e4577c22f1a3edbae06d7c597fcb3c69ea296e27492"
+    },
+    {
+      "path": "color-scheduling/H1/framework/mpc_resources.h",
+      "bytes": 7386,
+      "sha256": "335f07fadc43bce2210a18b7c77cc841d89ad072c3efb18f7ee1702cecaecd6c"
+    },
+    {
+      "path": "color-scheduling/H1/framework/mpc_vst2_abi.h",
+      "bytes": 16841,
+      "sha256": "470da1cf9b615b26d6752876e2097c14106fa1a6f665c0fb11a5035f24a1ac07"
+    },
+    {
+      "path": "color-scheduling/H1/model.cpp",
+      "bytes": 25279,
+      "sha256": "481d9a00f5778f922234016b977ced729caaec6ed3628d394025fd42f6d5d52b"
+    },
+    {
+      "path": "color-scheduling/H1.cpp",
+      "bytes": 25279,
+      "sha256": "481d9a00f5778f922234016b977ced729caaec6ed3628d394025fd42f6d5d52b"
+    },
+    {
+      "path": "color-scheduling/H1.patch",
+      "bytes": 1374,
+      "sha256": "7243e512e13caee9ec7aab497950c1896ac6bdc5d7ea8d412afaf4c657618af0"
+    },
+    {
+      "path": "color-scheduling/PROVENANCE-NOTES.json",
+      "bytes": 5151,
+      "sha256": "c709b7c0930b9f8f026fc57ca27b676578100b744ee414334d1956cdef36f1db"
+    },
+    {
+      "path": "color-scheduling/REPORT.md",
+      "bytes": 1805,
+      "sha256": "486ce125302628b06b5af1b79cf27251bde1d33c7816807a222bffd3a4e46ff6"
+    },
+    {
+      "path": "color-scheduling/RESULTS.json",
+      "bytes": 21254,
+      "sha256": "a900f27195572ed07521fed15c9e11727467cd9baddb04af2a6189c7afcddbd7"
+    },
+    {
+      "path": "color-scheduling/run.py",
+      "bytes": 7231,
+      "sha256": "01a17a81c04f4afc34620419d57cd01035dc1821adf371935a1d1b3e2d4c7825"
+    },
+    {
+      "path": "color-targets/BUILD.json",
+      "bytes": 2145,
+      "sha256": "3a18cf2205f5c761f118998050588828cbc833d395f760153e67d7e274ef9fd1"
+    },
+    {
+      "path": "color-targets/FROZEN-BEFORE.json",
+      "bytes": 6266,
+      "sha256": "cc6795094df8761dd973fc3e9aa278d9a2762041aad02f7417d4b83f92e1d21b"
+    },
+    {
+      "path": "color-targets/H0.cpp",
+      "bytes": 25279,
+      "sha256": "677e45b706936d68c1b422796b3e2656cdaa491eb0a1277d6c6347b493c9e8d6"
+    },
+    {
+      "path": "color-targets/H1.cpp",
+      "bytes": 25460,
+      "sha256": "5ba5c8ca66d98a252ef5f3aa03da1f3b5c235e6446e80d4beab156e8872e5847"
+    },
+    {
+      "path": "color-targets/H1.patch",
+      "bytes": 844,
+      "sha256": "708990e5f8cc3b4b44e1010c873179f049a9c0002d5b3e3e3e37a633e0831906"
+    },
+    {
+      "path": "color-targets/PROTOCOL.json",
+      "bytes": 1082,
+      "sha256": "90ff36d56681e569dc566c7bcfbc34b95ef20a0bc394d27e8ba4d07ab01ffc68"
+    },
+    {
+      "path": "color-targets/RECORDS.json",
+      "bytes": 34831,
+      "sha256": "435063a99805e0a96bd57380b974278d4779243bcc1e7f81a0d5f6d4e0f14900"
+    },
+    {
+      "path": "color-targets/REPORT.md",
+      "bytes": 4226,
+      "sha256": "ca9a4d3fa1513b26b1c23e14007ec8492be2419c5a87dda21ec88ae272249acb"
+    },
+    {
+      "path": "color-targets/RESULTS.json",
+      "bytes": 7775,
+      "sha256": "a904c038141cfb4a01041e81c2f54e87e2ace2e28cd0c01311385b5689437c64"
+    },
+    {
+      "path": "color-targets/build/H0/FastApproxMath.h",
+      "bytes": 3173,
+      "sha256": "045045860b5fbb610c57577b8781e4450ddf5c80eace18657dce2f45b2df6ed4"
+    },
+    {
+      "path": "color-targets/build/H0/FloatGainMapping.h",
+      "bytes": 1649,
+      "sha256": "04ab6e7f012c8677919fbc17dac1b23def030954ed98313dda9c5cd18d37a54c"
+    },
+    {
+      "path": "color-targets/build/H0/bridge.cpp",
+      "bytes": 2404,
+      "sha256": "cb6e63770045f65b4cbe4b551c151840b9006af7799c85cfddd9302585e734f9"
+    },
+    {
+      "path": "color-targets/build/H0/compile.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "color-targets/build/H0/model.cpp",
+      "bytes": 25279,
+      "sha256": "677e45b706936d68c1b422796b3e2656cdaa491eb0a1277d6c6347b493c9e8d6"
+    },
+    {
+      "path": "color-targets/build/H1/FastApproxMath.h",
+      "bytes": 3173,
+      "sha256": "045045860b5fbb610c57577b8781e4450ddf5c80eace18657dce2f45b2df6ed4"
+    },
+    {
+      "path": "color-targets/build/H1/FloatGainMapping.h",
+      "bytes": 1649,
+      "sha256": "04ab6e7f012c8677919fbc17dac1b23def030954ed98313dda9c5cd18d37a54c"
+    },
+    {
+      "path": "color-targets/build/H1/bridge.cpp",
+      "bytes": 2404,
+      "sha256": "cb6e63770045f65b4cbe4b551c151840b9006af7799c85cfddd9302585e734f9"
+    },
+    {
+      "path": "color-targets/build/H1/compile.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "color-targets/build/H1/model.cpp",
+      "bytes": 25460,
+      "sha256": "5ba5c8ca66d98a252ef5f3aa03da1f3b5c235e6446e80d4beab156e8872e5847"
+    },
+    {
+      "path": "color-targets/run.py",
+      "bytes": 7953,
+      "sha256": "9e557fb5d3b0dc59c83fc7223df18e45c0eee734e790c1744f95cc85f86c5d28"
+    },
+    {
+      "path": "dynamics-precision/FROZEN-BEFORE.json",
+      "bytes": 34729,
+      "sha256": "cea330b128982bf5c8814fe2476db473a15a2ff0687fe11d193601fadeaa5e6c"
+    },
+    {
+      "path": "dynamics-precision/H0/BUILD.json",
+      "bytes": 713,
+      "sha256": "8dd1fb37ebf3e879657e4a172f33af158b76049b0a0f4fd2964c6f0e8d53eea1"
+    },
+    {
+      "path": "dynamics-precision/H0/FastApproxMath.h",
+      "bytes": 3173,
+      "sha256": "045045860b5fbb610c57577b8781e4450ddf5c80eace18657dce2f45b2df6ed4"
+    },
+    {
+      "path": "dynamics-precision/H0/bridge.cpp",
+      "bytes": 1423,
+      "sha256": "86214018523e9ad651fe5c338f4869562f7fc71e1da0f76af1361775288f79f0"
+    },
+    {
+      "path": "dynamics-precision/H0/compile.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "dynamics-precision/H0/model.cpp",
+      "bytes": 25279,
+      "sha256": "677e45b706936d68c1b422796b3e2656cdaa491eb0a1277d6c6347b493c9e8d6"
+    },
+    {
+      "path": "dynamics-precision/H0.cpp",
+      "bytes": 25279,
+      "sha256": "677e45b706936d68c1b422796b3e2656cdaa491eb0a1277d6c6347b493c9e8d6"
+    },
+    {
+      "path": "dynamics-precision/H1/BUILD.json",
+      "bytes": 713,
+      "sha256": "e468d0ebbfa1e47651ad279c7aa8f5524faba84ab7e6dabffe6cb606761a17a9"
+    },
+    {
+      "path": "dynamics-precision/H1/FastApproxMath.h",
+      "bytes": 3173,
+      "sha256": "045045860b5fbb610c57577b8781e4450ddf5c80eace18657dce2f45b2df6ed4"
+    },
+    {
+      "path": "dynamics-precision/H1/bridge.cpp",
+      "bytes": 1423,
+      "sha256": "86214018523e9ad651fe5c338f4869562f7fc71e1da0f76af1361775288f79f0"
+    },
+    {
+      "path": "dynamics-precision/H1/compile.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "dynamics-precision/H1/model.cpp",
+      "bytes": 25818,
+      "sha256": "1c20b882de097a5b2a3248b5fb0965fa24c3a538a26b639256b891307c49b6bd"
+    },
+    {
+      "path": "dynamics-precision/H1.cpp",
+      "bytes": 25818,
+      "sha256": "1c20b882de097a5b2a3248b5fb0965fa24c3a538a26b639256b891307c49b6bd"
+    },
+    {
+      "path": "dynamics-precision/H1.patch",
+      "bytes": 1421,
+      "sha256": "992ffa14697efd309e829963b717c81649ae9f7f634318fa52cd0274a15bcc9c"
+    },
+    {
+      "path": "dynamics-precision/MANIFEST.json",
+      "bytes": 50465,
+      "sha256": "4d38e42705e085ddb3da61f6e1908b8772b23680f79539d44ef2a7a226a65114"
+    },
+    {
+      "path": "dynamics-precision/RECORDS.json",
+      "bytes": 140512,
+      "sha256": "31470bda860623afa1b8434bbc2993f313c282019a2fc9f95f913802be57609a"
+    },
+    {
+      "path": "dynamics-precision/REPORT.md",
+      "bytes": 5344,
+      "sha256": "1475126bf440559aaad25d246f2e15c872e404523ca59ee93d1fa7b7f66ef609"
+    },
+    {
+      "path": "dynamics-precision/RESULTS.json",
+      "bytes": 143529,
+      "sha256": "d533b8533e59420d4632bf7069b0b93a847a66303f90abb6af4d0b7ec1041389"
+    },
+    {
+      "path": "dynamics-precision/SOURCE-REVIEW.md",
+      "bytes": 4055,
+      "sha256": "04e9534a0d778caa51b6ebe9b934a7525c72e50ebf2f57c4d41af2b901801a95"
+    },
+    {
+      "path": "dynamics-precision/SUMMARY.json",
+      "bytes": 2529,
+      "sha256": "d05e9e0e13209b48ef236a5e2343a91856be7f311454c7465833387f424470d0"
+    },
+    {
+      "path": "dynamics-precision/attempt1-unconverted-v7-gain/FROZEN-BEFORE.json",
+      "bytes": 34729,
+      "sha256": "cea330b128982bf5c8814fe2476db473a15a2ff0687fe11d193601fadeaa5e6c"
+    },
+    {
+      "path": "dynamics-precision/attempt1-unconverted-v7-gain/H0/BUILD.json",
+      "bytes": 713,
+      "sha256": "8dd1fb37ebf3e879657e4a172f33af158b76049b0a0f4fd2964c6f0e8d53eea1"
+    },
+    {
+      "path": "dynamics-precision/attempt1-unconverted-v7-gain/H0/FastApproxMath.h",
+      "bytes": 3173,
+      "sha256": "045045860b5fbb610c57577b8781e4450ddf5c80eace18657dce2f45b2df6ed4"
+    },
+    {
+      "path": "dynamics-precision/attempt1-unconverted-v7-gain/H0/bridge.cpp",
+      "bytes": 1423,
+      "sha256": "86214018523e9ad651fe5c338f4869562f7fc71e1da0f76af1361775288f79f0"
+    },
+    {
+      "path": "dynamics-precision/attempt1-unconverted-v7-gain/H0/compile.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "dynamics-precision/attempt1-unconverted-v7-gain/H0/model.cpp",
+      "bytes": 25279,
+      "sha256": "677e45b706936d68c1b422796b3e2656cdaa491eb0a1277d6c6347b493c9e8d6"
+    },
+    {
+      "path": "dynamics-precision/attempt1-unconverted-v7-gain/H0.cpp",
+      "bytes": 25279,
+      "sha256": "677e45b706936d68c1b422796b3e2656cdaa491eb0a1277d6c6347b493c9e8d6"
+    },
+    {
+      "path": "dynamics-precision/attempt1-unconverted-v7-gain/H1/BUILD.json",
+      "bytes": 713,
+      "sha256": "e468d0ebbfa1e47651ad279c7aa8f5524faba84ab7e6dabffe6cb606761a17a9"
+    },
+    {
+      "path": "dynamics-precision/attempt1-unconverted-v7-gain/H1/FastApproxMath.h",
+      "bytes": 3173,
+      "sha256": "045045860b5fbb610c57577b8781e4450ddf5c80eace18657dce2f45b2df6ed4"
+    },
+    {
+      "path": "dynamics-precision/attempt1-unconverted-v7-gain/H1/bridge.cpp",
+      "bytes": 1423,
+      "sha256": "86214018523e9ad651fe5c338f4869562f7fc71e1da0f76af1361775288f79f0"
+    },
+    {
+      "path": "dynamics-precision/attempt1-unconverted-v7-gain/H1/compile.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "dynamics-precision/attempt1-unconverted-v7-gain/H1/model.cpp",
+      "bytes": 25818,
+      "sha256": "1c20b882de097a5b2a3248b5fb0965fa24c3a538a26b639256b891307c49b6bd"
+    },
+    {
+      "path": "dynamics-precision/attempt1-unconverted-v7-gain/H1.cpp",
+      "bytes": 25818,
+      "sha256": "1c20b882de097a5b2a3248b5fb0965fa24c3a538a26b639256b891307c49b6bd"
+    },
+    {
+      "path": "dynamics-precision/attempt1-unconverted-v7-gain/H1.patch",
+      "bytes": 1421,
+      "sha256": "992ffa14697efd309e829963b717c81649ae9f7f634318fa52cd0274a15bcc9c"
+    },
+    {
+      "path": "dynamics-precision/attempt1-unconverted-v7-gain/RECORDS.json",
+      "bytes": 129838,
+      "sha256": "b99367f2d862f476011489e178bd827067664d23d14ef63b33023aeba3daa064"
+    },
+    {
+      "path": "dynamics-precision/attempt1-unconverted-v7-gain/RESULTS.json",
+      "bytes": 142918,
+      "sha256": "0e60433d97ec3c5c0f5ccf0deba115772ea76bc103a45290f80d5e6f4fb45d50"
+    },
+    {
+      "path": "dynamics-precision/attempt1-unconverted-v7-gain/SUMMARY.json",
+      "bytes": 2515,
+      "sha256": "bd023b69320b1bd1b4db74302fc0990ef6dd7943ad97620447ed7c07cad13413"
+    },
+    {
+      "path": "dynamics-precision/attempt1-unconverted-v7-gain/execution.log",
+      "bytes": 2402,
+      "sha256": "59e076ebec897c92d6eb8d4a3bb2e767a0d1e5f66d90918833817fac85d02946"
+    },
+    {
+      "path": "dynamics-precision/execution.log",
+      "bytes": 2416,
+      "sha256": "150860dcb3f108c26fc0cb89619fe27c7c844c580b4dbac324f792ae64922b30"
+    },
+    {
+      "path": "dynamics-precision/run.py",
+      "bytes": 8304,
+      "sha256": "e24120e7196e9e69c63fe916bda90f38775400ffb5be66d61d54a5de1ad2837e"
+    },
+    {
+      "path": "limiter-shaping/ATTEMPT-NOTE.json",
+      "bytes": 203,
+      "sha256": "02b51fb74a35d936db0d254cf7d64fa2a8a3b1051fa73e573d2bee04866c7847"
+    },
+    {
+      "path": "limiter-shaping/BUILD.json",
+      "bytes": 2153,
+      "sha256": "1c14260b8e392be543e3c7f685cc5631fcddf369f350fdc39274584433c4592e"
+    },
+    {
+      "path": "limiter-shaping/FROZEN-BEFORE.json",
+      "bytes": 6294,
+      "sha256": "791b1c1ac8bb248e5b1dabc1711398b0853d6ca8a7b84d9c8b0ad1e32caa4bc0"
+    },
+    {
+      "path": "limiter-shaping/H0.cpp",
+      "bytes": 25279,
+      "sha256": "677e45b706936d68c1b422796b3e2656cdaa491eb0a1277d6c6347b493c9e8d6"
+    },
+    {
+      "path": "limiter-shaping/H1.cpp",
+      "bytes": 25462,
+      "sha256": "2e194d98fdc22f7a85bd6099e46e842bb8a4f4fcb3c0e0203062c5552f18d681"
+    },
+    {
+      "path": "limiter-shaping/H1.patch",
+      "bytes": 2197,
+      "sha256": "4bc3ca4c352d1c2d7e05dee2abf69002e8b6053ad62cc2c3d9a5e04b9b182f42"
+    },
+    {
+      "path": "limiter-shaping/NUMERIC-RECHECK.json",
+      "bytes": 1078,
+      "sha256": "24f8eee89b2b6a85d831e32baee24ac17df933d7fc3add763b48a938e1a73be8"
+    },
+    {
+      "path": "limiter-shaping/PROTOCOL.json",
+      "bytes": 1248,
+      "sha256": "f233e1cd9ae6a4e1f05e83a997c16bc1cd14ecbaf804aa115a0cc66a581d3296"
+    },
+    {
+      "path": "limiter-shaping/RECORDS.json",
+      "bytes": 34831,
+      "sha256": "435063a99805e0a96bd57380b974278d4779243bcc1e7f81a0d5f6d4e0f14900"
+    },
+    {
+      "path": "limiter-shaping/REPORT.md",
+      "bytes": 3654,
+      "sha256": "cf7027c76e7dcf06e52be55dae4d6fd6001f8979d158cb5db3345d57fb0b468d"
+    },
+    {
+      "path": "limiter-shaping/RESULTS.json",
+      "bytes": 7662,
+      "sha256": "6fb3da8431681c4a054ee3a88d59421dd8c6684c14d5782670a35169b5ec4e4a"
+    },
+    {
+      "path": "limiter-shaping/build/H0/FastApproxMath.h",
+      "bytes": 3173,
+      "sha256": "045045860b5fbb610c57577b8781e4450ddf5c80eace18657dce2f45b2df6ed4"
+    },
+    {
+      "path": "limiter-shaping/build/H0/FloatGainMapping.h",
+      "bytes": 1649,
+      "sha256": "04ab6e7f012c8677919fbc17dac1b23def030954ed98313dda9c5cd18d37a54c"
+    },
+    {
+      "path": "limiter-shaping/build/H0/bridge.cpp",
+      "bytes": 2404,
+      "sha256": "cb6e63770045f65b4cbe4b551c151840b9006af7799c85cfddd9302585e734f9"
+    },
+    {
+      "path": "limiter-shaping/build/H0/compile.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "limiter-shaping/build/H0/model.cpp",
+      "bytes": 25279,
+      "sha256": "677e45b706936d68c1b422796b3e2656cdaa491eb0a1277d6c6347b493c9e8d6"
+    },
+    {
+      "path": "limiter-shaping/build/H1/FastApproxMath.h",
+      "bytes": 3173,
+      "sha256": "045045860b5fbb610c57577b8781e4450ddf5c80eace18657dce2f45b2df6ed4"
+    },
+    {
+      "path": "limiter-shaping/build/H1/FloatGainMapping.h",
+      "bytes": 1649,
+      "sha256": "04ab6e7f012c8677919fbc17dac1b23def030954ed98313dda9c5cd18d37a54c"
+    },
+    {
+      "path": "limiter-shaping/build/H1/bridge.cpp",
+      "bytes": 2404,
+      "sha256": "cb6e63770045f65b4cbe4b551c151840b9006af7799c85cfddd9302585e734f9"
+    },
+    {
+      "path": "limiter-shaping/build/H1/compile.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "limiter-shaping/build/H1/model.cpp",
+      "bytes": 25462,
+      "sha256": "2e194d98fdc22f7a85bd6099e46e842bb8a4f4fcb3c0e0203062c5552f18d681"
+    },
+    {
+      "path": "limiter-shaping/create_runner.py",
+      "bytes": 3311,
+      "sha256": "4cb620ee3741d65991303f19b361fdcf6a731a5ced5b2c4eb970cf970050bb8c"
+    },
+    {
+      "path": "limiter-shaping/execution.log",
+      "bytes": 5235,
+      "sha256": "daa03e8390a10bcc9749903a02cbf7c182846daf301935c1537f821244c7059f"
+    },
+    {
+      "path": "limiter-shaping/run.py",
+      "bytes": 8657,
+      "sha256": "30a9152d7812888e522e1224b52818bf7e2568f7dfb85147793387ae006dea2b"
+    },
+    {
+      "path": "session.py",
+      "bytes": 1899,
+      "sha256": "86ee67b2f0f33f445edf9c8c7162a8a717ef0d45a13a18349ec99b4aac7582bf"
+    },
+    {
+      "path": "startup-recovery/AUDIO-BUILDS.json",
+      "bytes": 3273,
+      "sha256": "091908e8dd34b15f95631616adb88d176342753e24f7bd0346ce15d8884dfd40"
+    },
+    {
+      "path": "startup-recovery/AUDIO-FROZEN-BEFORE.json",
+      "bytes": 24914,
+      "sha256": "0937ef9b9d6ebb0db0bbf543d112bb5b4ecfa783c3b1979aea916c1ebb73fdfa"
+    },
+    {
+      "path": "startup-recovery/AUDIO-RECORDS.json",
+      "bytes": 123977,
+      "sha256": "14155c4f653910b7f61d1e82247d3c11c6b3b8750892a98248dfa51129bbd6d4"
+    },
+    {
+      "path": "startup-recovery/AUDIO-RESULTS.json",
+      "bytes": 25953,
+      "sha256": "345c1382de9e198ab6a27a2856458dac4a3f108de2b4690c83c23aa11b2dbc8e"
+    },
+    {
+      "path": "startup-recovery/BUILD-ATTEMPT1.txt",
+      "bytes": 346,
+      "sha256": "33f3aa4a59c2364a02f5449b41f2cbcca0c193578a018885d0baf82803cbb312"
+    },
+    {
+      "path": "startup-recovery/FINAL-MANIFEST.json",
+      "bytes": 10210,
+      "sha256": "76e76ab500d1204bec3e7da5d51ac63be6a9ff167ac1e5f37c50a469df5aecc6"
+    },
+    {
+      "path": "startup-recovery/FROZEN-BEFORE.json",
+      "bytes": 586,
+      "sha256": "2974fde9a8f1035fdc21bde56b9f5065058eeddfbc65008dd685fa7b4903b73a"
+    },
+    {
+      "path": "startup-recovery/H4.patch",
+      "bytes": 933,
+      "sha256": "31e9416cbcd1ad5663f21bc7d61d10282f13aeb4b16fbf2048c7167b3c4b8ef3"
+    },
+    {
+      "path": "startup-recovery/HELPER-RESULTS.json",
+      "bytes": 262072,
+      "sha256": "ae615b1499e27675334a3907138b3b391dd705245e9a906a58c7ea84ae8c2d61"
+    },
+    {
+      "path": "startup-recovery/PROTOCOL.json",
+      "bytes": 1378,
+      "sha256": "d99f2e51b7b09c4fc01e746db2528eb1343c27ae8d5b50b9ee6b716ccba6fcdf"
+    },
+    {
+      "path": "startup-recovery/REPORT.md",
+      "bytes": 4974,
+      "sha256": "47648aed6c94cb75031c0577ab55b83123c684ebd2e9cb4269ecf357a15c12c0"
+    },
+    {
+      "path": "startup-recovery/SUMMARY.json",
+      "bytes": 2679,
+      "sha256": "c84bf962a14f0cc17c4cda0f28000ce4da8b97509897903653f889c812702d04"
+    },
+    {
+      "path": "startup-recovery/accelerator.h",
+      "bytes": 2763,
+      "sha256": "ec225004de94d940867bfc88f3c9089ddf0247d3ad9e0acd072ec7b899ef45fb"
+    },
+    {
+      "path": "startup-recovery/audio-execution.log",
+      "bytes": 1156,
+      "sha256": "2559e3f6db0d8a32de2790e5545447223f62f9e7a0c1458e4c425127adbf3cc0"
+    },
+    {
+      "path": "startup-recovery/build/H2/FastApproxMath.h",
+      "bytes": 3173,
+      "sha256": "045045860b5fbb610c57577b8781e4450ddf5c80eace18657dce2f45b2df6ed4"
+    },
+    {
+      "path": "startup-recovery/build/H2/FloatGainMapping.h",
+      "bytes": 1649,
+      "sha256": "04ab6e7f012c8677919fbc17dac1b23def030954ed98313dda9c5cd18d37a54c"
+    },
+    {
+      "path": "startup-recovery/build/H2/accelerator.h",
+      "bytes": 2763,
+      "sha256": "ec225004de94d940867bfc88f3c9089ddf0247d3ad9e0acd072ec7b899ef45fb"
+    },
+    {
+      "path": "startup-recovery/build/H2/bridge.cpp",
+      "bytes": 2404,
+      "sha256": "cb6e63770045f65b4cbe4b551c151840b9006af7799c85cfddd9302585e734f9"
+    },
+    {
+      "path": "startup-recovery/build/H2/compile.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "startup-recovery/build/H2/model.cpp",
+      "bytes": 25279,
+      "sha256": "677e45b706936d68c1b422796b3e2656cdaa491eb0a1277d6c6347b493c9e8d6"
+    },
+    {
+      "path": "startup-recovery/build/H3/FastApproxMath.h",
+      "bytes": 3173,
+      "sha256": "045045860b5fbb610c57577b8781e4450ddf5c80eace18657dce2f45b2df6ed4"
+    },
+    {
+      "path": "startup-recovery/build/H3/FloatGainMapping.h",
+      "bytes": 1649,
+      "sha256": "04ab6e7f012c8677919fbc17dac1b23def030954ed98313dda9c5cd18d37a54c"
+    },
+    {
+      "path": "startup-recovery/build/H3/accelerator.h",
+      "bytes": 2763,
+      "sha256": "ec225004de94d940867bfc88f3c9089ddf0247d3ad9e0acd072ec7b899ef45fb"
+    },
+    {
+      "path": "startup-recovery/build/H3/bridge.cpp",
+      "bytes": 2404,
+      "sha256": "cb6e63770045f65b4cbe4b551c151840b9006af7799c85cfddd9302585e734f9"
+    },
+    {
+      "path": "startup-recovery/build/H3/compile.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "startup-recovery/build/H3/model.cpp",
+      "bytes": 26228,
+      "sha256": "6992c4cf69319d091e82a9c26aaf1653ecc0df0eb93c41a1ebe97da2522765b2"
+    },
+    {
+      "path": "startup-recovery/build/H4/FastApproxMath.h",
+      "bytes": 3173,
+      "sha256": "045045860b5fbb610c57577b8781e4450ddf5c80eace18657dce2f45b2df6ed4"
+    },
+    {
+      "path": "startup-recovery/build/H4/FloatGainMapping.h",
+      "bytes": 1649,
+      "sha256": "04ab6e7f012c8677919fbc17dac1b23def030954ed98313dda9c5cd18d37a54c"
+    },
+    {
+      "path": "startup-recovery/build/H4/accelerator.h",
+      "bytes": 2763,
+      "sha256": "ec225004de94d940867bfc88f3c9089ddf0247d3ad9e0acd072ec7b899ef45fb"
+    },
+    {
+      "path": "startup-recovery/build/H4/bridge.cpp",
+      "bytes": 2404,
+      "sha256": "cb6e63770045f65b4cbe4b551c151840b9006af7799c85cfddd9302585e734f9"
+    },
+    {
+      "path": "startup-recovery/build/H4/compile.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "startup-recovery/build/H4/model.cpp",
+      "bytes": 25952,
+      "sha256": "5e72faa6be53cc13bf865bdb58af0d091db660fb62ec65eb233bdcc4ff953509"
+    },
+    {
+      "path": "startup-recovery/check.cpp",
+      "bytes": 2958,
+      "sha256": "30c2b01dfb7367dbe357b26e534ba4162c3d8522928f3757f9fc41ac069f6b27"
+    },
+    {
+      "path": "startup-recovery/compile.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "startup-recovery/run_audio.py",
+      "bytes": 5929,
+      "sha256": "b4451a7b6877925ead13a5180fc89514900d7d8abe3387f11d70c40ed183046c"
+    }
+  ],
+  "copied_bytes": 2394104,
+  "all_copies_sha256_exact": true,
+  "json_python_syntax_valid": true
+}

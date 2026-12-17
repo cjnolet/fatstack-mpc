@@ -1,0 +1,9 @@
+{
+  "hypothesis": "Evaluate limiter input projection, knee start/span, argument and existing4096 linear table interpolation in Float32, with Float32 FMA interpolation/output. Keep table grid, knee smoothing, ceiling, upstream graph and every other path unchanged.",
+  "basis": "Accepted measured module boundaries use Float32 samples but limiter internal scalar/table arithmetic is Double; single-precision module arithmetic is a distinct hypothesis from previously rejected analytical Double tanh.",
+  "prior": "V8 analytical Double tanh replacement already rejected; not repeated. No coefficient/control fit or table-grid change.",
+  "selection": "Six existing known V22 high-drive records, C25/C100, Fatness0/50/100,96kHz,Gain1. Selection only.",
+  "gate": "Baseline must reproduce accepted H2 cache words exactly. All outputs finite. Candidate must improve complete RMS >=1% on all three C25 records and not regress complete peak/RMS or numeric passes on any six. Failure stops screen. No promotion from selection alone.",
+  "primary": "Complete raw stereo; no alignment, fitted gain, normalization or trimming. Post100ms separate diagnostic.",
+  "not_claimed": "Independent validation, perceptual equality or identified private arithmetic."
+}

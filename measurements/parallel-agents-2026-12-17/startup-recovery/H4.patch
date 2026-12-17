@@ -1,0 +1,25 @@
+--- prior H3 exact scalar replay
++++ private H4 exact ULP plateau replay
+@@ -1,3 +1,4 @@
++#include "accelerator.h"
+ #include "mpc_plugin.h"
+ #include "FastApproxMath.h"
+ #include <algorithm>
+@@ -151,16 +152,7 @@
+     const float next = std::fma(decay, state - target, target);
+     return next == state ? target : next; // Intentional stagnation detection.
+ }
+-float smoothFloatSteps(float seed, float target, float decay, uint64_t steps) {
+-    static_assert(sizeof(float)==4, "Exact control replay requires 32-bit float words.");
+-    float state=seed;
+-    for(uint64_t n=0;n<steps;++n) {
+-        state=smoothFloat(state,target,decay);
+-        // The exact target word is absorbing; do not skip the first step.
+-        if(std::memcmp(&state,&target,4)==0) break;
+-    }
+-    return state;
+-}
++float smoothFloatSteps(float seed,float target,float decay,uint64_t steps) { return replayPlateaus(seed,target,decay,steps); }
+ }
+ 
+ 

@@ -1,0 +1,14 @@
+--- H2 baseline
++++ Float-stored final Color endpoint
+@@ -143,8 +143,10 @@
+     const double amplitude = std::pow(10.0, gainDb / 40);
+     const double alpha = sine * std::sinh((std::log(2.0) / 2) * 1.893 * w / sine);
+     const double scale = 1 / (1 + alpha / amplitude);
+-    return {std::fma(alpha, amplitude, 1.0) * scale, -2 * cosine * scale,
++    // Private experiment: double target arithmetic, Float32 stored endpoint.
++    const Coefficients raw{std::fma(alpha, amplitude, 1.0) * scale, -2 * cosine * scale,
+             std::fma(-alpha, amplitude, 1.0) * scale, -2 * cosine * scale, (1 - alpha / amplitude) * scale};
++    return {float(raw.b0), float(raw.b1), float(raw.b2), float(raw.a1), float(raw.a2)};
+ }
+ double db(double value) { return std::pow(10.0, value / 20); }
+ float smoothFloat(float state, float target, float decay) {
