@@ -1,0 +1,21 @@
+{
+  "command": [
+    "/Library/Developer/CommandLineTools/usr/bin/clang++",
+    "-std=c++17",
+    "-O1",
+    "-g",
+    "-fno-omit-frame-pointer",
+    "-fsanitize=address,undefined",
+    "-nostdinc++",
+    "-isysroot",
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+    "-isystem",
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+    "-I",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/framework",
+    "/Users/cnolet/Documents/New project 2/fatstack-parallel-round2-20261217/main-core/minimal-wake/sanitizer/long_idle.cpp",
+    "-o",
+    "/Users/cnolet/Documents/New project 2/fatstack-parallel-round2-20261217/main-core/minimal-wake/sanitizer/long_idle"
+  ],
+  "before_compile": true
+}

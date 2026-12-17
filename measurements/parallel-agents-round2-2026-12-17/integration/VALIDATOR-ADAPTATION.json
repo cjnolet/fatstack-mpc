@@ -1,0 +1,11 @@
+{
+  "baseline_failure": "Unchanged main H0 VST3 reports Fatstack, while stock validator expects FATSTACK. Stock failure retained in validate-H0.log; no actual audio rendering occurred before failure.",
+  "test_only_delta": {
+    "old": "plugin->getName() == \"FATSTACK\"",
+    "new": "plugin->getName() == \"Fatstack\""
+  },
+  "basis": "CMake PRODUCT_NAME Fatstack, metadata confirmed through black-box host --list for unchanged H0. All remaining compatibility/state/audio checks unchanged.",
+  "product_DSP_changed": false,
+  "stock_source_sha256": "8a89066a13a01860589dc05e1d037a0a1dea8dd931b7a55535e80c5a4edcabd4",
+  "adapted_source_sha256": "9adbe3be6718c9b173e414023c6fcf8ebf357107abe009fd477f340701c86f2a"
+}

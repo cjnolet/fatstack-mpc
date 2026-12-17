@@ -1,0 +1,14 @@
+{
+  "hypothesis": "Materialize the reciprocal of the already smoothed Float32 threshold as one Float32 division, then multiply the Double envelope and divide by unchanged P-squared normalization. Detector states, smoothing, mathematical threshold law, Float sample graph, fastpow and all constants unchanged.",
+  "basis": "A Float reciprocal coefficient is a conventional general gain-control realization; positive-F rounding can differ from dividing by a Double product. This is not a recovered reference implementation. F0/threshold1 is an exact mathematical negative control.",
+  "prior_review": [
+    "V8 reduction-first graph already constrained and preserved.",
+    "V10 rejected detector-input rounding, standard-log/pow substitutions, Float envelope and clock variants; none of these is changed.",
+    "First-round continuous-ratio interpolation rejected; no interpolation is used.",
+    "Bounded source search of V8/V10/V11 did not find this exact threshold-reciprocal source change."
+  ],
+  "selection": "107 previously used records:14 V8 C0 dynamics,9 V11 independent mantissa witnesses,84 V7 broad including18 silence. V7 Gain positions already adapted to equal physical dB under accepted H2 range. Known selection/regression only.",
+  "gate": "All native H0 records must reproduce prior-round H0 outputs exactly. All candidate outputs finite. Require no strict complete RMS or peak regression on any non-silence record, no lost 1e-6 pass, and >1% mean RMS reduction in at least one targeted C0 cohort to call promising. Otherwise reject. No product acceptance from this screen.",
+  "primary": "Every original stereo frame, no alignment, trimming, fitted gain or normalization. All regressions retained.",
+  "scope": "One fixed source, no output-driven variants, no reserved material or new reference acquisition."
+}

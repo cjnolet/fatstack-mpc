@@ -1,0 +1,476 @@
+{
+  "decision": "PASS_BOUNDED_NATIVE_RAW_CPU_SCREEN",
+  "all_candidate_deadlines_pass": true,
+  "all_half_headroom_conditions_pass": true,
+  "all_outputs_finite": true,
+  "all_sources_unchanged": true,
+  "actual_sdk_vst_abi": true,
+  "callback_observations": 2240,
+  "candidate_callbacks": 1120,
+  "model_runs": 140,
+  "timed_output_sha256": "930006bbc46e24261dd2076e6f5be470193d812451ce0baeb0a252ffe608f686",
+  "summary": [
+    {
+      "rate": 44100,
+      "frames": 32,
+      "phase": "first_wake",
+      "deadline_ns": 725623.5827664399,
+      "models": {
+        "H0": {
+          "calls": 7,
+          "max_ns": 2584,
+          "median_ns": 2250,
+          "deadline_failures": 0
+        },
+        "H1": {
+          "calls": 7,
+          "max_ns": 7208,
+          "median_ns": 2417,
+          "deadline_failures": 0
+        }
+      },
+      "candidate_deadline_pass": true,
+      "candidate_half_baseline_headroom_pass": true,
+      "half_headroom_max_cost_ns": 364103.79138321994
+    },
+    {
+      "rate": 44100,
+      "frames": 32,
+      "phase": "active",
+      "deadline_ns": 725623.5827664399,
+      "models": {
+        "H0": {
+          "calls": 105,
+          "max_ns": 20292,
+          "median_ns": 1750,
+          "deadline_failures": 0
+        },
+        "H1": {
+          "calls": 105,
+          "max_ns": 6625,
+          "median_ns": 1959,
+          "deadline_failures": 0
+        }
+      },
+      "candidate_deadline_pass": true,
+      "candidate_half_baseline_headroom_pass": true,
+      "half_headroom_max_cost_ns": 372957.79138321994
+    },
+    {
+      "rate": 44100,
+      "frames": 128,
+      "phase": "first_wake",
+      "deadline_ns": 2902494.3310657595,
+      "models": {
+        "H0": {
+          "calls": 7,
+          "max_ns": 30500,
+          "median_ns": 7750,
+          "deadline_failures": 0
+        },
+        "H1": {
+          "calls": 7,
+          "max_ns": 23458,
+          "median_ns": 8708,
+          "deadline_failures": 0
+        }
+      },
+      "candidate_deadline_pass": true,
+      "candidate_half_baseline_headroom_pass": true,
+      "half_headroom_max_cost_ns": 1466497.1655328798
+    },
+    {
+      "rate": 44100,
+      "frames": 128,
+      "phase": "active",
+      "deadline_ns": 2902494.3310657595,
+      "models": {
+        "H0": {
+          "calls": 105,
+          "max_ns": 115458,
+          "median_ns": 7250,
+          "deadline_failures": 0
+        },
+        "H1": {
+          "calls": 105,
+          "max_ns": 157750,
+          "median_ns": 7542,
+          "deadline_failures": 0
+        }
+      },
+      "candidate_deadline_pass": true,
+      "candidate_half_baseline_headroom_pass": true,
+      "half_headroom_max_cost_ns": 1508976.1655328798
+    },
+    {
+      "rate": 48000,
+      "frames": 32,
+      "phase": "first_wake",
+      "deadline_ns": 666666.6666666666,
+      "models": {
+        "H0": {
+          "calls": 7,
+          "max_ns": 4750,
+          "median_ns": 1875,
+          "deadline_failures": 0
+        },
+        "H1": {
+          "calls": 7,
+          "max_ns": 35167,
+          "median_ns": 2666,
+          "deadline_failures": 0
+        }
+      },
+      "candidate_deadline_pass": true,
+      "candidate_half_baseline_headroom_pass": true,
+      "half_headroom_max_cost_ns": 335708.3333333333
+    },
+    {
+      "rate": 48000,
+      "frames": 32,
+      "phase": "active",
+      "deadline_ns": 666666.6666666666,
+      "models": {
+        "H0": {
+          "calls": 105,
+          "max_ns": 18833,
+          "median_ns": 1667,
+          "deadline_failures": 0
+        },
+        "H1": {
+          "calls": 105,
+          "max_ns": 113916,
+          "median_ns": 2208,
+          "deadline_failures": 0
+        }
+      },
+      "candidate_deadline_pass": true,
+      "candidate_half_baseline_headroom_pass": true,
+      "half_headroom_max_cost_ns": 342749.8333333333
+    },
+    {
+      "rate": 48000,
+      "frames": 128,
+      "phase": "first_wake",
+      "deadline_ns": 2666666.6666666665,
+      "models": {
+        "H0": {
+          "calls": 7,
+          "max_ns": 6833,
+          "median_ns": 6500,
+          "deadline_failures": 0
+        },
+        "H1": {
+          "calls": 7,
+          "max_ns": 9083,
+          "median_ns": 7625,
+          "deadline_failures": 0
+        }
+      },
+      "candidate_deadline_pass": true,
+      "candidate_half_baseline_headroom_pass": true,
+      "half_headroom_max_cost_ns": 1336749.8333333333
+    },
+    {
+      "rate": 48000,
+      "frames": 128,
+      "phase": "active",
+      "deadline_ns": 2666666.6666666665,
+      "models": {
+        "H0": {
+          "calls": 105,
+          "max_ns": 16708,
+          "median_ns": 7125,
+          "deadline_failures": 0
+        },
+        "H1": {
+          "calls": 105,
+          "max_ns": 9500,
+          "median_ns": 7541,
+          "deadline_failures": 0
+        }
+      },
+      "candidate_deadline_pass": true,
+      "candidate_half_baseline_headroom_pass": true,
+      "half_headroom_max_cost_ns": 1341687.3333333333
+    },
+    {
+      "rate": 96000,
+      "frames": 32,
+      "phase": "first_wake",
+      "deadline_ns": 333333.3333333333,
+      "models": {
+        "H0": {
+          "calls": 7,
+          "max_ns": 2166,
+          "median_ns": 2000,
+          "deadline_failures": 0
+        },
+        "H1": {
+          "calls": 7,
+          "max_ns": 2584,
+          "median_ns": 2291,
+          "deadline_failures": 0
+        }
+      },
+      "candidate_deadline_pass": true,
+      "candidate_half_baseline_headroom_pass": true,
+      "half_headroom_max_cost_ns": 167749.66666666666
+    },
+    {
+      "rate": 96000,
+      "frames": 32,
+      "phase": "active",
+      "deadline_ns": 333333.3333333333,
+      "models": {
+        "H0": {
+          "calls": 105,
+          "max_ns": 1834,
+          "median_ns": 1625,
+          "deadline_failures": 0
+        },
+        "H1": {
+          "calls": 105,
+          "max_ns": 5125,
+          "median_ns": 1958,
+          "deadline_failures": 0
+        }
+      },
+      "candidate_deadline_pass": true,
+      "candidate_half_baseline_headroom_pass": true,
+      "half_headroom_max_cost_ns": 167583.66666666666
+    },
+    {
+      "rate": 96000,
+      "frames": 128,
+      "phase": "first_wake",
+      "deadline_ns": 1333333.3333333333,
+      "models": {
+        "H0": {
+          "calls": 7,
+          "max_ns": 6834,
+          "median_ns": 6500,
+          "deadline_failures": 0
+        },
+        "H1": {
+          "calls": 7,
+          "max_ns": 10042,
+          "median_ns": 7875,
+          "deadline_failures": 0
+        }
+      },
+      "candidate_deadline_pass": true,
+      "candidate_half_baseline_headroom_pass": true,
+      "half_headroom_max_cost_ns": 670083.6666666666
+    },
+    {
+      "rate": 96000,
+      "frames": 128,
+      "phase": "active",
+      "deadline_ns": 1333333.3333333333,
+      "models": {
+        "H0": {
+          "calls": 105,
+          "max_ns": 8833,
+          "median_ns": 6584,
+          "deadline_failures": 0
+        },
+        "H1": {
+          "calls": 105,
+          "max_ns": 8459,
+          "median_ns": 7375,
+          "deadline_failures": 0
+        }
+      },
+      "candidate_deadline_pass": true,
+      "candidate_half_baseline_headroom_pass": true,
+      "half_headroom_max_cost_ns": 671083.1666666666
+    },
+    {
+      "rate": 192000,
+      "frames": 32,
+      "phase": "first_wake",
+      "deadline_ns": 166666.66666666666,
+      "models": {
+        "H0": {
+          "calls": 7,
+          "max_ns": 2083,
+          "median_ns": 1708,
+          "deadline_failures": 0
+        },
+        "H1": {
+          "calls": 7,
+          "max_ns": 2292,
+          "median_ns": 1917,
+          "deadline_failures": 0
+        }
+      },
+      "candidate_deadline_pass": true,
+      "candidate_half_baseline_headroom_pass": true,
+      "half_headroom_max_cost_ns": 84374.83333333333
+    },
+    {
+      "rate": 192000,
+      "frames": 32,
+      "phase": "active",
+      "deadline_ns": 166666.66666666666,
+      "models": {
+        "H0": {
+          "calls": 105,
+          "max_ns": 1833,
+          "median_ns": 1625,
+          "deadline_failures": 0
+        },
+        "H1": {
+          "calls": 105,
+          "max_ns": 2666,
+          "median_ns": 1875,
+          "deadline_failures": 0
+        }
+      },
+      "candidate_deadline_pass": true,
+      "candidate_half_baseline_headroom_pass": true,
+      "half_headroom_max_cost_ns": 84249.83333333333
+    },
+    {
+      "rate": 192000,
+      "frames": 128,
+      "phase": "first_wake",
+      "deadline_ns": 666666.6666666666,
+      "models": {
+        "H0": {
+          "calls": 7,
+          "max_ns": 7958,
+          "median_ns": 6417,
+          "deadline_failures": 0
+        },
+        "H1": {
+          "calls": 7,
+          "max_ns": 8291,
+          "median_ns": 7834,
+          "deadline_failures": 0
+        }
+      },
+      "candidate_deadline_pass": true,
+      "candidate_half_baseline_headroom_pass": true,
+      "half_headroom_max_cost_ns": 337312.3333333333
+    },
+    {
+      "rate": 192000,
+      "frames": 128,
+      "phase": "active",
+      "deadline_ns": 666666.6666666666,
+      "models": {
+        "H0": {
+          "calls": 105,
+          "max_ns": 19584,
+          "median_ns": 6459,
+          "deadline_failures": 0
+        },
+        "H1": {
+          "calls": 105,
+          "max_ns": 23416,
+          "median_ns": 7416,
+          "deadline_failures": 0
+        }
+      },
+      "candidate_deadline_pass": true,
+      "candidate_half_baseline_headroom_pass": true,
+      "half_headroom_max_cost_ns": 343125.3333333333
+    },
+    {
+      "rate": 384000,
+      "frames": 32,
+      "phase": "first_wake",
+      "deadline_ns": 83333.33333333333,
+      "models": {
+        "H0": {
+          "calls": 7,
+          "max_ns": 2250,
+          "median_ns": 1959,
+          "deadline_failures": 0
+        },
+        "H1": {
+          "calls": 7,
+          "max_ns": 2958,
+          "median_ns": 2458,
+          "deadline_failures": 0
+        }
+      },
+      "candidate_deadline_pass": true,
+      "candidate_half_baseline_headroom_pass": true,
+      "half_headroom_max_cost_ns": 42791.666666666664
+    },
+    {
+      "rate": 384000,
+      "frames": 32,
+      "phase": "active",
+      "deadline_ns": 83333.33333333333,
+      "models": {
+        "H0": {
+          "calls": 105,
+          "max_ns": 2042,
+          "median_ns": 1583,
+          "deadline_failures": 0
+        },
+        "H1": {
+          "calls": 105,
+          "max_ns": 2417,
+          "median_ns": 1958,
+          "deadline_failures": 0
+        }
+      },
+      "candidate_deadline_pass": true,
+      "candidate_half_baseline_headroom_pass": true,
+      "half_headroom_max_cost_ns": 42687.666666666664
+    },
+    {
+      "rate": 384000,
+      "frames": 128,
+      "phase": "first_wake",
+      "deadline_ns": 333333.3333333333,
+      "models": {
+        "H0": {
+          "calls": 7,
+          "max_ns": 8167,
+          "median_ns": 6750,
+          "deadline_failures": 0
+        },
+        "H1": {
+          "calls": 7,
+          "max_ns": 8000,
+          "median_ns": 7792,
+          "deadline_failures": 0
+        }
+      },
+      "candidate_deadline_pass": true,
+      "candidate_half_baseline_headroom_pass": true,
+      "half_headroom_max_cost_ns": 170750.16666666666
+    },
+    {
+      "rate": 384000,
+      "frames": 128,
+      "phase": "active",
+      "deadline_ns": 333333.3333333333,
+      "models": {
+        "H0": {
+          "calls": 105,
+          "max_ns": 7958,
+          "median_ns": 6250,
+          "deadline_failures": 0
+        },
+        "H1": {
+          "calls": 105,
+          "max_ns": 8750,
+          "median_ns": 7459,
+          "deadline_failures": 0
+        }
+      },
+      "candidate_deadline_pass": true,
+      "candidate_half_baseline_headroom_pass": true,
+      "half_headroom_max_cost_ns": 170645.66666666666
+    }
+  ],
+  "all_deadline_failures": [],
+  "all_declared_raw_latency_zero": true
+}

@@ -1,0 +1,13 @@
+--- accepted H2
++++ Float reciprocal threshold H1
+@@ -399,7 +399,9 @@
+                 const double linear=hpAwake?linearGain:double(fatstackMath::decibels(1.f))*limiterUnityGain;
+                 const double level=std::max(std::abs(a[0][n]),std::abs(a[1][n]))*linear;
+                 envelope=std::fma(level>envelope?attack:release,level-envelope,envelope);
+-                const double ratio=envelope/(p[n].threshold*detectorNormalization);
++                // Private hypothesis: Float32 reciprocal target evaluation before Double ratio.
++                const float inverseThreshold=1.f/p[n].threshold;
++                const double ratio=(envelope*double(inverseThreshold))/detectorNormalization;
+                 const double reduction=activated && ratio>1
+                     ?fatstackMath::pow(static_cast<float>(std::min(ratio,double(std::numeric_limits<float>::max()))),-.9f):1;
+                 for(int ch=0;ch<2;++ch) {

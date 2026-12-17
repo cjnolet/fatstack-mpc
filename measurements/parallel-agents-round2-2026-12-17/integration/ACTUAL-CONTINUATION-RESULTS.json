@@ -1,0 +1,661 @@
+{
+  "all_actual_gates_pass": true,
+  "compatibility_validators": [
+    {
+      "model": "H0",
+      "command": [
+        "/Users/cnolet/Documents/New project 2/fatstack-parallel-round2-20261217/integration/FatstackValidate-adapted",
+        "/Users/cnolet/Documents/New project 2/fatstack-parallel-round2-20261217/integration/artifacts/H0/Fatstack.vst3"
+      ],
+      "returncode": 0
+    },
+    {
+      "model": "H1",
+      "command": [
+        "/Users/cnolet/Documents/New project 2/fatstack-parallel-round2-20261217/integration/FatstackValidate-adapted",
+        "/Users/cnolet/Documents/New project 2/fatstack-parallel-round2-20261217/integration/artifacts/H1/Fatstack.vst3"
+      ],
+      "returncode": 0
+    }
+  ],
+  "records": 12,
+  "all_native_actual_words_exact": false,
+  "rows": [
+    {
+      "record": {
+        "index": 0,
+        "id": "r44100/F50_before1/continuous",
+        "rate": 44100,
+        "block": 128,
+        "role": "continuous",
+        "input": "/Users/cnolet/Documents/New project 2/fatstack-parallel-round2-20261217/sample-rates/minimal-wake-fresh/input-44100/continuous.wav",
+        "reference": "/Users/cnolet/Documents/New project 2/fatstack-parallel-round2-20261217/sample-rates/minimal-wake-fresh/reference-44100/F50_before1/continuous.wav",
+        "initial": [
+          0.8,
+          0.0,
+          0.0,
+          0.5
+        ],
+        "events": [
+          {
+            "frame": 55124,
+            "values": [
+              0.8,
+              0.5,
+              0.0,
+              0.5
+            ]
+          }
+        ],
+        "wake_frame": 55125,
+        "frames": 110250,
+        "fatness": 50,
+        "event_lead_frames": 1
+      },
+      "models": {
+        "H0": {
+          "path": "/Users/cnolet/Documents/New project 2/fatstack-parallel-round2-20261217/integration/actual-continuation/H0/44100/F50_before1/continuous.wav",
+          "peak_FS": 5.960464477539063e-08,
+          "rms_FS": 4.85140097359444e-09,
+          "native_words_exact": false,
+          "native_max_difference_FS": 1.4551915228366852e-11,
+          "raw_sha256": "b7ca0770d6ff41492d83b23cc651227b118b597728a3b998b7cb682e70f96e3c"
+        },
+        "H1": {
+          "path": "/Users/cnolet/Documents/New project 2/fatstack-parallel-round2-20261217/integration/actual-continuation/H1/44100/F50_before1/continuous.wav",
+          "peak_FS": 5.960464477539063e-08,
+          "rms_FS": 4.85140097359444e-09,
+          "native_words_exact": false,
+          "native_max_difference_FS": 1.4551915228366852e-11,
+          "raw_sha256": "b7ca0770d6ff41492d83b23cc651227b118b597728a3b998b7cb682e70f96e3c"
+        }
+      },
+      "nonregression": true,
+      "target_improvement": true,
+      "negativecontrol_exact": true
+    },
+    {
+      "record": {
+        "index": 1,
+        "id": "r44100/F50_before1/expired_wake",
+        "rate": 44100,
+        "block": 128,
+        "role": "expired_wake",
+        "input": "/Users/cnolet/Documents/New project 2/fatstack-parallel-round2-20261217/sample-rates/minimal-wake-fresh/input-44100/expired_wake.wav",
+        "reference": "/Users/cnolet/Documents/New project 2/fatstack-parallel-round2-20261217/sample-rates/minimal-wake-fresh/reference-44100/F50_before1/expired_wake.wav",
+        "initial": [
+          0.8,
+          0.0,
+          0.0,
+          0.5
+        ],
+        "events": [
+          {
+            "frame": 55124,
+            "values": [
+              0.8,
+              0.5,
+              0.0,
+              0.5
+            ]
+          }
+        ],
+        "wake_frame": 55125,
+        "frames": 110250,
+        "fatness": 50,
+        "event_lead_frames": 1
+      },
+      "models": {
+        "H0": {
+          "path": "/Users/cnolet/Documents/New project 2/fatstack-parallel-round2-20261217/integration/actual-continuation/H0/44100/F50_before1/expired_wake.wav",
+          "peak_FS": 0.8216793686151505,
+          "rms_FS": 0.03405583827549937,
+          "native_words_exact": false,
+          "native_max_difference_FS": 5.820766091346741e-11,
+          "raw_sha256": "92ea89014909c3324523bd25e9892a77919de15ce2e7fd1bdbb2e41f433b9f9f"
+        },
+        "H1": {
+          "path": "/Users/cnolet/Documents/New project 2/fatstack-parallel-round2-20261217/integration/actual-continuation/H1/44100/F50_before1/expired_wake.wav",
+          "peak_FS": 1.3589859008789062e-05,
+          "rms_FS": 2.0804638699873068e-07,
+          "native_words_exact": false,
+          "native_max_difference_FS": 5.820766091346741e-11,
+          "raw_sha256": "74045293e48308748f582cfd2d9b2f89dc41c19128743980a13d5bec1f842d2b"
+        }
+      },
+      "nonregression": true,
+      "target_improvement": true,
+      "negativecontrol_exact": true
+    },
+    {
+      "record": {
+        "index": 2,
+        "id": "r44100/F100_before65/continuous",
+        "rate": 44100,
+        "block": 128,
+        "role": "continuous",
+        "input": "/Users/cnolet/Documents/New project 2/fatstack-parallel-round2-20261217/sample-rates/minimal-wake-fresh/input-44100/continuous.wav",
+        "reference": "/Users/cnolet/Documents/New project 2/fatstack-parallel-round2-20261217/sample-rates/minimal-wake-fresh/reference-44100/F100_before65/continuous.wav",
+        "initial": [
+          0.8,
+          0.0,
+          0.0,
+          0.5
+        ],
+        "events": [
+          {
+            "frame": 55060,
+            "values": [
+              0.8,
+              1.0,
+              0.0,
+              0.5
+            ]
+          }
+        ],
+        "wake_frame": 55125,
+        "frames": 110250,
+        "fatness": 100,
+        "event_lead_frames": 65
+      },
+      "models": {
+        "H0": {
+          "path": "/Users/cnolet/Documents/New project 2/fatstack-parallel-round2-20261217/integration/actual-continuation/H0/44100/F100_before65/continuous.wav",
+          "peak_FS": 2.0802021026611328e-05,
+          "rms_FS": 1.1888182709784257e-06,
+          "native_words_exact": false,
+          "native_max_difference_FS": 2.9802322387695312e-08,
+          "raw_sha256": "175acfa68dc2b90ebf98a2ba9cd1bbfd04ead6e8740057b4e3dd4d24a9b8fed7"
+        },
+        "H1": {
+          "path": "/Users/cnolet/Documents/New project 2/fatstack-parallel-round2-20261217/integration/actual-continuation/H1/44100/F100_before65/continuous.wav",
+          "peak_FS": 2.0802021026611328e-05,
+          "rms_FS": 1.1888182709784257e-06,
+          "native_words_exact": false,
+          "native_max_difference_FS": 2.9802322387695312e-08,
+          "raw_sha256": "175acfa68dc2b90ebf98a2ba9cd1bbfd04ead6e8740057b4e3dd4d24a9b8fed7"
+        }
+      },
+      "nonregression": true,
+      "target_improvement": true,
+      "negativecontrol_exact": true
+    },
+    {
+      "record": {
+        "index": 3,
+        "id": "r44100/F100_before65/expired_wake",
+        "rate": 44100,
+        "block": 128,
+        "role": "expired_wake",
+        "input": "/Users/cnolet/Documents/New project 2/fatstack-parallel-round2-20261217/sample-rates/minimal-wake-fresh/input-44100/expired_wake.wav",
+        "reference": "/Users/cnolet/Documents/New project 2/fatstack-parallel-round2-20261217/sample-rates/minimal-wake-fresh/reference-44100/F100_before65/expired_wake.wav",
+        "initial": [
+          0.8,
+          0.0,
+          0.0,
+          0.5
+        ],
+        "events": [
+          {
+            "frame": 55060,
+            "values": [
+              0.8,
+              1.0,
+              0.0,
+              0.5
+            ]
+          }
+        ],
+        "wake_frame": 55125,
+        "frames": 110250,
+        "fatness": 100,
+        "event_lead_frames": 65
+      },
+      "models": {
+        "H0": {
+          "path": "/Users/cnolet/Documents/New project 2/fatstack-parallel-round2-20261217/integration/actual-continuation/H0/44100/F100_before65/expired_wake.wav",
+          "peak_FS": 0.9566701799631119,
+          "rms_FS": 0.033602887255533107,
+          "native_words_exact": false,
+          "native_max_difference_FS": 7.450580596923828e-09,
+          "raw_sha256": "09d2e4fda234086520775a75a900d66d836e8ecc5af69d044b7ffa2701b64c3a"
+        },
+        "H1": {
+          "path": "/Users/cnolet/Documents/New project 2/fatstack-parallel-round2-20261217/integration/actual-continuation/H1/44100/F100_before65/expired_wake.wav",
+          "peak_FS": 1.9550323486328125e-05,
+          "rms_FS": 1.2511021646790928e-06,
+          "native_words_exact": false,
+          "native_max_difference_FS": 7.450580596923828e-09,
+          "raw_sha256": "687355cd6cf7d308448651956d4f411115614dfcc13de0e707e202a0f3bf1c97"
+        }
+      },
+      "nonregression": true,
+      "target_improvement": true,
+      "negativecontrol_exact": true
+    },
+    {
+      "record": {
+        "index": 4,
+        "id": "r48000/F50_before1/continuous",
+        "rate": 48000,
+        "block": 128,
+        "role": "continuous",
+        "input": "/Users/cnolet/Documents/New project 2/fatstack-parallel-round2-20261217/sample-rates/minimal-wake-fresh/input-48000/continuous.wav",
+        "reference": "/Users/cnolet/Documents/New project 2/fatstack-parallel-round2-20261217/sample-rates/minimal-wake-fresh/reference-48000/F50_before1/continuous.wav",
+        "initial": [
+          0.8,
+          0.0,
+          0.0,
+          0.5
+        ],
+        "events": [
+          {
+            "frame": 59999,
+            "values": [
+              0.8,
+              0.5,
+              0.0,
+              0.5
+            ]
+          }
+        ],
+        "wake_frame": 60000,
+        "frames": 120000,
+        "fatness": 50,
+        "event_lead_frames": 1
+      },
+      "models": {
+        "H0": {
+          "path": "/Users/cnolet/Documents/New project 2/fatstack-parallel-round2-20261217/integration/actual-continuation/H0/48000/F50_before1/continuous.wav",
+          "peak_FS": 5.960464477539063e-08,
+          "rms_FS": 4.86317752642727e-09,
+          "native_words_exact": false,
+          "native_max_difference_FS": 2.3283064365386963e-10,
+          "raw_sha256": "e7acb17dacb9fd949f65a616a8a8f97b01b91dc179cbc80f1d1c90b9eb44f66b"
+        },
+        "H1": {
+          "path": "/Users/cnolet/Documents/New project 2/fatstack-parallel-round2-20261217/integration/actual-continuation/H1/48000/F50_before1/continuous.wav",
+          "peak_FS": 5.960464477539063e-08,
+          "rms_FS": 4.86317752642727e-09,
+          "native_words_exact": false,
+          "native_max_difference_FS": 2.3283064365386963e-10,
+          "raw_sha256": "e7acb17dacb9fd949f65a616a8a8f97b01b91dc179cbc80f1d1c90b9eb44f66b"
+        }
+      },
+      "nonregression": true,
+      "target_improvement": true,
+      "negativecontrol_exact": true
+    },
+    {
+      "record": {
+        "index": 5,
+        "id": "r48000/F50_before1/expired_wake",
+        "rate": 48000,
+        "block": 128,
+        "role": "expired_wake",
+        "input": "/Users/cnolet/Documents/New project 2/fatstack-parallel-round2-20261217/sample-rates/minimal-wake-fresh/input-48000/expired_wake.wav",
+        "reference": "/Users/cnolet/Documents/New project 2/fatstack-parallel-round2-20261217/sample-rates/minimal-wake-fresh/reference-48000/F50_before1/expired_wake.wav",
+        "initial": [
+          0.8,
+          0.0,
+          0.0,
+          0.5
+        ],
+        "events": [
+          {
+            "frame": 59999,
+            "values": [
+              0.8,
+              0.5,
+              0.0,
+              0.5
+            ]
+          }
+        ],
+        "wake_frame": 60000,
+        "frames": 120000,
+        "fatness": 50,
+        "event_lead_frames": 1
+      },
+      "models": {
+        "H0": {
+          "path": "/Users/cnolet/Documents/New project 2/fatstack-parallel-round2-20261217/integration/actual-continuation/H0/48000/F50_before1/expired_wake.wav",
+          "peak_FS": 0.22696355357766151,
+          "rms_FS": 0.005861008422014558,
+          "native_words_exact": false,
+          "native_max_difference_FS": 1.4901161193847656e-08,
+          "raw_sha256": "0bc34a3aa5bbcccb416e8c5628bb2f08d35f1fc7d2a4d71872c5352a65008080"
+        },
+        "H1": {
+          "path": "/Users/cnolet/Documents/New project 2/fatstack-parallel-round2-20261217/integration/actual-continuation/H1/48000/F50_before1/expired_wake.wav",
+          "peak_FS": 5.960464477539063e-08,
+          "rms_FS": 4.8932561059561745e-09,
+          "native_words_exact": false,
+          "native_max_difference_FS": 1.4901161193847656e-08,
+          "raw_sha256": "7fdef8c29053ac6ac9e889a3e57ae297555e403ad62ffdc03e38e32bc2f9cfe4"
+        }
+      },
+      "nonregression": true,
+      "target_improvement": true,
+      "negativecontrol_exact": true
+    },
+    {
+      "record": {
+        "index": 6,
+        "id": "r48000/F100_before65/continuous",
+        "rate": 48000,
+        "block": 128,
+        "role": "continuous",
+        "input": "/Users/cnolet/Documents/New project 2/fatstack-parallel-round2-20261217/sample-rates/minimal-wake-fresh/input-48000/continuous.wav",
+        "reference": "/Users/cnolet/Documents/New project 2/fatstack-parallel-round2-20261217/sample-rates/minimal-wake-fresh/reference-48000/F100_before65/continuous.wav",
+        "initial": [
+          0.8,
+          0.0,
+          0.0,
+          0.5
+        ],
+        "events": [
+          {
+            "frame": 59935,
+            "values": [
+              0.8,
+              1.0,
+              0.0,
+              0.5
+            ]
+          }
+        ],
+        "wake_frame": 60000,
+        "frames": 120000,
+        "fatness": 100,
+        "event_lead_frames": 65
+      },
+      "models": {
+        "H0": {
+          "path": "/Users/cnolet/Documents/New project 2/fatstack-parallel-round2-20261217/integration/actual-continuation/H0/48000/F100_before65/continuous.wav",
+          "peak_FS": 2.5153160095214844e-05,
+          "rms_FS": 1.1742846435938463e-06,
+          "native_words_exact": false,
+          "native_max_difference_FS": 5.960464477539063e-08,
+          "raw_sha256": "3464c1e3fcf82be0f93ebcb799218fe2a6ee2606f8ece62914abd4b48b2f55af"
+        },
+        "H1": {
+          "path": "/Users/cnolet/Documents/New project 2/fatstack-parallel-round2-20261217/integration/actual-continuation/H1/48000/F100_before65/continuous.wav",
+          "peak_FS": 2.5153160095214844e-05,
+          "rms_FS": 1.1742846435938463e-06,
+          "native_words_exact": false,
+          "native_max_difference_FS": 5.960464477539063e-08,
+          "raw_sha256": "3464c1e3fcf82be0f93ebcb799218fe2a6ee2606f8ece62914abd4b48b2f55af"
+        }
+      },
+      "nonregression": true,
+      "target_improvement": true,
+      "negativecontrol_exact": true
+    },
+    {
+      "record": {
+        "index": 7,
+        "id": "r48000/F100_before65/expired_wake",
+        "rate": 48000,
+        "block": 128,
+        "role": "expired_wake",
+        "input": "/Users/cnolet/Documents/New project 2/fatstack-parallel-round2-20261217/sample-rates/minimal-wake-fresh/input-48000/expired_wake.wav",
+        "reference": "/Users/cnolet/Documents/New project 2/fatstack-parallel-round2-20261217/sample-rates/minimal-wake-fresh/reference-48000/F100_before65/expired_wake.wav",
+        "initial": [
+          0.8,
+          0.0,
+          0.0,
+          0.5
+        ],
+        "events": [
+          {
+            "frame": 59935,
+            "values": [
+              0.8,
+              1.0,
+              0.0,
+              0.5
+            ]
+          }
+        ],
+        "wake_frame": 60000,
+        "frames": 120000,
+        "fatness": 100,
+        "event_lead_frames": 65
+      },
+      "models": {
+        "H0": {
+          "path": "/Users/cnolet/Documents/New project 2/fatstack-parallel-round2-20261217/integration/actual-continuation/H0/48000/F100_before65/expired_wake.wav",
+          "peak_FS": 0.9640388395637274,
+          "rms_FS": 0.04660226845938359,
+          "native_words_exact": false,
+          "native_max_difference_FS": 5.960464477539063e-08,
+          "raw_sha256": "8b6ce00988865b8c7d4689046bb79a6bc0d9d7456554f895bfe80e634b1d712a"
+        },
+        "H1": {
+          "path": "/Users/cnolet/Documents/New project 2/fatstack-parallel-round2-20261217/integration/actual-continuation/H1/48000/F100_before65/expired_wake.wav",
+          "peak_FS": 1.7821788787841797e-05,
+          "rms_FS": 1.1955721811823258e-06,
+          "native_words_exact": false,
+          "native_max_difference_FS": 7.275957614183426e-12,
+          "raw_sha256": "8b0569809f07bd8d6a058871151cb9a5d9d52415fb3c67012c5cfcc7d4cc0429"
+        }
+      },
+      "nonregression": true,
+      "target_improvement": true,
+      "negativecontrol_exact": true
+    },
+    {
+      "record": {
+        "index": 8,
+        "id": "r96000/F50_before1/continuous",
+        "rate": 96000,
+        "block": 128,
+        "role": "continuous",
+        "input": "/Users/cnolet/Documents/New project 2/fatstack-parallel-round2-20261217/sample-rates/minimal-wake-fresh/input-96000/continuous.wav",
+        "reference": "/Users/cnolet/Documents/New project 2/fatstack-parallel-round2-20261217/sample-rates/minimal-wake-fresh/reference-96000/F50_before1/continuous.wav",
+        "initial": [
+          0.8,
+          0.0,
+          0.0,
+          0.5
+        ],
+        "events": [
+          {
+            "frame": 119999,
+            "values": [
+              0.8,
+              0.5,
+              0.0,
+              0.5
+            ]
+          }
+        ],
+        "wake_frame": 120000,
+        "frames": 240000,
+        "fatness": 50,
+        "event_lead_frames": 1
+      },
+      "models": {
+        "H0": {
+          "path": "/Users/cnolet/Documents/New project 2/fatstack-parallel-round2-20261217/integration/actual-continuation/H0/96000/F50_before1/continuous.wav",
+          "peak_FS": 5.960464477539063e-08,
+          "rms_FS": 4.853732612344101e-09,
+          "native_words_exact": false,
+          "native_max_difference_FS": 7.450580596923828e-09,
+          "raw_sha256": "eca71036eeedbcecf81f8e0a64c9c064123dda377c7c4b8c9a56e764162c6104"
+        },
+        "H1": {
+          "path": "/Users/cnolet/Documents/New project 2/fatstack-parallel-round2-20261217/integration/actual-continuation/H1/96000/F50_before1/continuous.wav",
+          "peak_FS": 5.960464477539063e-08,
+          "rms_FS": 4.853732612344101e-09,
+          "native_words_exact": false,
+          "native_max_difference_FS": 7.450580596923828e-09,
+          "raw_sha256": "eca71036eeedbcecf81f8e0a64c9c064123dda377c7c4b8c9a56e764162c6104"
+        }
+      },
+      "nonregression": true,
+      "target_improvement": true,
+      "negativecontrol_exact": true
+    },
+    {
+      "record": {
+        "index": 9,
+        "id": "r96000/F50_before1/expired_wake",
+        "rate": 96000,
+        "block": 128,
+        "role": "expired_wake",
+        "input": "/Users/cnolet/Documents/New project 2/fatstack-parallel-round2-20261217/sample-rates/minimal-wake-fresh/input-96000/expired_wake.wav",
+        "reference": "/Users/cnolet/Documents/New project 2/fatstack-parallel-round2-20261217/sample-rates/minimal-wake-fresh/reference-96000/F50_before1/expired_wake.wav",
+        "initial": [
+          0.8,
+          0.0,
+          0.0,
+          0.5
+        ],
+        "events": [
+          {
+            "frame": 119999,
+            "values": [
+              0.8,
+              0.5,
+              0.0,
+              0.5
+            ]
+          }
+        ],
+        "wake_frame": 120000,
+        "frames": 240000,
+        "fatness": 50,
+        "event_lead_frames": 1
+      },
+      "models": {
+        "H0": {
+          "path": "/Users/cnolet/Documents/New project 2/fatstack-parallel-round2-20261217/integration/actual-continuation/H0/96000/F50_before1/expired_wake.wav",
+          "peak_FS": 0.22736679948866367,
+          "rms_FS": 0.0058731475324693815,
+          "native_words_exact": false,
+          "native_max_difference_FS": 1.4901161193847656e-08,
+          "raw_sha256": "d2e91e9c3b6aea5fc87fcb7e69f586ba45bcc6927d3af380878974d71ee1a51d"
+        },
+        "H1": {
+          "path": "/Users/cnolet/Documents/New project 2/fatstack-parallel-round2-20261217/integration/actual-continuation/H1/96000/F50_before1/expired_wake.wav",
+          "peak_FS": 5.960464477539063e-08,
+          "rms_FS": 4.858725985915392e-09,
+          "native_words_exact": false,
+          "native_max_difference_FS": 1.4901161193847656e-08,
+          "raw_sha256": "770b7a3bda8be1e695e0d5b0cb8dcc79ff94a37eeaa081de12431ddb5f166717"
+        }
+      },
+      "nonregression": true,
+      "target_improvement": true,
+      "negativecontrol_exact": true
+    },
+    {
+      "record": {
+        "index": 10,
+        "id": "r96000/F100_before65/continuous",
+        "rate": 96000,
+        "block": 128,
+        "role": "continuous",
+        "input": "/Users/cnolet/Documents/New project 2/fatstack-parallel-round2-20261217/sample-rates/minimal-wake-fresh/input-96000/continuous.wav",
+        "reference": "/Users/cnolet/Documents/New project 2/fatstack-parallel-round2-20261217/sample-rates/minimal-wake-fresh/reference-96000/F100_before65/continuous.wav",
+        "initial": [
+          0.8,
+          0.0,
+          0.0,
+          0.5
+        ],
+        "events": [
+          {
+            "frame": 119935,
+            "values": [
+              0.8,
+              1.0,
+              0.0,
+              0.5
+            ]
+          }
+        ],
+        "wake_frame": 120000,
+        "frames": 240000,
+        "fatness": 100,
+        "event_lead_frames": 65
+      },
+      "models": {
+        "H0": {
+          "path": "/Users/cnolet/Documents/New project 2/fatstack-parallel-round2-20261217/integration/actual-continuation/H0/96000/F100_before65/continuous.wav",
+          "peak_FS": 3.7789344787597656e-05,
+          "rms_FS": 1.1118376765035132e-06,
+          "native_words_exact": false,
+          "native_max_difference_FS": 5.960464477539063e-08,
+          "raw_sha256": "99863eccb9e504a8af9e357beddd7a0a5e7876f9d4da8c9a351f9e936008da1c"
+        },
+        "H1": {
+          "path": "/Users/cnolet/Documents/New project 2/fatstack-parallel-round2-20261217/integration/actual-continuation/H1/96000/F100_before65/continuous.wav",
+          "peak_FS": 3.7789344787597656e-05,
+          "rms_FS": 1.1118376765035132e-06,
+          "native_words_exact": false,
+          "native_max_difference_FS": 5.960464477539063e-08,
+          "raw_sha256": "99863eccb9e504a8af9e357beddd7a0a5e7876f9d4da8c9a351f9e936008da1c"
+        }
+      },
+      "nonregression": true,
+      "target_improvement": true,
+      "negativecontrol_exact": true
+    },
+    {
+      "record": {
+        "index": 11,
+        "id": "r96000/F100_before65/expired_wake",
+        "rate": 96000,
+        "block": 128,
+        "role": "expired_wake",
+        "input": "/Users/cnolet/Documents/New project 2/fatstack-parallel-round2-20261217/sample-rates/minimal-wake-fresh/input-96000/expired_wake.wav",
+        "reference": "/Users/cnolet/Documents/New project 2/fatstack-parallel-round2-20261217/sample-rates/minimal-wake-fresh/reference-96000/F100_before65/expired_wake.wav",
+        "initial": [
+          0.8,
+          0.0,
+          0.0,
+          0.5
+        ],
+        "events": [
+          {
+            "frame": 119935,
+            "values": [
+              0.8,
+              1.0,
+              0.0,
+              0.5
+            ]
+          }
+        ],
+        "wake_frame": 120000,
+        "frames": 240000,
+        "fatness": 100,
+        "event_lead_frames": 65
+      },
+      "models": {
+        "H0": {
+          "path": "/Users/cnolet/Documents/New project 2/fatstack-parallel-round2-20261217/integration/actual-continuation/H0/96000/F100_before65/expired_wake.wav",
+          "peak_FS": 0.9696655962616205,
+          "rms_FS": 0.04775953671193969,
+          "native_words_exact": false,
+          "native_max_difference_FS": 5.960464477539063e-08,
+          "raw_sha256": "1794c7d6a52519f7c173e95ebd5db8d4312d2f25a69989849681091c16e6fba0"
+        },
+        "H1": {
+          "path": "/Users/cnolet/Documents/New project 2/fatstack-parallel-round2-20261217/integration/actual-continuation/H1/96000/F100_before65/expired_wake.wav",
+          "peak_FS": 1.8358230590820312e-05,
+          "rms_FS": 1.0830665395179678e-06,
+          "native_words_exact": false,
+          "native_max_difference_FS": 5.960464477539063e-08,
+          "raw_sha256": "378b73094080398d3ce36f88f400d13a6ab2ca99690742a9c5a44d3f2b51d6de"
+        }
+      },
+      "nonregression": true,
+      "target_improvement": true,
+      "negativecontrol_exact": true
+    }
+  ]
+}

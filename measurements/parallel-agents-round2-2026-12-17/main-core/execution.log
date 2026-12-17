@@ -1,0 +1,213 @@
+{
+  "decision": "BACKPORT_MIXED_REQUIRES_RECONCILIATION_NO_AUTOMATIC_PROMOTION",
+  "records": 114,
+  "H2_cache_controls": 30,
+  "regressed_record_ids": [
+    "v7/v7ref84/0862",
+    "v7/v7ref84/0865",
+    "v7/v7ref84/0866",
+    "v7/v7ref84/0868",
+    "v7/v7ref84/0869",
+    "v7/v7ref84/0870",
+    "v7/v7ref84/0872",
+    "v7/v7ref84/0874",
+    "v7/v7ref84/0876",
+    "v7/v7ref84/0877",
+    "v7/v7ref84/0878",
+    "v7/v7ref84/0883",
+    "v7/v7ref84/0884",
+    "v7/v7ref84/0885",
+    "v7/v7ref84/0886",
+    "v7/v7ref84/0897",
+    "v7/v7ref84/0900",
+    "v7/v7ref84/0901",
+    "v7/v7ref84/0905",
+    "v7/v7ref84/0907",
+    "v7/v7ref84/0908",
+    "v7/v7ref84/0909",
+    "v7/v7ref84/0912",
+    "v7/v7ref84/0914",
+    "v7/v7ref84/0915",
+    "v7/v7ref84/0916",
+    "v7/v7ref84/0917",
+    "v7/v7ref84/0927",
+    "v7/v7ref84/0930",
+    "v7/v7ref84/0932",
+    "v7/v7ref84/0934",
+    "v7/v7ref84/0935",
+    "v7/v7ref84/0938",
+    "v7/v7ref84/0940",
+    "v7/v7ref84/0943",
+    "v7/v7ref84/0944",
+    "known930/main-r44100-immediate/grid_F0_C0_G3/probe.wav",
+    "known930/main-r44100-delayed/grid_F0_C0_G3/probe.wav",
+    "known930/main-r48000-immediate/grid_F0_C0_G3/probe.wav",
+    "known930/main-r48000-delayed/grid_F0_C0_G3/probe.wav",
+    "known930/main-r96000-immediate/grid_F0_C0_G3/probe.wav",
+    "known930/main-r96000-delayed/grid_F0_C0_G3/probe.wav",
+    "factorial16/A/fatness_gain_held"
+  ],
+  "summary": [
+    {
+      "cohort": "gain_held_automation4",
+      "rate": 44100,
+      "audio_records": 4,
+      "models": {
+        "H0": {
+          "mean_rms_FS": 0.0022913358972998163,
+          "worst_max_FS": 0.3575015664100647,
+          "passes_1e_6": 1
+        },
+        "H1": {
+          "mean_rms_FS": 0.0002475924449832483,
+          "worst_max_FS": 0.011732280254364014,
+          "passes_1e_6": 1
+        }
+      },
+      "rms_improved": 4,
+      "rms_regressed": 0,
+      "peak_regressed": 1
+    },
+    {
+      "cohort": "neutral_prefix8",
+      "rate": 44100,
+      "audio_records": 8,
+      "models": {
+        "H0": {
+          "mean_rms_FS": 9.965336562766328e-09,
+          "worst_max_FS": 5.960464477539063e-08,
+          "passes_1e_6": 8
+        },
+        "H1": {
+          "mean_rms_FS": 1.4496822891023265e-10,
+          "worst_max_FS": 5.960464477539063e-08,
+          "passes_1e_6": 8
+        }
+      },
+      "rms_improved": 8,
+      "rms_regressed": 0,
+      "peak_regressed": 0
+    },
+    {
+      "cohort": "static_gain18",
+      "rate": 44100,
+      "audio_records": 6,
+      "models": {
+        "H0": {
+          "mean_rms_FS": 4.752490316631698e-06,
+          "worst_max_FS": 7.319450378417969e-05,
+          "passes_1e_6": 4
+        },
+        "H1": {
+          "mean_rms_FS": 4.749085646427895e-06,
+          "worst_max_FS": 7.325410842895508e-05,
+          "passes_1e_6": 4
+        }
+      },
+      "rms_improved": 6,
+      "rms_regressed": 0,
+      "peak_regressed": 2
+    },
+    {
+      "cohort": "static_gain18",
+      "rate": 48000,
+      "audio_records": 6,
+      "models": {
+        "H0": {
+          "mean_rms_FS": 4.744809603593256e-06,
+          "worst_max_FS": 7.420778274536133e-05,
+          "passes_1e_6": 4
+        },
+        "H1": {
+          "mean_rms_FS": 4.741416885954504e-06,
+          "worst_max_FS": 7.420778274536133e-05,
+          "passes_1e_6": 4
+        }
+      },
+      "rms_improved": 4,
+      "rms_regressed": 2,
+      "peak_regressed": 0
+    },
+    {
+      "cohort": "static_gain18",
+      "rate": 96000,
+      "audio_records": 6,
+      "models": {
+        "H0": {
+          "mean_rms_FS": 4.75896714417417e-06,
+          "worst_max_FS": 7.486343383789062e-05,
+          "passes_1e_6": 4
+        },
+        "H1": {
+          "mean_rms_FS": 4.755554071560266e-06,
+          "worst_max_FS": 7.492303848266602e-05,
+          "passes_1e_6": 4
+        }
+      },
+      "rms_improved": 6,
+      "rms_regressed": 0,
+      "peak_regressed": 2
+    },
+    {
+      "cohort": "v7_broad84",
+      "rate": 44100,
+      "audio_records": 22,
+      "models": {
+        "H0": {
+          "mean_rms_FS": 0.0012624212086934288,
+          "worst_max_FS": 0.04855123907327652,
+          "passes_1e_6": 1
+        },
+        "H1": {
+          "mean_rms_FS": 0.001262420834567949,
+          "worst_max_FS": 0.048551253974437714,
+          "passes_1e_6": 1
+        }
+      },
+      "rms_improved": 14,
+      "rms_regressed": 8,
+      "peak_regressed": 8
+    },
+    {
+      "cohort": "v7_broad84",
+      "rate": 48000,
+      "audio_records": 22,
+      "models": {
+        "H0": {
+          "mean_rms_FS": 0.0008773581597848701,
+          "worst_max_FS": 0.04755917191505432,
+          "passes_1e_6": 3
+        },
+        "H1": {
+          "mean_rms_FS": 0.0008773573761768228,
+          "worst_max_FS": 0.04755917191505432,
+          "passes_1e_6": 3
+        }
+      },
+      "rms_improved": 10,
+      "rms_regressed": 12,
+      "peak_regressed": 1
+    },
+    {
+      "cohort": "v7_broad84",
+      "rate": 96000,
+      "audio_records": 22,
+      "models": {
+        "H0": {
+          "mean_rms_FS": 0.0047108067037510285,
+          "worst_max_FS": 0.20731866359710693,
+          "passes_1e_6": 3
+        },
+        "H1": {
+          "mean_rms_FS": 0.004710805769201325,
+          "worst_max_FS": 0.20731866359710693,
+          "passes_1e_6": 3
+        }
+      },
+      "rms_improved": 14,
+      "rms_regressed": 8,
+      "peak_regressed": 5
+    }
+  ],
+  "runtime_sources_unchanged": true
+}

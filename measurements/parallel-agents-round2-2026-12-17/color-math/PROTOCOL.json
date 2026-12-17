@@ -1,0 +1,15 @@
+{
+  "hypothesis": "Round only the Color angular trigonometric input to Float32, evaluate std::sin(float)/std::cos(float), promote those outputs to Double; retain Double w for bandwidth argument and all downstream Double amplitude/sinh/normalization, interpolation and audio kernel. One fixed node-isolation hypothesis, no fitted constants.",
+  "motivation": "Low-frequency normalized pole/zero sensitivity may originate in trigonometric-node precision rather than full-target Float storage or joint all-Float arithmetic. This separates those previously rejected hypotheses.",
+  "prior_review": "All-Float target/state graphs and separate Float amplitude/final normalized target storage tested previously and rejected. Bounded tools/report search found no exact isolated trig-node test; no claim to exhaustive proof of novelty.",
+  "selection": "Six existing V22 records,96kHz,C25/C100,Fatness0/50/100,Gain normalized1,block128. Known selection data, not fresh validation.",
+  "primary": "Full raw stereo recordings without alignment, gain fitting, normalization, compensation or trim. Post100ms retained as labeled diagnostic.",
+  "gates": [
+    "Every freshly compiled H0 sample word must match accepted cached H2 before any H1 output.",
+    "All H1 outputs finite.",
+    "Every C25 full peak and RMS must improve >=1%.",
+    "No strict full peak/RMS regression or lost1e-6 pass on any of six cases.",
+    "Failure rejects without another variant or relaxed gate."
+  ],
+  "unchanged": "Control math, targets except trig node precision, frequency law, first wake, coefficient update phase/interpolation, audio filter state, HPs, compressor, gains, limiter, IDs and latency. No product or device change."
+}

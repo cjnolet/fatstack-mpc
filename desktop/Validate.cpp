@@ -20,7 +20,7 @@ int main(int argc, char** argv)
         juce::String error;
         auto plugin = format.createInstanceFromDescription(*descriptions[0], 44100.0, 128, error);
         if (plugin == nullptr) throw std::runtime_error(error.toStdString());
-        require(plugin->getName() == "FATSTACK", "Wrong plugin identity");
+        require(plugin->getName() == "Fatstack", "Wrong plugin identity");
         require(plugin->getNumPrograms() == 7, "Expected seven presets");
         std::array<juce::AudioProcessorParameter*, 4> parameters{};
         const std::array<juce::String, 4> names{"Output", "Fatness", "Color", "Gain"};
