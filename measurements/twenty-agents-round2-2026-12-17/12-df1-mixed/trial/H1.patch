@@ -1,0 +1,30 @@
+--- current main H0
++++ private candidate H1
+@@ -86,7 +86,17 @@
+ struct Biquad {
+     Coefficients c;
+     double x1 = 0, x2 = 0, y1 = 0, y2 = 0;
+-    void reset() { x1 = x2 = y1 = y2 = 0; }
++    float colorX1 = 0, colorX2 = 0, colorY1 = 0, colorY2 = 0;
++    void reset() { x1 = x2 = y1 = y2 = 0; colorX1 = colorX2 = colorY1 = colorY2 = 0; }
++
++    double processColorMixed(double input) {
++        const float x = static_cast<float>(input);
++        const double accumulated = c.b0 * double(x) + c.b1 * double(colorX1)
++            + c.b2 * double(colorX2) - c.a1 * double(colorY1) - c.a2 * double(colorY2);
++        const float y = static_cast<float>(accumulated);
++        colorX2 = colorX1; colorX1 = x; colorY2 = colorY1; colorY1 = y;
++        return double(y);
++    }
+ 
+     // Float state and this explicit FMA order match causally isolated reference stages.
+     double processMeasured(float x) {
+@@ -696,7 +706,7 @@
+                     filters[ch][stage].c=stage<2?p[n].hp[stage]:p[n].eq;
+                     b[ch][n]=!awake?a[ch][n]:(stage<2 && identifiedHpPair)
+                         ?filters[ch][stage].processMeasured(static_cast<float>(a[ch][n]))
+-                        :filters[ch][stage].process(a[ch][n]);
++                        :stage==2?filters[ch][stage].processColorMixed(a[ch][n]):filters[ch][stage].process(a[ch][n]);
+                 }
+                 idleGates[stage].end(a[0],a[1],b[0],b[1],count,sampleRate);
+                 for(int ch=0;ch<2;++ch)std::copy(b[ch],b[ch]+count,a[ch]);

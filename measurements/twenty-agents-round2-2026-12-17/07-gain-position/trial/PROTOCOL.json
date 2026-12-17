@@ -1,0 +1,12 @@
+{
+  "experiment": "07-gain-position",
+  "hypothesis": "HP1 -> HP2 -> Input Gain -> Color -> compressor/makeup -> limiter",
+  "candidate_count": 1,
+  "scope": "Only relocate Color audio processing after existing Input Gain. Keep role indices HP0/1 Color2 Gain3 compressor4 limiter5, all smooth/control updates and replay helpers unchanged. Gain span stays +/-24dB.",
+  "prior_scope": "Reviewed previous20 EXPERIMENT-TABLE.md; this is distinct from earlier gain-before-all-filters and arithmetic/Color-realization changes.",
+  "selection": "All shared159 known records, complete original raw samples; reused selection/regression data, not independent validation.",
+  "gate": "Every RMS/peak nonregression, no lost1e-6 FS pass, all finite, every current H0 golden exact; any failure rejects.",
+  "no_tuning": true,
+  "script_sha256": "e4299c49aabc1e6c4c1568a17411f7a646771c7f31a6f011de65e1cb885cbb6c",
+  "candidate_sha256": "c871e887ee7959e47adee14797cef15ad335a3c6f1dec8be91d010a073d9a7d8"
+}

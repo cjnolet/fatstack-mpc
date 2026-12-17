@@ -1,0 +1,15 @@
+{
+  "hypothesis": "Color mixed TDF2 with float stored z1/z2 only; double coefficients/input/products/output; no FMA. HP direct form roles and all parameter/control/idle helpers preserved.",
+  "selection": "all shared159 currentmain known regression records, not independent unseen validation",
+  "acceptance": "all finite; every current H0 golden bit exact; no individual complete fullraw RMS or peak regression and no lost 1e-6FS pass",
+  "fitting": "none; one fixed candidate; no post-output adjustment",
+  "prior_review": [
+    "earlier20 EXPERIMENT-TABLE.md",
+    "earlier20 07-color-residual REPORT.md",
+    "v15 exact-color-tdf2 REPORT.md (fixed Float coefficients/FMA graph; conditional rejection)",
+    "v6 trial_color_precision_v6.py (Float DFI/FMA)",
+    "v4 research_color_v4.py (coefficient generation)"
+  ],
+  "distinction": "Mixed precision TDF2 rounds only stored Color states. Prior pure Float TDF2/FMA and double residual/DFI graphs differ.",
+  "run_script_sha256": "d1a9b1862ba8458c83407d685866be3fadfa42dfe665258596fd98c8eb2820a3"
+}

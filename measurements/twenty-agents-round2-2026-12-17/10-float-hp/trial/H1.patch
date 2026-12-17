@@ -1,0 +1,33 @@
+--- current main H0
++++ private candidate H1
+@@ -111,6 +111,18 @@
+     const double cosine = std::cos(w), alpha = std::sin(w) / (2 * q), scale = 1 / (1 + alpha);
+     return {(1 + cosine) * .5 * scale, -(1 + cosine) * scale,
+             (1 + cosine) * .5 * scale, -2 * cosine * scale, (1 - alpha) * scale};
++}
++// Precision-only off-anchor design; physical interpolation remains unchanged.
++Coefficients highpassFloatDesign(double rate, double frequency, double q) {
++    const float fs = static_cast<float>(rate);
++    const float hz = static_cast<float>(frequency);
++    const float quality = static_cast<float>(q);
++    const float w = 2.f * static_cast<float>(pi) * std::min(hz, fs * .499999f) / fs;
++    const float cosine = std::cos(w);
++    const float alpha = std::sin(w) / (2.f * quality);
++    const float scale = 1.f / (1.f + alpha);
++    return {(1.f + cosine) * .5f * scale, -(1.f + cosine) * scale,
++            (1.f + cosine) * .5f * scale, -2.f * cosine * scale, (1.f - alpha) * scale};
+ }
+ double colorFrequency(double color) {
+     if (color <= 0) return 40;
+@@ -558,8 +570,9 @@
+         double parameters[5] = {};
+         for (int i = 0; i < 5; ++i)
+             parameters[i] = anchors[lower][i] + fraction * (anchors[lower + 1][i] - anchors[lower][i]);
+-        highpassTarget[0] = highpass(sampleRate, parameters[0], parameters[1]);
+-        highpassTarget[1] = highpass(sampleRate, parameters[2], parameters[3]);
++        const bool anchorHp = std::abs(sampleRate-44100.)<.5 || std::abs(sampleRate-48000.)<.5 || std::abs(sampleRate-96000.)<.5;
++        highpassTarget[0] = anchorHp ? highpass(sampleRate, parameters[0], parameters[1]) : highpassFloatDesign(sampleRate, parameters[0], parameters[1]);
++        highpassTarget[1] = anchorHp ? highpass(sampleRate, parameters[2], parameters[3]) : highpassFloatDesign(sampleRate, parameters[2], parameters[3]);
+         linearGain = db(parameters[4]);
+         if(std::abs(sampleRate-44100.)<.5 || std::abs(sampleRate-48000.)<.5 || std::abs(sampleRate-96000.)<.5)
+             linearGain=double(fatstackMath::decibels(1.f))*limiterUnityGain;

@@ -1,0 +1,16 @@
+{
+  "experiment": "15-color-reentry",
+  "hypothesis": "Expired Color gate reentry resets stereo Color biquad audio memory only.",
+  "trigger": "stage==2; asleep before begin; quiet>=sampleRate before begin; awake after begin",
+  "reset": [
+    "Color x1",
+    "Color x2",
+    "Color y1",
+    "Color y2"
+  ],
+  "preserve": "All coefficient targets and control clocks; HP, gain, compressor and limiter states; short-initial-wake helpers.",
+  "prior_scope": "Prior general keep/reset v5 work exists; this is a narrower Color-only state-reset scope, not a new reset concept.",
+  "baseline_review": "IdleGate::begin wakes and clears quiet only; baseline Color stage does not reset filter memory on reentry.",
+  "data_role": "shared159 reused selection/regression records, not independent unseen validation",
+  "acceptance": "All full raw RMS and peak nonregression; no lost 1e-6 FS passes; all finite; exact current H0 goldens. No tuning after output."
+}

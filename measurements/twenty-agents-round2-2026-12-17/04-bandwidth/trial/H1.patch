@@ -1,0 +1,11 @@
+--- current main H0
++++ private candidate H1
+@@ -120,7 +120,7 @@
+     // Measured constant-bandwidth peak; formulas follow the RBJ EQ cookbook.
+     const double w = 2 * pi * std::min(frequency, rate * .45) / rate, sine = std::sin(w), cosine = std::cos(w);
+     const double amplitude = std::pow(10.0, gainDb / 40);
+-    const double alpha = sine * std::sinh((std::log(2.0) / 2) * 1.893 * w / sine);
++    const double alpha = sine * std::sinh((std::log(2.0) / 2) * 1.8929012026074095 * w / sine);
+     const double scale = 1 / (1 + alpha / amplitude);
+     return {(1 + alpha * amplitude) * scale, -2 * cosine * scale,
+             (1 - alpha * amplitude) * scale, -2 * cosine * scale, (1 - alpha / amplitude) * scale};

@@ -1,0 +1,8 @@
+{
+  "name": "Color DF1 float delays/output, double coefficients/accumulation",
+  "scope": "Color stage2 only at all rates; HP/audio/arithmetic/roles unchanged; current idle/shortwake and parameter laws unchanged",
+  "cast_boundaries": "Input double->float once; four actual float x/y delay states promoted exactly to double per product; original interpolated double coefficients; ordinary left-associated double products/add/add/sub/sub; one final float rounding stored as y1 and returned promoted to double. No FMA, reassociation, saturation or conditional repair. reset clears new states.",
+  "acceptance": "All finite; all159 H0 current goldens exact; every complete raw RMS/peak nonregression and no lost1e-6 pass. Any failure rejects.",
+  "data": "All159 known selection/regression records. No fitting, fresh reference, alignment, normalization, trimming, or unseen-validation claim.",
+  "prior": "Earlier20 #04 double FMA preserved double states; all-float measured kernel rounds coefficients and uses float FMA. Prior sample-accuracy linear simulate mode3 uses float states with double accumulation on HP cascades, so mixed DF1 itself is prior art; this precise general Color-only current-main candidate is a targeted scope test, not novelty of DF1."
+}

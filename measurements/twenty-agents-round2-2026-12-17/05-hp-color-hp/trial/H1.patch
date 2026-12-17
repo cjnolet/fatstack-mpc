@@ -1,0 +1,11 @@
+--- current main H0
++++ private candidate H1
+@@ -665,7 +665,7 @@
+                 ++frameCount;
+             }
+             bool hpAwake=false;
+-            for(int stage=0;stage<3;++stage) {
++            for(int stage : {0,2,1}) {
+                 const bool awake=idleGates[stage].begin(a[0],a[1],count);
+                 if(stage<2)hpAwake=hpAwake||awake;
+ 

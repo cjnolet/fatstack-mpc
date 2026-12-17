@@ -1,0 +1,15 @@
+{
+  "name": "Double TPT/SVF Color from instantaneous existing normalized ramps",
+  "candidate_count": 1,
+  "dataset": "all shared159 known SELECTION/regression records",
+  "strict_gate": "All fullraw RMS/peak nonregression, no lost1e-6pass, finite, every H0 golden exact",
+  "frozen_before_outputs": true,
+  "change": "Only Color audio realization: y1/y2 are double integrator states, derive g,k,svA1/2/3 and bell residual m1 from existing instantaneous c; HP and all targets/clocks/smoothers/idle helpers unchanged.",
+  "no_fitting": "No fitted corrections or modified parameters; one precise candidate.",
+  "prior_review": [
+    "prior20/07-color-residual/REPORT.md",
+    "v15/exact-color-tdf2/REPORT.md",
+    "prior20/EXPERIMENT-TABLE.md"
+  ],
+  "limits": "Fixed-coefficient real-arithmetic transfer equivalence requires b1=a1,b2=1+a2-b0; independent coefficient rounding is projected. Finite arithmetic differs. Time-varying TPT fixed-state realization is not claimed algebraically equivalent to time-varying DFI."
+}

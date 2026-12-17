@@ -1,0 +1,18 @@
+--- current main H0
++++ private candidate H1
+@@ -70,11 +70,10 @@
+         const double magnitude = std::abs(value);
+         if (magnitude <= start) return value;
+         const double argument = (magnitude - start) / span;
+-        if (argument >= 8) return std::copysign(ceiling, value);
+-        const double position = argument * (tableSize / 8.0);
+-        const auto index = static_cast<size_t>(position);
+-        const double fraction = position - double(index);
+-        const double shaped = tanhValues[index] + fraction * (tanhValues[index + 1] - tanhValues[index]);
++        // Conventional rational tanh approximation, saturated at argument 3.
++        if (argument >= 3.0) return std::copysign(ceiling, value);
++        const double squared = argument * argument;
++        const double shaped = argument * (27.0 + squared) / (27.0 + 9.0 * squared);
+         return std::copysign(start + span * shaped, value);
+     }
+ };

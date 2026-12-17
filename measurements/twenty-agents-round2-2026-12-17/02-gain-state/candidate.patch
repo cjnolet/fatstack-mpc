@@ -1,0 +1,17 @@
+--- a/Fatstack.cpp
++++ b/Fatstack.cpp
+@@ -519,12 +519,12 @@
+         info.isInstrument = false; info.numInputs = 2; info.numOutputs = 2;
+         return info;
+     }
+-    Fatstack() : mpc::Plugin(makeInfo()), tables(Tables::shared()) {
++    Fatstack(bool legacyGain = false) : mpc::Plugin(makeInfo()), tables(Tables::shared()) {
+         using namespace mpc;
+         addParam(floatParam("output", "Output", -24.f, 6.f, 0.f, "dB", 1));
+         addParam(floatParam("fatness", "Fatness", 0.f, 100.f, 0.f, "%", 0));
+         addParam(floatParam("color", "Color", 0.f, 100.f, 0.f, "%", 0));
+-        addParam(floatParam("gain", "Gain", -24.f, 24.f, 0.f, "dB", 1));
++        addParam(floatParam("gain", "Gain", legacyGain ? -24.f : -36.f, legacyGain ? 24.f : 36.f, 0.f, "dB", 1));
+         addProgram("Init", {0, 0, 0, 0});
+         addProgram("House Bass", {-3, 55, 35, 0});
+         addProgram("Drum Bus", {-3, 35, 55, 0});

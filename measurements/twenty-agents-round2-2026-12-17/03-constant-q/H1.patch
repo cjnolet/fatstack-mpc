@@ -1,0 +1,16 @@
+--- H0.cpp
++++ H1.cpp
+@@ -117,10 +117,11 @@
+     return 40.f + 6680.f * fatstackMath::pow(static_cast<float>(color), 3.219f);
+ }
+ Coefficients colorFilter(double rate, double frequency, double gainDb) {
+-    // Measured constant-bandwidth peak; formulas follow the RBJ EQ cookbook.
++    // Research: constant analog Q with identical low-frequency BW limit.
+     const double w = 2 * pi * std::min(frequency, rate * .45) / rate, sine = std::sin(w), cosine = std::cos(w);
+     const double amplitude = std::pow(10.0, gainDb / 40);
+-    const double alpha = sine * std::sinh((std::log(2.0) / 2) * 1.893 * w / sine);
++    const double q = 1 / (2 * std::sinh((std::log(2.0) / 2) * 1.893));
++    const double alpha = sine / (2 * q);
+     const double scale = 1 / (1 + alpha / amplitude);
+     return {(1 + alpha * amplitude) * scale, -2 * cosine * scale,
+             (1 - alpha * amplitude) * scale, -2 * cosine * scale, (1 - alpha / amplitude) * scale};

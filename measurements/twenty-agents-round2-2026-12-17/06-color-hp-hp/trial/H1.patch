@@ -1,0 +1,14 @@
+--- current main H0
++++ private candidate H1
+@@ -665,7 +665,10 @@
+                 ++frameCount;
+             }
+             bool hpAwake=false;
+-            for(int stage=0;stage<3;++stage) {
++            // Role indices remain HP1=0, HP2=1, Color=2; only traversal changes.
++            constexpr int filterOrder[3]={2,0,1};
++            for(int orderIndex=0;orderIndex<3;++orderIndex) {
++                const int stage=filterOrder[orderIndex];
+                 const bool awake=idleGates[stage].begin(a[0],a[1],count);
+                 if(stage<2)hpAwake=hpAwake||awake;
+ 
