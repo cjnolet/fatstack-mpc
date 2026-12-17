@@ -1,0 +1,20 @@
+--- H2
++++ previous-smoother-target
+@@ -311,8 +311,6 @@
+             if(newActivation) { activated=true;startupPhase=highpassStartup?0:33; }
+             for(int n=0;n<count;++n) {
+                 kneeState=smoothFloat(kneeState,targetKnee,controlDecay);
+-                colorFrequencyState=smoothFloat(colorFrequencyState,static_cast<float>(targetFrequency),controlDecay);
+-                colorGainState=smoothFloat(colorGainState,static_cast<float>(targetColorGain),controlDecay);
+                 outputGain=std::fma(smooth,targetOutput-outputGain,outputGain);
+                 // Absolute coefficient targets follow current controls.
+                 // Settled targets do not accumulate a knob-path-dependent endpoint.
+@@ -323,6 +321,8 @@
+                 if(newActivation && n==0)
+                     colorStart=colorEnd=colorFilter(sampleRate,colorFrequencyState,colorGainState);
+                 p[n].eq=interpolate(colorStart,colorEnd,double(frameCount&31u)/32);
++                colorFrequencyState=smoothFloat(colorFrequencyState,static_cast<float>(targetFrequency),controlDecay);
++                colorGainState=smoothFloat(colorGainState,static_cast<float>(targetColorGain),controlDecay);
+                 for(int k=0;k<2;++k) {
+                     p[n].hp[k]=highpassTarget[k];
+                     if(highpassStartup && (!activated || startupPhase<=32))

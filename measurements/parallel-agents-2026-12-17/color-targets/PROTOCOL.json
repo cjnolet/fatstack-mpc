@@ -1,0 +1,8 @@
+{
+  "hypothesis": "Store final five normalized Color target coefficients in Float32 after unchanged Double RBJ calculation, retaining absolute Double interpolation and Double audio kernel. No arithmetic/control/ramp sweep or fit.",
+  "basis": "Mixed precision final coefficient storage can perturb low-frequency pole and zero cancellation without adopting the rejected all-Float target calculation or accumulated endpoint graph.",
+  "selection": "Six existing known V22 records, C25/C100, Fatness0/50/100, 96kHz, Gain1. These are selection data.",
+  "gate": "H0 must reproduce every accepted H2 cached Float32 word. All three C25 complete peak and RMS must improve >=1%. No complete peak/RMS or numeric pass regression in any of six cases. All outputs finite. Failed screen ends evaluation; no promotion.",
+  "primary": "Complete raw stereo WAV frames, no alignment, normalization, fitted gain or trim. Post100ms is separately labeled diagnostic only.",
+  "not_claimed": "Independent validation, perceptual/sonic identity, private coefficient extraction or production readiness."
+}

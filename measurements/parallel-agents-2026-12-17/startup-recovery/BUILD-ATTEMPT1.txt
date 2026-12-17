@@ -1,0 +1,1 @@
+Initial compilation failed before execution because the command supplied the libc++ headers without an explicit SDK sysroot, causing FP_NAN/size_t header errors. The shell then could not find ./check. No numerical output was produced. Source remains unchanged. Retry adds -nostdinc++ and -isysroot, following the established project build flags.

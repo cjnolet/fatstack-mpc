@@ -1,0 +1,102 @@
+{
+  "construction_checks": 1960,
+  "random_checks": 2000,
+  "all_exact": true,
+  "complete_audio_cases": 24,
+  "all_H4_H3_words_exact": true,
+  "H3_changes_vs_H2": 10,
+  "timings": [
+    {
+      "rate": 44100,
+      "fatness": 0.172999993,
+      "scalar_median_us": 46.209,
+      "plateau_median_us": 335.917,
+      "speedup": 0.13756076649886728,
+      "scalar_max_us": 47.5,
+      "plateau_max_us": 361.667
+    },
+    {
+      "rate": 44100,
+      "fatness": 1,
+      "scalar_median_us": 51.708,
+      "plateau_median_us": 339.167,
+      "speedup": 0.15245586982224096,
+      "scalar_max_us": 60.5,
+      "plateau_max_us": 377.834
+    },
+    {
+      "rate": 96000,
+      "fatness": 0.172999993,
+      "scalar_median_us": 89.958,
+      "plateau_median_us": 457.0,
+      "speedup": 0.19684463894967177,
+      "scalar_max_us": 93.458,
+      "plateau_max_us": 478.5
+    },
+    {
+      "rate": 96000,
+      "fatness": 1,
+      "scalar_median_us": 106.375,
+      "plateau_median_us": 473.75,
+      "speedup": 0.22453825857519788,
+      "scalar_max_us": 120.042,
+      "plateau_max_us": 506.125
+    },
+    {
+      "rate": 192000,
+      "fatness": 0.172999993,
+      "scalar_median_us": 168.0,
+      "plateau_median_us": 477.083,
+      "speedup": 0.35213998402793645,
+      "scalar_max_us": 183.417,
+      "plateau_max_us": 507.791
+    },
+    {
+      "rate": 192000,
+      "fatness": 1,
+      "scalar_median_us": 194.791,
+      "plateau_median_us": 502.958,
+      "speedup": 0.387290787699967,
+      "scalar_max_us": 202.041,
+      "plateau_max_us": 555.709
+    },
+    {
+      "rate": 384000,
+      "fatness": 0.172999993,
+      "scalar_median_us": 307.792,
+      "plateau_median_us": 545.583,
+      "speedup": 0.5641524754253706,
+      "scalar_max_us": 325.167,
+      "plateau_max_us": 600.542
+    },
+    {
+      "rate": 384000,
+      "fatness": 1,
+      "scalar_median_us": 362.208,
+      "plateau_median_us": 545.375,
+      "speedup": 0.6641448544579418,
+      "scalar_max_us": 389.75,
+      "plateau_max_us": 569.875
+    },
+    {
+      "rate": 3072000,
+      "fatness": 0.172999993,
+      "scalar_median_us": 1884.542,
+      "plateau_median_us": 274.583,
+      "speedup": 6.863287239195435,
+      "scalar_max_us": 1915.167,
+      "plateau_max_us": 295.792
+    },
+    {
+      "rate": 3072000,
+      "fatness": 1,
+      "scalar_median_us": 2252.167,
+      "plateau_median_us": 664.458,
+      "speedup": 3.389479846732224,
+      "scalar_max_us": 2386.208,
+      "plateau_max_us": 746.042
+    }
+  ],
+  "decision": "RETAIN_EXACT_ACCELERATOR_RESEARCH_NO_PROMOTION",
+  "reason": "Ordinary-rate helper slowdown; complete callback budgets and full supported-domain proof not established."
+}
