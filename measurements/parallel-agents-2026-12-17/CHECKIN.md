@@ -9,3 +9,5 @@ None of the five experiments is promoted to runtime code. The accelerator's gain
 Scripts and frozen records retain original absolute local paths so historical hashes remain valid. Reproduction requires the recorded local data/dependencies or an explicitly documented path remapping; this is not a self-contained audio corpus. Paths named in historical manifests are evidence, not permission to modify another checkout.
 
 Archived `session.py` and its original preservation audit refer to the pre-check-in repository state; subsequent Git operations for this authorized check-in intentionally change repository refs. No production source is modified by this archive.
+
+Frozen unified patches retain literal whitespace in their context lines. The scoped `.gitattributes` disables whitespace warnings for these patch evidence files so their locked hashes remain unchanged. Source and report whitespace checks remain enabled.
