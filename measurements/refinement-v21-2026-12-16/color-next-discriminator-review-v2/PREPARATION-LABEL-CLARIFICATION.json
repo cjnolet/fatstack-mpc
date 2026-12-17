@@ -1,0 +1,50 @@
+{
+  "status": "ADDITIVE_V2_PREPARATION_LABEL_CLARIFICATION_ONLY",
+  "original_packet": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v21-2026-12-16/color-next-discriminator-review",
+  "original_preparation_sha256": "27998fc9425ac0429fc822ae78151776bc90f25e9fc775a3ecdd6c452156036c",
+  "original_source_lock_sha256": "fddfb3e212e99cdf0d842df71259ef4660fc817d1c21c4ac1a8a53c250c203a4",
+  "original_directory_untouched": true,
+  "changed_keys": {
+    "REFERENCES.json": {
+      "removed": [
+        "no_waveform_binary_plugin_or_native_library_hashed_or_loaded_during_preparation"
+      ],
+      "added": [
+        "no_waveform_or_host_plugin_native_library_hashed_or_loaded_during_preparation",
+        "owned_source_header_and_toolchain_dependency_hashes_checked_without_execution"
+      ]
+    },
+    "SOURCE-CHECKS.json": {
+      "changed": [
+        "scope"
+      ],
+      "old_scope": "Source/preparation only; no standalone or plugin code/runtime was executed, no data transform or numerical recurrence ran.",
+      "new_scope": "Source/preparation only. Transient stdlib metadata/AST/string/hash validation ran, including the inherited compiler executable hash. None of the prepared acquisition/analysis/native/host/plugin code was imported or executed; no waveform was read/transformed and no DSP recurrence or reference acquisition ran. Host/plugin/native-library binaries were not opened or rehashed during preparation."
+    }
+  },
+  "scientific_files_byte_identical": {
+    "acquire.py": "95b8958da5e898b2fc66e66620c7b78cd49ea3ce20e98f5b17b217da05c0309e",
+    "PRIOR-SOURCE-PINS.json": "57ce06aa906022ed80fdee227d28e9f5f357663bfc2cb8f1eade6725f17bf9cf",
+    "common.py": "e8e9b0478559fe68b9ca0bae11b6c8a1b7aca0fde1ad2475f8af5997efffdfa9",
+    "CASES.json": "e7617301eb707683d24f89a73af3faddc3f2479b42ff1d2b0445c21843c2af46",
+    "PROTOCOL.json": "8b256b665934534e4ee683cb49952f797e0d8329e50afb04263b884b213a400c",
+    "REVIEW.md": "c4ba60c2dd57aa3ffae3eb8fb49daec5c6661b33f37d468e8808873d47245795",
+    "analyze.py": "423e24d737ec7ac0edbe715ed2d26a5caf9bc92dc3e1546dbc286e928e0f7374",
+    "plans/reference/silent-first--negative_full/original.json": "b73f06d1797a193212775fedc0185b187f799b8c6000a78cce0160e031038292",
+    "plans/reference/silent-first--negative_full/right_sign_flip.json": "401f775fd5cce68fe17da1f9c5ac2d2f011ae9e4ac5a6edee4cdce41f218ba23",
+    "plans/reference/cold--zero/original.json": "f6d9bbc9a4e1f2717fb232f9218865489fdebfb8ff7386419be53b90bb4a22a9",
+    "plans/reference/cold--zero/right_sign_flip.json": "e7ae0b1a5ce731f26ad0c3aa5f4d29f192bd09d27a0d305eaf3b2d1790e8d9e6",
+    "plans/reference/silent-first--positive_full/original.json": "b73f06d1797a193212775fedc0185b187f799b8c6000a78cce0160e031038292",
+    "plans/reference/silent-first--positive_full/right_sign_flip.json": "401f775fd5cce68fe17da1f9c5ac2d2f011ae9e4ac5a6edee4cdce41f218ba23",
+    "plans/reference/silent-first--zero/original.json": "b73f06d1797a193212775fedc0185b187f799b8c6000a78cce0160e031038292",
+    "plans/reference/silent-first--zero/right_sign_flip.json": "401f775fd5cce68fe17da1f9c5ac2d2f011ae9e4ac5a6edee4cdce41f218ba23",
+    "plans/reference/cold--positive_full/original.json": "f6d9bbc9a4e1f2717fb232f9218865489fdebfb8ff7386419be53b90bb4a22a9",
+    "plans/reference/cold--positive_full/right_sign_flip.json": "e7ae0b1a5ce731f26ad0c3aa5f4d29f192bd09d27a0d305eaf3b2d1790e8d9e6",
+    "plans/reference/cold--negative_full/original.json": "f6d9bbc9a4e1f2717fb232f9218865489fdebfb8ff7386419be53b90bb4a22a9",
+    "plans/reference/cold--negative_full/right_sign_flip.json": "e7ae0b1a5ce731f26ad0c3aa5f4d29f192bd09d27a0d305eaf3b2d1790e8d9e6"
+  },
+  "scientific_PROTOCOL_sha256_unchanged": "8b256b665934534e4ee683cb49952f797e0d8329e50afb04263b884b213a400c",
+  "H2_source_artifact_host_and_all_inherited_pins_unchanged": true,
+  "path_change": "Own packet file paths in the v2 lock move to this additive sibling; scientific content, cases, code and inherited artifact paths/hashes remain unchanged. Future generated files are confined to this v2 packet via unchanged OUT-relative code.",
+  "no_new_runtime_input_build_or_audio_execution": true
+}

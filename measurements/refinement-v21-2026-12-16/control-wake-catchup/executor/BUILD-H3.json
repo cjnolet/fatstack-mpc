@@ -1,0 +1,30 @@
+{
+  "library": {
+    "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v21-2026-12-16/control-wake-catchup/h3/render.dylib",
+    "sha256": "077563cab1da170786f41e16044c3eb2c260cded3c53200fcc6dfdd5777db682"
+  },
+  "model_sha256": "6992c4cf69319d091e82a9c26aaf1653ecc0df0eb93c41a1ebe97da2522765b2",
+  "bridge_sha256": "cb6e63770045f65b4cbe4b551c151840b9006af7799c85cfddd9302585e734f9",
+  "command": [
+    "/Library/Developer/CommandLineTools/usr/bin/clang++",
+    "-std=c++17",
+    "-O3",
+    "-fno-fast-math",
+    "-ffp-contract=off",
+    "-fno-associative-math",
+    "-dynamiclib",
+    "-nostdinc++",
+    "-isysroot",
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+    "-isystem",
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+    "-I",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v19-2026-12-16/sleep-target-snap/source209",
+    "-I",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v19-2026-12-16/sleep-target-snap/source209/framework",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v21-2026-12-16/control-wake-catchup/h3/bridge.cpp",
+    "-o",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v21-2026-12-16/control-wake-catchup/h3/render.dylib"
+  ],
+  "same_H2_strict_FP_headers_and_bridge": true
+}

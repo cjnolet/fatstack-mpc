@@ -1,0 +1,68 @@
+{
+  "plans": {
+    "project": {
+      "sync_before_build_only_for_H3": [
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/.sdk-tools/zigenv/bin/python",
+        "-B",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v21-2026-12-16/control-wake-short-regression/project/mpc-skin/sync_core.py"
+      ],
+      "sync_check": [
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/.sdk-tools/zigenv/bin/python",
+        "-B",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v21-2026-12-16/control-wake-short-regression/project/mpc-skin/sync_core.py",
+        "--check"
+      ],
+      "compile": [
+        "/Library/Developer/CommandLineTools/usr/bin/clang++",
+        "-std=c++17",
+        "-O2",
+        "-ffp-contract=off",
+        "-fsanitize=address,undefined",
+        "-fno-omit-frame-pointer",
+        "-isystem",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+        "-I/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/framework",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v21-2026-12-16/control-wake-short-regression/project/mpc-skin/tests/core_parity.cpp",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v21-2026-12-16/control-wake-short-regression/project/mpc-skin/tests/canonical_bridge.cpp",
+        "-o",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v21-2026-12-16/control-wake-short-regression/evidence/short-gain-project"
+      ],
+      "run": [
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v21-2026-12-16/control-wake-short-regression/evidence/short-gain-project"
+      ],
+      "expected_exit": 0,
+      "negative_must_pass_all_old_checks_then_new_SHORT_WAKE_GAIN_MISMATCH_only": false
+    },
+    "negative-project": {
+      "sync_before_build_only_for_H3": null,
+      "sync_check": [
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/.sdk-tools/zigenv/bin/python",
+        "-B",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v21-2026-12-16/control-wake-short-regression/negative-project/mpc-skin/sync_core.py",
+        "--check"
+      ],
+      "compile": [
+        "/Library/Developer/CommandLineTools/usr/bin/clang++",
+        "-std=c++17",
+        "-O2",
+        "-ffp-contract=off",
+        "-fsanitize=address,undefined",
+        "-fno-omit-frame-pointer",
+        "-isystem",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+        "-I/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/framework",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v21-2026-12-16/control-wake-short-regression/negative-project/mpc-skin/tests/core_parity.cpp",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v21-2026-12-16/control-wake-short-regression/negative-project/mpc-skin/tests/canonical_bridge.cpp",
+        "-o",
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v21-2026-12-16/control-wake-short-regression/evidence/short-gain-negative-project"
+      ],
+      "run": [
+        "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v21-2026-12-16/control-wake-short-regression/evidence/short-gain-negative-project"
+      ],
+      "expected_exit": 1,
+      "negative_must_pass_all_old_checks_then_new_SHORT_WAKE_GAIN_MISMATCH_only": true
+    }
+  },
+  "source_preparation_only_no_commands_executed": true,
+  "Root_must_create_fresh_evidence_directory_after_GO": true
+}

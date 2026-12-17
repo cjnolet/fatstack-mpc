@@ -1,0 +1,50 @@
+{
+  "authorized": true,
+  "post_sync_freeze_sha256": "65b7e43487c7a44114d3fe735c222220d0a5b53e3b164317b24294a57ed90b17",
+  "compile_attempt1_log_sha256": "96e9238f5f2133dd3f20530986ec6a20b00c27aec7928117c815ac20bb5d4e45",
+  "cause": "Original command selected explicit SDK C++ headers without matching explicit SDK sysroot. Preserve failed logs and correct compile environment only.",
+  "changes": [
+    "-nostdinc++",
+    "-isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+    "new output destination"
+  ],
+  "source_FP_flags_DSP_and_test_unchanged": true,
+  "commands": {
+    "project": [
+      "/Library/Developer/CommandLineTools/usr/bin/clang++",
+      "-nostdinc++",
+      "-isysroot",
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+      "-std=c++17",
+      "-O2",
+      "-ffp-contract=off",
+      "-fsanitize=address,undefined",
+      "-fno-omit-frame-pointer",
+      "-isystem",
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+      "-I/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/framework",
+      "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v21-2026-12-16/control-wake-short-regression/project/mpc-skin/tests/core_parity.cpp",
+      "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v21-2026-12-16/control-wake-short-regression/project/mpc-skin/tests/canonical_bridge.cpp",
+      "-o",
+      "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v21-2026-12-16/control-wake-short-regression/evidence-attempt2/short-gain-project"
+    ],
+    "negative-project": [
+      "/Library/Developer/CommandLineTools/usr/bin/clang++",
+      "-nostdinc++",
+      "-isysroot",
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+      "-std=c++17",
+      "-O2",
+      "-ffp-contract=off",
+      "-fsanitize=address,undefined",
+      "-fno-omit-frame-pointer",
+      "-isystem",
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+      "-I/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/framework",
+      "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v21-2026-12-16/control-wake-short-regression/negative-project/mpc-skin/tests/core_parity.cpp",
+      "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v21-2026-12-16/control-wake-short-regression/negative-project/mpc-skin/tests/canonical_bridge.cpp",
+      "-o",
+      "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v21-2026-12-16/control-wake-short-regression/evidence-attempt2/short-gain-negative-project"
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+float smoothFloatSteps(float seed, float target, float decay, uint64_t steps) {
+    static_assert(sizeof(float)==4, "Exact control replay requires 32-bit float words.");
+    float state=seed;
+    for(uint64_t n=0;n<steps;++n) {
+        state=smoothFloat(state,target,decay);
+        // The exact target word is absorbing; do not skip the first step.
+        if(std::memcmp(&state,&target,4)==0) break;
+    }
+    return state;
+}

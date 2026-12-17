@@ -1,0 +1,32 @@
+{
+  "status": "BOUNDED_SOURCE_PRIOR_REVIEW_ONLY_NOT_IMPLEMENTED_OR_EXPERIMENT_AUTHORIZED",
+  "proposal": "H3 initial own-wake reconstruction from reset using N inherited Float recurrence steps toward the CURRENT target, retaining H2 direct reset when N>=uint64(sampleRate)",
+  "baseline_H2_sha256": "677e45b706936d68c1b422796b3e2656cdaa491eb0a1277d6c6347b493c9e8d6",
+  "reset_states": {
+    "inputGainState": 0,
+    "makeupDbState": 1,
+    "thresholdState": 1
+  },
+  "integer_expiry": "E = static_cast<uint64_t>(sampleRate)",
+  "snapshots": "Own awake and quiet before begin resets quiet; separate Gain and compressor snapshots at their existing stage positions",
+  "step_count": "Replay N completed prior own-stage samples, then keep ordinary current-chunk loop; first current sample is step N+1",
+  "initial_only_invariant": "Any later asleep gate has quiet>=E after timeout and stays so until hot begin; short branch can only occur before first own activation, absent integer overflow/external mutation",
+  "fixed_target_equivalence": "Finite induction for newly proposed short branch only, exact inherited Float target/casts/decay/FMA/stagnation operations; not a new whole-output proof",
+  "moving_target_interpretation": "Replaces actual earlier target trajectory with counterfactual constant CURRENT-target trajectory; original states already advanced while asleep",
+  "H1_prior": "Distinct: H1 assigns then-current target every dormant sample; no replay from reset or wake-only branch. Existing H1 failed gates remain failed.",
+  "cost": {
+    "recurrences_per_simultaneous_short_wake": "Ng+2*Nc <= 3*(E-1)",
+    "native_384k_max": 1151997,
+    "adapter_3072k_max": 9215997,
+    "timing_measured": false,
+    "production_realtime_safety_established": false
+  },
+  "root_reported_context_not_independently_remeasured": "V20 prefix dependence plus all16 neutral first100ms exact. No new reference outputs/PCM or numerical simulations opened by this task.",
+  "model_source_or_build_created": false,
+  "numerical_recurrence_executed": false,
+  "audio_or_plugin_executed": false,
+  "new_reference_acquired": false,
+  "V20_files_written": false,
+  "Git_or_device_mutation": false,
+  "production_promotion_authorized": false
+}

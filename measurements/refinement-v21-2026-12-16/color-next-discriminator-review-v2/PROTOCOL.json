@@ -1,0 +1,80 @@
+{
+  "status": "SOURCE_ONLY_DRAFT_NO_FREEZE_NO_GO_NO_EXECUTION",
+  "one_question": "Does whole-RIGHT input polarity alter the exact fixed quarter-Gain C25 LEFT raw response and/or its tiny cold/silent-first matched-zero history contrast?",
+  "fixed_cases": 6,
+  "variants": [
+    "original",
+    "right_sign_flip"
+  ],
+  "repeats": [
+    "A",
+    "B"
+  ],
+  "outputs_per_role": 24,
+  "rate": 96000,
+  "block": 128,
+  "warmup_cycles": 0,
+  "transform": "XOR0x80000000 on EVERY RIGHT Float32 input word across the complete file INCLUDING +/-zero; preserve every LEFT word, RIGHT magnitude word, length/rate/order and all original input files.",
+  "original_parameters_and_events": "Exact six old original native/reference plan values/order and same original Gain-only no-op at168000/936000; no Color setter added and no event/callback split change.",
+  "separate_from_H3": "No H3 candidate/library/known/fresh/reserved data referenced or accessed; fixed old96kHz C25 context only.",
+  "stage_sequence": [
+    "inputs",
+    "native",
+    "reference",
+    "analysis"
+  ],
+  "hard_controls": {
+    "inputs": "All12 complete inputs: original full container/raw hashes exact; LEFT words exact; RIGHT XOR and masked magnitude words exact; every zero included; originals retained.",
+    "native": "24 fresh renders of H2 raw677 admitted binary; all12 original complete native-cache words exact;12 A/B pairs complete words exact;12 complete LEFT variant pairs word-exact WITHOUT zero/tolerance exception. No reference directory/receipt allowed. Every complete prediction hash locked in successful receipt before reference.",
+    "reference": "24 fresh new-hostd2f3 captures only after native+postruntime success. All12 original complete outputs word-exact to latest admitted V20 original/A caches;12 A/B pairs complete words exact; all original public manifest/source/input/shape/rate/block/warmup/latency/initial/events controls exact; original V12 first-pulse LEFT words and all16549 Double-word historyDeltaD arrays exact. No tolerance fallback.",
+    "analysis": "Separate GO after all source/input/cache/native/reference/tinyguard/postruntime receipts pass. Retain24 role-variant raw stereo/channel/full/window comparisons,24 samevariant native/reference benchmarks,24 A/B pairs, RIGHT XOR oddness diagnostics, lossless48 D/16 DeltaD arrays and all differences. Native complete and derived LEFT invariance remains hard word control."
+  },
+  "primary": "Complete unmodified stereo recordings and channels at original coordinates with full/pre_event/post_event/probe/37frame_tail raw peak/RMS/word/first-difference reporting. RIGHT raw change is expected and retained.",
+  "secondary": "Fixed Float64 matched-zero D and silent-first-minus-cold DeltaD only over relative[-128,16421); no gain fit/alignment/trim/normalization/private-node interpretation. LEFT word-only sensitivity is separately labeled from numeric peak>0.",
+  "prospective_outcomes": {
+    "numeric_LEFT_and_DeltaD_change": "Polarity modulates the public measured LEFT history contrast; not private coefficients/topology or model selection.",
+    "numeric_LEFT_change_DeltaD_unchanged": "Public sign-sensitive cross-channel response without explanation of the tiny history contrast.",
+    "LEFT_word_only_change": "Report word-level behavior separately; no numeric/sonic-amplitude claim.",
+    "LEFT_null": "Excludes only sign-sensitive LEFT component detectable in this exact transform; magnitude-linked dynamics/control/sign-invariant memory remain open.",
+    "any_control_failure": "Stop interpretation; retain full/partial outputs, buffers, commands, source/runtime/failure receipts. No automatic retry or relaxed control."
+  },
+  "source_freeze_schema": {
+    "source_lock_sha256": "Final SOURCE-LOCK SHA",
+    "protocol_sha256": "This PROTOCOL SHA",
+    "canonical_H2_checkpoint": "74a41459e2fe61e1b23364b6e621b45af96271ea",
+    "independent_review": {
+      "path": "Root-approved independent source review JSON",
+      "sha256": "exact SHA; review must have all_required_source_controls_pass:true and matching source_lock_sha256"
+    }
+  },
+  "Root_GO_common_schema": {
+    "stage": "inputs|native|reference|analysis",
+    "authorized": true,
+    "source_lock_sha256": "Final SOURCE-LOCK SHA",
+    "source_freeze_sha256": "Root FROZEN-BEFORE SHA",
+    "protocol_sha256": "PROTOCOL SHA",
+    "prerequisites": "Exactly stage-specific prior receipt/runtime hashes"
+  },
+  "prerequisites": {
+    "inputs": [],
+    "native": [
+      "inputs"
+    ],
+    "reference": [
+      "inputs",
+      "native"
+    ],
+    "analysis": [
+      "inputs",
+      "native",
+      "reference"
+    ]
+  },
+  "each_prerequisite_schema": {
+    "receipt_sha256": "RECEIPT-STAGE SHA",
+    "runtime_sha256": "RUNTIME-STAGE SHA; all_pass true and call_error/post_error null"
+  },
+  "runtime": "Actual inherited all2343-file Python/interpreter/NumPy/SciPy/package-set and expanded host compiled-copy/object/SDK/toolchain/JUCE provenance before and after every stage; immutable native H2 compile/source/header/bridge/binary checks. Native child authority is derived from actual successful parent verification, never a Root-supplied true boolean.",
+  "failure_and_retention": "Exclusive no-overwrite creation. Any failure/runtime receipt blocks rerun/dependent stages; retain attempted commands/logs/exceptions, complete/partial host files and native Float32 mmap buffers. Fatal native crash cannot expose unwritten private process memory.",
+  "no_production_Git_device_release_or_sonic_identity_authority": true
+}

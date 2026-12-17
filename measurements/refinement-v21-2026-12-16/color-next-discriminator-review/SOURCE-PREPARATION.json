@@ -1,0 +1,61 @@
+{
+  "status": "READY_FOR_INDEPENDENT_ROOT_SOURCE_REVIEW_ONLY",
+  "source_lock_sha256": "fddfb3e212e99cdf0d842df71259ef4660fc817d1c21c4ac1a8a53c250c203a4",
+  "protocol_sha256": "8b256b665934534e4ee683cb49952f797e0d8329e50afb04263b884b213a400c",
+  "prior_review_sha256": "c4ba60c2dd57aa3ffae3eb8fb49daec5c6661b33f37d468e8808873d47245795",
+  "cases_sha256": "e7617301eb707683d24f89a73af3faddc3f2479b42ff1d2b0445c21843c2af46",
+  "references_sha256": "7860b54e8f0a4d73c426620f249e2aec1e1a224532d47f495aea02de83a57d61",
+  "source_checks_sha256": "1a45356018e0a09382c1bfb39ea17aed8028ea3f4062d69fea972859c5747abf",
+  "python_source_sha256": {
+    "acquire.py": "95b8958da5e898b2fc66e66620c7b78cd49ea3ce20e98f5b17b217da05c0309e",
+    "common.py": "e8e9b0478559fe68b9ca0bae11b6c8a1b7aca0fde1ad2475f8af5997efffdfa9",
+    "analyze.py": "423e24d737ec7ac0edbe715ed2d26a5caf9bc92dc3e1546dbc286e928e0f7374"
+  },
+  "locked_source_and_metadata_files": 87,
+  "fixed_roles": [
+    "native",
+    "reference"
+  ],
+  "fixed_cases": 6,
+  "fixed_variants": [
+    "original",
+    "right_sign_flip"
+  ],
+  "fixed_repeats": [
+    "A",
+    "B"
+  ],
+  "outputs_per_role": 24,
+  "Root_supplied_H2_checkpoint": "74a41459e2fe61e1b23364b6e621b45af96271ea",
+  "H2_source_sha256": "677e45b706936d68c1b422796b3e2656cdaa491eb0a1277d6c6347b493c9e8d6",
+  "host_binary_sha256_declared_only": "d2f3f34698eeaa659d55b68d9bcea9b9e06bc4b5ae6fb5201c20993209fea291",
+  "original_reference_cache_choice": "Latest admitted V20 original/A outputs, Root-selected before new input/acquisition; word-exact with no fallback. V12 pointers remain exact tiny guard only.",
+  "no_new_GO_or_source_freeze_created": true,
+  "no_prepared_code_or_waveform_plugin_numerical_reference_execution": true,
+  "no_canonical_Git_device_or_H3_changes": true,
+  "future_stage_commands_requiring_separate_GOs": {
+    "inputs": [
+      "python",
+      "-B",
+      "acquire.py",
+      "inputs"
+    ],
+    "native": [
+      "python",
+      "-B",
+      "acquire.py",
+      "native"
+    ],
+    "reference": [
+      "python",
+      "-B",
+      "acquire.py",
+      "reference"
+    ],
+    "analysis": [
+      "python",
+      "-B",
+      "analyze.py"
+    ]
+  }
+}

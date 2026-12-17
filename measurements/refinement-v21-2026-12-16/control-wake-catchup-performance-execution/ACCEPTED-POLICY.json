@@ -1,0 +1,249 @@
+{
+  "status": "SOURCE_PROTOCOL_PROPOSAL_ONLY_NOT_FROZEN_NOT_IMPLEMENTED_NO_GO",
+  "purpose": "Paired actual whole-callback H2/H3 cost and added initial-short-wake cost, using v15 isolated synchronized projects; no new physics/model/optimization.",
+  "H2_source_sha256": "677e45b706936d68c1b422796b3e2656cdaa491eb0a1277d6c6347b493c9e8d6",
+  "H3_source_sha256": "6992c4cf69319d091e82a9c26aaf1653ecc0df0eb93c41a1ebe97da2522765b2",
+  "current_wrapper_sha256": "34026ad38ceab9428d5bdb0e7c5368da04368eae6c5e9c39d5e5eb0bb1ac08dd",
+  "current_core_parity_sha256": "99da402ad251749938e8612ed009711125c6e80341a9a21e50cceb56d34cbc3a",
+  "canonical_H2_HEAD_Root_supplied": "74a41459e2fe61e1b23364b6e621b45af96271ea",
+  "wrapper_ids": 17,
+  "wrapper_defaults": "4x,AGCOff,Mix100,Output0 retained",
+  "profiles": [
+    {
+      "profile": "wrapper_MPC_documented",
+      "host_rate": 44100,
+      "oversampling": 1,
+      "block": 32
+    },
+    {
+      "profile": "wrapper_MPC_documented",
+      "host_rate": 44100,
+      "oversampling": 1,
+      "block": 128
+    },
+    {
+      "profile": "wrapper_MPC_documented",
+      "host_rate": 44100,
+      "oversampling": 2,
+      "block": 32
+    },
+    {
+      "profile": "wrapper_MPC_documented",
+      "host_rate": 44100,
+      "oversampling": 2,
+      "block": 128
+    },
+    {
+      "profile": "wrapper_MPC_documented",
+      "host_rate": 44100,
+      "oversampling": 4,
+      "block": 32
+    },
+    {
+      "profile": "wrapper_MPC_documented",
+      "host_rate": 44100,
+      "oversampling": 4,
+      "block": 128
+    },
+    {
+      "profile": "wrapper_MPC_documented",
+      "host_rate": 44100,
+      "oversampling": 8,
+      "block": 32
+    },
+    {
+      "profile": "wrapper_MPC_documented",
+      "host_rate": 44100,
+      "oversampling": 8,
+      "block": 128
+    },
+    {
+      "profile": "wrapper_48k_compatibility",
+      "host_rate": 48000,
+      "oversampling": 1,
+      "block": 32
+    },
+    {
+      "profile": "wrapper_48k_compatibility",
+      "host_rate": 48000,
+      "oversampling": 1,
+      "block": 128
+    },
+    {
+      "profile": "wrapper_48k_compatibility",
+      "host_rate": 48000,
+      "oversampling": 2,
+      "block": 32
+    },
+    {
+      "profile": "wrapper_48k_compatibility",
+      "host_rate": 48000,
+      "oversampling": 2,
+      "block": 128
+    },
+    {
+      "profile": "wrapper_48k_compatibility",
+      "host_rate": 48000,
+      "oversampling": 4,
+      "block": 32
+    },
+    {
+      "profile": "wrapper_48k_compatibility",
+      "host_rate": 48000,
+      "oversampling": 4,
+      "block": 128
+    },
+    {
+      "profile": "wrapper_48k_compatibility",
+      "host_rate": 48000,
+      "oversampling": 8,
+      "block": 32
+    },
+    {
+      "profile": "wrapper_48k_compatibility",
+      "host_rate": 48000,
+      "oversampling": 8,
+      "block": 128
+    },
+    {
+      "profile": "raw_full_ABI",
+      "host_rate": 8000,
+      "oversampling": 1,
+      "block": 32
+    },
+    {
+      "profile": "raw_full_ABI",
+      "host_rate": 8000,
+      "oversampling": 1,
+      "block": 128
+    },
+    {
+      "profile": "raw_full_ABI",
+      "host_rate": 44100,
+      "oversampling": 1,
+      "block": 32
+    },
+    {
+      "profile": "raw_full_ABI",
+      "host_rate": 44100,
+      "oversampling": 1,
+      "block": 128
+    },
+    {
+      "profile": "raw_full_ABI",
+      "host_rate": 48000,
+      "oversampling": 1,
+      "block": 32
+    },
+    {
+      "profile": "raw_full_ABI",
+      "host_rate": 48000,
+      "oversampling": 1,
+      "block": 128
+    },
+    {
+      "profile": "raw_full_ABI",
+      "host_rate": 96000,
+      "oversampling": 1,
+      "block": 32
+    },
+    {
+      "profile": "raw_full_ABI",
+      "host_rate": 96000,
+      "oversampling": 1,
+      "block": 128
+    },
+    {
+      "profile": "raw_full_ABI",
+      "host_rate": 192000,
+      "oversampling": 1,
+      "block": 32
+    },
+    {
+      "profile": "raw_full_ABI",
+      "host_rate": 192000,
+      "oversampling": 1,
+      "block": 128
+    },
+    {
+      "profile": "raw_full_ABI",
+      "host_rate": 384000,
+      "oversampling": 1,
+      "block": 32
+    },
+    {
+      "profile": "raw_full_ABI",
+      "host_rate": 384000,
+      "oversampling": 1,
+      "block": 128
+    },
+    {
+      "profile": "wrapper_extreme_cap_diagnostic_not_MPC_mode",
+      "host_rate": 384000,
+      "oversampling": 8,
+      "block": 32
+    },
+    {
+      "profile": "wrapper_extreme_cap_diagnostic_not_MPC_mode",
+      "host_rate": 384000,
+      "oversampling": 8,
+      "block": 128
+    }
+  ],
+  "configurations": 30,
+  "fresh_paired_repetitions": 7,
+  "pair_order": "AlternateH2/H3 thenH3/H2; no selective rerun or outlier removal",
+  "setting_plain_units": {
+    "Fatness_percent": 100,
+    "Color_percent": 25,
+    "Gain_dB": -36,
+    "Output_dB": 0,
+    "AutoGain": "Off",
+    "Mix_percent": 100
+  },
+  "fixed_signal": {
+    "left_period4": [
+      0.25,
+      0.25,
+      -0.25,
+      -0.25
+    ],
+    "right_period4": [
+      0.1875,
+      -0.1875,
+      0.1875,
+      -0.1875
+    ],
+    "fill_outside_timer": true
+  },
+  "state_construction": "Fresh instance and selectedmode beforeprepare; realpositivezeros forP=B*floor(.75*hostRate/B),fixedtargetsfromreset. No privatecounter/stateinjection, hiddenwarmup, or resetjustbeforelatewake.",
+  "primary_timing": "Actual SDKVSTprocessReplacing fullcall,inplaceFloat32stereo,deterministichoststub including meter callback work. Timefirsthot plus32activecalls individually; allocation/prepare/setters/inputfill/hash outsideclock. Never helper-only or per64internalframes.",
+  "construction_gates": [
+    "H2/H3 fixed-target fulloutputwords equal",
+    "Untimed same-output source witness confirms BOTH own initialshortbranches and realquietN<E",
+    "Exact replay reaches absorbingtargetwithinrealN, making longerNnoextraiterations for this fixedsetting",
+    "Timed artifact uninstrumented and matches its untimed release peer; sameFP/denormal semantics"
+  ],
+  "single_default_controls": "Only44.1k/4x/B128: ordinaryexpiredwakeafterfixed2s silence with verifiedexpiry; separate fresh4x->8x active512framecrossfadecontrol. No lifecycleorparametergrid.",
+  "measures": "Every call duration, model/config/phase/pairorder, checksum and controls; observedmax/median only, timerbaseline reported withoutsubtraction; no seven-samplep99.",
+  "prospective_native_screen": {
+    "deadline": "D=B/hostRate; no extra32framelatency allowance and no internalrate substitution",
+    "absolute": "H3max<=D for all declared qualification profiles/phases",
+    "paired_headroom": "WhereH2max<D requireH3max<=H2max+0.5*(D-H2max)",
+    "new_regression": "H2max<=D andH3max>D is an H3deadlineregression; block unrestrictedpromotion for condition",
+    "baseline_failure": "H2max>D =>BASELINE_OVER_BUDGET, retainH3/delta, no baselinefailure attributedsolelytoH3 and no realtimeclaim for condition",
+    "policy_status": "ProposedconservativeMacscreen to beaccepted/frozenbeforetiming; not an SDKcontract or MPCguarantee"
+  },
+  "build_contract": "Reuse exactH2/H3 andcurrent17-IDwrapper snapshots from separatev15project. Record actual SDKrelease-O2 native/ARM32/ARM64 commands,targets/dependencies/binaries/FPstate; do notmixhelperstrictO3 timesor sanitizer/contractiontiers.",
+  "ARM_targets_recipe_only": {
+    "ARM32": "arm-linux-gnueabihf.2.31/cortex_a17",
+    "ARM64": "aarch64-linux-gnu.2.31/cortex_a55",
+    "prior_actual_record": "SDK1.1,Zig0.17.1release native+ARM32+ARM64 success; lognotverbosefullargv"
+  },
+  "limits": [
+    "NativeARMMac is not CortexA17/A55 hardware or real MPCscheduler/UI/othertrack timing",
+    "32/128 tested only; no universal jitter/CPU worstcase or everyblocksize/controlword proof",
+    "Extreme384k8x finite API coverage is not a documentedMPCoperatingmode; existing H2 mayalreadyfail",
+    "No hiddenlatency, helperrewrite, optimization, supportcapchange, hardwareaccess/deploy, sourcepromotion, build/timingGO or newreference authorized"
+  ]
+}

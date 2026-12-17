@@ -1,0 +1,44 @@
+{
+  "status": "SOURCE_REVIEW_PASS_FINAL_SNAPSHOTS_NO_EXECUTION_AUTHORITY",
+  "reviewed_files": {
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v21-2026-12-16/control-wake-catchup-performance-execution/instrument.py": "9028818717146825523979c8e5e253932dc633928fde93eb33aa4f86157007a4",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v21-2026-12-16/control-wake-catchup-performance-execution/Witness.h": "1c0431817b1daffa8885dbf230d59274f30c7c81bebb36428e361981edb21667",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v21-2026-12-16/control-wake-catchup-performance-execution/benchmark.cpp": "e0382dfdc2380f46d66c88191161ea6b024068f4e411ad93eba178905909f949",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v21-2026-12-16/control-wake-catchup-performance-execution/run.py": "dd7f3ec8b348347b6d1a311577dea85aa269e6d0601d38810f690e1e22cfa7af",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v21-2026-12-16/control-wake-catchup-performance-execution/ACCEPTED-POLICY.json": "fbc73c3672573e52e9ec25d9dcf26c4e92137a8ca25b4678303028bd292cb919",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v21-2026-12-16/control-wake-catchup-performance-execution/PLANNED-COMMANDS.json": "d21c368e68f378df6a42f6f295fa1fc22dccc8bc5f2780075561dbb0acd60a3c",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v21-2026-12-16/control-wake-catchup-performance-execution/BINDINGS.json": "841227dd4c6d4fcf6487b3b05750331607bfd553efc1ce6321b62db738bc9f03"
+  },
+  "source_lock_sha256": "476d5891b48690baf44e87d59a21f79d1e0711a16b83ad54052c2aafe1b9992b",
+  "source_freeze_sha256": "71f5ada1cfff5496c75ad6e7c6cbff15406e72f245f6f5e5f1916da5ce52d467",
+  "reviewed_scope_controls_pass": true,
+  "remaining_blocking_findings": [],
+  "changed_during_review": {
+    "run.py_initial_sha256": "a004163feeda43b1607526393cfddcdbafbb7bd85f6bd94c0e786d1e7558db12",
+    "run.py_final_sha256": "dd7f3ec8b348347b6d1a311577dea85aa269e6d0601d38810f690e1e22cfa7af",
+    "owner_changes_observed": [
+      "additional8x stage3/4 wake guard for crossfade",
+      "post-stage built-native-artifact hash closure"
+    ]
+  },
+  "resolved_finding": {
+    "location": "run.py witness() initial snapshot",
+    "issue": "Crossfade request readback did not establish new8x engine participation.",
+    "resolution": "Final190-192 requires additional stage3 and4 own-wake rows with44100*8 expiry after initial4x wakes.",
+    "original_and_final_sources_not_modified_by_reviewer": true
+  },
+  "checked_scopes": [
+    "actual VST ABI/lifecycle and parameter setup",
+    "real prefix and initial/expired/crossfade phase construction",
+    "complete callback timer boundaries",
+    "witness source separation and strong complete output guards",
+    "integer deadline/half-headroom arithmetic and failure labeling",
+    "snapshot stability versus final source lock"
+  ],
+  "ABI_compilation_or_execution_verified_by_this_review": false,
+  "payload_or_binary_hashing": false,
+  "new_audio_or_numerical_or_timing_execution": false,
+  "canonical_Git_or_WIP_source_mutation": false,
+  "Root_owns_final_GO_and_dependency/runtime_checks": true,
+  "report_sha256": "4c4741fe179e7f099d499df4aa3f7f45e0eee96605a2a89e15b7c7a0ab47ca70"
+}
