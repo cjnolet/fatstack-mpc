@@ -1,0 +1,30 @@
+Traceback (most recent call last):
+  File "/Users/cnolet/Documents/New project 2/fatstack-parallel-round2-20261217/main-core/run.py", line 116, in <module>
+    if __name__=='__main__':{'prepare':prepare,'build':build,'run':run}[sys.argv[1]]()
+                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/cnolet/Documents/New project 2/fatstack-parallel-round2-20261217/main-core/run.py", line 104, in run
+    with ThreadPoolExecutor(max_workers=2) as ex:result=list(ex.map(one,enumerate(rows)))
+                                                        ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.13/3.13.5/Frameworks/Python.framework/Versions/3.13/lib/python3.13/concurrent/futures/_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.13/3.13.5/Frameworks/Python.framework/Versions/3.13/lib/python3.13/concurrent/futures/_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ~~~~~~~~~~^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.13/3.13.5/Frameworks/Python.framework/Versions/3.13/lib/python3.13/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.13/3.13.5/Frameworks/Python.framework/Versions/3.13/lib/python3.13/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/opt/homebrew/Cellar/python@3.13/3.13.5/Frameworks/Python.framework/Versions/3.13/lib/python3.13/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "/Users/cnolet/Documents/New project 2/fatstack-parallel-round2-20261217/main-core/run.py", line 100, in one
+    _,gold=wavfile.read(r['golden']);assert gold.tobytes()==y.tobytes(),r['id'];cached=True
+           ~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/Users/cnolet/Documents/New project 2/focus-dynamics-mpc/.venv/lib/python3.13/site-packages/scipy/io/wavfile.py", line 727, in read
+    file_size, is_big_endian, is_rf64, rf64_chunk_size = _read_riff_chunk(fid)
+                                                         ~~~~~~~~~~~~~~~~^^^^^
+  File "/Users/cnolet/Documents/New project 2/focus-dynamics-mpc/.venv/lib/python3.13/site-packages/scipy/io/wavfile.py", line 581, in _read_riff_chunk
+    raise ValueError(f"File format {repr(str1)} not understood. Only "
+                     "'RIFF', 'RIFX', and 'RF64' supported.")
+ValueError: File format b'\x93NUM' not understood. Only 'RIFF', 'RIFX', and 'RF64' supported.

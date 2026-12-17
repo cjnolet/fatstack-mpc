@@ -1,0 +1,24 @@
+{
+  "command": [
+    "/Library/Developer/CommandLineTools/usr/bin/clang++",
+    "-std=c++17",
+    "-O3",
+    "-fno-fast-math",
+    "-ffp-contract=off",
+    "-fno-associative-math",
+    "-fvisibility=hidden",
+    "-shared",
+    "-dynamiclib",
+    "-nostdinc++",
+    "-isysroot",
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+    "-isystem",
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+    "-I/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/framework",
+    "/Users/cnolet/Documents/New project 2/fatstack-parallel-round2-20261217/dynamics-law/H1/bridge.cpp",
+    "-o",
+    "/Users/cnolet/Documents/New project 2/fatstack-parallel-round2-20261217/dynamics-law/H1/render.dylib"
+  ],
+  "source_sha256": "a9e06bdb437380f5a23b1e4dbe807af8e3f36388ba6a2804d64f4d43f39f193c",
+  "library_sha256": "da0eaa82ea49bcd01ba9a1be597b9c59921fec87376206367aa02fb9f7e04e79"
+}

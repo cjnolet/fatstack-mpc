@@ -1,0 +1,14 @@
+--- accepted H2 Double trig
++++ private Float32 trig nodes
+@@ -139,7 +139,10 @@
+ }
+ Coefficients colorFilter(double rate, double frequency, double gainDb) {
+     // Measured constant-bandwidth peak; formulas follow the RBJ EQ cookbook.
+-    const double w = 2 * pi * std::min(frequency, rate * .45) / rate, sine = std::sin(w), cosine = std::cos(w);
++    const double w = 2 * pi * std::min(frequency, rate * .45) / rate;
++    // Private node-isolation study: Float32 trig, inherited Double remainder.
++    const float trigArgument = static_cast<float>(w);
++    const double sine = std::sin(trigArgument), cosine = std::cos(trigArgument);
+     const double amplitude = std::pow(10.0, gainDb / 40);
+     const double alpha = sine * std::sinh((std::log(2.0) / 2) * 1.893 * w / sine);
+     const double scale = 1 / (1 + alpha / amplitude);

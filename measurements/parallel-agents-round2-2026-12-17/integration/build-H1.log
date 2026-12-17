@@ -1,0 +1,51 @@
+[0/2] Re-checking globbed directories...
+[1/4] Building CXX object CMakeFiles/FATSTACK.dir/PluginProcessor.cpp.o
+In file included from /Users/cnolet/Documents/New project 2/fatstack-parallel-round2-20261217/integration/project/desktop/PluginProcessor.cpp:2:
+/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/framework/mpc_plugin.h:226:25: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+  226 |                 if (max == min) return 0.0f;
+      |                     ~~~ ^  ~~~
+In file included from /Users/cnolet/Documents/New project 2/fatstack-parallel-round2-20261217/integration/project/desktop/PluginProcessor.cpp:7:
+/Users/cnolet/Documents/New project 2/fatstack-parallel-round2-20261217/integration/project/desktop/../plugins/Fatstack/src/Fatstack.cpp:131:17: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+  131 |     return next == state ? target : next; // Intentional stagnation detection.
+      |            ~~~~ ^  ~~~~~
+/Users/cnolet/Documents/New project 2/fatstack-parallel-round2-20261217/integration/project/desktop/../plugins/Fatstack/src/Fatstack.cpp:304:47: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  304 |                     p[n].hp[k]=highpassTarget[k];
+      |                                ~~~~~~~~~~~~~~ ^
+/Users/cnolet/Documents/New project 2/fatstack-parallel-round2-20261217/integration/project/desktop/../plugins/Fatstack/src/Fatstack.cpp:306:79: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  306 |                         p[n].hp[k]=interpolate(highpassInitial,highpassTarget[k],
+      |                                                                ~~~~~~~~~~~~~~ ^
+/Users/cnolet/Documents/New project 2/fatstack-parallel-round2-20261217/integration/project/desktop/../plugins/Fatstack/src/Fatstack.cpp:317:44: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  317 |                 const bool awake=idleGates[stage].begin(a[0],a[1],count);
+      |                                  ~~~~~~~~~ ^~~~~
+/Users/cnolet/Documents/New project 2/fatstack-parallel-round2-20261217/integration/project/desktop/../plugins/Fatstack/src/Fatstack.cpp:344:33: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  344 |                     filters[ch][stage].c=stage<2?p[n].hp[stage]:p[n].eq;
+      |                     ~~~~~~~     ^~~~~
+/Users/cnolet/Documents/New project 2/fatstack-parallel-round2-20261217/integration/project/desktop/../plugins/Fatstack/src/Fatstack.cpp:344:29: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  344 |                     filters[ch][stage].c=stage<2?p[n].hp[stage]:p[n].eq;
+      |                     ~~~~~~~ ^~
+/Users/cnolet/Documents/New project 2/fatstack-parallel-round2-20261217/integration/project/desktop/../plugins/Fatstack/src/Fatstack.cpp:346:38: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  346 |                         ?filters[ch][stage].processMeasured(static_cast<float>(a[ch][n]))
+      |                          ~~~~~~~     ^~~~~
+/Users/cnolet/Documents/New project 2/fatstack-parallel-round2-20261217/integration/project/desktop/../plugins/Fatstack/src/Fatstack.cpp:346:34: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  346 |                         ?filters[ch][stage].processMeasured(static_cast<float>(a[ch][n]))
+      |                          ~~~~~~~ ^~
+/Users/cnolet/Documents/New project 2/fatstack-parallel-round2-20261217/integration/project/desktop/../plugins/Fatstack/src/Fatstack.cpp:347:38: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  347 |                         :filters[ch][stage].process(a[ch][n]);
+      |                          ~~~~~~~     ^~~~~
+/Users/cnolet/Documents/New project 2/fatstack-parallel-round2-20261217/integration/project/desktop/../plugins/Fatstack/src/Fatstack.cpp:347:34: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  347 |                         :filters[ch][stage].process(a[ch][n]);
+      |                          ~~~~~~~ ^~
+/Users/cnolet/Documents/New project 2/fatstack-parallel-round2-20261217/integration/project/desktop/../plugins/Fatstack/src/Fatstack.cpp:349:27: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  349 |                 idleGates[stage].end(a[0],a[1],b[0],b[1],count,sampleRate);
+      |                 ~~~~~~~~~ ^~~~~
+/Users/cnolet/Documents/New project 2/fatstack-parallel-round2-20261217/integration/project/desktop/../plugins/Fatstack/src/Fatstack.cpp:401:38: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+  401 |         if (index == 0 && normalized == param(0).toNormalised(0.f)) return 0;
+      |                           ~~~~~~~~~~ ^  ~~~~~~~~~~~~~~~~~~~~~~~~~~
+13 warnings generated.
+[2/4] Linking CXX static library FATSTACK_artefacts/Release/libFatstack_SharedCode.a
+[3/4] Linking CXX CFBundle shared module FATSTACK_artefacts/Release/VST3/Fatstack.vst3/Contents/MacOS/Fatstack
+/Users/cnolet/Documents/New project 2/fatstack-parallel-round2-20261217/integration/build-mac/FATSTACK_artefacts/Release/VST3/Fatstack.vst3: code has no resources but signature indicates they must be present
+-- Replacing invalid signature with ad-hoc signature
+/Users/cnolet/Documents/New project 2/fatstack-parallel-round2-20261217/integration/build-mac/FATSTACK_artefacts/Release/VST3/Fatstack.vst3: replacing existing signature
+removing moduleinfo.json
+creating /Users/cnolet/Documents/New project 2/fatstack-parallel-round2-20261217/integration/build-mac/FATSTACK_artefacts/Release/VST3/Fatstack.vst3

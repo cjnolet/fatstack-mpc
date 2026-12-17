@@ -1,0 +1,24 @@
+{
+  "command": [
+    "/Library/Developer/CommandLineTools/usr/bin/clang++",
+    "-std=c++17",
+    "-O2",
+    "-ffp-contract=off",
+    "-fsanitize=address,undefined",
+    "-fno-omit-frame-pointer",
+    "-nostdinc++",
+    "-isysroot",
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+    "-isystem",
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+    "-I/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/framework",
+    "/Users/cnolet/Documents/New project 2/fatstack-parallel-round2-20261217/main-core/minimal-wake/wrapper-checks/long_idle_parity.cpp",
+    "/Users/cnolet/Documents/New project 2/fatstack-parallel-round2-20261217/main-core/minimal-wake/wrapper-checks/project/mpc-skin/tests/canonical_bridge.cpp",
+    "-o",
+    "/Users/cnolet/Documents/New project 2/fatstack-parallel-round2-20261217/main-core/minimal-wake/wrapper-checks/long_idle_parity"
+  ],
+  "environment": {
+    "ASAN_OPTIONS": "detect_leaks=0"
+  },
+  "before_build": true
+}

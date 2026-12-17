@@ -1,0 +1,13 @@
+# Actual native macOS VST3 validation
+
+Both the unchanged main raw206 baseline and minimal-wake candidate were built as native ARM VST3 plugins from a private tracked-source snapshot. H0/H1 raw sources are pinned in `SOURCE-FREEZE.json`; baseline and candidate VST3 bundles remain in `artifacts/`. The shared project changes only its raw source between sequential builds; there is no installation, version bump, parameter-range change or graph change beyond the frozen wake patch.
+
+`ACTUAL-CONTINUATION-RESULTS.json` passes all12 fresh-reference conditions: six expired-wake targets improve full peak and RMS by more than99.996%, six continuous controls remain word-identical, and every complete stereo peak/RMS is nonregressing. Both plugins pass scan/load, controls, seven presets, mono/stereo,44.1/48/96kHz,32/128/512-frame processing, saved-state roundtrip, invalid-state handling and unload. These direct actual-plugin/reference scores require no alignment, gain fit or native-equality assumption.
+
+The observed native-model/actual-plugin differences reach5.960464477539063e-8FS. None of the24 actual outputs is word-identical to its standalone native model. Those differences are retained individually, not hidden by tolerance or normalization. The observed actual H1/H0 continuous controls remain exact.
+
+The first stock validator fails `Wrong plugin identity` even on unchanged H0, before any actual audio render. Existing CMake declares PRODUCT_NAME `Fatstack`, and the host's public list confirms that display name. `VALIDATOR-ADAPTATION.json` records a test-only change of the expected string from `FATSTACK` to `Fatstack`. The stock source/binary and initial failure are retained; production source and plugin identity do not change. All other validator checks are unchanged. The corrected test runs through a separately named frozen continuation, not an overwrite of the failed attempt. The original executable/source paths were restored afterward so their historical freeze hashes remain valid.
+
+`validate_actual.py` preserves the original failed execution; `validate_actual_continuation.py` is the successful executor. Its plans/artifacts/data and test adaptation are frozen before actual rendering in `ACTUAL-CONTINUATION-FREEZE.json`. Baseline/candidate build logs, configure log and compatibility/render logs are retained. Compiler setup only supplies the installed SDK's CMake/Ninja and CLT standard-header path.
+
+The coordinator independently reloads every actual WAV and reference, recomputes all full stereo metrics/hashes/gates and verifies continuous H0/H1 word parity in `../audit_wake.py`; its report is `../COORDINATOR-WAKE-AUDIT.json`. No hardware or release claim follows from this native ARM Mac validation.

@@ -1,0 +1,15 @@
+{
+  "hypothesis": "At unmeasured rates only, replace interpolated physical HP parameters with one nominal20/30Hz,Q2/3 Float RBJ design and Float DFI signal arithmetic. Preserve established44.1/48/96k paths exactly, and all Color, gain, limiter, dynamics and calibration paths. No fit or coefficient table.",
+  "motivation": "Established measured anchors support approximately20/30Hz,Q~2/3 and Float HP realization. Candidate asks whether that general law extrapolates better than physical anchor interpolation at88.2/192k. It changes HP design and precision jointly, so cannot isolate either cause.",
+  "prior_review": "Existing48/96 exact kernel work and prior rate-dynamics study reviewed; no admitted88.2/192 reference capture found. New independent known-selection quiet multisine and signed-step probes, fixed before reference, not reserved/offgrid heldout inputs.",
+  "rates": [
+    48000,
+    88200,
+    96000,
+    192000
+  ],
+  "settings": "F0/F50,C0,G0dB,Output0dB,B128;2sec stereo each;new reference blackbox.",
+  "primary": "Full raw stereo with prefixes/tails; no trim, alignment, gain fitting or normalization.",
+  "gate": "All finite. Established48/96k candidate and baseline words identical. Every off-anchor full RMS/peak must not regress and each off-anchor mean RMS must improve>=1%. Any failure rejects candidate; no variants or fitted retune.",
+  "limitation": "Native owned-DSP predictions versus fresh blackbox reference. No fresh actual-H2VST build, blind listening or independent validation. New data are selection data."
+}

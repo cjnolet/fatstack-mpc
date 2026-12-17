@@ -1,0 +1,37 @@
+--- H2 physical fallback
++++ nominal Float HP fallback
+@@ -132,6 +132,14 @@
+     const double cosine = std::cos(w), alpha = std::sin(w) / (2 * q), scale = 1 / (1 + alpha);
+     return {(1 + cosine) * .5 * scale, -(1 + cosine) * scale,
+             (1 + cosine) * .5 * scale, -2 * cosine * scale, (1 - alpha) * scale};
++}
++// Private off-anchor generalization: nominal RBJ Float high-pass design.
++Coefficients nominalFloatHp(double rate,float frequency) {
++    const float w=2.f*static_cast<float>(pi)*frequency/static_cast<float>(rate);
++    const float cosine=std::cos(w), alpha=std::sin(w)/(2.f*(2.f/3.f));
++    const float scale=1.f/(1.f+alpha);
++    const float b0=(1.f+cosine)*.5f*scale;
++    return {b0,-2.f*b0,b0,-2.f*cosine*scale,(1.f-alpha)*scale};
+ }
+ double colorFrequency(double color) {
+     if (color <= 0) return 40;
+@@ -229,6 +237,10 @@
+             parameters[i] = std::fma(fraction, anchors[lower + 1][i] - anchors[lower][i], anchors[lower][i]);
+         highpassTarget[0] = highpass(sampleRate, parameters[0], parameters[1]);
+         highpassTarget[1] = highpass(sampleRate, parameters[2], parameters[3]);
++        if(std::abs(sampleRate-44100.)>=.5 && std::abs(sampleRate-48000.)>=.5 && std::abs(sampleRate-96000.)>=.5) {
++            highpassTarget[0]=nominalFloatHp(sampleRate,20.f);
++            highpassTarget[1]=nominalFloatHp(sampleRate,30.f);
++        }
+         linearGain = db(parameters[4]);
+         if(std::abs(sampleRate-44100.)<.5 || std::abs(sampleRate-48000.)<.5 || std::abs(sampleRate-96000.)<.5)
+             linearGain=double(fatstackMath::decibels(1.f))*limiterUnityGain;
+@@ -365,7 +377,7 @@
+ 
+                 for(int ch=0;ch<2;++ch)for(int n=0;n<count;++n) {
+                     filters[ch][stage].c=stage<2?p[n].hp[stage]:p[n].eq;
+-                    b[ch][n]=!awake?a[ch][n]:(stage<2 && identifiedHpPair)
++                    b[ch][n]=!awake?a[ch][n]:(stage<2)
+                         ?filters[ch][stage].processMeasured(static_cast<float>(a[ch][n]))
+                         :(stage==2 && identifiedHpPair)
+                             ?filters[ch][stage].processUnityAware(a[ch][n])

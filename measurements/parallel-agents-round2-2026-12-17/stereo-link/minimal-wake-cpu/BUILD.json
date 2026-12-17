@@ -1,0 +1,68 @@
+{
+  "models": [
+    {
+      "label": "H0",
+      "command": [
+        "/Library/Developer/CommandLineTools/usr/bin/clang++",
+        "-std=c++17",
+        "-O3",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-fno-associative-math",
+        "-nostdinc++",
+        "-isysroot",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+        "-isystem",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+        "-I/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/framework",
+        "-fvisibility=hidden",
+        "-dynamiclib",
+        "/Users/cnolet/Documents/New project 2/fatstack-parallel-round2-20261217/stereo-link/minimal-wake-cpu/H0/model.cpp",
+        "-o",
+        "/Users/cnolet/Documents/New project 2/fatstack-parallel-round2-20261217/stereo-link/minimal-wake-cpu/H0/plugin.dylib"
+      ],
+      "library_sha256": "9788eca97d2dd53e2aa5716274bd2118e084e42eec701222bc0c95932641e1c4"
+    },
+    {
+      "label": "H1",
+      "command": [
+        "/Library/Developer/CommandLineTools/usr/bin/clang++",
+        "-std=c++17",
+        "-O3",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-fno-associative-math",
+        "-nostdinc++",
+        "-isysroot",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+        "-isystem",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+        "-I/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/framework",
+        "-fvisibility=hidden",
+        "-dynamiclib",
+        "/Users/cnolet/Documents/New project 2/fatstack-parallel-round2-20261217/stereo-link/minimal-wake-cpu/H1/model.cpp",
+        "-o",
+        "/Users/cnolet/Documents/New project 2/fatstack-parallel-round2-20261217/stereo-link/minimal-wake-cpu/H1/plugin.dylib"
+      ],
+      "library_sha256": "e2ebb2d9b0035ff2191e2c3cc2c4d2ae0f1c1920058f49979c55dfa5ef207ee7"
+    }
+  ],
+  "harness_command": [
+    "/Library/Developer/CommandLineTools/usr/bin/clang++",
+    "-std=c++17",
+    "-O3",
+    "-fno-fast-math",
+    "-ffp-contract=off",
+    "-fno-associative-math",
+    "-nostdinc++",
+    "-isysroot",
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+    "-isystem",
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+    "-I/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/framework",
+    "/Users/cnolet/Documents/New project 2/fatstack-parallel-round2-20261217/stereo-link/minimal-wake-cpu/benchmark.cpp",
+    "-o",
+    "/Users/cnolet/Documents/New project 2/fatstack-parallel-round2-20261217/stereo-link/minimal-wake-cpu/benchmark"
+  ],
+  "harness_sha256": "0f34d5a9f23b6bb9e6d26a57fab16c48c33c54b00ec3fc6be865f45e03934f7b"
+}

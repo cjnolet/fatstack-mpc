@@ -1,0 +1,8 @@
+{
+  "hypothesis": "Two independent channel envelopes with inherited attack/release followed by maximum for one shared stereo gain reduction, replacing one envelope of the instantaneous channel maximum. All detector level/scalar/threshold/makeup/power constants, clocks, channel audio processing and reset rules otherwise unchanged.",
+  "prior_review": "Bounded search of tools/research*.py and V8/V10/V11 source/reports found no exact independent-envelope topology trial. Prior squared-power/gain-domain/pre-envelope and ratio precision trials are distinct. This is not a private implementation claim.",
+  "selection": "163 existing records:107 exact H2-cache controls from prior round plus56 legacy unequal-stereo, cross-channel-key release and drum-loop records at selected settings. No fresh reference, reserved set or held-out claim.",
+  "gate": "Every prior H0 cache must match whole output words. All outputs finite. Require no strict full stereo RMS or peak regression and no lost1e-6 pass on any audio record; at least1percent lower mean RMS on legacy_stereo to call promising. Otherwise reject without variant.",
+  "primary": "Every original stereo frame, prefixes, events and tails; no fitted gain, alignment, trim or normalization. Gain encoding from old legacy range adapted to matched physical dB; rounding retained.",
+  "controls": "One-key v8/v11 and silence are negative controls. Mono/dual-mono identity is an algebraic expectation; generic independent stereo can diverge and every change remains in scores."
+}
