@@ -1,0 +1,8 @@
+{
+  "source_fixed": "Main H0bebede + final H1c655; no fourth graph, no compiler/instruction retuning. Existing actual-SDK ABI harness pattern adapted to exactly earlier scalar schedule.",
+  "scope": "Native actual SDK VST2 ABI processReplacing, real hoststub processlevel2. Includes SDK wrapper/internalProcess but not JUCE, oversampling or MPC hardware.",
+  "schedule": "25conditions rates44100/48000/96000/192000/384000 x prefixes.005/.02/.08/.25/.75s floored to32frames, block32;7pairedreps, alternating H0/H1 order; freshplugin each observation. InitialOutput0dB/F0/C0/G0, positive-zero quiet prefix, F100/G+12 immediately before firsthot constantL.137/R-.193. No additional posttargetquietcallback.",
+  "gate_before_metrics": "All350 retained full timed stereo32frame arrays must equal corresponding scalarcpu/audio.npy words. Exact readbacks, allfinite, actualABI,zero declaredlatency required. If containment fails, reportBLOCKED and no deadline metrics.",
+  "timing_gate": "After exact containment only: all7maxima per25candidate conditions <=32/rate nominaldeadline. No half-headroom gate declared. Every rawobservation/output retained, no pruning or retries.",
+  "limits": "One frozen run only. Finite sampled native ABI performance screen, no scheduling robustness, exhaustive realtime, JUCE/wrapper-oversampling/MPC safety or product promotion."
+}

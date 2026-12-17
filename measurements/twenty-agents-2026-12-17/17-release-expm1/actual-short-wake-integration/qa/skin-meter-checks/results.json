@@ -1,0 +1,74 @@
+{
+  "status": "PASS",
+  "source_changed_during_checks": false,
+  "source_files_sha256": {
+    "plugins/Fatstack/src/Fatstack.cpp": "c655edd3a7a0c4687ef8408e7b8e6c51e4543b8b76605ec5af94f9e021452be6",
+    "plugins/Fatstack/src/FastApproxMath.h": "045045860b5fbb610c57577b8781e4450ddf5c80eace18657dce2f45b2df6ed4",
+    "mpc-skin/plugins/Fatstack/src/Fatstack.cpp": "5599d3fc8865cd35aa375d740ec2fe7803d89acab61b91c1aa6590dee40e76a2",
+    "mpc-skin/plugins/Fatstack/src/FatstackCore.h": "97809636a548cc3910af74f6fe1573b08f95eeffacd090562961a7a51d309d67",
+    "mpc-skin/plugins/Fatstack/src/FastApproxMath.h": "045045860b5fbb610c57577b8781e4450ddf5c80eace18657dce2f45b2df6ed4",
+    "mpc-skin/plugins/Fatstack/plugin.json": "fce950d2bec2778da995a817fc2ae3cfc38471cf0ff75bda549783ff6d1981e1",
+    "mpc-skin/CORE-SYNC.json": "82bbde7e62b54159fcb32ee88197c6928abb3f63b0074aafcbfdf53257473fd4",
+    "mpc-skin/sync_core.py": "5774793409bfafae924ada8d493cdf5e91b931b6a805f6424298d8d6d890dc98",
+    "mpc-skin/tests/autogain.cpp": "905e38a33911f98780f2b0c836fd58b13db96e548b62182206b3e28b5678c815",
+    "mpc-skin/tests/canonical_bridge.cpp": "220d200f9a83753298a99aa624f93a31cf00206dcb45172deb1ce36a6f4bb530",
+    "mpc-skin/tests/core_parity.cpp": "7f771e648a7a8bcbed3aa832d4704e86974154542fa8eec0ac0d8f1817453785",
+    "mpc-skin/tests/features.cpp": "a9233abce84b096cf2ff134198e9bc8e9388836aaa55732aff596a7cae73277d",
+    "mpc-skin/tests/meter_clipping.cpp": "7bfb4bdc13f3cc80c43d7835fcea827fd74cf76fc3de6f219178402122a8f5e4",
+    "mpc-skin/tests/meter_idle.cpp": "dd9f49fb7ab15fdfed88171e288831811d87e4263017b42cdee7b5668bfaae35",
+    "mpc-skin/tests/meter_notifications.cpp": "c5697e2fd1700f9b68f372ac81b01f5fb1cf7765dd474295a7df5079a04d64de",
+    "mpc-skin/tests/oversampling_menu_host.cpp": "73e7471f5a4aab39b219eb634ab7637689ee1c94b734c7b2a2909d1913f8504f",
+    "mpc-skin/tests/preset_host.cpp": "3ac938d5d2332e0dd9746a3609abd8786fc1d5247bdd3c557994cba0650cf5df",
+    "mpc-skin/tests/core_sync.py": "17dc464b4db50c245dcf99c6d488f424c1a120fae4932fd5bdbfca2cf8ce6075",
+    "mpc-skin/tests/meter_aware_host.py": "4ec5839faa46c2661cdcd30da67104e0677f642cd258c983d8bfb48854bb7092",
+    "mpc-skin/tests/run_core_checks.py": "f8f69f1cc9b1c37e6f1384b09a2decc50b8f02dccf26333fc6a4774b03286d3f",
+    "mpc-skin/tests/run_menu_checks.py": "f80dc73ce5970127d0196574c2d8a4604a485dceb441f0758854671c137f0e9d",
+    "mpc-skin/tests/run_plugin_hosts.py": "b7aeabfbfe7c212ae84d3579b829c06466de8d0134da9b13552d830d6611bfa2",
+    "mpc-skin/tests/skin_regressions.py": "60c452a2700edff94e9ec25da9f4034e01d7459220761deb4044483fd4080888"
+  },
+  "wrapper_package_version": "0.2.19",
+  "checks": [
+    {
+      "test": "skin",
+      "commands": [
+        [
+          "/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/.sdk-tools/zigenv/bin/python",
+          "/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/17-release-expm1/actual-short-wake-integration/qa/project/mpc-skin/tests/skin_regressions.py"
+        ]
+      ],
+      "exit_codes": [
+        0
+      ],
+      "elapsed_seconds": 0.7430088749970309,
+      "status": "PASS"
+    },
+    {
+      "test": "meter_clipping",
+      "commands": [
+        [
+          "clang++",
+          "-std=c++17",
+          "-O2",
+          "-ffp-contract=off",
+          "-fsanitize=address,undefined",
+          "-fno-omit-frame-pointer",
+          "-isystem",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+          "-I/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/framework",
+          "/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/17-release-expm1/actual-short-wake-integration/qa/project/mpc-skin/tests/meter_clipping.cpp",
+          "-o",
+          "/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/fatstack-core-checks-5cwongwq/meter_clipping"
+        ],
+        [
+          "/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/fatstack-core-checks-5cwongwq/meter_clipping"
+        ]
+      ],
+      "exit_codes": [
+        0,
+        0
+      ],
+      "elapsed_seconds": 3.6264218329743017,
+      "status": "PASS"
+    }
+  ]
+}

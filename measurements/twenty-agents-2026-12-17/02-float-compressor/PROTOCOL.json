@@ -1,0 +1,7 @@
+{
+  "candidate": "One isolated supported-rate compressor audio path: Float32 input word, Float32 reduction multiply, Float32 raw makeup multiply. Same identifiedHpPair guard as H2; detector, envelope, control, parameter mapping, filters, limiter untouched. Finite ordinary inputs avoid float overflow; full outputs must be finite.",
+  "selection": "114 existing known matching-input records; source-main-compatible H1_case physical Gain mapping from prior minimal-wake study. No new unseen claims.",
+  "gates": "H0 must equal all114 current-main goldens word-exact. All outputs finite. Every complete record raw stereo RMS and peak must not regress and numeric 1e-6 pass count must not fall; any regression rejects promotion.",
+  "primary": "Complete raw recordings without gain fitting, alignment, trim or normalization. All regressions and arrays retained.",
+  "scope": "Private native actual-source bounded selection; no product/Git/device/install changes, no proprietary inspection or sealed data."
+}

@@ -1,0 +1,17 @@
+{
+  "hypothesis": "Use existing public active double(fatstackMath::decibels(1.f))*limiterUnityGain scalar at every rate instead of interpolated near-1dB calibration outside 44.1/48/96kHz.",
+  "one_candidate_only": true,
+  "baseline_raw_sha256": "bebedec73e662b133d753cf9fd158788d7734a311f5c66e1614b392fe77102dd",
+  "unchanged": "HP coefficients, HP precision, Gain/Color/dynamics/limiter processing and smoothing",
+  "known_selection": "All records already collected; prior sample-rate evidence motivated hypothesis. No independent validation claim.",
+  "gates": [
+    "All 8 offanchor fullraw stereo RMS and max nonregressions",
+    "All 8 anchor control H0/H1 exact words",
+    "Exact H0 main114 golden parity",
+    "Every shared regression retained; no lost pass or worsened RMS/max"
+  ],
+  "scoring": "Complete raw stereo, no fitting, alignment, normalization, trimming, or per-rate correction tables",
+  "source_records": "/Users/cnolet/Documents/New project 2/fatstack-parallel-round2-20261217/sample-rates/RECORDS.json",
+  "source_records_sha256": "bbfa3656bb0ccbe4fa87b36f586750a55b9f191653775d41e7a5686da452d703",
+  "script_sha256": "046fd409bd410accf3628112f9409a19b5551c1067d5720ecb55aa162ddeccd4"
+}

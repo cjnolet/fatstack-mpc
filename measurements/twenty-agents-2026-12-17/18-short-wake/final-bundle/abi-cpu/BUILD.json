@@ -1,0 +1,68 @@
+{
+  "models": [
+    {
+      "label": "H0",
+      "command": [
+        "/Library/Developer/CommandLineTools/usr/bin/clang++",
+        "-std=c++17",
+        "-O3",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-fno-associative-math",
+        "-nostdinc++",
+        "-isysroot",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+        "-isystem",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+        "-I/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/framework",
+        "-fvisibility=hidden",
+        "-dynamiclib",
+        "/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/18-short-wake/final-bundle/abi-cpu/H0/model.cpp",
+        "-o",
+        "/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/18-short-wake/final-bundle/abi-cpu/H0/plugin.dylib"
+      ],
+      "sha256": "7f8cc824f3aae6e62071f9f7bd31d77d2617c3db42cb050a88df8b12fb1b0073"
+    },
+    {
+      "label": "H1",
+      "command": [
+        "/Library/Developer/CommandLineTools/usr/bin/clang++",
+        "-std=c++17",
+        "-O3",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-fno-associative-math",
+        "-nostdinc++",
+        "-isysroot",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+        "-isystem",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+        "-I/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/framework",
+        "-fvisibility=hidden",
+        "-dynamiclib",
+        "/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/18-short-wake/final-bundle/abi-cpu/H1/model.cpp",
+        "-o",
+        "/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/18-short-wake/final-bundle/abi-cpu/H1/plugin.dylib"
+      ],
+      "sha256": "8e06d5dd96e2bd63042f14a7e7aced64ab777c185afb0c495302d7074e963e56"
+    }
+  ],
+  "harness_command": [
+    "/Library/Developer/CommandLineTools/usr/bin/clang++",
+    "-std=c++17",
+    "-O3",
+    "-fno-fast-math",
+    "-ffp-contract=off",
+    "-fno-associative-math",
+    "-nostdinc++",
+    "-isysroot",
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+    "-isystem",
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+    "-I/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/framework",
+    "/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/18-short-wake/final-bundle/abi-cpu/benchmark.cpp",
+    "-o",
+    "/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/18-short-wake/final-bundle/abi-cpu/benchmark"
+  ],
+  "harness_sha256": "d326c26939fa41e46da209dd0750756d6a6d5b8e8e8cb4bb6fa29785ee2d0d71"
+}

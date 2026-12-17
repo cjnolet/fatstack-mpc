@@ -1,0 +1,17 @@
+{
+  "hypothesis": "Current-main coefficient-storage precision only: round nominal recovered attack .00839442 to binary32, then widen to double. No fit or new identification.",
+  "old_attack": 0.00839442,
+  "new_attack": 0.008394420146942139,
+  "changes": [
+    "Only attack initialization expression changes; double envelope, update expression, release, threshold, ratio, pow, scalars, audio and all clocks remain unchanged."
+  ],
+  "prior_review": {
+    "v8": "Dynamics isolation and temporal separation retained .00839442 and did not establish unique exact attack arithmetic; stage-rounding warned startup localization does not justify attack retune.",
+    "v10": "BOUNDS-REPORT and bounded_identification_v2.py compare current literal against 2.69 ms double-decay and float-decay (.008394241333007812); these are distinct from nominal literal float storage. Float-envelope work is also distinct.",
+    "duplicate_search": "Searched v8/v10 and retained measurements/current experiment trees for float(.00839442), float32(.00839442), and .00839442f: no exact current-main coefficient-only variant found."
+  },
+  "selection": "All shared141 are known selection records, not unseen validation. Exact current-main114 H0 caches required.",
+  "gate": "Reject any fullraw RMS/peak regression or lost 1e-6 pass. Preserve every output, channel/stereo metric, finite check, patch and hashes.",
+  "prohibited": "No fitting, gain, alignment, trimming, recording corrections, shared/product/Git/device mutation or additional candidate.",
+  "evaluator_sha256": "75681a61209890ea08c1d4124a37c3948b1052d0d291f16bd02e743a72bb27a7"
+}

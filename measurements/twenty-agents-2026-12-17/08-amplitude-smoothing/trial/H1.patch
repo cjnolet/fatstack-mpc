@@ -1,0 +1,59 @@
+--- current main H0
++++ private candidate H1
+@@ -116,10 +116,10 @@
+     if (color <= 0) return 40;
+     return 40.f + 6680.f * fatstackMath::pow(static_cast<float>(color), 3.219f);
+ }
+-Coefficients colorFilter(double rate, double frequency, double gainDb) {
++Coefficients colorFilter(double rate, double frequency, double powerGain) {
+     // Measured constant-bandwidth peak; formulas follow the RBJ EQ cookbook.
+     const double w = 2 * pi * std::min(frequency, rate * .45) / rate, sine = std::sin(w), cosine = std::cos(w);
+-    const double amplitude = std::pow(10.0, gainDb / 40);
++    const double amplitude = std::sqrt(powerGain);
+     const double alpha = sine * std::sinh((std::log(2.0) / 2) * 1.893 * w / sine);
+     const double scale = 1 / (1 + alpha / amplitude);
+     return {(1 + alpha * amplitude) * scale, -2 * cosine * scale,
+@@ -260,7 +260,7 @@
+         }
+         makeupDbState = 1;
+         kneeState = .9f;
+-        colorGainState = 0; inputGainState = 0;
++        colorPowerState = 1; inputGainState = 0;
+         colorFrequencyState = 40;
+         outputGain = db(value(0));
+     }
+@@ -270,6 +270,7 @@
+         const double fatness=std::clamp(value(1)*.01,0.0,1.0);
+         const double color=std::clamp(value(2)*.01,0.0,1.0);
+         const double targetFrequency=colorFrequency(color), targetColorGain=8*color;
++        const float targetColorPower=static_cast<float>(std::pow(10.0, static_cast<float>(targetColorGain) / 20.0));
+         const double targetInputGain=value(3), targetOutput=db(value(0));
+         const float targetMakeupDb=1.f+39.f*static_cast<float>(fatness);
+         const float targetKnee=.9f+.1f*static_cast<float>(color);
+@@ -291,14 +292,14 @@
+             for(int n=0;n<count;++n) {
+                 kneeState=smoothFloat(kneeState,targetKnee,controlDecay);
+                 colorFrequencyState=smoothFloat(colorFrequencyState,static_cast<float>(targetFrequency),controlDecay);
+-                colorGainState=smoothFloat(colorGainState,static_cast<float>(targetColorGain),controlDecay);
++                colorPowerState=smoothFloat(colorPowerState,targetColorPower,controlDecay);
+                 outputGain+=smooth*(targetOutput-outputGain);
+                 if((frameCount&31u)==0) {
+                     colorStart=colorEnd;
+-                    colorEnd=colorFilter(sampleRate,colorFrequencyState,colorGainState);
++                    colorEnd=colorFilter(sampleRate,colorFrequencyState,colorPowerState);
+                 }
+                 if(newActivation && n==0)
+-                    colorStart=colorEnd=colorFilter(sampleRate,colorFrequencyState,colorGainState);
++                    colorStart=colorEnd=colorFilter(sampleRate,colorFrequencyState,colorPowerState);
+                 p[n].eq=interpolate(colorStart,colorEnd,double(frameCount&31u)/32);
+                 for(int k=0;k<2;++k) {
+                     p[n].hp[k]=highpassTarget[k];
+@@ -414,7 +415,7 @@
+     Coefficients highpassInitial, colorStart, colorEnd;
+     double sampleRate = 44100, smooth = .001, controlSmooth = .002, attack = .005, release = .001, envelope = 0;
+     double outputGain = 1, linearGain = 1.1219815517;
+-    float inputGainState = 0, colorFrequencyState = 40, colorGainState = 0, makeupDbState = 1, controlDecay = .99773406982421875f;
++    float inputGainState = 0, colorFrequencyState = 40, colorPowerState = 1, makeupDbState = 1, controlDecay = .99773406982421875f;
+     float kneeState = .9f;
+     float thresholdState = 1;
+     uint64_t frameCount = 0;

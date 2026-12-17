@@ -1,0 +1,15 @@
+--- current-main-bebedec7
++++ isolated-double-color-fma
+@@ -101,7 +101,11 @@
+     }
+ 
+     double process(double x) {
+-        const double y = c.b0 * x + c.b1 * x1 + c.b2 * x2 - c.a1 * y1 - c.a2 * y2;
++        double y = c.b1 * x1;
++        y = std::fma(c.b0, x, y);
++        y = std::fma(c.b2, x2, y);
++        y = std::fma(-c.a1, y1, y);
++        y = std::fma(-c.a2, y2, y);
+         x2 = x1; x1 = x; y2 = y1; y1 = y;
+         return y;
+     }

@@ -1,0 +1,1069 @@
+{
+  "all_actual_gates_pass": true,
+  "compatibility_validators": [
+    {
+      "model": "H0",
+      "command": [
+        "/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/17-release-expm1/actual-short-wake-integration/H0/build2/FatstackValidate_artefacts/Release/FatstackValidate",
+        "/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/17-release-expm1/actual-short-wake-integration/H0/build2/FATSTACK_artefacts/Release/VST3/Fatstack.vst3"
+      ],
+      "returncode": 0
+    },
+    {
+      "model": "H1",
+      "command": [
+        "/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/17-release-expm1/actual-short-wake-integration/H1/build2/FatstackValidate_artefacts/Release/FatstackValidate",
+        "/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/17-release-expm1/actual-short-wake-integration/H1/build2/FATSTACK_artefacts/Release/VST3/Fatstack.vst3"
+      ],
+      "returncode": 0
+    }
+  ],
+  "records": 18,
+  "all_native_actual_words_exact": false,
+  "rows": [
+    {
+      "index": 0,
+      "record": {
+        "index": 0,
+        "id": "r44100/p256/F50_before1/expired_wake",
+        "rate": 44100,
+        "block": 128,
+        "role": "expired_wake",
+        "input": "/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/18-short-wake/fresh/input-44100-256/expired_wake.wav",
+        "reference": "/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/18-short-wake/fresh/reference-44100-256/F50_before1/expired_wake.wav",
+        "initial": [
+          0.8,
+          0.0,
+          0.0,
+          0.5
+        ],
+        "events": [
+          {
+            "frame": 255,
+            "values": [
+              0.8,
+              0.5,
+              0.0,
+              0.5
+            ]
+          }
+        ],
+        "wake_frame": 256,
+        "frames": 30242,
+        "fatness": 50,
+        "event_lead_frames": 1
+      },
+      "models": {
+        "H0": {
+          "path": "/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/17-release-expm1/actual-short-wake-integration/audio/H0/input-44100-256/F50_before1/expired_wake.wav",
+          "peak_FS": 0.5178162753582001,
+          "rms_FS": 0.021763509887242457,
+          "pass_1e_6": false,
+          "native_words_exact": false,
+          "native_max_difference_FS": 2.2737367544323206e-13,
+          "native_rms_difference_FS": 9.245277043811683e-16,
+          "raw_sha256": "181a7b94383c2665ebc749f784f121d9498b6b1bbac1d160f345b221fc461751"
+        },
+        "H1": {
+          "path": "/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/17-release-expm1/actual-short-wake-integration/audio/H1/input-44100-256/F50_before1/expired_wake.wav",
+          "peak_FS": 3.510713577270508e-05,
+          "rms_FS": 1.576583057614567e-06,
+          "pass_1e_6": false,
+          "native_words_exact": false,
+          "native_max_difference_FS": 2.2737367544323206e-13,
+          "native_rms_difference_FS": 9.245277043811683e-16,
+          "raw_sha256": "a4e3dac9f87f5fdcdd21bb71c08a30a4100c08b3abcedb39234b8fd198eb65b1"
+        }
+      },
+      "nonregression": true,
+      "target_improvement": true,
+      "negativecontrol_exact": true
+    },
+    {
+      "index": 1,
+      "record": {
+        "index": 1,
+        "id": "r44100/p256/F100_before65/expired_wake",
+        "rate": 44100,
+        "block": 128,
+        "role": "expired_wake",
+        "input": "/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/18-short-wake/fresh/input-44100-256/expired_wake.wav",
+        "reference": "/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/18-short-wake/fresh/reference-44100-256/F100_before65/expired_wake.wav",
+        "initial": [
+          0.8,
+          0.0,
+          0.0,
+          0.5
+        ],
+        "events": [
+          {
+            "frame": 191,
+            "values": [
+              0.8,
+              1.0,
+              0.0,
+              0.5
+            ]
+          }
+        ],
+        "wake_frame": 256,
+        "frames": 30242,
+        "fatness": 100,
+        "event_lead_frames": 65
+      },
+      "models": {
+        "H0": {
+          "path": "/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/17-release-expm1/actual-short-wake-integration/audio/H0/input-44100-256/F100_before65/expired_wake.wav",
+          "peak_FS": 0.6897076070308685,
+          "rms_FS": 0.023029702039893473,
+          "pass_1e_6": false,
+          "native_words_exact": true,
+          "native_max_difference_FS": 0.0,
+          "native_rms_difference_FS": 0.0,
+          "raw_sha256": "ea701c55917c67acbb7472d9746e514eafd7ffe10d68a5951020efbff5fb43d9"
+        },
+        "H1": {
+          "path": "/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/17-release-expm1/actual-short-wake-integration/audio/H1/input-44100-256/F100_before65/expired_wake.wav",
+          "peak_FS": 6.628036499023438e-05,
+          "rms_FS": 3.621302890160481e-06,
+          "pass_1e_6": false,
+          "native_words_exact": true,
+          "native_max_difference_FS": 0.0,
+          "native_rms_difference_FS": 0.0,
+          "raw_sha256": "9da31b1a9ae479f875035a7dbde240e6b613d432ed9409f237d17ff78ae975e1"
+        }
+      },
+      "nonregression": true,
+      "target_improvement": true,
+      "negativecontrol_exact": true
+    },
+    {
+      "index": 2,
+      "record": {
+        "index": 2,
+        "id": "r44100/p8192/F50_before1/expired_wake",
+        "rate": 44100,
+        "block": 128,
+        "role": "expired_wake",
+        "input": "/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/18-short-wake/fresh/input-44100-8192/expired_wake.wav",
+        "reference": "/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/18-short-wake/fresh/reference-44100-8192/F50_before1/expired_wake.wav",
+        "initial": [
+          0.8,
+          0.0,
+          0.0,
+          0.5
+        ],
+        "events": [
+          {
+            "frame": 8191,
+            "values": [
+              0.8,
+              0.5,
+              0.0,
+              0.5
+            ]
+          }
+        ],
+        "wake_frame": 8192,
+        "frames": 30242,
+        "fatness": 50,
+        "event_lead_frames": 1
+      },
+      "models": {
+        "H0": {
+          "path": "/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/17-release-expm1/actual-short-wake-integration/audio/H0/input-44100-8192/F50_before1/expired_wake.wav",
+          "peak_FS": 0.8419925421476364,
+          "rms_FS": 0.0380286330993371,
+          "pass_1e_6": false,
+          "native_words_exact": false,
+          "native_max_difference_FS": 1.4551915228366852e-11,
+          "native_rms_difference_FS": 5.917028269983284e-14,
+          "raw_sha256": "1e93a0c5425cea282a0a7fe8430ae8a3ed9f086216343474442e3dfa0dbe6d9f"
+        },
+        "H1": {
+          "path": "/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/17-release-expm1/actual-short-wake-integration/audio/H1/input-44100-8192/F50_before1/expired_wake.wav",
+          "peak_FS": 1.329183578491211e-05,
+          "rms_FS": 4.6197975390281654e-07,
+          "pass_1e_6": false,
+          "native_words_exact": false,
+          "native_max_difference_FS": 1.4551915228366852e-11,
+          "native_rms_difference_FS": 5.917028269983284e-14,
+          "raw_sha256": "9e761ca1cee1f0c61168f22e6c4e69cfbe882517e819d57629f16e95741ecac3"
+        }
+      },
+      "nonregression": true,
+      "target_improvement": true,
+      "negativecontrol_exact": true
+    },
+    {
+      "index": 3,
+      "record": {
+        "index": 3,
+        "id": "r44100/p8192/F50_before1/continuous",
+        "rate": 44100,
+        "block": 128,
+        "role": "continuous",
+        "input": "/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/18-short-wake/fresh/input-44100-8192/continuous.wav",
+        "reference": "/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/18-short-wake/fresh/reference-44100-8192/F50_before1/continuous.wav",
+        "initial": [
+          0.8,
+          0.0,
+          0.0,
+          0.5
+        ],
+        "events": [
+          {
+            "frame": 8191,
+            "values": [
+              0.8,
+              0.5,
+              0.0,
+              0.5
+            ]
+          }
+        ],
+        "wake_frame": 8192,
+        "frames": 30242,
+        "fatness": 50,
+        "event_lead_frames": 1
+      },
+      "models": {
+        "H0": {
+          "path": "/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/17-release-expm1/actual-short-wake-integration/audio/H0/input-44100-8192/F50_before1/continuous.wav",
+          "peak_FS": 5.960464477539063e-08,
+          "rms_FS": 1.2525048172673213e-08,
+          "pass_1e_6": true,
+          "native_words_exact": false,
+          "native_max_difference_FS": 1.1641532182693481e-10,
+          "native_rms_difference_FS": 4.734166975812275e-13,
+          "raw_sha256": "e39e17c07c17b5a3ce42e412022bcb7b581a9f119471dafef92f311467c7239b"
+        },
+        "H1": {
+          "path": "/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/17-release-expm1/actual-short-wake-integration/audio/H1/input-44100-8192/F50_before1/continuous.wav",
+          "peak_FS": 5.960464477539063e-08,
+          "rms_FS": 1.2525048172673213e-08,
+          "pass_1e_6": true,
+          "native_words_exact": false,
+          "native_max_difference_FS": 1.1641532182693481e-10,
+          "native_rms_difference_FS": 4.734166975812275e-13,
+          "raw_sha256": "e39e17c07c17b5a3ce42e412022bcb7b581a9f119471dafef92f311467c7239b"
+        }
+      },
+      "nonregression": true,
+      "target_improvement": true,
+      "negativecontrol_exact": true
+    },
+    {
+      "index": 4,
+      "record": {
+        "index": 4,
+        "id": "r44100/p8192/F100_before65/expired_wake",
+        "rate": 44100,
+        "block": 128,
+        "role": "expired_wake",
+        "input": "/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/18-short-wake/fresh/input-44100-8192/expired_wake.wav",
+        "reference": "/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/18-short-wake/fresh/reference-44100-8192/F100_before65/expired_wake.wav",
+        "initial": [
+          0.8,
+          0.0,
+          0.0,
+          0.5
+        ],
+        "events": [
+          {
+            "frame": 8127,
+            "values": [
+              0.8,
+              1.0,
+              0.0,
+              0.5
+            ]
+          }
+        ],
+        "wake_frame": 8192,
+        "frames": 30242,
+        "fatness": 100,
+        "event_lead_frames": 65
+      },
+      "models": {
+        "H0": {
+          "path": "/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/17-release-expm1/actual-short-wake-integration/audio/H0/input-44100-8192/F100_before65/expired_wake.wav",
+          "peak_FS": 0.9579687602818012,
+          "rms_FS": 0.06644003217838201,
+          "pass_1e_6": false,
+          "native_words_exact": false,
+          "native_max_difference_FS": 2.9103830456733704e-11,
+          "native_rms_difference_FS": 1.2198708639163205e-13,
+          "raw_sha256": "b6f46dec2ca26028c33c95e516a476a4df2d1b9c4564188c794bdb368085e05a"
+        },
+        "H1": {
+          "path": "/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/17-release-expm1/actual-short-wake-integration/audio/H1/input-44100-8192/F100_before65/expired_wake.wav",
+          "peak_FS": 2.0265579223632812e-05,
+          "rms_FS": 1.7094990872102821e-06,
+          "pass_1e_6": false,
+          "native_words_exact": false,
+          "native_max_difference_FS": 2.8421709430404007e-13,
+          "native_rms_difference_FS": 1.1556596304764601e-15,
+          "raw_sha256": "08ce9bdd7f6a776da8b39ac0b797e562ca8051254dc5090b23a1d8d5ca31765c"
+        }
+      },
+      "nonregression": true,
+      "target_improvement": true,
+      "negativecontrol_exact": true
+    },
+    {
+      "index": 5,
+      "record": {
+        "index": 5,
+        "id": "r44100/p8192/F100_before65/continuous",
+        "rate": 44100,
+        "block": 128,
+        "role": "continuous",
+        "input": "/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/18-short-wake/fresh/input-44100-8192/continuous.wav",
+        "reference": "/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/18-short-wake/fresh/reference-44100-8192/F100_before65/continuous.wav",
+        "initial": [
+          0.8,
+          0.0,
+          0.0,
+          0.5
+        ],
+        "events": [
+          {
+            "frame": 8127,
+            "values": [
+              0.8,
+              1.0,
+              0.0,
+              0.5
+            ]
+          }
+        ],
+        "wake_frame": 8192,
+        "frames": 30242,
+        "fatness": 100,
+        "event_lead_frames": 65
+      },
+      "models": {
+        "H0": {
+          "path": "/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/17-release-expm1/actual-short-wake-integration/audio/H0/input-44100-8192/F100_before65/continuous.wav",
+          "peak_FS": 3.6835670471191406e-05,
+          "rms_FS": 2.2395797680185047e-06,
+          "pass_1e_6": false,
+          "native_words_exact": false,
+          "native_max_difference_FS": 2.9802322387695312e-08,
+          "native_rms_difference_FS": 1.2117994111763367e-10,
+          "raw_sha256": "378b95eecc4b4fa619ea19d36e5e6fdc36468c136d3e196fc41878aec66e2a1c"
+        },
+        "H1": {
+          "path": "/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/17-release-expm1/actual-short-wake-integration/audio/H1/input-44100-8192/F100_before65/continuous.wav",
+          "peak_FS": 3.6835670471191406e-05,
+          "rms_FS": 2.2395797680185047e-06,
+          "pass_1e_6": false,
+          "native_words_exact": false,
+          "native_max_difference_FS": 2.9802322387695312e-08,
+          "native_rms_difference_FS": 1.2117994111763367e-10,
+          "raw_sha256": "378b95eecc4b4fa619ea19d36e5e6fdc36468c136d3e196fc41878aec66e2a1c"
+        }
+      },
+      "nonregression": true,
+      "target_improvement": true,
+      "negativecontrol_exact": true
+    },
+    {
+      "index": 6,
+      "record": {
+        "index": 6,
+        "id": "r48000/p256/F50_before1/expired_wake",
+        "rate": 48000,
+        "block": 128,
+        "role": "expired_wake",
+        "input": "/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/18-short-wake/fresh/input-48000-256/expired_wake.wav",
+        "reference": "/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/18-short-wake/fresh/reference-48000-256/F50_before1/expired_wake.wav",
+        "initial": [
+          0.8,
+          0.0,
+          0.0,
+          0.5
+        ],
+        "events": [
+          {
+            "frame": 255,
+            "values": [
+              0.8,
+              0.5,
+              0.0,
+              0.5
+            ]
+          }
+        ],
+        "wake_frame": 256,
+        "frames": 32192,
+        "fatness": 50,
+        "event_lead_frames": 1
+      },
+      "models": {
+        "H0": {
+          "path": "/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/17-release-expm1/actual-short-wake-integration/audio/H0/input-48000-256/F50_before1/expired_wake.wav",
+          "peak_FS": 0.2034534215927124,
+          "rms_FS": 0.015628606215398837,
+          "pass_1e_6": false,
+          "native_words_exact": true,
+          "native_max_difference_FS": 0.0,
+          "native_rms_difference_FS": 0.0,
+          "raw_sha256": "0b37196dbaac216e4316a27753f0d7fb3d1d0efc926ead854a6597a40ff270f7"
+        },
+        "H1": {
+          "path": "/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/17-release-expm1/actual-short-wake-integration/audio/H1/input-48000-256/F50_before1/expired_wake.wav",
+          "peak_FS": 1.329183578491211e-05,
+          "rms_FS": 3.055866036037239e-07,
+          "pass_1e_6": false,
+          "native_words_exact": true,
+          "native_max_difference_FS": 0.0,
+          "native_rms_difference_FS": 0.0,
+          "raw_sha256": "105374df3695b3ca93d0a7a1389de40875c7cce48c77203170e42bbeedc11cf6"
+        }
+      },
+      "nonregression": true,
+      "target_improvement": true,
+      "negativecontrol_exact": true
+    },
+    {
+      "index": 7,
+      "record": {
+        "index": 7,
+        "id": "r48000/p256/F100_before65/expired_wake",
+        "rate": 48000,
+        "block": 128,
+        "role": "expired_wake",
+        "input": "/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/18-short-wake/fresh/input-48000-256/expired_wake.wav",
+        "reference": "/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/18-short-wake/fresh/reference-48000-256/F100_before65/expired_wake.wav",
+        "initial": [
+          0.8,
+          0.0,
+          0.0,
+          0.5
+        ],
+        "events": [
+          {
+            "frame": 191,
+            "values": [
+              0.8,
+              1.0,
+              0.0,
+              0.5
+            ]
+          }
+        ],
+        "wake_frame": 256,
+        "frames": 32192,
+        "fatness": 100,
+        "event_lead_frames": 65
+      },
+      "models": {
+        "H0": {
+          "path": "/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/17-release-expm1/actual-short-wake-integration/audio/H0/input-48000-256/F100_before65/expired_wake.wav",
+          "peak_FS": 0.5199527144432068,
+          "rms_FS": 0.025643989441758032,
+          "pass_1e_6": false,
+          "native_words_exact": true,
+          "native_max_difference_FS": 0.0,
+          "native_rms_difference_FS": 0.0,
+          "raw_sha256": "e0fd4635775fefa9e8e537ab952926c2acc849cdb30e2fd460465aef91accc54"
+        },
+        "H1": {
+          "path": "/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/17-release-expm1/actual-short-wake-integration/audio/H1/input-48000-256/F100_before65/expired_wake.wav",
+          "peak_FS": 4.5180320739746094e-05,
+          "rms_FS": 2.9278776777588545e-06,
+          "pass_1e_6": false,
+          "native_words_exact": false,
+          "native_max_difference_FS": 3.725290298461914e-09,
+          "native_rms_difference_FS": 1.4681524157510875e-11,
+          "raw_sha256": "d772d75e1fb7d73ddf16e82ba8455ef8bfe9a6eba0bb9ca57c757043dccb9463"
+        }
+      },
+      "nonregression": true,
+      "target_improvement": true,
+      "negativecontrol_exact": true
+    },
+    {
+      "index": 8,
+      "record": {
+        "index": 8,
+        "id": "r48000/p8192/F50_before1/expired_wake",
+        "rate": 48000,
+        "block": 128,
+        "role": "expired_wake",
+        "input": "/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/18-short-wake/fresh/input-48000-8192/expired_wake.wav",
+        "reference": "/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/18-short-wake/fresh/reference-48000-8192/F50_before1/expired_wake.wav",
+        "initial": [
+          0.8,
+          0.0,
+          0.0,
+          0.5
+        ],
+        "events": [
+          {
+            "frame": 8191,
+            "values": [
+              0.8,
+              0.5,
+              0.0,
+              0.5
+            ]
+          }
+        ],
+        "wake_frame": 8192,
+        "frames": 32192,
+        "fatness": 50,
+        "event_lead_frames": 1
+      },
+      "models": {
+        "H0": {
+          "path": "/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/17-release-expm1/actual-short-wake-integration/audio/H0/input-48000-8192/F50_before1/expired_wake.wav",
+          "peak_FS": 0.5143665745854378,
+          "rms_FS": 0.0227644827760928,
+          "pass_1e_6": false,
+          "native_words_exact": false,
+          "native_max_difference_FS": 2.3283064365386963e-10,
+          "native_rms_difference_FS": 9.458355444761668e-13,
+          "raw_sha256": "1eb127e05f8ad72bae8dee45e493623fabfb32fcce731fa6ac1058fa7d720214"
+        },
+        "H1": {
+          "path": "/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/17-release-expm1/actual-short-wake-integration/audio/H1/input-48000-8192/F50_before1/expired_wake.wav",
+          "peak_FS": 1.1920928955078125e-07,
+          "rms_FS": 1.2301317696512806e-08,
+          "pass_1e_6": true,
+          "native_words_exact": false,
+          "native_max_difference_FS": 2.3283064365386963e-10,
+          "native_rms_difference_FS": 9.458355444761668e-13,
+          "raw_sha256": "2e9b66b51834472428f90394bd0b63f8cc1a57c8b74faf37bd7caaf3a8b89d53"
+        }
+      },
+      "nonregression": true,
+      "target_improvement": true,
+      "negativecontrol_exact": true
+    },
+    {
+      "index": 9,
+      "record": {
+        "index": 9,
+        "id": "r48000/p8192/F50_before1/continuous",
+        "rate": 48000,
+        "block": 128,
+        "role": "continuous",
+        "input": "/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/18-short-wake/fresh/input-48000-8192/continuous.wav",
+        "reference": "/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/18-short-wake/fresh/reference-48000-8192/F50_before1/continuous.wav",
+        "initial": [
+          0.8,
+          0.0,
+          0.0,
+          0.5
+        ],
+        "events": [
+          {
+            "frame": 8191,
+            "values": [
+              0.8,
+              0.5,
+              0.0,
+              0.5
+            ]
+          }
+        ],
+        "wake_frame": 8192,
+        "frames": 32192,
+        "fatness": 50,
+        "event_lead_frames": 1
+      },
+      "models": {
+        "H0": {
+          "path": "/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/17-release-expm1/actual-short-wake-integration/audio/H0/input-48000-8192/F50_before1/continuous.wav",
+          "peak_FS": 1.1920928955078125e-07,
+          "rms_FS": 1.22815764715272e-08,
+          "pass_1e_6": true,
+          "native_words_exact": false,
+          "native_max_difference_FS": 2.3283064365386963e-10,
+          "native_rms_difference_FS": 9.180431950724e-13,
+          "raw_sha256": "59dc932ce5a09eb242901802d5afa8ddece10568d4f52e05569331776d871e32"
+        },
+        "H1": {
+          "path": "/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/17-release-expm1/actual-short-wake-integration/audio/H1/input-48000-8192/F50_before1/continuous.wav",
+          "peak_FS": 1.1920928955078125e-07,
+          "rms_FS": 1.22815764715272e-08,
+          "pass_1e_6": true,
+          "native_words_exact": false,
+          "native_max_difference_FS": 2.3283064365386963e-10,
+          "native_rms_difference_FS": 9.180431950724e-13,
+          "raw_sha256": "59dc932ce5a09eb242901802d5afa8ddece10568d4f52e05569331776d871e32"
+        }
+      },
+      "nonregression": true,
+      "target_improvement": true,
+      "negativecontrol_exact": true
+    },
+    {
+      "index": 10,
+      "record": {
+        "index": 10,
+        "id": "r48000/p8192/F100_before65/expired_wake",
+        "rate": 48000,
+        "block": 128,
+        "role": "expired_wake",
+        "input": "/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/18-short-wake/fresh/input-48000-8192/expired_wake.wav",
+        "reference": "/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/18-short-wake/fresh/reference-48000-8192/F100_before65/expired_wake.wav",
+        "initial": [
+          0.8,
+          0.0,
+          0.0,
+          0.5
+        ],
+        "events": [
+          {
+            "frame": 8127,
+            "values": [
+              0.8,
+              1.0,
+              0.0,
+              0.5
+            ]
+          }
+        ],
+        "wake_frame": 8192,
+        "frames": 32192,
+        "fatness": 100,
+        "event_lead_frames": 65
+      },
+      "models": {
+        "H0": {
+          "path": "/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/17-release-expm1/actual-short-wake-integration/audio/H0/input-48000-8192/F100_before65/expired_wake.wav",
+          "peak_FS": 0.9592667073011398,
+          "rms_FS": 0.09050462775113931,
+          "pass_1e_6": false,
+          "native_words_exact": true,
+          "native_max_difference_FS": 0.0,
+          "native_rms_difference_FS": 0.0,
+          "raw_sha256": "279312dec662fee20b0ec9c4d8320b372923dfd9125d53761b1d4b7060228de9"
+        },
+        "H1": {
+          "path": "/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/17-release-expm1/actual-short-wake-integration/audio/H1/input-48000-8192/F100_before65/expired_wake.wav",
+          "peak_FS": 1.996755599975586e-05,
+          "rms_FS": 2.0130608008901185e-06,
+          "pass_1e_6": false,
+          "native_words_exact": true,
+          "native_max_difference_FS": 0.0,
+          "native_rms_difference_FS": 0.0,
+          "raw_sha256": "61d5c56e61596029aa95f36c9077ef9aa47f120b634bb0605ebf5b75a8fbb040"
+        }
+      },
+      "nonregression": true,
+      "target_improvement": true,
+      "negativecontrol_exact": true
+    },
+    {
+      "index": 11,
+      "record": {
+        "index": 11,
+        "id": "r48000/p8192/F100_before65/continuous",
+        "rate": 48000,
+        "block": 128,
+        "role": "continuous",
+        "input": "/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/18-short-wake/fresh/input-48000-8192/continuous.wav",
+        "reference": "/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/18-short-wake/fresh/reference-48000-8192/F100_before65/continuous.wav",
+        "initial": [
+          0.8,
+          0.0,
+          0.0,
+          0.5
+        ],
+        "events": [
+          {
+            "frame": 8127,
+            "values": [
+              0.8,
+              1.0,
+              0.0,
+              0.5
+            ]
+          }
+        ],
+        "wake_frame": 8192,
+        "frames": 32192,
+        "fatness": 100,
+        "event_lead_frames": 65
+      },
+      "models": {
+        "H0": {
+          "path": "/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/17-release-expm1/actual-short-wake-integration/audio/H0/input-48000-8192/F100_before65/continuous.wav",
+          "peak_FS": 3.069639205932617e-05,
+          "rms_FS": 2.105045736260176e-06,
+          "pass_1e_6": false,
+          "native_words_exact": true,
+          "native_max_difference_FS": 0.0,
+          "native_rms_difference_FS": 0.0,
+          "raw_sha256": "bd1bc58c286da6d03f7e9a7b17e1c87aa0a28876206cb0cb97f51f664edede5e"
+        },
+        "H1": {
+          "path": "/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/17-release-expm1/actual-short-wake-integration/audio/H1/input-48000-8192/F100_before65/continuous.wav",
+          "peak_FS": 3.069639205932617e-05,
+          "rms_FS": 2.105045736260176e-06,
+          "pass_1e_6": false,
+          "native_words_exact": true,
+          "native_max_difference_FS": 0.0,
+          "native_rms_difference_FS": 0.0,
+          "raw_sha256": "bd1bc58c286da6d03f7e9a7b17e1c87aa0a28876206cb0cb97f51f664edede5e"
+        }
+      },
+      "nonregression": true,
+      "target_improvement": true,
+      "negativecontrol_exact": true
+    },
+    {
+      "index": 12,
+      "record": {
+        "index": 12,
+        "id": "r96000/p256/F50_before1/expired_wake",
+        "rate": 96000,
+        "block": 128,
+        "role": "expired_wake",
+        "input": "/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/18-short-wake/fresh/input-96000-256/expired_wake.wav",
+        "reference": "/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/18-short-wake/fresh/reference-96000-256/F50_before1/expired_wake.wav",
+        "initial": [
+          0.8,
+          0.0,
+          0.0,
+          0.5
+        ],
+        "events": [
+          {
+            "frame": 255,
+            "values": [
+              0.8,
+              0.5,
+              0.0,
+              0.5
+            ]
+          }
+        ],
+        "wake_frame": 256,
+        "frames": 56192,
+        "fatness": 50,
+        "event_lead_frames": 1
+      },
+      "models": {
+        "H0": {
+          "path": "/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/17-release-expm1/actual-short-wake-integration/audio/H0/input-96000-256/F50_before1/expired_wake.wav",
+          "peak_FS": 0.0967445969581604,
+          "rms_FS": 0.00772379346752093,
+          "pass_1e_6": false,
+          "native_words_exact": false,
+          "native_max_difference_FS": 7.450580596923828e-09,
+          "native_rms_difference_FS": 2.2271598786793948e-11,
+          "raw_sha256": "5b00bc1d433d581849b3bfb6834df376c89c44e93de30844063a84531e33098b"
+        },
+        "H1": {
+          "path": "/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/17-release-expm1/actual-short-wake-integration/audio/H1/input-96000-256/F50_before1/expired_wake.wav",
+          "peak_FS": 1.233816146850586e-05,
+          "rms_FS": 3.5256808118958817e-07,
+          "pass_1e_6": false,
+          "native_words_exact": false,
+          "native_max_difference_FS": 7.450580596923828e-09,
+          "native_rms_difference_FS": 2.2270921954583817e-11,
+          "raw_sha256": "b1c477e51d5a5ae0dab481a9a7fe927cda8775ec7a326e168f2d3939268d8557"
+        }
+      },
+      "nonregression": true,
+      "target_improvement": true,
+      "negativecontrol_exact": true
+    },
+    {
+      "index": 13,
+      "record": {
+        "index": 13,
+        "id": "r96000/p256/F100_before65/expired_wake",
+        "rate": 96000,
+        "block": 128,
+        "role": "expired_wake",
+        "input": "/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/18-short-wake/fresh/input-96000-256/expired_wake.wav",
+        "reference": "/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/18-short-wake/fresh/reference-96000-256/F100_before65/expired_wake.wav",
+        "initial": [
+          0.8,
+          0.0,
+          0.0,
+          0.5
+        ],
+        "events": [
+          {
+            "frame": 191,
+            "values": [
+              0.8,
+              1.0,
+              0.0,
+              0.5
+            ]
+          }
+        ],
+        "wake_frame": 256,
+        "frames": 56192,
+        "fatness": 100,
+        "event_lead_frames": 65
+      },
+      "models": {
+        "H0": {
+          "path": "/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/17-release-expm1/actual-short-wake-integration/audio/H0/input-96000-256/F100_before65/expired_wake.wav",
+          "peak_FS": 0.25646260380744934,
+          "rms_FS": 0.014527657967610193,
+          "pass_1e_6": false,
+          "native_words_exact": false,
+          "native_max_difference_FS": 3.725290298461914e-09,
+          "native_rms_difference_FS": 1.4165607312890844e-11,
+          "raw_sha256": "96393129b8a04d4cfe0dd7429dde879a8b2c8386d331a53bcf9d2bbe4d61b07a"
+        },
+        "H1": {
+          "path": "/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/17-release-expm1/actual-short-wake-integration/audio/H1/input-96000-256/F100_before65/expired_wake.wav",
+          "peak_FS": 4.774332046508789e-05,
+          "rms_FS": 2.7650023327179123e-06,
+          "pass_1e_6": false,
+          "native_words_exact": false,
+          "native_max_difference_FS": 3.725290298461914e-09,
+          "native_rms_difference_FS": 1.8004162618700183e-11,
+          "raw_sha256": "e0a5860d5d9546fe0d0789e4d53ef385fcbce2757a68d526f5a80fb2d11b4a6e"
+        }
+      },
+      "nonregression": true,
+      "target_improvement": true,
+      "negativecontrol_exact": true
+    },
+    {
+      "index": 14,
+      "record": {
+        "index": 14,
+        "id": "r96000/p8192/F50_before1/expired_wake",
+        "rate": 96000,
+        "block": 128,
+        "role": "expired_wake",
+        "input": "/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/18-short-wake/fresh/input-96000-8192/expired_wake.wav",
+        "reference": "/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/18-short-wake/fresh/reference-96000-8192/F50_before1/expired_wake.wav",
+        "initial": [
+          0.8,
+          0.0,
+          0.0,
+          0.5
+        ],
+        "events": [
+          {
+            "frame": 8191,
+            "values": [
+              0.8,
+              0.5,
+              0.0,
+              0.5
+            ]
+          }
+        ],
+        "wake_frame": 8192,
+        "frames": 56192,
+        "fatness": 50,
+        "event_lead_frames": 1
+      },
+      "models": {
+        "H0": {
+          "path": "/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/17-release-expm1/actual-short-wake-integration/audio/H0/input-96000-8192/F50_before1/expired_wake.wav",
+          "peak_FS": 0.8575984090566635,
+          "rms_FS": 0.05466427518744719,
+          "pass_1e_6": false,
+          "native_words_exact": false,
+          "native_max_difference_FS": 3.725290298461914e-09,
+          "native_rms_difference_FS": 1.691464198715986e-11,
+          "raw_sha256": "2317cec0c184fa7380e695001affc1bd090fede0c83aefdcacc6a29cbe00a171"
+        },
+        "H1": {
+          "path": "/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/17-release-expm1/actual-short-wake-integration/audio/H1/input-96000-8192/F50_before1/expired_wake.wav",
+          "peak_FS": 8.636713027954102e-05,
+          "rms_FS": 1.1770756307776258e-06,
+          "pass_1e_6": false,
+          "native_words_exact": false,
+          "native_max_difference_FS": 3.725290298461914e-09,
+          "native_rms_difference_FS": 1.5976272770037586e-11,
+          "raw_sha256": "81818a48f7205c0eafd5027ac907192ff12fe992b20c01fe8aa39559595cbf1a"
+        }
+      },
+      "nonregression": true,
+      "target_improvement": true,
+      "negativecontrol_exact": true
+    },
+    {
+      "index": 15,
+      "record": {
+        "index": 15,
+        "id": "r96000/p8192/F50_before1/continuous",
+        "rate": 96000,
+        "block": 128,
+        "role": "continuous",
+        "input": "/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/18-short-wake/fresh/input-96000-8192/continuous.wav",
+        "reference": "/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/18-short-wake/fresh/reference-96000-8192/F50_before1/continuous.wav",
+        "initial": [
+          0.8,
+          0.0,
+          0.0,
+          0.5
+        ],
+        "events": [
+          {
+            "frame": 8191,
+            "values": [
+              0.8,
+              0.5,
+              0.0,
+              0.5
+            ]
+          }
+        ],
+        "wake_frame": 8192,
+        "frames": 56192,
+        "fatness": 50,
+        "event_lead_frames": 1
+      },
+      "models": {
+        "H0": {
+          "path": "/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/17-release-expm1/actual-short-wake-integration/audio/H0/input-96000-8192/F50_before1/continuous.wav",
+          "peak_FS": 1.1920928955078125e-07,
+          "rms_FS": 1.3380319237501373e-08,
+          "pass_1e_6": true,
+          "native_words_exact": false,
+          "native_max_difference_FS": 2.9802322387695312e-08,
+          "native_rms_difference_FS": 1.0067504075049769e-10,
+          "raw_sha256": "00dc92117ade709af9ee5ea990c042237e8c3ef1b4e81aa6bb014b7b3b485d52"
+        },
+        "H1": {
+          "path": "/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/17-release-expm1/actual-short-wake-integration/audio/H1/input-96000-8192/F50_before1/continuous.wav",
+          "peak_FS": 1.1920928955078125e-07,
+          "rms_FS": 1.3380319237501373e-08,
+          "pass_1e_6": true,
+          "native_words_exact": false,
+          "native_max_difference_FS": 2.9802322387695312e-08,
+          "native_rms_difference_FS": 1.0067504075049769e-10,
+          "raw_sha256": "00dc92117ade709af9ee5ea990c042237e8c3ef1b4e81aa6bb014b7b3b485d52"
+        }
+      },
+      "nonregression": true,
+      "target_improvement": true,
+      "negativecontrol_exact": true
+    },
+    {
+      "index": 16,
+      "record": {
+        "index": 16,
+        "id": "r96000/p8192/F100_before65/expired_wake",
+        "rate": 96000,
+        "block": 128,
+        "role": "expired_wake",
+        "input": "/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/18-short-wake/fresh/input-96000-8192/expired_wake.wav",
+        "reference": "/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/18-short-wake/fresh/reference-96000-8192/F100_before65/expired_wake.wav",
+        "initial": [
+          0.8,
+          0.0,
+          0.0,
+          0.5
+        ],
+        "events": [
+          {
+            "frame": 8127,
+            "values": [
+              0.8,
+              1.0,
+              0.0,
+              0.5
+            ]
+          }
+        ],
+        "wake_frame": 8192,
+        "frames": 56192,
+        "fatness": 100,
+        "event_lead_frames": 65
+      },
+      "models": {
+        "H0": {
+          "path": "/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/17-release-expm1/actual-short-wake-integration/audio/H0/input-96000-8192/F100_before65/expired_wake.wav",
+          "peak_FS": 0.9661505203694105,
+          "rms_FS": 0.08702134055299021,
+          "pass_1e_6": false,
+          "native_words_exact": false,
+          "native_max_difference_FS": 2.9802322387695312e-08,
+          "native_rms_difference_FS": 1.547909010770283e-10,
+          "raw_sha256": "61e3da68a4182ee6e2ed0c6ab0fb01d3a8365acb1b2bb08e5ff82ba569b21b37"
+        },
+        "H1": {
+          "path": "/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/17-release-expm1/actual-short-wake-integration/audio/H1/input-96000-8192/F100_before65/expired_wake.wav",
+          "peak_FS": 0.00018393993377685547,
+          "rms_FS": 2.5926001675378835e-06,
+          "pass_1e_6": false,
+          "native_words_exact": false,
+          "native_max_difference_FS": 2.9802322387695312e-08,
+          "native_rms_difference_FS": 1.262286467076844e-10,
+          "raw_sha256": "5567cf5a09bc8d92ced7bebb43f2c06d97e0a3ce2344dbe05cdd121933dda582"
+        }
+      },
+      "nonregression": true,
+      "target_improvement": true,
+      "negativecontrol_exact": true
+    },
+    {
+      "index": 17,
+      "record": {
+        "index": 17,
+        "id": "r96000/p8192/F100_before65/continuous",
+        "rate": 96000,
+        "block": 128,
+        "role": "continuous",
+        "input": "/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/18-short-wake/fresh/input-96000-8192/continuous.wav",
+        "reference": "/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/18-short-wake/fresh/reference-96000-8192/F100_before65/continuous.wav",
+        "initial": [
+          0.8,
+          0.0,
+          0.0,
+          0.5
+        ],
+        "events": [
+          {
+            "frame": 8127,
+            "values": [
+              0.8,
+              1.0,
+              0.0,
+              0.5
+            ]
+          }
+        ],
+        "wake_frame": 8192,
+        "frames": 56192,
+        "fatness": 100,
+        "event_lead_frames": 65
+      },
+      "models": {
+        "H0": {
+          "path": "/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/17-release-expm1/actual-short-wake-integration/audio/H0/input-96000-8192/F100_before65/continuous.wav",
+          "peak_FS": 4.500150680541992e-05,
+          "rms_FS": 2.4947381845835316e-06,
+          "pass_1e_6": false,
+          "native_words_exact": false,
+          "native_max_difference_FS": 5.960464477539063e-08,
+          "native_rms_difference_FS": 1.9909623627729236e-10,
+          "raw_sha256": "dae7026778ad9606808da0918052812d8eda87ec9df2632edb2d3b3e64f104c2"
+        },
+        "H1": {
+          "path": "/Users/cnolet/Documents/New project 2/fatstack-twenty-agents-20261217/17-release-expm1/actual-short-wake-integration/audio/H1/input-96000-8192/F100_before65/continuous.wav",
+          "peak_FS": 4.500150680541992e-05,
+          "rms_FS": 2.4947381845835316e-06,
+          "pass_1e_6": false,
+          "native_words_exact": false,
+          "native_max_difference_FS": 5.960464477539063e-08,
+          "native_rms_difference_FS": 1.9909623627729236e-10,
+          "raw_sha256": "dae7026778ad9606808da0918052812d8eda87ec9df2632edb2d3b3e64f104c2"
+        }
+      },
+      "nonregression": true,
+      "target_improvement": true,
+      "negativecontrol_exact": true
+    }
+  ]
+}

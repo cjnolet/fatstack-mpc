@@ -1,0 +1,13 @@
+--- current main H0
++++ private candidate H1
+@@ -267,7 +267,9 @@
+ 
+     void process(mpc::ProcessContext& context) override {
+         if (context.numInputs < 1 || context.numOutputs < 1) return;
+-        const double fatness=std::clamp(value(1)*.01,0.0,1.0);
++        const float normalizedF = getNormalised(1);
++        const double fatness=std::isfinite(normalizedF)
++            ? std::clamp(static_cast<double>(normalizedF),0.0,1.0) : 0.0;
+         const double color=std::clamp(value(2)*.01,0.0,1.0);
+         const double targetFrequency=colorFrequency(color), targetColorGain=8*color;
+         const double targetInputGain=value(3), targetOutput=db(value(0));

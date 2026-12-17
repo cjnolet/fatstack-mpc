@@ -1,0 +1,22 @@
+{
+  "hypothesis": "Conventional continuous-Double nominal release realization: remove stored-Float decay quantization using -std::expm1(-1/(.0329*44100)).",
+  "change": {
+    "before": "release = 1 - double(float(std::exp(-1 / (.0329 * 44100))));",
+    "after": "release = -std::expm1(-1 / (.0329 * 44100));"
+  },
+  "invariants": [
+    "nominal .0329 s constant",
+    "fixed 44100 clock at every sample rate",
+    "attack",
+    "envelope storage/update",
+    "branch",
+    "ratio",
+    "public pow",
+    "audio multiplication"
+  ],
+  "dataset": "All shared 141 matched records, including exact main114 H0 goldens; known selection data, not unseen validation.",
+  "gate": "Finite full stereo raw arrays; exact H0 golden parity114; any RMS or peak regression or lost 1e-6 pass rejects promotion. No gain fitting, alignment, trimming, normalization, parameter fitting or rate-scaling.",
+  "prior_review": "V10 startup-planning RELEASE-CLOCK-REPORT.md rejects coordinate-factor, initial-state, float-envelope and previous-envelope laws under conditional upstream/public-power assumptions. This is a current-main release coefficient precision test; neither prior work nor this experiment identifies proprietary release arithmetic.",
+  "prior_report_sha256": "627af73fd1461544c35bfa15054c1a1e155782e42070144437b33b020e6994cf",
+  "one_candidate": true
+}

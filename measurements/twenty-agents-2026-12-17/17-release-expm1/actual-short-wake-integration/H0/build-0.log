@@ -1,0 +1,488 @@
+-- The C compiler identification is AppleClang 21.0.0.21000334
+-- The CXX compiler identification is AppleClang 21.0.0.21000334
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/clang - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/clang++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring juceaide
+-- Building juceaide
+-- Configuring incomplete, errors occurred!
+CMake Error at /Users/cnolet/Documents/New project 2/FATSTACK-build/JUCE/extras/Build/juceaide/CMakeLists.txt:157 (message):
+  Failed to build juceaide
+
+  [0/2] Re-checking globbed directories...
+
+  [1/12] Building CXX object
+  extras/Build/juceaide/CMakeFiles/juceaide.dir/__/__/__/modules/juce_core/juce_core_CompilationTime.cpp.o
+
+  [2/12] Building C object
+  extras/Build/juceaide/CMakeFiles/juceaide.dir/__/__/__/modules/juce_graphics/juce_graphics_Sheenbidi.c.o
+
+  [3/12] Building CXX object
+  extras/Build/juceaide/CMakeFiles/juceaide.dir/__/__/__/modules/juce_data_structures/juce_data_structures.mm.o
+
+  FAILED: [code=1]
+  extras/Build/juceaide/CMakeFiles/juceaide.dir/__/__/__/modules/juce_data_structures/juce_data_structures.mm.o
+
+  /usr/bin/clang++ -DJUCE_DISABLE_JUCE_VERSION_PRINTING=1
+  -DJUCE_GLOBAL_MODULE_SETTINGS_INCLUDED=1
+  -DJUCE_MODULE_AVAILABLE_juce_build_tools=1
+  -DJUCE_MODULE_AVAILABLE_juce_core=1
+  -DJUCE_MODULE_AVAILABLE_juce_data_structures=1
+  -DJUCE_MODULE_AVAILABLE_juce_events=1
+  -DJUCE_MODULE_AVAILABLE_juce_graphics=1
+  -DJUCE_MODULE_AVAILABLE_juce_gui_basics=1
+  -DJUCE_SILENCE_XCODE_15_LINKER_WARNING=1 -DJUCE_STANDALONE_APPLICATION=1
+  -DJUCE_USE_CURL=0 -DNDEBUG=1 -D_NDEBUG=1 -I"/Users/cnolet/Documents/New
+  project
+  2/fatstack-twenty-agents-20261217/17-release-expm1/actual-short-wake-integration/H0/build/JUCE/tools/extras/Build/juceaide/juceaide_artefacts/JuceLibraryCode"
+  -I"/Users/cnolet/Documents/New project 2/FATSTACK-build/JUCE/extras/Build"
+  -I"/Users/cnolet/Documents/New project 2/FATSTACK-build/JUCE/modules"
+  -std=c++17 -Wall -Wshadow-all -Wshorten-64-to-32 -Wstrict-aliasing
+  -Wuninitialized -Wunused-parameter -Wconversion -Wsign-compare
+  -Wint-conversion -Wconditional-uninitialized -Wconstant-conversion
+  -Wsign-conversion -Wbool-conversion -Wextra-semi -Wunreachable-code
+  -Wcast-align -Wshift-sign-overflow -Wmissing-prototypes
+  -Wnullable-to-nonnull-conversion -Wno-ignored-qualifiers -Wswitch-enum
+  -Wpedantic -Wdeprecated -Wfloat-equal -Wmissing-field-initializers
+  -Wzero-as-null-pointer-constant -Wunused-private-field -Woverloaded-virtual
+  -Wreorder -Winconsistent-missing-destructor-override -MD -MT
+  extras/Build/juceaide/CMakeFiles/juceaide.dir/__/__/__/modules/juce_data_structures/juce_data_structures.mm.o
+  -MF
+  extras/Build/juceaide/CMakeFiles/juceaide.dir/__/__/__/modules/juce_data_structures/juce_data_structures.mm.o.d
+  -o
+  extras/Build/juceaide/CMakeFiles/juceaide.dir/__/__/__/modules/juce_data_structures/juce_data_structures.mm.o
+  -c '/Users/cnolet/Documents/New project
+  2/FATSTACK-build/JUCE/modules/juce_data_structures/juce_data_structures.mm'
+
+  In file included from /Users/cnolet/Documents/New project
+  2/FATSTACK-build/JUCE/modules/juce_data_structures/juce_data_structures.mm:35:
+
+  In file included from /Users/cnolet/Documents/New project
+  2/FATSTACK-build/JUCE/modules/juce_data_structures/juce_data_structures.cpp:44:
+
+  In file included from /Users/cnolet/Documents/New project
+  2/FATSTACK-build/JUCE/modules/juce_data_structures/juce_data_structures.h:65:
+
+  In file included from /Users/cnolet/Documents/New project
+  2/FATSTACK-build/JUCE/modules/juce_events/juce_events.h:64:
+
+  In file included from /Users/cnolet/Documents/New project
+  2/FATSTACK-build/JUCE/modules/juce_core/juce_core.h:215:
+
+  /Users/cnolet/Documents/New project
+  2/FATSTACK-build/JUCE/modules/juce_core/system/juce_StandardHeader.h:62:10:
+  fatal error: 'algorithm' file not found
+
+     62 | #include <algorithm>
+        |          ^~~~~~~~~~~
+
+  1 error generated.
+
+  [4/12] Building CXX object
+  extras/Build/juceaide/CMakeFiles/juceaide.dir/Main.cpp.o
+
+  FAILED: [code=1] extras/Build/juceaide/CMakeFiles/juceaide.dir/Main.cpp.o
+
+  /usr/bin/clang++ -DJUCE_DISABLE_JUCE_VERSION_PRINTING=1
+  -DJUCE_GLOBAL_MODULE_SETTINGS_INCLUDED=1
+  -DJUCE_MODULE_AVAILABLE_juce_build_tools=1
+  -DJUCE_MODULE_AVAILABLE_juce_core=1
+  -DJUCE_MODULE_AVAILABLE_juce_data_structures=1
+  -DJUCE_MODULE_AVAILABLE_juce_events=1
+  -DJUCE_MODULE_AVAILABLE_juce_graphics=1
+  -DJUCE_MODULE_AVAILABLE_juce_gui_basics=1
+  -DJUCE_SILENCE_XCODE_15_LINKER_WARNING=1 -DJUCE_STANDALONE_APPLICATION=1
+  -DJUCE_USE_CURL=0 -DNDEBUG=1 -D_NDEBUG=1 -I"/Users/cnolet/Documents/New
+  project
+  2/fatstack-twenty-agents-20261217/17-release-expm1/actual-short-wake-integration/H0/build/JUCE/tools/extras/Build/juceaide/juceaide_artefacts/JuceLibraryCode"
+  -I"/Users/cnolet/Documents/New project 2/FATSTACK-build/JUCE/extras/Build"
+  -I"/Users/cnolet/Documents/New project 2/FATSTACK-build/JUCE/modules"
+  -std=c++17 -Wall -Wshadow-all -Wshorten-64-to-32 -Wstrict-aliasing
+  -Wuninitialized -Wunused-parameter -Wconversion -Wsign-compare
+  -Wint-conversion -Wconditional-uninitialized -Wconstant-conversion
+  -Wsign-conversion -Wbool-conversion -Wextra-semi -Wunreachable-code
+  -Wcast-align -Wshift-sign-overflow -Wmissing-prototypes
+  -Wnullable-to-nonnull-conversion -Wno-ignored-qualifiers -Wswitch-enum
+  -Wpedantic -Wdeprecated -Wfloat-equal -Wmissing-field-initializers
+  -Wzero-as-null-pointer-constant -Wunused-private-field -Woverloaded-virtual
+  -Wreorder -Winconsistent-missing-destructor-override -MD -MT
+  extras/Build/juceaide/CMakeFiles/juceaide.dir/Main.cpp.o -MF
+  extras/Build/juceaide/CMakeFiles/juceaide.dir/Main.cpp.o.d -o
+  extras/Build/juceaide/CMakeFiles/juceaide.dir/Main.cpp.o -c
+  '/Users/cnolet/Documents/New project
+  2/FATSTACK-build/JUCE/extras/Build/juceaide/Main.cpp'
+
+  In file included from /Users/cnolet/Documents/New project
+  2/FATSTACK-build/JUCE/extras/Build/juceaide/Main.cpp:35:
+
+  In file included from /Users/cnolet/Documents/New project
+  2/FATSTACK-build/JUCE/extras/Build/juce_build_tools/juce_build_tools.h:65:
+
+  In file included from /Users/cnolet/Documents/New project
+  2/FATSTACK-build/JUCE/modules/juce_gui_basics/juce_gui_basics.h:68:
+
+  In file included from /Users/cnolet/Documents/New project
+  2/FATSTACK-build/JUCE/modules/juce_graphics/juce_graphics.h:67:
+
+  In file included from /Users/cnolet/Documents/New project
+  2/FATSTACK-build/JUCE/modules/juce_core/juce_core.h:215:
+
+  /Users/cnolet/Documents/New project
+  2/FATSTACK-build/JUCE/modules/juce_core/system/juce_StandardHeader.h:62:10:
+  fatal error: 'algorithm' file not found
+
+     62 | #include <algorithm>
+        |          ^~~~~~~~~~~
+
+  1 error generated.
+
+  [5/12] Building CXX object
+  extras/Build/juceaide/CMakeFiles/juceaide.dir/__/juce_build_tools/juce_build_tools.cpp.o
+
+  FAILED: [code=1]
+  extras/Build/juceaide/CMakeFiles/juceaide.dir/__/juce_build_tools/juce_build_tools.cpp.o
+
+  /usr/bin/clang++ -DJUCE_DISABLE_JUCE_VERSION_PRINTING=1
+  -DJUCE_GLOBAL_MODULE_SETTINGS_INCLUDED=1
+  -DJUCE_MODULE_AVAILABLE_juce_build_tools=1
+  -DJUCE_MODULE_AVAILABLE_juce_core=1
+  -DJUCE_MODULE_AVAILABLE_juce_data_structures=1
+  -DJUCE_MODULE_AVAILABLE_juce_events=1
+  -DJUCE_MODULE_AVAILABLE_juce_graphics=1
+  -DJUCE_MODULE_AVAILABLE_juce_gui_basics=1
+  -DJUCE_SILENCE_XCODE_15_LINKER_WARNING=1 -DJUCE_STANDALONE_APPLICATION=1
+  -DJUCE_USE_CURL=0 -DNDEBUG=1 -D_NDEBUG=1 -I"/Users/cnolet/Documents/New
+  project
+  2/fatstack-twenty-agents-20261217/17-release-expm1/actual-short-wake-integration/H0/build/JUCE/tools/extras/Build/juceaide/juceaide_artefacts/JuceLibraryCode"
+  -I"/Users/cnolet/Documents/New project 2/FATSTACK-build/JUCE/extras/Build"
+  -I"/Users/cnolet/Documents/New project 2/FATSTACK-build/JUCE/modules"
+  -std=c++17 -Wall -Wshadow-all -Wshorten-64-to-32 -Wstrict-aliasing
+  -Wuninitialized -Wunused-parameter -Wconversion -Wsign-compare
+  -Wint-conversion -Wconditional-uninitialized -Wconstant-conversion
+  -Wsign-conversion -Wbool-conversion -Wextra-semi -Wunreachable-code
+  -Wcast-align -Wshift-sign-overflow -Wmissing-prototypes
+  -Wnullable-to-nonnull-conversion -Wno-ignored-qualifiers -Wswitch-enum
+  -Wpedantic -Wdeprecated -Wfloat-equal -Wmissing-field-initializers
+  -Wzero-as-null-pointer-constant -Wunused-private-field -Woverloaded-virtual
+  -Wreorder -Winconsistent-missing-destructor-override -MD -MT
+  extras/Build/juceaide/CMakeFiles/juceaide.dir/__/juce_build_tools/juce_build_tools.cpp.o
+  -MF
+  extras/Build/juceaide/CMakeFiles/juceaide.dir/__/juce_build_tools/juce_build_tools.cpp.o.d
+  -o
+  extras/Build/juceaide/CMakeFiles/juceaide.dir/__/juce_build_tools/juce_build_tools.cpp.o
+  -c '/Users/cnolet/Documents/New project
+  2/FATSTACK-build/JUCE/extras/Build/juce_build_tools/juce_build_tools.cpp'
+
+  In file included from /Users/cnolet/Documents/New project
+  2/FATSTACK-build/JUCE/extras/Build/juce_build_tools/juce_build_tools.cpp:44:
+
+  In file included from /Users/cnolet/Documents/New project
+  2/FATSTACK-build/JUCE/extras/Build/juce_build_tools/juce_build_tools.h:65:
+
+  In file included from /Users/cnolet/Documents/New project
+  2/FATSTACK-build/JUCE/modules/juce_gui_basics/juce_gui_basics.h:68:
+
+  In file included from /Users/cnolet/Documents/New project
+  2/FATSTACK-build/JUCE/modules/juce_graphics/juce_graphics.h:67:
+
+  In file included from /Users/cnolet/Documents/New project
+  2/FATSTACK-build/JUCE/modules/juce_core/juce_core.h:215:
+
+  /Users/cnolet/Documents/New project
+  2/FATSTACK-build/JUCE/modules/juce_core/system/juce_StandardHeader.h:62:10:
+  fatal error: 'algorithm' file not found
+
+     62 | #include <algorithm>
+        |          ^~~~~~~~~~~
+
+  1 error generated.
+
+  [6/12] Building CXX object
+  extras/Build/juceaide/CMakeFiles/juceaide.dir/__/__/__/modules/juce_graphics/juce_graphics_Harfbuzz.cpp.o
+
+  FAILED: [code=1]
+  extras/Build/juceaide/CMakeFiles/juceaide.dir/__/__/__/modules/juce_graphics/juce_graphics_Harfbuzz.cpp.o
+
+  /usr/bin/clang++ -DJUCE_DISABLE_JUCE_VERSION_PRINTING=1
+  -DJUCE_GLOBAL_MODULE_SETTINGS_INCLUDED=1
+  -DJUCE_MODULE_AVAILABLE_juce_build_tools=1
+  -DJUCE_MODULE_AVAILABLE_juce_core=1
+  -DJUCE_MODULE_AVAILABLE_juce_data_structures=1
+  -DJUCE_MODULE_AVAILABLE_juce_events=1
+  -DJUCE_MODULE_AVAILABLE_juce_graphics=1
+  -DJUCE_MODULE_AVAILABLE_juce_gui_basics=1
+  -DJUCE_SILENCE_XCODE_15_LINKER_WARNING=1 -DJUCE_STANDALONE_APPLICATION=1
+  -DJUCE_USE_CURL=0 -DNDEBUG=1 -D_NDEBUG=1 -I"/Users/cnolet/Documents/New
+  project
+  2/fatstack-twenty-agents-20261217/17-release-expm1/actual-short-wake-integration/H0/build/JUCE/tools/extras/Build/juceaide/juceaide_artefacts/JuceLibraryCode"
+  -I"/Users/cnolet/Documents/New project 2/FATSTACK-build/JUCE/extras/Build"
+  -I"/Users/cnolet/Documents/New project 2/FATSTACK-build/JUCE/modules"
+  -std=c++17 -Wall -Wshadow-all -Wshorten-64-to-32 -Wstrict-aliasing
+  -Wuninitialized -Wunused-parameter -Wconversion -Wsign-compare
+  -Wint-conversion -Wconditional-uninitialized -Wconstant-conversion
+  -Wsign-conversion -Wbool-conversion -Wextra-semi -Wunreachable-code
+  -Wcast-align -Wshift-sign-overflow -Wmissing-prototypes
+  -Wnullable-to-nonnull-conversion -Wno-ignored-qualifiers -Wswitch-enum
+  -Wpedantic -Wdeprecated -Wfloat-equal -Wmissing-field-initializers
+  -Wzero-as-null-pointer-constant -Wunused-private-field -Woverloaded-virtual
+  -Wreorder -Winconsistent-missing-destructor-override -MD -MT
+  extras/Build/juceaide/CMakeFiles/juceaide.dir/__/__/__/modules/juce_graphics/juce_graphics_Harfbuzz.cpp.o
+  -MF
+  extras/Build/juceaide/CMakeFiles/juceaide.dir/__/__/__/modules/juce_graphics/juce_graphics_Harfbuzz.cpp.o.d
+  -o
+  extras/Build/juceaide/CMakeFiles/juceaide.dir/__/__/__/modules/juce_graphics/juce_graphics_Harfbuzz.cpp.o
+  -c '/Users/cnolet/Documents/New project
+  2/FATSTACK-build/JUCE/modules/juce_graphics/juce_graphics_Harfbuzz.cpp'
+
+  /Users/cnolet/Documents/New project
+  2/FATSTACK-build/JUCE/modules/juce_graphics/juce_graphics_Harfbuzz.cpp:92:10:
+  fatal error: 'utility' file not found
+
+     92 | #include <utility>
+        |          ^~~~~~~~~
+
+  1 error generated.
+
+  [7/12] Building CXX object
+  extras/Build/juceaide/CMakeFiles/juceaide.dir/__/__/__/modules/juce_events/juce_events.mm.o
+
+  FAILED: [code=1]
+  extras/Build/juceaide/CMakeFiles/juceaide.dir/__/__/__/modules/juce_events/juce_events.mm.o
+
+  /usr/bin/clang++ -DJUCE_DISABLE_JUCE_VERSION_PRINTING=1
+  -DJUCE_GLOBAL_MODULE_SETTINGS_INCLUDED=1
+  -DJUCE_MODULE_AVAILABLE_juce_build_tools=1
+  -DJUCE_MODULE_AVAILABLE_juce_core=1
+  -DJUCE_MODULE_AVAILABLE_juce_data_structures=1
+  -DJUCE_MODULE_AVAILABLE_juce_events=1
+  -DJUCE_MODULE_AVAILABLE_juce_graphics=1
+  -DJUCE_MODULE_AVAILABLE_juce_gui_basics=1
+  -DJUCE_SILENCE_XCODE_15_LINKER_WARNING=1 -DJUCE_STANDALONE_APPLICATION=1
+  -DJUCE_USE_CURL=0 -DNDEBUG=1 -D_NDEBUG=1 -I"/Users/cnolet/Documents/New
+  project
+  2/fatstack-twenty-agents-20261217/17-release-expm1/actual-short-wake-integration/H0/build/JUCE/tools/extras/Build/juceaide/juceaide_artefacts/JuceLibraryCode"
+  -I"/Users/cnolet/Documents/New project 2/FATSTACK-build/JUCE/extras/Build"
+  -I"/Users/cnolet/Documents/New project 2/FATSTACK-build/JUCE/modules"
+  -std=c++17 -Wall -Wshadow-all -Wshorten-64-to-32 -Wstrict-aliasing
+  -Wuninitialized -Wunused-parameter -Wconversion -Wsign-compare
+  -Wint-conversion -Wconditional-uninitialized -Wconstant-conversion
+  -Wsign-conversion -Wbool-conversion -Wextra-semi -Wunreachable-code
+  -Wcast-align -Wshift-sign-overflow -Wmissing-prototypes
+  -Wnullable-to-nonnull-conversion -Wno-ignored-qualifiers -Wswitch-enum
+  -Wpedantic -Wdeprecated -Wfloat-equal -Wmissing-field-initializers
+  -Wzero-as-null-pointer-constant -Wunused-private-field -Woverloaded-virtual
+  -Wreorder -Winconsistent-missing-destructor-override -MD -MT
+  extras/Build/juceaide/CMakeFiles/juceaide.dir/__/__/__/modules/juce_events/juce_events.mm.o
+  -MF
+  extras/Build/juceaide/CMakeFiles/juceaide.dir/__/__/__/modules/juce_events/juce_events.mm.o.d
+  -o
+  extras/Build/juceaide/CMakeFiles/juceaide.dir/__/__/__/modules/juce_events/juce_events.mm.o
+  -c '/Users/cnolet/Documents/New project
+  2/FATSTACK-build/JUCE/modules/juce_events/juce_events.mm'
+
+  In file included from /Users/cnolet/Documents/New project
+  2/FATSTACK-build/JUCE/modules/juce_events/juce_events.mm:35:
+
+  In file included from /Users/cnolet/Documents/New project
+  2/FATSTACK-build/JUCE/modules/juce_events/juce_events.cpp:54:
+
+  In file included from /Users/cnolet/Documents/New project
+  2/FATSTACK-build/JUCE/modules/juce_events/juce_events.h:64:
+
+  In file included from /Users/cnolet/Documents/New project
+  2/FATSTACK-build/JUCE/modules/juce_core/juce_core.h:215:
+
+  /Users/cnolet/Documents/New project
+  2/FATSTACK-build/JUCE/modules/juce_core/system/juce_StandardHeader.h:62:10:
+  fatal error: 'algorithm' file not found
+
+     62 | #include <algorithm>
+        |          ^~~~~~~~~~~
+
+  1 error generated.
+
+  [8/12] Building CXX object
+  extras/Build/juceaide/CMakeFiles/juceaide.dir/__/__/__/modules/juce_core/juce_core.mm.o
+
+  FAILED: [code=1]
+  extras/Build/juceaide/CMakeFiles/juceaide.dir/__/__/__/modules/juce_core/juce_core.mm.o
+
+  /usr/bin/clang++ -DJUCE_DISABLE_JUCE_VERSION_PRINTING=1
+  -DJUCE_GLOBAL_MODULE_SETTINGS_INCLUDED=1
+  -DJUCE_MODULE_AVAILABLE_juce_build_tools=1
+  -DJUCE_MODULE_AVAILABLE_juce_core=1
+  -DJUCE_MODULE_AVAILABLE_juce_data_structures=1
+  -DJUCE_MODULE_AVAILABLE_juce_events=1
+  -DJUCE_MODULE_AVAILABLE_juce_graphics=1
+  -DJUCE_MODULE_AVAILABLE_juce_gui_basics=1
+  -DJUCE_SILENCE_XCODE_15_LINKER_WARNING=1 -DJUCE_STANDALONE_APPLICATION=1
+  -DJUCE_USE_CURL=0 -DNDEBUG=1 -D_NDEBUG=1 -I"/Users/cnolet/Documents/New
+  project
+  2/fatstack-twenty-agents-20261217/17-release-expm1/actual-short-wake-integration/H0/build/JUCE/tools/extras/Build/juceaide/juceaide_artefacts/JuceLibraryCode"
+  -I"/Users/cnolet/Documents/New project 2/FATSTACK-build/JUCE/extras/Build"
+  -I"/Users/cnolet/Documents/New project 2/FATSTACK-build/JUCE/modules"
+  -std=c++17 -Wall -Wshadow-all -Wshorten-64-to-32 -Wstrict-aliasing
+  -Wuninitialized -Wunused-parameter -Wconversion -Wsign-compare
+  -Wint-conversion -Wconditional-uninitialized -Wconstant-conversion
+  -Wsign-conversion -Wbool-conversion -Wextra-semi -Wunreachable-code
+  -Wcast-align -Wshift-sign-overflow -Wmissing-prototypes
+  -Wnullable-to-nonnull-conversion -Wno-ignored-qualifiers -Wswitch-enum
+  -Wpedantic -Wdeprecated -Wfloat-equal -Wmissing-field-initializers
+  -Wzero-as-null-pointer-constant -Wunused-private-field -Woverloaded-virtual
+  -Wreorder -Winconsistent-missing-destructor-override -MD -MT
+  extras/Build/juceaide/CMakeFiles/juceaide.dir/__/__/__/modules/juce_core/juce_core.mm.o
+  -MF
+  extras/Build/juceaide/CMakeFiles/juceaide.dir/__/__/__/modules/juce_core/juce_core.mm.o.d
+  -o
+  extras/Build/juceaide/CMakeFiles/juceaide.dir/__/__/__/modules/juce_core/juce_core.mm.o
+  -c '/Users/cnolet/Documents/New project
+  2/FATSTACK-build/JUCE/modules/juce_core/juce_core.mm'
+
+  In file included from /Users/cnolet/Documents/New project
+  2/FATSTACK-build/JUCE/modules/juce_core/juce_core.mm:35:
+
+  In file included from /Users/cnolet/Documents/New project
+  2/FATSTACK-build/JUCE/modules/juce_core/juce_core.cpp:49:
+
+  In file included from /Users/cnolet/Documents/New project
+  2/FATSTACK-build/JUCE/modules/juce_core/juce_core.h:215:
+
+  /Users/cnolet/Documents/New project
+  2/FATSTACK-build/JUCE/modules/juce_core/system/juce_StandardHeader.h:62:10:
+  fatal error: 'algorithm' file not found
+
+     62 | #include <algorithm>
+        |          ^~~~~~~~~~~
+
+  1 error generated.
+
+  [9/12] Building CXX object
+  extras/Build/juceaide/CMakeFiles/juceaide.dir/__/__/__/modules/juce_graphics/juce_graphics.mm.o
+
+  FAILED: [code=1]
+  extras/Build/juceaide/CMakeFiles/juceaide.dir/__/__/__/modules/juce_graphics/juce_graphics.mm.o
+
+  /usr/bin/clang++ -DJUCE_DISABLE_JUCE_VERSION_PRINTING=1
+  -DJUCE_GLOBAL_MODULE_SETTINGS_INCLUDED=1
+  -DJUCE_MODULE_AVAILABLE_juce_build_tools=1
+  -DJUCE_MODULE_AVAILABLE_juce_core=1
+  -DJUCE_MODULE_AVAILABLE_juce_data_structures=1
+  -DJUCE_MODULE_AVAILABLE_juce_events=1
+  -DJUCE_MODULE_AVAILABLE_juce_graphics=1
+  -DJUCE_MODULE_AVAILABLE_juce_gui_basics=1
+  -DJUCE_SILENCE_XCODE_15_LINKER_WARNING=1 -DJUCE_STANDALONE_APPLICATION=1
+  -DJUCE_USE_CURL=0 -DNDEBUG=1 -D_NDEBUG=1 -I"/Users/cnolet/Documents/New
+  project
+  2/fatstack-twenty-agents-20261217/17-release-expm1/actual-short-wake-integration/H0/build/JUCE/tools/extras/Build/juceaide/juceaide_artefacts/JuceLibraryCode"
+  -I"/Users/cnolet/Documents/New project 2/FATSTACK-build/JUCE/extras/Build"
+  -I"/Users/cnolet/Documents/New project 2/FATSTACK-build/JUCE/modules"
+  -std=c++17 -Wall -Wshadow-all -Wshorten-64-to-32 -Wstrict-aliasing
+  -Wuninitialized -Wunused-parameter -Wconversion -Wsign-compare
+  -Wint-conversion -Wconditional-uninitialized -Wconstant-conversion
+  -Wsign-conversion -Wbool-conversion -Wextra-semi -Wunreachable-code
+  -Wcast-align -Wshift-sign-overflow -Wmissing-prototypes
+  -Wnullable-to-nonnull-conversion -Wno-ignored-qualifiers -Wswitch-enum
+  -Wpedantic -Wdeprecated -Wfloat-equal -Wmissing-field-initializers
+  -Wzero-as-null-pointer-constant -Wunused-private-field -Woverloaded-virtual
+  -Wreorder -Winconsistent-missing-destructor-override -MD -MT
+  extras/Build/juceaide/CMakeFiles/juceaide.dir/__/__/__/modules/juce_graphics/juce_graphics.mm.o
+  -MF
+  extras/Build/juceaide/CMakeFiles/juceaide.dir/__/__/__/modules/juce_graphics/juce_graphics.mm.o.d
+  -o
+  extras/Build/juceaide/CMakeFiles/juceaide.dir/__/__/__/modules/juce_graphics/juce_graphics.mm.o
+  -c '/Users/cnolet/Documents/New project
+  2/FATSTACK-build/JUCE/modules/juce_graphics/juce_graphics.mm'
+
+  In file included from /Users/cnolet/Documents/New project
+  2/FATSTACK-build/JUCE/modules/juce_graphics/juce_graphics.mm:35:
+
+  In file included from /Users/cnolet/Documents/New project
+  2/FATSTACK-build/JUCE/modules/juce_graphics/juce_graphics.cpp:50:
+
+  In file included from /Users/cnolet/Documents/New project
+  2/FATSTACK-build/JUCE/modules/juce_graphics/juce_graphics.h:67:
+
+  In file included from /Users/cnolet/Documents/New project
+  2/FATSTACK-build/JUCE/modules/juce_core/juce_core.h:215:
+
+  /Users/cnolet/Documents/New project
+  2/FATSTACK-build/JUCE/modules/juce_core/system/juce_StandardHeader.h:62:10:
+  fatal error: 'algorithm' file not found
+
+     62 | #include <algorithm>
+        |          ^~~~~~~~~~~
+
+  1 error generated.
+
+  [10/12] Building CXX object
+  extras/Build/juceaide/CMakeFiles/juceaide.dir/__/__/__/modules/juce_gui_basics/juce_gui_basics.mm.o
+
+  FAILED: [code=1]
+  extras/Build/juceaide/CMakeFiles/juceaide.dir/__/__/__/modules/juce_gui_basics/juce_gui_basics.mm.o
+
+  /usr/bin/clang++ -DJUCE_DISABLE_JUCE_VERSION_PRINTING=1
+  -DJUCE_GLOBAL_MODULE_SETTINGS_INCLUDED=1
+  -DJUCE_MODULE_AVAILABLE_juce_build_tools=1
+  -DJUCE_MODULE_AVAILABLE_juce_core=1
+  -DJUCE_MODULE_AVAILABLE_juce_data_structures=1
+  -DJUCE_MODULE_AVAILABLE_juce_events=1
+  -DJUCE_MODULE_AVAILABLE_juce_graphics=1
+  -DJUCE_MODULE_AVAILABLE_juce_gui_basics=1
+  -DJUCE_SILENCE_XCODE_15_LINKER_WARNING=1 -DJUCE_STANDALONE_APPLICATION=1
+  -DJUCE_USE_CURL=0 -DNDEBUG=1 -D_NDEBUG=1 -I"/Users/cnolet/Documents/New
+  project
+  2/fatstack-twenty-agents-20261217/17-release-expm1/actual-short-wake-integration/H0/build/JUCE/tools/extras/Build/juceaide/juceaide_artefacts/JuceLibraryCode"
+  -I"/Users/cnolet/Documents/New project 2/FATSTACK-build/JUCE/extras/Build"
+  -I"/Users/cnolet/Documents/New project 2/FATSTACK-build/JUCE/modules"
+  -std=c++17 -Wall -Wshadow-all -Wshorten-64-to-32 -Wstrict-aliasing
+  -Wuninitialized -Wunused-parameter -Wconversion -Wsign-compare
+  -Wint-conversion -Wconditional-uninitialized -Wconstant-conversion
+  -Wsign-conversion -Wbool-conversion -Wextra-semi -Wunreachable-code
+  -Wcast-align -Wshift-sign-overflow -Wmissing-prototypes
+  -Wnullable-to-nonnull-conversion -Wno-ignored-qualifiers -Wswitch-enum
+  -Wpedantic -Wdeprecated -Wfloat-equal -Wmissing-field-initializers
+  -Wzero-as-null-pointer-constant -Wunused-private-field -Woverloaded-virtual
+  -Wreorder -Winconsistent-missing-destructor-override -MD -MT
+  extras/Build/juceaide/CMakeFiles/juceaide.dir/__/__/__/modules/juce_gui_basics/juce_gui_basics.mm.o
+  -MF
+  extras/Build/juceaide/CMakeFiles/juceaide.dir/__/__/__/modules/juce_gui_basics/juce_gui_basics.mm.o.d
+  -o
+  extras/Build/juceaide/CMakeFiles/juceaide.dir/__/__/__/modules/juce_gui_basics/juce_gui_basics.mm.o
+  -c '/Users/cnolet/Documents/New project
+  2/FATSTACK-build/JUCE/modules/juce_gui_basics/juce_gui_basics.mm'
+
+  In file included from /Users/cnolet/Documents/New project
+  2/FATSTACK-build/JUCE/modules/juce_gui_basics/juce_gui_basics.mm:35:
+
+  In file included from /Users/cnolet/Documents/New project
+  2/FATSTACK-build/JUCE/modules/juce_gui_basics/juce_gui_basics.cpp:55:
+
+  In file included from /Users/cnolet/Documents/New project
+  2/FATSTACK-build/JUCE/modules/juce_gui_basics/juce_gui_basics.h:68:
+
+  In file included from /Users/cnolet/Documents/New project
+  2/FATSTACK-build/JUCE/modules/juce_graphics/juce_graphics.h:67:
+
+  In file included from /Users/cnolet/Documents/New project
+  2/FATSTACK-build/JUCE/modules/juce_core/juce_core.h:215:
+
+  /Users/cnolet/Documents/New project
+  2/FATSTACK-build/JUCE/modules/juce_core/system/juce_StandardHeader.h:62:10:
+  fatal error: 'algorithm' file not found
+
+     62 | #include <algorithm>
+        |          ^~~~~~~~~~~
+
+  1 error generated.
+
+  ninja: build stopped: subcommand failed.
+
+
+

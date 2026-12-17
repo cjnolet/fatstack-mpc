@@ -1,0 +1,14 @@
+{
+  "hypothesis": "Replace only Color target double std::sin(w)/std::cos(w) with double g=std::tan(w/2), sine=2*g/(1+g*g), cosine=(1-g*g)/(1+g*g). Exact-real equivalent general RBJ trig graph; all inherited amplitude/sinh/normalization/state/interpolation/controls unchanged. No fits.",
+  "prior_review": "Read COMMON.md, reference matching policy, prior round2 color-math REPORT.md and source. Prior Float trig rejection is distinct: every new trig and arithmetic node here remains double. Highpass trig untouched.",
+  "selection": "All141 shared known records, main114 current source exact caches plus 18 benchmark Color25/100 and9 Color0, physical Gain0 for benchmark. No original Gain+36 six. No unseen claim.",
+  "primary": "Complete stereo float arrays; raw unaligned, no normalization, fitted gain, trim, tables or reference extraction.",
+  "gates": [
+    "All114 freshly compiled H0 cache words exact, before any H1 output.",
+    "All output finite.",
+    "Every full raw max and RMS nonregression, no lost 1e-6 pass.",
+    "All9 benchmark Color25 full raw RMS and max improve at least1%.",
+    "Any failure rejects; one candidate only."
+  ],
+  "scope": "Private native compile only; no product, Git, device or installation writes."
+}
