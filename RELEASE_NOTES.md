@@ -2,9 +2,10 @@
 
 ## 1.0.1 — Unreleased
 
-- Correct Color's fast power mapping, Q-derived peaking coefficients, Float interpolation and conditional bypass/sleep recovery. All 102 measured weak Color cases match throughout their active regions; large steady and automated discrepancies are substantially reduced. See [Color validation](measurements/color-correction-2026-12-18/README.md).
+- Correct Color's fast power mapping, Q-derived peaking coefficients, Float interpolation and conditional bypass/sleep recovery. All 102 measured weak Color timelines now match completely; large steady and automated discrepancies are substantially reduced. See [Color validation](measurements/color-correction-2026-12-18/README.md).
+- Match the reference callback/filter forcing, Float Gain/compressor/limiter arithmetic and limiter wake behavior. All 42 complete Gain comparisons match exactly, including actual Mac VST3 renders; 113/141 broader recordings are exact. See [binary-informed validation](measurements/binary-refinement-2026-12-18/README.md).
 - Preserve the published 1.0.0 interface, 65-frame filmstrips, stable parameter IDs, 1× defaults and corrected Gain mapping.
-- Whole-plugin sample identity remains unproven; the broader corpus retains documented upstream and numerical differences. The 1.0.0 hardware verification applies to that released artifact. This update is not installed or published as a release.
+- Whole-plugin sample identity remains unproven; the broader corpus retains documented Color/makeup control and numerical differences. The 1.0.0 hardware verification applies to that released artifact. This update is not installed or published as a release.
 
 ## 1.0.0
 

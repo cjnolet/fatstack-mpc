@@ -1,0 +1,333 @@
+{
+  "status": "PASS",
+  "baseline_commit": "9e618321b3716ca1a235cbcf7682acf45205f514",
+  "canonical_source_files_sha256": {
+    "plugins/Fatstack/src/Fatstack.cpp": "81b5915955e438ea52d0f4ac7df668d46eb36d993fe315675ffd2c42cdf45432",
+    "plugins/Fatstack/src/DynamicsMath.h": "d9687be90c70c3cd1eecd7a0f241a9d3bfc53e48395a6f02936690760ef76926",
+    "mpc-skin/plugins/Fatstack/src/FatstackCore.h": "a9391da1ca881f8c975f9c5d9eae984fb3efd20eb8a8781a34a64cb4cf370610",
+    "mpc-skin/CORE-SYNC.json": "d80a76f2f48cb1445259609ec565e6ccb1a5e1534afd31c5a6e1fa3994143695",
+    "mpc-skin/sync_core.py": "f3b0c4b87a7615aeeef5255dfb24364a87ee6ea598c37b9610959b3bd2fcb684",
+    "mpc-skin/tests/run_core_checks.py": "831130a4b62ebb47d4d6054f101079ee854ba561ddd215f47731893495ec2ce6",
+    "plugins/Fatstack/tests/anti_denormal.cpp": "938eee5fe13f1b25fed070f23899342e7944e99f3d8b2e041f7c847cf11d3875",
+    "plugins/Fatstack/tests/color_filter_header.cpp": "711c8a10c0ae11f4d8f3656106adefe418907267f2b46232df22bfbb5044b4d6",
+    "plugins/Fatstack/tests/color_ramp_header.cpp": "724f755500da07403fdc2ae515cb7cc3857ebe24a32c4134ec20c4aed1a56b78",
+    "plugins/Fatstack/tests/color_regressions.cpp": "682cf4014d782fddfc9ea507dc86ef5395e76516f032253a147dc84a9935688c",
+    "plugins/Fatstack/tests/limiter_knee_lifecycle.cpp": "cd0459e0227bf17341d0c835e17d4ebc557f01f32a8553265e62c1bf0cc2d967",
+    "plugins/Fatstack/tests/overflow_guard.cpp": "355f9bcd23a3378e1b5023a0d5a7cada3f9480982e741ca24f2b4581dfca10bd",
+    "plugins/Fatstack/tests/run_color_regressions.py": "d1e65dd66b098945c160bee17d7158ea1b30957215b547ae0756fc7ed6a34f60",
+    "plugins/Fatstack/tests/run_dsp_regressions.py": "79512887a79fbfeec9ffe60fa1f93dc14617a78420e6297e46c95d6c371ca618"
+  },
+  "artifacts_sha256": {
+    "mac_vst3": "8897b4ea3387cfed02354d2538bd6f7939f7415bd5169d15a2175324e2baf930",
+    "mpc_arm32": "62a30016da90b6f4616a5426a581391869bacaa989ac0b151c7458f2066b0c44",
+    "mpc_arm64": "8717e49ff7f3e2b88a029bc731f8ad5edc927fa8885ce2c1cdb825a95f319176",
+    "mpc_zip": "c19c2b9566b451e7c651380b04f2bc5ccce7f40b193e8e4b4a06e46f614915f8"
+  },
+  "core_checks": {
+    "status": "PASS",
+    "source_changed_during_checks": false,
+    "source_files_sha256": {
+      "plugins/Fatstack/src/Fatstack.cpp": "81b5915955e438ea52d0f4ac7df668d46eb36d993fe315675ffd2c42cdf45432",
+      "plugins/Fatstack/src/FastApproxMath.h": "045045860b5fbb610c57577b8781e4450ddf5c80eace18657dce2f45b2df6ed4",
+      "plugins/Fatstack/src/FloatGainMapping.h": "04ab6e7f012c8677919fbc17dac1b23def030954ed98313dda9c5cd18d37a54c",
+      "plugins/Fatstack/src/DynamicsMath.h": "d9687be90c70c3cd1eecd7a0f241a9d3bfc53e48395a6f02936690760ef76926",
+      "plugins/Fatstack/src/ColorFilter.h": "f24523f15471e909cd360ff2961a641e2fe792e367a7c6d2f177366501afe723",
+      "plugins/Fatstack/src/ColorRamp.h": "958bddb4b443119c2567d53f03eeb5171cf539897018e53ce0362fa101a34e8a",
+      "mpc-skin/plugins/Fatstack/src/Fatstack.cpp": "bee12b09b7692c588de5ef6e2410495c2bcd8bd6dfeb86eb332063c683669286",
+      "mpc-skin/plugins/Fatstack/src/FatstackCore.h": "a9391da1ca881f8c975f9c5d9eae984fb3efd20eb8a8781a34a64cb4cf370610",
+      "mpc-skin/plugins/Fatstack/src/FastApproxMath.h": "045045860b5fbb610c57577b8781e4450ddf5c80eace18657dce2f45b2df6ed4",
+      "mpc-skin/plugins/Fatstack/src/FloatGainMapping.h": "04ab6e7f012c8677919fbc17dac1b23def030954ed98313dda9c5cd18d37a54c",
+      "mpc-skin/plugins/Fatstack/src/DynamicsMath.h": "d9687be90c70c3cd1eecd7a0f241a9d3bfc53e48395a6f02936690760ef76926",
+      "mpc-skin/plugins/Fatstack/src/ColorFilter.h": "f24523f15471e909cd360ff2961a641e2fe792e367a7c6d2f177366501afe723",
+      "mpc-skin/plugins/Fatstack/src/ColorRamp.h": "958bddb4b443119c2567d53f03eeb5171cf539897018e53ce0362fa101a34e8a",
+      "mpc-skin/plugins/Fatstack/plugin.json": "9c109ed139c6643f864d1eb46f6274ba85db9f65dc2d60d1af7dbcadf8a63464",
+      "mpc-skin/CORE-SYNC.json": "d80a76f2f48cb1445259609ec565e6ccb1a5e1534afd31c5a6e1fa3994143695",
+      "mpc-skin/sync_core.py": "f3b0c4b87a7615aeeef5255dfb24364a87ee6ea598c37b9610959b3bd2fcb684",
+      "mpc-skin/tests/autogain.cpp": "905e38a33911f98780f2b0c836fd58b13db96e548b62182206b3e28b5678c815",
+      "mpc-skin/tests/canonical_bridge.cpp": "220d200f9a83753298a99aa624f93a31cf00206dcb45172deb1ce36a6f4bb530",
+      "mpc-skin/tests/core_parity.cpp": "7f771e648a7a8bcbed3aa832d4704e86974154542fa8eec0ac0d8f1817453785",
+      "mpc-skin/tests/features.cpp": "a9233abce84b096cf2ff134198e9bc8e9388836aaa55732aff596a7cae73277d",
+      "mpc-skin/tests/gain_state_host.cpp": "c8e1935da4a424f0eeccb6bd9ddaf79fe69306dbd1ec4da70326cd04ccd88f4c",
+      "mpc-skin/tests/meter_clipping.cpp": "7bfb4bdc13f3cc80c43d7835fcea827fd74cf76fc3de6f219178402122a8f5e4",
+      "mpc-skin/tests/meter_idle.cpp": "dd9f49fb7ab15fdfed88171e288831811d87e4263017b42cdee7b5668bfaae35",
+      "mpc-skin/tests/meter_notifications.cpp": "c5697e2fd1700f9b68f372ac81b01f5fb1cf7765dd474295a7df5079a04d64de",
+      "mpc-skin/tests/oversampling_menu_host.cpp": "73e7471f5a4aab39b219eb634ab7637689ee1c94b734c7b2a2909d1913f8504f",
+      "mpc-skin/tests/preset_host.cpp": "3ac938d5d2332e0dd9746a3609abd8786fc1d5247bdd3c557994cba0650cf5df",
+      "mpc-skin/tests/core_sync.py": "17dc464b4db50c245dcf99c6d488f424c1a120fae4932fd5bdbfca2cf8ce6075",
+      "mpc-skin/tests/meter_aware_host.py": "f1067d009bb8fef61c8c8ffede5eab448166cd38a6770d20a9332fb0278f43b6",
+      "mpc-skin/tests/run_core_checks.py": "831130a4b62ebb47d4d6054f101079ee854ba561ddd215f47731893495ec2ce6",
+      "mpc-skin/tests/run_menu_checks.py": "01516490cc8127c295b49456afc037efc02c207ac5d27050506fc12b309f2cbb",
+      "mpc-skin/tests/run_plugin_hosts.py": "e27c91fb56f212d9b425cda21f3a56d52e9a950eeadde4058e9e1850f7d7f933",
+      "mpc-skin/tests/skin_regressions.py": "0edbb3647235a690f48792ca9e89f1d5ead6dee014abb19a1b8144cf8bd3f77a"
+    },
+    "wrapper_package_version": "1.0.1",
+    "checks": [
+      {
+        "test": "core_sync",
+        "commands": [
+          [
+            "/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/.sdk-tools/zigenv/bin/python",
+            "/Users/cnolet/.codex/worktrees/fatstack-binary-refinement/fatstack-mpc/mpc-skin/tests/core_sync.py"
+          ]
+        ],
+        "exit_codes": [
+          0
+        ],
+        "elapsed_seconds": 0.12176037501194514,
+        "status": "PASS"
+      },
+      {
+        "test": "core_parity",
+        "commands": [
+          [
+            "clang++",
+            "-std=c++17",
+            "-O2",
+            "-ffp-contract=off",
+            "-fsanitize=address,undefined",
+            "-fno-omit-frame-pointer",
+            "-isystem",
+            "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+            "-I/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/framework",
+            "/Users/cnolet/.codex/worktrees/fatstack-binary-refinement/fatstack-mpc/mpc-skin/tests/core_parity.cpp",
+            "/Users/cnolet/.codex/worktrees/fatstack-binary-refinement/fatstack-mpc/mpc-skin/tests/canonical_bridge.cpp",
+            "-o",
+            "/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/fatstack-core-checks-5hat5s_3/core_parity"
+          ],
+          [
+            "/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/fatstack-core-checks-5hat5s_3/core_parity"
+          ]
+        ],
+        "exit_codes": [
+          0,
+          0
+        ],
+        "elapsed_seconds": 6.041498708014842,
+        "status": "PASS"
+      },
+      {
+        "test": "features",
+        "commands": [
+          [
+            "clang++",
+            "-std=c++17",
+            "-O2",
+            "-ffp-contract=off",
+            "-fsanitize=address,undefined",
+            "-fno-omit-frame-pointer",
+            "-isystem",
+            "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+            "-I/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/framework",
+            "/Users/cnolet/.codex/worktrees/fatstack-binary-refinement/fatstack-mpc/mpc-skin/tests/features.cpp",
+            "-o",
+            "/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/fatstack-core-checks-5hat5s_3/features"
+          ],
+          [
+            "/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/fatstack-core-checks-5hat5s_3/features"
+          ]
+        ],
+        "exit_codes": [
+          0,
+          0
+        ],
+        "elapsed_seconds": 7.926304833003087,
+        "status": "PASS"
+      },
+      {
+        "test": "autogain",
+        "commands": [
+          [
+            "clang++",
+            "-std=c++17",
+            "-O2",
+            "-ffp-contract=off",
+            "-fsanitize=address,undefined",
+            "-fno-omit-frame-pointer",
+            "-isystem",
+            "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+            "-I/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/framework",
+            "/Users/cnolet/.codex/worktrees/fatstack-binary-refinement/fatstack-mpc/mpc-skin/tests/autogain.cpp",
+            "-o",
+            "/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/fatstack-core-checks-5hat5s_3/autogain"
+          ],
+          [
+            "/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/fatstack-core-checks-5hat5s_3/autogain"
+          ]
+        ],
+        "exit_codes": [
+          0,
+          0
+        ],
+        "elapsed_seconds": 140.93811275000917,
+        "status": "PASS"
+      },
+      {
+        "test": "skin",
+        "commands": [
+          [
+            "/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/.sdk-tools/zigenv/bin/python",
+            "/Users/cnolet/.codex/worktrees/fatstack-binary-refinement/fatstack-mpc/mpc-skin/tests/skin_regressions.py"
+          ]
+        ],
+        "exit_codes": [
+          0
+        ],
+        "elapsed_seconds": 0.5150436669937335,
+        "status": "PASS"
+      },
+      {
+        "test": "meter_clipping",
+        "commands": [
+          [
+            "clang++",
+            "-std=c++17",
+            "-O2",
+            "-ffp-contract=off",
+            "-fsanitize=address,undefined",
+            "-fno-omit-frame-pointer",
+            "-isystem",
+            "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+            "-I/Users/cnolet/Documents/New project 2/FATSTACK-build/mpc-plugin-builder-sdk/framework",
+            "/Users/cnolet/.codex/worktrees/fatstack-binary-refinement/fatstack-mpc/mpc-skin/tests/meter_clipping.cpp",
+            "-o",
+            "/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/fatstack-core-checks-5hat5s_3/meter_clipping"
+          ],
+          [
+            "/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/fatstack-core-checks-5hat5s_3/meter_clipping"
+          ]
+        ],
+        "exit_codes": [
+          0,
+          0
+        ],
+        "elapsed_seconds": 3.6950717919971794,
+        "status": "PASS"
+      }
+    ]
+  },
+  "dsp_regressions": {
+    "all_pass": true,
+    "results": [
+      {
+        "test": "anti_denormal-native",
+        "passed": true,
+        "output": "PASS 6386 callback/filter forcing checks: Float addition, original callbacks, empty calls, mono/stereo, clean histories,32-frame phase, sleep/wake, reset/rate change"
+      },
+      {
+        "test": "overflow_guard-native",
+        "passed": true,
+        "output": "PASS 9570 finite-overflow checks: signed gain saturation,NaN domains,ratio clamp,stereo extremes,normal recovery"
+      },
+      {
+        "test": "limiter_knee_lifecycle-native",
+        "passed": true,
+        "output": "PASS 1699894 limiter knee checks: cold/early wake,long silence,Color changes,first waveform sample,repeated idle,resets,finite mono/stereo audio"
+      },
+      {
+        "test": "anti_denormal-sanitized",
+        "passed": true,
+        "output": "PASS 6386 callback/filter forcing checks: Float addition, original callbacks, empty calls, mono/stereo, clean histories,32-frame phase, sleep/wake, reset/rate change"
+      },
+      {
+        "test": "overflow_guard-sanitized",
+        "passed": true,
+        "output": "PASS 9570 finite-overflow checks: signed gain saturation,NaN domains,ratio clamp,stereo extremes,normal recovery"
+      },
+      {
+        "test": "limiter_knee_lifecycle-sanitized",
+        "passed": true,
+        "output": "PASS 1699894 limiter knee checks: cold/early wake,long silence,Color changes,first waveform sample,repeated idle,resets,finite mono/stereo audio"
+      },
+      {
+        "test": "negative-control/omit_callback_floor",
+        "correctly_rejected": true,
+        "output": "FAIL after 1 checks: first callback must use one negative Float floor across all internal chunks"
+      },
+      {
+        "test": "negative-control/omit_overflow_containment",
+        "correctly_rejected": true,
+        "output": "FAIL after 10 checks: positive finite gain overflow must saturate"
+      },
+      {
+        "test": "negative-control/omit_limiter_wake",
+        "correctly_rejected": true,
+        "output": "FAIL after 74 checks: wake knee must snap after long silence or replay the CURRENT target over short silence before active stepping"
+      }
+    ]
+  },
+  "color_regressions": {
+    "all_pass": true,
+    "results": [
+      {
+        "test": "color_ramp_header.cpp",
+        "passed": true
+      },
+      {
+        "test": "color_filter_header.cpp",
+        "passed": true
+      },
+      {
+        "test": "native",
+        "passed": true,
+        "output": "Color regressions: 1167 assertions passed"
+      },
+      {
+        "test": "ASan/UBSan",
+        "passed": true,
+        "output": "Color regressions: 1167 assertions passed"
+      },
+      {
+        "test": "negative-control/suppress_identity_forcing",
+        "correctly_rejected": true,
+        "output": "Color regression failed: identity passes tiny forcing"
+      },
+      {
+        "test": "negative-control/store_biased_input_history",
+        "correctly_rejected": true,
+        "output": "Color regression failed: forcing never enters clean input histories"
+      },
+      {
+        "test": "negative-control/omit_finite_recovery",
+        "correctly_rejected": true,
+        "output": "Color regression failed: multiply overflow returns finite zero"
+      },
+      {
+        "test": "negative-control/reset_every_sleep",
+        "correctly_rejected": true,
+        "output": "Color regression failed: settled sleep preserves active epoch"
+      },
+      {
+        "test": "negative-control/omit_resume_coefficient_copy",
+        "correctly_rejected": true,
+        "output": "Color regression failed: dirty resume removes previous coefficient debt"
+      },
+      {
+        "test": "negative-control/capture_dirty_after_absorption",
+        "correctly_rejected": true,
+        "output": "Color regression failed: dirty list precedes scan absorption and requests reset"
+      }
+    ]
+  },
+  "native_and_arm_builds": "Native/ARM32/ARM64 built; SDK validator: 0 errors, 0 warnings.",
+  "sdk_simulator": "18 passed, 0 warnings, 0 failures; native average CPU 0.41%, worst 0.66%.",
+  "mac_build": "Apple Silicon VST3 built; ad-hoc signed. JUCE compiler warnings include intentional exact Float comparisons and signedness conversions.",
+  "mac_validation": [
+    "PASS VST3 scan, load, four controls, seven presets",
+    "PASS all presets: mono/stereo, 44.1/48/96 kHz, 32/128/512 frames",
+    "PASS state round trip and invalid state handling",
+    "PASS unload"
+  ],
+  "desktop_gain_state": {
+    "checks": 593388,
+    "failures": 0,
+    "XML_states": 1094,
+    "normalized_controls": 20000,
+    "nonGain_controls": 60000,
+    "audio_words": 430080,
+    "maximum_plain_recall_error_db": 1.9073486328125e-06,
+    "errors": []
+  },
+  "latency": "No signal shift, alignment or delay fitting. Actual VST3 reports zero; MPC wrapper retains its separate 32-frame reported latency, verified by parity.",
+  "deployment": "Local candidate only. No new install, restart or formal release.",
+  "proprietary_binary_material_committed": false
+}

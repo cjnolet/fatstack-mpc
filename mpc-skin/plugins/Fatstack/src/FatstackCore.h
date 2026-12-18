@@ -4,6 +4,7 @@
 #pragma once
 #include "mpc_plugin.h"
 #include "FastApproxMath.h"
+#include "DynamicsMath.h"
 #include "ColorFilter.h"
 #include "ColorRamp.h"
 #include "FloatGainMapping.h"
@@ -16,75 +17,12 @@
 
 // Independently measured response model; public fastapprox math is adapted
 // under BSD-3-Clause in FastApproxMath.h. Signal flow:
-// high-pass/EQ -> linked peak compression with a smoothed threshold ->
-// measured 39 dB Fatness makeup -> soft limiter.
+// high-pass/EQ -> Float input Gain -> linked peak compression -> Float
+// Fatness makeup -> Float soft limiter. Numerical forcing and state clocks
+// follow the measured callback/filter lifecycle; no transport delay is fitted.
 // Plugin identity and parameter IDs/order retain v0.1 project compatibility.
 namespace {
 constexpr double pi = 3.14159265358979323846;
-constexpr double ceiling = 0.9885520935058594;
-constexpr double limiterInputGain = 1.011566162109375;
-constexpr double limiterUnityGain = limiterInputGain * ceiling;
-// Reference-F0 detector coordinates include the limiter normalization.
-// Independent stereo keys support this squared ratio correction.
-constexpr double detectorNormalization = limiterUnityGain * limiterUnityGain;
-constexpr double kneeStart = .9 * ceiling, kneeSpan = .1 * ceiling;
-constexpr int tableSize = 4096;
-
-struct Tables {
-    std::array<double, tableSize + 1> tanhValues{}, powerValues{}, exp2Values{};
-    std::array<double, 512> exponentValues{};
-    Tables() {
-        for (int i = 0; i <= tableSize; ++i) {
-            tanhValues[static_cast<size_t>(i)] = std::tanh(8.0 * i / tableSize);
-            powerValues[static_cast<size_t>(i)] = std::pow(1.0 + double(i) / tableSize, -.9);
-            exp2Values[static_cast<size_t>(i)] = std::exp2(double(i) / tableSize);
-        }
-        for (size_t i = 0; i < exponentValues.size(); ++i)
-            exponentValues[i] = std::exp2(-.9 * double(i));
-    }
-    static const Tables& shared() { static const Tables tables; return tables; }
-    double decibels(double value) const {
-        const double scaled = value * .16609640474436812;
-        int exponent = static_cast<int>(scaled);
-        if (scaled < exponent) --exponent;
-        const double position = (scaled - exponent) * tableSize;
-        // Tiny negative dB values can round the fractional position up to the
-        // table endpoint. Interpolate its last interval, never read past it.
-        const auto index = std::min(static_cast<size_t>(position), static_cast<size_t>(tableSize - 1));
-        const double fraction = position - double(index);
-        const uint64_t bits = static_cast<uint64_t>(1023 + exponent) << 52;
-        double scale = 1;
-        std::memcpy(&scale, &bits, sizeof scale);
-        return scale * (exp2Values[index] + fraction * (exp2Values[index + 1] - exp2Values[index]));
-    }
-    double compression(double normalizedPower) const {
-        if (normalizedPower <= 1) return 1;
-        // Exponent/mantissa interpolation avoids pow/log in the audio callback.
-        uint64_t bits = 0;
-        std::memcpy(&bits, &normalizedPower, sizeof bits);
-        const auto exponent = static_cast<size_t>((bits >> 52) & 0x7ffu) - 1023u;
-        const double position = double(bits & 0x000fffffffffffffull) * (double(tableSize) / 4503599627370496.0);
-        const auto index = static_cast<size_t>(position);
-        const double fraction = position - double(index);
-        return exponentValues[std::min(exponent, exponentValues.size() - 1)]
-            * (powerValues[index] + fraction * (powerValues[index + 1] - powerValues[index]));
-    }
-    double limit(double value, double normalizedKnee = .9) const {
-        // Color narrows the soft knee continuously; at 100% it is a hard clip.
-        const double start = ceiling * std::clamp(normalizedKnee, 0.0, 1.0);
-        const double span = ceiling - start;
-        if (span <= 0) return std::clamp(value, -ceiling, ceiling);
-        const double magnitude = std::abs(value);
-        if (magnitude <= start) return value;
-        const double argument = (magnitude - start) / span;
-        if (argument >= 8) return std::copysign(ceiling, value);
-        const double position = argument * (tableSize / 8.0);
-        const auto index = static_cast<size_t>(position);
-        const double fraction = position - double(index);
-        const double shaped = tanhValues[index] + fraction * (tanhValues[index + 1] - tanhValues[index]);
-        return std::copysign(start + span * shaped, value);
-    }
-};
 struct Coefficients { double b0 = 1, b1 = 0, b2 = 0, a1 = 0, a2 = 0; };
 Coefficients interpolate(const Coefficients& a, const Coefficients& b, double t) {
     return {a.b0 + t * (b.b0 - a.b0), a.b1 + t * (b.b1 - a.b1), a.b2 + t * (b.b2 - a.b2),
@@ -95,18 +33,8 @@ struct Biquad {
     double x1 = 0, x2 = 0, y1 = 0, y2 = 0;
     void reset() { x1 = x2 = y1 = y2 = 0; }
 
-    // Float state and this explicit FMA order match causally isolated reference stages.
-    double processMeasured(float x) {
-        float y=static_cast<float>(c.b0)*x;
-        y=std::fma(static_cast<float>(c.b1),static_cast<float>(x1),y);
-        y=std::fma(static_cast<float>(c.b2),static_cast<float>(x2),y);
-        y=std::fma(-static_cast<float>(c.a1),static_cast<float>(y1),y);
-        y=std::fma(-static_cast<float>(c.a2),static_cast<float>(y2),y);
-        if(!std::isfinite(y)) { reset();return 0; }
-        x2=x1;x1=x;y2=y1;y1=y;
-        return y;
-    }
-
+    // Float state and explicit FMA order; the current-input bias does not
+    // enter the stored input histories. Used by both HP stages and Color.
     double processColorFloat(double x,float bias) {
         const float input=static_cast<float>(x);
         volatile float current=input+bias;
@@ -411,7 +339,7 @@ inline Partial partial(float gainTarget,float makeupTarget,float thresholdTarget
     typedef float Float4 __attribute__((ext_vector_type(4)));
     const Float4 targets={gainTarget,makeupTarget,thresholdTarget,0.f};
     const Float4 d={decay,decay,decay,decay};
-    Float4 state={0.f,1.f,1.f,0.f};uint64_t consumed=0;
+    Float4 state={0.f,1.f,fatstackDynamics::threshold(0.f),0.f};uint64_t consumed=0;
     const uint64_t coefficient=(uint64_t(1)<<24)-((integerReplay::bits(decay)&0x7fffffu)|0x800000u);
     while(consumed<steps){
         const uint64_t count=std::min(steps-consumed,uint64_t(16));
@@ -441,7 +369,7 @@ inline Partial partial(float gainTarget,float makeupTarget,float thresholdTarget
     }
     return {state[0],state[1],state[2],consumed};
 #else
-    return {batchReplay::steps(0,gainTarget,decay,steps),batchReplay::steps(1,makeupTarget,decay,steps),batchReplay::steps(1,thresholdTarget,decay,steps),steps};
+    return {batchReplay::steps(0,gainTarget,decay,steps),batchReplay::steps(1,makeupTarget,decay,steps),batchReplay::steps(fatstackDynamics::threshold(0.f),thresholdTarget,decay,steps),steps};
 #endif
 }
 struct Result{float gain,makeup,threshold;};
@@ -505,7 +433,7 @@ ReplayPair replayCompShortWake(float makeup,float threshold,float decay,uint64_t
         const uint64_t left=compQuiet-partial.consumed;
         return {integerReplay::steps(partial.makeup,makeup,decay,left),integerReplay::steps(partial.threshold,threshold,decay,left)};
     }
-    return replayPair(1.f,makeup,1.f,threshold,decay,compQuiet);
+    return replayPair(1.f,makeup,fatstackDynamics::threshold(0.f),threshold,decay,compQuiet);
 }
 float replayShortWake(float seed,float target,float decay,uint64_t steps) { return integerReplay::steps(seed,target,decay,steps); }
 
@@ -546,7 +474,7 @@ public:
         info.isInstrument = false; info.numInputs = 2; info.numOutputs = 2;
         return info;
     }
-    FatstackCore() : mpc::Plugin(makeInfo()), tables(Tables::shared()) {
+    FatstackCore() : mpc::Plugin(makeInfo()) {
         using namespace mpc;
         addParam(floatParam("output", "Output", -24.f, 6.f, 0.f, "dB", 1));
         addParam(floatParam("fatness", "Fatness", 0.f, 100.f, 0.f, "%", 0));
@@ -563,16 +491,12 @@ public:
     void prepare(double rate, int) override {
         sampleRate = std::isfinite(rate) ? std::clamp(rate, 8000.0, 3072000.0) : 44100.0;
         smooth = 1 - std::exp(-1 / (.015 * sampleRate));
-        controlSmooth = 1 - std::exp(-1 / (.010 * sampleRate));
         // Float decay values recovered independently from quiet automation.
         // Other rates use the nominal 10 ms decay until measured.
         controlDecay = static_cast<float>(std::exp(-1 / (.010 * sampleRate)));
         if (std::abs(sampleRate - 44100) < .5) controlDecay = .99773406982421875f;
         if (std::abs(sampleRate - 48000) < .5) controlDecay = .997920989990234375f;
         if (std::abs(sampleRate - 96000) < .5) controlDecay = .99896240234375f;
-        // The measured envelope uses a fixed 44.1 kHz timing basis at every rate.
-        attack = .00839442;
-        release = 1 - double(float(std::exp(-1 / (.0329 * 44100))));
         // Per-rate response fits; interpolate physical parameters between anchors.
         constexpr double rates[3] = {44100, 48000, 96000};
         constexpr double anchors[3][5] = {
@@ -587,9 +511,6 @@ public:
             parameters[i] = anchors[lower][i] + fraction * (anchors[lower + 1][i] - anchors[lower][i]);
         highpassTarget[0] = highpass(sampleRate, parameters[0], parameters[1]);
         highpassTarget[1] = highpass(sampleRate, parameters[2], parameters[3]);
-        linearGain = db(parameters[4]);
-        if(std::abs(sampleRate-44100.)<.5 || std::abs(sampleRate-48000.)<.5 || std::abs(sampleRate-96000.)<.5)
-            linearGain=double(fatstackMath::decibels(1.f))*limiterUnityGain;
         highpassInitial = highpass(sampleRate, sampleRate * .5 - 100.23505172518392, .67159662959165878);
         highpassStartup = std::abs(sampleRate - 44100.0) < .5;
         reset();
@@ -627,8 +548,9 @@ public:
         }
 
         measuredHpPhase[0]=measuredHpPhase[1]=0;
+        hpBiasRemaining[0]=hpBiasRemaining[1]=0;
         idleGates = {};
-        envelope = 0; thresholdState = 1.f;
+        envelope = 0; thresholdState = fatstackDynamics::threshold(0.f);
         activated = false; frameCount = 0; startupPhase = 0;
         for (auto& channel : filters) for (auto& filter : channel) filter.reset();
         colorStorage.reset();
@@ -647,7 +569,10 @@ public:
     }
 
     void process(mpc::ProcessContext& context) override {
-        if (context.numInputs < 1 || context.numOutputs < 1) return;
+        if (context.numInputs < 1 || context.numOutputs < 1 || context.numFrames <= 0) return;
+        // This floor changes once per original host callback, before the
+        // internal 64-frame chunks. Preserve its phase across DSP resets.
+        callbackFloor=-callbackFloor;
         const double fatness=std::clamp(value(1)*.01,0.0,1.0);
         const double color=std::clamp(value(2)*.01,0.0,1.0);
         const double targetFrequency=colorFrequency(color), targetColorGain=(color<=0?0.:8.f*fatstackMath::pow(static_cast<float>(color),1.f));
@@ -663,11 +588,11 @@ public:
                 colorGainState = gainTarget;
         }
         const double targetInputGain=value(3), targetOutput=db(value(0));
-        const float targetMakeupDb=1.f+39.f*static_cast<float>(fatness);
+        const float targetMakeupDb=1.f+39.f*(static_cast<float>(value(1))*.01f);
         const float targetKnee=.9f+.1f*static_cast<float>(color);
-        const float targetThreshold=static_cast<float>(db(-34*fatness));
+        const float targetThreshold=fatstackDynamics::threshold(static_cast<float>(fatness));
         struct Controls {
-            double inGain, fatGain, rawMakeup, outGain;
+            double inGain, rawMakeup, outGain;
             float threshold,knee,colorFrequency,colorGain,colorBias;
             bool colorBypass;
             Coefficients hp[2],eq;
@@ -677,12 +602,11 @@ public:
             double a[2][64]={},b[2][64]={}; Controls p[64];
             for(int ch=0;ch<2;++ch)for(int n=0;n<count;++n) {
                 const double x=context.inputs[ch<context.numInputs?ch:0][offset+n];
-                a[ch][n]=std::isfinite(x)?x:0;
+                a[ch][n]=std::isfinite(x)?static_cast<float>(static_cast<float>(x)+callbackFloor):0;
             }
             const bool newActivation=!activated && IdleGate::hot(a[0],a[1],count);
             if(newActivation) { activated=true;startupPhase=highpassStartup?0:33; }
             for(int n=0;n<count;++n) {
-                kneeState=smoothFloat(kneeState,targetKnee,controlDecay);
                 outputGain+=smooth*(targetOutput-outputGain);
                 p[n].eq={};p[n].colorBias=0;p[n].colorBypass=true;p[n].colorFrequency=colorFrequencyState;p[n].colorGain=colorGainState;
                 for(int k=0;k<2;++k) {
@@ -694,10 +618,9 @@ public:
 
 
                 if(activated && startupPhase<=32)++startupPhase;
-                p[n].outGain=outputGain;p[n].knee=kneeState;
+                p[n].outGain=outputGain;
                 ++frameCount;
             }
-            bool hpAwake=false;
             for(int stage=0;stage<3;++stage) {
                 const bool awake=idleGates[stage].begin(a[0],a[1],count);
                 if(stage==2 && !awake) {
@@ -722,7 +645,16 @@ public:
                     p[n].colorBias=colorStorage.ramp.bias();p[n].eq=colorStorage.emitAndAdvance();++colorFrames;
                 }
 
-                if(stage<2)hpAwake=hpAwake||awake;
+                float hpCurrentBias[64]={};
+                if(stage<2 && awake)for(int n=0;n<count;++n) {
+                    // Each active filter flips its current-input bias every
+                    // 32 frames. Sleep pauses this clock. Histories store
+                    // the input before this filter-local bias is added.
+                    if(hpBiasRemaining[stage]==0) {
+                        hpBias[stage]=-hpBias[stage];hpBiasRemaining[stage]=32;
+                    }
+                    hpCurrentBias[n]=hpBias[stage];--hpBiasRemaining[stage];
+                }
 
                 // The stage's own wake starts its measured coefficient ramp.
                 // Prepare once, before either channel consumes this frame set.
@@ -750,7 +682,7 @@ public:
                 for(int ch=0;ch<2;++ch)for(int n=0;n<count;++n) {
                     filters[ch][stage].c=stage<2?p[n].hp[stage]:p[n].eq;
                     b[ch][n]=!awake?a[ch][n]:(stage<2 && identifiedHpPair)
-                        ?filters[ch][stage].processMeasured(static_cast<float>(a[ch][n]))
+                        ?filters[ch][stage].processColorFloat(a[ch][n],hpCurrentBias[n])
                         :stage==2?(p[n].colorBypass?a[ch][n]:filters[ch][stage].processColorFloat(a[ch][n],p[n].colorBias)):filters[ch][stage].process(a[ch][n]);
                 }
                 idleGates[stage].end(a[0],a[1],b[0],b[1],count,sampleRate);
@@ -774,7 +706,7 @@ public:
                 p[n].inGain=fatstackMath::decibels(inputGainState);
             }
             for(int ch=0;ch<2;++ch)for(int n=0;n<count;++n)
-                b[ch][n]=gainAwake?a[ch][n]*p[n].inGain:a[ch][n];
+                b[ch][n]=gainAwake?fatstackDynamics::multiply(static_cast<float>(a[ch][n]),static_cast<float>(p[n].inGain)):a[ch][n];
             idleGates[3].end(a[0],a[1],b[0],b[1],count,sampleRate);
             for(int ch=0;ch<2;++ch)std::copy(b[ch],b[ch]+count,a[ch]);
             const bool compWasAsleep=!idleGates[4].awake;
@@ -792,24 +724,29 @@ public:
                 makeupDbState=smoothFloat(makeupDbState,targetMakeupDb,controlDecay);
                 thresholdState=smoothFloat(thresholdState,targetThreshold,controlDecay);
                 p[n].rawMakeup=fatstackMath::decibels(makeupDbState);
-                p[n].fatGain=p[n].rawMakeup/double(fatstackMath::decibels(1.f));
                 p[n].threshold=thresholdState;
-                // Keep the active reference-F0 calibration; sleeping HP stages
-                // expose the separately measured makeup/limiter normalization.
-                const double linear=hpAwake?linearGain:double(fatstackMath::decibels(1.f))*limiterUnityGain;
-                const double level=std::max(std::abs(a[0][n]),std::abs(a[1][n]))*linear;
-                envelope+=(level>envelope?attack:release)*(level-envelope);
-                const double ratio=envelope/(p[n].threshold*detectorNormalization);
-                const double reduction=activated && ratio>1
-                    ?fatstackMath::pow(static_cast<float>(std::min(ratio,double(std::numeric_limits<float>::max()))),-.9f):1;
-                for(int ch=0;ch<2;++ch)
-                    b[ch][n]=compAwake?a[ch][n]*linear*reduction*p[n].fatGain/limiterUnityGain:a[ch][n];
+                const float left=static_cast<float>(a[0][n]),right=static_cast<float>(a[1][n]);
+                const float level=std::max(std::abs(left),std::abs(right));
+                envelope=fatstackDynamics::envelope(envelope,level);
+                const float reduction=fatstackDynamics::reduction(static_cast<float>(envelope),p[n].threshold);
+                for(int ch=0;ch<2;++ch) {
+                    const float compressed=static_cast<float>(a[ch][n])*reduction;
+                    b[ch][n]=compAwake?static_cast<float>(compressed*static_cast<float>(p[n].rawMakeup)):a[ch][n];
+                }
             }
             idleGates[4].end(a[0],a[1],b[0],b[1],count,sampleRate);
             for(int ch=0;ch<2;++ch)std::copy(b[ch],b[ch]+count,a[ch]);
+            const bool limitWasAsleep=!idleGates[5].awake;
+            const uint64_t limitQuiet=idleGates[5].quiet;
             const bool limitAwake=idleGates[5].begin(a[0],a[1],count);
+            // The limiter owns its control wake, independently of the HP,
+            // Color, input Gain and compressor stages.
+            if(limitWasAsleep && limitAwake && limitQuiet>=static_cast<uint64_t>(sampleRate))kneeState=targetKnee;
+            else if(limitWasAsleep && limitAwake)kneeState=replayShortWake(.9f,targetKnee,controlDecay,limitQuiet);
+            for(int n=0;n<count;++n){kneeState=smoothFloat(kneeState,targetKnee,controlDecay);p[n].knee=kneeState;}
+
             for(int ch=0;ch<2;++ch)for(int n=0;n<count;++n)
-                b[ch][n]=limitAwake?tables.limit(a[ch][n]*limiterUnityGain,p[n].knee):a[ch][n];
+                b[ch][n]=limitAwake?static_cast<float>(fatstackDynamics::softClip(static_cast<float>(static_cast<float>(a[ch][n])*fatstackMath::decibels(.1f)),p[n].knee)*fatstackMath::decibels(-.1f)):a[ch][n];
             idleGates[5].end(a[0],a[1],b[0],b[1],count,sampleRate);
             for(int ch=0;ch<std::min(context.numOutputs,2);++ch)for(int n=0;n<count;++n)
                 context.outputs[ch][offset+n]=static_cast<float>(b[ch][n]*p[n].outGain);
@@ -830,18 +767,20 @@ private:
     // HP1, HP2, Color, Input Gain, compressor/makeup, limiter.
     std::array<IdleGate,6> idleGates{};
     int measuredHpPhase[2]={};
+    float callbackFloor=1.e-18f;
+    float hpBias[2]={1.e-18f,1.e-18f};
+    unsigned hpBiasRemaining[2]={};
     // Measured kernels: 1=44.1k (own-wake ramp), 2=48k, 3=96k; 0=original fallback.
     int identifiedHpPair=0;
     float measuredB0=1,measuredA1=0,measuredA2=0;
     float measuredSecondB0=1,measuredSecondA1=0,measuredSecondA2=0;
-    const Tables& tables;
     std::array<std::array<Biquad, 3>, 2> filters{};
     std::array<Coefficients, 2> highpassTarget{};
     Coefficients highpassInitial;
     ColorStorageState colorStorage;
     uint64_t colorFrames=0,colorSleepFrames=0;bool colorActive=false;
-    double sampleRate = 44100, smooth = .001, controlSmooth = .002, attack = .005, release = .001, envelope = 0;
-    double outputGain = 1, linearGain = 1.1219815517;
+    double sampleRate = 44100, smooth = .001, envelope = 0;
+    double outputGain = 1;
     float inputGainState = 0, colorFrequencyState = 40, colorGainState = 0, makeupDbState = 1, controlDecay = .99773406982421875f;
     float kneeState = .9f;
     float thresholdState = 1;

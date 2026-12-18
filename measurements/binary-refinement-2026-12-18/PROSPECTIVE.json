@@ -1,0 +1,2096 @@
+{
+  "schema": 1,
+  "study": "Independent prospective stereo validation",
+  "seed": 2026121807,
+  "prepared_before_reference_acquisition": true,
+  "cases": 18,
+  "sample_rates": [
+    44100,
+    48000,
+    96000
+  ],
+  "host_blocks": [
+    31,
+    127,
+    512
+  ],
+  "controls": "Initial low/high Color and Fatness zero/mid/high; seven predeclared Color/Fatness/Gain event groups; Gain uses exact physical values -18/-9/+9/+18dB.",
+  "signals": "Independent stereo multitone/noise/transients over 19Hz through 0.49Fs; two long silence intervals, restart and complete tails.",
+  "scoring": "Original Float stereo samples; full timeline including startup, silence and tails. No shift, latency compensation, normalization, fitted gain or discarded samples.",
+  "reference": "Installed SausageFattener VST3 through JUCE 8.0.12 public plugin API; each case uses a fresh process/instance, zero warmup.",
+  "model_descriptions": {
+    "original": "Frozen current baseline before callback-floor and Float arithmetic refinements.",
+    "callback_and_hp_floor": "Original baseline plus measured callback input floor and per-HP current-input forcing.",
+    "complete_float_chain": "Additional Float arithmetic/order corrections through the dynamics and limiter chain.",
+    "float_percent_makeup": "Complete Float chain plus Float-percent ordering for Fatness makeup."
+  },
+  "model_sha256": {
+    "original": "cc33691444415331c4d776a44855d435102f0615ef9890094611d8a87bcade7e",
+    "callback_and_hp_floor": "708f3f29e3497008185d3fecf8fbf9bf5fcb53166ba85c21d0e3624f0c0b4070",
+    "complete_float_chain": "c6f2385f7a2cf39ca9c75aa6cdb89af2625f91fbdbaa35754d66706538b83a2a",
+    "float_percent_makeup": "0e3f9ed4ebcf21ee9c754701992c85959f303beadec559170df663341d305225"
+  },
+  "host_sha256": "331742879952651cfa4525aaa72f02698770c148ec8d48481b1e9ec67a44a29a",
+  "source_record_sha256": "47e1cbebd4bed9fcd4bda18fd39b7aef780d5058ba61873cd31454e2271740f6",
+  "initial_freeze_sha256": "68ef34d649eb0bc75705ee72c0bcc6b3608aa5e7db097c48b621a4dae7a028bb",
+  "complete_float_chain_freeze_sha256": "696978e1d54b89a5f86da8d84d319120d0c6330e459deb15ac897d92817a77fd",
+  "float_percent_makeup_freeze_sha256": "9c9cc1db2d41a16236875ef75a3527c4cf468a1519e293ed10c3af5ee06d2cae",
+  "summary": {
+    "original": {
+      "cases": 18,
+      "exact": 0,
+      "maximum_peak": 6.341934204101562e-05,
+      "maximum_rms": 1.4246674967045734e-06,
+      "mean_case_rms": 6.979752116593488e-07,
+      "passes_1e_6": 0,
+      "passes_1e_5": 4,
+      "passes_1e_4": 18
+    },
+    "callback_and_hp_floor": {
+      "cases": 18,
+      "exact": 0,
+      "maximum_peak": 6.341934204101562e-05,
+      "maximum_rms": 1.4246674967033204e-06,
+      "mean_case_rms": 6.979207192305245e-07,
+      "passes_1e_6": 0,
+      "passes_1e_5": 4,
+      "passes_1e_4": 18
+    },
+    "complete_float_chain": {
+      "cases": 18,
+      "exact": 15,
+      "maximum_peak": 4.2928149923682213e-10,
+      "maximum_rms": 7.735628294690626e-13,
+      "mean_case_rms": 4.297571274829521e-14,
+      "passes_1e_6": 18,
+      "passes_1e_5": 18,
+      "passes_1e_4": 18
+    },
+    "float_percent_makeup": {
+      "cases": 18,
+      "exact": 15,
+      "maximum_peak": 4.2928149923682213e-10,
+      "maximum_rms": 7.735628294690626e-13,
+      "mean_case_rms": 4.297571274829521e-14,
+      "passes_1e_6": 18,
+      "passes_1e_5": 18,
+      "passes_1e_4": 18
+    }
+  },
+  "latency": {
+    "public_host_reference_runs": 36,
+    "total_queries": 193892,
+    "all_reports_samples": 0,
+    "latency_changes": 0,
+    "compensation_enabled": false,
+    "reference_repeats_exact_float_values": 13769748
+  },
+  "final_candidate_vs_complete_float_chain": {
+    "bit_identical_timelines": 18,
+    "total_timelines": 18
+  },
+  "final_exact_float_values": 13769556,
+  "total_float_values": 13769748,
+  "remaining_unequal_float_values": 192,
+  "limitations": "Bounded evidence for these inputs/settings/rates/callbacks. Does not prove universal bit identity, all rates or lifecycle sequences, or MPC hardware parity.",
+  "results": [
+    {
+      "case": "r44100-b31-s0",
+      "sample_rate": 44100,
+      "block_size": 31,
+      "frames": 269033,
+      "initial_controls": {
+        "fatness": 0.0,
+        "color": 0.0625,
+        "gain_db": -9.0
+      },
+      "events": [
+        {
+          "frame": 27040,
+          "controls": {
+            "fatness": 0.0,
+            "color": 0.75,
+            "gain_db": -9.0
+          }
+        },
+        {
+          "frame": 36479,
+          "controls": {
+            "fatness": 0.8125,
+            "color": 0.75,
+            "gain_db": -9.0
+          }
+        },
+        {
+          "frame": 41420,
+          "controls": {
+            "fatness": 0.8125,
+            "color": 0.75,
+            "gain_db": 9.0
+          }
+        },
+        {
+          "frame": 79878,
+          "controls": {
+            "fatness": 0.8125,
+            "color": 0.875,
+            "gain_db": 9.0
+          }
+        },
+        {
+          "frame": 93198,
+          "controls": {
+            "fatness": 0.4375,
+            "color": 0.875,
+            "gain_db": 9.0
+          }
+        },
+        {
+          "frame": 147002,
+          "controls": {
+            "fatness": 0.4375,
+            "color": 0.875,
+            "gain_db": -9.0
+          }
+        },
+        {
+          "frame": 194808,
+          "controls": {
+            "fatness": 0.4375,
+            "color": 0.125,
+            "gain_db": -9.0
+          }
+        }
+      ],
+      "input_sha256": "541e8f616162bd2a69073bd8a1fea60b4fd90ddf17be3fee09c659f08d13e8a1",
+      "plan_sha256": "cede7f9db48066943a1cc60795801e896fb7a6440b77e9b2ea31d66ee07c79b7",
+      "scores": {
+        "original": {
+          "peak": 2.562999725341797e-05,
+          "rms": 2.5667249111307553e-07,
+          "unequal_words": 359391,
+          "words": 538066,
+          "pass_1e_6": false,
+          "pass_1e_5": false,
+          "pass_1e_4": true
+        },
+        "callback_and_hp_floor": {
+          "peak": 2.562999725341797e-05,
+          "rms": 2.566724864232988e-07,
+          "unequal_words": 205224,
+          "words": 538066,
+          "pass_1e_6": false,
+          "pass_1e_5": false,
+          "pass_1e_4": true
+        },
+        "complete_float_chain": {
+          "peak": 4.2928149923682213e-10,
+          "rms": 7.735628294690626e-13,
+          "unequal_words": 2,
+          "words": 538066,
+          "pass_1e_6": true,
+          "pass_1e_5": true,
+          "pass_1e_4": true
+        },
+        "float_percent_makeup": {
+          "peak": 4.2928149923682213e-10,
+          "rms": 7.735628294690626e-13,
+          "unequal_words": 2,
+          "words": 538066,
+          "pass_1e_6": true,
+          "pass_1e_5": true,
+          "pass_1e_4": true
+        }
+      },
+      "reference_audio_raw_sha256": "9479b40994acaa30bb3df3e1d1c71ec7123411916a5a6e4e05778f3d157f8864",
+      "final_model_audio_raw_sha256": "599bba54cdc33d6c785ed8d08f8fadb3856ba842e642bbb4768166d64ada0b1f"
+    },
+    {
+      "case": "r44100-b31-s1",
+      "sample_rate": 44100,
+      "block_size": 31,
+      "frames": 269033,
+      "initial_controls": {
+        "fatness": 0.4375,
+        "color": 0.9375,
+        "gain_db": 18.0
+      },
+      "events": [
+        {
+          "frame": 27040,
+          "controls": {
+            "fatness": 0.4375,
+            "color": 0.1875,
+            "gain_db": 18.0
+          }
+        },
+        {
+          "frame": 36479,
+          "controls": {
+            "fatness": 0.0,
+            "color": 0.1875,
+            "gain_db": 18.0
+          }
+        },
+        {
+          "frame": 41420,
+          "controls": {
+            "fatness": 0.0,
+            "color": 0.1875,
+            "gain_db": -18.0
+          }
+        },
+        {
+          "frame": 79878,
+          "controls": {
+            "fatness": 0.0,
+            "color": 0.03125,
+            "gain_db": -18.0
+          }
+        },
+        {
+          "frame": 93198,
+          "controls": {
+            "fatness": 0.4375,
+            "color": 0.03125,
+            "gain_db": -18.0
+          }
+        },
+        {
+          "frame": 147002,
+          "controls": {
+            "fatness": 0.4375,
+            "color": 0.03125,
+            "gain_db": 9.0
+          }
+        },
+        {
+          "frame": 194808,
+          "controls": {
+            "fatness": 0.4375,
+            "color": 0.9375,
+            "gain_db": 9.0
+          }
+        }
+      ],
+      "input_sha256": "1293b7bfaba5468f91dac93cf8e8c764c62dc1197bc1eaebbafc10759e7bb3f4",
+      "plan_sha256": "bf47e96e273252b8b3e1a8cd8da7fc6e0c064a227897137defe1799a259b120e",
+      "scores": {
+        "original": {
+          "peak": 5.632638931274414e-05,
+          "rms": 1.237280182135484e-06,
+          "unequal_words": 383851,
+          "words": 538066,
+          "pass_1e_6": false,
+          "pass_1e_5": false,
+          "pass_1e_4": true
+        },
+        "callback_and_hp_floor": {
+          "peak": 5.632638931274414e-05,
+          "rms": 1.2372801813563643e-06,
+          "unequal_words": 209543,
+          "words": 538066,
+          "pass_1e_6": false,
+          "pass_1e_5": false,
+          "pass_1e_4": true
+        },
+        "complete_float_chain": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_words": 0,
+          "words": 538066,
+          "pass_1e_6": true,
+          "pass_1e_5": true,
+          "pass_1e_4": true
+        },
+        "float_percent_makeup": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_words": 0,
+          "words": 538066,
+          "pass_1e_6": true,
+          "pass_1e_5": true,
+          "pass_1e_4": true
+        }
+      },
+      "reference_audio_raw_sha256": "7b146c856a9933181d583bfa50458e380ed2edb7bbd25671cdf21e81d1a18657",
+      "final_model_audio_raw_sha256": "7b146c856a9933181d583bfa50458e380ed2edb7bbd25671cdf21e81d1a18657"
+    },
+    {
+      "case": "r44100-b127-s0",
+      "sample_rate": 44100,
+      "block_size": 127,
+      "frames": 269033,
+      "initial_controls": {
+        "fatness": 0.4375,
+        "color": 0.0625,
+        "gain_db": -9.0
+      },
+      "events": [
+        {
+          "frame": 27040,
+          "controls": {
+            "fatness": 0.4375,
+            "color": 0.75,
+            "gain_db": -9.0
+          }
+        },
+        {
+          "frame": 36479,
+          "controls": {
+            "fatness": 0.0,
+            "color": 0.75,
+            "gain_db": -9.0
+          }
+        },
+        {
+          "frame": 41420,
+          "controls": {
+            "fatness": 0.0,
+            "color": 0.75,
+            "gain_db": 9.0
+          }
+        },
+        {
+          "frame": 79878,
+          "controls": {
+            "fatness": 0.0,
+            "color": 0.875,
+            "gain_db": 9.0
+          }
+        },
+        {
+          "frame": 93198,
+          "controls": {
+            "fatness": 0.4375,
+            "color": 0.875,
+            "gain_db": 9.0
+          }
+        },
+        {
+          "frame": 147002,
+          "controls": {
+            "fatness": 0.4375,
+            "color": 0.875,
+            "gain_db": -9.0
+          }
+        },
+        {
+          "frame": 194808,
+          "controls": {
+            "fatness": 0.4375,
+            "color": 0.125,
+            "gain_db": -9.0
+          }
+        }
+      ],
+      "input_sha256": "1187d883a6784cc43e768ca712c8e09350bae01eca35092e9fb34a1c49073be1",
+      "plan_sha256": "659acd18d0e5295aa87b01d3e2426c2a26c7342ec0ce9aaefdcca79f61c46bb1",
+      "scores": {
+        "original": {
+          "peak": 7.212162017822266e-06,
+          "rms": 6.107534083808484e-08,
+          "unequal_words": 357612,
+          "words": 538066,
+          "pass_1e_6": false,
+          "pass_1e_5": true,
+          "pass_1e_4": true
+        },
+        "callback_and_hp_floor": {
+          "peak": 7.212162017822266e-06,
+          "rms": 6.107534075224154e-08,
+          "unequal_words": 202130,
+          "words": 538066,
+          "pass_1e_6": false,
+          "pass_1e_5": true,
+          "pass_1e_4": true
+        },
+        "complete_float_chain": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_words": 0,
+          "words": 538066,
+          "pass_1e_6": true,
+          "pass_1e_5": true,
+          "pass_1e_4": true
+        },
+        "float_percent_makeup": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_words": 0,
+          "words": 538066,
+          "pass_1e_6": true,
+          "pass_1e_5": true,
+          "pass_1e_4": true
+        }
+      },
+      "reference_audio_raw_sha256": "fd2e3d57e73f8f484d724537397540308e8412e457ec7c189d4ccb9f7c3d8033",
+      "final_model_audio_raw_sha256": "fd2e3d57e73f8f484d724537397540308e8412e457ec7c189d4ccb9f7c3d8033"
+    },
+    {
+      "case": "r44100-b127-s1",
+      "sample_rate": 44100,
+      "block_size": 127,
+      "frames": 269033,
+      "initial_controls": {
+        "fatness": 0.8125,
+        "color": 0.9375,
+        "gain_db": 18.0
+      },
+      "events": [
+        {
+          "frame": 27040,
+          "controls": {
+            "fatness": 0.8125,
+            "color": 0.1875,
+            "gain_db": 18.0
+          }
+        },
+        {
+          "frame": 36479,
+          "controls": {
+            "fatness": 0.0,
+            "color": 0.1875,
+            "gain_db": 18.0
+          }
+        },
+        {
+          "frame": 41420,
+          "controls": {
+            "fatness": 0.0,
+            "color": 0.1875,
+            "gain_db": -18.0
+          }
+        },
+        {
+          "frame": 79878,
+          "controls": {
+            "fatness": 0.0,
+            "color": 0.03125,
+            "gain_db": -18.0
+          }
+        },
+        {
+          "frame": 93198,
+          "controls": {
+            "fatness": 0.4375,
+            "color": 0.03125,
+            "gain_db": -18.0
+          }
+        },
+        {
+          "frame": 147002,
+          "controls": {
+            "fatness": 0.4375,
+            "color": 0.03125,
+            "gain_db": 9.0
+          }
+        },
+        {
+          "frame": 194808,
+          "controls": {
+            "fatness": 0.4375,
+            "color": 0.9375,
+            "gain_db": 9.0
+          }
+        }
+      ],
+      "input_sha256": "b0542dc080a6eeb3ea4757996ec13f10d98db6abe747f56d9a4733dababc05a4",
+      "plan_sha256": "c9d11782f1518bff79c8964df2176ccb9a7e2967e7cb12ee14e28ecac2b761fd",
+      "scores": {
+        "original": {
+          "peak": 5.996227264404297e-05,
+          "rms": 1.1245387650217142e-06,
+          "unequal_words": 380834,
+          "words": 538066,
+          "pass_1e_6": false,
+          "pass_1e_5": false,
+          "pass_1e_4": true
+        },
+        "callback_and_hp_floor": {
+          "peak": 5.996227264404297e-05,
+          "rms": 1.1245387649866606e-06,
+          "unequal_words": 207095,
+          "words": 538066,
+          "pass_1e_6": false,
+          "pass_1e_5": false,
+          "pass_1e_4": true
+        },
+        "complete_float_chain": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_words": 0,
+          "words": 538066,
+          "pass_1e_6": true,
+          "pass_1e_5": true,
+          "pass_1e_4": true
+        },
+        "float_percent_makeup": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_words": 0,
+          "words": 538066,
+          "pass_1e_6": true,
+          "pass_1e_5": true,
+          "pass_1e_4": true
+        }
+      },
+      "reference_audio_raw_sha256": "ef2901b2cc723279256699f712cc0a85d8b5dd426fd89cc435e8c267823a2983",
+      "final_model_audio_raw_sha256": "ef2901b2cc723279256699f712cc0a85d8b5dd426fd89cc435e8c267823a2983"
+    },
+    {
+      "case": "r44100-b512-s0",
+      "sample_rate": 44100,
+      "block_size": 512,
+      "frames": 269033,
+      "initial_controls": {
+        "fatness": 0.8125,
+        "color": 0.0625,
+        "gain_db": -9.0
+      },
+      "events": [
+        {
+          "frame": 27040,
+          "controls": {
+            "fatness": 0.8125,
+            "color": 0.75,
+            "gain_db": -9.0
+          }
+        },
+        {
+          "frame": 36479,
+          "controls": {
+            "fatness": 0.0,
+            "color": 0.75,
+            "gain_db": -9.0
+          }
+        },
+        {
+          "frame": 41420,
+          "controls": {
+            "fatness": 0.0,
+            "color": 0.75,
+            "gain_db": 9.0
+          }
+        },
+        {
+          "frame": 79878,
+          "controls": {
+            "fatness": 0.0,
+            "color": 0.875,
+            "gain_db": 9.0
+          }
+        },
+        {
+          "frame": 93198,
+          "controls": {
+            "fatness": 0.4375,
+            "color": 0.875,
+            "gain_db": 9.0
+          }
+        },
+        {
+          "frame": 147002,
+          "controls": {
+            "fatness": 0.4375,
+            "color": 0.875,
+            "gain_db": -9.0
+          }
+        },
+        {
+          "frame": 194808,
+          "controls": {
+            "fatness": 0.4375,
+            "color": 0.125,
+            "gain_db": -9.0
+          }
+        }
+      ],
+      "input_sha256": "dee11c19c1e53491210e74ec8e51cd8e54ca1f61aa1cbced34b8f9a895312381",
+      "plan_sha256": "57afef4c75c9c5e8b3f083c3635afe71790e7760ddf94cc10131d2398ae8bc57",
+      "scores": {
+        "original": {
+          "peak": 8.64267349243164e-06,
+          "rms": 7.030713049271163e-08,
+          "unequal_words": 357757,
+          "words": 538066,
+          "pass_1e_6": false,
+          "pass_1e_5": true,
+          "pass_1e_4": true
+        },
+        "callback_and_hp_floor": {
+          "peak": 8.64267349243164e-06,
+          "rms": 7.030713048005926e-08,
+          "unequal_words": 202095,
+          "words": 538066,
+          "pass_1e_6": false,
+          "pass_1e_5": true,
+          "pass_1e_4": true
+        },
+        "complete_float_chain": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_words": 0,
+          "words": 538066,
+          "pass_1e_6": true,
+          "pass_1e_5": true,
+          "pass_1e_4": true
+        },
+        "float_percent_makeup": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_words": 0,
+          "words": 538066,
+          "pass_1e_6": true,
+          "pass_1e_5": true,
+          "pass_1e_4": true
+        }
+      },
+      "reference_audio_raw_sha256": "0784bd7b70bdee0f0df0282fe906cb5c8352ea4ad37406665ea81d9e5a5694d4",
+      "final_model_audio_raw_sha256": "0784bd7b70bdee0f0df0282fe906cb5c8352ea4ad37406665ea81d9e5a5694d4"
+    },
+    {
+      "case": "r44100-b512-s1",
+      "sample_rate": 44100,
+      "block_size": 512,
+      "frames": 269033,
+      "initial_controls": {
+        "fatness": 0.0,
+        "color": 0.9375,
+        "gain_db": 18.0
+      },
+      "events": [
+        {
+          "frame": 27040,
+          "controls": {
+            "fatness": 0.0,
+            "color": 0.1875,
+            "gain_db": 18.0
+          }
+        },
+        {
+          "frame": 36479,
+          "controls": {
+            "fatness": 0.8125,
+            "color": 0.1875,
+            "gain_db": 18.0
+          }
+        },
+        {
+          "frame": 41420,
+          "controls": {
+            "fatness": 0.8125,
+            "color": 0.1875,
+            "gain_db": -18.0
+          }
+        },
+        {
+          "frame": 79878,
+          "controls": {
+            "fatness": 0.8125,
+            "color": 0.03125,
+            "gain_db": -18.0
+          }
+        },
+        {
+          "frame": 93198,
+          "controls": {
+            "fatness": 0.4375,
+            "color": 0.03125,
+            "gain_db": -18.0
+          }
+        },
+        {
+          "frame": 147002,
+          "controls": {
+            "fatness": 0.4375,
+            "color": 0.03125,
+            "gain_db": 9.0
+          }
+        },
+        {
+          "frame": 194808,
+          "controls": {
+            "fatness": 0.4375,
+            "color": 0.9375,
+            "gain_db": 9.0
+          }
+        }
+      ],
+      "input_sha256": "09ea7ea7575a394db62762980847a610111ff9711bd9d74506a89a6d23db5ef3",
+      "plan_sha256": "8cf93b85a4096d2a0333927163b7fc73b888745219aed425949ce01cd187bed2",
+      "scores": {
+        "original": {
+          "peak": 5.805492401123047e-05,
+          "rms": 1.4246674967045734e-06,
+          "unequal_words": 377592,
+          "words": 538066,
+          "pass_1e_6": false,
+          "pass_1e_5": false,
+          "pass_1e_4": true
+        },
+        "callback_and_hp_floor": {
+          "peak": 5.805492401123047e-05,
+          "rms": 1.4246674967033204e-06,
+          "unequal_words": 207291,
+          "words": 538066,
+          "pass_1e_6": false,
+          "pass_1e_5": false,
+          "pass_1e_4": true
+        },
+        "complete_float_chain": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_words": 0,
+          "words": 538066,
+          "pass_1e_6": true,
+          "pass_1e_5": true,
+          "pass_1e_4": true
+        },
+        "float_percent_makeup": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_words": 0,
+          "words": 538066,
+          "pass_1e_6": true,
+          "pass_1e_5": true,
+          "pass_1e_4": true
+        }
+      },
+      "reference_audio_raw_sha256": "683652727e67c0ef9b16609914377dc7b76dc26ef35489f8c08097b61330af85",
+      "final_model_audio_raw_sha256": "683652727e67c0ef9b16609914377dc7b76dc26ef35489f8c08097b61330af85"
+    },
+    {
+      "case": "r48000-b31-s0",
+      "sample_rate": 48000,
+      "block_size": 31,
+      "frames": 292823,
+      "initial_controls": {
+        "fatness": 0.4375,
+        "color": 0.0625,
+        "gain_db": -9.0
+      },
+      "events": [
+        {
+          "frame": 29431,
+          "controls": {
+            "fatness": 0.4375,
+            "color": 0.75,
+            "gain_db": -9.0
+          }
+        },
+        {
+          "frame": 39705,
+          "controls": {
+            "fatness": 0.0,
+            "color": 0.75,
+            "gain_db": -9.0
+          }
+        },
+        {
+          "frame": 45083,
+          "controls": {
+            "fatness": 0.0,
+            "color": 0.75,
+            "gain_db": 9.0
+          }
+        },
+        {
+          "frame": 86941,
+          "controls": {
+            "fatness": 0.0,
+            "color": 0.875,
+            "gain_db": 9.0
+          }
+        },
+        {
+          "frame": 101439,
+          "controls": {
+            "fatness": 0.4375,
+            "color": 0.875,
+            "gain_db": 9.0
+          }
+        },
+        {
+          "frame": 160001,
+          "controls": {
+            "fatness": 0.4375,
+            "color": 0.875,
+            "gain_db": -9.0
+          }
+        },
+        {
+          "frame": 212035,
+          "controls": {
+            "fatness": 0.4375,
+            "color": 0.125,
+            "gain_db": -9.0
+          }
+        }
+      ],
+      "input_sha256": "da5ae609887b7c553edff8ca5cbcfc243b097a81a8d2404d479964211a4d2348",
+      "plan_sha256": "51bfc35407bb41d06ab2f5139b19cd770f8c21be9436fa8a891db34f01b8c73f",
+      "scores": {
+        "original": {
+          "peak": 8.285045623779297e-06,
+          "rms": 7.919093924347637e-08,
+          "unequal_words": 389001,
+          "words": 585646,
+          "pass_1e_6": false,
+          "pass_1e_5": true,
+          "pass_1e_4": true
+        },
+        "callback_and_hp_floor": {
+          "peak": 8.285045623779297e-06,
+          "rms": 7.919093923474551e-08,
+          "unequal_words": 220650,
+          "words": 585646,
+          "pass_1e_6": false,
+          "pass_1e_5": true,
+          "pass_1e_4": true
+        },
+        "complete_float_chain": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_words": 0,
+          "words": 585646,
+          "pass_1e_6": true,
+          "pass_1e_5": true,
+          "pass_1e_4": true
+        },
+        "float_percent_makeup": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_words": 0,
+          "words": 585646,
+          "pass_1e_6": true,
+          "pass_1e_5": true,
+          "pass_1e_4": true
+        }
+      },
+      "reference_audio_raw_sha256": "13dbf4a498e11db3f157bf50beef69ef311640d8d0939a8cf371b4ccf132ac8d",
+      "final_model_audio_raw_sha256": "13dbf4a498e11db3f157bf50beef69ef311640d8d0939a8cf371b4ccf132ac8d"
+    },
+    {
+      "case": "r48000-b31-s1",
+      "sample_rate": 48000,
+      "block_size": 31,
+      "frames": 292823,
+      "initial_controls": {
+        "fatness": 0.8125,
+        "color": 0.9375,
+        "gain_db": 18.0
+      },
+      "events": [
+        {
+          "frame": 29431,
+          "controls": {
+            "fatness": 0.8125,
+            "color": 0.1875,
+            "gain_db": 18.0
+          }
+        },
+        {
+          "frame": 39705,
+          "controls": {
+            "fatness": 0.0,
+            "color": 0.1875,
+            "gain_db": 18.0
+          }
+        },
+        {
+          "frame": 45083,
+          "controls": {
+            "fatness": 0.0,
+            "color": 0.1875,
+            "gain_db": -18.0
+          }
+        },
+        {
+          "frame": 86941,
+          "controls": {
+            "fatness": 0.0,
+            "color": 0.03125,
+            "gain_db": -18.0
+          }
+        },
+        {
+          "frame": 101439,
+          "controls": {
+            "fatness": 0.4375,
+            "color": 0.03125,
+            "gain_db": -18.0
+          }
+        },
+        {
+          "frame": 160001,
+          "controls": {
+            "fatness": 0.4375,
+            "color": 0.03125,
+            "gain_db": 9.0
+          }
+        },
+        {
+          "frame": 212035,
+          "controls": {
+            "fatness": 0.4375,
+            "color": 0.9375,
+            "gain_db": 9.0
+          }
+        }
+      ],
+      "input_sha256": "05e4c5a50898120f2a843f00c83476c17dc24a823df85ee0ea30ffbe28d70f9f",
+      "plan_sha256": "09b0596036ba7b2b599e640fac607d7acdbb4eafb89963b49ab538ae7f59cbce",
+      "scores": {
+        "original": {
+          "peak": 6.085634231567383e-05,
+          "rms": 1.1823663307021784e-06,
+          "unequal_words": 414962,
+          "words": 585646,
+          "pass_1e_6": false,
+          "pass_1e_5": false,
+          "pass_1e_4": true
+        },
+        "callback_and_hp_floor": {
+          "peak": 6.085634231567383e-05,
+          "rms": 1.1813854793570504e-06,
+          "unequal_words": 225681,
+          "words": 585646,
+          "pass_1e_6": false,
+          "pass_1e_5": false,
+          "pass_1e_4": true
+        },
+        "complete_float_chain": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_words": 0,
+          "words": 585646,
+          "pass_1e_6": true,
+          "pass_1e_5": true,
+          "pass_1e_4": true
+        },
+        "float_percent_makeup": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_words": 0,
+          "words": 585646,
+          "pass_1e_6": true,
+          "pass_1e_5": true,
+          "pass_1e_4": true
+        }
+      },
+      "reference_audio_raw_sha256": "35facc30dfcd71209507508f0dc40bf43ea8db93121efec1361a85365027faf4",
+      "final_model_audio_raw_sha256": "35facc30dfcd71209507508f0dc40bf43ea8db93121efec1361a85365027faf4"
+    },
+    {
+      "case": "r48000-b127-s0",
+      "sample_rate": 48000,
+      "block_size": 127,
+      "frames": 292823,
+      "initial_controls": {
+        "fatness": 0.8125,
+        "color": 0.0625,
+        "gain_db": -9.0
+      },
+      "events": [
+        {
+          "frame": 29431,
+          "controls": {
+            "fatness": 0.8125,
+            "color": 0.75,
+            "gain_db": -9.0
+          }
+        },
+        {
+          "frame": 39705,
+          "controls": {
+            "fatness": 0.0,
+            "color": 0.75,
+            "gain_db": -9.0
+          }
+        },
+        {
+          "frame": 45083,
+          "controls": {
+            "fatness": 0.0,
+            "color": 0.75,
+            "gain_db": 9.0
+          }
+        },
+        {
+          "frame": 86941,
+          "controls": {
+            "fatness": 0.0,
+            "color": 0.875,
+            "gain_db": 9.0
+          }
+        },
+        {
+          "frame": 101439,
+          "controls": {
+            "fatness": 0.4375,
+            "color": 0.875,
+            "gain_db": 9.0
+          }
+        },
+        {
+          "frame": 160001,
+          "controls": {
+            "fatness": 0.4375,
+            "color": 0.875,
+            "gain_db": -9.0
+          }
+        },
+        {
+          "frame": 212035,
+          "controls": {
+            "fatness": 0.4375,
+            "color": 0.125,
+            "gain_db": -9.0
+          }
+        }
+      ],
+      "input_sha256": "0de2c9b6b55235abfba51f48eb380cb68fcf045b57330c1ae904bbe3901c43b6",
+      "plan_sha256": "806bd6fc82e0e7a3280187c4a156e6dca5119daf81e95cfaa73dbb8c673235f0",
+      "scores": {
+        "original": {
+          "peak": 7.212162017822266e-06,
+          "rms": 7.195094060612255e-08,
+          "unequal_words": 391067,
+          "words": 585646,
+          "pass_1e_6": false,
+          "pass_1e_5": true,
+          "pass_1e_4": true
+        },
+        "callback_and_hp_floor": {
+          "peak": 7.212162017822266e-06,
+          "rms": 7.195094057135142e-08,
+          "unequal_words": 220380,
+          "words": 585646,
+          "pass_1e_6": false,
+          "pass_1e_5": true,
+          "pass_1e_4": true
+        },
+        "complete_float_chain": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_words": 0,
+          "words": 585646,
+          "pass_1e_6": true,
+          "pass_1e_5": true,
+          "pass_1e_4": true
+        },
+        "float_percent_makeup": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_words": 0,
+          "words": 585646,
+          "pass_1e_6": true,
+          "pass_1e_5": true,
+          "pass_1e_4": true
+        }
+      },
+      "reference_audio_raw_sha256": "4da255ddfa13760c2f5bf56e5de0b5b449cf603e7083ac8f6b80dfd913e38b95",
+      "final_model_audio_raw_sha256": "4da255ddfa13760c2f5bf56e5de0b5b449cf603e7083ac8f6b80dfd913e38b95"
+    },
+    {
+      "case": "r48000-b127-s1",
+      "sample_rate": 48000,
+      "block_size": 127,
+      "frames": 292823,
+      "initial_controls": {
+        "fatness": 0.0,
+        "color": 0.9375,
+        "gain_db": 18.0
+      },
+      "events": [
+        {
+          "frame": 29431,
+          "controls": {
+            "fatness": 0.0,
+            "color": 0.1875,
+            "gain_db": 18.0
+          }
+        },
+        {
+          "frame": 39705,
+          "controls": {
+            "fatness": 0.8125,
+            "color": 0.1875,
+            "gain_db": 18.0
+          }
+        },
+        {
+          "frame": 45083,
+          "controls": {
+            "fatness": 0.8125,
+            "color": 0.1875,
+            "gain_db": -18.0
+          }
+        },
+        {
+          "frame": 86941,
+          "controls": {
+            "fatness": 0.8125,
+            "color": 0.03125,
+            "gain_db": -18.0
+          }
+        },
+        {
+          "frame": 101439,
+          "controls": {
+            "fatness": 0.4375,
+            "color": 0.03125,
+            "gain_db": -18.0
+          }
+        },
+        {
+          "frame": 160001,
+          "controls": {
+            "fatness": 0.4375,
+            "color": 0.03125,
+            "gain_db": 9.0
+          }
+        },
+        {
+          "frame": 212035,
+          "controls": {
+            "fatness": 0.4375,
+            "color": 0.9375,
+            "gain_db": 9.0
+          }
+        }
+      ],
+      "input_sha256": "d71f190766735092ae7378b63a8c877c68840e8d230102dfd4ff08a973bf0612",
+      "plan_sha256": "c53317da78edd840ca841312ac91aa7f8539f65298f30546e8721c67382313d3",
+      "scores": {
+        "original": {
+          "peak": 5.751848220825195e-05,
+          "rms": 1.3877571963073644e-06,
+          "unequal_words": 414819,
+          "words": 585646,
+          "pass_1e_6": false,
+          "pass_1e_5": false,
+          "pass_1e_4": true
+        },
+        "callback_and_hp_floor": {
+          "peak": 5.751848220825195e-05,
+          "rms": 1.3877571962782006e-06,
+          "unequal_words": 224489,
+          "words": 585646,
+          "pass_1e_6": false,
+          "pass_1e_5": false,
+          "pass_1e_4": true
+        },
+        "complete_float_chain": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_words": 0,
+          "words": 585646,
+          "pass_1e_6": true,
+          "pass_1e_5": true,
+          "pass_1e_4": true
+        },
+        "float_percent_makeup": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_words": 0,
+          "words": 585646,
+          "pass_1e_6": true,
+          "pass_1e_5": true,
+          "pass_1e_4": true
+        }
+      },
+      "reference_audio_raw_sha256": "ca47e087c41648098434a8ab1cafdf1fc3555ec12a93f9a85b1841be7e596e41",
+      "final_model_audio_raw_sha256": "ca47e087c41648098434a8ab1cafdf1fc3555ec12a93f9a85b1841be7e596e41"
+    },
+    {
+      "case": "r48000-b512-s0",
+      "sample_rate": 48000,
+      "block_size": 512,
+      "frames": 292823,
+      "initial_controls": {
+        "fatness": 0.0,
+        "color": 0.0625,
+        "gain_db": -9.0
+      },
+      "events": [
+        {
+          "frame": 29431,
+          "controls": {
+            "fatness": 0.0,
+            "color": 0.75,
+            "gain_db": -9.0
+          }
+        },
+        {
+          "frame": 39705,
+          "controls": {
+            "fatness": 0.8125,
+            "color": 0.75,
+            "gain_db": -9.0
+          }
+        },
+        {
+          "frame": 45083,
+          "controls": {
+            "fatness": 0.8125,
+            "color": 0.75,
+            "gain_db": 9.0
+          }
+        },
+        {
+          "frame": 86941,
+          "controls": {
+            "fatness": 0.8125,
+            "color": 0.875,
+            "gain_db": 9.0
+          }
+        },
+        {
+          "frame": 101439,
+          "controls": {
+            "fatness": 0.4375,
+            "color": 0.875,
+            "gain_db": 9.0
+          }
+        },
+        {
+          "frame": 160001,
+          "controls": {
+            "fatness": 0.4375,
+            "color": 0.875,
+            "gain_db": -9.0
+          }
+        },
+        {
+          "frame": 212035,
+          "controls": {
+            "fatness": 0.4375,
+            "color": 0.125,
+            "gain_db": -9.0
+          }
+        }
+      ],
+      "input_sha256": "a0d8b50317d67ca4bd8a22d8f009e50ca91b7c5bcb62d253b1720cbea429384e",
+      "plan_sha256": "817829d4befb2c587745c1ad98459d89561007530a4e36c9839ebc72cc4d231b",
+      "scores": {
+        "original": {
+          "peak": 2.682209014892578e-05,
+          "rms": 2.3698681550505366e-07,
+          "unequal_words": 390295,
+          "words": 585646,
+          "pass_1e_6": false,
+          "pass_1e_5": false,
+          "pass_1e_4": true
+        },
+        "callback_and_hp_floor": {
+          "peak": 2.682209014892578e-05,
+          "rms": 2.369868150438936e-07,
+          "unequal_words": 221348,
+          "words": 585646,
+          "pass_1e_6": false,
+          "pass_1e_5": false,
+          "pass_1e_4": true
+        },
+        "complete_float_chain": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_words": 0,
+          "words": 585646,
+          "pass_1e_6": true,
+          "pass_1e_5": true,
+          "pass_1e_4": true
+        },
+        "float_percent_makeup": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_words": 0,
+          "words": 585646,
+          "pass_1e_6": true,
+          "pass_1e_5": true,
+          "pass_1e_4": true
+        }
+      },
+      "reference_audio_raw_sha256": "5f5019b81e2d454147c547f389b96ddab69d7181af3a16a44f22f48209f8e410",
+      "final_model_audio_raw_sha256": "5f5019b81e2d454147c547f389b96ddab69d7181af3a16a44f22f48209f8e410"
+    },
+    {
+      "case": "r48000-b512-s1",
+      "sample_rate": 48000,
+      "block_size": 512,
+      "frames": 292823,
+      "initial_controls": {
+        "fatness": 0.4375,
+        "color": 0.9375,
+        "gain_db": 18.0
+      },
+      "events": [
+        {
+          "frame": 29431,
+          "controls": {
+            "fatness": 0.4375,
+            "color": 0.1875,
+            "gain_db": 18.0
+          }
+        },
+        {
+          "frame": 39705,
+          "controls": {
+            "fatness": 0.0,
+            "color": 0.1875,
+            "gain_db": 18.0
+          }
+        },
+        {
+          "frame": 45083,
+          "controls": {
+            "fatness": 0.0,
+            "color": 0.1875,
+            "gain_db": -18.0
+          }
+        },
+        {
+          "frame": 86941,
+          "controls": {
+            "fatness": 0.0,
+            "color": 0.03125,
+            "gain_db": -18.0
+          }
+        },
+        {
+          "frame": 101439,
+          "controls": {
+            "fatness": 0.4375,
+            "color": 0.03125,
+            "gain_db": -18.0
+          }
+        },
+        {
+          "frame": 160001,
+          "controls": {
+            "fatness": 0.4375,
+            "color": 0.03125,
+            "gain_db": 9.0
+          }
+        },
+        {
+          "frame": 212035,
+          "controls": {
+            "fatness": 0.4375,
+            "color": 0.9375,
+            "gain_db": 9.0
+          }
+        }
+      ],
+      "input_sha256": "02151e585ef53c1a06fced5d9d61aba014ddc79795946efe954dbb292fe3bcb4",
+      "plan_sha256": "636822075adf716bf5aadb4c2080bc28487014417978ce19af8bbde49f5f7614",
+      "scores": {
+        "original": {
+          "peak": 5.424022674560547e-05,
+          "rms": 1.0893085739998656e-06,
+          "unequal_words": 414876,
+          "words": 585646,
+          "pass_1e_6": false,
+          "pass_1e_5": false,
+          "pass_1e_4": true
+        },
+        "callback_and_hp_floor": {
+          "peak": 5.424022674560547e-05,
+          "rms": 1.0893085739797035e-06,
+          "unequal_words": 227147,
+          "words": 585646,
+          "pass_1e_6": false,
+          "pass_1e_5": false,
+          "pass_1e_4": true
+        },
+        "complete_float_chain": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_words": 0,
+          "words": 585646,
+          "pass_1e_6": true,
+          "pass_1e_5": true,
+          "pass_1e_4": true
+        },
+        "float_percent_makeup": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_words": 0,
+          "words": 585646,
+          "pass_1e_6": true,
+          "pass_1e_5": true,
+          "pass_1e_4": true
+        }
+      },
+      "reference_audio_raw_sha256": "9431f656e102ee54e55772ccb97114ee41ead158cf503fa091c61460505210fa",
+      "final_model_audio_raw_sha256": "9431f656e102ee54e55772ccb97114ee41ead158cf503fa091c61460505210fa"
+    },
+    {
+      "case": "r96000-b31-s0",
+      "sample_rate": 96000,
+      "block_size": 31,
+      "frames": 585623,
+      "initial_controls": {
+        "fatness": 0.8125,
+        "color": 0.0625,
+        "gain_db": -9.0
+      },
+      "events": [
+        {
+          "frame": 58855,
+          "controls": {
+            "fatness": 0.8125,
+            "color": 0.75,
+            "gain_db": -9.0
+          }
+        },
+        {
+          "frame": 79401,
+          "controls": {
+            "fatness": 0.0,
+            "color": 0.75,
+            "gain_db": -9.0
+          }
+        },
+        {
+          "frame": 90155,
+          "controls": {
+            "fatness": 0.0,
+            "color": 0.75,
+            "gain_db": 9.0
+          }
+        },
+        {
+          "frame": 173869,
+          "controls": {
+            "fatness": 0.0,
+            "color": 0.875,
+            "gain_db": 9.0
+          }
+        },
+        {
+          "frame": 202863,
+          "controls": {
+            "fatness": 0.4375,
+            "color": 0.875,
+            "gain_db": 9.0
+          }
+        },
+        {
+          "frame": 319985,
+          "controls": {
+            "fatness": 0.4375,
+            "color": 0.875,
+            "gain_db": -9.0
+          }
+        },
+        {
+          "frame": 424051,
+          "controls": {
+            "fatness": 0.4375,
+            "color": 0.125,
+            "gain_db": -9.0
+          }
+        }
+      ],
+      "input_sha256": "cc8ef0c02d8799dbee65c4dce44e25159674d90f9e2426bce67038054fecd783",
+      "plan_sha256": "105ef15add39db46b38d072ad231c6669c751ae8f144eecad4ddc8eb37fc913f",
+      "scores": {
+        "original": {
+          "peak": 1.0132789611816406e-05,
+          "rms": 8.377267254337383e-08,
+          "unequal_words": 783650,
+          "words": 1171246,
+          "pass_1e_6": false,
+          "pass_1e_5": false,
+          "pass_1e_4": true
+        },
+        "callback_and_hp_floor": {
+          "peak": 1.0132789611816406e-05,
+          "rms": 8.377267240857433e-08,
+          "unequal_words": 438565,
+          "words": 1171246,
+          "pass_1e_6": false,
+          "pass_1e_5": false,
+          "pass_1e_4": true
+        },
+        "complete_float_chain": {
+          "peak": 1.41654679899706e-23,
+          "rms": 1.0306298374636777e-25,
+          "unequal_words": 62,
+          "words": 1171246,
+          "pass_1e_6": true,
+          "pass_1e_5": true,
+          "pass_1e_4": true
+        },
+        "float_percent_makeup": {
+          "peak": 1.41654679899706e-23,
+          "rms": 1.0306298374636777e-25,
+          "unequal_words": 62,
+          "words": 1171246,
+          "pass_1e_6": true,
+          "pass_1e_5": true,
+          "pass_1e_4": true
+        }
+      },
+      "reference_audio_raw_sha256": "f80e0daf2f4cc7e7d371682f5182673a19693bfcec837ebff92549cfb86a69a0",
+      "final_model_audio_raw_sha256": "0e484c4016113ad6da3795c1fa771c5995b1926674968157b38ddfeb9e07e220"
+    },
+    {
+      "case": "r96000-b31-s1",
+      "sample_rate": 96000,
+      "block_size": 31,
+      "frames": 585623,
+      "initial_controls": {
+        "fatness": 0.0,
+        "color": 0.9375,
+        "gain_db": 18.0
+      },
+      "events": [
+        {
+          "frame": 58855,
+          "controls": {
+            "fatness": 0.0,
+            "color": 0.1875,
+            "gain_db": 18.0
+          }
+        },
+        {
+          "frame": 79401,
+          "controls": {
+            "fatness": 0.8125,
+            "color": 0.1875,
+            "gain_db": 18.0
+          }
+        },
+        {
+          "frame": 90155,
+          "controls": {
+            "fatness": 0.8125,
+            "color": 0.1875,
+            "gain_db": -18.0
+          }
+        },
+        {
+          "frame": 173869,
+          "controls": {
+            "fatness": 0.8125,
+            "color": 0.03125,
+            "gain_db": -18.0
+          }
+        },
+        {
+          "frame": 202863,
+          "controls": {
+            "fatness": 0.4375,
+            "color": 0.03125,
+            "gain_db": -18.0
+          }
+        },
+        {
+          "frame": 319985,
+          "controls": {
+            "fatness": 0.4375,
+            "color": 0.03125,
+            "gain_db": 9.0
+          }
+        },
+        {
+          "frame": 424051,
+          "controls": {
+            "fatness": 0.4375,
+            "color": 0.9375,
+            "gain_db": 9.0
+          }
+        }
+      ],
+      "input_sha256": "ed3077109a8c5a250b5c9f35d360c7cf9ed1c06780610a9f36639dc70e4ea6d2",
+      "plan_sha256": "47ef1d208c565f9ff3aaeb12856fa5fe7d55ff87ff1017547f3e9c174c66f446",
+      "scores": {
+        "original": {
+          "peak": 6.002187728881836e-05,
+          "rms": 1.2729183353123805e-06,
+          "unequal_words": 823517,
+          "words": 1171246,
+          "pass_1e_6": false,
+          "pass_1e_5": false,
+          "pass_1e_4": true
+        },
+        "callback_and_hp_floor": {
+          "peak": 6.002187728881836e-05,
+          "rms": 1.2729183343534638e-06,
+          "unequal_words": 448107,
+          "words": 1171246,
+          "pass_1e_6": false,
+          "pass_1e_5": false,
+          "pass_1e_4": true
+        },
+        "complete_float_chain": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_words": 0,
+          "words": 1171246,
+          "pass_1e_6": true,
+          "pass_1e_5": true,
+          "pass_1e_4": true
+        },
+        "float_percent_makeup": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_words": 0,
+          "words": 1171246,
+          "pass_1e_6": true,
+          "pass_1e_5": true,
+          "pass_1e_4": true
+        }
+      },
+      "reference_audio_raw_sha256": "3dd158822492bb7f32eeeb59b1dd1247a75616a7396d0e8d324ba2e3b37927bb",
+      "final_model_audio_raw_sha256": "3dd158822492bb7f32eeeb59b1dd1247a75616a7396d0e8d324ba2e3b37927bb"
+    },
+    {
+      "case": "r96000-b127-s0",
+      "sample_rate": 96000,
+      "block_size": 127,
+      "frames": 585623,
+      "initial_controls": {
+        "fatness": 0.0,
+        "color": 0.0625,
+        "gain_db": -9.0
+      },
+      "events": [
+        {
+          "frame": 58855,
+          "controls": {
+            "fatness": 0.0,
+            "color": 0.75,
+            "gain_db": -9.0
+          }
+        },
+        {
+          "frame": 79401,
+          "controls": {
+            "fatness": 0.8125,
+            "color": 0.75,
+            "gain_db": -9.0
+          }
+        },
+        {
+          "frame": 90155,
+          "controls": {
+            "fatness": 0.8125,
+            "color": 0.75,
+            "gain_db": 9.0
+          }
+        },
+        {
+          "frame": 173869,
+          "controls": {
+            "fatness": 0.8125,
+            "color": 0.875,
+            "gain_db": 9.0
+          }
+        },
+        {
+          "frame": 202863,
+          "controls": {
+            "fatness": 0.4375,
+            "color": 0.875,
+            "gain_db": 9.0
+          }
+        },
+        {
+          "frame": 319985,
+          "controls": {
+            "fatness": 0.4375,
+            "color": 0.875,
+            "gain_db": -9.0
+          }
+        },
+        {
+          "frame": 424051,
+          "controls": {
+            "fatness": 0.4375,
+            "color": 0.125,
+            "gain_db": -9.0
+          }
+        }
+      ],
+      "input_sha256": "d25be00ea4b0e8b607b396ccf1620838ff5029f8d3ea089f546b25f21f97b060",
+      "plan_sha256": "3f544da308605f23df9e78006d37d530b4121a3a90ae0b92a19ab3b38b32541a",
+      "scores": {
+        "original": {
+          "peak": 4.76837158203125e-05,
+          "rms": 3.6038438460874497e-07,
+          "unequal_words": 781929,
+          "words": 1171246,
+          "pass_1e_6": false,
+          "pass_1e_5": false,
+          "pass_1e_4": true
+        },
+        "callback_and_hp_floor": {
+          "peak": 4.76837158203125e-05,
+          "rms": 3.603843824350572e-07,
+          "unequal_words": 442778,
+          "words": 1171246,
+          "pass_1e_6": false,
+          "pass_1e_5": false,
+          "pass_1e_4": true
+        },
+        "complete_float_chain": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_words": 0,
+          "words": 1171246,
+          "pass_1e_6": true,
+          "pass_1e_5": true,
+          "pass_1e_4": true
+        },
+        "float_percent_makeup": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_words": 0,
+          "words": 1171246,
+          "pass_1e_6": true,
+          "pass_1e_5": true,
+          "pass_1e_4": true
+        }
+      },
+      "reference_audio_raw_sha256": "91a00caac189a40ff0e3fefac35163a583ba9281947ed72098298260990be0fb",
+      "final_model_audio_raw_sha256": "91a00caac189a40ff0e3fefac35163a583ba9281947ed72098298260990be0fb"
+    },
+    {
+      "case": "r96000-b127-s1",
+      "sample_rate": 96000,
+      "block_size": 127,
+      "frames": 585623,
+      "initial_controls": {
+        "fatness": 0.4375,
+        "color": 0.9375,
+        "gain_db": 18.0
+      },
+      "events": [
+        {
+          "frame": 58855,
+          "controls": {
+            "fatness": 0.4375,
+            "color": 0.1875,
+            "gain_db": 18.0
+          }
+        },
+        {
+          "frame": 79401,
+          "controls": {
+            "fatness": 0.0,
+            "color": 0.1875,
+            "gain_db": 18.0
+          }
+        },
+        {
+          "frame": 90155,
+          "controls": {
+            "fatness": 0.0,
+            "color": 0.1875,
+            "gain_db": -18.0
+          }
+        },
+        {
+          "frame": 173869,
+          "controls": {
+            "fatness": 0.0,
+            "color": 0.03125,
+            "gain_db": -18.0
+          }
+        },
+        {
+          "frame": 202863,
+          "controls": {
+            "fatness": 0.4375,
+            "color": 0.03125,
+            "gain_db": -18.0
+          }
+        },
+        {
+          "frame": 319985,
+          "controls": {
+            "fatness": 0.4375,
+            "color": 0.03125,
+            "gain_db": 9.0
+          }
+        },
+        {
+          "frame": 424051,
+          "controls": {
+            "fatness": 0.4375,
+            "color": 0.9375,
+            "gain_db": 9.0
+          }
+        }
+      ],
+      "input_sha256": "068a95b1f3d854bc3acd8e13e46d88d448903cdd1158b0b8359827fe6d9eb613",
+      "plan_sha256": "183610c69c59d9f0474d9588d82ba7cdaf32c0b926112dd48b43569107059723",
+      "scores": {
+        "original": {
+          "peak": 6.103515625e-05,
+          "rms": 1.2831238942673807e-06,
+          "unequal_words": 832211,
+          "words": 1171246,
+          "pass_1e_6": false,
+          "pass_1e_5": false,
+          "pass_1e_4": true
+        },
+        "callback_and_hp_floor": {
+          "peak": 6.103515625e-05,
+          "rms": 1.2831238939752316e-06,
+          "unequal_words": 450800,
+          "words": 1171246,
+          "pass_1e_6": false,
+          "pass_1e_5": false,
+          "pass_1e_4": true
+        },
+        "complete_float_chain": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_words": 0,
+          "words": 1171246,
+          "pass_1e_6": true,
+          "pass_1e_5": true,
+          "pass_1e_4": true
+        },
+        "float_percent_makeup": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_words": 0,
+          "words": 1171246,
+          "pass_1e_6": true,
+          "pass_1e_5": true,
+          "pass_1e_4": true
+        }
+      },
+      "reference_audio_raw_sha256": "a10362680e5274d8a48731ed6e54588eb83e96b877af59b13a60716d07139905",
+      "final_model_audio_raw_sha256": "a10362680e5274d8a48731ed6e54588eb83e96b877af59b13a60716d07139905"
+    },
+    {
+      "case": "r96000-b512-s0",
+      "sample_rate": 96000,
+      "block_size": 512,
+      "frames": 585623,
+      "initial_controls": {
+        "fatness": 0.4375,
+        "color": 0.0625,
+        "gain_db": -9.0
+      },
+      "events": [
+        {
+          "frame": 58855,
+          "controls": {
+            "fatness": 0.4375,
+            "color": 0.75,
+            "gain_db": -9.0
+          }
+        },
+        {
+          "frame": 79401,
+          "controls": {
+            "fatness": 0.0,
+            "color": 0.75,
+            "gain_db": -9.0
+          }
+        },
+        {
+          "frame": 90155,
+          "controls": {
+            "fatness": 0.0,
+            "color": 0.75,
+            "gain_db": 9.0
+          }
+        },
+        {
+          "frame": 173869,
+          "controls": {
+            "fatness": 0.0,
+            "color": 0.875,
+            "gain_db": 9.0
+          }
+        },
+        {
+          "frame": 202863,
+          "controls": {
+            "fatness": 0.4375,
+            "color": 0.875,
+            "gain_db": 9.0
+          }
+        },
+        {
+          "frame": 319985,
+          "controls": {
+            "fatness": 0.4375,
+            "color": 0.875,
+            "gain_db": -9.0
+          }
+        },
+        {
+          "frame": 424051,
+          "controls": {
+            "fatness": 0.4375,
+            "color": 0.125,
+            "gain_db": -9.0
+          }
+        }
+      ],
+      "input_sha256": "d1adda209741d1a4a9f47325d9c1ca8741972780c7591d7d957ff893c5681da0",
+      "plan_sha256": "b90831fbf2b4e88c647fd932a1fda9787ac3817701775c7184544b0464f974a8",
+      "scores": {
+        "original": {
+          "peak": 1.1146068572998047e-05,
+          "rms": 8.181493543776253e-08,
+          "unequal_words": 781257,
+          "words": 1171246,
+          "pass_1e_6": false,
+          "pass_1e_5": false,
+          "pass_1e_4": true
+        },
+        "callback_and_hp_floor": {
+          "peak": 1.1146068572998047e-05,
+          "rms": 8.181493435877565e-08,
+          "unequal_words": 439722,
+          "words": 1171246,
+          "pass_1e_6": false,
+          "pass_1e_5": false,
+          "pass_1e_4": true
+        },
+        "complete_float_chain": {
+          "peak": 1.41654679899706e-23,
+          "rms": 1.4808526658837581e-25,
+          "unequal_words": 128,
+          "words": 1171246,
+          "pass_1e_6": true,
+          "pass_1e_5": true,
+          "pass_1e_4": true
+        },
+        "float_percent_makeup": {
+          "peak": 1.41654679899706e-23,
+          "rms": 1.4808526658837581e-25,
+          "unequal_words": 128,
+          "words": 1171246,
+          "pass_1e_6": true,
+          "pass_1e_5": true,
+          "pass_1e_4": true
+        }
+      },
+      "reference_audio_raw_sha256": "7c2a24b00c3f12b7dddf0ee97899a50c056bf19a85fda5830fc2cdc64cac725c",
+      "final_model_audio_raw_sha256": "f19f0c9c81ce2dc993ed36057d0cd9303863661a58ed1a16e988643871de76c0"
+    },
+    {
+      "case": "r96000-b512-s1",
+      "sample_rate": 96000,
+      "block_size": 512,
+      "frames": 585623,
+      "initial_controls": {
+        "fatness": 0.8125,
+        "color": 0.9375,
+        "gain_db": 18.0
+      },
+      "events": [
+        {
+          "frame": 58855,
+          "controls": {
+            "fatness": 0.8125,
+            "color": 0.1875,
+            "gain_db": 18.0
+          }
+        },
+        {
+          "frame": 79401,
+          "controls": {
+            "fatness": 0.0,
+            "color": 0.1875,
+            "gain_db": 18.0
+          }
+        },
+        {
+          "frame": 90155,
+          "controls": {
+            "fatness": 0.0,
+            "color": 0.1875,
+            "gain_db": -18.0
+          }
+        },
+        {
+          "frame": 173869,
+          "controls": {
+            "fatness": 0.0,
+            "color": 0.03125,
+            "gain_db": -18.0
+          }
+        },
+        {
+          "frame": 202863,
+          "controls": {
+            "fatness": 0.4375,
+            "color": 0.03125,
+            "gain_db": -18.0
+          }
+        },
+        {
+          "frame": 319985,
+          "controls": {
+            "fatness": 0.4375,
+            "color": 0.03125,
+            "gain_db": 9.0
+          }
+        },
+        {
+          "frame": 424051,
+          "controls": {
+            "fatness": 0.4375,
+            "color": 0.9375,
+            "gain_db": 9.0
+          }
+        }
+      ],
+      "input_sha256": "4f6c78e2c31f6b0a4f65243ca730ee693d3d4fad080d864665904994bf0ac569",
+      "plan_sha256": "0e926d5a5f57c6bad354461a290c07ce95d5a8a51ef9ff0dbfb3428e6f7bf8d4",
+      "scores": {
+        "original": {
+          "peak": 6.341934204101562e-05,
+          "rms": 1.2594373850289316e-06,
+          "unequal_words": 825021,
+          "words": 1171246,
+          "pass_1e_6": false,
+          "pass_1e_5": false,
+          "pass_1e_4": true
+        },
+        "callback_and_hp_floor": {
+          "peak": 6.341934204101562e-05,
+          "rms": 1.2594373834514477e-06,
+          "unequal_words": 445300,
+          "words": 1171246,
+          "pass_1e_6": false,
+          "pass_1e_5": false,
+          "pass_1e_4": true
+        },
+        "complete_float_chain": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_words": 0,
+          "words": 1171246,
+          "pass_1e_6": true,
+          "pass_1e_5": true,
+          "pass_1e_4": true
+        },
+        "float_percent_makeup": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_words": 0,
+          "words": 1171246,
+          "pass_1e_6": true,
+          "pass_1e_5": true,
+          "pass_1e_4": true
+        }
+      },
+      "reference_audio_raw_sha256": "055f2f4ce0acb4a24b027230524ea2a93526c67d5a5e7cbe0fb0a2a0db5a6376",
+      "final_model_audio_raw_sha256": "055f2f4ce0acb4a24b027230524ea2a93526c67d5a5e7cbe0fb0a2a0db5a6376"
+    }
+  ]
+}

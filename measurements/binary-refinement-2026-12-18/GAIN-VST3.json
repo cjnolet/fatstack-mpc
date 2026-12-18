@@ -1,0 +1,2331 @@
+{
+  "schema": 1,
+  "study": "Final built Mac VST3 Gain control verification",
+  "known_archived_reference_data": true,
+  "new_reference_rendered": false,
+  "cases": 42,
+  "sample_rates": [
+    44100,
+    48000,
+    96000
+  ],
+  "block_size": 128,
+  "levels": [
+    "full",
+    "half"
+  ],
+  "gain_normalized": [
+    0.0,
+    0.25,
+    0.5,
+    0.75,
+    1.0,
+    0.11357910186052322,
+    0.9170485138893127
+  ],
+  "gain_db": [
+    -36.0,
+    -18.0,
+    0.0,
+    18.0,
+    36.0,
+    -27.822303771972656,
+    30.02749252319336
+  ],
+  "reference_exact_cases": 42,
+  "production_native_exact_cases": 42,
+  "complete_float_values": 56624372,
+  "full_peak_error": 0.0,
+  "full_rms_error": 0.0,
+  "all_windows_exact": true,
+  "windows": [
+    "full",
+    "prefix",
+    "wake4096",
+    "live",
+    "held",
+    "tail"
+  ],
+  "latency_queries": 221298,
+  "all_latency_reports_samples": 0,
+  "latency_changes": 0,
+  "latency_compensation": false,
+  "alignment_level_fit_or_trim": false,
+  "public_manifest_parameter_float_words_all_exact": true,
+  "source_and_artifact_pins_unchanged": true,
+  "artifact_binary_sha256": "8897b4ea3387cfed02354d2538bd6f7939f7415bd5169d15a2175324e2baf930",
+  "source_freeze_sha256": "4c09e30ae69bc819c2ae5efb7c093f664c91b98c76913a37061764cb241a1d9c",
+  "initial_freeze_sha256": "87e47813f42c83ee7f4316b77829279a49be7ca9eaa0a6f0323b9b1edad4dcbb",
+  "validation_freeze_sha256": "a28964c9c92a0866f6bf0f2dc03da715663880a7d1cd857b1fc6bb56d628a9da",
+  "limitations": "Exact agreement for these 42 known complete Gain timelines, levels and rates. This does not prove every possible Gain position, all parameter combinations or MPC hardware behavior.",
+  "results": [
+    {
+      "case": "r44100/G0/full.wav",
+      "rate": 44100,
+      "frames": 474299,
+      "gain_normalized": 0.0,
+      "gain_db": -36.0,
+      "reference_exact": true,
+      "production_native_exact": true,
+      "scores": {
+        "full": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 948598
+        },
+        "prefix": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 706048
+        },
+        "wake4096": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 8192
+        },
+        "live": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 220500
+        },
+        "held": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 88200
+        },
+        "tail": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 22050
+        }
+      },
+      "audio_raw_sha256": "dfd07c9212dcd8e07fb2b7694f691841729bc5df93270367dd3e3f0dcdfd7e9c",
+      "reference_audio_raw_sha256": "dfd07c9212dcd8e07fb2b7694f691841729bc5df93270367dd3e3f0dcdfd7e9c",
+      "production_native_audio_raw_sha256": "dfd07c9212dcd8e07fb2b7694f691841729bc5df93270367dd3e3f0dcdfd7e9c",
+      "host_manifest_sha256": "9fc157dcc672cab1ed552bbd41aa787ba6eb5e891c72948b8fb1967a4423f23c",
+      "latency_queries": 3708,
+      "reported_latency_samples": 0,
+      "latency_changes": []
+    },
+    {
+      "case": "r44100/G0/half.wav",
+      "rate": 44100,
+      "frames": 474299,
+      "gain_normalized": 0.0,
+      "gain_db": -36.0,
+      "reference_exact": true,
+      "production_native_exact": true,
+      "scores": {
+        "full": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 948598
+        },
+        "prefix": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 706048
+        },
+        "wake4096": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 8192
+        },
+        "live": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 220500
+        },
+        "held": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 88200
+        },
+        "tail": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 22050
+        }
+      },
+      "audio_raw_sha256": "0f065e2747d681183dccf18e62e5411d33d069d22edcc873fb91a7feb5a0497b",
+      "reference_audio_raw_sha256": "0f065e2747d681183dccf18e62e5411d33d069d22edcc873fb91a7feb5a0497b",
+      "production_native_audio_raw_sha256": "0f065e2747d681183dccf18e62e5411d33d069d22edcc873fb91a7feb5a0497b",
+      "host_manifest_sha256": "9fc157dcc672cab1ed552bbd41aa787ba6eb5e891c72948b8fb1967a4423f23c",
+      "latency_queries": 3708,
+      "reported_latency_samples": 0,
+      "latency_changes": []
+    },
+    {
+      "case": "r44100/G1/full.wav",
+      "rate": 44100,
+      "frames": 474299,
+      "gain_normalized": 0.25,
+      "gain_db": -18.0,
+      "reference_exact": true,
+      "production_native_exact": true,
+      "scores": {
+        "full": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 948598
+        },
+        "prefix": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 706048
+        },
+        "wake4096": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 8192
+        },
+        "live": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 220500
+        },
+        "held": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 88200
+        },
+        "tail": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 22050
+        }
+      },
+      "audio_raw_sha256": "b662fbff71a552c714e8b2087dc08b426728545601b2ee5d47584c73860a865c",
+      "reference_audio_raw_sha256": "b662fbff71a552c714e8b2087dc08b426728545601b2ee5d47584c73860a865c",
+      "production_native_audio_raw_sha256": "b662fbff71a552c714e8b2087dc08b426728545601b2ee5d47584c73860a865c",
+      "host_manifest_sha256": "57ddee0f25ae4e6e4531eb386cb8c6ecf3a683b178618bbb47aadf553070ce8a",
+      "latency_queries": 3708,
+      "reported_latency_samples": 0,
+      "latency_changes": []
+    },
+    {
+      "case": "r44100/G1/half.wav",
+      "rate": 44100,
+      "frames": 474299,
+      "gain_normalized": 0.25,
+      "gain_db": -18.0,
+      "reference_exact": true,
+      "production_native_exact": true,
+      "scores": {
+        "full": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 948598
+        },
+        "prefix": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 706048
+        },
+        "wake4096": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 8192
+        },
+        "live": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 220500
+        },
+        "held": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 88200
+        },
+        "tail": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 22050
+        }
+      },
+      "audio_raw_sha256": "5ed51e639987a2e17dd465d7fd1043574137012ab95e9c9f46f9ed95b4e3f213",
+      "reference_audio_raw_sha256": "5ed51e639987a2e17dd465d7fd1043574137012ab95e9c9f46f9ed95b4e3f213",
+      "production_native_audio_raw_sha256": "5ed51e639987a2e17dd465d7fd1043574137012ab95e9c9f46f9ed95b4e3f213",
+      "host_manifest_sha256": "57ddee0f25ae4e6e4531eb386cb8c6ecf3a683b178618bbb47aadf553070ce8a",
+      "latency_queries": 3708,
+      "reported_latency_samples": 0,
+      "latency_changes": []
+    },
+    {
+      "case": "r44100/G2/full.wav",
+      "rate": 44100,
+      "frames": 474299,
+      "gain_normalized": 0.5,
+      "gain_db": 0.0,
+      "reference_exact": true,
+      "production_native_exact": true,
+      "scores": {
+        "full": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 948598
+        },
+        "prefix": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 706048
+        },
+        "wake4096": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 8192
+        },
+        "live": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 220500
+        },
+        "held": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 88200
+        },
+        "tail": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 22050
+        }
+      },
+      "audio_raw_sha256": "6f48a47dccd81c13175c359dd79bde476e14d5009954434c982009e4fabe0800",
+      "reference_audio_raw_sha256": "6f48a47dccd81c13175c359dd79bde476e14d5009954434c982009e4fabe0800",
+      "production_native_audio_raw_sha256": "6f48a47dccd81c13175c359dd79bde476e14d5009954434c982009e4fabe0800",
+      "host_manifest_sha256": "34a08958d3eaa961f2b66b10f823085dd40d056cddf172dabf091c43e1ab8092",
+      "latency_queries": 3708,
+      "reported_latency_samples": 0,
+      "latency_changes": []
+    },
+    {
+      "case": "r44100/G2/half.wav",
+      "rate": 44100,
+      "frames": 474299,
+      "gain_normalized": 0.5,
+      "gain_db": 0.0,
+      "reference_exact": true,
+      "production_native_exact": true,
+      "scores": {
+        "full": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 948598
+        },
+        "prefix": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 706048
+        },
+        "wake4096": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 8192
+        },
+        "live": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 220500
+        },
+        "held": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 88200
+        },
+        "tail": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 22050
+        }
+      },
+      "audio_raw_sha256": "ad590f0da598775c0049fae9d97c7d4f670176cf83522d5374afddafd965c8ff",
+      "reference_audio_raw_sha256": "ad590f0da598775c0049fae9d97c7d4f670176cf83522d5374afddafd965c8ff",
+      "production_native_audio_raw_sha256": "ad590f0da598775c0049fae9d97c7d4f670176cf83522d5374afddafd965c8ff",
+      "host_manifest_sha256": "34a08958d3eaa961f2b66b10f823085dd40d056cddf172dabf091c43e1ab8092",
+      "latency_queries": 3708,
+      "reported_latency_samples": 0,
+      "latency_changes": []
+    },
+    {
+      "case": "r44100/G3/full.wav",
+      "rate": 44100,
+      "frames": 474299,
+      "gain_normalized": 0.75,
+      "gain_db": 18.0,
+      "reference_exact": true,
+      "production_native_exact": true,
+      "scores": {
+        "full": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 948598
+        },
+        "prefix": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 706048
+        },
+        "wake4096": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 8192
+        },
+        "live": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 220500
+        },
+        "held": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 88200
+        },
+        "tail": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 22050
+        }
+      },
+      "audio_raw_sha256": "e79a980412cc08fba5f9c4a365df78a8e06ae12a4b0ffcc01d5fd5d41b581610",
+      "reference_audio_raw_sha256": "e79a980412cc08fba5f9c4a365df78a8e06ae12a4b0ffcc01d5fd5d41b581610",
+      "production_native_audio_raw_sha256": "e79a980412cc08fba5f9c4a365df78a8e06ae12a4b0ffcc01d5fd5d41b581610",
+      "host_manifest_sha256": "488bd93c11de32ee573c11b985530972be7b9a3d10a2f480a6810248950441d3",
+      "latency_queries": 3708,
+      "reported_latency_samples": 0,
+      "latency_changes": []
+    },
+    {
+      "case": "r44100/G3/half.wav",
+      "rate": 44100,
+      "frames": 474299,
+      "gain_normalized": 0.75,
+      "gain_db": 18.0,
+      "reference_exact": true,
+      "production_native_exact": true,
+      "scores": {
+        "full": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 948598
+        },
+        "prefix": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 706048
+        },
+        "wake4096": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 8192
+        },
+        "live": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 220500
+        },
+        "held": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 88200
+        },
+        "tail": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 22050
+        }
+      },
+      "audio_raw_sha256": "fa226a1bc0501971c1a2e7e6beaea8b3b826637a5375a387c2da33e6857d39e5",
+      "reference_audio_raw_sha256": "fa226a1bc0501971c1a2e7e6beaea8b3b826637a5375a387c2da33e6857d39e5",
+      "production_native_audio_raw_sha256": "fa226a1bc0501971c1a2e7e6beaea8b3b826637a5375a387c2da33e6857d39e5",
+      "host_manifest_sha256": "488bd93c11de32ee573c11b985530972be7b9a3d10a2f480a6810248950441d3",
+      "latency_queries": 3708,
+      "reported_latency_samples": 0,
+      "latency_changes": []
+    },
+    {
+      "case": "r44100/G4/full.wav",
+      "rate": 44100,
+      "frames": 474299,
+      "gain_normalized": 1.0,
+      "gain_db": 36.0,
+      "reference_exact": true,
+      "production_native_exact": true,
+      "scores": {
+        "full": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 948598
+        },
+        "prefix": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 706048
+        },
+        "wake4096": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 8192
+        },
+        "live": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 220500
+        },
+        "held": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 88200
+        },
+        "tail": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 22050
+        }
+      },
+      "audio_raw_sha256": "bbc163f5b59835c812c071fcf4433988deff37be4e8456a150da8d6d2bbdc73f",
+      "reference_audio_raw_sha256": "bbc163f5b59835c812c071fcf4433988deff37be4e8456a150da8d6d2bbdc73f",
+      "production_native_audio_raw_sha256": "bbc163f5b59835c812c071fcf4433988deff37be4e8456a150da8d6d2bbdc73f",
+      "host_manifest_sha256": "27ca4d71d09887c13f24a3e83deb84622bc911fe2335ec46ff0730bfe07fcdf2",
+      "latency_queries": 3708,
+      "reported_latency_samples": 0,
+      "latency_changes": []
+    },
+    {
+      "case": "r44100/G4/half.wav",
+      "rate": 44100,
+      "frames": 474299,
+      "gain_normalized": 1.0,
+      "gain_db": 36.0,
+      "reference_exact": true,
+      "production_native_exact": true,
+      "scores": {
+        "full": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 948598
+        },
+        "prefix": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 706048
+        },
+        "wake4096": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 8192
+        },
+        "live": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 220500
+        },
+        "held": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 88200
+        },
+        "tail": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 22050
+        }
+      },
+      "audio_raw_sha256": "973144ad4a4793422b03ec909dfa06e1223f17f0ad6265dc0380621424aa1956",
+      "reference_audio_raw_sha256": "973144ad4a4793422b03ec909dfa06e1223f17f0ad6265dc0380621424aa1956",
+      "production_native_audio_raw_sha256": "973144ad4a4793422b03ec909dfa06e1223f17f0ad6265dc0380621424aa1956",
+      "host_manifest_sha256": "27ca4d71d09887c13f24a3e83deb84622bc911fe2335ec46ff0730bfe07fcdf2",
+      "latency_queries": 3708,
+      "reported_latency_samples": 0,
+      "latency_changes": []
+    },
+    {
+      "case": "r44100/G5/full.wav",
+      "rate": 44100,
+      "frames": 474299,
+      "gain_normalized": 0.11357910186052322,
+      "gain_db": -27.822303771972656,
+      "reference_exact": true,
+      "production_native_exact": true,
+      "scores": {
+        "full": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 948598
+        },
+        "prefix": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 706048
+        },
+        "wake4096": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 8192
+        },
+        "live": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 220500
+        },
+        "held": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 88200
+        },
+        "tail": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 22050
+        }
+      },
+      "audio_raw_sha256": "8eace6964e3b1c6007ff140a2735b2290b1d8290a8e933ab03f4c9ce87c9b47c",
+      "reference_audio_raw_sha256": "8eace6964e3b1c6007ff140a2735b2290b1d8290a8e933ab03f4c9ce87c9b47c",
+      "production_native_audio_raw_sha256": "8eace6964e3b1c6007ff140a2735b2290b1d8290a8e933ab03f4c9ce87c9b47c",
+      "host_manifest_sha256": "a833dbd704222bee5a977d4a3d14e1feca072a871520c036963f550d22f0f541",
+      "latency_queries": 3708,
+      "reported_latency_samples": 0,
+      "latency_changes": []
+    },
+    {
+      "case": "r44100/G5/half.wav",
+      "rate": 44100,
+      "frames": 474299,
+      "gain_normalized": 0.11357910186052322,
+      "gain_db": -27.822303771972656,
+      "reference_exact": true,
+      "production_native_exact": true,
+      "scores": {
+        "full": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 948598
+        },
+        "prefix": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 706048
+        },
+        "wake4096": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 8192
+        },
+        "live": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 220500
+        },
+        "held": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 88200
+        },
+        "tail": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 22050
+        }
+      },
+      "audio_raw_sha256": "ad101f5425ddc755897f5f507378f0e0cd90cc3727e73aa0fd4e772aca97bfe0",
+      "reference_audio_raw_sha256": "ad101f5425ddc755897f5f507378f0e0cd90cc3727e73aa0fd4e772aca97bfe0",
+      "production_native_audio_raw_sha256": "ad101f5425ddc755897f5f507378f0e0cd90cc3727e73aa0fd4e772aca97bfe0",
+      "host_manifest_sha256": "a833dbd704222bee5a977d4a3d14e1feca072a871520c036963f550d22f0f541",
+      "latency_queries": 3708,
+      "reported_latency_samples": 0,
+      "latency_changes": []
+    },
+    {
+      "case": "r44100/G6/full.wav",
+      "rate": 44100,
+      "frames": 474299,
+      "gain_normalized": 0.9170485138893127,
+      "gain_db": 30.02749252319336,
+      "reference_exact": true,
+      "production_native_exact": true,
+      "scores": {
+        "full": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 948598
+        },
+        "prefix": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 706048
+        },
+        "wake4096": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 8192
+        },
+        "live": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 220500
+        },
+        "held": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 88200
+        },
+        "tail": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 22050
+        }
+      },
+      "audio_raw_sha256": "6c322d9a329c94d6a720fc8e57d0674af2688ff66ada4920de3c42519b12fa39",
+      "reference_audio_raw_sha256": "6c322d9a329c94d6a720fc8e57d0674af2688ff66ada4920de3c42519b12fa39",
+      "production_native_audio_raw_sha256": "6c322d9a329c94d6a720fc8e57d0674af2688ff66ada4920de3c42519b12fa39",
+      "host_manifest_sha256": "7ca6f45dfa24144bb88e816667df5cf48dc2451514fb6aaac72723f29320fcd5",
+      "latency_queries": 3708,
+      "reported_latency_samples": 0,
+      "latency_changes": []
+    },
+    {
+      "case": "r44100/G6/half.wav",
+      "rate": 44100,
+      "frames": 474299,
+      "gain_normalized": 0.9170485138893127,
+      "gain_db": 30.02749252319336,
+      "reference_exact": true,
+      "production_native_exact": true,
+      "scores": {
+        "full": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 948598
+        },
+        "prefix": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 706048
+        },
+        "wake4096": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 8192
+        },
+        "live": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 220500
+        },
+        "held": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 88200
+        },
+        "tail": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 22050
+        }
+      },
+      "audio_raw_sha256": "d07a1d3f045b8d0ec69a4845ce41daa039f8f239468fdc7ad50766c5f681f3d8",
+      "reference_audio_raw_sha256": "d07a1d3f045b8d0ec69a4845ce41daa039f8f239468fdc7ad50766c5f681f3d8",
+      "production_native_audio_raw_sha256": "d07a1d3f045b8d0ec69a4845ce41daa039f8f239468fdc7ad50766c5f681f3d8",
+      "host_manifest_sha256": "7ca6f45dfa24144bb88e816667df5cf48dc2451514fb6aaac72723f29320fcd5",
+      "latency_queries": 3708,
+      "reported_latency_samples": 0,
+      "latency_changes": []
+    },
+    {
+      "case": "r48000/G0/full.wav",
+      "rate": 48000,
+      "frames": 516000,
+      "gain_normalized": 0.0,
+      "gain_db": -36.0,
+      "reference_exact": true,
+      "production_native_exact": true,
+      "scores": {
+        "full": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 1032000
+        },
+        "prefix": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 768000
+        },
+        "wake4096": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 8192
+        },
+        "live": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 240000
+        },
+        "held": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 96000
+        },
+        "tail": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 24000
+        }
+      },
+      "audio_raw_sha256": "df86899541b71b94fb2c061ccfb6d24f7d239e5335a8c268608406cb7687fe24",
+      "reference_audio_raw_sha256": "df86899541b71b94fb2c061ccfb6d24f7d239e5335a8c268608406cb7687fe24",
+      "production_native_audio_raw_sha256": "df86899541b71b94fb2c061ccfb6d24f7d239e5335a8c268608406cb7687fe24",
+      "host_manifest_sha256": "527e9c965ba3d010657179ec14c404b644de5ab091714565f68db0a289d8e003",
+      "latency_queries": 4034,
+      "reported_latency_samples": 0,
+      "latency_changes": []
+    },
+    {
+      "case": "r48000/G0/half.wav",
+      "rate": 48000,
+      "frames": 516000,
+      "gain_normalized": 0.0,
+      "gain_db": -36.0,
+      "reference_exact": true,
+      "production_native_exact": true,
+      "scores": {
+        "full": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 1032000
+        },
+        "prefix": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 768000
+        },
+        "wake4096": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 8192
+        },
+        "live": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 240000
+        },
+        "held": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 96000
+        },
+        "tail": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 24000
+        }
+      },
+      "audio_raw_sha256": "773396fa1c1a0e97d32eeef1ffd447d12282c372951413a51e8eb9b533aac253",
+      "reference_audio_raw_sha256": "773396fa1c1a0e97d32eeef1ffd447d12282c372951413a51e8eb9b533aac253",
+      "production_native_audio_raw_sha256": "773396fa1c1a0e97d32eeef1ffd447d12282c372951413a51e8eb9b533aac253",
+      "host_manifest_sha256": "527e9c965ba3d010657179ec14c404b644de5ab091714565f68db0a289d8e003",
+      "latency_queries": 4034,
+      "reported_latency_samples": 0,
+      "latency_changes": []
+    },
+    {
+      "case": "r48000/G1/full.wav",
+      "rate": 48000,
+      "frames": 516000,
+      "gain_normalized": 0.25,
+      "gain_db": -18.0,
+      "reference_exact": true,
+      "production_native_exact": true,
+      "scores": {
+        "full": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 1032000
+        },
+        "prefix": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 768000
+        },
+        "wake4096": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 8192
+        },
+        "live": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 240000
+        },
+        "held": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 96000
+        },
+        "tail": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 24000
+        }
+      },
+      "audio_raw_sha256": "0289992198b7fe9b65c01a574e1d44da774ffa54fe408edaedd534c8e8a4c10a",
+      "reference_audio_raw_sha256": "0289992198b7fe9b65c01a574e1d44da774ffa54fe408edaedd534c8e8a4c10a",
+      "production_native_audio_raw_sha256": "0289992198b7fe9b65c01a574e1d44da774ffa54fe408edaedd534c8e8a4c10a",
+      "host_manifest_sha256": "dbcb9937acfd2114620e3f75251040a70e6c4677ee8a1b47bede47e36e0c94b8",
+      "latency_queries": 4034,
+      "reported_latency_samples": 0,
+      "latency_changes": []
+    },
+    {
+      "case": "r48000/G1/half.wav",
+      "rate": 48000,
+      "frames": 516000,
+      "gain_normalized": 0.25,
+      "gain_db": -18.0,
+      "reference_exact": true,
+      "production_native_exact": true,
+      "scores": {
+        "full": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 1032000
+        },
+        "prefix": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 768000
+        },
+        "wake4096": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 8192
+        },
+        "live": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 240000
+        },
+        "held": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 96000
+        },
+        "tail": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 24000
+        }
+      },
+      "audio_raw_sha256": "a98448cbafe98d10e390a31f8a78a7208d099bffe2389f1d37eec526db69b97b",
+      "reference_audio_raw_sha256": "a98448cbafe98d10e390a31f8a78a7208d099bffe2389f1d37eec526db69b97b",
+      "production_native_audio_raw_sha256": "a98448cbafe98d10e390a31f8a78a7208d099bffe2389f1d37eec526db69b97b",
+      "host_manifest_sha256": "dbcb9937acfd2114620e3f75251040a70e6c4677ee8a1b47bede47e36e0c94b8",
+      "latency_queries": 4034,
+      "reported_latency_samples": 0,
+      "latency_changes": []
+    },
+    {
+      "case": "r48000/G2/full.wav",
+      "rate": 48000,
+      "frames": 516000,
+      "gain_normalized": 0.5,
+      "gain_db": 0.0,
+      "reference_exact": true,
+      "production_native_exact": true,
+      "scores": {
+        "full": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 1032000
+        },
+        "prefix": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 768000
+        },
+        "wake4096": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 8192
+        },
+        "live": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 240000
+        },
+        "held": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 96000
+        },
+        "tail": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 24000
+        }
+      },
+      "audio_raw_sha256": "e90f80b20be720902deef005635a03eb128f4b2ff01525524a61f85d8e5d6cc6",
+      "reference_audio_raw_sha256": "e90f80b20be720902deef005635a03eb128f4b2ff01525524a61f85d8e5d6cc6",
+      "production_native_audio_raw_sha256": "e90f80b20be720902deef005635a03eb128f4b2ff01525524a61f85d8e5d6cc6",
+      "host_manifest_sha256": "2ad9dce91f4f1b0c2eb1170a2186d80852cb70747883fee4bb00122bd0dea38e",
+      "latency_queries": 4034,
+      "reported_latency_samples": 0,
+      "latency_changes": []
+    },
+    {
+      "case": "r48000/G2/half.wav",
+      "rate": 48000,
+      "frames": 516000,
+      "gain_normalized": 0.5,
+      "gain_db": 0.0,
+      "reference_exact": true,
+      "production_native_exact": true,
+      "scores": {
+        "full": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 1032000
+        },
+        "prefix": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 768000
+        },
+        "wake4096": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 8192
+        },
+        "live": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 240000
+        },
+        "held": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 96000
+        },
+        "tail": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 24000
+        }
+      },
+      "audio_raw_sha256": "789f2ebec1602addf140080cd8f48c293684a961e79e6bf9012becad424dcc36",
+      "reference_audio_raw_sha256": "789f2ebec1602addf140080cd8f48c293684a961e79e6bf9012becad424dcc36",
+      "production_native_audio_raw_sha256": "789f2ebec1602addf140080cd8f48c293684a961e79e6bf9012becad424dcc36",
+      "host_manifest_sha256": "2ad9dce91f4f1b0c2eb1170a2186d80852cb70747883fee4bb00122bd0dea38e",
+      "latency_queries": 4034,
+      "reported_latency_samples": 0,
+      "latency_changes": []
+    },
+    {
+      "case": "r48000/G3/full.wav",
+      "rate": 48000,
+      "frames": 516000,
+      "gain_normalized": 0.75,
+      "gain_db": 18.0,
+      "reference_exact": true,
+      "production_native_exact": true,
+      "scores": {
+        "full": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 1032000
+        },
+        "prefix": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 768000
+        },
+        "wake4096": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 8192
+        },
+        "live": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 240000
+        },
+        "held": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 96000
+        },
+        "tail": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 24000
+        }
+      },
+      "audio_raw_sha256": "c812b0c6f5ae92a58f0e277e2af2107449507cb3e477245a02d32a50fa1c1d99",
+      "reference_audio_raw_sha256": "c812b0c6f5ae92a58f0e277e2af2107449507cb3e477245a02d32a50fa1c1d99",
+      "production_native_audio_raw_sha256": "c812b0c6f5ae92a58f0e277e2af2107449507cb3e477245a02d32a50fa1c1d99",
+      "host_manifest_sha256": "f202a89f7e10dc8790c8f45258d0d1e0c87b4671c1d0a243b405037d3ca383d5",
+      "latency_queries": 4034,
+      "reported_latency_samples": 0,
+      "latency_changes": []
+    },
+    {
+      "case": "r48000/G3/half.wav",
+      "rate": 48000,
+      "frames": 516000,
+      "gain_normalized": 0.75,
+      "gain_db": 18.0,
+      "reference_exact": true,
+      "production_native_exact": true,
+      "scores": {
+        "full": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 1032000
+        },
+        "prefix": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 768000
+        },
+        "wake4096": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 8192
+        },
+        "live": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 240000
+        },
+        "held": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 96000
+        },
+        "tail": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 24000
+        }
+      },
+      "audio_raw_sha256": "9317b3e338b12c0dee1b01e1ce2fade176d2d6f22c74e6f6f0670f168da494a5",
+      "reference_audio_raw_sha256": "9317b3e338b12c0dee1b01e1ce2fade176d2d6f22c74e6f6f0670f168da494a5",
+      "production_native_audio_raw_sha256": "9317b3e338b12c0dee1b01e1ce2fade176d2d6f22c74e6f6f0670f168da494a5",
+      "host_manifest_sha256": "f202a89f7e10dc8790c8f45258d0d1e0c87b4671c1d0a243b405037d3ca383d5",
+      "latency_queries": 4034,
+      "reported_latency_samples": 0,
+      "latency_changes": []
+    },
+    {
+      "case": "r48000/G4/full.wav",
+      "rate": 48000,
+      "frames": 516000,
+      "gain_normalized": 1.0,
+      "gain_db": 36.0,
+      "reference_exact": true,
+      "production_native_exact": true,
+      "scores": {
+        "full": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 1032000
+        },
+        "prefix": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 768000
+        },
+        "wake4096": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 8192
+        },
+        "live": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 240000
+        },
+        "held": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 96000
+        },
+        "tail": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 24000
+        }
+      },
+      "audio_raw_sha256": "a52cf292db2e543908a99a721b202379eaac3cd259756d9bf3df968e02c7e28f",
+      "reference_audio_raw_sha256": "a52cf292db2e543908a99a721b202379eaac3cd259756d9bf3df968e02c7e28f",
+      "production_native_audio_raw_sha256": "a52cf292db2e543908a99a721b202379eaac3cd259756d9bf3df968e02c7e28f",
+      "host_manifest_sha256": "5b30cf416497d77f77c6844cb9b4a9217372a02f8b4a151571c2a0669877f309",
+      "latency_queries": 4034,
+      "reported_latency_samples": 0,
+      "latency_changes": []
+    },
+    {
+      "case": "r48000/G4/half.wav",
+      "rate": 48000,
+      "frames": 516000,
+      "gain_normalized": 1.0,
+      "gain_db": 36.0,
+      "reference_exact": true,
+      "production_native_exact": true,
+      "scores": {
+        "full": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 1032000
+        },
+        "prefix": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 768000
+        },
+        "wake4096": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 8192
+        },
+        "live": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 240000
+        },
+        "held": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 96000
+        },
+        "tail": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 24000
+        }
+      },
+      "audio_raw_sha256": "0f88e55bceab33d8f390c4029c1d3e35758b7300dd2c3cb09d8bb2101a1da56b",
+      "reference_audio_raw_sha256": "0f88e55bceab33d8f390c4029c1d3e35758b7300dd2c3cb09d8bb2101a1da56b",
+      "production_native_audio_raw_sha256": "0f88e55bceab33d8f390c4029c1d3e35758b7300dd2c3cb09d8bb2101a1da56b",
+      "host_manifest_sha256": "5b30cf416497d77f77c6844cb9b4a9217372a02f8b4a151571c2a0669877f309",
+      "latency_queries": 4034,
+      "reported_latency_samples": 0,
+      "latency_changes": []
+    },
+    {
+      "case": "r48000/G5/full.wav",
+      "rate": 48000,
+      "frames": 516000,
+      "gain_normalized": 0.11357910186052322,
+      "gain_db": -27.822303771972656,
+      "reference_exact": true,
+      "production_native_exact": true,
+      "scores": {
+        "full": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 1032000
+        },
+        "prefix": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 768000
+        },
+        "wake4096": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 8192
+        },
+        "live": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 240000
+        },
+        "held": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 96000
+        },
+        "tail": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 24000
+        }
+      },
+      "audio_raw_sha256": "90add9572188bb1d70af7b38a81a48bc0088cfc20d909570d5c54ef6398da878",
+      "reference_audio_raw_sha256": "90add9572188bb1d70af7b38a81a48bc0088cfc20d909570d5c54ef6398da878",
+      "production_native_audio_raw_sha256": "90add9572188bb1d70af7b38a81a48bc0088cfc20d909570d5c54ef6398da878",
+      "host_manifest_sha256": "7d1258ace6e93d691674f6fffe68aab46243f47d8d8e3d75c4ab4bcc5aa6502d",
+      "latency_queries": 4034,
+      "reported_latency_samples": 0,
+      "latency_changes": []
+    },
+    {
+      "case": "r48000/G5/half.wav",
+      "rate": 48000,
+      "frames": 516000,
+      "gain_normalized": 0.11357910186052322,
+      "gain_db": -27.822303771972656,
+      "reference_exact": true,
+      "production_native_exact": true,
+      "scores": {
+        "full": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 1032000
+        },
+        "prefix": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 768000
+        },
+        "wake4096": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 8192
+        },
+        "live": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 240000
+        },
+        "held": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 96000
+        },
+        "tail": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 24000
+        }
+      },
+      "audio_raw_sha256": "39b07feeb52f39338744310815ea81f58763d3262d35938d12c30b70402aa607",
+      "reference_audio_raw_sha256": "39b07feeb52f39338744310815ea81f58763d3262d35938d12c30b70402aa607",
+      "production_native_audio_raw_sha256": "39b07feeb52f39338744310815ea81f58763d3262d35938d12c30b70402aa607",
+      "host_manifest_sha256": "7d1258ace6e93d691674f6fffe68aab46243f47d8d8e3d75c4ab4bcc5aa6502d",
+      "latency_queries": 4034,
+      "reported_latency_samples": 0,
+      "latency_changes": []
+    },
+    {
+      "case": "r48000/G6/full.wav",
+      "rate": 48000,
+      "frames": 516000,
+      "gain_normalized": 0.9170485138893127,
+      "gain_db": 30.02749252319336,
+      "reference_exact": true,
+      "production_native_exact": true,
+      "scores": {
+        "full": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 1032000
+        },
+        "prefix": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 768000
+        },
+        "wake4096": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 8192
+        },
+        "live": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 240000
+        },
+        "held": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 96000
+        },
+        "tail": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 24000
+        }
+      },
+      "audio_raw_sha256": "a672d472fd9e66e885e1d9a0af4e44408d4277e03b7aa12bac5b31307b7f2a45",
+      "reference_audio_raw_sha256": "a672d472fd9e66e885e1d9a0af4e44408d4277e03b7aa12bac5b31307b7f2a45",
+      "production_native_audio_raw_sha256": "a672d472fd9e66e885e1d9a0af4e44408d4277e03b7aa12bac5b31307b7f2a45",
+      "host_manifest_sha256": "c9a018476b3137655c1abfd37756de40317e98248a74a2d1a3930f2bf4f8ca1b",
+      "latency_queries": 4034,
+      "reported_latency_samples": 0,
+      "latency_changes": []
+    },
+    {
+      "case": "r48000/G6/half.wav",
+      "rate": 48000,
+      "frames": 516000,
+      "gain_normalized": 0.9170485138893127,
+      "gain_db": 30.02749252319336,
+      "reference_exact": true,
+      "production_native_exact": true,
+      "scores": {
+        "full": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 1032000
+        },
+        "prefix": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 768000
+        },
+        "wake4096": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 8192
+        },
+        "live": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 240000
+        },
+        "held": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 96000
+        },
+        "tail": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 24000
+        }
+      },
+      "audio_raw_sha256": "0436861d1e0b2bb78e4cc48a110395c91b9fd0d0bb0192a27af536a73ec378c8",
+      "reference_audio_raw_sha256": "0436861d1e0b2bb78e4cc48a110395c91b9fd0d0bb0192a27af536a73ec378c8",
+      "production_native_audio_raw_sha256": "0436861d1e0b2bb78e4cc48a110395c91b9fd0d0bb0192a27af536a73ec378c8",
+      "host_manifest_sha256": "c9a018476b3137655c1abfd37756de40317e98248a74a2d1a3930f2bf4f8ca1b",
+      "latency_queries": 4034,
+      "reported_latency_samples": 0,
+      "latency_changes": []
+    },
+    {
+      "case": "r96000/G0/full.wav",
+      "rate": 96000,
+      "frames": 1032000,
+      "gain_normalized": 0.0,
+      "gain_db": -36.0,
+      "reference_exact": true,
+      "production_native_exact": true,
+      "scores": {
+        "full": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 2064000
+        },
+        "prefix": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 1536000
+        },
+        "wake4096": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 8192
+        },
+        "live": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 480000
+        },
+        "held": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 192000
+        },
+        "tail": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 48000
+        }
+      },
+      "audio_raw_sha256": "a851fbbb71ae393b5864680bd55a1e0fd817a6e6960ad99cf2fb8e565ae7c0d9",
+      "reference_audio_raw_sha256": "a851fbbb71ae393b5864680bd55a1e0fd817a6e6960ad99cf2fb8e565ae7c0d9",
+      "production_native_audio_raw_sha256": "a851fbbb71ae393b5864680bd55a1e0fd817a6e6960ad99cf2fb8e565ae7c0d9",
+      "host_manifest_sha256": "dd689336c8c96ff4b733560a0ad0e0587f7eecaa92b3cc84dda4f9271152d9ce",
+      "latency_queries": 8065,
+      "reported_latency_samples": 0,
+      "latency_changes": []
+    },
+    {
+      "case": "r96000/G0/half.wav",
+      "rate": 96000,
+      "frames": 1032000,
+      "gain_normalized": 0.0,
+      "gain_db": -36.0,
+      "reference_exact": true,
+      "production_native_exact": true,
+      "scores": {
+        "full": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 2064000
+        },
+        "prefix": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 1536000
+        },
+        "wake4096": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 8192
+        },
+        "live": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 480000
+        },
+        "held": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 192000
+        },
+        "tail": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 48000
+        }
+      },
+      "audio_raw_sha256": "b76addeefa1b30f71b1992c284e6aaaf6550d2822ce6aad55615c74ddbeb592c",
+      "reference_audio_raw_sha256": "b76addeefa1b30f71b1992c284e6aaaf6550d2822ce6aad55615c74ddbeb592c",
+      "production_native_audio_raw_sha256": "b76addeefa1b30f71b1992c284e6aaaf6550d2822ce6aad55615c74ddbeb592c",
+      "host_manifest_sha256": "dd689336c8c96ff4b733560a0ad0e0587f7eecaa92b3cc84dda4f9271152d9ce",
+      "latency_queries": 8065,
+      "reported_latency_samples": 0,
+      "latency_changes": []
+    },
+    {
+      "case": "r96000/G1/full.wav",
+      "rate": 96000,
+      "frames": 1032000,
+      "gain_normalized": 0.25,
+      "gain_db": -18.0,
+      "reference_exact": true,
+      "production_native_exact": true,
+      "scores": {
+        "full": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 2064000
+        },
+        "prefix": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 1536000
+        },
+        "wake4096": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 8192
+        },
+        "live": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 480000
+        },
+        "held": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 192000
+        },
+        "tail": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 48000
+        }
+      },
+      "audio_raw_sha256": "8b7b6a0a00f8e35f77b7d200e2c2fd3bf3ea5df9a1bd187598fd9deef9297736",
+      "reference_audio_raw_sha256": "8b7b6a0a00f8e35f77b7d200e2c2fd3bf3ea5df9a1bd187598fd9deef9297736",
+      "production_native_audio_raw_sha256": "8b7b6a0a00f8e35f77b7d200e2c2fd3bf3ea5df9a1bd187598fd9deef9297736",
+      "host_manifest_sha256": "c935fd6d8430e16ab3ab352f9d67e2ada65ce86e1b5361ce438ad05ced200c68",
+      "latency_queries": 8065,
+      "reported_latency_samples": 0,
+      "latency_changes": []
+    },
+    {
+      "case": "r96000/G1/half.wav",
+      "rate": 96000,
+      "frames": 1032000,
+      "gain_normalized": 0.25,
+      "gain_db": -18.0,
+      "reference_exact": true,
+      "production_native_exact": true,
+      "scores": {
+        "full": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 2064000
+        },
+        "prefix": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 1536000
+        },
+        "wake4096": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 8192
+        },
+        "live": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 480000
+        },
+        "held": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 192000
+        },
+        "tail": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 48000
+        }
+      },
+      "audio_raw_sha256": "8996b5250f3568e8bfd5b6f291fb457ac14d2d5e85a247efd0e65b38846e00c3",
+      "reference_audio_raw_sha256": "8996b5250f3568e8bfd5b6f291fb457ac14d2d5e85a247efd0e65b38846e00c3",
+      "production_native_audio_raw_sha256": "8996b5250f3568e8bfd5b6f291fb457ac14d2d5e85a247efd0e65b38846e00c3",
+      "host_manifest_sha256": "c935fd6d8430e16ab3ab352f9d67e2ada65ce86e1b5361ce438ad05ced200c68",
+      "latency_queries": 8065,
+      "reported_latency_samples": 0,
+      "latency_changes": []
+    },
+    {
+      "case": "r96000/G2/full.wav",
+      "rate": 96000,
+      "frames": 1032000,
+      "gain_normalized": 0.5,
+      "gain_db": 0.0,
+      "reference_exact": true,
+      "production_native_exact": true,
+      "scores": {
+        "full": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 2064000
+        },
+        "prefix": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 1536000
+        },
+        "wake4096": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 8192
+        },
+        "live": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 480000
+        },
+        "held": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 192000
+        },
+        "tail": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 48000
+        }
+      },
+      "audio_raw_sha256": "8c36976cc974fb06517afd22d1873daef712ef32896d95770537a6bf9700f6e6",
+      "reference_audio_raw_sha256": "8c36976cc974fb06517afd22d1873daef712ef32896d95770537a6bf9700f6e6",
+      "production_native_audio_raw_sha256": "8c36976cc974fb06517afd22d1873daef712ef32896d95770537a6bf9700f6e6",
+      "host_manifest_sha256": "b0d264211ea42bb3b97d722215970eba295a130764e20f010efff668f7d6110c",
+      "latency_queries": 8065,
+      "reported_latency_samples": 0,
+      "latency_changes": []
+    },
+    {
+      "case": "r96000/G2/half.wav",
+      "rate": 96000,
+      "frames": 1032000,
+      "gain_normalized": 0.5,
+      "gain_db": 0.0,
+      "reference_exact": true,
+      "production_native_exact": true,
+      "scores": {
+        "full": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 2064000
+        },
+        "prefix": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 1536000
+        },
+        "wake4096": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 8192
+        },
+        "live": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 480000
+        },
+        "held": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 192000
+        },
+        "tail": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 48000
+        }
+      },
+      "audio_raw_sha256": "ae712329d611f4c0a43446767b5e729e384153710631a88fc5b296ed9843c11c",
+      "reference_audio_raw_sha256": "ae712329d611f4c0a43446767b5e729e384153710631a88fc5b296ed9843c11c",
+      "production_native_audio_raw_sha256": "ae712329d611f4c0a43446767b5e729e384153710631a88fc5b296ed9843c11c",
+      "host_manifest_sha256": "b0d264211ea42bb3b97d722215970eba295a130764e20f010efff668f7d6110c",
+      "latency_queries": 8065,
+      "reported_latency_samples": 0,
+      "latency_changes": []
+    },
+    {
+      "case": "r96000/G3/full.wav",
+      "rate": 96000,
+      "frames": 1032000,
+      "gain_normalized": 0.75,
+      "gain_db": 18.0,
+      "reference_exact": true,
+      "production_native_exact": true,
+      "scores": {
+        "full": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 2064000
+        },
+        "prefix": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 1536000
+        },
+        "wake4096": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 8192
+        },
+        "live": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 480000
+        },
+        "held": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 192000
+        },
+        "tail": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 48000
+        }
+      },
+      "audio_raw_sha256": "18e3b89b7b211f028cc7d8ce6cdb9f57e50a589d52df825ca74c14d0c25f6937",
+      "reference_audio_raw_sha256": "18e3b89b7b211f028cc7d8ce6cdb9f57e50a589d52df825ca74c14d0c25f6937",
+      "production_native_audio_raw_sha256": "18e3b89b7b211f028cc7d8ce6cdb9f57e50a589d52df825ca74c14d0c25f6937",
+      "host_manifest_sha256": "1d7638521d58b2545d76ea6fe66e37de80fe82b76939a6010ae0567793099722",
+      "latency_queries": 8065,
+      "reported_latency_samples": 0,
+      "latency_changes": []
+    },
+    {
+      "case": "r96000/G3/half.wav",
+      "rate": 96000,
+      "frames": 1032000,
+      "gain_normalized": 0.75,
+      "gain_db": 18.0,
+      "reference_exact": true,
+      "production_native_exact": true,
+      "scores": {
+        "full": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 2064000
+        },
+        "prefix": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 1536000
+        },
+        "wake4096": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 8192
+        },
+        "live": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 480000
+        },
+        "held": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 192000
+        },
+        "tail": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 48000
+        }
+      },
+      "audio_raw_sha256": "424dc2cdffcb0df32124b1feb7fb4be68989ff7faf139eb2543861282810b97a",
+      "reference_audio_raw_sha256": "424dc2cdffcb0df32124b1feb7fb4be68989ff7faf139eb2543861282810b97a",
+      "production_native_audio_raw_sha256": "424dc2cdffcb0df32124b1feb7fb4be68989ff7faf139eb2543861282810b97a",
+      "host_manifest_sha256": "1d7638521d58b2545d76ea6fe66e37de80fe82b76939a6010ae0567793099722",
+      "latency_queries": 8065,
+      "reported_latency_samples": 0,
+      "latency_changes": []
+    },
+    {
+      "case": "r96000/G4/full.wav",
+      "rate": 96000,
+      "frames": 1032000,
+      "gain_normalized": 1.0,
+      "gain_db": 36.0,
+      "reference_exact": true,
+      "production_native_exact": true,
+      "scores": {
+        "full": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 2064000
+        },
+        "prefix": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 1536000
+        },
+        "wake4096": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 8192
+        },
+        "live": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 480000
+        },
+        "held": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 192000
+        },
+        "tail": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 48000
+        }
+      },
+      "audio_raw_sha256": "8ee48b2c4c8306e5a525d2032e6a43aa1beca20d7554548e127016a908edea7c",
+      "reference_audio_raw_sha256": "8ee48b2c4c8306e5a525d2032e6a43aa1beca20d7554548e127016a908edea7c",
+      "production_native_audio_raw_sha256": "8ee48b2c4c8306e5a525d2032e6a43aa1beca20d7554548e127016a908edea7c",
+      "host_manifest_sha256": "022efaa01050347de93f4c9137fdca14d701928e6f364aef563dc400bb3d7f5a",
+      "latency_queries": 8065,
+      "reported_latency_samples": 0,
+      "latency_changes": []
+    },
+    {
+      "case": "r96000/G4/half.wav",
+      "rate": 96000,
+      "frames": 1032000,
+      "gain_normalized": 1.0,
+      "gain_db": 36.0,
+      "reference_exact": true,
+      "production_native_exact": true,
+      "scores": {
+        "full": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 2064000
+        },
+        "prefix": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 1536000
+        },
+        "wake4096": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 8192
+        },
+        "live": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 480000
+        },
+        "held": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 192000
+        },
+        "tail": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 48000
+        }
+      },
+      "audio_raw_sha256": "fe611934e0a7994547d501900120ad074a1b9ae0b7a0d8c3fcda626c1fc60f72",
+      "reference_audio_raw_sha256": "fe611934e0a7994547d501900120ad074a1b9ae0b7a0d8c3fcda626c1fc60f72",
+      "production_native_audio_raw_sha256": "fe611934e0a7994547d501900120ad074a1b9ae0b7a0d8c3fcda626c1fc60f72",
+      "host_manifest_sha256": "022efaa01050347de93f4c9137fdca14d701928e6f364aef563dc400bb3d7f5a",
+      "latency_queries": 8065,
+      "reported_latency_samples": 0,
+      "latency_changes": []
+    },
+    {
+      "case": "r96000/G5/full.wav",
+      "rate": 96000,
+      "frames": 1032000,
+      "gain_normalized": 0.11357910186052322,
+      "gain_db": -27.822303771972656,
+      "reference_exact": true,
+      "production_native_exact": true,
+      "scores": {
+        "full": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 2064000
+        },
+        "prefix": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 1536000
+        },
+        "wake4096": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 8192
+        },
+        "live": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 480000
+        },
+        "held": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 192000
+        },
+        "tail": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 48000
+        }
+      },
+      "audio_raw_sha256": "05485f497bd22f5afdc13377203c8f047691edd47f9066ea664b653ac3ad2a61",
+      "reference_audio_raw_sha256": "05485f497bd22f5afdc13377203c8f047691edd47f9066ea664b653ac3ad2a61",
+      "production_native_audio_raw_sha256": "05485f497bd22f5afdc13377203c8f047691edd47f9066ea664b653ac3ad2a61",
+      "host_manifest_sha256": "090e559c7142344ca7593edf10d593fe7a70b89cd07e1155091c2b74c3168eeb",
+      "latency_queries": 8065,
+      "reported_latency_samples": 0,
+      "latency_changes": []
+    },
+    {
+      "case": "r96000/G5/half.wav",
+      "rate": 96000,
+      "frames": 1032000,
+      "gain_normalized": 0.11357910186052322,
+      "gain_db": -27.822303771972656,
+      "reference_exact": true,
+      "production_native_exact": true,
+      "scores": {
+        "full": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 2064000
+        },
+        "prefix": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 1536000
+        },
+        "wake4096": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 8192
+        },
+        "live": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 480000
+        },
+        "held": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 192000
+        },
+        "tail": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 48000
+        }
+      },
+      "audio_raw_sha256": "30ca5e2f1614bbe87803ef181d22dc5414a79e436f8fa5cc8b909988c76e786e",
+      "reference_audio_raw_sha256": "30ca5e2f1614bbe87803ef181d22dc5414a79e436f8fa5cc8b909988c76e786e",
+      "production_native_audio_raw_sha256": "30ca5e2f1614bbe87803ef181d22dc5414a79e436f8fa5cc8b909988c76e786e",
+      "host_manifest_sha256": "090e559c7142344ca7593edf10d593fe7a70b89cd07e1155091c2b74c3168eeb",
+      "latency_queries": 8065,
+      "reported_latency_samples": 0,
+      "latency_changes": []
+    },
+    {
+      "case": "r96000/G6/full.wav",
+      "rate": 96000,
+      "frames": 1032000,
+      "gain_normalized": 0.9170485138893127,
+      "gain_db": 30.02749252319336,
+      "reference_exact": true,
+      "production_native_exact": true,
+      "scores": {
+        "full": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 2064000
+        },
+        "prefix": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 1536000
+        },
+        "wake4096": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 8192
+        },
+        "live": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 480000
+        },
+        "held": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 192000
+        },
+        "tail": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 48000
+        }
+      },
+      "audio_raw_sha256": "2d61cfee1b9e47801799530be2acebd28435f757e460ce88ae0ce6e266e5594e",
+      "reference_audio_raw_sha256": "2d61cfee1b9e47801799530be2acebd28435f757e460ce88ae0ce6e266e5594e",
+      "production_native_audio_raw_sha256": "2d61cfee1b9e47801799530be2acebd28435f757e460ce88ae0ce6e266e5594e",
+      "host_manifest_sha256": "48123c59a049f30b992682b33d3f81c5887e3b8e17dc1c5f09f3b9f5d9a3b6ef",
+      "latency_queries": 8065,
+      "reported_latency_samples": 0,
+      "latency_changes": []
+    },
+    {
+      "case": "r96000/G6/half.wav",
+      "rate": 96000,
+      "frames": 1032000,
+      "gain_normalized": 0.9170485138893127,
+      "gain_db": 30.02749252319336,
+      "reference_exact": true,
+      "production_native_exact": true,
+      "scores": {
+        "full": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 2064000
+        },
+        "prefix": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 1536000
+        },
+        "wake4096": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 8192
+        },
+        "live": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 480000
+        },
+        "held": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 192000
+        },
+        "tail": {
+          "peak": 0.0,
+          "rms": 0.0,
+          "unequal_float_values": 0,
+          "float_values": 48000
+        }
+      },
+      "audio_raw_sha256": "100eb5c7ef448c34a981258b01cff1844a94c395a276f9426acf6b832306fe76",
+      "reference_audio_raw_sha256": "100eb5c7ef448c34a981258b01cff1844a94c395a276f9426acf6b832306fe76",
+      "production_native_audio_raw_sha256": "100eb5c7ef448c34a981258b01cff1844a94c395a276f9426acf6b832306fe76",
+      "host_manifest_sha256": "48123c59a049f30b992682b33d3f81c5887e3b8e17dc1c5f09f3b9f5d9a3b6ef",
+      "latency_queries": 8065,
+      "reported_latency_samples": 0,
+      "latency_changes": []
+    }
+  ]
+}
