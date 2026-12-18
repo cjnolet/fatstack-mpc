@@ -1,15 +1,13 @@
-# Fatstack 0.2.19
+# Fatstack 1.0.1 — unreleased
 
-Make your leads bigger, your bass hit harder, and your drums demand attention. Fatstack adds body, punch, and attitude to put your sound front and center.
+Fatstack by FreqHeads is a stereo saturation and peak-compression effect. Shape the sound with Gain, Fatness and Color; blend with Mix and manage levels with Auto Gain and Output.
 
-Fatstack is a stereo saturation and peak-compression effect by FreqHeads. This build includes the hardware-confirmed 0.2.18 popup repair and changes the plugin display name from FATSTACK to Fatstack. Original code is MIT licensed; third-party notices are retained.
+New instances and all seven factory presets use **1× oversampling**, Auto Gain Off and Mix 100%. Optional 2×, 4× and 8× modes remain available. Saved projects retain their explicit settings; factory presets preserve Output trim. Gain spans −36…+36 dB and Output spans −24…+12 dB.
 
-Oversampling opens a labeled 1x/2x/4x/8x popup. Choosing any row closes it, including the current selection. MIX opens a horizontal slider and closes about 400 ms after edits stop. Tapping outside cancels either popup. There are no X controls. Popup timing and screen refresh do not require host idle callbacks or audio processing.
+The 1280×628 page retains its layout and touch targets. Native filmstrips now have 65 frames; every texture stays below 16384 pixels. Oversampling closes on any selection, including the current choice; Mix closes about 400 ms after edits stop. Outside taps dismiss either popup. All 17 parameter IDs, CnFs identity, Q-Links and 32-frame latency remain stable.
 
-The approved artwork, all 17 parameter IDs/order, 32-frame latency, 1x oversampling default, Auto Gain Off, MIX 100%, -24 to +12 dB Output and -60 to +6 dBFS meters are retained. Factory presets preserve Output; saved chunks restore their own values. The current row in the Oversampling menu has a conditional transparent close target because native radio buttons emit no value-change event when reselected.
+This unreleased source adds the validated Color correction to the published 1.0.0 interface. See [Color validation](../measurements/color-correction-2026-12-18/README.md) for native and actual-VST3 comparisons and remaining whole-plugin differences. The 1.0.0 release and hardware record remain unchanged.
 
-The published 0.2.19 UI baseline used the raw 0.2.6 DSP. Current unreleased source also contains the reconciled Gain mapping and the validated Color target, interpolation and conditional sleep/resume correction. See [Color validation](../measurements/color-correction-2026-12-18/README.md) for exact active-region comparisons, built-artifact checks and remaining whole-plugin differences. Internal canonical parity alone does not establish commercial-plugin identity.
+Requires MPC OS 3.10.1+ with Enable Enhancements and External Plugin Support. The published 1.0.0 build is user-verified on MPC XL (Gen2), OS 3.11.0.12, on December 18, 2026. UI fit, 1× defaults, audio/controls, presets, both popups, Q-Links and save/reload passed. Gen1 is unverified. The preview is a composition of shipped assets, not a hardware capture. Original code is MIT licensed; third-party notices are included.
 
-The 0.2.18 build was installed on an MPC XL, OS 3.11.0.12, on December 15, 2026; the user confirmed that the skin, controls and both popup closures work. Version 0.2.19 adds only case-sensitive display-name metadata and a matching tab label; it is locally validated and has not been installed. CPU and Gen1 hardware remain unmeasured. The image is an offline native-asset preview, not a device capture.
-
-Build with the Akai MPC Plugin SDK using `tools/build.py mpc-skin/plugins/Fatstack`, then package using its package tool or the OpenMPC tools described in docs/openmpc. The SDK folder is `FreqHeads - VST - Fatstack`. Requires MPC OS 3.10.1+, Enable Enhancements and External Plugin Support. MPC Sample Knob FX require firmware 1.4.0+ and microSD installation; the Sample does not show this skin.
+Build in an isolated stage with `python3 tools/build_mpc.py --sdk /path/to/mpc-plugin-builder-sdk`. The installed SDK folder is `FreqHeads - VST - Fatstack`. See [1.0 release preparation](../docs/release-1.0/README.md).

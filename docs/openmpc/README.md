@@ -1,3 +1,5 @@
+> Historical 0.2.19 submission record. Current release preparation: [Fatstack 1.0](../release-1.0/README.md).
+
 # Fatstack 0.2.19 OpenMPC submission
 
 Fatstack by FreqHeads adds weight, warmth and punch through stereo saturation and peak compression. The user requested the Fatstack display name, MIT license, source push, release-artifact upload and catalog preparation. The release retains the hardware-confirmed 0.2.18 popup repair and raw 0.2.6 algorithms; the 0.2.19 changes are display-name/tab-caption and descriptive metadata. All 17 parameter IDs, CnFs UID, 32-frame latency, defaults and Output-preserving factory presets are retained.

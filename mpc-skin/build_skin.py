@@ -14,7 +14,9 @@ ROOT = Path(__file__).resolve().parent
 PROJECT = ROOT / 'plugins/Fatstack'
 SKINS = PROJECT / 'skins'
 ARTWORK = ROOT / 'artwork-input/freqheads'
-FRAMES = 127
+# 65 endpoint-inclusive frames preserve the center and keep every texture
+# below OpenMPC's 16384-pixel limit (largest: 244 * 65 = 15860).
+FRAMES = 65
 CANVAS = (1280, 628)
 BACKGROUND = 'artwork-background.png'
 OUTPUT_MIN_DB, OUTPUT_MAX_DB = -24, 12
@@ -401,10 +403,10 @@ def main():
     for x in (31, 999):
         preview.alpha_composite(meter_scale(), (x, METER_Y-3))
     preview.alpha_composite(output_frame(OUTPUT_UNITY), OUTPUT_BOUNDS[:2])
-    preview.alpha_composite(auto_image(True), AUTO_BOUNDS[:2])
+    preview.alpha_composite(auto_image(False), AUTO_BOUNDS[:2])
     preview.alpha_composite(arrow, (OS_BOUNDS[0]+132, OS_BOUNDS[1]+18))
     draw = ImageDraw.Draw(preview)
-    draw.text((OS_BOUNDS[0]+67, OS_BOUNDS[1]+29), '4x', font=font(32), anchor='mm', fill=YELLOW)
+    draw.text((OS_BOUNDS[0]+67, OS_BOUNDS[1]+29), '1x', font=font(32), anchor='mm', fill=YELLOW)
     draw.text((MIX_BOUNDS[0]+80, MIX_BOUNDS[1]+24), '100%', font=font(31), anchor='mm', fill=YELLOW)
     draw.text((1183, 467), '0.0 dB', font=font(22), anchor='mm', fill=YELLOW)
     preview.save(ROOT/'skin-preview.png')
@@ -412,7 +414,7 @@ def main():
     menu_preview.alpha_composite(Image.open(SKINS/'popup-dim.png'))
     menu_preview.alpha_composite(Image.open(SKINS/'popup-panel.png'), (POPUP_X, POPUP_Y))
     for index, choice in enumerate(('1x', '2x', '4x', '8x')):
-        menu_preview.alpha_composite(Image.open(SKINS/(f'popup-{choice}-'+('on.png' if index==2 else 'off.png'))),
+        menu_preview.alpha_composite(Image.open(SKINS/(f'popup-{choice}-'+('on.png' if index==0 else 'off.png'))),
                                      (POPUP_X+10, POPUP_Y+52+index*49))
     menu_preview.save(ROOT/'oversampling-popup-preview.png')
     mix_preview = preview.copy()

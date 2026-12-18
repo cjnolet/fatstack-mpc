@@ -1,0 +1,308 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "compile-main-baseline",
+      "command": [
+        "clang++",
+        "-std=c++17",
+        "-O2",
+        "-ffp-contract=off",
+        "-fno-fast-math",
+        "-fno-omit-frame-pointer",
+        "-isystem",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+        "-I/sdk/framework",
+        "-shared",
+        "-dynamiclib",
+        "/main-baseline/mpc-skin/plugins/Fatstack/src/Fatstack.cpp",
+        "-o",
+        "/local-validation/host-checks-matched/main-baseline.dylib"
+      ],
+      "returncode": 0,
+      "seconds": 1.2073643339972477
+    },
+    {
+      "name": "compile-strict-current",
+      "command": [
+        "clang++",
+        "-std=c++17",
+        "-O2",
+        "-ffp-contract=off",
+        "-fno-fast-math",
+        "-fno-omit-frame-pointer",
+        "-isystem",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+        "-I/sdk/framework",
+        "-shared",
+        "-dynamiclib",
+        "/source/mpc-skin/plugins/Fatstack/src/Fatstack.cpp",
+        "-o",
+        "/local-validation/host-checks-matched/strict-current.dylib"
+      ],
+      "returncode": 0,
+      "seconds": 1.2693277500220574
+    },
+    {
+      "name": "compile-preset_host-native",
+      "command": [
+        "clang++",
+        "-std=c++17",
+        "-O2",
+        "-ffp-contract=off",
+        "-fno-fast-math",
+        "-fno-omit-frame-pointer",
+        "-isystem",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+        "-I/sdk/framework",
+        "/source/mpc-skin/tests/preset_host.cpp",
+        "-o",
+        "/local-validation/host-checks-matched/preset_host-native"
+      ],
+      "returncode": 0,
+      "seconds": 0.7973168340104166
+    },
+    {
+      "name": "preset_host-native",
+      "command": [
+        "/local-validation/host-checks-matched/preset_host-native",
+        "/source/mpc-skin/plugins/Fatstack/build/native/fatstack.dylib"
+      ],
+      "returncode": 0,
+      "seconds": 0.48885920899920166
+    },
+    {
+      "name": "compile-meter_notifications-native",
+      "command": [
+        "clang++",
+        "-std=c++17",
+        "-O2",
+        "-ffp-contract=off",
+        "-fno-fast-math",
+        "-fno-omit-frame-pointer",
+        "-isystem",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+        "-I/sdk/framework",
+        "/source/mpc-skin/tests/meter_notifications.cpp",
+        "-o",
+        "/local-validation/host-checks-matched/meter_notifications-native"
+      ],
+      "returncode": 0,
+      "seconds": 0.7150240420014597
+    },
+    {
+      "name": "meter_notifications-native",
+      "command": [
+        "/local-validation/host-checks-matched/meter_notifications-native",
+        "/source/mpc-skin/plugins/Fatstack/build/native/fatstack.dylib"
+      ],
+      "returncode": 0,
+      "seconds": 1.0586664580041543
+    },
+    {
+      "name": "compile-meter_idle-native",
+      "command": [
+        "clang++",
+        "-std=c++17",
+        "-O2",
+        "-ffp-contract=off",
+        "-fno-fast-math",
+        "-fno-omit-frame-pointer",
+        "-isystem",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+        "-I/sdk/framework",
+        "/source/mpc-skin/tests/meter_idle.cpp",
+        "-o",
+        "/local-validation/host-checks-matched/meter_idle-native"
+      ],
+      "returncode": 0,
+      "seconds": 0.6851136249897536
+    },
+    {
+      "name": "meter_idle-native",
+      "command": [
+        "/local-validation/host-checks-matched/meter_idle-native",
+        "/source/mpc-skin/plugins/Fatstack/build/native/fatstack.dylib"
+      ],
+      "returncode": 0,
+      "seconds": 2.933847916981904
+    },
+    {
+      "name": "compile-oversampling_menu_host-native",
+      "command": [
+        "clang++",
+        "-std=c++17",
+        "-O2",
+        "-ffp-contract=off",
+        "-fno-fast-math",
+        "-fno-omit-frame-pointer",
+        "-isystem",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+        "-I/sdk/framework",
+        "/source/mpc-skin/tests/oversampling_menu_host.cpp",
+        "-o",
+        "/local-validation/host-checks-matched/oversampling_menu_host-native"
+      ],
+      "returncode": 0,
+      "seconds": 0.6988688749843277
+    },
+    {
+      "name": "oversampling_menu_host-native",
+      "command": [
+        "/local-validation/host-checks-matched/oversampling_menu_host-native",
+        "/source/mpc-skin/plugins/Fatstack/build/native/fatstack.dylib"
+      ],
+      "returncode": 0,
+      "seconds": 12.203385500004515
+    },
+    {
+      "name": "compile-sanitized-plugin",
+      "command": [
+        "clang++",
+        "-std=c++17",
+        "-O2",
+        "-ffp-contract=off",
+        "-fno-fast-math",
+        "-fno-omit-frame-pointer",
+        "-isystem",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+        "-I/sdk/framework",
+        "-fsanitize=address,undefined",
+        "-shared",
+        "-dynamiclib",
+        "/source/mpc-skin/plugins/Fatstack/src/Fatstack.cpp",
+        "-o",
+        "/local-validation/host-checks-matched/sanitized.dylib"
+      ],
+      "returncode": 0,
+      "seconds": 2.4641702089866158
+    },
+    {
+      "name": "compile-preset_host-sanitized",
+      "command": [
+        "clang++",
+        "-std=c++17",
+        "-O2",
+        "-ffp-contract=off",
+        "-fno-fast-math",
+        "-fno-omit-frame-pointer",
+        "-isystem",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+        "-I/sdk/framework",
+        "-fsanitize=address,undefined",
+        "/source/mpc-skin/tests/preset_host.cpp",
+        "-o",
+        "/local-validation/host-checks-matched/preset_host-sanitized"
+      ],
+      "returncode": 0,
+      "seconds": 1.0339617500139866
+    },
+    {
+      "name": "preset_host-sanitized",
+      "command": [
+        "/local-validation/host-checks-matched/preset_host-sanitized",
+        "/local-validation/host-checks-matched/sanitized.dylib"
+      ],
+      "returncode": 0,
+      "seconds": 0.694756334007252
+    },
+    {
+      "name": "compile-meter_notifications-sanitized",
+      "command": [
+        "clang++",
+        "-std=c++17",
+        "-O2",
+        "-ffp-contract=off",
+        "-fno-fast-math",
+        "-fno-omit-frame-pointer",
+        "-isystem",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+        "-I/sdk/framework",
+        "-fsanitize=address,undefined",
+        "/source/mpc-skin/tests/meter_notifications.cpp",
+        "-o",
+        "/local-validation/host-checks-matched/meter_notifications-sanitized"
+      ],
+      "returncode": 0,
+      "seconds": 1.037704374990426
+    },
+    {
+      "name": "meter_notifications-sanitized",
+      "command": [
+        "/local-validation/host-checks-matched/meter_notifications-sanitized",
+        "/local-validation/host-checks-matched/sanitized.dylib"
+      ],
+      "returncode": 0,
+      "seconds": 5.028676917019766
+    },
+    {
+      "name": "compile-meter_idle-sanitized",
+      "command": [
+        "clang++",
+        "-std=c++17",
+        "-O2",
+        "-ffp-contract=off",
+        "-fno-fast-math",
+        "-fno-omit-frame-pointer",
+        "-isystem",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+        "-I/sdk/framework",
+        "-fsanitize=address,undefined",
+        "/source/mpc-skin/tests/meter_idle.cpp",
+        "-o",
+        "/local-validation/host-checks-matched/meter_idle-sanitized"
+      ],
+      "returncode": 0,
+      "seconds": 0.7458664580190089
+    },
+    {
+      "name": "meter_idle-sanitized",
+      "command": [
+        "/local-validation/host-checks-matched/meter_idle-sanitized",
+        "/local-validation/host-checks-matched/sanitized.dylib",
+        "/local-validation/host-checks-matched/main-baseline.dylib"
+      ],
+      "returncode": 0,
+      "seconds": 16.895927750010742
+    },
+    {
+      "name": "compile-oversampling_menu_host-sanitized",
+      "command": [
+        "clang++",
+        "-std=c++17",
+        "-O2",
+        "-ffp-contract=off",
+        "-fno-fast-math",
+        "-fno-omit-frame-pointer",
+        "-isystem",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+        "-I/sdk/framework",
+        "-fsanitize=address,undefined",
+        "/source/mpc-skin/tests/oversampling_menu_host.cpp",
+        "-o",
+        "/local-validation/host-checks-matched/oversampling_menu_host-sanitized"
+      ],
+      "returncode": 0,
+      "seconds": 0.9483145000122022
+    },
+    {
+      "name": "oversampling_menu_host-sanitized",
+      "command": [
+        "/local-validation/host-checks-matched/oversampling_menu_host-sanitized",
+        "/local-validation/host-checks-matched/sanitized.dylib"
+      ],
+      "returncode": 0,
+      "seconds": 12.362215166009264
+    },
+    {
+      "name": "strict-current-main-audio-parity",
+      "command": [
+        "/local-validation/host-checks-matched/meter_idle-native",
+        "/local-validation/host-checks-matched/strict-current.dylib",
+        "/local-validation/host-checks-matched/main-baseline.dylib"
+      ],
+      "returncode": 0,
+      "seconds": 5.539820625010179
+    }
+  ]
+}

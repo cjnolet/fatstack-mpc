@@ -50,3 +50,9 @@ No new MPC installation, restart or formal release is claimed here.
 `METRICS.json` contains the compact independently recomputed summary and per-case full metrics/hashes for these 243 comparisons. `VALIDATION.json` separates direct result-file checks, Root's handoff evidence and actual built-artifact checks. `EVIDENCE-SHA256.json` identifies only the three public qualification documents used here. Vendor listings, binary payloads, measured coefficient arrays and private inspection folders/pins are excluded.
 
 The [actual Color artifact report](ACTUAL-VST3-COLOR.md) and [Gain regression](ACTUAL-VST3-GAIN.md) retain separate artifact-level results. Their JSON reports contain full window/channel metrics and output hashes, with no audio payload.
+
+## Reconciliation with the published release
+
+The Color audio qualification above describes commit `586fab4f`. Main subsequently reconciles the other session’s published 1.0.0 release and its 65-frame filmstrips. The combined source is marked **1.0.1, unreleased**. Its canonical and wrapper processing sources are byte-identical to the qualified Color source after substituting only their version field; all four math headers are unchanged. The published 1.0.0 tag, packages and Gen2 record stay version-specific. The combined build and state checks are recorded in RECONCILIATION.json; no new hardware verification or publication is inferred.
+
+The reconciled 1.0.1 native/ARM builds, all six core groups, Color regressions, desktop state checks and native UI/state/meter hosts pass. Its 54 actual Mac VST3 timelines are sample-identical to the qualified Color build, and all 265,827 public latency queries remain zero. Skin assets match the published 1.0.0 release byte for byte.
