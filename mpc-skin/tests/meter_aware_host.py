@@ -9,6 +9,8 @@ retain the original round-trip check. The original SDK is never modified.
 import argparse
 from pathlib import Path
 import subprocess
+import tempfile
+import sys
 
 parser=argparse.ArgumentParser()
 parser.add_argument('--sdk',type=Path,required=True)
@@ -37,7 +39,10 @@ source=source.replace('''            else
                 rep.info("re-saved chunk contains updated live meters/transient menu; persistent controls verified separately");
             else
                 rep.warn("state round-trip: re-saved chunk differs from the original (%ld vs %ld bytes) - fine if your state has non-parameter content", (long)n2, (long)n);''')
-copy=root/'host_sim_meter_aware.cpp';copy.write_text(source)
-binary=root/'host_sim_meter_aware'
-subprocess.run([str(args.python),'-m','ziglang','c++','-std=c++17','-O2','-I'+str(args.sdk/'framework'),str(copy),'-o',str(binary)],check=True)
-subprocess.run([str(binary),str(args.plugin.resolve()),'test','--seconds','3'],check=True)
+with tempfile.TemporaryDirectory(prefix='fatstack-meter-host-') as folder:
+    temporary=Path(folder)
+    copy=temporary/'host.cpp';copy.write_text(source)
+    binary=temporary/'host'
+    subprocess.run([str(args.python),'-m','ziglang','c++','-std=c++17','-O2','-I'+str(args.sdk.resolve()/'framework'),str(copy),'-o',str(binary)],check=True)
+    subprocess.run([sys.executable,str(root.parents[1]/'tools/check_host_audio.py'),
+                    '--host',str(binary),'--plugin',str(args.plugin.resolve())],check=True)

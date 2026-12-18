@@ -1,0 +1,43 @@
+{
+  "scope": "Audio storage/test lifecycle only; production DSP, controls, UI, and versions unchanged",
+  "history": "Preserved by user request; removed files remain in historical commits",
+  "lifecycle_tests": {
+    "passed": 5,
+    "covers": [
+      "success",
+      "failure",
+      "consecutive cases",
+      "preserved input/report files",
+      "graceful SIGTERM",
+      "staged extension and renamed-audio rejection"
+    ]
+  },
+  "generated_test_media_left_after_checks": 0,
+  "third_party_reference_captures_or_plugin_loads": 0,
+  "installed_plugin_or_device_actions": 0,
+  "baseline": "07524eb40ec4820f7356af3fb2eae503d40c18f6",
+  "removed_tracked_audio_files": 1,
+  "removed_audio_bytes": 529244,
+  "python_tests_passed": 6,
+  "original_procedural_probes_bitexact": 19,
+  "legacy_comparison_metric_checks_bitexact": 3,
+  "native_host_checks": {
+    "canonical_passed": 19,
+    "meter_aware_skin_passed": 18,
+    "generated_wavs": 2,
+    "all_removed": true
+  },
+  "core_checks_passed": [
+    "core_sync",
+    "core_parity",
+    "features",
+    "skin",
+    "autogain",
+    "meter_clipping"
+  ],
+  "core_cpp_checks_sanitizers": [
+    "address",
+    "undefined"
+  ],
+  "streaming_path": "All 19 probes, one generate then two renders, a mocked in-place-mutating host, JSON-only output; no actual commercial VST3 comparison"
+}

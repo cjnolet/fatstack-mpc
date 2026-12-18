@@ -92,3 +92,12 @@ python tools/compare_oversampling.py "$REF" "$CAND" \
 Adjust mappings to actual discovered values; gain must be in dB and mix must be fully wet. Remove the rate/frequency/level/fatness/color overrides for the full grid (216 reference probes and 648 candidate renders with three factors). Optional --reference-params and --candidate-params map Fatness, Color, Gain in that order; --reference-scale and --candidate-scale select percentage units. --reference-fixed supports additional reference controls. Use --out to retain separate reports.
 
 The script measures steady-state coherent FFT amplitudes at integer-Hz fundamentals, harmonics and folded harmonic frequencies through order 20, excluding collisions with in-band harmonics. Alias and harmonic errors are in dB relative to the fundamental with a -140 dBc floor; fundamental error is separately reported. Ranking uses RMS alias-bin error, not minimum alias energy. Inspect harmonic and fundamental errors before choosing a factor. Quiet bins and the noise floor can dominate this metric; inspect individual rows and listen to real material. A matching alias fingerprint does not prove the reference's internal oversampling factor. The existing numerical tuning model remains fixed at its documented 4x configuration; this sweep does not modify DSP defaults or fit coefficients. This historical sweep defaults to three modes; the current MPC skin also supports 8x. Actual plugin execution and hardware CPU measurements remain unverified.
+
+## Streaming checks without saved renders
+
+`tools/compare.py plugins` now generates one original procedural probe at a time
+when `--inputs` is omitted. It scores both plugin renders in memory, releases
+them before the next probe, and writes JSON reports and parameter manifests only. `--inputs` reads
+existing caller-owned fixtures without deleting them. Existing explicit capture
+and manual export commands remain available for local research. See
+[the test audio lifecycle](TEST-AUDIO.md).

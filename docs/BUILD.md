@@ -13,9 +13,11 @@ python3 tools/validate.py plugins/Fatstack
 ```
 Record the SDK commit for reproducibility. On Linux run:
 ```sh
-.sdk-tools/host_sim plugins/Fatstack/build/native/fatstack.so test --seconds 3 --wav /tmp/fatstack.wav
+python3 ../fatstack-mpc/mpc-skin/tests/meter_aware_host.py \
+  --sdk "$PWD" --python "$PWD/.sdk-tools/zigenv/bin/python" \
+  --plugin "$PWD/plugins/Fatstack/build/native/fatstack.so"
 ```
-On macOS use fatstack.dylib instead. Fix all FAIL results before deployment. To build a desktop VST2 for reference measurements, run python3 tools/build.py plugins/Fatstack --target desktop.
+On macOS use fatstack.dylib instead. The existing meter-aware adapter checks persistent controls while excluding live meter displays from state equality. It now renders its test WAV in a temporary directory and deletes it on success or failure. `tools/check_host_audio.py --host /absolute/trusted-host --plugin /absolute/plugin` provides the same temporary WAV validation for an already built host, including the four-control reference plugin. Fix all FAIL results before deployment. To build a desktop VST2 for reference measurements, run python3 tools/build.py plugins/Fatstack --target desktop.
 ## Install and test on MPC itself
 Copy the entire generated folder plugins/Fatstack/build/FreqHeads - VST - Fatstack into VST2 Plugins at the root of a USB/SD drive. Enable Preferences > Enhancements (Beta) > Enable Enhancements and External Plugin Support. Open an insert effect slot and select External Plugins. Test all parameters, presets, Q-Links, save/reload, CPU and audio. To deploy from a computer using official developer mode, use python3 tools/mpc_remote.py <MPC-IP> doctor and then python3 tools/mpc_remote.py <MPC-IP> add plugins/Fatstack. See SDK docs/install-and-test.md for developer mode setup.
 ## Compiling directly on the MPC

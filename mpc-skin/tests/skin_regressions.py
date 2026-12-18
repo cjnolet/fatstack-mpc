@@ -1,5 +1,6 @@
 """Check live FreqHeads controls, uncluttered touch targets and peak-meter geometry."""
 import json
+from os import environ
 from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
@@ -262,5 +263,5 @@ for row,percent in enumerate((0,25,50,75,100)):
     crop=background.crop((950,525,1250,595))
     ImageDraw.Draw(crop).text((192,39),f'{percent}%',font=f,anchor='mm',fill='#ffed00')
     contact.alpha_composite(crop,(0,row*70))
-contact.save(root/'mix-regression-preview.png')
+contact.save(Path(environ.get('TEST_AUDIO_DIR', str(root)))/'mix-regression-preview.png')
 print('PASS FreqHeads live controls, 4 captioned choices and live Mix slider, no close-X controls, dark-metal animated knobs, meter-aligned unnumbered fader marks, +6 dB peak-only red overlays, Q-Links and original branding')
