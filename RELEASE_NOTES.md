@@ -1,13 +1,13 @@
 # Release notes
 
-## 1.0.0 release candidate
+## 1.0.0
 
 - Start new MPC instances and all seven factory presets at 1× oversampling. Optional 2×, 4× and 8× modes remain available; saved projects restore their explicit selection.
 - Reduce native skin filmstrips from 127 to 65 frames. The largest texture is now 244×15860 pixels, below OpenMPC's 16384-pixel guideline; page geometry and touch targets stay unchanged.
 - Retain the Gain–Fatness–Color layout and corrected normalized −36…+36 dB Gain mapping. Saved plain-value Gain states preserve their levels within Float precision; external normalized automation from the old range needs review.
 - Add the `punch` catalog tag and retain FreqHeads as author/manufacturer, the MIT license, plugin identity and parameter IDs.
 
-This candidate uses the current main DSP. Separate experimental Wide/Color research is not promoted by this release. Reference discrepancies remain; no sample-identity or inaudibility claim is made. The user verified this exact build on MPC XL (Gen2), OS 3.11.0.12, on December 18, 2026: UI fit, 1× defaults, audio/controls, presets, both popups, Q-Links and save/reload passed. Gen1 is unverified. The 1.0 release is not published yet.
+This release uses the validated main DSP. Separate experimental Wide/Color research is not promoted by this release. Reference discrepancies remain; no sample-identity or inaudibility claim is made. The user verified this exact build on MPC XL (Gen2), OS 3.11.0.12, on December 18, 2026: UI fit, 1× defaults, audio/controls, presets, both popups, Q-Links and save/reload passed. Gen1 is unverified. See the [1.0.0 release](https://github.com/cjnolet/fatstack-mpc/releases/tag/fatstack-mpc-v1.0.0).
 
 Historical build and validation information moved from the [README](README.md). Status statements describe the builds at the time these notes were recorded.
 

@@ -1,4 +1,4 @@
-# Fatstack 1.0.0 release candidate
+# Fatstack 1.0.0
 
 Make your leads bigger, your bass hit harder, and your drums demand attention. Fatstack adds body, punch, and attitude to put your sound front and center.
 
@@ -11,7 +11,7 @@ Fatstack adds weight, warmth, and punch to drums, bass, synths, and full mixes t
 - Meters: −60…+6 dBFS, 30 Hz. Only zero/positive cells turn red when clipping; 750 ms peak hold. Idle/wake recovery is retained.
 - Original identity, all 15 existing parameter IDs/order, factory programs and 32-frame latency remain stable. The Oversampling popup flag remains at 15; one non-automatable UI-only Mix popup flag is appended at index 16. Neither popup has a close-X control.
 
-This candidate packages the current main DSP with the corrected Gain mapping and 1× defaults. Native and both ARM builds, sanitizer, state, meter and popup checks cover the release. The user verified this exact build on MPC XL (Gen2), OS 3.11.0.12, on December 18, 2026: UI, 1× defaults, audio/controls, presets, popups, Q-Links and save/reload passed. Gen1 is unverified. Internal parity does not establish identity with a commercial plugin.
+This release packages the validated main DSP with the corrected Gain mapping and 1× defaults. Native and both ARM builds, sanitizer, state, meter and popup checks cover the release. The user verified this exact build on MPC XL (Gen2), OS 3.11.0.12, on December 18, 2026: UI, 1× defaults, audio/controls, presets, popups, Q-Links and save/reload passed. Gen1 is unverified. Internal parity does not establish identity with a commercial plugin.
 
 Requires MPC OS 3.10.1+, Enable Enhancements and External Plugin Support. Copy the complete plugin folder to VST2 Plugins on a drive, save the project, then restart the MPC app. Effect also runs as MPC Sample Knob FX on firmware 1.4.0+, with Dev Enhancements (Beta) and Custom Plug-In Support, installed through microSD SD Card Access. The Sample uses Fatness/Color/Gain; SHIFT Output/AutoGain/Mix and does not display this skin.
 
