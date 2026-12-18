@@ -1,0 +1,97 @@
+--- a/model.cpp
++++ b/model.cpp
+@@ -158,6 +158,19 @@
+     const double scale = 1 / (1 + alpha / amplitude);
+     return {std::fma(alpha, amplitude, 1.0) * scale, -2 * cosine * scale,
+             std::fma(-alpha, amplitude, 1.0) * scale, -2 * cosine * scale, (1 - alpha / amplitude) * scale};
++}
++
++// Round2 coordinate ABI1: prewarp; gain db; snap false.
++float round2ColorForward(float frequency,double rate) {
++    const double f=std::min(double(frequency),rate*.45);
++    return static_cast<float>(std::tan(pi*f/rate));
++}
++float round2ColorInverse(float state,double rate) {
++    return static_cast<float>(std::atan(double(state))*rate/pi);
++}
++float round2ColorSmooth(float state,float target,float decay) {
++    const float next=std::fma(decay,state-target,target);
++    return next;
+ }
+ double db(double value) { return std::pow(10.0, value / 20); }
+ float smoothFloat(float state, float target, float decay) {
+@@ -284,7 +297,8 @@
+         measuredHpPhase[0]=measuredHpPhase[1]=0;
+         idleGates = {};
+         envelope = 0; thresholdState = 1.f;
+-        activated = false; frameCount = 0; startupPhase = 0;
++        activated = false; frameCount = 0; round2ColorFrames = 0; startupPhase = 0;
++        round2LastColor=std::clamp(value(2)*.01,0.,1.);
+         callbackFloorNegative=true;
+         activeHpFrames={};
+         for (auto& channel : filters) for (auto& filter : channel) filter.reset();
+@@ -298,6 +312,8 @@
+         kneeState = .9f;
+         colorGainState = 0; inputGainState = 0;
+         colorFrequencyState = 40;
++        round2FrequencyState=round2ColorForward(40.f,sampleRate);
++        round2AmplitudeState=1.f;
+         outputGain = db(value(0));
+     }
+ 
+@@ -309,7 +325,10 @@
+         callbackFloorNegative=!callbackFloorNegative;
+         const double fatness=std::clamp(value(1)*.01,0.0,1.0);
+         const double color=std::clamp(value(2)*.01,0.0,1.0);
++        if(color!=round2LastColor) { round2ColorFrames=0;round2LastColor=color; }
+         const double targetFrequency=colorFrequency(color), targetColorGain=8*color;
++        const float round2TargetCoordinate=round2ColorForward(static_cast<float>(targetFrequency),sampleRate);
++        const float round2TargetAmplitude=static_cast<float>(std::pow(10.,targetColorGain/40.));
+         const double targetInputGain=value(3), targetOutput=db(value(0));
+         const float targetMakeupDb=std::fma(39.f,static_cast<float>(fatness),1.f);
+         const float targetKnee=std::fma(.1f,static_cast<float>(color),.9f);
+@@ -331,18 +350,19 @@
+             if(newActivation) { activated=true;startupPhase=highpassStartup?0:33; }
+             for(int n=0;n<count;++n) {
+                 kneeState=smoothFloat(kneeState,targetKnee,controlDecay);
+-                colorFrequencyState=smoothFloat(colorFrequencyState,static_cast<float>(targetFrequency),controlDecay);
+-                colorGainState=smoothFloat(colorGainState,static_cast<float>(targetColorGain),controlDecay);
++                round2FrequencyState=round2ColorSmooth(round2FrequencyState,round2TargetCoordinate,controlDecay);
++                colorFrequencyState=round2ColorInverse(round2FrequencyState,sampleRate);
++                colorGainState=round2ColorSmooth(colorGainState,static_cast<float>(targetColorGain),controlDecay);
+                 outputGain=std::fma(smooth,targetOutput-outputGain,outputGain);
+                 // Absolute coefficient targets follow current controls.
+                 // Settled targets do not accumulate a knob-path-dependent endpoint.
+-                if((frameCount&31u)==0) {
++                if((round2ColorFrames&31u)==0) {
+                     colorStart=colorEnd;
+                     colorEnd=colorFilter(sampleRate,colorFrequencyState,colorGainState);
+                 }
+                 if(newActivation && n==0)
+                     colorStart=colorEnd=colorFilter(sampleRate,colorFrequencyState,colorGainState);
+-                p[n].eq=interpolate(colorStart,colorEnd,double(frameCount&31u)/32);
++                p[n].eq=interpolate(colorStart,colorEnd,double(round2ColorFrames&31u)/32);
+                 for(int k=0;k<2;++k) {
+                     p[n].hp[k]=highpassTarget[k];
+                     if(highpassStartup && (!activated || startupPhase<=32))
+@@ -354,6 +374,7 @@
+                 if(activated && startupPhase<=32)++startupPhase;
+                 p[n].outGain=outputGain;p[n].knee=kneeState;
+                 ++frameCount;
++                ++round2ColorFrames;
+             }
+             bool hpAwake=false;
+             for(int stage=0;stage<3;++stage) {
+@@ -487,9 +508,12 @@
+     double sampleRate = 44100, smooth = .001, controlSmooth = .002, attack = .005, release = .001, envelope = 0;
+     double outputGain = 1, linearGain = 1.1219815517;
+     float inputGainState = 0, colorFrequencyState = 40, colorGainState = 0, makeupDbState = 1, controlDecay = .99773406982421875f;
++    float round2FrequencyState=0, round2AmplitudeState=1;
+     float kneeState = .9f;
+     float thresholdState = 1;
+     uint64_t frameCount = 0;
++    uint64_t round2ColorFrames=0;
++    double round2LastColor=0;
+     int startupPhase = 0;
+     bool activated = false;
+     bool callbackFloorNegative=true;
