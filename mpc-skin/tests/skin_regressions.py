@@ -40,6 +40,11 @@ def check_custom_data(node):
             check_custom_data(value)
 
 
+# Check all textures, including filmstrips not directly exercised below.
+for texture in skins.glob('*.png'):
+    with Image.open(texture) as image:
+        assert max(image.size) < 16384, f'{texture.name} exceeds the catalog texture limit'
+
 check_custom_data(page)
 try:
     check_custom_data({'componentData': {'type': 'main FATNESS', 'data': {'version': 1}}})
@@ -139,17 +144,17 @@ for name in ('FATNESS','COLOR','GAIN'):
     data = k['componentData']['data']
     w,h = bounds(k)[2:]
     sheet = Image.open(skins/data['filmStrip']).convert('RGBA')
-    assert sheet.size==(w,h*data['numFrames']) and data['numFrames']==127
-    frames = np.asarray(sheet).reshape(127,h,w,4)
+    assert sheet.size==(w,h*data['numFrames']) and data['numFrames']==65
+    frames = np.asarray(sheet).reshape(65,h,w,4)
     assert frames[:,0,0,3].max()==0, 'Opaque knob square covers the panel'
     yy,xx = np.mgrid[:h,:w]
     radius = np.hypot(xx-w/2,yy-h/2)
     ring = (radius>97)&(radius<117)
-    counts = [np.count_nonzero((f[...,0]>210)&(f[...,1]>150)&(f[...,2]<90)&ring) for f in frames[[0,63,126]]]
+    counts = [np.count_nonzero((f[...,0]>210)&(f[...,1]>150)&(f[...,2]<90)&ring) for f in frames[[0,32,64]]]
     assert counts[0]<counts[1]<counts[2], 'LED ring does not track its parameter'
     assert np.median(frames[0,h//2,80:100,:3])<110, 'Dark brushed-metal face is missing'
     points=[]
-    for frame in (0,126):
+    for frame in (0,64):
         ys,xs = np.where((frames[frame,:,:,:3]>245).all(axis=2)&(radius<82)&(radius>30))
         assert len(xs)>15, 'White knob pointer missing'
         points.append(xs.mean())
@@ -166,11 +171,11 @@ data = output['componentData']['data']
 assert data['knobType']=='FilmStrip' and data.get('dragOrientation','Vertical')=='Vertical'
 ox,oy,ow,oh = bounds(output)
 sheet = Image.open(skins/data['filmStrip']).convert('RGBA')
-assert sheet.size==(ow,oh*127)
-frames = np.asarray(sheet).reshape(127,oh,ow,4)
+assert sheet.size==(ow,oh*65)
+frames = np.asarray(sheet).reshape(65,oh,ow,4)
 assert frames[...,3].min()==0, 'Output backing hides the artwork'
 positions=[]
-for frame in (0,126):
+for frame in (0,64):
     ys,xs = np.where((frames[frame,:,:72,:3]==(255,255,88)).all(axis=2))
     assert len(xs)>20 and xs.min()>0 and xs.max()<ow-1
     assert ys.min()>0 and ys.max()<oh-1
@@ -185,21 +190,21 @@ assert len(centres)==8 and np.all(np.diff(centres)==27), 'Fader guide marks are 
 assert np.array_equal(centres+oy,np.arange(248,438,27)), 'Fader marks do not align with the OUT meter rows'
 # Min/max and unity still use the unchanged -24..+12 dB gain mapping.
 for db in (-24,-18,-12,-6,0,6,12):
-    frame=round((db+24)/36*126)
+    frame=round((db+24)/36*64)
     ys,xs=np.where((frames[frame,:,:72,:3]==(255,255,88)).all(axis=2))
     assert abs(ys.mean()-(19+(1-(db+24)/36)*192))<=2
 assert binding(children['Output value'])==binding(output)
 
 # Red overlays are conditional on each channel's flag; they retain normal colors below zero.
-normal = np.asarray(Image.open(skins/'meter-live.png').convert('RGBA')).reshape(127,226,24,4)
-clipped = np.asarray(Image.open(skins/'meter-clip.png').convert('RGBA')).reshape(127,226,24,4)
+normal = np.asarray(Image.open(skins/'meter-live.png').convert('RGBA')).reshape(65,226,24,4)
+clipped = np.asarray(Image.open(skins/'meter-clip.png').convert('RGBA')).reshape(65,226,24,4)
 changed = np.any(normal!=clipped,axis=3)
 assert np.count_nonzero(changed)>100
 assert np.all(clipped[changed]==(255,35,25,255))
 assert np.array_equal(normal[:,34:],clipped[:,34:]), 'Clipping recolors cells below 0 dB'
 red_counts=[]
 for db in (0,1.5,3,6):
-    frame = round((db+60)/66*126)
+    frame = round((db+60)/66*64)
     red_counts.append(np.count_nonzero((clipped[frame]==(255,35,25,255)).all(axis=2)))
 assert red_counts[0]<red_counts[1]<red_counts[2]<red_counts[3], 'Clip height does not distinguish overload magnitude'
 assert red_counts[-1]<=5*22*5, 'Too much of the meter turns red'
@@ -236,7 +241,7 @@ assert mc[-2]['componentData']['data']['type']=='Value' and not intersects(bound
 sw,sh=bounds(slider)[2:]
 frames=slider['componentData']['data']['numFrames']
 image=Image.open(skins/slider['componentData']['data']['filmStrip']).convert('RGBA')
-assert image.size==(sw,sh*frames)==(372,44*127)
+assert image.size==(sw,sh*frames)==(372,44*65)
 pixels=np.asarray(image).reshape(frames,sh,sw,4)
 centres=[]
 for frame in range(frames):

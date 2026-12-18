@@ -1,0 +1,176 @@
+{
+  "status": "PASS",
+  "source_changed_during_checks": false,
+  "source_files_sha256": {
+    "plugins/Fatstack/src/Fatstack.cpp": "28c928c73be9d2d924d19c7fe82fad0c3520785aa814e48dd3f05eab3e67d01e",
+    "plugins/Fatstack/src/FastApproxMath.h": "045045860b5fbb610c57577b8781e4450ddf5c80eace18657dce2f45b2df6ed4",
+    "plugins/Fatstack/src/FloatGainMapping.h": "04ab6e7f012c8677919fbc17dac1b23def030954ed98313dda9c5cd18d37a54c",
+    "mpc-skin/plugins/Fatstack/src/Fatstack.cpp": "2d37a0d1552f5fe61e75e45bb965d1225d978b0df169c2c748a51bf1c1c042c1",
+    "mpc-skin/plugins/Fatstack/src/FatstackCore.h": "158245e514ccc01b99c253e143c42d8f58e95dbceed0dca51bd75000a35d7be1",
+    "mpc-skin/plugins/Fatstack/src/FastApproxMath.h": "045045860b5fbb610c57577b8781e4450ddf5c80eace18657dce2f45b2df6ed4",
+    "mpc-skin/plugins/Fatstack/src/FloatGainMapping.h": "04ab6e7f012c8677919fbc17dac1b23def030954ed98313dda9c5cd18d37a54c",
+    "mpc-skin/plugins/Fatstack/plugin.json": "4febccf05adb39a88f3cf2d75d8ac82f458c22641036f825a407ab5d35914dda",
+    "mpc-skin/CORE-SYNC.json": "7855a850376a486ab50825868f4b8aa6f43a6193c2d71acf0dc4a79e4b4d38b1",
+    "mpc-skin/sync_core.py": "596e24ab1167275e0411e2e67fc0163cd24144d6ac17a9b4d968b0879fc64592",
+    "mpc-skin/tests/autogain.cpp": "905e38a33911f98780f2b0c836fd58b13db96e548b62182206b3e28b5678c815",
+    "mpc-skin/tests/canonical_bridge.cpp": "220d200f9a83753298a99aa624f93a31cf00206dcb45172deb1ce36a6f4bb530",
+    "mpc-skin/tests/core_parity.cpp": "7f771e648a7a8bcbed3aa832d4704e86974154542fa8eec0ac0d8f1817453785",
+    "mpc-skin/tests/features.cpp": "a9233abce84b096cf2ff134198e9bc8e9388836aaa55732aff596a7cae73277d",
+    "mpc-skin/tests/gain_state_host.cpp": "c8e1935da4a424f0eeccb6bd9ddaf79fe69306dbd1ec4da70326cd04ccd88f4c",
+    "mpc-skin/tests/meter_clipping.cpp": "7bfb4bdc13f3cc80c43d7835fcea827fd74cf76fc3de6f219178402122a8f5e4",
+    "mpc-skin/tests/meter_idle.cpp": "dd9f49fb7ab15fdfed88171e288831811d87e4263017b42cdee7b5668bfaae35",
+    "mpc-skin/tests/meter_notifications.cpp": "c5697e2fd1700f9b68f372ac81b01f5fb1cf7765dd474295a7df5079a04d64de",
+    "mpc-skin/tests/oversampling_menu_host.cpp": "73e7471f5a4aab39b219eb634ab7637689ee1c94b734c7b2a2909d1913f8504f",
+    "mpc-skin/tests/preset_host.cpp": "3ac938d5d2332e0dd9746a3609abd8786fc1d5247bdd3c557994cba0650cf5df",
+    "mpc-skin/tests/core_sync.py": "17dc464b4db50c245dcf99c6d488f424c1a120fae4932fd5bdbfca2cf8ce6075",
+    "mpc-skin/tests/meter_aware_host.py": "f1067d009bb8fef61c8c8ffede5eab448166cd38a6770d20a9332fb0278f43b6",
+    "mpc-skin/tests/run_core_checks.py": "a99715c1e9ba38125bcffa323ca46a20f5610df8ab11842832b2027940bd752c",
+    "mpc-skin/tests/run_menu_checks.py": "01516490cc8127c295b49456afc037efc02c207ac5d27050506fc12b309f2cbb",
+    "mpc-skin/tests/run_plugin_hosts.py": "e9c35cdfaabc59d3b46505bcb0b9298a3d75963ecd0fedcb32212ef95c467f33",
+    "mpc-skin/tests/skin_regressions.py": "0edbb3647235a690f48792ca9e89f1d5ead6dee014abb19a1b8144cf8bd3f77a"
+  },
+  "wrapper_package_version": "1.0.0",
+  "checks": [
+    {
+      "test": "core_sync",
+      "commands": [
+        [
+          "/sdk/.sdk-tools/zigenv/bin/python",
+          "/source/mpc-skin/tests/core_sync.py"
+        ]
+      ],
+      "exit_codes": [
+        0
+      ],
+      "elapsed_seconds": 0.09850524997455068,
+      "status": "PASS"
+    },
+    {
+      "test": "core_parity",
+      "commands": [
+        [
+          "clang++",
+          "-std=c++17",
+          "-O2",
+          "-ffp-contract=off",
+          "-fsanitize=address,undefined",
+          "-fno-omit-frame-pointer",
+          "-isystem",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+          "-I/sdk/framework",
+          "/source/mpc-skin/tests/core_parity.cpp",
+          "/source/mpc-skin/tests/canonical_bridge.cpp",
+          "-o",
+          "/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/fatstack-core-checks-a0_h_0wc/core_parity"
+        ],
+        [
+          "/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/fatstack-core-checks-a0_h_0wc/core_parity"
+        ]
+      ],
+      "exit_codes": [
+        0,
+        0
+      ],
+      "elapsed_seconds": 4.649663874995895,
+      "status": "PASS"
+    },
+    {
+      "test": "features",
+      "commands": [
+        [
+          "clang++",
+          "-std=c++17",
+          "-O2",
+          "-ffp-contract=off",
+          "-fsanitize=address,undefined",
+          "-fno-omit-frame-pointer",
+          "-isystem",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+          "-I/sdk/framework",
+          "/source/mpc-skin/tests/features.cpp",
+          "-o",
+          "/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/fatstack-core-checks-a0_h_0wc/features"
+        ],
+        [
+          "/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/fatstack-core-checks-a0_h_0wc/features"
+        ]
+      ],
+      "exit_codes": [
+        0,
+        0
+      ],
+      "elapsed_seconds": 6.257693499996094,
+      "status": "PASS"
+    },
+    {
+      "test": "autogain",
+      "commands": [
+        [
+          "clang++",
+          "-std=c++17",
+          "-O2",
+          "-ffp-contract=off",
+          "-fsanitize=address,undefined",
+          "-fno-omit-frame-pointer",
+          "-isystem",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+          "-I/sdk/framework",
+          "/source/mpc-skin/tests/autogain.cpp",
+          "-o",
+          "/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/fatstack-core-checks-a0_h_0wc/autogain"
+        ],
+        [
+          "/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/fatstack-core-checks-a0_h_0wc/autogain"
+        ]
+      ],
+      "exit_codes": [
+        0,
+        0
+      ],
+      "elapsed_seconds": 108.41290566601674,
+      "status": "PASS"
+    },
+    {
+      "test": "skin",
+      "commands": [
+        [
+          "/sdk/.sdk-tools/zigenv/bin/python",
+          "/source/mpc-skin/tests/skin_regressions.py"
+        ]
+      ],
+      "exit_codes": [
+        0
+      ],
+      "elapsed_seconds": 0.47129370900802314,
+      "status": "PASS"
+    },
+    {
+      "test": "meter_clipping",
+      "commands": [
+        [
+          "clang++",
+          "-std=c++17",
+          "-O2",
+          "-ffp-contract=off",
+          "-fsanitize=address,undefined",
+          "-fno-omit-frame-pointer",
+          "-isystem",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+          "-I/sdk/framework",
+          "/source/mpc-skin/tests/meter_clipping.cpp",
+          "-o",
+          "/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/fatstack-core-checks-a0_h_0wc/meter_clipping"
+        ],
+        [
+          "/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/fatstack-core-checks-a0_h_0wc/meter_clipping"
+        ]
+      ],
+      "exit_codes": [
+        0,
+        0
+      ],
+      "elapsed_seconds": 3.170186041999841,
+      "status": "PASS"
+    }
+  ]
+}

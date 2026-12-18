@@ -18,7 +18,7 @@ Insert Fatstack on a track or bus, start with modest Fatness and Color near zero
 | Output | Final level after dry/wet blending, from -24 to +12 dB; factory preset changes preserve it. |
 | Mix | Dry/wet blend from 0 to 100%; tap the value to open the slider. It closes about 400 ms after edits stop. |
 | Auto Gain | Smoothly compensates the processed level toward the input RMS. It defaults Off and is not a limiter or loudness standard. |
-| Oversampling | Tap the value for 1x, 2x, 4x or 8x. Selecting a row closes the popup, including the current choice. |
+| Oversampling | New instances and all factory presets use 1x. Tap the value for 1x, 2x, 4x or 8x. Selecting a row closes the popup, including the current choice. |
 | Input/output meters | Stereo peaks over -60 to +6 dBFS. Reached upper cells turn red at clipping, with a 750 ms hold. |
 
 ## Mixing ideas
@@ -31,4 +31,4 @@ Higher oversampling reduces aliasing while increasing work. All four engines are
 
 ## Compatibility and installation
 
-Requires MPC OS 3.10.1+ with Enable Enhancements and External Plugin Support. The folder is `FreqHeads - VST - Fatstack`; the UID remains CnFs and all 17 parameter IDs/order are retained. Save projects before restarting the MPC app. Legacy chunk tests verify saved control values; host project lookup across manufacturer/name changes still needs separate confirmation. The 0.2.18 skin/popup behavior was confirmed on MPC XL / OS 3.11.0.12, while exact 0.2.19 is locally validated and not installed. See [build instructions](BUILD.md) and [release evidence](openmpc/README.md).
+Requires MPC OS 3.10.1+ with Enable Enhancements and External Plugin Support. The folder is `FreqHeads - VST - Fatstack`; the UID remains CnFs and all 17 parameter IDs/order are retained. Save projects before restarting the MPC app. Legacy chunk tests verify saved control values; host project lookup across manufacturer/name changes still needs separate confirmation. The user verified Fatstack 1.0.0 on MPC XL (Gen2), OS 3.11.0.12, on December 18, 2026. Gen1 is unverified. See [build instructions](BUILD.md) and [1.0 preparation](release-1.0/README.md).

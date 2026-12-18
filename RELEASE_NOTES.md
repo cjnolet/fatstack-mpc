@@ -1,12 +1,13 @@
 # Release notes
 
-## Unreleased
+## 1.0.0 release candidate
 
-- Correct Gain’s normalized mapping to the measured reference response using a −36 to +36 dB processing range. Saved plain-value Gain states retain their level within Float precision; existing external normalized automation plays differently outside the center.
-- Reconcile the approved Gain–Fatness–Color knob order.
-- Color reference matching remains under investigation; this checkpoint is not a formal release or a claim of sample identity.
+- Start new MPC instances and all seven factory presets at 1× oversampling. Optional 2×, 4× and 8× modes remain available; saved projects restore their explicit selection.
+- Reduce native skin filmstrips from 127 to 65 frames. The largest texture is now 244×15860 pixels, below OpenMPC's 16384-pixel guideline; page geometry and touch targets stay unchanged.
+- Retain the Gain–Fatness–Color layout and corrected normalized −36…+36 dB Gain mapping. Saved plain-value Gain states preserve their levels within Float precision; external normalized automation from the old range needs review.
+- Add the `punch` catalog tag and retain FreqHeads as author/manufacturer, the MIT license, plugin identity and parameter IDs.
 
-New MPC instances and factory presets start at 1× oversampling. The 2×, 4× and 8× modes remain available, and saved projects retain their explicit oversampling choice.
+This candidate uses the current main DSP. Separate experimental Wide/Color research is not promoted by this release. Reference discrepancies remain; no sample-identity or inaudibility claim is made. The user verified this exact build on MPC XL (Gen2), OS 3.11.0.12, on December 18, 2026: UI fit, 1× defaults, audio/controls, presets, both popups, Q-Links and save/reload passed. Gen1 is unverified. The 1.0 release is not published yet.
 
 Historical build and validation information moved from the [README](README.md). Status statements describe the builds at the time these notes were recorded.
 
