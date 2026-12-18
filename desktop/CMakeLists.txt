@@ -43,3 +43,14 @@ target_compile_features(FatstackRender PRIVATE cxx_std_17)
 target_compile_definitions(FatstackRender PRIVATE
     JUCE_PLUGINHOST_VST3=1 JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0)
 target_link_libraries(FatstackRender PRIVATE juce::juce_audio_utils)
+
+# Regression for saved plain Gain states and normalized transport. Excluded
+# from normal plugin builds; run explicitly with an output JSON path.
+juce_add_console_app(FatstackGainStateTest PRODUCT_NAME "FatstackGainStateTest")
+set_target_properties(FatstackGainStateTest PROPERTIES EXCLUDE_FROM_ALL TRUE)
+target_sources(FatstackGainStateTest PRIVATE GainStateTest.cpp)
+target_include_directories(FatstackGainStateTest PRIVATE "${MPC_SDK_DIR}/framework")
+target_compile_features(FatstackGainStateTest PRIVATE cxx_std_17)
+target_compile_definitions(FatstackGainStateTest PRIVATE
+    JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_VST3_CAN_REPLACE_VST2=0)
+target_link_libraries(FatstackGainStateTest PRIVATE juce::juce_audio_utils)

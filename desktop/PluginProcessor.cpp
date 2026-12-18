@@ -1,10 +1,30 @@
 #include <juce_audio_utils/juce_audio_utils.h>
 #include "mpc_plugin.h"
+#include "../plugins/Fatstack/src/FloatGainMapping.h"
+#include <cmath>
 
 // Reuse the MPC processor directly, suppressing only its VST2 entry points.
 #undef MPC_PLUGIN_ENTRY
 #define MPC_PLUGIN_ENTRY(PluginClass)
 #include "../plugins/Fatstack/src/Fatstack.cpp"
+
+namespace {
+// Keep Gain's Float mapping explicit across architectures. Other controls
+// retain their existing ordinary JUCE normalized/plain mapping.
+float linearPlain(float start, float end, float normalized)
+{
+    return std::fma(end - start, normalized, start);
+}
+
+juce::NormalisableRange<float> parameterRange(const mpc::Param& p)
+{
+    if (p.id == "gain")
+        return {p.min, p.max,
+            [](float start, float end, float normalized) { return linearPlain(start, end, normalized); },
+            [](float, float, float plain) { return fatstackParameters::gainNormalised(plain); }};
+    return {p.min, p.max};
+}
+}
 
 class FatstackProcessor final : public juce::AudioProcessor
 {
@@ -19,7 +39,7 @@ public:
             const auto& p = dsp.param(i);
             auto* parameter = new juce::AudioParameterFloat(
                 juce::ParameterID(p.id, 1), p.name,
-                juce::NormalisableRange<float>(p.min, p.max), p.def,
+                parameterRange(p), p.def,
                 juce::AudioParameterFloatAttributes().withLabel(p.unit));
             addParameter(parameter);
             parameters[static_cast<size_t>(i)] = parameter;
@@ -111,7 +131,10 @@ private:
     void syncParameters()
     {
         for (size_t i = 0; i < parameters.size(); ++i)
-            dsp.set(static_cast<int>(i), parameters[i]->get());
+            if (i == 3)
+                dsp.setNormalised(3, fatstackParameters::gainNormalised(parameters[i]->get()));
+            else
+                dsp.set(static_cast<int>(i), parameters[i]->get());
     }
     Fatstack dsp;
     std::array<juce::AudioParameterFloat*, 4> parameters{};

@@ -12,7 +12,7 @@ def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
 p=argparse.ArgumentParser();p.add_argument('--sdk',type=Path,required=True);p.add_argument('--baseline',type=Path,required=True);p.add_argument('--baseline-source',type=Path,required=True);p.add_argument('--prior-baseline',type=Path,required=True);p.add_argument('--failed-baseline',type=Path,required=True);p.add_argument('--output',type=Path,required=True);a=p.parse_args()
 a.output.mkdir(parents=True,exist_ok=False)
 plugin=SKIN/'plugins/Fatstack/build/native/fatstack.dylib'
-sources=[SKIN/'plugins/Fatstack/src/Fatstack.cpp',SKIN/'plugins/Fatstack/src/FatstackCore.h',SKIN/'plugins/Fatstack/src/FastApproxMath.h',SKIN/'tests/oversampling_menu_host.cpp',Path(__file__),*sorted(a.baseline_source.glob('*.h')),*sorted(a.baseline_source.glob('*.cpp'))]
+sources=[SKIN/'plugins/Fatstack/src/Fatstack.cpp',SKIN/'plugins/Fatstack/src/FatstackCore.h',SKIN/'plugins/Fatstack/src/FastApproxMath.h',SKIN/'plugins/Fatstack/src/FloatGainMapping.h',SKIN/'tests/oversampling_menu_host.cpp',Path(__file__),*sorted(a.baseline_source.glob('*.h')),*sorted(a.baseline_source.glob('*.cpp'))]
 before={str(f):sha(f) for f in sources};native_sha=sha(plugin);baseline_sha=sha(a.baseline);prior_sha=sha(a.prior_baseline);failed_sha=sha(a.failed_baseline)
 records=[]
 def run(name,command,expected=0,error=None):

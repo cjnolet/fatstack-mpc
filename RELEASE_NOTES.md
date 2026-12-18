@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Correct Gain’s normalized mapping to the measured reference response using a −36 to +36 dB processing range. Saved plain-value Gain states retain their level within Float precision; existing external normalized automation plays differently outside the center.
+- Reconcile the approved Gain–Fatness–Color knob order.
+- Color reference matching remains under investigation; this checkpoint is not a formal release or a claim of sample identity.
+
 New MPC instances and factory presets start at 1× oversampling. The 2×, 4× and 8× modes remain available, and saved projects retain their explicit oversampling choice.
 
 Historical build and validation information moved from the [README](README.md). Status statements describe the builds at the time these notes were recorded.

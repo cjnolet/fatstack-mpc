@@ -36,3 +36,14 @@ To install, copy `FATSTACK.vst3` into `~/Library/Audio/Plug-Ins/VST3/`, then res
 `cmake --build build-mac --target FatstackRender -j 6` builds the offline VST3 host. It supports `--plugin /absolute/Plugin.vst3 --list`, or `--input /absolute/input --output /absolute/output --plan /absolute/plan.json` for fresh-instance rendering. Plan parameter values are normalized (0..1), keyed by stable ID or displayed name. Optional `--sample-rate` (8000..192000, default 44100) and `--block-size` (1..8192, default 128) control processing; every input must match the selected rate. Output is float32 stereo with exact input boundaries and no normalization or latency compensation. Reports preserve control values, plugin identity, rate, block size, and reported latency. A case may also contain ordered `events` with zero-based integer `frame` and normalized `parameters` objects. The host applies events immediately before that sample by splitting processing blocks at event boundaries. This is a host-block scheduling test, rather than a VST3 intra-block parameter-queue test. Warmup cycles retain initial controls and do not replay events.
 
 See `measurements/equivalence-2026-12-14/README.md` for the broader comparison suite and its results.
+
+### Gain state regression
+
+The unreleased Gain mapping uses −36…+36 dB internally. Saved plain-value XML and MPC chunks retain their level within Float precision; external normalized automation and host-normalized snapshots change meaning outside the center and cannot be identified automatically. Reference controls in the study are normalized; these units do not assert its displayed dB labels. See [Gain validation](../measurements/gain-mapping-2026-12-18/REPORT.md).
+
+```sh
+cmake --build build-mac --target FatstackGainStateTest -j 4
+build-mac/FatstackGainStateTest_artefacts/Release/FatstackGainStateTest /tmp/fatstack-gain-state.json
+```
+
+This exercises legacy XML, normalized Gain transport, unchanged non-Gain mapping and canonical/adapter audio. The MPC host runner accepts `--old-gain-baseline /absolute/old-17-parameter.dylib` to run native and sanitizer migration regressions against an actual earlier 48-span build.

@@ -18,9 +18,11 @@ from audio_test import run_case
 def fingerprints():
     files = [REPOSITORY / 'plugins/Fatstack/src/Fatstack.cpp',
              REPOSITORY / 'plugins/Fatstack/src/FastApproxMath.h',
+             REPOSITORY / 'plugins/Fatstack/src/FloatGainMapping.h',
              SKIN / 'plugins/Fatstack/src/Fatstack.cpp',
              SKIN / 'plugins/Fatstack/src/FatstackCore.h',
              SKIN / 'plugins/Fatstack/src/FastApproxMath.h',
+             SKIN / 'plugins/Fatstack/src/FloatGainMapping.h',
              SKIN / 'plugins/Fatstack/plugin.json', SKIN / 'CORE-SYNC.json',
              SKIN / 'sync_core.py', *sorted((SKIN / 'tests').glob('*.cpp')),
              *sorted((SKIN / 'tests').glob('*.py'))]

@@ -1,5 +1,6 @@
 #include "mpc_plugin.h"
 #include "FastApproxMath.h"
+#include "FloatGainMapping.h"
 #include <algorithm>
 #include <array>
 #include <cmath>
@@ -524,7 +525,7 @@ public:
         addParam(floatParam("output", "Output", -24.f, 6.f, 0.f, "dB", 1));
         addParam(floatParam("fatness", "Fatness", 0.f, 100.f, 0.f, "%", 0));
         addParam(floatParam("color", "Color", 0.f, 100.f, 0.f, "%", 0));
-        addParam(floatParam("gain", "Gain", -24.f, 24.f, 0.f, "dB", 1));
+        addParam(floatParam("gain", "Gain", -36.f, 36.f, 0.f, "dB", 1));
         addProgram("Init", {0, 0, 0, 0});
         addProgram("House Bass", {-3, 55, 35, 0});
         addProgram("Drum Bus", {-3, 35, 55, 0});
@@ -764,7 +765,8 @@ public:
 private:
     double value(int index) const {
         const float normalized = getNormalised(index);
-        const double result = param(index).toPlain(normalized);
+        const double result = index == 3 ? fatstackParameters::gainPlain(normalized)
+            : param(index).toPlain(normalized);
         if (!std::isfinite(result)) return double(param(index).def);
         // Decode the exact nominal 0 dB anchor without a float FMA residue.
         // Adjacent automation values keep their ordinary continuous mapping.

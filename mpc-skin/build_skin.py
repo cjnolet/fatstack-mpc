@@ -391,7 +391,7 @@ def main():
     (SKINS/'Q-Links.json').write_text(json.dumps(q, indent=2)+'\n')
     # Build-time preview uses these same assets and positions, at reference settings.
     preview = background.copy()
-    preview_values = {1: (.8, '80%'), 2: (.65, '65%'), 3: (19/48, '-5.0 dB')}
+    preview_values = {1: (.8, '80%'), 2: (.65, '65%'), 3: (31/72, '-5.0 dB')}
     for x, name, parameter, bipolar in MAIN_KNOBS:
         value, text = preview_values[parameter]
         preview.alpha_composite(knob_frame(value, bipolar), (x, MAIN_Y))

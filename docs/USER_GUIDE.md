@@ -6,7 +6,7 @@ Fatstack adds weight, warmth and punch through stereo saturation and peak compre
 
 ## Quick start
 
-Insert Fatstack on a track or bus, start with modest Fatness and Color near zero, and leave Output at 0 dB. Raise Fatness until the sound has the body you want, then add Color for brightness and bite. Match loudness with Output when comparing bypass. The software defaults are 4x oversampling, Auto Gain Off and Mix 100%; these are not a factory-preset recommendation for every source.
+Insert Fatstack on a track or bus, start with modest Fatness and Color near zero, and leave Output at 0 dB. Raise Fatness until the sound has the body you want, then add Color for brightness and bite. Match loudness with Output when comparing bypass. The software defaults are 1x oversampling, Auto Gain Off and Mix 100%; these are not a factory-preset recommendation for every source.
 
 ## Controls
 
@@ -14,7 +14,7 @@ Insert Fatstack on a track or bus, start with modest Fatness and Color near zero
 | --- | --- |
 | Fatness | Adds saturation and peak compression for a denser sound. |
 | Color | Shapes brightness and high-frequency character. |
-| Gain | Adjusts the wet processing path's gain response, from -24 to +24 dB. |
+| Gain | Adjusts the wet processing path's gain response, from -36 to +36 dB. |
 | Output | Final level after dry/wet blending, from -24 to +12 dB; factory preset changes preserve it. |
 | Mix | Dry/wet blend from 0 to 100%; tap the value to open the slider. It closes about 400 ms after edits stop. |
 | Auto Gain | Smoothly compensates the processed level toward the input RMS. It defaults Off and is not a limiter or loudness standard. |

@@ -23,6 +23,8 @@ def main():
     parser.add_argument('--old-v023', type=Path, required=True)
     parser.add_argument('--old-v024', type=Path, required=True)
     parser.add_argument('--old-meter-baseline', type=Path, required=True)
+    parser.add_argument('--old-gain-baseline', type=Path,
+                        help='optional old 17-parameter, 48-span native binary for Gain migration regressions')
     parser.add_argument('--audio-baseline', type=Path,
                         help='same-core native audio control; historical meter baseline remains the negative recovery control')
     parser.add_argument('--audio-baseline-source', type=Path,
@@ -36,7 +38,8 @@ def main():
     if bool(args.audio_baseline) != bool(args.audio_baseline_source):
         parser.error('--audio-baseline and --audio-baseline-source must be supplied together')
     baseline_source_hashes = ({name: digest(args.audio_baseline_source / name)
-                              for name in ('Fatstack.cpp', 'FatstackCore.h', 'FastApproxMath.h')}
+                              for name in (('Fatstack.cpp', 'FatstackCore.h', 'FastApproxMath.h')
+                                           + (('FloatGainMapping.h',) if (args.audio_baseline_source / 'FloatGainMapping.h').exists() else ()))}
                              if args.audio_baseline_source else {})
     audio_baseline_sha = digest(audio_baseline)
     env = os.environ.copy()
@@ -59,6 +62,8 @@ def main():
     source_files = [SKIN / 'plugins/Fatstack/src/Fatstack.cpp', SKIN / 'plugins/Fatstack/src/FatstackCore.h',
                     SKIN / 'plugins/Fatstack/src/FastApproxMath.h', SKIN / 'CORE-SYNC.json',
                     SKIN / 'tests/preset_host.cpp', SKIN / 'tests/meter_notifications.cpp',
+                    SKIN / 'tests/gain_state_host.cpp',
+                    SKIN / 'plugins/Fatstack/src/FloatGainMapping.h',
                     SKIN / 'tests/meter_idle.cpp',
                     SKIN / 'tests/meter_aware_host.py', Path(__file__)]
     hashes = {str(file.relative_to(SKIN)): digest(file) for file in source_files}
@@ -72,6 +77,10 @@ def main():
         try:
             run('meter-aware-host', [sys.executable, SKIN / 'tests/meter_aware_host.py',
                                     '--sdk', sdk, '--python', args.python.absolute(), '--plugin', plugin])
+            if args.old_gain_baseline:
+                gain_host = temporary / 'gain_state_host'
+                run('compile-gain-state-host', [*common, SKIN / 'tests/gain_state_host.cpp', '-o', gain_host])
+                run('gain-state-native', [gain_host, args.old_gain_baseline.resolve(), plugin, args.output / 'gain-state-native.json'])
             preset = temporary / 'preset_host'
             run('compile-preset-host', [*common, SKIN / 'tests/preset_host.cpp', '-o', preset])
             run('negative-control-v024-preset-refresh', [preset, args.old_v024.resolve()], expected=1,
@@ -93,6 +102,11 @@ def main():
             sanitized_plugin = temporary / 'fatstack-sanitized.dylib'
             run('compile-sanitized-plugin', [*common, '-fsanitize=address,undefined', '-shared', '-dynamiclib',
                                             SKIN / 'plugins/Fatstack/src/Fatstack.cpp', '-o', sanitized_plugin])
+            if args.old_gain_baseline:
+                gain_asan = temporary / 'gain_state_sanitized'
+                run('compile-sanitized-gain-state-host', [*common, '-fsanitize=address,undefined',
+                    SKIN / 'tests/gain_state_host.cpp', '-o', gain_asan])
+                run('gain-state-sanitized', [gain_asan, args.old_gain_baseline.resolve(), sanitized_plugin, args.output / 'gain-state-sanitized.json'])
             preset_asan = temporary / 'preset_host_sanitized'
             run('compile-sanitized-preset-host', [*common, '-fsanitize=address,undefined',
                                                 SKIN / 'tests/preset_host.cpp', '-o', preset_asan])
@@ -109,6 +123,8 @@ def main():
                            subprocess.check_output(['git', 'show', 'b043ecc:mpc-skin/plugins/Fatstack/src/' + name],
                                                    cwd=SKIN.parent))
                 (baseline_sources / name).write_bytes(content)
+            if args.audio_baseline_source and (args.audio_baseline_source / 'FloatGainMapping.h').exists():
+                (baseline_sources / 'FloatGainMapping.h').write_bytes((args.audio_baseline_source / 'FloatGainMapping.h').read_bytes())
             baseline_asan = temporary / 'fatstack-baseline-sanitized.dylib'
             run('compile-sanitized-audio-baseline', [*common, '-fsanitize=address,undefined', '-shared', '-dynamiclib',
                                                    baseline_sources / 'Fatstack.cpp', '-o', baseline_asan])
