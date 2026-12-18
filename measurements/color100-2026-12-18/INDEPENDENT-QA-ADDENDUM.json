@@ -1,0 +1,96 @@
+{
+  "agent_number": 1,
+  "task": "Final two-screen independent metric-value QA addendum",
+  "technical_pass": true,
+  "qa_pass": true,
+  "scientific_pass": "UNKNOWN",
+  "prior_qa_preserved": true,
+  "prior_qa_sha256": "a2cf4da6f953746a32b12e9018a1cc4d57b908cba4fbc29daa5a08a79cbd264a",
+  "new_screens": [
+    {
+      "result": "100/replacement-only/activation-snapshot/run/RESULT.json",
+      "model_sha256": "ee132d5be54622d77a68688dfacfca638854b1bfb4384db0923774fb957b363a",
+      "technical_pass": true,
+      "scientific_pass": false,
+      "record_count": 90,
+      "comparisons": {
+        "r3": {
+          "peak_regressions": 1080,
+          "rms_regressions": 1080,
+          "exact_word_count_regressions": 918,
+          "lost_bitwise_exact_checks": 0,
+          "strict_peak_improvements": 0,
+          "strict_rms_improvements": 0,
+          "records_with_peak_or_rms_regression": 72
+        },
+        "timing": {
+          "peak_regressions": 1080,
+          "rms_regressions": 1080,
+          "exact_word_count_regressions": 936,
+          "lost_bitwise_exact_checks": 0,
+          "strict_peak_improvements": 0,
+          "strict_rms_improvements": 0,
+          "records_with_peak_or_rms_regression": 72
+        }
+      }
+    },
+    {
+      "result": "100/replacement-only/identity-reset/run/RESULT.json",
+      "model_sha256": "4969e25483e469e32f9fd5dd0fd5222b81bc82f521718ea5ece853703e531e91",
+      "technical_pass": true,
+      "scientific_pass": false,
+      "record_count": 90,
+      "comparisons": {
+        "r3": {
+          "peak_regressions": 1080,
+          "rms_regressions": 1080,
+          "exact_word_count_regressions": 918,
+          "lost_bitwise_exact_checks": 0,
+          "strict_peak_improvements": 0,
+          "strict_rms_improvements": 0,
+          "records_with_peak_or_rms_regression": 72
+        },
+        "timing": {
+          "peak_regressions": 1080,
+          "rms_regressions": 1080,
+          "exact_word_count_regressions": 958,
+          "lost_bitwise_exact_checks": 0,
+          "strict_peak_improvements": 0,
+          "strict_rms_improvements": 0,
+          "records_with_peak_or_rms_regression": 72
+        }
+      }
+    }
+  ],
+  "independent_new_metric_derived_checks": 7560,
+  "independently_covered_total_screens": 127,
+  "independently_covered_total_model_hashes": 127,
+  "independently_covered_total_acceptances": 0,
+  "independently_covered_total_record_renders": 11430,
+  "root_final_reported_dependency_pin_union": 1324,
+  "dependency_headers_rehashed": false,
+  "scope": "Only two new full90 screens recomputed from stored metric values versus frozen R3/timing. Prior125 result metadata checked unchanged against prior independent QA. No native rerender/build or full header rehash.",
+  "report_review": {
+    "path": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/HUNDRED-AGENT-COLOR-REPORT.md",
+    "conditional_witness_claims_materially_qualified": true,
+    "latency_claims_materially_qualified": true,
+    "no_general_identity_or_private_arithmetic_claim_found": true,
+    "corrections": [
+      {
+        "kind": "causal-limit-clarification",
+        "location": "Clock-discriminator table row or following paragraph",
+        "proposed_text": "The complete tails are retained and do differ. The additional callback cut also changes the inherited HP callback-floor/sleep schedule; this confound was not subtracted, and the diagnostic does not uniquely attribute every reference tail word to HP behavior.",
+        "reason": "The current report correctly limits its word-invariance claim to active output, but does not explicitly carry forward the material retained-tail/HP-confound qualification from ROOT-CLOCK-ANALYSIS/INTERPRETATION and independent QA."
+      }
+    ]
+  },
+  "artifact_pins": {
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/001/FINAL-QA.json": "a2cf4da6f953746a32b12e9018a1cc4d57b908cba4fbc29daa5a08a79cbd264a",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/ROOT-SCREEN-AUDIT.json": "94ff37dc4e2118d8628ebfa0ab65a39a8c41ba86a1365913d45692620c44e434",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/ROOT-SCREEN-AUDIT-FINAL.json": "4a6e356ab5870a483dd47f00194a96017a59b503d6af4f06b3a79aeebe452475",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/HUNDRED-AGENT-COLOR-REPORT.md": "9b146c2fdedf201046aa6cffba71b8536c14c6e2a896701fdc736bc81e6f7990",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/shared/baseline-gate/SCORES.json": "6ad2fd656bf8867dcfeefa5b2119374f62475171246c9db810f6d9c8c9a1b5de",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/100/replacement-only/activation-snapshot/run/RESULT.json": "a91dbfbf97869bc7d84f9b95b6b603862769bdd7b74391119e0489a46b106d9e",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/100/replacement-only/identity-reset/run/RESULT.json": "9abc55523514a6d462f08e6a016425cb6e2d847426f42d1985fbf54e737aec88"
+  }
+}

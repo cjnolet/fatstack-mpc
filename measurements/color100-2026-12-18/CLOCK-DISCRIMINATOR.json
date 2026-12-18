@@ -1,0 +1,167 @@
+{
+  "admission": "All4stages PASS; two fresh actual-reference repeats word-exact; zero public latency throughout.",
+  "observations": [
+    {
+      "scalar": "quarter",
+      "noop": "gain-noop",
+      "active_windows_exact": {
+        "prefix": true,
+        "prime": true,
+        "transition": true,
+        "first100ms": true,
+        "late": true,
+        "before_noop": true,
+        "first128_after_Color": true,
+        "first128_after_noop": true
+      },
+      "tail": {
+        "stereo": {
+          "frames": 96000,
+          "words": 192000,
+          "unequal_words": 184599,
+          "peak": 6.123712648076207e-13,
+          "RMS": 4.180935728195973e-14,
+          "first_unequal_frame": 835528
+        },
+        "LEFT": {
+          "frames": 96000,
+          "words": 96000,
+          "unequal_words": 90574,
+          "peak": 1.0097478408965799e-13,
+          "RMS": 8.12661989626054e-15,
+          "first_unequal_frame": 838979
+        },
+        "RIGHT": {
+          "frames": 96000,
+          "words": 96000,
+          "unequal_words": 94025,
+          "peak": 6.123712648076207e-13,
+          "RMS": 5.856622543516716e-14,
+          "first_unequal_frame": 835528
+        }
+      }
+    },
+    {
+      "scalar": "quarter",
+      "noop": "fatness-noop",
+      "active_windows_exact": {
+        "prefix": true,
+        "prime": true,
+        "transition": true,
+        "first100ms": true,
+        "late": true,
+        "before_noop": true,
+        "first128_after_Color": true,
+        "first128_after_noop": true
+      },
+      "tail": {
+        "stereo": {
+          "frames": 96000,
+          "words": 192000,
+          "unequal_words": 184599,
+          "peak": 6.123712648076207e-13,
+          "RMS": 4.180935728195973e-14,
+          "first_unequal_frame": 835528
+        },
+        "LEFT": {
+          "frames": 96000,
+          "words": 96000,
+          "unequal_words": 90574,
+          "peak": 1.0097478408965799e-13,
+          "RMS": 8.12661989626054e-15,
+          "first_unequal_frame": 838979
+        },
+        "RIGHT": {
+          "frames": 96000,
+          "words": 96000,
+          "unequal_words": 94025,
+          "peak": 6.123712648076207e-13,
+          "RMS": 5.856622543516716e-14,
+          "first_unequal_frame": 835528
+        }
+      }
+    },
+    {
+      "scalar": "eighth",
+      "noop": "gain-noop",
+      "active_windows_exact": {
+        "prefix": true,
+        "prime": true,
+        "transition": true,
+        "first100ms": true,
+        "late": true,
+        "before_noop": true,
+        "first128_after_Color": true,
+        "first128_after_noop": true
+      },
+      "tail": {
+        "stereo": {
+          "frames": 96000,
+          "words": 192000,
+          "unequal_words": 184599,
+          "peak": 3.0618563240381036e-13,
+          "RMS": 2.0904678640979864e-14,
+          "first_unequal_frame": 835528
+        },
+        "LEFT": {
+          "frames": 96000,
+          "words": 96000,
+          "unequal_words": 90574,
+          "peak": 5.0487392044828994e-14,
+          "RMS": 4.06330994813027e-15,
+          "first_unequal_frame": 838979
+        },
+        "RIGHT": {
+          "frames": 96000,
+          "words": 96000,
+          "unequal_words": 94025,
+          "peak": 3.0618563240381036e-13,
+          "RMS": 2.928311271758358e-14,
+          "first_unequal_frame": 835528
+        }
+      }
+    },
+    {
+      "scalar": "eighth",
+      "noop": "fatness-noop",
+      "active_windows_exact": {
+        "prefix": true,
+        "prime": true,
+        "transition": true,
+        "first100ms": true,
+        "late": true,
+        "before_noop": true,
+        "first128_after_Color": true,
+        "first128_after_noop": true
+      },
+      "tail": {
+        "stereo": {
+          "frames": 96000,
+          "words": 192000,
+          "unequal_words": 184599,
+          "peak": 3.0618563240381036e-13,
+          "RMS": 2.0904678640979864e-14,
+          "first_unequal_frame": 835528
+        },
+        "LEFT": {
+          "frames": 96000,
+          "words": 96000,
+          "unequal_words": 90574,
+          "peak": 5.0487392044828994e-14,
+          "RMS": 4.06330994813027e-15,
+          "first_unequal_frame": 838979
+        },
+        "RIGHT": {
+          "frames": 96000,
+          "words": 96000,
+          "unequal_words": 94025,
+          "peak": 3.0618563240381036e-13,
+          "RMS": 2.928311271758358e-14,
+          "first_unequal_frame": 835528
+        }
+      }
+    }
+  ],
+  "conclusion": "For this weakC75 event, an unchanged non-Color setter does not alter any active output word. Unconditional callback32 introduces an unsupported active deviation. Target-change-clock A/B/B2 survive this discriminator, but remain rejected by old90 and broad946. Tail-only differences naturally include changed HP callback-floor sleep scheduling. No correction was subtracted or aligned.",
+  "limits": "Two gain scalars, one Color and one stereo probe; does not select among A/B/B2 or recover coefficient arithmetic."
+}

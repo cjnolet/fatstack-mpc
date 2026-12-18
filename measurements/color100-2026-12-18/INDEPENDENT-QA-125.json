@@ -1,0 +1,1792 @@
+{
+  "agent_number": 1,
+  "task": "Final independent saved-word clock diagnostic and full90 audit QA",
+  "technical_pass": true,
+  "scientific_pass": "UNKNOWN",
+  "qa_pass": true,
+  "methods": [
+    "Read-only saved artifacts; no native libraries loaded or models rerendered.",
+    "Verified all4 admitted096 receipt statuses and all155 distinct local receipt-pinned files.",
+    "Independent original-frame Float64 peak/RMS/exact-word recomputation for all30 saved model outputs \u00d710 windows \u00d73channel selections against original reference-b; raw hashes and saved dictionaries exact.",
+    "Independent both-repeat reference raw-word equality and each of4 no-op/control complete active and retained tail comparisons.",
+    "Independent20 model no-op/control comparisons from all raw saved outputs.",
+    "Independent per-check reconstruction from stored score values versus frozen R3/timing scores for every Root-audited full90 screen; no rerender or repeated dependency/header hashing.",
+    "Independent numbered worker/result and full90 screen filesystem inventory."
+  ],
+  "admitted_096_distinct_receipt_payloads": 155,
+  "clock_saved_outputs_recomputed": 30,
+  "reference_observations": [
+    {
+      "scalar": "quarter",
+      "noop": "gain-noop",
+      "full_active_frames_exact": 833553,
+      "full_active_stereo_words_exact": 1667106,
+      "tail": {
+        "stereo": {
+          "frames": 96000,
+          "words": 192000,
+          "unequal_words": 184599,
+          "peak": 6.123712648076207e-13,
+          "RMS": 4.180935728195973e-14,
+          "first_unequal_frame": 835528
+        },
+        "LEFT": {
+          "frames": 96000,
+          "words": 96000,
+          "unequal_words": 90574,
+          "peak": 1.0097478408965799e-13,
+          "RMS": 8.12661989626054e-15,
+          "first_unequal_frame": 838979
+        },
+        "RIGHT": {
+          "frames": 96000,
+          "words": 96000,
+          "unequal_words": 94025,
+          "peak": 6.123712648076207e-13,
+          "RMS": 5.856622543516716e-14,
+          "first_unequal_frame": 835528
+        }
+      }
+    },
+    {
+      "scalar": "quarter",
+      "noop": "fatness-noop",
+      "full_active_frames_exact": 833553,
+      "full_active_stereo_words_exact": 1667106,
+      "tail": {
+        "stereo": {
+          "frames": 96000,
+          "words": 192000,
+          "unequal_words": 184599,
+          "peak": 6.123712648076207e-13,
+          "RMS": 4.180935728195973e-14,
+          "first_unequal_frame": 835528
+        },
+        "LEFT": {
+          "frames": 96000,
+          "words": 96000,
+          "unequal_words": 90574,
+          "peak": 1.0097478408965799e-13,
+          "RMS": 8.12661989626054e-15,
+          "first_unequal_frame": 838979
+        },
+        "RIGHT": {
+          "frames": 96000,
+          "words": 96000,
+          "unequal_words": 94025,
+          "peak": 6.123712648076207e-13,
+          "RMS": 5.856622543516716e-14,
+          "first_unequal_frame": 835528
+        }
+      }
+    },
+    {
+      "scalar": "eighth",
+      "noop": "gain-noop",
+      "full_active_frames_exact": 833553,
+      "full_active_stereo_words_exact": 1667106,
+      "tail": {
+        "stereo": {
+          "frames": 96000,
+          "words": 192000,
+          "unequal_words": 184599,
+          "peak": 3.0618563240381036e-13,
+          "RMS": 2.0904678640979864e-14,
+          "first_unequal_frame": 835528
+        },
+        "LEFT": {
+          "frames": 96000,
+          "words": 96000,
+          "unequal_words": 90574,
+          "peak": 5.0487392044828994e-14,
+          "RMS": 4.06330994813027e-15,
+          "first_unequal_frame": 838979
+        },
+        "RIGHT": {
+          "frames": 96000,
+          "words": 96000,
+          "unequal_words": 94025,
+          "peak": 3.0618563240381036e-13,
+          "RMS": 2.928311271758358e-14,
+          "first_unequal_frame": 835528
+        }
+      }
+    },
+    {
+      "scalar": "eighth",
+      "noop": "fatness-noop",
+      "full_active_frames_exact": 833553,
+      "full_active_stereo_words_exact": 1667106,
+      "tail": {
+        "stereo": {
+          "frames": 96000,
+          "words": 192000,
+          "unequal_words": 184599,
+          "peak": 3.0618563240381036e-13,
+          "RMS": 2.0904678640979864e-14,
+          "first_unequal_frame": 835528
+        },
+        "LEFT": {
+          "frames": 96000,
+          "words": 96000,
+          "unequal_words": 90574,
+          "peak": 5.0487392044828994e-14,
+          "RMS": 4.06330994813027e-15,
+          "first_unequal_frame": 838979
+        },
+        "RIGHT": {
+          "frames": 96000,
+          "words": 96000,
+          "unequal_words": 94025,
+          "peak": 3.0618563240381036e-13,
+          "RMS": 2.928311271758358e-14,
+          "first_unequal_frame": 835528
+        }
+      }
+    }
+  ],
+  "model_noop_observations": [
+    {
+      "scalar": "quarter",
+      "noop": "gain-noop",
+      "role": "R3",
+      "active_unequal_stereo_words": 0,
+      "first_unequal_frame": 835528,
+      "transition": {
+        "stereo": {
+          "frames": 65536,
+          "words": 131072,
+          "unequal_words": 0,
+          "peak": 0.0,
+          "RMS": 0.0,
+          "first_unequal_frame": null
+        },
+        "LEFT": {
+          "frames": 65536,
+          "words": 65536,
+          "unequal_words": 0,
+          "peak": 0.0,
+          "RMS": 0.0,
+          "first_unequal_frame": null
+        },
+        "RIGHT": {
+          "frames": 65536,
+          "words": 65536,
+          "unequal_words": 0,
+          "peak": 0.0,
+          "RMS": 0.0,
+          "first_unequal_frame": null
+        }
+      },
+      "tail": {
+        "stereo": {
+          "frames": 96000,
+          "words": 192000,
+          "unequal_words": 184599,
+          "peak": 6.123435092320051e-13,
+          "RMS": 4.180810660027112e-14,
+          "first_unequal_frame": 835528
+        },
+        "LEFT": {
+          "frames": 96000,
+          "words": 96000,
+          "unequal_words": 90574,
+          "peak": 1.0105805081650487e-13,
+          "RMS": 8.124851474227083e-15,
+          "first_unequal_frame": 838979
+        },
+        "RIGHT": {
+          "frames": 96000,
+          "words": 96000,
+          "unequal_words": 94025,
+          "peak": 6.123435092320051e-13,
+          "RMS": 5.856468512270017e-14,
+          "first_unequal_frame": 835528
+        }
+      }
+    },
+    {
+      "scalar": "quarter",
+      "noop": "gain-noop",
+      "role": "A",
+      "active_unequal_stereo_words": 0,
+      "first_unequal_frame": 835528,
+      "transition": {
+        "stereo": {
+          "frames": 65536,
+          "words": 131072,
+          "unequal_words": 0,
+          "peak": 0.0,
+          "RMS": 0.0,
+          "first_unequal_frame": null
+        },
+        "LEFT": {
+          "frames": 65536,
+          "words": 65536,
+          "unequal_words": 0,
+          "peak": 0.0,
+          "RMS": 0.0,
+          "first_unequal_frame": null
+        },
+        "RIGHT": {
+          "frames": 65536,
+          "words": 65536,
+          "unequal_words": 0,
+          "peak": 0.0,
+          "RMS": 0.0,
+          "first_unequal_frame": null
+        }
+      },
+      "tail": {
+        "stereo": {
+          "frames": 96000,
+          "words": 192000,
+          "unequal_words": 184599,
+          "peak": 6.123435092320051e-13,
+          "RMS": 4.180810660027112e-14,
+          "first_unequal_frame": 835528
+        },
+        "LEFT": {
+          "frames": 96000,
+          "words": 96000,
+          "unequal_words": 90574,
+          "peak": 1.0105805081650487e-13,
+          "RMS": 8.124851474227083e-15,
+          "first_unequal_frame": 838979
+        },
+        "RIGHT": {
+          "frames": 96000,
+          "words": 96000,
+          "unequal_words": 94025,
+          "peak": 6.123435092320051e-13,
+          "RMS": 5.856468512270017e-14,
+          "first_unequal_frame": 835528
+        }
+      }
+    },
+    {
+      "scalar": "quarter",
+      "noop": "gain-noop",
+      "role": "B",
+      "active_unequal_stereo_words": 0,
+      "first_unequal_frame": 835528,
+      "transition": {
+        "stereo": {
+          "frames": 65536,
+          "words": 131072,
+          "unequal_words": 0,
+          "peak": 0.0,
+          "RMS": 0.0,
+          "first_unequal_frame": null
+        },
+        "LEFT": {
+          "frames": 65536,
+          "words": 65536,
+          "unequal_words": 0,
+          "peak": 0.0,
+          "RMS": 0.0,
+          "first_unequal_frame": null
+        },
+        "RIGHT": {
+          "frames": 65536,
+          "words": 65536,
+          "unequal_words": 0,
+          "peak": 0.0,
+          "RMS": 0.0,
+          "first_unequal_frame": null
+        }
+      },
+      "tail": {
+        "stereo": {
+          "frames": 96000,
+          "words": 192000,
+          "unequal_words": 184599,
+          "peak": 6.123435092320051e-13,
+          "RMS": 4.180810660027112e-14,
+          "first_unequal_frame": 835528
+        },
+        "LEFT": {
+          "frames": 96000,
+          "words": 96000,
+          "unequal_words": 90574,
+          "peak": 1.0105805081650487e-13,
+          "RMS": 8.124851474227083e-15,
+          "first_unequal_frame": 838979
+        },
+        "RIGHT": {
+          "frames": 96000,
+          "words": 96000,
+          "unequal_words": 94025,
+          "peak": 6.123435092320051e-13,
+          "RMS": 5.856468512270017e-14,
+          "first_unequal_frame": 835528
+        }
+      }
+    },
+    {
+      "scalar": "quarter",
+      "noop": "gain-noop",
+      "role": "B2",
+      "active_unequal_stereo_words": 0,
+      "first_unequal_frame": 835528,
+      "transition": {
+        "stereo": {
+          "frames": 65536,
+          "words": 131072,
+          "unequal_words": 0,
+          "peak": 0.0,
+          "RMS": 0.0,
+          "first_unequal_frame": null
+        },
+        "LEFT": {
+          "frames": 65536,
+          "words": 65536,
+          "unequal_words": 0,
+          "peak": 0.0,
+          "RMS": 0.0,
+          "first_unequal_frame": null
+        },
+        "RIGHT": {
+          "frames": 65536,
+          "words": 65536,
+          "unequal_words": 0,
+          "peak": 0.0,
+          "RMS": 0.0,
+          "first_unequal_frame": null
+        }
+      },
+      "tail": {
+        "stereo": {
+          "frames": 96000,
+          "words": 192000,
+          "unequal_words": 184599,
+          "peak": 6.123435092320051e-13,
+          "RMS": 4.180810660027112e-14,
+          "first_unequal_frame": 835528
+        },
+        "LEFT": {
+          "frames": 96000,
+          "words": 96000,
+          "unequal_words": 90574,
+          "peak": 1.0105805081650487e-13,
+          "RMS": 8.124851474227083e-15,
+          "first_unequal_frame": 838979
+        },
+        "RIGHT": {
+          "frames": 96000,
+          "words": 96000,
+          "unequal_words": 94025,
+          "peak": 6.123435092320051e-13,
+          "RMS": 5.856468512270017e-14,
+          "first_unequal_frame": 835528
+        }
+      }
+    },
+    {
+      "scalar": "quarter",
+      "noop": "gain-noop",
+      "role": "callback32",
+      "active_unequal_stereo_words": 14467,
+      "first_unequal_frame": 768035,
+      "transition": {
+        "stereo": {
+          "frames": 65536,
+          "words": 131072,
+          "unequal_words": 14467,
+          "peak": 1.2294037787796697e-08,
+          "RMS": 3.1190306654719236e-10,
+          "first_unequal_frame": 768035
+        },
+        "LEFT": {
+          "frames": 65536,
+          "words": 65536,
+          "unequal_words": 7378,
+          "peak": 1.2294037787796697e-08,
+          "RMS": 4.4049040085657656e-10,
+          "first_unequal_frame": 768035
+        },
+        "RIGHT": {
+          "frames": 65536,
+          "words": 65536,
+          "unequal_words": 7089,
+          "peak": 6.720597411913332e-10,
+          "RMS": 2.313552671319786e-11,
+          "first_unequal_frame": 768037
+        }
+      },
+      "tail": {
+        "stereo": {
+          "frames": 96000,
+          "words": 192000,
+          "unequal_words": 184599,
+          "peak": 6.123435092320051e-13,
+          "RMS": 4.180810660027112e-14,
+          "first_unequal_frame": 835528
+        },
+        "LEFT": {
+          "frames": 96000,
+          "words": 96000,
+          "unequal_words": 90574,
+          "peak": 1.0105805081650487e-13,
+          "RMS": 8.124851474227083e-15,
+          "first_unequal_frame": 838979
+        },
+        "RIGHT": {
+          "frames": 96000,
+          "words": 96000,
+          "unequal_words": 94025,
+          "peak": 6.123435092320051e-13,
+          "RMS": 5.856468512270017e-14,
+          "first_unequal_frame": 835528
+        }
+      }
+    },
+    {
+      "scalar": "quarter",
+      "noop": "fatness-noop",
+      "role": "R3",
+      "active_unequal_stereo_words": 0,
+      "first_unequal_frame": 835528,
+      "transition": {
+        "stereo": {
+          "frames": 65536,
+          "words": 131072,
+          "unequal_words": 0,
+          "peak": 0.0,
+          "RMS": 0.0,
+          "first_unequal_frame": null
+        },
+        "LEFT": {
+          "frames": 65536,
+          "words": 65536,
+          "unequal_words": 0,
+          "peak": 0.0,
+          "RMS": 0.0,
+          "first_unequal_frame": null
+        },
+        "RIGHT": {
+          "frames": 65536,
+          "words": 65536,
+          "unequal_words": 0,
+          "peak": 0.0,
+          "RMS": 0.0,
+          "first_unequal_frame": null
+        }
+      },
+      "tail": {
+        "stereo": {
+          "frames": 96000,
+          "words": 192000,
+          "unequal_words": 184599,
+          "peak": 6.123435092320051e-13,
+          "RMS": 4.180810660027112e-14,
+          "first_unequal_frame": 835528
+        },
+        "LEFT": {
+          "frames": 96000,
+          "words": 96000,
+          "unequal_words": 90574,
+          "peak": 1.0105805081650487e-13,
+          "RMS": 8.124851474227083e-15,
+          "first_unequal_frame": 838979
+        },
+        "RIGHT": {
+          "frames": 96000,
+          "words": 96000,
+          "unequal_words": 94025,
+          "peak": 6.123435092320051e-13,
+          "RMS": 5.856468512270017e-14,
+          "first_unequal_frame": 835528
+        }
+      }
+    },
+    {
+      "scalar": "quarter",
+      "noop": "fatness-noop",
+      "role": "A",
+      "active_unequal_stereo_words": 0,
+      "first_unequal_frame": 835528,
+      "transition": {
+        "stereo": {
+          "frames": 65536,
+          "words": 131072,
+          "unequal_words": 0,
+          "peak": 0.0,
+          "RMS": 0.0,
+          "first_unequal_frame": null
+        },
+        "LEFT": {
+          "frames": 65536,
+          "words": 65536,
+          "unequal_words": 0,
+          "peak": 0.0,
+          "RMS": 0.0,
+          "first_unequal_frame": null
+        },
+        "RIGHT": {
+          "frames": 65536,
+          "words": 65536,
+          "unequal_words": 0,
+          "peak": 0.0,
+          "RMS": 0.0,
+          "first_unequal_frame": null
+        }
+      },
+      "tail": {
+        "stereo": {
+          "frames": 96000,
+          "words": 192000,
+          "unequal_words": 184599,
+          "peak": 6.123435092320051e-13,
+          "RMS": 4.180810660027112e-14,
+          "first_unequal_frame": 835528
+        },
+        "LEFT": {
+          "frames": 96000,
+          "words": 96000,
+          "unequal_words": 90574,
+          "peak": 1.0105805081650487e-13,
+          "RMS": 8.124851474227083e-15,
+          "first_unequal_frame": 838979
+        },
+        "RIGHT": {
+          "frames": 96000,
+          "words": 96000,
+          "unequal_words": 94025,
+          "peak": 6.123435092320051e-13,
+          "RMS": 5.856468512270017e-14,
+          "first_unequal_frame": 835528
+        }
+      }
+    },
+    {
+      "scalar": "quarter",
+      "noop": "fatness-noop",
+      "role": "B",
+      "active_unequal_stereo_words": 0,
+      "first_unequal_frame": 835528,
+      "transition": {
+        "stereo": {
+          "frames": 65536,
+          "words": 131072,
+          "unequal_words": 0,
+          "peak": 0.0,
+          "RMS": 0.0,
+          "first_unequal_frame": null
+        },
+        "LEFT": {
+          "frames": 65536,
+          "words": 65536,
+          "unequal_words": 0,
+          "peak": 0.0,
+          "RMS": 0.0,
+          "first_unequal_frame": null
+        },
+        "RIGHT": {
+          "frames": 65536,
+          "words": 65536,
+          "unequal_words": 0,
+          "peak": 0.0,
+          "RMS": 0.0,
+          "first_unequal_frame": null
+        }
+      },
+      "tail": {
+        "stereo": {
+          "frames": 96000,
+          "words": 192000,
+          "unequal_words": 184599,
+          "peak": 6.123435092320051e-13,
+          "RMS": 4.180810660027112e-14,
+          "first_unequal_frame": 835528
+        },
+        "LEFT": {
+          "frames": 96000,
+          "words": 96000,
+          "unequal_words": 90574,
+          "peak": 1.0105805081650487e-13,
+          "RMS": 8.124851474227083e-15,
+          "first_unequal_frame": 838979
+        },
+        "RIGHT": {
+          "frames": 96000,
+          "words": 96000,
+          "unequal_words": 94025,
+          "peak": 6.123435092320051e-13,
+          "RMS": 5.856468512270017e-14,
+          "first_unequal_frame": 835528
+        }
+      }
+    },
+    {
+      "scalar": "quarter",
+      "noop": "fatness-noop",
+      "role": "B2",
+      "active_unequal_stereo_words": 0,
+      "first_unequal_frame": 835528,
+      "transition": {
+        "stereo": {
+          "frames": 65536,
+          "words": 131072,
+          "unequal_words": 0,
+          "peak": 0.0,
+          "RMS": 0.0,
+          "first_unequal_frame": null
+        },
+        "LEFT": {
+          "frames": 65536,
+          "words": 65536,
+          "unequal_words": 0,
+          "peak": 0.0,
+          "RMS": 0.0,
+          "first_unequal_frame": null
+        },
+        "RIGHT": {
+          "frames": 65536,
+          "words": 65536,
+          "unequal_words": 0,
+          "peak": 0.0,
+          "RMS": 0.0,
+          "first_unequal_frame": null
+        }
+      },
+      "tail": {
+        "stereo": {
+          "frames": 96000,
+          "words": 192000,
+          "unequal_words": 184599,
+          "peak": 6.123435092320051e-13,
+          "RMS": 4.180810660027112e-14,
+          "first_unequal_frame": 835528
+        },
+        "LEFT": {
+          "frames": 96000,
+          "words": 96000,
+          "unequal_words": 90574,
+          "peak": 1.0105805081650487e-13,
+          "RMS": 8.124851474227083e-15,
+          "first_unequal_frame": 838979
+        },
+        "RIGHT": {
+          "frames": 96000,
+          "words": 96000,
+          "unequal_words": 94025,
+          "peak": 6.123435092320051e-13,
+          "RMS": 5.856468512270017e-14,
+          "first_unequal_frame": 835528
+        }
+      }
+    },
+    {
+      "scalar": "quarter",
+      "noop": "fatness-noop",
+      "role": "callback32",
+      "active_unequal_stereo_words": 14467,
+      "first_unequal_frame": 768035,
+      "transition": {
+        "stereo": {
+          "frames": 65536,
+          "words": 131072,
+          "unequal_words": 14467,
+          "peak": 1.2294037787796697e-08,
+          "RMS": 3.1190306654719236e-10,
+          "first_unequal_frame": 768035
+        },
+        "LEFT": {
+          "frames": 65536,
+          "words": 65536,
+          "unequal_words": 7378,
+          "peak": 1.2294037787796697e-08,
+          "RMS": 4.4049040085657656e-10,
+          "first_unequal_frame": 768035
+        },
+        "RIGHT": {
+          "frames": 65536,
+          "words": 65536,
+          "unequal_words": 7089,
+          "peak": 6.720597411913332e-10,
+          "RMS": 2.313552671319786e-11,
+          "first_unequal_frame": 768037
+        }
+      },
+      "tail": {
+        "stereo": {
+          "frames": 96000,
+          "words": 192000,
+          "unequal_words": 184599,
+          "peak": 6.123435092320051e-13,
+          "RMS": 4.180810660027112e-14,
+          "first_unequal_frame": 835528
+        },
+        "LEFT": {
+          "frames": 96000,
+          "words": 96000,
+          "unequal_words": 90574,
+          "peak": 1.0105805081650487e-13,
+          "RMS": 8.124851474227083e-15,
+          "first_unequal_frame": 838979
+        },
+        "RIGHT": {
+          "frames": 96000,
+          "words": 96000,
+          "unequal_words": 94025,
+          "peak": 6.123435092320051e-13,
+          "RMS": 5.856468512270017e-14,
+          "first_unequal_frame": 835528
+        }
+      }
+    },
+    {
+      "scalar": "eighth",
+      "noop": "gain-noop",
+      "role": "R3",
+      "active_unequal_stereo_words": 0,
+      "first_unequal_frame": 835528,
+      "transition": {
+        "stereo": {
+          "frames": 65536,
+          "words": 131072,
+          "unequal_words": 0,
+          "peak": 0.0,
+          "RMS": 0.0,
+          "first_unequal_frame": null
+        },
+        "LEFT": {
+          "frames": 65536,
+          "words": 65536,
+          "unequal_words": 0,
+          "peak": 0.0,
+          "RMS": 0.0,
+          "first_unequal_frame": null
+        },
+        "RIGHT": {
+          "frames": 65536,
+          "words": 65536,
+          "unequal_words": 0,
+          "peak": 0.0,
+          "RMS": 0.0,
+          "first_unequal_frame": null
+        }
+      },
+      "tail": {
+        "stereo": {
+          "frames": 96000,
+          "words": 192000,
+          "unequal_words": 184599,
+          "peak": 3.0617175461600254e-13,
+          "RMS": 2.090405330013556e-14,
+          "first_unequal_frame": 835528
+        },
+        "LEFT": {
+          "frames": 96000,
+          "words": 96000,
+          "unequal_words": 90574,
+          "peak": 5.052902540825244e-14,
+          "RMS": 4.062425737113541e-15,
+          "first_unequal_frame": 838979
+        },
+        "RIGHT": {
+          "frames": 96000,
+          "words": 96000,
+          "unequal_words": 94025,
+          "peak": 3.0617175461600254e-13,
+          "RMS": 2.9282342561350085e-14,
+          "first_unequal_frame": 835528
+        }
+      }
+    },
+    {
+      "scalar": "eighth",
+      "noop": "gain-noop",
+      "role": "A",
+      "active_unequal_stereo_words": 0,
+      "first_unequal_frame": 835528,
+      "transition": {
+        "stereo": {
+          "frames": 65536,
+          "words": 131072,
+          "unequal_words": 0,
+          "peak": 0.0,
+          "RMS": 0.0,
+          "first_unequal_frame": null
+        },
+        "LEFT": {
+          "frames": 65536,
+          "words": 65536,
+          "unequal_words": 0,
+          "peak": 0.0,
+          "RMS": 0.0,
+          "first_unequal_frame": null
+        },
+        "RIGHT": {
+          "frames": 65536,
+          "words": 65536,
+          "unequal_words": 0,
+          "peak": 0.0,
+          "RMS": 0.0,
+          "first_unequal_frame": null
+        }
+      },
+      "tail": {
+        "stereo": {
+          "frames": 96000,
+          "words": 192000,
+          "unequal_words": 184599,
+          "peak": 3.0617175461600254e-13,
+          "RMS": 2.090405330013556e-14,
+          "first_unequal_frame": 835528
+        },
+        "LEFT": {
+          "frames": 96000,
+          "words": 96000,
+          "unequal_words": 90574,
+          "peak": 5.052902540825244e-14,
+          "RMS": 4.062425737113541e-15,
+          "first_unequal_frame": 838979
+        },
+        "RIGHT": {
+          "frames": 96000,
+          "words": 96000,
+          "unequal_words": 94025,
+          "peak": 3.0617175461600254e-13,
+          "RMS": 2.9282342561350085e-14,
+          "first_unequal_frame": 835528
+        }
+      }
+    },
+    {
+      "scalar": "eighth",
+      "noop": "gain-noop",
+      "role": "B",
+      "active_unequal_stereo_words": 0,
+      "first_unequal_frame": 835528,
+      "transition": {
+        "stereo": {
+          "frames": 65536,
+          "words": 131072,
+          "unequal_words": 0,
+          "peak": 0.0,
+          "RMS": 0.0,
+          "first_unequal_frame": null
+        },
+        "LEFT": {
+          "frames": 65536,
+          "words": 65536,
+          "unequal_words": 0,
+          "peak": 0.0,
+          "RMS": 0.0,
+          "first_unequal_frame": null
+        },
+        "RIGHT": {
+          "frames": 65536,
+          "words": 65536,
+          "unequal_words": 0,
+          "peak": 0.0,
+          "RMS": 0.0,
+          "first_unequal_frame": null
+        }
+      },
+      "tail": {
+        "stereo": {
+          "frames": 96000,
+          "words": 192000,
+          "unequal_words": 184599,
+          "peak": 3.0617175461600254e-13,
+          "RMS": 2.090405330013556e-14,
+          "first_unequal_frame": 835528
+        },
+        "LEFT": {
+          "frames": 96000,
+          "words": 96000,
+          "unequal_words": 90574,
+          "peak": 5.052902540825244e-14,
+          "RMS": 4.062425737113541e-15,
+          "first_unequal_frame": 838979
+        },
+        "RIGHT": {
+          "frames": 96000,
+          "words": 96000,
+          "unequal_words": 94025,
+          "peak": 3.0617175461600254e-13,
+          "RMS": 2.9282342561350085e-14,
+          "first_unequal_frame": 835528
+        }
+      }
+    },
+    {
+      "scalar": "eighth",
+      "noop": "gain-noop",
+      "role": "B2",
+      "active_unequal_stereo_words": 0,
+      "first_unequal_frame": 835528,
+      "transition": {
+        "stereo": {
+          "frames": 65536,
+          "words": 131072,
+          "unequal_words": 0,
+          "peak": 0.0,
+          "RMS": 0.0,
+          "first_unequal_frame": null
+        },
+        "LEFT": {
+          "frames": 65536,
+          "words": 65536,
+          "unequal_words": 0,
+          "peak": 0.0,
+          "RMS": 0.0,
+          "first_unequal_frame": null
+        },
+        "RIGHT": {
+          "frames": 65536,
+          "words": 65536,
+          "unequal_words": 0,
+          "peak": 0.0,
+          "RMS": 0.0,
+          "first_unequal_frame": null
+        }
+      },
+      "tail": {
+        "stereo": {
+          "frames": 96000,
+          "words": 192000,
+          "unequal_words": 184599,
+          "peak": 3.0617175461600254e-13,
+          "RMS": 2.090405330013556e-14,
+          "first_unequal_frame": 835528
+        },
+        "LEFT": {
+          "frames": 96000,
+          "words": 96000,
+          "unequal_words": 90574,
+          "peak": 5.052902540825244e-14,
+          "RMS": 4.062425737113541e-15,
+          "first_unequal_frame": 838979
+        },
+        "RIGHT": {
+          "frames": 96000,
+          "words": 96000,
+          "unequal_words": 94025,
+          "peak": 3.0617175461600254e-13,
+          "RMS": 2.9282342561350085e-14,
+          "first_unequal_frame": 835528
+        }
+      }
+    },
+    {
+      "scalar": "eighth",
+      "noop": "gain-noop",
+      "role": "callback32",
+      "active_unequal_stereo_words": 14467,
+      "first_unequal_frame": 768035,
+      "transition": {
+        "stereo": {
+          "frames": 65536,
+          "words": 131072,
+          "unequal_words": 14467,
+          "peak": 6.147018893898348e-09,
+          "RMS": 1.5595153327359618e-10,
+          "first_unequal_frame": 768035
+        },
+        "LEFT": {
+          "frames": 65536,
+          "words": 65536,
+          "unequal_words": 7378,
+          "peak": 6.147018893898348e-09,
+          "RMS": 2.2024520042828828e-10,
+          "first_unequal_frame": 768035
+        },
+        "RIGHT": {
+          "frames": 65536,
+          "words": 65536,
+          "unequal_words": 7089,
+          "peak": 3.360298705956666e-10,
+          "RMS": 1.156776335659893e-11,
+          "first_unequal_frame": 768037
+        }
+      },
+      "tail": {
+        "stereo": {
+          "frames": 96000,
+          "words": 192000,
+          "unequal_words": 184599,
+          "peak": 3.0617175461600254e-13,
+          "RMS": 2.090405330013556e-14,
+          "first_unequal_frame": 835528
+        },
+        "LEFT": {
+          "frames": 96000,
+          "words": 96000,
+          "unequal_words": 90574,
+          "peak": 5.052902540825244e-14,
+          "RMS": 4.062425737113541e-15,
+          "first_unequal_frame": 838979
+        },
+        "RIGHT": {
+          "frames": 96000,
+          "words": 96000,
+          "unequal_words": 94025,
+          "peak": 3.0617175461600254e-13,
+          "RMS": 2.9282342561350085e-14,
+          "first_unequal_frame": 835528
+        }
+      }
+    },
+    {
+      "scalar": "eighth",
+      "noop": "fatness-noop",
+      "role": "R3",
+      "active_unequal_stereo_words": 0,
+      "first_unequal_frame": 835528,
+      "transition": {
+        "stereo": {
+          "frames": 65536,
+          "words": 131072,
+          "unequal_words": 0,
+          "peak": 0.0,
+          "RMS": 0.0,
+          "first_unequal_frame": null
+        },
+        "LEFT": {
+          "frames": 65536,
+          "words": 65536,
+          "unequal_words": 0,
+          "peak": 0.0,
+          "RMS": 0.0,
+          "first_unequal_frame": null
+        },
+        "RIGHT": {
+          "frames": 65536,
+          "words": 65536,
+          "unequal_words": 0,
+          "peak": 0.0,
+          "RMS": 0.0,
+          "first_unequal_frame": null
+        }
+      },
+      "tail": {
+        "stereo": {
+          "frames": 96000,
+          "words": 192000,
+          "unequal_words": 184599,
+          "peak": 3.0617175461600254e-13,
+          "RMS": 2.090405330013556e-14,
+          "first_unequal_frame": 835528
+        },
+        "LEFT": {
+          "frames": 96000,
+          "words": 96000,
+          "unequal_words": 90574,
+          "peak": 5.052902540825244e-14,
+          "RMS": 4.062425737113541e-15,
+          "first_unequal_frame": 838979
+        },
+        "RIGHT": {
+          "frames": 96000,
+          "words": 96000,
+          "unequal_words": 94025,
+          "peak": 3.0617175461600254e-13,
+          "RMS": 2.9282342561350085e-14,
+          "first_unequal_frame": 835528
+        }
+      }
+    },
+    {
+      "scalar": "eighth",
+      "noop": "fatness-noop",
+      "role": "A",
+      "active_unequal_stereo_words": 0,
+      "first_unequal_frame": 835528,
+      "transition": {
+        "stereo": {
+          "frames": 65536,
+          "words": 131072,
+          "unequal_words": 0,
+          "peak": 0.0,
+          "RMS": 0.0,
+          "first_unequal_frame": null
+        },
+        "LEFT": {
+          "frames": 65536,
+          "words": 65536,
+          "unequal_words": 0,
+          "peak": 0.0,
+          "RMS": 0.0,
+          "first_unequal_frame": null
+        },
+        "RIGHT": {
+          "frames": 65536,
+          "words": 65536,
+          "unequal_words": 0,
+          "peak": 0.0,
+          "RMS": 0.0,
+          "first_unequal_frame": null
+        }
+      },
+      "tail": {
+        "stereo": {
+          "frames": 96000,
+          "words": 192000,
+          "unequal_words": 184599,
+          "peak": 3.0617175461600254e-13,
+          "RMS": 2.090405330013556e-14,
+          "first_unequal_frame": 835528
+        },
+        "LEFT": {
+          "frames": 96000,
+          "words": 96000,
+          "unequal_words": 90574,
+          "peak": 5.052902540825244e-14,
+          "RMS": 4.062425737113541e-15,
+          "first_unequal_frame": 838979
+        },
+        "RIGHT": {
+          "frames": 96000,
+          "words": 96000,
+          "unequal_words": 94025,
+          "peak": 3.0617175461600254e-13,
+          "RMS": 2.9282342561350085e-14,
+          "first_unequal_frame": 835528
+        }
+      }
+    },
+    {
+      "scalar": "eighth",
+      "noop": "fatness-noop",
+      "role": "B",
+      "active_unequal_stereo_words": 0,
+      "first_unequal_frame": 835528,
+      "transition": {
+        "stereo": {
+          "frames": 65536,
+          "words": 131072,
+          "unequal_words": 0,
+          "peak": 0.0,
+          "RMS": 0.0,
+          "first_unequal_frame": null
+        },
+        "LEFT": {
+          "frames": 65536,
+          "words": 65536,
+          "unequal_words": 0,
+          "peak": 0.0,
+          "RMS": 0.0,
+          "first_unequal_frame": null
+        },
+        "RIGHT": {
+          "frames": 65536,
+          "words": 65536,
+          "unequal_words": 0,
+          "peak": 0.0,
+          "RMS": 0.0,
+          "first_unequal_frame": null
+        }
+      },
+      "tail": {
+        "stereo": {
+          "frames": 96000,
+          "words": 192000,
+          "unequal_words": 184599,
+          "peak": 3.0617175461600254e-13,
+          "RMS": 2.090405330013556e-14,
+          "first_unequal_frame": 835528
+        },
+        "LEFT": {
+          "frames": 96000,
+          "words": 96000,
+          "unequal_words": 90574,
+          "peak": 5.052902540825244e-14,
+          "RMS": 4.062425737113541e-15,
+          "first_unequal_frame": 838979
+        },
+        "RIGHT": {
+          "frames": 96000,
+          "words": 96000,
+          "unequal_words": 94025,
+          "peak": 3.0617175461600254e-13,
+          "RMS": 2.9282342561350085e-14,
+          "first_unequal_frame": 835528
+        }
+      }
+    },
+    {
+      "scalar": "eighth",
+      "noop": "fatness-noop",
+      "role": "B2",
+      "active_unequal_stereo_words": 0,
+      "first_unequal_frame": 835528,
+      "transition": {
+        "stereo": {
+          "frames": 65536,
+          "words": 131072,
+          "unequal_words": 0,
+          "peak": 0.0,
+          "RMS": 0.0,
+          "first_unequal_frame": null
+        },
+        "LEFT": {
+          "frames": 65536,
+          "words": 65536,
+          "unequal_words": 0,
+          "peak": 0.0,
+          "RMS": 0.0,
+          "first_unequal_frame": null
+        },
+        "RIGHT": {
+          "frames": 65536,
+          "words": 65536,
+          "unequal_words": 0,
+          "peak": 0.0,
+          "RMS": 0.0,
+          "first_unequal_frame": null
+        }
+      },
+      "tail": {
+        "stereo": {
+          "frames": 96000,
+          "words": 192000,
+          "unequal_words": 184599,
+          "peak": 3.0617175461600254e-13,
+          "RMS": 2.090405330013556e-14,
+          "first_unequal_frame": 835528
+        },
+        "LEFT": {
+          "frames": 96000,
+          "words": 96000,
+          "unequal_words": 90574,
+          "peak": 5.052902540825244e-14,
+          "RMS": 4.062425737113541e-15,
+          "first_unequal_frame": 838979
+        },
+        "RIGHT": {
+          "frames": 96000,
+          "words": 96000,
+          "unequal_words": 94025,
+          "peak": 3.0617175461600254e-13,
+          "RMS": 2.9282342561350085e-14,
+          "first_unequal_frame": 835528
+        }
+      }
+    },
+    {
+      "scalar": "eighth",
+      "noop": "fatness-noop",
+      "role": "callback32",
+      "active_unequal_stereo_words": 14467,
+      "first_unequal_frame": 768035,
+      "transition": {
+        "stereo": {
+          "frames": 65536,
+          "words": 131072,
+          "unequal_words": 14467,
+          "peak": 6.147018893898348e-09,
+          "RMS": 1.5595153327359618e-10,
+          "first_unequal_frame": 768035
+        },
+        "LEFT": {
+          "frames": 65536,
+          "words": 65536,
+          "unequal_words": 7378,
+          "peak": 6.147018893898348e-09,
+          "RMS": 2.2024520042828828e-10,
+          "first_unequal_frame": 768035
+        },
+        "RIGHT": {
+          "frames": 65536,
+          "words": 65536,
+          "unequal_words": 7089,
+          "peak": 3.360298705956666e-10,
+          "RMS": 1.156776335659893e-11,
+          "first_unequal_frame": 768037
+        }
+      },
+      "tail": {
+        "stereo": {
+          "frames": 96000,
+          "words": 192000,
+          "unequal_words": 184599,
+          "peak": 3.0617175461600254e-13,
+          "RMS": 2.090405330013556e-14,
+          "first_unequal_frame": 835528
+        },
+        "LEFT": {
+          "frames": 96000,
+          "words": 96000,
+          "unequal_words": 90574,
+          "peak": 5.052902540825244e-14,
+          "RMS": 4.062425737113541e-15,
+          "first_unequal_frame": 838979
+        },
+        "RIGHT": {
+          "frames": 96000,
+          "words": 96000,
+          "unequal_words": 94025,
+          "peak": 3.0617175461600254e-13,
+          "RMS": 2.9282342561350085e-14,
+          "first_unequal_frame": 835528
+        }
+      }
+    }
+  ],
+  "screen_audit": {
+    "snapshot_complete_screens": 125,
+    "snapshot_distinct_model_hashes": 125,
+    "snapshot_accepted_candidates": 0,
+    "snapshot_complete_record_renders": 11250,
+    "snapshot_unique_dependency_pin_count": 1316,
+    "independent_score_based_checks_recomputed": 472500,
+    "all_existing_audited_results_unchanged": true,
+    "headers_rehashed": false,
+    "filesystem_complete_full90_screens": 127,
+    "late_screens_not_in_snapshot": [
+      "100/replacement-only/activation-snapshot/run/RESULT.json",
+      "100/replacement-only/identity-reset/run/RESULT.json"
+    ],
+    "technical_failed_harness_results_preserved": []
+  },
+  "workers": {
+    "recorded_unique_launches": 100,
+    "numbered_result_files": 100,
+    "stale_launch_completed_result_numbers": []
+  },
+  "conclusion": "For these two weak C75 scalar contexts, actual reference active output is word-invariant to same-value Gain/Fatness setters at+17; unconditional callback32 predicts an active change absent from reference. R3 and target-change A/B/B2 retain active invariance. Complete tail differences remain in every comparison. This favors rejecting unconditional callback-cut rephase for this diagnostic, but does not identify a private coefficient clock or accept any candidate.",
+  "causal_limits": [
+    "No reference binary inspection or reference HP ablation; unique HP attribution of every reference tail word is not established.",
+    "Canonical R3 visibly retains callback-sign forcing, per-HP awake-frame bias and callback/chunk sleep scheduling; extra cut changes that schedule. Natural HP/callback-floor effects remain an admitted confound, never subtracted.",
+    "Only one C75 target, one stereo probe and two Gain scalars; no general clock recovery, sonic identity, broad acceptance or latency certification follows.",
+    "The Root screen audit script validates aggregate gates from stored check flags; this QA additionally recomputed those flags directly from saved metric values. Full90 candidate waves were not rerendered or rescored here.",
+    "Exact-word-count changes are reported separately from preservation of previously fully exact checks, matching frozen harness acceptance."
+  ],
+  "no_shift_gainfit_normalization_or_DC_removal_found_in_reviewed_analysis": true,
+  "no_product_shared_git_device_host_or_extraagent_actions": true,
+  "findings": [
+    {
+      "severity": "inventory-update",
+      "message": "Completed full90 screens exist beyond Root audit snapshot; refresh aggregate inventory/audit after active followups finish",
+      "paths": [
+        "100/replacement-only/activation-snapshot/run/RESULT.json",
+        "100/replacement-only/identity-reset/run/RESULT.json"
+      ]
+    }
+  ],
+  "source_and_artifact_pins": {
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/SOURCE-LOCK.json": "f16d7bb47bae1412d8e46dff96bd025f2eb2ec155b494bddbb8c8e384e4d0d79",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/RECEIPT-prepare.json": "3b978489294d313e317072729fe89b0c79d45d8cfe4cc9ae12153ff09b19fbe2",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/RECEIPT-h2.json": "7c8da76a3617eadfcc67f77ba64ec610659ee2b2a2b1711dcde9ced3e674bf49",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/RECEIPT-reference.json": "f24d000e62bd0febabd624ebf8a06a3218723e761eddc41c081608ad4dd08681",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/RECEIPT-summarize.json": "f61d364351d2f7a18517a378845bc5944235e3f2ab265308b3eef7eb06de9e95",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/ATTEMPT-prepare.json": "e9a593c31541c430cb7fef8d8579ca531403d80fc06b050dd81092a2133d4697",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/COMMANDS.json": "4e0fc078d13fd96f625a8e8cd0b7713c0c45e01ec31102a7699d77da8e491aad",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/PLAN.json": "0fbfc38177ba9455d2aee105343a10e7054a405918058c4e6f66a550bf6a1e08",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/PREPARED.json": "1e5870bfea1c7f24095cc864f4ffd53ca34ff05b5e4faa26097390278ce7416b",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/README.md": "611afb40b7bbfaccc6be57a2b2f09e41844610f2324491ac00e8feddb3313ec6",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/RECORDS.json": "6d2afafe1a04215a630132f5a8a77b8d2c2425f7df824a1e1dd2cd2d5e398c3f",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/SOURCE-PREPARATION.json": "5a58d17b8f77484617607a1455dd2ba94202b6f9f5882a4abab2f26e8be110a4",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/WORKER-HANDOFF.json": "6535577af1091f1bda130e955be836d4c0d29f3fed6cba0411fc18a8c0a3c5a8",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/host.py": "9bc4ccb30c4abded1d0b4361a9796960bd7cb39552aa3654e9441823d731b830",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/native.py": "1ca593f12a2caa8c6e43d28c9727aeac49c607d67908cecefab4e21daba424d2",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/plans/h2/eighth/control/probe00/plan.json": "f14359e2ef88ee75d1e8b38e8e2257cd2dda39e4e99f033012de471dcc58f4cb",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/plans/h2/eighth/fatness-noop/probe00/plan.json": "b8d961b77f7507d5268f563a072fd0242d89cab6f38ff410e463693be47c26fd",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/plans/h2/eighth/gain-noop/probe00/plan.json": "67759b6b7f3ea197bcd051dfb9671804efb369ba34660075f0f0053b2cc319cc",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/plans/h2/quarter/control/probe00/plan.json": "f38d5c76d54e44c152d7fa44052a4d7b62c5cab8c2a9b79ed31d13073e3ba282",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/plans/h2/quarter/fatness-noop/probe00/plan.json": "cf4263c8ad06e8f50f57217ae3bb888e30582f06e99e1a1bf870b0835e3119be",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/plans/h2/quarter/gain-noop/probe00/plan.json": "932d98f3a01569a61c6ae370f9c830e054c6247a4d40fff396d5dde33234c440",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/plans/reference/eighth/control/probe00/plan.json": "1aaf47de7e8a8dec2dbac6850263dc06cdf1f01523bc5cad97903988f56a46b2",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/plans/reference/eighth/fatness-noop/probe00/plan.json": "1da2e7b4262fd7c3a2690681cde3577b2ff1ea4bbdd4786e9441a2596a3299dd",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/plans/reference/eighth/gain-noop/probe00/plan.json": "5c5705df5a256387ca93f07a202be919d035a01a5182f54571aa75c57456a943",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/plans/reference/quarter/control/probe00/plan.json": "98fe2c8eb136d818d6bf177666979ea8222c98344df3e3bbfd64620d69d566a6",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/plans/reference/quarter/fatness-noop/probe00/plan.json": "fa5ab4e9ad427e8d4a5c77a311cbafd1cf49953767dae83dab71d8ef43cb9b97",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/plans/reference/quarter/gain-noop/probe00/plan.json": "e828371b74f5fa1060d365ef8e1c74fad7d7ff13e31616ebf704db4d8dc082c8",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/records.py": "0bc4ec13736fdc7bb2d0ecc9ca8c51140acfd7b4638b184d9e363848c47cca6d",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/run.py": "e1cc6bdd118eaf47ee35a539d07d4a1af0960cdec1deb17953ac55f99b5b18f5",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/ATTEMPT-h2.json": "87c966e538ca0a3a58578933fd301cc3d441cc1998ba10848ab5182b55bc34f4",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/H2-PARITY.json": "bc8220f6e83151a51d9dcf9c94109853d2aa3afecb484630816d3abc62cd3b51",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/host-runs/h2-original/eighth/control/probe00/ATTEMPT.json": "abb7a1b1068d09ea077155db2f44a9b0db47bbbf4c44af5d9d7b9b791d079df8",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/host-runs/h2-original/eighth/control/probe00/PROCESS.json": "85adbcb995a933501014901c1f759c680566bcbca58dbf9cd80f0ba5178a8944",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/host-runs/h2-original/eighth/control/probe00/host.log": "4c50c11c8990c7963f69d0d6f669db3c22673e517bfff12e10d93ae971b7ac60",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/host-runs/h2-original/eighth/control/probe00/render/one/manifest.json": "fd9875df53dfbdad81b73a2dcd400b5bf984a8ce1e87c3e3a36ebe7377004a6a",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/host-runs/h2-original/eighth/control/probe00/render/one/probe00.wav": "f28eacf567c8f7633b8e71f2e18ef2bf5d3189091b386894a2892ac9d7a7f695",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/host-runs/h2-original/eighth/fatness-noop/probe00/ATTEMPT.json": "85d40d4dacdfffe04984bcaaca8d91d6a592a23505b640b076175b7e23db355f",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/host-runs/h2-original/eighth/fatness-noop/probe00/PROCESS.json": "c3074330f3b1130009ce391efa7a2f92552aeab345c91ee76ac029f0514518ff",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/host-runs/h2-original/eighth/fatness-noop/probe00/host.log": "fdec6948b7e8834003db667ac63d0855ee23f729cf561c064e126ecb20d49aeb",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/host-runs/h2-original/eighth/fatness-noop/probe00/render/one/manifest.json": "b82a81ec9e759ff939139f36e48ea19c8fc0997b4c95431b8b58783c21eed83c",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/host-runs/h2-original/eighth/fatness-noop/probe00/render/one/probe00.wav": "f28eacf567c8f7633b8e71f2e18ef2bf5d3189091b386894a2892ac9d7a7f695",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/host-runs/h2-original/eighth/gain-noop/probe00/ATTEMPT.json": "a8e230b9c5bc7805994ca00b3c736d83327d3d0f760a5cf53abd82de5b00a4fa",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/host-runs/h2-original/eighth/gain-noop/probe00/PROCESS.json": "51d457b68efe77d70061f0ffca6b8ed009c369018d4b151f9a71b78dcab3c1cc",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/host-runs/h2-original/eighth/gain-noop/probe00/host.log": "73c5bc964211128787ac93b61970e309235942efed9f1fb69bcd5ea89d02f9eb",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/host-runs/h2-original/eighth/gain-noop/probe00/render/one/manifest.json": "3eea7fad20343bc633b6edf4a76d83a0b82156356b7da8670cc3af8b30b68639",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/host-runs/h2-original/eighth/gain-noop/probe00/render/one/probe00.wav": "f28eacf567c8f7633b8e71f2e18ef2bf5d3189091b386894a2892ac9d7a7f695",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/host-runs/h2-original/quarter/control/probe00/ATTEMPT.json": "d51dcc286aef51ab009956b2a5b4041531773aecf1c093a5444fa8a9ed101127",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/host-runs/h2-original/quarter/control/probe00/PROCESS.json": "b98173bb0568f2244c9ae8d1af0db412f598ff535365df631398a588fba162ec",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/host-runs/h2-original/quarter/control/probe00/host.log": "3a1ef4364f1745bdf9a3d28469d0e2c648415747b3dc40935c635d02232f52ba",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/host-runs/h2-original/quarter/control/probe00/render/one/manifest.json": "9616cbb1394b76a78d7c78807c88f53b15c02b67c2c598ee3b415c169dbd45ff",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/host-runs/h2-original/quarter/control/probe00/render/one/probe00.wav": "d746f38daa52d5b16e330b027d891563487e5d8ac79468cf59eec3914c341afb",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/host-runs/h2-original/quarter/fatness-noop/probe00/ATTEMPT.json": "b055167d681ba821027a5ca9337f075d85cbe95c647c1c92e63e02066b1a58f0",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/host-runs/h2-original/quarter/fatness-noop/probe00/PROCESS.json": "c0c5184cfbc981f2906de2a4a50e67f60bc15915f5288c7dad9110c901b52ad0",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/host-runs/h2-original/quarter/fatness-noop/probe00/host.log": "1200b100efda6d3496959f3338fee77822ed7c6dbb8af6df9b1136911f206112",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/host-runs/h2-original/quarter/fatness-noop/probe00/render/one/manifest.json": "4eef301a29b5f761e51f3cb18945dfb4a1f144c80c215e49305aa20c58e2d05e",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/host-runs/h2-original/quarter/fatness-noop/probe00/render/one/probe00.wav": "d746f38daa52d5b16e330b027d891563487e5d8ac79468cf59eec3914c341afb",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/host-runs/h2-original/quarter/gain-noop/probe00/ATTEMPT.json": "923803c2d344f18b60da9a232691f0838e0972206aab608acb0a44069a6b460b",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/host-runs/h2-original/quarter/gain-noop/probe00/PROCESS.json": "d5faeb986138f0abc03d977640abe028f5244c4ccbcc2772de1baf6d5a74c672",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/host-runs/h2-original/quarter/gain-noop/probe00/host.log": "7a3cc4a1ce6c0516f97e7bc3fa20f4e1a4187acdbe6a4eebbf4dd6e895d0266f",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/host-runs/h2-original/quarter/gain-noop/probe00/render/one/manifest.json": "bd1a65a5a8d0543353ae2f83d61adcf77de4da37238d9e8ea9753d9783972a04",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/host-runs/h2-original/quarter/gain-noop/probe00/render/one/probe00.wav": "d746f38daa52d5b16e330b027d891563487e5d8ac79468cf59eec3914c341afb",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/native-processes/eighth/control/probe00/ATTEMPT.json": "83e5045cb67cbfeaf6d05331de93663f47d9e7f34d84b80d013009f2fa4bd53f",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/native-processes/eighth/control/probe00/PROCESS.json": "6fd98f057f50b4afdab682eb810a0c216a4e15f179e04989c4a5b644d83cc3c7",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/native-processes/eighth/control/probe00/worker.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/native-processes/eighth/fatness-noop/probe00/ATTEMPT.json": "c453d6e69c3dc109e4bcdee92f93c79e80f1a439762c00bc43e1adb8de533071",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/native-processes/eighth/fatness-noop/probe00/PROCESS.json": "88a09dd7b7d3f424b58c3eeac9f580dca72bdfba33f1c32c6daaa7557e489485",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/native-processes/eighth/fatness-noop/probe00/worker.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/native-processes/eighth/gain-noop/probe00/ATTEMPT.json": "6daa2d339f3bcfd6ce62f2144b1bbebe4e3613d51d39724f08ab8f4c69dd3a2d",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/native-processes/eighth/gain-noop/probe00/PROCESS.json": "fece9f8d2d4d1bf579c0c81a9d46dbc54f4d0c8c4d047dfa6d05b0f2df10c5f6",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/native-processes/eighth/gain-noop/probe00/worker.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/native-processes/quarter/control/probe00/ATTEMPT.json": "8283f68ecdb8c0df0ff863da360707b3ac7de237f3b3c443abd4392ea492a7f1",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/native-processes/quarter/control/probe00/PROCESS.json": "ab986dafd2e74c86d35d38f9342e6b1812002866fa55cc12a83b27f10e7d085e",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/native-processes/quarter/control/probe00/worker.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/native-processes/quarter/fatness-noop/probe00/ATTEMPT.json": "bc0a6bcf8371dcd79cf408388512ff1ddd2eea0d002a82b44f907ed750324ba5",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/native-processes/quarter/fatness-noop/probe00/PROCESS.json": "65bf0f6605e3966c81966ab7d7f836e3d4bcca50ad4a183681254d076b6b3a73",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/native-processes/quarter/fatness-noop/probe00/worker.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/native-processes/quarter/gain-noop/probe00/ATTEMPT.json": "a9e4c321da47e17392b323d578f9d8d9720ec499576180c537a0ae1bd35bde44",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/native-processes/quarter/gain-noop/probe00/PROCESS.json": "62ac2119551b8f0d7b3af45030067d9522cb41686afa4e0b5dabe3180b617ac2",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/native-processes/quarter/gain-noop/probe00/worker.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/native-runs/eighth/control/probe00/NATIVE.json": "1c727aff92b07d9d15858581ae64d5bca7571c43e5ab3a5ee5b5e46ea531d803",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/native-runs/eighth/control/probe00/h2-output.npy": "9f615e39882fb21bcc980a772894601bfcc2b93e59e327f10211ec59063f92d6",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/native-runs/eighth/fatness-noop/probe00/NATIVE.json": "e6adf1f9f3aadc91a6519d1f91f04f1e313941ec98089bed4aa97c711ce99d3c",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/native-runs/eighth/fatness-noop/probe00/h2-output.npy": "9f615e39882fb21bcc980a772894601bfcc2b93e59e327f10211ec59063f92d6",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/native-runs/eighth/gain-noop/probe00/NATIVE.json": "04b1db2aa4ef5ee0881c4d53c93a0a5978e9f889f1aa83481ea2baa00b980e53",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/native-runs/eighth/gain-noop/probe00/h2-output.npy": "9f615e39882fb21bcc980a772894601bfcc2b93e59e327f10211ec59063f92d6",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/native-runs/quarter/control/probe00/NATIVE.json": "49829902012b37cf3ed2c1096c522b09c5bf752472da11ab70be238281fdcc94",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/native-runs/quarter/control/probe00/h2-output.npy": "09b5e8c082b8f49add5066da06a8864c0674cf8f65e9be65b617c80e905f1309",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/native-runs/quarter/fatness-noop/probe00/NATIVE.json": "f5736e8ff94605bf2c29ebcd592d359e386cee28518dac6da45ed38b90cb19a8",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/native-runs/quarter/fatness-noop/probe00/h2-output.npy": "09b5e8c082b8f49add5066da06a8864c0674cf8f65e9be65b617c80e905f1309",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/native-runs/quarter/gain-noop/probe00/NATIVE.json": "0c2c8bd6b3eede8c29840a6f0b9d50b2f7bd65dc220ab124970f9798c6f0157d",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/native-runs/quarter/gain-noop/probe00/h2-output.npy": "09b5e8c082b8f49add5066da06a8864c0674cf8f65e9be65b617c80e905f1309",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/ATTEMPT-reference.json": "294a9f56272e2ad35b179886e06413af39f60ef5d369dac585a9fbf9cfc50cfe",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/REFERENCE.json": "862fa73891438461b1626724f99d4136e56b66763430dde68dc1a48b27d9a093",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/host-runs/reference-a/eighth/control/probe00/ATTEMPT.json": "bed4008c2f3ae0d20b09baf27390c9232abb18b2930eff49a6f5049cc5b6513e",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/host-runs/reference-a/eighth/control/probe00/PROCESS.json": "e225a51206a97bdc90a1071c8580d1d4072bb72fe9803fea7f655afdb7f98501",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/host-runs/reference-a/eighth/control/probe00/host.log": "d2990837ff6c531d28e5f1df9487e26c11aa25e5cf872dd53f4d3a049646be3c",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/host-runs/reference-a/eighth/control/probe00/render/one/manifest.json": "c22c7a31e3e6b390c398dd5d2ec2959250629b737ce751ece6ffa89ce8ac1f3b",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/host-runs/reference-a/eighth/control/probe00/render/one/probe00.wav": "cc2885f3e44600051e00215359972b7f98e849173b1d46fb63efc23503719def",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/host-runs/reference-a/eighth/fatness-noop/probe00/ATTEMPT.json": "e40d7e26d482d9782694971adc8d12ad37d4991fb8ab0d33a40788cf5fa391fa",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/host-runs/reference-a/eighth/fatness-noop/probe00/PROCESS.json": "cec30b1f112ed49463bcef8417400dc315f8aaed5f2dd44684fdd6d561657468",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/host-runs/reference-a/eighth/fatness-noop/probe00/host.log": "a53648ff5ee62c44cc92581177d581e476d160ed9def10692c76b8d84ac1af81",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/host-runs/reference-a/eighth/fatness-noop/probe00/render/one/manifest.json": "1b703f2a68356b00f5aaa02efaeca335361515107c0a96460b44ecf9d19fd9c6",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/host-runs/reference-a/eighth/fatness-noop/probe00/render/one/probe00.wav": "3815a3226bb8cfe30787b0fc09ad5f279cf4c5f5a3a0ac36f8e59d8e84b79e65",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/host-runs/reference-a/eighth/gain-noop/probe00/ATTEMPT.json": "985a706316e02d3a3fd80b3e42f44406726f9f0b32fe4a5d48101146b3a47346",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/host-runs/reference-a/eighth/gain-noop/probe00/PROCESS.json": "8938149776195f0402acf0505c908678f2f405113793bb8bdc1328550f9c16ce",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/host-runs/reference-a/eighth/gain-noop/probe00/host.log": "fc98ae1d9a4b519021049f526efef5c255e359698e77573881ccb1b143c4b2b0",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/host-runs/reference-a/eighth/gain-noop/probe00/render/one/manifest.json": "887ee511516f9611d3a855f022a12c76bc7aa796b472c781788f120397748c37",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/host-runs/reference-a/eighth/gain-noop/probe00/render/one/probe00.wav": "3815a3226bb8cfe30787b0fc09ad5f279cf4c5f5a3a0ac36f8e59d8e84b79e65",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/host-runs/reference-a/quarter/control/probe00/ATTEMPT.json": "658c630af9e0a1377ac67e9d28f6f0458eecb051e42c4c812cc61cedd0bec8bd",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/host-runs/reference-a/quarter/control/probe00/PROCESS.json": "dd4bed25eabe1ade550b81db0bb70d617f771698b303faa09e797ba7ce022364",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/host-runs/reference-a/quarter/control/probe00/host.log": "44173156c6db22ad19d532a3fb64633493378acd5e28c7f77347be6eee5a7eb3",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/host-runs/reference-a/quarter/control/probe00/render/one/manifest.json": "92533c400382a6e31d0076c148eb13bf90c8e8f6137c5cf4eca8c8006f5f9bfb",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/host-runs/reference-a/quarter/control/probe00/render/one/probe00.wav": "e77d796a37115c6877634651f3f9eb31031b8b33e0472527c89d2757c2cf8852",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/host-runs/reference-a/quarter/fatness-noop/probe00/ATTEMPT.json": "7b6db53107dc9c3fbadeabe78adb18dae92ed7647353e4766090ed8e2398fd2f",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/host-runs/reference-a/quarter/fatness-noop/probe00/PROCESS.json": "d7e74068cd4ed8f96ff52af831689407ad29b8281372a4c919039b64bf459816",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/host-runs/reference-a/quarter/fatness-noop/probe00/host.log": "2c3d1f875be3d2f3fbb20995410ab8c3d46292e2bf0fc1c6d0f42c299ed5f072",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/host-runs/reference-a/quarter/fatness-noop/probe00/render/one/manifest.json": "af45c6476a4f747d9585f1488daf2bffd2d4754d754133be60450cfac70452b1",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/host-runs/reference-a/quarter/fatness-noop/probe00/render/one/probe00.wav": "88067037262335b9b834e3b645647fe22477a35295ecd843495ca8597ecf1124",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/host-runs/reference-a/quarter/gain-noop/probe00/ATTEMPT.json": "69eb12a2fc7d74d912d75afc1a51002d9833c84c9c22ea36e5d9420b3bf8f20e",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/host-runs/reference-a/quarter/gain-noop/probe00/PROCESS.json": "77b6531befb4aa3d6073e20de93aec698785aef04db875b947b5f173ae79d977",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/host-runs/reference-a/quarter/gain-noop/probe00/host.log": "e3f50464c5aada78bbf2e977d48f137ed042bcdc8ba30cc3e394ca1090383ed4",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/host-runs/reference-a/quarter/gain-noop/probe00/render/one/manifest.json": "d452a3f27bb6a1a990efe8a7da1566863c4956f462608449e797b4e4fea3a819",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/host-runs/reference-a/quarter/gain-noop/probe00/render/one/probe00.wav": "88067037262335b9b834e3b645647fe22477a35295ecd843495ca8597ecf1124",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/host-runs/reference-b/eighth/control/probe00/ATTEMPT.json": "7f6e307e59fc71aaa3f681bb334b0f54ceaca4f5fd6ae55d0f38b98373e010d8",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/host-runs/reference-b/eighth/control/probe00/PROCESS.json": "211a16a1d8e5afb51797faa8bd1ca7abe20428b9f79f998f2c7baa5949b8895e",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/host-runs/reference-b/eighth/control/probe00/host.log": "9549e9f051bef1aebc9650831c268c1ea071c422df3d2cdf2cc0393fa716dff5",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/host-runs/reference-b/eighth/control/probe00/render/one/manifest.json": "62eb18200d3b24a9106bf377bbf06c4a1aa708082ea8da9a789bdebab3dd3ae2",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/host-runs/reference-b/eighth/control/probe00/render/one/probe00.wav": "cc2885f3e44600051e00215359972b7f98e849173b1d46fb63efc23503719def",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/host-runs/reference-b/eighth/fatness-noop/probe00/ATTEMPT.json": "d00a2d04c61a66dea891a119e6135a66ed299ba5698e2efa2ccb6e1c8c2f8f53",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/host-runs/reference-b/eighth/fatness-noop/probe00/PROCESS.json": "fb568efde240b9ffa64c1f746653150399423d9f1d99b9cfb20d7e0f51114046",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/host-runs/reference-b/eighth/fatness-noop/probe00/host.log": "3a6bb5a23565fb3e648aaf937f156db834ad27ae090f1f1dfac5f8e5e069b2d3",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/host-runs/reference-b/eighth/fatness-noop/probe00/render/one/manifest.json": "e187b06458607168dd6fa28fdd9e28cfa95821c1885e3a4d534cb9b284e210f5",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/host-runs/reference-b/eighth/fatness-noop/probe00/render/one/probe00.wav": "3815a3226bb8cfe30787b0fc09ad5f279cf4c5f5a3a0ac36f8e59d8e84b79e65",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/host-runs/reference-b/eighth/gain-noop/probe00/ATTEMPT.json": "003d7e6a5d5154522b532fd1de9fadb8e7d0bd03a418101bd0adb19e4bcccc2d",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/host-runs/reference-b/eighth/gain-noop/probe00/PROCESS.json": "581ec61f7896d1b393a5b7068360da001dde8d13d58c5845ac7bc87ee03d0462",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/host-runs/reference-b/eighth/gain-noop/probe00/host.log": "e11a6b7009dfa3a8b123efeffd30741901dced75ffb42b2fa703e64637c745e0",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/host-runs/reference-b/eighth/gain-noop/probe00/render/one/manifest.json": "bc3376fdb9d4a233fa54baa963a55bf44ec24773594ea5771b0179c493690903",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/host-runs/reference-b/eighth/gain-noop/probe00/render/one/probe00.wav": "3815a3226bb8cfe30787b0fc09ad5f279cf4c5f5a3a0ac36f8e59d8e84b79e65",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/host-runs/reference-b/quarter/control/probe00/ATTEMPT.json": "926d234977dfd1902eeb16ad7de8d179cd927f2e3a848eeb20003fa3f5ad424e",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/host-runs/reference-b/quarter/control/probe00/PROCESS.json": "9f563138480ff954056f9681f0825995a000f6edc661eb3f6b57c4a114967e46",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/host-runs/reference-b/quarter/control/probe00/host.log": "a0c7bc813efdaf0b5c47480fc696aeb069895db552edeb45333849d85b0b235f",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/host-runs/reference-b/quarter/control/probe00/render/one/manifest.json": "51b2449d56ef35ae829cf31b775742479a87578729f15c30048640eadc6131b6",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/host-runs/reference-b/quarter/control/probe00/render/one/probe00.wav": "e77d796a37115c6877634651f3f9eb31031b8b33e0472527c89d2757c2cf8852",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/host-runs/reference-b/quarter/fatness-noop/probe00/ATTEMPT.json": "68c4dcacb5471c9bd8722bab331773ed59ddb5a9e4f28ad108ea63bd387056a2",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/host-runs/reference-b/quarter/fatness-noop/probe00/PROCESS.json": "9c10e0e62f31bde478ded14d95d484975e2ff692b1b60ebb9d70185bc58d0384",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/host-runs/reference-b/quarter/fatness-noop/probe00/host.log": "26bdfaed68fb14afda243b2b12acb2a2940c5174ca76998b08cbab4b195f9bcb",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/host-runs/reference-b/quarter/fatness-noop/probe00/render/one/manifest.json": "65d1eb17596f1063115813e7ef646dd4295f3947e5d5de2096bcf522d72f15d5",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/host-runs/reference-b/quarter/fatness-noop/probe00/render/one/probe00.wav": "88067037262335b9b834e3b645647fe22477a35295ecd843495ca8597ecf1124",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/host-runs/reference-b/quarter/gain-noop/probe00/ATTEMPT.json": "152799ade8ac7ca4e35fb1416a5da867a4cc02c9279e0ef71640807a0f61c8b0",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/host-runs/reference-b/quarter/gain-noop/probe00/PROCESS.json": "8c37902c4ff3c081cac7e5f99e25d726ec9fae982293a066cf95b86f2ca09ed0",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/host-runs/reference-b/quarter/gain-noop/probe00/host.log": "77869aff776c6d1ced9e8e7dd3a3295bbfbed84ba8f11c3c820c62ca8b527d00",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/host-runs/reference-b/quarter/gain-noop/probe00/render/one/manifest.json": "4db0cabbd4ef4436efa7ec628f2e0844ddaeaa6f248dc84388b8170a802487fc",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/host-runs/reference-b/quarter/gain-noop/probe00/render/one/probe00.wav": "88067037262335b9b834e3b645647fe22477a35295ecd843495ca8597ecf1124",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/ATTEMPT-summarize.json": "8460b87d28fcb420e05e40bbc8f03dfe13cbfb495336558dd1559dfbe49b16b4",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/DIFFERENCES.json": "a5f198195bad15fe3ff4911b75fe846f90655ac7382f6ce7e910d07019ca3bb9",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/096/RESULT.json": "ea016d41ff36ed6d2b74eba0fb710edf0efba8819de7cf368a9c6dd65db1e96b",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/ROOT-CLOCK-ANALYSIS/RESULT.json": "bdaadbb4ff639e74a7b8d3311ac371bde0a3a95d7cbcf6028e52a706d65ff4a6",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/ROOT-CLOCK-ANALYSIS/SCORES.json": "3c52c14990488e1c657d76db06d8a37a52ec262071bf06c540a3edb3182b9065",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/ROOT-CLOCK-ANALYSIS/NOOP-DIFFERENCES.json": "10557875581f246dd1fe550e327f3a799d1a8d0393b94f1d0efbb67ec6e47a46",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/ROOT-CLOCK-ANALYSIS/INTERPRETATION.json": "0d1e37d351b6d3a78145890b2518d7ca9759a6b92fecb686dadff99997d18f60",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/ROOT-CLOCK-ANALYSIS/quarter-control-probe00-R3.npy": "42e6b3551c346a68f9b9076246858d637748ca9f141b244c882cfa06c589d6ef",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/ROOT-CLOCK-ANALYSIS/quarter-control-probe00-A.npy": "9e802881611e7ab18ea1bc86ce24a54cae8a2d2e181505a2d51d9905d78b71ff",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/ROOT-CLOCK-ANALYSIS/quarter-control-probe00-B.npy": "9e802881611e7ab18ea1bc86ce24a54cae8a2d2e181505a2d51d9905d78b71ff",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/ROOT-CLOCK-ANALYSIS/quarter-control-probe00-B2.npy": "9e802881611e7ab18ea1bc86ce24a54cae8a2d2e181505a2d51d9905d78b71ff",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/ROOT-CLOCK-ANALYSIS/quarter-control-probe00-callback32.npy": "9e802881611e7ab18ea1bc86ce24a54cae8a2d2e181505a2d51d9905d78b71ff",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/ROOT-CLOCK-ANALYSIS/quarter-gain-noop-probe00-R3.npy": "d7156f5a7225694bb040f5dd27f85d0f0eedb242a0d15a6ea1034206666be563",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/ROOT-CLOCK-ANALYSIS/quarter-gain-noop-probe00-A.npy": "19d8e1e3d3d5b98bc08640530d6c472c6061a722128e05715f20b6a9c5b11ae4",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/ROOT-CLOCK-ANALYSIS/quarter-gain-noop-probe00-B.npy": "19d8e1e3d3d5b98bc08640530d6c472c6061a722128e05715f20b6a9c5b11ae4",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/ROOT-CLOCK-ANALYSIS/quarter-gain-noop-probe00-B2.npy": "19d8e1e3d3d5b98bc08640530d6c472c6061a722128e05715f20b6a9c5b11ae4",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/ROOT-CLOCK-ANALYSIS/quarter-gain-noop-probe00-callback32.npy": "c64ca470ce6ffac5df0ae4f83adaef25d8abf0e4bfbde5a7d150f9ae6fc28bd5",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/ROOT-CLOCK-ANALYSIS/quarter-fatness-noop-probe00-R3.npy": "d7156f5a7225694bb040f5dd27f85d0f0eedb242a0d15a6ea1034206666be563",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/ROOT-CLOCK-ANALYSIS/quarter-fatness-noop-probe00-A.npy": "19d8e1e3d3d5b98bc08640530d6c472c6061a722128e05715f20b6a9c5b11ae4",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/ROOT-CLOCK-ANALYSIS/quarter-fatness-noop-probe00-B.npy": "19d8e1e3d3d5b98bc08640530d6c472c6061a722128e05715f20b6a9c5b11ae4",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/ROOT-CLOCK-ANALYSIS/quarter-fatness-noop-probe00-B2.npy": "19d8e1e3d3d5b98bc08640530d6c472c6061a722128e05715f20b6a9c5b11ae4",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/ROOT-CLOCK-ANALYSIS/quarter-fatness-noop-probe00-callback32.npy": "c64ca470ce6ffac5df0ae4f83adaef25d8abf0e4bfbde5a7d150f9ae6fc28bd5",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/ROOT-CLOCK-ANALYSIS/eighth-control-probe00-R3.npy": "fba33360d5c8aafd0ad24bdca918a63a7c9558a593d3cfadea3d3604e72d3d22",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/ROOT-CLOCK-ANALYSIS/eighth-control-probe00-A.npy": "a6ba291ff19c23661d93447de696dd0e8b723bc7e96ba578708f04e69e711877",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/ROOT-CLOCK-ANALYSIS/eighth-control-probe00-B.npy": "a6ba291ff19c23661d93447de696dd0e8b723bc7e96ba578708f04e69e711877",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/ROOT-CLOCK-ANALYSIS/eighth-control-probe00-B2.npy": "a6ba291ff19c23661d93447de696dd0e8b723bc7e96ba578708f04e69e711877",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/ROOT-CLOCK-ANALYSIS/eighth-control-probe00-callback32.npy": "a6ba291ff19c23661d93447de696dd0e8b723bc7e96ba578708f04e69e711877",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/ROOT-CLOCK-ANALYSIS/eighth-gain-noop-probe00-R3.npy": "6cf072e90852869e0b73210d96bd5d9480791b3b873f19c58581b1451a3c0584",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/ROOT-CLOCK-ANALYSIS/eighth-gain-noop-probe00-A.npy": "7d69d9d0ffa6210b3ada3e391311f1b1fb011ad710884b091cd9b41f3e3c363c",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/ROOT-CLOCK-ANALYSIS/eighth-gain-noop-probe00-B.npy": "7d69d9d0ffa6210b3ada3e391311f1b1fb011ad710884b091cd9b41f3e3c363c",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/ROOT-CLOCK-ANALYSIS/eighth-gain-noop-probe00-B2.npy": "7d69d9d0ffa6210b3ada3e391311f1b1fb011ad710884b091cd9b41f3e3c363c",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/ROOT-CLOCK-ANALYSIS/eighth-gain-noop-probe00-callback32.npy": "15d884f6b4f56160eb35b110e700b8b429ef03f5d5e53f315033ea80ea2e001f",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/ROOT-CLOCK-ANALYSIS/eighth-fatness-noop-probe00-R3.npy": "6cf072e90852869e0b73210d96bd5d9480791b3b873f19c58581b1451a3c0584",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/ROOT-CLOCK-ANALYSIS/eighth-fatness-noop-probe00-A.npy": "7d69d9d0ffa6210b3ada3e391311f1b1fb011ad710884b091cd9b41f3e3c363c",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/ROOT-CLOCK-ANALYSIS/eighth-fatness-noop-probe00-B.npy": "7d69d9d0ffa6210b3ada3e391311f1b1fb011ad710884b091cd9b41f3e3c363c",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/ROOT-CLOCK-ANALYSIS/eighth-fatness-noop-probe00-B2.npy": "7d69d9d0ffa6210b3ada3e391311f1b1fb011ad710884b091cd9b41f3e3c363c",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/ROOT-CLOCK-ANALYSIS/eighth-fatness-noop-probe00-callback32.npy": "15d884f6b4f56160eb35b110e700b8b429ef03f5d5e53f315033ea80ea2e001f",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/shared/baseline-gate/SCORES.json": "6ad2fd656bf8867dcfeefa5b2119374f62475171246c9db810f6d9c8c9a1b5de",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/ROOT-SCREEN-AUDIT.json": "94ff37dc4e2118d8628ebfa0ab65a39a8c41ba86a1365913d45692620c44e434",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/ROOT-SCREEN-INVENTORY-DRAFT.json": "c8c0cfb24f8673a4b2cc865223537ab5a1c9192dfcf88d183b9393d7695660a1",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/060/run/RESULT.json": "78ec8ea4969c0af29af57f47e7dea2bd4721b5d7e60d035dd7d8637ed6637e86",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/058/run/RESULT.json": "a75fbdc8b53e20abcd2684491c749ea63524decc2a612e0ec2fc99749c8b4631",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/067/run/RESULT.json": "e3b771c3724f59b3cba9a5308339869403b43a3900491f8b1df5d81e4054e1b5",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/051/run/RESULT.json": "56f41826a9e74dae9f3ef9fc31570efc2d16cb909ae5d08557fa1c912a4b2ac8",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/069/run/RESULT.json": "b6581feba3d7e71eeb367e42c596b16902179292299b70f66e9184442ab8bd6b",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/056/run/RESULT.json": "82fcc50c9278cc203b66e1dc4e657cc73966c0e511f8290e371e29a61f5b6af9",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/002/runtime-results/RESULT.json": "e8d61146be368800424c5b5b3f31d40a89c115e365e5ea707eb2cecca743d6e5",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/005/run-retry/RESULT.json": "fc4f4ff20ccd4b3e648dba2023fd1f344f79ed91a09eea66ec665d127577bc88",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/033/run/RESULT.json": "d6574485ece2c62aa25e60ae373d7a46e950d55ef803414eb1cc0e8007dce272",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/034/run/RESULT.json": "e4ae0b8d9730916eeb5fad5b84e09814b6e2327651f25412b33e1070e7bb2621",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/068/run/RESULT.json": "0e29dd9153009b933b14175b617ef64be3984a48878c3af8bb49cb71fa978bec",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/057/run/RESULT.json": "3e1d2f491f1a45b736d2c7e161e634392d85aab1d50c4cef878219a209059201",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/050/run/RESULT.json": "5bfabf671a9b8554d1fdbf2c01d02d937045c96bc0badda5f3c1396bc84b81bc",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/059/run/RESULT.json": "847175236c40ada61757a84c9513d34e6a1466bbb22204b992e8b1b6ab7f5283",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/059/right-only/run/RESULT.json": "e24b0aa1419b4457e3b24948dc062fd4bd776d62f2bf8a6c5417dce2ba17db1e",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/066/run-no-snap/RESULT.json": "b1be71b1710e70afb528a7c056bab965b0a400bd3560f086734bc48646955151",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/066/run/RESULT.json": "0b136bb2bde939cb43b7fd8fa7dd9946d770844f697046e60a9b307be9e7b7b0",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/061/run-control-double-delta/RESULT.json": "4d0ba62df845c36734b851dfacc3554bd9ed5be10624096d99170d9fdd532f60",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/061/run/RESULT.json": "b6056bf59168347746bcb7bb4606a352caf4118ba00f11a7c845d3a8ffa02457",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/035/run/RESULT.json": "f13b6d2c08e2edba9535fe86e64a7160e07e3b9b80c4e9e894d8d1258528cb8c",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/032/run/RESULT.json": "061725af31f79af37f3828c5efa54ca016df06fb639c5161ecf3f4bc9d99d210",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/004/run/RESULT.json": "058bed261a3d1f306509853ce3d4077c386d970fd23b3b1f89d054ac5a905d43",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/003/run-promising/RESULT.json": "577486478397c0bd644aca1762429a33f217e3e491a002c2d8a982b35881ccea",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/021/run/RESULT.json": "74d1de8bbcf69db37a597c929b152c22a83fbec74286e783b41af5c9852a77f1",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/019/run/RESULT.json": "b0bc8c6c0da66d90394bc1778f9a528891b1472105332ccec2d01d6f8da0d08d",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/026/run/RESULT.json": "75223c2938f9cb4b420abdd772a36cad0b2bc35740635aab0ae84eeda2047f59",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/010/run/RESULT.json": "a823078c4db736588c0fb6ed07318ff33066b024ec2a26b0b02770cbc7d70e57",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/028/run/RESULT.json": "09b1dcc8d6b5e5561fac6f03bd14c20709dd92d102dfa3f8fd84c9efd818ac09",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/017/run/RESULT.json": "cbd3a4940401defca549ba668273571db8f8dfaa29311d85497f1ab03f6b053e",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/043/run/RESULT.json": "fc8700491a1bfdf04575dabfa2df2b8f9f58de586f48152b7671f772f12c6a59",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/088/variant02/run/RESULT.json": "b9e79f7db1016c952c36702db7d839627a5aa71117086bf3771a37ed825a8061",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/088/variant05/run/RESULT.json": "d47b9a3190395ba5fa8493d46e5e8883b1f3a9adc1736d37150278dbf242fe69",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/088/variant04/run/RESULT.json": "8b04fd46d12b570aad77c0bcdf8a68cdf50fe938d9d6a49efd34ab2f37aff751",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/088/variant03/run/RESULT.json": "5082f138a51efec931ded15a08e5aa058fb8487b9c8d343cc316ae642677b89b",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/088/variant10/run/RESULT.json": "936af366462bba459dfbdea050375f8a749bca8a2d0b3c8fce5add0ccdd1d6bc",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/088/variant08/run/RESULT.json": "61ad82e95fb51ec34b2c58a177ec10128918ac88ddc6ac3d649c8f3980508544",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/088/variant06/run/RESULT.json": "93e71d58e21ad48d3c5effbbecab8e0bdb71182d5961c48812cfd37e29a6a391",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/088/variant01/run/RESULT.json": "a703b15e4aa3265827ce6feaab5d11d5b15a9b73a10175cdbc99df61a4d01c07",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/088/variant07/run/RESULT.json": "6bcf3e54a86443ee4e674319d16eae08d30bb1a40639ee1a02b5fc61eb72a0ce",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/088/variant09/run/RESULT.json": "2ff33127c5024b69388d544517bccd8e6cc87f79f771693af2ee65389982dd79",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/044/run/RESULT.json": "5a39dd6e86c3348c095b127ca259044e65837c06a1c8413cc26fad8fed919807",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/086/variant02/run/RESULT.json": "360e5c189e71f08e507c7d261abe6ff5e4a8fd20c694f467759e9d810f414273",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/086/variant05/run/RESULT.json": "25e3295765b0110584c86808a90d2885164801d722eea1de8dc4361bb245d9e5",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/086/variant04/run/RESULT.json": "726f6440e30b3af5cdce1f46936073c07d92a382243f9f61e16b4fb6c7454478",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/086/variant03/run/RESULT.json": "db59c210800dfd3b4e2ccfe41286e03489a62818e1c57f928a319463bf9bd4cd",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/086/variant08/run/RESULT.json": "89e75970fab848ad6c07ca4629deabb91f232550af541759d9a1b31d5a1bd4a6",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/086/variant06/run/RESULT.json": "a282ebe4be8645ec8923630135201db1018b80b1d7959e20e8ee3155ce7afa06",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/086/variant01/run/RESULT.json": "0ac1eb18cde23adc4392d77af9c1ecb53c32d028bc25133d1daf9e7356e2cc98",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/086/variant07/run/RESULT.json": "9a3620a15580a841b9f1a89c35a8111c374cb6f6e761dea72b243c8893534a9b",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/072/run/RESULT.json": "8be1b836afbc7e39f0cc7a0636d5a20a6bcfe1838d1be0488ec66e09e70a46d6",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/075/run/RESULT.json": "076ac801ffabf352f2e2c8ace9f7a59751e6bdb2a4e74ec10436758794ad6e3b",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/081/run/RESULT.json": "dc20d6f3e6fcdf982151f8262c8467dff5cfcd774a6ff93952a246bd16814fd3",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/029/run/RESULT.json": "27c8f10f1a9808062ee24ff8aeaa36bac43182cd74bf05cf0ce5c829c6df9a06",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/016/run/RESULT.json": "b973f1f829dfe657813de014e9d2e58fe090cc12ace8f12b9fe5a41342f5dded",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/011/run/RESULT.json": "3aa79f4f7cf45d4f6f96753293f03c48aa8f6f5f2a37caeeef97fffb3cefcb74",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/018/run/RESULT.json": "41f212b8cd45fa40f4c7a8bff08f3e5b517bfd894fa26c17f8e0bf431e43389a",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/027/run/RESULT.json": "a66ffb4265b4f76e18907683f80834a3395cb052942ba6a4e36b95455cc08ed1",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/020/run/RESULT.json": "dcfdf049f646a17f4321474f6bee12bc51a3577faef88c8dac6df0f83bb6eda1",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/080/run/RESULT.json": "23b15a7742c55b8183f06ac01c5bd1a1b1e9758afc98ac812879c8014fffb878",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/074/run/RESULT.json": "60cae1d74ce7a95bb417afb6b9cd84807b603f23c339d6507b529081fd7fb37c",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/073/run/RESULT.json": "951a95d351ace264de063980ca69007feffcde892461e4dc4ef33432c623d94e",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/087/B/full90/RESULT.json": "91287ea23d56c46aea00f0875aba90225523f5bcb879ae3526067cac1955032a",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/087/A/full90/RESULT.json": "56d8351bedf28a37714a13847426261b9130504deb0c6937f12b411a2d4b3bc8",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/087/B2/full90/RESULT.json": "033380713ce68fb5d296521424e64ea2b8cd833c94ceb9fefcc0ca01f48936fd",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/045/run/RESULT.json": "5cd301d338bf66f3652ab40377aa0ebc05513b572f4b8cb87403f1856811acf1",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/042/run/RESULT.json": "2bcbf3610f72c0bc8cc5dc6a68b0fbebd5e27290b79b6633d78f1f5679a5306a",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/089/float-df1/run/RESULT.json": "59afd8e9f3b5245cbea1563b418ae0ea303c418304b32ee3dc7b595d16a796c7",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/089/double-df1/run/RESULT.json": "f7c61aa830cf136d33a1dc14a0d23d68d7d1171e2f5f69996038d1475e1327b2",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/100/rate-snap/run/RESULT.json": "9bd0ca18cce91f906cf89e809275ff6462efdbd5306d54f48c4888256e31dab4",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/100/rate-no-snap/run/RESULT.json": "473f991672b38817497d975c425d51f2982a14fdca4e43b1e2312fd02e4fb0cc",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/100/decay-snap/run/RESULT.json": "346f3e966319e6d7868e153fd920697819baa95f1d150ae19bb879ca40ecea8d",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/100/decay-no-snap/run/RESULT.json": "a2f75ad2d531204ef52c1d2bf2185f1108276154db3abed7d30a5a38227acf2e",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/006/run/RESULT.json": "cf1aa8b7851db85a72741f873d1f84ef40527895b6c3a06830b39064236a7936",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/039/run/RESULT.json": "b8c500434aab124326c86f5da442b4291ebe90c07b193100b129e95f681598ef",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/001/timing-reproduction/RESULT.json": "419264d9107951ff886d13edee235404037932b490c6896bb9a67f0a23ba5e1e",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/037/run/RESULT.json": "8b64874bfbb5e8a8a6df051371f00f9c796667bbe19f5a83c9984a16a536a4f4",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/008/run/RESULT.json": "09fe815aed8ad9a660eeeea090f94c44558a7ab40e6c754cc3ba7de6ef8b7eb2",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/030/run/RESULT.json": "b66fc0f50bd993503e4940e3a1738b2392ae8615867ce82017e6089c1dd520e5",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/064/run/RESULT.json": "a4b5819da064a23857a43870a8b2d724a2936f06d6daa02acec8c21be3f3bb7a",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/090/candidate-full90/RESULT.json": "d0cbdb9d238cdaf0dc7d7d25afeed199ebf0fff7ea331af1e9f0626301ea0dd1",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/090/nominal-full90/RESULT.json": "5524a83276a8b197b6b1d33b10ebb8fb5259fc26170fa8c3feb4104f5d0f063b",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/063/run/RESULT.json": "45d732b5fa22204bb6263eaaf9e3d4298223d84d3c0cc3f7c1ccfbffd166fb3b",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/055/run/RESULT.json": "31a466181f2eafb0005e36afdb4d38cd5834358bd78798adf4743093ec892113",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/052/run/RESULT.json": "da2ccbdd383604280ca4eab1d9b131a9a1a7e14e1edee3fee44fdaeb9f0ab205",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/031/run/RESULT.json": "ab19e5bd41f882caf1b8bb4d913564db78f6b8cc19d8558f9cd89142ac53f6fb",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/036/run/RESULT.json": "a5c1e2a384f9156df74d7a1d34904953ef5c922663823197ca94e16da1b76223",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/009/run/RESULT.json": "b0d82e248f66cf9fb03d9a921a30bf0a868827ede1f9a62b4e300a0c50f78093",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/007/run/RESULT.json": "3c6bcd38df12030e2fe78c5cd1634766b4174e3cb46dfa2898cff7b05910d5c4",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/038/run/RESULT.json": "19badfa38ee24c4fda4f9ba2809955ddc6439b6f4c29c90ea2af94932c5a7aa7",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/098/runs/v08-full_float_public_decibels_sqrt_unfused_raw-delta-float-snap-false/RESULT.json": "5546efea4fbba9fa4dcbffaeda7dd6881383ad26890e50d61889e05acefb4d2c",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/098/runs/v07-full_float_public_decibels_sqrt_unfused_raw-delta-float-snap-true/RESULT.json": "272770e636afd9ac06d3f789f965cf75e533f9436bcf2cb8cfec2c0a5391c2ad",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/098/runs/v02-inherited_double_trig_pow_fma-delta-double-snap-false/RESULT.json": "34afe87c63c102737f36acf708198bf997a4cb95cf0b0bb62d1e2deebb9c8690",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/098/runs/v04-inherited_double_trig_pow_fma-delta-float-snap-false/RESULT.json": "747814260f931a624adf7f1c7f3c712a20bf39c111877dedafe973c49c0ce984",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/098/runs/v05-full_float_public_decibels_sqrt_unfused_raw-delta-double-snap-true/RESULT.json": "b05f10718a62ec8eafd785df24b199a6c538cac8d3e9c3268f8f6c0cc93ecbe8",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/098/runs/v06-full_float_public_decibels_sqrt_unfused_raw-delta-double-snap-false/RESULT.json": "080d0d78f4172092ddf1febdc54f94281a1a56db3c2dfa2a371ce25b05b3d38c",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/098/runs/v01-inherited_double_trig_pow_fma-delta-double-snap-true/RESULT.json": "33520b897ca756be8bbdee263fd81a7265ef6b9ea085b954ca055f51f3672e44",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/098/runs/v03-inherited_double_trig_pow_fma-delta-float-snap-true/RESULT.json": "cb800319ffe125d50b36e372b5e89805f28c64ab6876f169d3b72e946617ab6b",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/053/run/RESULT.json": "da9c60e74ca960b6f1c9ce364cabdb88612ff7b116a5714b227b6f4d9dcd35f2",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/054/run/RESULT.json": "603b335420fd05d426ed9984c0745d200a970db476278fd2b39487bf8e17e0ff",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/062/run/RESULT.json": "1019cd4673d3085bf2b6a7005d6fd30c2d6e37688efed53f26dc72ee05ba17f5",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/065/run-no-snap/RESULT.json": "d1b85b69421535bcd903cd5a1fae88e937a92073991543fdddf93d85b8c8b30b",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/065/run/RESULT.json": "a92ee9420f9a4de406938bb5307d4da9506149b10aac8d282c3e91e688b267fc",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/047/run/RESULT.json": "4d35c6ec18f1075e50079a3fa259da52e92d5fc9d9dc3c44505f5317454af9e8",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/040/run/RESULT.json": "5aa94600ea9d9572a57654c664c1cb8436c6d7b7f34f18dda73de976da2d56d2",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/076/run/RESULT.json": "3ebfb8d5a1db40208a0cb0434b4185e9e6d35f9bbc137d1ff0b57f73e70fd4ee",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/082/run/RESULT.json": "eba9fe1793d96d10d54135e60f747027d4195bb117d58ff5924c8d2f3bed952a",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/049/run/RESULT.json": "abed61cbe49dbf11bd9531e91a8c659acca66560cd1840cd7bed38a45dfc06b8",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/085/run/RESULT.json": "039a56b835c3fb2729f6b8eb2c20146dcf492492054e2f83806d165038f2b79d",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/071/run/RESULT.json": "83a799898ad9b60e7cc5dfdd8ba31d5513032330a34a260bc05f9442a5905ac3",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/025/run/RESULT.json": "ac42b5c7d6259d00da1df7156a40700a449581d8607c5972f8021f8c66099fc0",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/022/run/RESULT.json": "d32e13b1bfe1514ef49d047ebf3e3104cfeac8d9d6ae52568707b04a00e440bb",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/014/run/RESULT.json": "fc172eb411150f03f235f7a4e594d4e2ad3dd6c929cf10ba20fab5aaefde42bf",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/013/run/RESULT.json": "aa67db65895d088fd6b3a5b5f3c43030d99d7270a46505b1ebaff8c4d3c0baec",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/070/run/RESULT.json": "7f7b8a38b9aa0f9175eede0c34dfedc373340707b59a1ed3521567bb53738332",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/084/run/RESULT.json": "6ef7a669f9b2052b5df6d16e5eff527d918ca745b072aaff420af132b8f34b32",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/083/run/RESULT.json": "d8da19a9322aa9fd62e565291151a750830401bfcc69e5118ca650402d871a23",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/077/run/RESULT.json": "c717a4dbfc9a11340ff4bbef7d6205cf8784dc423cd8eceb0858d4db40ef4ed7",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/048/run/RESULT.json": "7c07456403316600ad1a4693a1fce7cfd2d601c9fbd43d2479cb7cdd42ab1cb3",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/041/run/RESULT.json": "f56795c29410066f8983d2b06e897906ee92cd906f5e7562eba8e7a60099c0c2",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/046/run/RESULT.json": "c598e3bc0aa2095c7caf90068f5cce3c09d52b4b0b1a43bc479170279c845860",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/079/run/RESULT.json": "66868a14056d8bce27c283eee2872c2deba989a3f092af7c731b29f62dad27dd",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/012/run/RESULT.json": "d87962d742b2cf4442407f135d2d9f6984ad65d94555281e208263a73f7afe3d",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/015/run/RESULT.json": "a7ed525ebf0a7d50fa888f050a0b5c3b9e87acf1f0885ae0de0d372211f853d8",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/023/run/RESULT.json": "5cb33969b9d39b86c1620c37f851bd612309dc0b5f8b516a0ce4c66d02247483",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/024/run/RESULT.json": "3388e64bd91493b3496d17214b9c9a186dbf7c780780d44f931f9af9ab7a2390",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/LAUNCHES.json": "b10b8fd3a1308daa3e71acc301353b8927a19066bbfbc53e0d46cc19d97a2054",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/001/RESULT.json": "73300e9f4e9e0ba2184e9668b501c2982aa7861e33a5ed017d0d24b6528c83c1",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/002/RESULT.json": "39e791c2f81a64c5902974ef9952908d91aa72907e748da0fdad00c306655843",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/003/RESULT.json": "86d707618f4162ee80ec2419ed6f0217b947df730d0be11b28ab4782f3c45cd0",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/004/RESULT.json": "eb78b7bf12b1bacbf5a74d77a36af64bfd18b5bc445e2a6e9fc6398aabc01dc6",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/005/RESULT.json": "9137ad785717af09383e46dfa8447461310439d763333db6f8cc2dcbe8159e6b",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/006/RESULT.json": "8f0800ed08a825a42c456c8032a5249858c941f9be5ff5fbfbb6c44ef009b729",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/007/RESULT.json": "ac21dd85f1824b14100fd234317eebf99b82bc8116667dd010ac0aebeaa087d0",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/008/RESULT.json": "7163729a7d70146173bedcc18d75118a201f3ae352c4d90d09985574fdaf076d",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/009/RESULT.json": "a0561f2b8a94984c3bd58dde2bc5465f7d4cedea45e20d93292ec3b660528803",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/010/RESULT.json": "01a93d7e6e01c5c093ea2c1802a18c5c75e2111105dfa89a5cf3ec5acca15016",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/011/RESULT.json": "4d00ebea6fa76399c98b75f0f6a619ccb808b84cfc6cc44c6fa11155f5a6946a",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/012/RESULT.json": "3df27fad9713bb2057b040bd7504f5429169d2545d60fb3f52cc7566779cc1c5",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/013/RESULT.json": "28efc91533cd0ecbfbfca255cfe41d9e39884b33688a0fec94412d1269dfebce",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/014/RESULT.json": "1ae534295a642d2035ae6c400353a323c67ba0cd2c1402c54e16dfb6a30f3c94",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/015/RESULT.json": "68f50997913c29c855a73f968d6b838f107f72e6e71bcb7877a10ac7d75c988e",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/016/RESULT.json": "af48a6bf48c3eb93a33ed5e7748b65dc4db456b22ffd4e0a26843ac076f280d8",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/017/RESULT.json": "9cec6b80e1613c90768172e006070bbacaeb9681ce29f1bb84c3944b73c619e0",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/018/RESULT.json": "a1fd749edcd9c4dd099df1a5adcafa99fa1ee82f1ea0d6f25007949ac1600a55",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/019/RESULT.json": "abe7ac1019181c4add8d0c18d5f4c181029ce20efef58307937773c45c9358a8",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/020/RESULT.json": "b937109a66bbbef8f8ec798a72860bdd43edd82cd1f94b8038db2fe7c74353ce",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/021/RESULT.json": "46afcab18f323bb1d965dbf07f54db0758414ef691e6b80c1e0d8d1249ffcb70",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/022/RESULT.json": "6c5452f4c6b102b27b1b92233107ada3d83f6f4a168599a2487ed72df4ddfccb",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/023/RESULT.json": "b94d65cd9405db2ba327c82cd0ee5c57daf98eb51234b41357c4ce825ed0c8ab",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/024/RESULT.json": "519522c7fa710ba76fb5fcdb3fb0fc94253d789b84703b7a30831d2dac6706fe",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/025/RESULT.json": "886d0b7735ddbc082a4ad601491afdee8535801a64c9e39573f532fac56e59c4",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/026/RESULT.json": "28fb0ca576c911da99bb66dc5134425bad6a3ac80c7ecff3c1890a1a8d443a49",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/027/RESULT.json": "88c86235df5b27b608c53704a184029a9139e8b77cca792f70e012c4d9f04112",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/028/RESULT.json": "a0a280bfb9c23c16daa047a4d85063c78057a76db9dd901c4d755b45dd9f0c80",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/029/RESULT.json": "3e206e53c964468c6e7dfe4f128b1969afd30d6dc9f1a64386e65ae93e8d9303",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/030/RESULT.json": "11ce9f57f8bc465b3d344a2c7c0cd9ceb559012ae2ef7a59ab88555fe85dec59",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/031/RESULT.json": "712eabfd5bafc47c6c763eeb6eb0e63d23a94c8a1a1dac2a6258032b42791243",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/032/RESULT.json": "941c263cbc98d30219392724609cb72abf5bccf850c4b3d20d4a8834b18387e0",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/033/RESULT.json": "c32e450a070872bdf41202514aeb6042361a46265d72362bb737425521ddffb9",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/034/RESULT.json": "f76b4095b134085cb769f213e8994f4ec1b70b8d4a5146faaa94bf903120d96f",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/035/RESULT.json": "a6dc112338e143207df13dc1aa68f49327608ad3be5fba97dc30320760dfef45",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/036/RESULT.json": "41f979e7f13ea0fffe5bfaed2ae88269f5584638643ed83e0c086a5f12dedd2f",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/037/RESULT.json": "1a284511d756ee19182fa525975bcbc4cd92e7718ba8f3ad019f20fe1b45a075",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/038/RESULT.json": "b89e4406c35a46502c63486eb461b349bb1ed9bf09522b54cc9f36115c698b4a",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/039/RESULT.json": "7da778879efce330d911dbb697fcadb95db05ba58abecf2c046ee570287f55df",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/040/RESULT.json": "d4d9caf539a6220fcd4380255f4848307740dcd49c6f890077288515e85f90f2",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/041/RESULT.json": "b7e3fa8572ec11ae84704de2d858a763617861a3e3d74b03def4aa3a87704dba",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/042/RESULT.json": "43ecc8d73d7665035e3ebc3920558919a4710cd4d8da24b152a7c8f3718f1c99",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/043/RESULT.json": "81a3fe6067fa73f8329f2ed1c2170bee1d12762f9a618ea76645aa458cea37cd",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/044/RESULT.json": "7bb8e0eaf281720f04cd6ddb45a9fd144a6baa94e90d83013b619ce84b2be8a8",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/045/RESULT.json": "379be1acebee8ef78343e81969e0c5cdc6c2e0d8b46bb8f2bbebc9eb635d0cef",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/046/RESULT.json": "f2d36892b5b46a289f02508fb1a5f9b934063c46706c328635736d82d924ecea",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/047/RESULT.json": "9e78b9e19a6eec53559cb385ca5f3193b57328d491fe01f7c68cf2f17428dd51",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/048/RESULT.json": "37cbbe3c646a487f443071b137dfdc2d076c8f3da323d7e299849f350d00b999",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/049/RESULT.json": "cbb3ba5556a3d1f3505ea60e2264fe00ae9a8ab2773f4c651f7c9dd3d185f2f7",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/050/RESULT.json": "ce8ffacba7c400dbf00e0b2c0b6df8af24699f2368220c9f67553e9b56986bad",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/051/RESULT.json": "68ce9d76558c464e95979a4a66ac720f869f9c7a951c0ba63c4a64d0178f8777",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/052/RESULT.json": "d8e7f82d38c462653ce0f58cced90ba4ac168a5fc4b7cf8f7f7e1808f6539404",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/053/RESULT.json": "b748e7791f1619f5b966da5428c638eb1b666bb484baa25fd7274ef90afea2c9",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/054/RESULT.json": "92bb802a2697a209e39024302d0617749dd5e906c42171deb8338c4a682acb40",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/055/RESULT.json": "466a016806491047d019f32a505f294ea5d4d4e7be8c7797d74144f1119ccdb2",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/056/RESULT.json": "3f1d3daebfdb7f415084c43dfec41eaa1bef29ca4b17d6c917b8b43e488c0351",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/057/RESULT.json": "0852be68e43f1a4952a0da8fdf4fae1b3083fd542dd7031bfebbe369c70de1ca",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/058/RESULT.json": "a49867ce627740ae06cfa8237eba24dc972f1d880b7b0e69ce29fa8228820987",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/059/RESULT.json": "340b097d3edf3e33a431f55a2eef2387b195782cd63d28afffa5a195757e6d11",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/060/RESULT.json": "1fc944bea0302bfe27633bdbecb5a1d5f6624f84b2dff73ce8e1cf71bfbffdce",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/061/RESULT.json": "cea9aa9b39c96bf2607d374f7bf34e49919cd14c1516236165ef8ae2365cf7ea",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/062/RESULT.json": "9f34dfe2bb0f1107629400baf5a1b38803b466ad255917aed48097af99a9cd4e",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/063/RESULT.json": "ffaafa2408f976805d8324b7713151be96fa010bb68cb1bb92f49dc24cbc06b8",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/064/RESULT.json": "3be303eac1f5c1ef8989025190e559bc0e0281ef9e1e6e798a04d06e9b404e80",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/065/RESULT.json": "3a7f37393b3c3b5229e50b44b20fa68cdcf9fd0adef6cf4bb9ca661cc4a1f573",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/066/RESULT.json": "bd677e27e4d2b5f6e5a4cfd3ac2ba8d017edb7b9fd67d4979d781eea4cbbb3d2",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/067/RESULT.json": "ebe31fb196234bce4841e1211fe8147f7b0c214b0df17b6de89e0e52c64563c4",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/068/RESULT.json": "ab2f2045b24f6c4ecdea9b2743f2acb05b51cac31d0043499246fba80c359534",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/069/RESULT.json": "3e653ecf1f6ffa9928db489913bf9e64c5ee3014e2d7679a135893603319bc4c",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/070/RESULT.json": "9fbd714901414c6da0ef819ac4ff2f697e3ee92b51bcc5abdad8fc8b1c8c8366",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/071/RESULT.json": "21cdeb06500b1dcc4e75e65938f1a59278cc716c29fcfcc164baea9e5e9b4158",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/072/RESULT.json": "cae9d753da5b90c75a5cca999017ce0ded307fa85c7466959ff3eb0199d06bc0",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/073/RESULT.json": "6fc3ecce1aa82cf0b609443dd48ff6df09deb4b82faf192a4589bfa5a852baef",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/074/RESULT.json": "5cb606f48576c317a248ec05fb9db616ef5cb49d841fcac14df6b91793c32645",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/075/RESULT.json": "c194329b0f9712830e9e588ecee5c391241e6edd3ebe33861a6e151c025e3bde",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/076/RESULT.json": "8e341bce47297ae26c36f0c5209fc792f34d8c276068609c43609f06402ccac2",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/077/RESULT.json": "d09c35b8e3def5b32266eebfecd24330f76e14828df5050abcf765e14b39a8ef",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/078/RESULT.json": "2e39b80b450e7d82095cf86f7ab7a53987a67e076e3bc2062f6f0f428ecc5305",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/079/RESULT.json": "b0b4327c986ecbc3763f23064c56eb345ebded17b3fd181610cfaee63769bcc6",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/080/RESULT.json": "ef284521d7e1b5504ff7e28010f8dd275d9c9cc0cb931ecddf8ef2cfb01e61a4",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/081/RESULT.json": "ce04043beea827a96fcb5450e880e75abf2a33457e74efc386e5a35399ba08b2",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/082/RESULT.json": "dc6b5da44411b4af6df2c64e0de99346588b5bf19284d7592ddadc86132b4a14",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/083/RESULT.json": "9bc40b88509210841eb0544ea026dc674af2ec637bd2a8211fa0bb3e21dd88e3",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/084/RESULT.json": "eaf2ad12bffc999f8d2bf2732185889dc315c2e483c7fd184861fe8bd2ef31ad",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/085/RESULT.json": "1b0f7ea5854d414ade529e3df324153738176e0e393dcb7d6275a504598ebf1a",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/086/RESULT.json": "c2d526e687f7f958d3f5bfe4b5aefb85db901d08becd066cdf23c49b98bdb3a1",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/087/RESULT.json": "44c2380176fc4b2f19b65176acc30438aae2c611269db0efee666cb11928d33c",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/088/RESULT.json": "b57df02cccdf6806b82cb6e810ecefc029fe15b20e99eddc6fb613444f310925",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/089/RESULT.json": "60802a4450e2d145abd1534ffa7e6842675f56a634281514b9e93c2db7b7d647",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/090/RESULT.json": "af7d110e0c95e9ecf8667568a0eede189a432f51d2e6ada5469eb7899976f446",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/091/RESULT.json": "d16b10713191bd70f8f38d3f735e8363e9d61b8bb001e938749271c426b1ebae",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/092/RESULT.json": "63212577d94832a786c367bf99d05ce1da2be42e2faaec3b574ac6c42cdf5efe",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/093/RESULT.json": "385a02c9ae5933497e9d086392af20e776436309cb391dc1d76a6f57c64243cb",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/094/RESULT.json": "c76697115b7f02b35e071093150ced8af49a1e7bdf6d860ac3bd0e67cbe6cd79",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/095/RESULT.json": "931a8444b1b0a6a38a1396885df7caaf985b654236d995484c5575b2dd41cee2",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/097/RESULT.json": "f4b229d01e7c1c2311048ae6ef6aa5c727e0110c2b8a2f0064f8e037bc13ab0a",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/098/RESULT.json": "76a5cd384b476e677c706c6c2bbc84ef46402f5e0f97c9a360d933a71c3d4ca1",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/099/RESULT.json": "e7aa681e81597e09cc1ee6c0b15720f94f365a185151ccbd82988ed7e9cc6693",
+    "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v25-2026-12-17/hundred-agents/100/RESULT.json": "a292a04108095284974d7bbfbe322c8d74e1a6b25def35e154168a02676f7645"
+  },
+  "seconds": 8.313552707986673
+}
