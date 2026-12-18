@@ -1,0 +1,149 @@
+--- a/model.cpp
++++ b/model.cpp
+@@ -95,7 +95,8 @@
+ struct Biquad {
+     Coefficients c;
+     double x1 = 0, x2 = 0, y1 = 0, y2 = 0;
+-    void reset() { x1 = x2 = y1 = y2 = 0; }
++    double colorZ1=0,colorZ2=0,colorR1=0,colorR2=0;
++    void reset() { x1 = x2 = y1 = y2 = 0; colorZ1=colorZ2=colorR1=colorR2=0; }
+ 
+     // Float state and this explicit FMA order match causally isolated reference stages.
+     double processMeasured(float x) {
+@@ -130,6 +131,26 @@
+         x2 = x1; x1 = x; y2 = y1; y1 = y;
+         return y;
+     }
++
++    // hundred-agents Color mutation: independent topology state; HP calls unchanged.
++    double processColorExperimental(double x, float bias) {
++        if(c.b0==1. && c.b1==c.a1 && c.b2==c.a2 && x1==y1 && x2==y2
++            && colorZ1==0. && colorZ2==0. && colorR1==0. && colorR2==0.) {
++            x2=y2=x1;x1=y1=x;
++            return x;
++        }
++        const float input=static_cast<float>(x);
++        const float current=input;
++
++        float y=static_cast<float>(c.b0)*current;
++        y=std::fma(static_cast<float>(c.b1),static_cast<float>(x1),y);
++        y=std::fma(static_cast<float>(c.b2),static_cast<float>(x2),y);
++        y=std::fma(-static_cast<float>(c.a1),static_cast<float>(y1),y);
++        y=std::fma(-static_cast<float>(c.a2),static_cast<float>(y2),y);
++        if(!std::isfinite(y)) { reset();return 0; }
++        x2=x1;x1=input;y2=y1;y1=y;
++        return y;
++    }
+     // Preserve the exact identity subspace without generating a numerical tail.
+     // Unequal audio state may contain a real tail and uses the original kernel.
+     double processUnityAware(double x) {
+@@ -159,6 +180,43 @@
+     return {std::fma(alpha, amplitude, 1.0) * scale, -2 * cosine * scale,
+             std::fma(-alpha, amplitude, 1.0) * scale, -2 * cosine * scale, (1 - alpha / amplitude) * scale};
+ }
++
++std::array<double,6> cadenceRawTarget(double rate,double frequency,double gainDb) {
++    const double w=2*pi*std::min(frequency,rate*.45)/rate;
++    const double sine=std::sin(w),cosine=std::cos(w);
++    const double amplitude=std::pow(10.,gainDb/40);
++    const double alpha=sine*std::sinh((std::log(2.)/2)*1.893*w/sine);
++    return {std::fma(alpha,amplitude,1.),-2*cosine,std::fma(-alpha,amplitude,1.),
++            1+alpha/amplitude,-2*cosine,1-alpha/amplitude};
++}
++
++// Round2 block coefficient one-pole; runtime contains no measured tuples.
++struct ColorCadenceState {
++    std::array<float,6> origin={1,0,0,1,0,0},endpoint={1,0,0,1,0,0};
++    std::array<double,6> current={1,0,0,1,0,0};
++    unsigned position=0;
++    void reset() {origin={1,0,0,1,0,0};endpoint=origin;current={1,0,0,1,0,0};position=0;}
++    void refresh(const std::array<double,6>& requested,float decay,bool activation) {
++        const float blockDecay=static_cast<float>(std::pow(static_cast<double>(decay),32.));
++        for(size_t j=0;j<6;++j) {
++            const float target=static_cast<float>(requested[j]);
++            origin[j]=static_cast<float>(current[j]);
++            endpoint[j]=std::fma(blockDecay,origin[j]-target,target);
++            if(false)origin[j]=endpoint[j]=target;
++            current[j]=origin[j];
++        }
++        position=0;
++    }
++    Coefficients emitAndAdvance() {
++        const Coefficients result={current[0]/current[3],current[1]/current[3],current[2]/current[3],current[4]/current[3],current[5]/current[3]};
++
++        ++position;
++        for(size_t j=0;j<6;++j)
++            current[j]=std::fma(double(position)/32,double(endpoint[j])-double(origin[j]),double(origin[j]));
++
++        return result;
++    }
++};
+ double db(double value) { return std::pow(10.0, value / 20); }
+ float smoothFloat(float state, float target, float decay) {
+     const float next = std::fma(decay, state - target, target);
+@@ -289,6 +347,9 @@
+         activeHpFrames={};
+         for (auto& channel : filters) for (auto& filter : channel) filter.reset();
+         colorStart = colorEnd = {};
++        colorCadence.reset();
++        colorCadenceFrame=0;
++        lastCadenceColor=std::clamp(value(2)*.01,0.0,1.0);
+         for (auto& channel : filters) {
+             for (size_t section = 0; section < highpassTarget.size(); ++section)
+                 channel[section].c = highpassStartup ? highpassInitial : highpassTarget[section];
+@@ -309,6 +370,7 @@
+         callbackFloorNegative=!callbackFloorNegative;
+         const double fatness=std::clamp(value(1)*.01,0.0,1.0);
+         const double color=std::clamp(value(2)*.01,0.0,1.0);
++        if(color!=lastCadenceColor) {colorCadenceFrame=0;lastCadenceColor=color;}
+         const double targetFrequency=colorFrequency(color), targetColorGain=8*color;
+         const double targetInputGain=value(3), targetOutput=db(value(0));
+         const float targetMakeupDb=std::fma(39.f,static_cast<float>(fatness),1.f);
+@@ -334,15 +396,11 @@
+                 colorFrequencyState=smoothFloat(colorFrequencyState,static_cast<float>(targetFrequency),controlDecay);
+                 colorGainState=smoothFloat(colorGainState,static_cast<float>(targetColorGain),controlDecay);
+                 outputGain=std::fma(smooth,targetOutput-outputGain,outputGain);
+-                // Absolute coefficient targets follow current controls.
+-                // Settled targets do not accumulate a knob-path-dependent endpoint.
+-                if((frameCount&31u)==0) {
+-                    colorStart=colorEnd;
+-                    colorEnd=colorFilter(sampleRate,colorFrequencyState,colorGainState);
+-                }
+-                if(newActivation && n==0)
+-                    colorStart=colorEnd=colorFilter(sampleRate,colorFrequencyState,colorGainState);
+-                p[n].eq=interpolate(colorStart,colorEnd,double(frameCount&31u)/32);
++                if((colorCadenceFrame%32u)==0 || (newActivation && n==0)) {
++                    const auto requested=cadenceRawTarget(sampleRate,colorFrequencyState,colorGainState);
++                    colorCadence.refresh(requested,controlDecay,newActivation && n==0);
++                }
++                p[n].eq=colorCadence.emitAndAdvance();
+                 for(int k=0;k<2;++k) {
+                     p[n].hp[k]=highpassTarget[k];
+                     if(highpassStartup && (!activated || startupPhase<=32))
+@@ -354,6 +412,7 @@
+                 if(activated && startupPhase<=32)++startupPhase;
+                 p[n].outGain=outputGain;p[n].knee=kneeState;
+                 ++frameCount;
++                ++colorCadenceFrame;
+             }
+             bool hpAwake=false;
+             for(int stage=0;stage<3;++stage) {
+@@ -397,7 +456,7 @@
+                             ?filters[ch][stage].processMeasuredWithInputBias(static_cast<float>(a[ch][n]),inputBias[n])
+                             :filters[ch][stage].processMeasured(static_cast<float>(a[ch][n])))
+                         :(stage==2 && identifiedHpPair)
+-                            ?filters[ch][stage].processUnityAware(a[ch][n])
++                            ?filters[ch][stage].processColorExperimental(a[ch][n],inputBias[n])
+                             :filters[ch][stage].process(a[ch][n]);
+                 }
+                 idleGates[stage].end(a[0],a[1],b[0],b[1],count,sampleRate);
+@@ -484,6 +543,9 @@
+     std::array<std::array<Biquad, 3>, 2> filters{};
+     std::array<Coefficients, 2> highpassTarget{};
+     Coefficients highpassInitial, colorStart, colorEnd;
++    ColorCadenceState colorCadence;
++    uint64_t colorCadenceFrame=0;
++    double lastCadenceColor=0;
+     double sampleRate = 44100, smooth = .001, controlSmooth = .002, attack = .005, release = .001, envelope = 0;
+     double outputGain = 1, linearGain = 1.1219815517;
+     float inputGainState = 0, colorFrequencyState = 40, colorGainState = 0, makeupDbState = 1, controlDecay = .99773406982421875f;

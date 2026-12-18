@@ -1,0 +1,64 @@
+{
+  "agent_number": 97,
+  "status": "QUALITATIVE_SOURCE_RATIONALE_CORRECTION_ONLY",
+  "created_utc": "2026-12-18T16:17:21.406098+00:00",
+  "original_frozen_manifest": "/Users/cnolet/Documents/New project 2/FATSTACK-build/fatstack-mpc/measurements/refinement-v26-2026-12-18/hundred-agents-round2/097/PREDICTIONS.json",
+  "original_frozen_manifest_sha256": "32797d15375da6415b03b1c6f3ccc3bba837478a038828102f07cf29e61c12c4",
+  "original_files_preserved": true,
+  "numerical_predictions_changed": false,
+  "numerical_rerender": false,
+  "reference_capture_not_started_at_erratum": true,
+  "new_reference_data_seen": false,
+  "root_prepare_passed_and_h2_running_at_correction": true,
+  "affected_models": [
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95
+  ],
+  "affected_family": "joint_precision",
+  "affected_text": [
+    "run02/MODELS.json qualitative_prediction for joint_precision models76..95",
+    "REPORT.md paragraph describing snapped joint controls",
+    "predict.py and predict-v2.py qualitative() descriptions; runtime rendering unaffected"
+  ],
+  "mistaken_rationale": "The frozen qualitative prose calls joint-family controls snapped and attributes direction-independent coefficient targets to that snap. This is incorrect source reading by reviewer097.",
+  "verified_source_fact": "shared/composer.py calls storage.make_model with control_snap=False for every joint_precision model. The storage mutator replaces both Color-frequency and Color-gain smoothFloat calls by the raw std::fma recurrence without stagnation snap.",
+  "corrected_mechanism": "All20 joint models can retain approach-dependent Float control states. Four absolute-Float-endpoint models84..87 interpolate to their requested target; this does not make those requested targets direction-independent because their controls have no snap. Sixteen incremented-Float-current models can additionally retain coefficient-current increment rounding/stagnation.",
+  "numerical_prediction_priority": "The complete92-by12 native numerical outputs, all raw hashes, direction scores, and late coefficient-closure diagnostics are unchanged and remain the actual frozen numerical predictions. Qualitative source-mechanism prose does not override them.",
+  "frozen_numerical_examples": [
+    {
+      "number": 76,
+      "final_color": 0.25,
+      "closure_units_2m23": {
+        "zero": 0.01382104539698048,
+        "below": 15.983738011280366,
+        "above": 16.006305238573987
+      }
+    },
+    {
+      "number": 84,
+      "max_late_RIGHT_rms_difference_from_zero": 2.547262451780376e-10,
+      "interpretation": "This frozen finite directional difference is compatible with no-snap control target history and contradicts the mistaken snapped-control rationale."
+    }
+  ],
+  "unchanged_qualitative_families": "Cadence and transformed-coordinate snap/no-snap distinctions are unaffected by this correction.",
+  "correction_scope": "Root requested an additional separately pinned erratum after prepare. Original declaration and every pinned file remain unchanged; Root owns pinning this file before reference.",
+  "no_runtime_measured_coefficients_product_Git_SDK_or_device_changes": true
+}

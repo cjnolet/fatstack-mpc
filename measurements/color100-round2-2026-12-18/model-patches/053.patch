@@ -1,0 +1,61 @@
+--- a/model.cpp
++++ b/model.cpp
+@@ -158,6 +158,19 @@
+     const double scale = 1 / (1 + alpha / amplitude);
+     return {std::fma(alpha, amplitude, 1.0) * scale, -2 * cosine * scale,
+             std::fma(-alpha, amplitude, 1.0) * scale, -2 * cosine * scale, (1 - alpha / amplitude) * scale};
++}
++
++// Round2 coordinate ABI1: angular; gain rbj_amplitude; snap false.
++float round2ColorForward(float frequency,double rate) {
++    const double f=std::min(double(frequency),rate*.45);
++    return static_cast<float>(2*pi*f/rate);
++}
++float round2ColorInverse(float state,double rate) {
++    return static_cast<float>(double(state)*rate/(2*pi));
++}
++float round2ColorSmooth(float state,float target,float decay) {
++    const float next=std::fma(decay,state-target,target);
++    return next;
+ }
+ double db(double value) { return std::pow(10.0, value / 20); }
+ float smoothFloat(float state, float target, float decay) {
+@@ -298,6 +311,8 @@
+         kneeState = .9f;
+         colorGainState = 0; inputGainState = 0;
+         colorFrequencyState = 40;
++        round2FrequencyState=round2ColorForward(40.f,sampleRate);
++        round2AmplitudeState=1.f;
+         outputGain = db(value(0));
+     }
+ 
+@@ -310,6 +325,8 @@
+         const double fatness=std::clamp(value(1)*.01,0.0,1.0);
+         const double color=std::clamp(value(2)*.01,0.0,1.0);
+         const double targetFrequency=colorFrequency(color), targetColorGain=8*color;
++        const float round2TargetCoordinate=round2ColorForward(static_cast<float>(targetFrequency),sampleRate);
++        const float round2TargetAmplitude=static_cast<float>(std::pow(10.,targetColorGain/40.));
+         const double targetInputGain=value(3), targetOutput=db(value(0));
+         const float targetMakeupDb=std::fma(39.f,static_cast<float>(fatness),1.f);
+         const float targetKnee=std::fma(.1f,static_cast<float>(color),.9f);
+@@ -331,8 +348,10 @@
+             if(newActivation) { activated=true;startupPhase=highpassStartup?0:33; }
+             for(int n=0;n<count;++n) {
+                 kneeState=smoothFloat(kneeState,targetKnee,controlDecay);
+-                colorFrequencyState=smoothFloat(colorFrequencyState,static_cast<float>(targetFrequency),controlDecay);
+-                colorGainState=smoothFloat(colorGainState,static_cast<float>(targetColorGain),controlDecay);
++                round2FrequencyState=round2ColorSmooth(round2FrequencyState,round2TargetCoordinate,controlDecay);
++                colorFrequencyState=round2ColorInverse(round2FrequencyState,sampleRate);
++                round2AmplitudeState=round2ColorSmooth(round2AmplitudeState,round2TargetAmplitude,controlDecay);
++                colorGainState=static_cast<float>(40.*std::log10(double(round2AmplitudeState)));
+                 outputGain=std::fma(smooth,targetOutput-outputGain,outputGain);
+                 // Absolute coefficient targets follow current controls.
+                 // Settled targets do not accumulate a knob-path-dependent endpoint.
+@@ -487,6 +506,7 @@
+     double sampleRate = 44100, smooth = .001, controlSmooth = .002, attack = .005, release = .001, envelope = 0;
+     double outputGain = 1, linearGain = 1.1219815517;
+     float inputGainState = 0, colorFrequencyState = 40, colorGainState = 0, makeupDbState = 1, controlDecay = .99773406982421875f;
++    float round2FrequencyState=0, round2AmplitudeState=1;
+     float kneeState = .9f;
+     float thresholdState = 1;
+     uint64_t frameCount = 0;
