@@ -11,6 +11,8 @@ import time
 
 SKIN = Path(__file__).resolve().parents[1]
 REPOSITORY = SKIN.parent
+sys.path.insert(0, str(REPOSITORY / 'tools'))
+from audio_test import run_case
 
 
 def fingerprints():
@@ -57,7 +59,7 @@ def main():
             record = {'test': name, 'commands': commands, 'exit_codes': []}
             with log.open('w') as stream:
                 for command in commands:
-                    result = subprocess.run(command, stdout=stream, stderr=subprocess.STDOUT)
+                    result = run_case(command, stdout=stream, stderr=subprocess.STDOUT)
                     record['exit_codes'].append(result.returncode)
                     if result.returncode:
                         break

@@ -15,23 +15,29 @@ def read(p):
     if x.ndim==1: x=x[:,None]
     if sr!=SR or x.shape[1]!=2 or not np.isfinite(x).all(): raise ValueError(f"{p}: expected finite 44.1 kHz stereo")
     return x
-def generate(out):
-    out.mkdir(parents=True,exist_ok=True)
+PROBE_NAMES=tuple(f"sine_{hz}_{db}" for hz in (100,997,5000,10000)
+                 for db in (-30,-18,-6,-1))+("sweep","steps","noise")
+def probe(name):
+    """Return one original deterministic stereo fixture; never write test audio."""
+    if name not in PROBE_NAMES: raise ValueError("Unknown probe: "+name)
     t=np.arange(3*SR)/SR
     fade=np.minimum(1,np.minimum(t/.02,(3-t)/.02))
-    probes={}
-    for hz in (100,997,5000,10000):
-        for db in (-30,-18,-6,-1):
-            x=10**(db/20)*np.sin(2*np.pi*hz*t)*fade
-            probes[f"sine_{hz}_{db}"]=np.column_stack((x,x))
-    x=.25*signal.chirp(t,20,t[-1],20000,method="logarithmic")*fade
-    probes["sweep"]=np.column_stack((x,x))
-    x=np.sin(2*np.pi*997*t)*np.where((t%1)<.5,.05,.8)*fade
-    probes["steps"]=np.column_stack((x,x*.5))
-    rng=np.random.default_rng(42); x=rng.normal(0,.12,(len(t),2))*fade[:,None]
-    probes["noise"]=x
-    for name,x in probes.items(): wavfile.write(out/(name+".wav"),SR,x.astype(np.float32))
-    print(f"Wrote {len(probes)} probes to {out}")
+    if name.startswith("sine_"):
+        _,hz,level=name.split("_")
+        x=10**(int(level)/20)*np.sin(2*np.pi*int(hz)*t)*fade
+        return np.column_stack((x,x)).astype(np.float32)
+    if name=="sweep":
+        x=.25*signal.chirp(t,20,t[-1],20000,method="logarithmic")*fade
+        return np.column_stack((x,x)).astype(np.float32)
+    if name=="steps":
+        x=np.sin(2*np.pi*997*t)*np.where((t%1)<.5,.05,.8)*fade
+        return np.column_stack((x,x*.5)).astype(np.float32)
+    return (np.random.default_rng(42).normal(0,.12,(len(t),2))*fade[:,None]).astype(np.float32)
+def generate(out,names=PROBE_NAMES):
+    out.mkdir(parents=True,exist_ok=True)
+    for name in names: wavfile.write(out/(name+".wav"),SR,probe(name))
+    print(f"Wrote {len(names)} probes to {out}")
+
 def rms(x): return float(np.sqrt(np.mean(x*x)))
 def db(x): return float(20*np.log10(max(x,1e-12)))
 def align(a,b,maxlag=2048):
@@ -47,20 +53,24 @@ def harmonics(x,hz):
     if len(x)<SR: return []
     t=np.arange(len(x))/SR; w=np.hanning(len(x))
     return [db(2*abs(np.sum(x*w*np.exp(-2j*np.pi*hz*k*t)))/w.sum()) for k in range(1,min(10,int((SR/2-1)//hz))+1)]
+def comparison_row(name,reference,candidate):
+    # Match the original float32-WAV roundtrip, without writing either render.
+    a,b,lag=align(np.asarray(reference,dtype=float),np.asarray(candidate,dtype=float))
+    if len(a)<SR: raise ValueError("Render too short")
+    row=dict(file=name,lag_samples=lag,reference_rms_db=db(rms(a)),candidate_rms_db=db(rms(b)),reference_peak_db=db(np.max(abs(a))),candidate_peak_db=db(np.max(abs(b))),residual_db=db(rms(a-b)),relative_residual_db=db(rms(a-b)/max(rms(a),1e-12)))
+    if Path(name).stem.startswith("sine_"):
+        hz=int(Path(name).stem.split("_")[1]); row["reference_harmonics_db"]=harmonics(a,hz); row["candidate_harmonics_db"]=harmonics(b,hz)
+    return row
 def compare(ref,candidate,out):
     rows=[]
     for p in sorted(ref.glob("*.wav")):
         q=candidate/p.name
         if not q.exists(): raise FileNotFoundError(q)
-        a,b,lag=align(read(p),read(q))
-        if len(a)<SR: raise ValueError("Render too short")
-        row=dict(file=p.name,lag_samples=lag,reference_rms_db=db(rms(a)),candidate_rms_db=db(rms(b)),reference_peak_db=db(np.max(abs(a))),candidate_peak_db=db(np.max(abs(b))),residual_db=db(rms(a-b)),relative_residual_db=db(rms(a-b)/max(rms(a),1e-12)))
-        if p.stem.startswith("sine_"):
-            hz=int(p.stem.split("_")[1]); row["reference_harmonics_db"]=harmonics(a,hz); row["candidate_harmonics_db"]=harmonics(b,hz)
-        rows.append(row)
+        rows.append(comparison_row(p.name,read(p),read(q)))
     if not rows: raise ValueError("No reference WAVs found")
     out.parent.mkdir(parents=True,exist_ok=True); out.write_text(json.dumps(rows,indent=2))
     print(f"Compared {len(rows)} renders; report: {out}")
+
 def compare_plugins(a):
     # Lazy import keeps the WAV-only commands usable without Pedalboard.
     from pedalboard import load_plugin
@@ -79,19 +89,20 @@ def compare_plugins(a):
     if a.list: return
     if not a.confirm_gain_db: raise ValueError("Inspect --list and confirm both gain controls are in dB")
     if any(not 0<=v<=100 for v in a.fatness+a.color): raise ValueError("Percentages must be 0..100")
-    inputs=sorted(a.inputs.glob("*.wav"))
-    if not inputs: raise ValueError("Generate input WAVs first")
+    inputs=sorted(a.inputs.glob("*.wav")) if a.inputs else [Path(name+".wav") for name in PROBE_NAMES]
+    if not inputs: raise ValueError("No input probes")
     for f,c,g in itertools.product(a.fatness,a.color,a.gain):
         setting=f"F{f:g}_C{c:g}_G{g:g}"
-        dirs=[a.out/"reference"/setting,a.out/"candidate"/setting]
-        for idx,(path,name,params,scale) in enumerate(specs):
-            folder=dirs[idx]; folder.mkdir(parents=True,exist_ok=True)
-            values=[f*scale/100,c*scale/100,g]
-            for probe in inputs:
-                dest=folder/probe.name
-                if dest.exists() and not a.overwrite: raise FileExistsError(dest)
+        report=a.out/"reports"/(setting+".json")
+        if report.exists() and not a.overwrite: raise FileExistsError(report)
+        rows=[]
+        manifests={}
+        for source in inputs:
+            x=(read(source).astype(np.float32) if a.inputs else probe(source.stem)).T
+            rendered=[]
+            for idx,(path,name,params,scale) in enumerate(specs):
                 fx=load(path,name)
-                mapping=dict(zip(params,values))
+                mapping=dict(zip(params,[f*scale/100,c*scale/100,g]))
                 if idx==1 and a.candidate_output_param:
                     if a.candidate_output_param in mapping: raise ValueError("Output parameter overlaps input mapping")
                     mapping[a.candidate_output_param]=0.
@@ -100,17 +111,23 @@ def compare_plugins(a):
                     setattr(fx,key,value)
                     if not np.isclose(float(getattr(fx,key)),value,atol=.11,rtol=0):
                         raise ValueError(f"Parameter {key} did not accept {value}")
-                x=read(probe).T.astype(np.float32)
-                y=np.asarray(fx.process(x,SR,buffer_size=128,reset=True))
-                if y.shape!=x.shape or not np.isfinite(y).all(): raise ValueError(f"Invalid render: {probe}")
-                tmp=dest.with_suffix(".tmp.wav")
-                wavfile.write(tmp,SR,y.T.astype(np.float32)); tmp.replace(dest)
-            (folder/"manifest.json").write_text(json.dumps(dict(plugin=path,plugin_name=name,parameters=mapping,sample_rate=SR,buffer_size=128),indent=2))
-        compare(*dirs,a.out/"reports"/(setting+".json"))
+                y=np.asarray(fx.process(x.copy(),SR,buffer_size=128,reset=True))
+                if y.shape!=x.shape or not np.isfinite(y).all(): raise ValueError(f"Invalid render: {source}")
+                rendered.append(y.T.astype(np.float32))
+                manifests[idx]=dict(plugin=path,plugin_name=name,parameters=mapping,
+                                    sample_rate=SR,buffer_size=128)
+            rows.append(comparison_row(source.name,*rendered))
+            del x,rendered,y  # Release this case before generating the next.
+        for idx,role in enumerate(("reference","candidate")):
+            folder=a.out/role/setting;folder.mkdir(parents=True,exist_ok=True)
+            (folder/"manifest.json").write_text(json.dumps(manifests[idx],indent=2))
+        report.parent.mkdir(parents=True,exist_ok=True)
+        report.write_text(json.dumps(rows,indent=2))
+        print(f"Compared {setting}: {len(rows)} probes; report: {report}",flush=True)
 
 if __name__=="__main__":
     p=argparse.ArgumentParser(); sub=p.add_subparsers(dest="cmd",required=True)
-    g=sub.add_parser("generate"); g.add_argument("out",type=Path)
+    g=sub.add_parser("generate"); g.add_argument("out",type=Path); g.add_argument("--probe",choices=PROBE_NAMES)
     c=sub.add_parser("compare"); c.add_argument("reference",type=Path); c.add_argument("candidate",type=Path); c.add_argument("report",type=Path)
     h=sub.add_parser("plugins",help="Host two VST3/AU effects with Pedalboard")
     h.add_argument("reference_plugin"); h.add_argument("candidate_plugin")
@@ -123,12 +140,12 @@ if __name__=="__main__":
     h.add_argument("--fatness",nargs="+",type=float,default=[25,50,75])
     h.add_argument("--color",nargs="+",type=float,default=[25,50,75])
     h.add_argument("--gain",nargs="+",type=float,default=[0])
-    h.add_argument("--inputs",type=Path,default=Path("measurements/input"))
+    h.add_argument("--inputs",type=Path,help="Optional existing fixtures; default generates one probe at a time")
     h.add_argument("--out",type=Path,default=Path("measurements/dual"))
     h.add_argument("--list",action="store_true")
     h.add_argument("--confirm-gain-db",action="store_true")
     h.add_argument("--overwrite",action="store_true")
     a=p.parse_args()
-    if a.cmd=="generate": generate(a.out)
+    if a.cmd=="generate": generate(a.out,[a.probe] if a.probe else PROBE_NAMES)
     elif a.cmd=="compare": compare(a.reference,a.candidate,a.report)
     else: compare_plugins(a)
