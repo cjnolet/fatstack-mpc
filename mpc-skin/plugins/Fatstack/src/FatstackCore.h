@@ -4,6 +4,8 @@
 #pragma once
 #include "mpc_plugin.h"
 #include "FastApproxMath.h"
+#include "ColorFilter.h"
+#include "ColorRamp.h"
 #include "FloatGainMapping.h"
 #include <algorithm>
 #include <array>
@@ -105,6 +107,17 @@ struct Biquad {
         return y;
     }
 
+    double processColorFloat(double x,float bias) {
+        const float input=static_cast<float>(x);
+        volatile float current=input+bias;
+        float y=static_cast<float>(c.b0)*current;
+        y=std::fma(static_cast<float>(c.b1),static_cast<float>(x1),y);
+        y=std::fma(static_cast<float>(c.b2),static_cast<float>(x2),y);
+        y=std::fma(-static_cast<float>(c.a1),static_cast<float>(y1),y);
+        y=std::fma(-static_cast<float>(c.a2),static_cast<float>(y2),y);
+        if (!std::isfinite(y)) { reset(); return 0; }
+        x2=x1;x1=input;y2=y1;y1=y;return y;
+    }
     double process(double x) {
         const double y = c.b0 * x + c.b1 * x1 + c.b2 * x2 - c.a1 * y1 - c.a2 * y2;
         x2 = x1; x1 = x; y2 = y1; y1 = y;
@@ -119,17 +132,26 @@ Coefficients highpass(double rate, double frequency, double q) {
 }
 double colorFrequency(double color) {
     if (color <= 0) return 40;
-    return 40.f + 6680.f * fatstackMath::pow(static_cast<float>(color), 3.219f);
+    return std::fma(6680.f,fatstackMath::pow(static_cast<float>(color),3.219f),40.f);
 }
-Coefficients colorFilter(double rate, double frequency, double gainDb) {
-    // Measured constant-bandwidth peak; formulas follow the RBJ EQ cookbook.
-    const double w = 2 * pi * std::min(frequency, rate * .45) / rate, sine = std::sin(w), cosine = std::cos(w);
-    const double amplitude = std::pow(10.0, gainDb / 40);
-    const double alpha = sine * std::sinh((std::log(2.0) / 2) * 1.893 * w / sine);
-    const double scale = 1 / (1 + alpha / amplitude);
-    return {(1 + alpha * amplitude) * scale, -2 * cosine * scale,
-            (1 - alpha * amplitude) * scale, -2 * cosine * scale, (1 - alpha / amplitude) * scale};
+Coefficients colorFilter(double rate,double frequency,double gainDb) {
+    const auto c=fatstackColor::peaking(rate,static_cast<float>(frequency),static_cast<float>(gainDb),.71f);
+    return {c[0],c[1],c[2],c[3],c[4]};
 }
+struct ColorStorageState {
+    fatstackColor::CoefficientRamp ramp;
+    void reset(){ramp.reset({1,0,0,0,0});}
+    void refresh(const std::array<double,5>& values,bool activation) {
+        fatstackColor::Coefficients target;
+        for(int j=0;j<5;++j)target[j]=static_cast<float>(values[j]);
+        if(activation)ramp.resume(target);
+        ramp.refresh(target,32);
+    }
+    Coefficients emitAndAdvance() {
+        const auto c=ramp.current();ramp.endFrame();
+        return {c[0],c[1],c[2],c[3],c[4]};
+    }
+};
 double db(double value) { return std::pow(10.0, value / 20); }
 float smoothFloat(float state, float target, float decay) {
     const float next = std::fma(decay, state - target, target);
@@ -609,7 +631,9 @@ public:
         envelope = 0; thresholdState = 1.f;
         activated = false; frameCount = 0; startupPhase = 0;
         for (auto& channel : filters) for (auto& filter : channel) filter.reset();
-        colorStart = colorEnd = {};
+        colorStorage.reset();
+        colorFrames = colorSleepFrames = 0;
+        colorActive = false;
         for (auto& channel : filters) {
             for (size_t section = 0; section < highpassTarget.size(); ++section)
                 channel[section].c = highpassStartup ? highpassInitial : highpassTarget[section];
@@ -626,14 +650,26 @@ public:
         if (context.numInputs < 1 || context.numOutputs < 1) return;
         const double fatness=std::clamp(value(1)*.01,0.0,1.0);
         const double color=std::clamp(value(2)*.01,0.0,1.0);
-        const double targetFrequency=colorFrequency(color), targetColorGain=8*color;
+        const double targetFrequency=colorFrequency(color), targetColorGain=(color<=0?0.:8.f*fatstackMath::pow(static_cast<float>(color),1.f));
+        // The graph captures its dirty control list once per host callback.
+        // A reset requested during sleep remains pending until the next wake.
+        const float frequencyTarget = static_cast<float>(targetFrequency);
+        const float gainTarget = static_cast<float>(targetColorGain);
+        const bool colorPending = colorFrequencyState != frequencyTarget || colorGainState != gainTarget;
+        if (controlDecay != 1.f) {
+            if (std::fma(controlDecay, colorFrequencyState - frequencyTarget, frequencyTarget) == colorFrequencyState)
+                colorFrequencyState = frequencyTarget;
+            if (std::fma(controlDecay, colorGainState - gainTarget, gainTarget) == colorGainState)
+                colorGainState = gainTarget;
+        }
         const double targetInputGain=value(3), targetOutput=db(value(0));
         const float targetMakeupDb=1.f+39.f*static_cast<float>(fatness);
         const float targetKnee=.9f+.1f*static_cast<float>(color);
         const float targetThreshold=static_cast<float>(db(-34*fatness));
         struct Controls {
             double inGain, fatGain, rawMakeup, outGain;
-            float threshold,knee;
+            float threshold,knee,colorFrequency,colorGain,colorBias;
+            bool colorBypass;
             Coefficients hp[2],eq;
         };
         for (int offset=0;offset<context.numFrames;offset+=64) {
@@ -647,16 +683,8 @@ public:
             if(newActivation) { activated=true;startupPhase=highpassStartup?0:33; }
             for(int n=0;n<count;++n) {
                 kneeState=smoothFloat(kneeState,targetKnee,controlDecay);
-                colorFrequencyState=smoothFloat(colorFrequencyState,static_cast<float>(targetFrequency),controlDecay);
-                colorGainState=smoothFloat(colorGainState,static_cast<float>(targetColorGain),controlDecay);
                 outputGain+=smooth*(targetOutput-outputGain);
-                if((frameCount&31u)==0) {
-                    colorStart=colorEnd;
-                    colorEnd=colorFilter(sampleRate,colorFrequencyState,colorGainState);
-                }
-                if(newActivation && n==0)
-                    colorStart=colorEnd=colorFilter(sampleRate,colorFrequencyState,colorGainState);
-                p[n].eq=interpolate(colorStart,colorEnd,double(frameCount&31u)/32);
+                p[n].eq={};p[n].colorBias=0;p[n].colorBypass=true;p[n].colorFrequency=colorFrequencyState;p[n].colorGain=colorGainState;
                 for(int k=0;k<2;++k) {
                     p[n].hp[k]=highpassTarget[k];
                     if(highpassStartup && (!activated || startupPhase<=32))
@@ -672,6 +700,28 @@ public:
             bool hpAwake=false;
             for(int stage=0;stage<3;++stage) {
                 const bool awake=idleGates[stage].begin(a[0],a[1],count);
+                if(stage==2 && !awake) {
+                    colorSleepFrames += static_cast<uint64_t>(count);
+                    if (colorPending) colorActive = false;
+                }
+                if(stage==2 && awake)for(int n=0;n<count;++n) {
+                    uint64_t exponent=colorSleepFrames+1;colorSleepFrames=0;
+                    float factor=1.f,base=controlDecay;
+                    while(exponent){if(exponent&1u)factor*=base;exponent>>=1u;if(exponent)base*=base;}
+                    colorFrequencyState=smoothFloat(colorFrequencyState,static_cast<float>(targetFrequency),factor);
+                    colorGainState=smoothFloat(colorGainState,static_cast<float>(targetColorGain),factor);
+                    p[n].colorFrequency=colorFrequencyState;p[n].colorGain=colorGainState;
+
+                    if(p[n].colorGain==0.f){colorActive=false;continue;}p[n].colorBypass=false;
+                    const bool first=!colorActive;
+                    if(first){colorActive=true;colorFrames=0;for(int ch=0;ch<2;++ch)filters[ch][2].reset();}
+                    if((colorFrames&31u)==0) {
+                        const auto t=colorFilter(sampleRate,p[n].colorFrequency,p[n].colorGain);
+                        colorStorage.refresh({t.b0,t.b1,t.b2,t.a1,t.a2},first);
+                    }
+                    p[n].colorBias=colorStorage.ramp.bias();p[n].eq=colorStorage.emitAndAdvance();++colorFrames;
+                }
+
                 if(stage<2)hpAwake=hpAwake||awake;
 
                 // The stage's own wake starts its measured coefficient ramp.
@@ -701,7 +751,7 @@ public:
                     filters[ch][stage].c=stage<2?p[n].hp[stage]:p[n].eq;
                     b[ch][n]=!awake?a[ch][n]:(stage<2 && identifiedHpPair)
                         ?filters[ch][stage].processMeasured(static_cast<float>(a[ch][n]))
-                        :filters[ch][stage].process(a[ch][n]);
+                        :stage==2?(p[n].colorBypass?a[ch][n]:filters[ch][stage].processColorFloat(a[ch][n],p[n].colorBias)):filters[ch][stage].process(a[ch][n]);
                 }
                 idleGates[stage].end(a[0],a[1],b[0],b[1],count,sampleRate);
                 for(int ch=0;ch<2;++ch)std::copy(b[ch],b[ch]+count,a[ch]);
@@ -787,7 +837,9 @@ private:
     const Tables& tables;
     std::array<std::array<Biquad, 3>, 2> filters{};
     std::array<Coefficients, 2> highpassTarget{};
-    Coefficients highpassInitial, colorStart, colorEnd;
+    Coefficients highpassInitial;
+    ColorStorageState colorStorage;
+    uint64_t colorFrames=0,colorSleepFrames=0;bool colorActive=false;
     double sampleRate = 44100, smooth = .001, controlSmooth = .002, attack = .005, release = .001, envelope = 0;
     double outputGain = 1, linearGain = 1.1219815517;
     float inputGainState = 0, colorFrequencyState = 40, colorGainState = 0, makeupDbState = 1, controlDecay = .99773406982421875f;

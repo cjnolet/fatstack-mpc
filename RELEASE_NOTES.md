@@ -4,7 +4,8 @@
 
 - Correct Gain’s normalized mapping to the measured reference response using a −36 to +36 dB processing range. Saved plain-value Gain states retain their level within Float precision; existing external normalized automation plays differently outside the center.
 - Reconcile the approved Gain–Fatness–Color knob order.
-- Color reference matching remains under investigation; this checkpoint is not a formal release or a claim of sample identity.
+- Correct Color's fast power mapping, Q-derived peaking coefficients, Float interpolation and conditional bypass/sleep recovery. All 102 measured weak Color cases now match throughout their active regions; large steady and automated discrepancies are substantially reduced. See [Color validation](measurements/color-correction-2026-12-18/README.md).
+- Whole-plugin sample identity remains unproven. The broader corpus retains documented numerical errors, including an upstream input difference in its largest remaining case. This is an unreleased source correction.
 
 New MPC instances and factory presets start at 1× oversampling. The 2×, 4× and 8× modes remain available, and saved projects retain their explicit oversampling choice.
 

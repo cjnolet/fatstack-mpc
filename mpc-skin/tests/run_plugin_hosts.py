@@ -39,7 +39,8 @@ def main():
         parser.error('--audio-baseline and --audio-baseline-source must be supplied together')
     baseline_source_hashes = ({name: digest(args.audio_baseline_source / name)
                               for name in (('Fatstack.cpp', 'FatstackCore.h', 'FastApproxMath.h')
-                                           + (('FloatGainMapping.h',) if (args.audio_baseline_source / 'FloatGainMapping.h').exists() else ()))}
+                                           + tuple(name for name in ('FloatGainMapping.h', 'ColorFilter.h', 'ColorRamp.h')
+                                                   if (args.audio_baseline_source / name).exists()))}
                              if args.audio_baseline_source else {})
     audio_baseline_sha = digest(audio_baseline)
     env = os.environ.copy()
@@ -64,6 +65,7 @@ def main():
                     SKIN / 'tests/preset_host.cpp', SKIN / 'tests/meter_notifications.cpp',
                     SKIN / 'tests/gain_state_host.cpp',
                     SKIN / 'plugins/Fatstack/src/FloatGainMapping.h',
+                    SKIN / 'plugins/Fatstack/src/ColorFilter.h', SKIN / 'plugins/Fatstack/src/ColorRamp.h',
                     SKIN / 'tests/meter_idle.cpp',
                     SKIN / 'tests/meter_aware_host.py', Path(__file__)]
     hashes = {str(file.relative_to(SKIN)): digest(file) for file in source_files}
@@ -123,8 +125,11 @@ def main():
                            subprocess.check_output(['git', 'show', 'b043ecc:mpc-skin/plugins/Fatstack/src/' + name],
                                                    cwd=SKIN.parent))
                 (baseline_sources / name).write_bytes(content)
-            if args.audio_baseline_source and (args.audio_baseline_source / 'FloatGainMapping.h').exists():
-                (baseline_sources / 'FloatGainMapping.h').write_bytes((args.audio_baseline_source / 'FloatGainMapping.h').read_bytes())
+            if args.audio_baseline_source:
+                for name in ('FloatGainMapping.h', 'ColorFilter.h', 'ColorRamp.h'):
+                    path = args.audio_baseline_source / name
+                    if path.exists():
+                        (baseline_sources / name).write_bytes(path.read_bytes())
             baseline_asan = temporary / 'fatstack-baseline-sanitized.dylib'
             run('compile-sanitized-audio-baseline', [*common, '-fsanitize=address,undefined', '-shared', '-dynamiclib',
                                                    baseline_sources / 'Fatstack.cpp', '-o', baseline_asan])

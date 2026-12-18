@@ -1,0 +1,100 @@
+{
+  "source_audio_qualification": {
+    "status": "PASS_WITH_DOCUMENTED_REMAINING_DIFFERENCES",
+    "basis": "Whitelisted final-port-v3 public REPORT and two result files; summary independently recomputed.",
+    "full_source_native_timelines": 243
+  },
+  "root_handoff_validation": {
+    "Gain": {
+      "status": "PRESERVED",
+      "normalized_span_dB": 72,
+      "range_dB": [
+        -36,
+        36
+      ]
+    },
+    "SDK_build": {
+      "status": "PASS",
+      "targets": [
+        "native",
+        "ARM32",
+        "ARM64"
+      ],
+      "errors": 0,
+      "validator_warnings": 0
+    },
+    "core_checks": {
+      "status": "PASS",
+      "groups": 6,
+      "canonical_parity_samples": 2293095,
+      "maximum_parity_error": 0
+    },
+    "Color_regressions": {
+      "status": "PASS",
+      "checks_per_build": 1167,
+      "builds": [
+        "native",
+        "ASan/UBSan"
+      ],
+      "both_headers_compile_standalone": true,
+      "deliberately_faulty_mutants_rejected": 6
+    },
+    "remaining_case_origin": {
+      "status": "UPSTREAM_COLOR_INPUT_ALREADY_DIFFERS",
+      "case": "v7/v7ref84/0947",
+      "matching_Color_control_and_coefficient_snapshots": 7090,
+      "basis": "Count-level Root runtime handoff only; private runtime fields were not read or copied by this report."
+    },
+    "SDK_host": {
+      "passes": 18,
+      "warnings": 0,
+      "failures": 0,
+      "mean_native_CPU_percent": 0.36
+    },
+    "built_native_hosts": {
+      "native_and_ASan_UBSan": true,
+      "host_programs": [
+        "Gain migration",
+        "presets",
+        "oversampling popup",
+        "meters/legacy state",
+        "idle recovery/clipping"
+      ],
+      "recoveries_per_idle_host": 54,
+      "old_audio_baseline_equality_not_claimed": true
+    }
+  },
+  "CMake_VST3_and_actual_hosts": {
+    "status": "PASS",
+    "architecture": "arm64",
+    "ad_hoc_signature_verified": true,
+    "VST3_validation": "scan/load, controls, seven presets, mono/stereo at44.1/48/96k and32/128/512frames, valid/invalid state, unload",
+    "desktop_Gain_state": {
+      "checks": 593388,
+      "failures": 0,
+      "XML_states": 1094,
+      "normalized_controls": 20000,
+      "nonGain_controls": 60000,
+      "audio_words": 430080,
+      "maximum_plain_recall_error_db": 1.9073486328125e-06,
+      "errors": []
+    },
+    "actual_VST3_reference_timelines": 54,
+    "actual_Color_timelines": 12,
+    "actual_Gain_timelines": 42,
+    "actual_Color_focus_broad_hashes_equal_native": 9,
+    "actual_weak_Color_focus_prime_transition_late_exact": 3,
+    "actual_Gain_full_passes_at_1e_minus6": 41,
+    "actual_Gain_held_passes_at_1e_minus6": 42,
+    "known_remaining_Gain_wake_peak_44100": 6.186962127685547e-05,
+    "public_latency_queries": 265827,
+    "all_reported_latency_samples_zero": true,
+    "limitation": "Actual plugin comparisons are distinct from source-native 243-timeline qualification. Existing references are known training/regression material.",
+    "actual_Color_focus_all_hashes_equal_native": 12
+  },
+  "new_MPC_install_or_restart": {
+    "status": "NOT_PERFORMED_BY_THIS_REPORT"
+  },
+  "public_only": true,
+  "no_vendor_binary_listings_payload_or_measured_coefficient_tuples": true
+}

@@ -14,11 +14,11 @@ cmake -S desktop -B build-mac -G Ninja \
   '-DCMAKE_OSX_ARCHITECTURES=arm64;x86_64' \
   -DCMAKE_OSX_DEPLOYMENT_TARGET=11.0
 cmake --build build-mac --target FATSTACK_VST3 -j 6
-codesign --force --deep --sign - build-mac/FATSTACK_artefacts/Release/VST3/FATSTACK.vst3
-codesign --verify --deep --strict build-mac/FATSTACK_artefacts/Release/VST3/FATSTACK.vst3
+codesign --force --deep --sign - build-mac/FATSTACK_artefacts/Release/VST3/Fatstack.vst3
+codesign --verify --deep --strict build-mac/FATSTACK_artefacts/Release/VST3/Fatstack.vst3
 cmake --build build-mac --target FatstackValidate -j 6
 build-mac/FatstackValidate_artefacts/Release/FatstackValidate \
-  "$PWD/build-mac/FATSTACK_artefacts/Release/VST3/FATSTACK.vst3"
+  "$PWD/build-mac/FATSTACK_artefacts/Release/VST3/Fatstack.vst3"
 ```
 
 On this Mac, the command-line tools do not locate the SDK's C++ standard headers automatically. Set this before configuring/building if you see `'algorithm' file not found`:
@@ -47,3 +47,15 @@ build-mac/FatstackGainStateTest_artefacts/Release/FatstackGainStateTest /tmp/fat
 ```
 
 This exercises legacy XML, normalized Gain transport, unchanged non-Gain mapping and canonical/adapter audio. The MPC host runner accepts `--old-gain-baseline /absolute/old-17-parameter.dylib` to run native and sanitizer migration regressions against an actual earlier 48-span build.
+
+### Color regression
+
+The unreleased Color update retains the Gain state contract above. Run the standalone arithmetic, forcing and sleep/resume checks with:
+
+```sh
+python3 plugins/Fatstack/tests/run_color_regressions.py \
+  --sdk-framework /path/to/mpc-plugin-builder-sdk/framework \
+  --sanitizers --negative-controls
+```
+
+No reference plugin is needed for these tests. Full reference comparisons and their remaining limits are recorded in the [Color validation report](../measurements/color-correction-2026-12-18/README.md).

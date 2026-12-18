@@ -1,0 +1,53 @@
+{
+  "all_pass": true,
+  "results": [
+    {
+      "test": "color_ramp_header.cpp",
+      "passed": true
+    },
+    {
+      "test": "color_filter_header.cpp",
+      "passed": true
+    },
+    {
+      "test": "native",
+      "passed": true,
+      "output": "Color regressions: 1167 assertions passed"
+    },
+    {
+      "test": "ASan/UBSan",
+      "passed": true,
+      "output": "Color regressions: 1167 assertions passed"
+    },
+    {
+      "test": "negative-control/suppress_identity_forcing",
+      "correctly_rejected": true,
+      "output": "Color regression failed: identity passes tiny forcing"
+    },
+    {
+      "test": "negative-control/store_biased_input_history",
+      "correctly_rejected": true,
+      "output": "Color regression failed: forcing never enters clean input histories"
+    },
+    {
+      "test": "negative-control/omit_finite_recovery",
+      "correctly_rejected": true,
+      "output": "Color regression failed: multiply overflow returns finite zero"
+    },
+    {
+      "test": "negative-control/reset_every_sleep",
+      "correctly_rejected": true,
+      "output": "Color regression failed: settled sleep preserves active epoch"
+    },
+    {
+      "test": "negative-control/omit_resume_coefficient_copy",
+      "correctly_rejected": true,
+      "output": "Color regression failed: dirty resume removes previous coefficient debt"
+    },
+    {
+      "test": "negative-control/capture_dirty_after_absorption",
+      "correctly_rejected": true,
+      "output": "Color regression failed: dirty list precedes scan absorption and requests reset"
+    }
+  ]
+}

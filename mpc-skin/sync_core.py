@@ -42,6 +42,8 @@ def expected_outputs(source_root=None):
         'plugins/Fatstack/src/FatstackCore.h': (BANNER + generated).encode('utf-8'),
         'plugins/Fatstack/src/FastApproxMath.h': (project / 'src/FastApproxMath.h').read_bytes(),
         'plugins/Fatstack/src/FloatGainMapping.h': (project / 'src/FloatGainMapping.h').read_bytes(),
+        'plugins/Fatstack/src/ColorFilter.h': (project / 'src/ColorFilter.h').read_bytes(),
+        'plugins/Fatstack/src/ColorRamp.h': (project / 'src/ColorRamp.h').read_bytes(),
         'plugins/Fatstack/Content/THIRD_PARTY_NOTICES.txt': (project / 'Content/THIRD_PARTY_NOTICES.txt').read_bytes(),
     }
     manifest = {
