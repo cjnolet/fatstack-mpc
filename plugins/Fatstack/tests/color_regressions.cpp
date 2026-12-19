@@ -159,6 +159,20 @@ void sleepLifecycle() {
     const auto requested=colorFilter(96000.,pending.colorFrequencyState,pending.colorGainState);
     const fatstackColor::Coefficients expected{float(requested.b0),float(requested.b1),float(requested.b2),float(requested.a1),float(requested.a2)};
     require(pending.colorStorage.ramp.current()==expected,"dirty resume removes previous coefficient debt");
+
+    for(bool frequency : {true,false}) {
+        Fatstack waking,clean;seed(waking);seed(clean,true);
+        float& state=frequency?waking.colorFrequencyState:waking.colorGainState;
+        const float requestedState=state;
+        state=std::nextafter(state,0.f);
+        require(std::fma(waking.controlDecay,state-requestedState,requestedState)==state,"dirty wake starts with a stalled control");
+        require(!waking.idleGates[2].awake&&waking.colorActive,"dirty wake starts with a sleeping gate and retained epoch");
+        clean.colorActive=false;
+        const auto actual=render(waking,64,true),expectedWake=render(clean,64,true);
+        require(state==requestedState,"wake scan absorbs stalled control");
+        require(std::equal(actual.begin(),actual.end(),expectedWake.begin(),same),"dirty wake clears stale histories before gate activation");
+        require(waking.colorFrames==64,"dirty wake restarts coefficient clock");
+    }
 }
 }
 int main() {

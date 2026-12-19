@@ -49,8 +49,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--sdk', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True, help='fresh evidence directory')
-    parser.add_argument('--tests', nargs='+', choices=('core_sync', 'core_parity', 'features', 'autogain', 'skin', 'meter_clipping'),
-                        default=['core_sync', 'core_parity', 'features', 'skin'])
+    parser.add_argument('--tests', nargs='+', choices=('core_sync', 'core_parity', 'features', 'autogain', 'skin', 'meter_clipping', 'lifecycle'),
+                        default=['core_sync', 'core_parity', 'features', 'skin', 'lifecycle'])
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=False)
     before = fingerprints()

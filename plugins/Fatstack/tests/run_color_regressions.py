@@ -71,12 +71,16 @@ with tempfile.TemporaryDirectory(prefix='fatstack-color-regressions-') as temp:
              '        if(activation)ramp.resume(target);',
              '',
              'dirty resume removes previous coefficient debt'),
+            ('omit_prebegin_dirty_reset',
+             '                if(stage==2 && !idleGates[stage].awake && colorPending)colorActive=false;',
+             '',
+             'dirty wake clears stale histories before gate activation'),
         ]
-        pending='        const bool colorPending = colorFrequencyState != frequencyTarget || colorGainState != gainTarget;'
-        late=original.replace(pending,'        bool colorPending = false;')
-        marker='        const double targetInputGain=value(3), targetOutput=db(value(0));'
-        assert original.count(pending)==1 and late.count(marker)==1
-        late=late.replace(marker,'        colorPending = colorFrequencyState != frequencyTarget || colorGainState != gainTarget;\n'+marker)
+        pending='            const bool colorPending = colorFrequencyState != frequencyTarget || colorGainState != gainTarget;'
+        marker='            double a[2][64]={},b[2][64]={}; Controls p[64];'
+        assert original.count(pending)==1 and original.count(marker)==1
+        late=original.replace(pending+'\n','')
+        late=late.replace(marker,pending+'\n'+marker)
         variants=[]
         for name,old,new,failure in mutations:
             assert original.count(old)==1,(name,original.count(old))

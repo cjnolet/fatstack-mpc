@@ -58,6 +58,8 @@ int main(int argc,char**argv) {
         }
     }
     for(double rate:{44100.,48000.,96000.})for(float normalized:{0.f,.25f,.5f,.75f,1.f,.317f,.9082025289535522f}){
+        // Match direct's fresh lifetime; a host reset deliberately preserves DSP state.
+        FatstackProcessor processor;
         processor.setRateAndBufferSizeDetails(rate,128);
         const float initial[]={.8f,.371f,.25f,normalized};
         Fatstack direct;

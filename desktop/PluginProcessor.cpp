@@ -60,10 +60,17 @@ public:
     void prepareToPlay(double sampleRate, int blockSize) override
     {
         syncParameters();
-        dsp.prepare(sampleRate, blockSize);
+        if (!dsp.lifecyclePrepared() || rateNotificationPending)
+            dsp.prepare(sampleRate, blockSize);
+        rateNotificationPending = false;
+    }
+    void setNonRealtime(bool value) noexcept override
+    {
+        juce::AudioProcessor::setNonRealtime(value);
+        rateNotificationPending = true;
     }
     void releaseResources() override {}
-    void reset() override { syncParameters(); dsp.reset(); }
+    void reset() override {}
     bool isBusesLayoutSupported(const BusesLayout& layout) const override
     {
         const auto channels = layout.getMainOutputChannelSet();
@@ -74,6 +81,7 @@ public:
     void processBlock(juce::AudioBuffer<float>& buffer, juce::MidiBuffer&) override
     {
         juce::ScopedNoDenormals noDenormals;
+        rateNotificationPending = false;
         syncParameters();
         if (resetPending.exchange(false)) dsp.reset();
         mpc::ProcessContext context;
@@ -136,6 +144,7 @@ private:
             else
                 dsp.set(static_cast<int>(i), parameters[i]->get());
     }
+    bool rateNotificationPending = false;
     Fatstack dsp;
     std::array<juce::AudioParameterFloat*, 4> parameters{};
     std::array<std::array<float, 4>, 7> factoryValues{};

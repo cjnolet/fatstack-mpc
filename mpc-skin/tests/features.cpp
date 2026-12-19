@@ -5,6 +5,7 @@
 #include <complex>
 #include <iostream>
 #include <stdexcept>
+#include <limits>
 
 using Audio = std::array<std::vector<float>, 2>;
 void require(bool condition, const char* message) { if (!condition) throw std::runtime_error(message); }
@@ -90,8 +91,52 @@ void outputTrimTests() {
     require(maximumStep<.005&&std::abs(last-std::pow(10.0,.6))<1e-5,"Live Output fader does not smoothly settle at +12 dB");
     std::cout<<"PASS "<<cases<<" stereo Output trim cases (-24..+12 dB), all modes/Mix positions with Auto Gain; smooth live fader changes\n";
 }
+// The final dry/wet/output conversion must contain finite Float overflow.
+// Ordinary finite recordings are checked separately against the frozen wrapper.
+void finiteOutputTests() {
+    constexpr float maximum = std::numeric_limits<float>::max();
+    int cases = 0;
+    for (int rate : {44100, 384000}) for (int block : {1, 127, 512})
+        for (int mode : {0, 1, 2, 3}) for (float mix : {0.f, 37.f, 100.f})
+            for (bool automatic : {false, true}) {
+                FatstackSkin plugin;
+                plugin.set(0, 12); plugin.set(1, 83); plugin.set(2, 87);
+                plugin.set(3, 18); plugin.set(4, float(mode));
+                plugin.set(5, automatic ? 1.f : 0.f); plugin.set(6, mix);
+                plugin.prepare(rate, block);
+                Audio input, output;
+                for (auto& channel : input) channel.resize(static_cast<size_t>(block));
+                for (auto& channel : output) channel.resize(static_cast<size_t>(block));
+                std::fill(input[0].begin(), input[0].end(), maximum);
+                std::fill(input[1].begin(), input[1].end(), -maximum);
+                const float* ins[] = {input[0].data(), input[1].data()};
+                float* outs[] = {output[0].data(), output[1].data()};
+                constexpr int frames = 641;
+                for (int offset = 0; offset < frames; offset += block) {
+                    const int count = std::min(block, frames - offset);
+                    mpc::ProcessContext context;
+                    context.inputs = ins; context.outputs = outs;
+                    context.numInputs = context.numOutputs = 2; context.numFrames = count;
+                    plugin.process(context);
+                    for (int n = 0; n < count; ++n) for (int channel = 0; channel < 2; ++channel) {
+                        const float actual = output[static_cast<size_t>(channel)][static_cast<size_t>(n)];
+                        require(std::isfinite(actual), "Final Output conversion overflowed Float");
+                        if (mix == 0.f && offset + n < 32)
+                            require(actual == 0.f, "Overflow guard changed the 32-frame dry latency");
+                        if (mix < 100.f && offset + n >= 32)
+                            require(actual == (channel == 0 ? maximum : -maximum),
+                                    "Dry/output overflow did not saturate with the correct sign");
+                    }
+                }
+                ++cases;
+            }
+    std::cout << "PASS " << cases
+              << " Float-max Output+12dB cases: Mix0/37/100, four modes, AGC Off/On,"
+                 " two rates, three blocks; finite signed saturation and32-frame dry latency\n";
+}
 int main() {
  try {
+    finiteOutputTests();
     outputTrimTests();
     int dryCases=0;
     for(int rate:{44100,48000,96000})for(int block:{32,128,512})for(int mode:{0,1,2,3}) {

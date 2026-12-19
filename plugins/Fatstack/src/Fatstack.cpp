@@ -1,3 +1,8 @@
+// Keep implicit contraction off, including SDK parameter conversions.
+// Deliberate fused operations are expressed with std::fma below.
+#if defined(__clang__)
+#pragma clang fp contract(off)
+#endif
 #include "mpc_plugin.h"
 #include "FastApproxMath.h"
 #include "DynamicsMath.h"
@@ -56,10 +61,12 @@ Coefficients colorFilter(double rate,double frequency,double gainDb) {
 }
 struct ColorStorageState {
     fatstackColor::CoefficientRamp ramp;
-    void reset(){ramp.reset({1,0,0,0,0});}
+    fatstackColor::Coefficients requested{1,0,0,0,0};
+    void reset(){requested={1,0,0,0,0};ramp.reset(requested);}
     void refresh(const std::array<double,5>& values,bool activation) {
         fatstackColor::Coefficients target;
         for(int j=0;j<5;++j)target[j]=static_cast<float>(values[j]);
+        requested=target;
         if(activation)ramp.resume(target);
         ramp.refresh(target,32);
     }
@@ -68,6 +75,9 @@ struct ColorStorageState {
         return {c[0],c[1],c[2],c[3],c[4]};
     }
 };
+double processingRate(double rate) {
+    return std::isfinite(rate) ? std::clamp(rate, 8000.0, 384000.0) : 44100.0;
+}
 double db(double value) { return std::pow(10.0, value / 20); }
 float smoothFloat(float state, float target, float decay) {
     const float next = std::fma(decay, state - target, target);
@@ -125,23 +135,45 @@ public:
         addProgram("Warm Vocals", {-2, 20, 35, 0});
         addProgram("Master Glue", {-1, 12, 50, 0});
     }
+    bool lifecyclePrepared() const { return preparedOnce; }
+    void deferSdkPrepare() { sdkPrepareHandled=true; }
+    void publicRateNotify(double rate) {
+        if(!preparedOnce)return;
+        const double previousRate=sampleRate;
+        sampleRate=processingRate(rate);
+        smooth=1-std::exp(-1/(.015*sampleRate));
+        controlDecay=fatstackHighpass::controlDecay(sampleRate);
+        for(auto& channel:filters)for(auto& filter:channel)filter.reset();
+        for(int j=0;j<2;++j){
+            highpassStages[j].coefficients=fatstackHighpass::target(hpDesignRate,j?30.f:20.f);
+            highpassStages[j].increment={};highpassStages[j].remaining=0;hpBiasRemaining[j]=0;
+        }
+        if(sampleRate!=previousRate)colorStorage.requested=fatstackColor::peaking(sampleRate,colorFrequencyState,colorGainState,.71f);
+        colorStorage.ramp.resume(colorStorage.requested);colorFrames=0;
+    }
     void prepare(double rate, int) override {
-        sampleRate = std::isfinite(rate) ? std::clamp(rate, 8000.0, 384000.0) : 44100.0;
+        if(preparedOnce) {
+            if(sdkPrepareHandled)sdkPrepareHandled=false;
+            else publicRateNotify(rate);
+            return;
+        }
+        sampleRate = processingRate(rate);
         smooth = 1 - std::exp(-1 / (.015 * sampleRate));
         controlDecay = fatstackHighpass::controlDecay(sampleRate);
-        reset();
+        hpDesignRate=sampleRate;reset();preparedOnce=true;
     }
     void reset() override {
 
         highpassStages[0].reset(sampleRate, 20.f);
         highpassStages[1].reset(sampleRate, 30.f);
         hpBiasRemaining[0]=hpBiasRemaining[1]=0;
-        idleGates = {}; compressorEnvelopeGate = {};
+        idleGates = {}; compressorEnvelopeGate = {}; compressorResetPending = false;
         envelope = 0; thresholdState = fatstackDynamics::threshold(0.f);
         frameCount = 0;
         for (auto& channel : filters) for (auto& filter : channel) filter.reset();
         colorStorage.reset();
         colorFrames = colorSleepFrames = 0;
+        inputSleepFrames = thresholdSleepFrames = makeupSleepFrames = kneeSleepFrames = 0;
         colorActive = false;
         for (auto& channel : filters) channel[2].c = {};
         makeupDbState = 1;
@@ -160,17 +192,8 @@ public:
         const float colorPercent=static_cast<float>(value(2));
         const double color=std::clamp(double(fatstackControls::fraction(colorPercent)),0.0,1.0);
         const double targetFrequency=colorFrequency(color), targetColorGain=(color<=0?0.:8.f*fatstackMath::pow(static_cast<float>(color),1.f));
-        // The graph captures its dirty control list once per host callback.
-        // A reset requested during sleep remains pending until the next wake.
         const float frequencyTarget = static_cast<float>(targetFrequency);
         const float gainTarget = static_cast<float>(targetColorGain);
-        const bool colorPending = colorFrequencyState != frequencyTarget || colorGainState != gainTarget;
-        if (controlDecay != 1.f) {
-            if (std::fma(controlDecay, colorFrequencyState - frequencyTarget, frequencyTarget) == colorFrequencyState)
-                colorFrequencyState = frequencyTarget;
-            if (std::fma(controlDecay, colorGainState - gainTarget, gainTarget) == colorGainState)
-                colorGainState = gainTarget;
-        }
         const double targetInputGain=value(3), targetOutput=db(value(0));
         const float targetMakeupDb=fatstackControls::makeup(fatnessPercent);
         const float targetKnee=.9f+.1f*static_cast<float>(color);
@@ -183,6 +206,16 @@ public:
         };
         for (int offset=0;offset<context.numFrames;offset+=64) {
             const int count=std::min(64,context.numFrames-offset);
+            // Dirty membership precedes absorption and belongs to each
+            // internal chunk. Sleeping controls retain their actual state.
+            const bool colorPending = colorFrequencyState != frequencyTarget || colorGainState != gainTarget;
+            const bool thresholdPending = thresholdState != targetThreshold;
+            auto absorb=[&](float& state,float target) {
+                if(controlDecay>0.f && std::fma(controlDecay,state-target,target)==state)state=target;
+            };
+            absorb(colorFrequencyState,frequencyTarget);absorb(colorGainState,gainTarget);
+            absorb(inputGainState,static_cast<float>(targetInputGain));
+            absorb(thresholdState,targetThreshold);absorb(makeupDbState,targetMakeupDb);absorb(kneeState,targetKnee);
             double a[2][64]={},b[2][64]={}; Controls p[64];
             for(int ch=0;ch<2;++ch)for(int n=0;n<count;++n) {
                 const double x=context.inputs[ch<context.numInputs?ch:0][offset+n];
@@ -195,6 +228,8 @@ public:
                 ++frameCount;
             }
             for(int stage=0;stage<3;++stage) {
+                // A sleeping dirty filter requests reset before the wake scan.
+                if(stage==2 && !idleGates[stage].awake && colorPending)colorActive=false;
                 const bool awake=idleGates[stage].begin(a[0],a[1],count);
                 if(stage==2 && !awake) {
                     colorSleepFrames += static_cast<uint64_t>(count);
@@ -246,59 +281,49 @@ public:
                 idleGates[stage].end(a[0],a[1],b[0],b[1],count,sampleRate);
                 for(int ch=0;ch<2;++ch)std::copy(b[ch],b[ch]+count,a[ch]);
             }
-            const bool gainWasAsleep=!idleGates[3].awake;
-            const uint64_t gainQuiet=idleGates[3].quiet;
-            const bool gainExpired=!idleGates[3].awake && idleGates[3].quiet>=static_cast<uint64_t>(sampleRate);
             const bool gainAwake=idleGates[3].begin(a[0],a[1],count);
-            const bool inputLazyWake=gainWasAsleep && gainAwake && !gainExpired;
-            float inputWakeDecay=controlDecay;
-            if(inputLazyWake)inputWakeDecay=fatstackControls::elapsedDecay(controlDecay,gainQuiet+1);
-            if(gainWasAsleep && gainAwake)inputGainState=inputLazyWake?0.f:static_cast<float>(targetInputGain);
+            const float inputWakeDecay=gainAwake?fatstackControls::elapsedDecay(controlDecay,inputSleepFrames+1):controlDecay;
+            if(gainAwake)inputSleepFrames=0;else inputSleepFrames+=static_cast<uint64_t>(count);
             for(int n=0;n<count;++n) {
-                inputGainState=smoothFloat(inputGainState,static_cast<float>(targetInputGain),inputLazyWake && n==0 ? inputWakeDecay : controlDecay);
+                if(gainAwake)inputGainState=smoothFloat(inputGainState,static_cast<float>(targetInputGain),n==0 ? inputWakeDecay : controlDecay);
                 p[n].inGain=fatstackMath::decibels(inputGainState);
             }
             for(int ch=0;ch<2;++ch)for(int n=0;n<count;++n)
                 b[ch][n]=gainAwake?fatstackDynamics::multiply(static_cast<float>(a[ch][n]),static_cast<float>(p[n].inGain)):a[ch][n];
             idleGates[3].end(a[0],a[1],b[0],b[1],count,sampleRate);
             for(int ch=0;ch<2;++ch)std::copy(b[ch],b[ch]+count,a[ch]);
+            // Threshold/envelope belong to the compressor; makeup is a
+            // separate stage whose own input is the compressor's output.
+            if (!compressorEnvelopeGate.awake && thresholdPending)
+                compressorResetPending = true;
             const bool envelopeAwake=compressorEnvelopeGate.begin(a[0],a[1],count);
+            const float thresholdWakeDecay=envelopeAwake?fatstackControls::elapsedDecay(controlDecay,thresholdSleepFrames+1):controlDecay;
+            if(envelopeAwake)thresholdSleepFrames=0;else thresholdSleepFrames+=static_cast<uint64_t>(count);
+            if (envelopeAwake && compressorResetPending) {
+                envelope = 0; compressorResetPending = false;
+            }
             double preMakeup[2][64]={};
-            const bool compWasAsleep=!idleGates[4].awake;
-            const uint64_t compQuiet=idleGates[4].quiet;
-            const bool compExpired=!idleGates[4].awake && idleGates[4].quiet>=static_cast<uint64_t>(sampleRate);
-            const bool compAwake=idleGates[4].begin(a[0],a[1],count);
-            // A sleeping control applies one elapsed-time decay on its first
-            // active frame. Keep each power multiplication rounded to Float.
-            const bool thresholdLazyWake=compWasAsleep && compAwake && !compExpired;
-            float thresholdWakeDecay=controlDecay;
-            if(thresholdLazyWake){
-                thresholdWakeDecay=fatstackControls::elapsedDecay(controlDecay,compQuiet+1);
-            }
-
-            if(compWasAsleep && compAwake) {
-                if(compExpired) {makeupDbState=targetMakeupDb;thresholdState=targetThreshold;}
-                else {
-                    makeupDbState=1.f;thresholdState=fatstackDynamics::threshold(0.f);
-                }
-            }
             for(int n=0;n<count;++n) {
-                makeupDbState=smoothFloat(makeupDbState,targetMakeupDb,thresholdLazyWake && n==0 ? thresholdWakeDecay : controlDecay);
-                thresholdState=smoothFloat(thresholdState,targetThreshold,thresholdLazyWake && n==0 ? thresholdWakeDecay : controlDecay);
-                p[n].rawMakeup=fatstackMath::decibels(makeupDbState);
+                if(envelopeAwake)thresholdState=smoothFloat(thresholdState,targetThreshold,n==0?thresholdWakeDecay:controlDecay);
                 p[n].threshold=thresholdState;
                 const float left=static_cast<float>(a[0][n]),right=static_cast<float>(a[1][n]);
                 const float level=std::max(std::abs(left),std::abs(right));
                 if(envelopeAwake)envelope=fatstackDynamics::envelope(envelope,level);
                 const float reduction=fatstackDynamics::reduction(static_cast<float>(envelope),p[n].threshold);
-                for(int ch=0;ch<2;++ch) {
-                    const float compressed=static_cast<float>(a[ch][n])*reduction;
-                    preMakeup[ch][n]=envelopeAwake?compressed:a[ch][n];
-                    b[ch][n]=compAwake?static_cast<float>(compressed*static_cast<float>(p[n].rawMakeup)):a[ch][n];
-                }
+                for(int ch=0;ch<2;++ch)
+                    preMakeup[ch][n]=envelopeAwake?static_cast<float>(a[ch][n])*reduction:a[ch][n];
             }
             compressorEnvelopeGate.end(a[0],a[1],preMakeup[0],preMakeup[1],count,sampleRate);
-            idleGates[4].end(a[0],a[1],b[0],b[1],count,sampleRate);
+            const bool makeupAwake=idleGates[4].begin(preMakeup[0],preMakeup[1],count);
+            const float makeupWakeDecay=makeupAwake?fatstackControls::elapsedDecay(controlDecay,makeupSleepFrames+1):controlDecay;
+            if(makeupAwake)makeupSleepFrames=0;else makeupSleepFrames+=static_cast<uint64_t>(count);
+            for(int n=0;n<count;++n) {
+                if(makeupAwake)makeupDbState=smoothFloat(makeupDbState,targetMakeupDb,n==0?makeupWakeDecay:controlDecay);
+                p[n].rawMakeup=fatstackMath::decibels(makeupDbState);
+                for(int ch=0;ch<2;++ch)
+                    b[ch][n]=makeupAwake?static_cast<float>(static_cast<float>(preMakeup[ch][n])*static_cast<float>(p[n].rawMakeup)):preMakeup[ch][n];
+            }
+            idleGates[4].end(preMakeup[0],preMakeup[1],b[0],b[1],count,sampleRate);
             for(int ch=0;ch<2;++ch)std::copy(b[ch],b[ch]+count,a[ch]);
             // The fixed pre/post gains and saturator are independent graph
             // nodes, each with its own input/output activity and quiet clock.
@@ -307,14 +332,10 @@ public:
                 b[ch][n]=preLimitAwake?fatstackDynamics::multiply(static_cast<float>(a[ch][n]),fatstackMath::decibels(.1f)):a[ch][n];
             idleGates[5].end(a[0],a[1],b[0],b[1],count,sampleRate);
             for(int ch=0;ch<2;++ch)std::copy(b[ch],b[ch]+count,a[ch]);
-            const bool limitWasAsleep=!idleGates[6].awake;
-            const uint64_t limitQuiet=idleGates[6].quiet;
             const bool limitAwake=idleGates[6].begin(a[0],a[1],count);
-            const bool kneeLazyWake=limitWasAsleep && limitAwake && limitQuiet<static_cast<uint64_t>(sampleRate);
-            float kneeWakeDecay=controlDecay;
-            if(kneeLazyWake)kneeWakeDecay=fatstackControls::elapsedDecay(controlDecay,limitQuiet+1);
-            if(limitWasAsleep && limitAwake)kneeState=kneeLazyWake?.9f:targetKnee;
-            for(int n=0;n<count;++n){kneeState=smoothFloat(kneeState,targetKnee,kneeLazyWake && n==0 ? kneeWakeDecay : controlDecay);p[n].knee=kneeState;}
+            const float kneeWakeDecay=limitAwake?fatstackControls::elapsedDecay(controlDecay,kneeSleepFrames+1):controlDecay;
+            if(limitAwake)kneeSleepFrames=0;else kneeSleepFrames+=static_cast<uint64_t>(count);
+            for(int n=0;n<count;++n){if(limitAwake)kneeState=smoothFloat(kneeState,targetKnee,n==0 ? kneeWakeDecay : controlDecay);p[n].knee=kneeState;}
             for(int ch=0;ch<2;++ch)for(int n=0;n<count;++n)
                 b[ch][n]=limitAwake?fatstackDynamics::softClip(static_cast<float>(a[ch][n]),p[n].knee):a[ch][n];
             idleGates[6].end(a[0],a[1],b[0],b[1],count,sampleRate);
@@ -339,9 +360,11 @@ private:
         if (index == 0 && normalized == param(0).toNormalised(0.f)) return 0;
         return result;
     }
-    // HP1, HP2, Color, Input Gain, compressor/makeup, pre Gain, limiter, post Gain.
+    // HP1, HP2, Color, Input Gain, makeup, pre Gain, limiter, post Gain.
+    // The compressor separately owns its threshold, envelope and activity.
     std::array<IdleGate,8> idleGates{};
     IdleGate compressorEnvelopeGate;
+    bool compressorResetPending = false;
     float callbackFloor=1.e-18f;
     float hpBias[2]={1.e-18f,1.e-18f};
     unsigned hpBiasRemaining[2]={};
@@ -349,6 +372,8 @@ private:
     std::array<std::array<Biquad, 3>, 2> filters{};
     ColorStorageState colorStorage;
     uint64_t colorFrames=0,colorSleepFrames=0;bool colorActive=false;
+    uint64_t inputSleepFrames=0,thresholdSleepFrames=0,makeupSleepFrames=0,kneeSleepFrames=0;
+    bool preparedOnce=false,sdkPrepareHandled=false;double hpDesignRate=44100;
     double sampleRate = 44100, smooth = .001, envelope = 0;
     double outputGain = 1;
     float inputGainState = 0, colorFrequencyState = 40, colorGainState = 0, makeupDbState = 1, controlDecay = .99773406982421875f;
@@ -356,4 +381,26 @@ private:
     float thresholdState = 1;
     uint64_t frameCount = 0;
 };
+// Lifecycle adaptation is local to this effect; the shared SDK stays unchanged.
+template<class Processor>
+VstIntPtr fatstackCoreLifecycleDispatcher(AEffect* effect,VstInt32 opcode,VstInt32 index,
+                                         VstIntPtr value,void* data,float option) {
+    auto* processor=static_cast<Processor*>(mpc::detail::self(effect));
+    if(processor && processor->lifecyclePrepared()) {
+        if(opcode==effSetSampleRate) {
+            processor->publicRateNotify(option);
+            processor->deferSdkPrepare();
+        } else if(opcode==effSetBlockSize)processor->deferSdkPrepare();
+        if(opcode==effMainsChanged && value!=0)return 0;
+    }
+    return mpc::detail::dispatcher(effect,opcode,index,value,data,option);
+}
+#undef MPC_PLUGIN_ENTRY_BODY
+#define MPC_PLUGIN_ENTRY_BODY(PluginClass) \
+    { \
+        if(host && host(nullptr,audioMasterVersion,0,0,nullptr,0)==0)return nullptr; \
+        auto* effect=mpc::detail::createEffect(new PluginClass(),host); \
+        if(effect)effect->dispatcher=&fatstackCoreLifecycleDispatcher<PluginClass>; \
+        return effect; \
+    }
 MPC_PLUGIN_ENTRY(Fatstack)

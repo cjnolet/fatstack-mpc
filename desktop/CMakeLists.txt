@@ -23,6 +23,10 @@ target_sources(FATSTACK PRIVATE PluginProcessor.cpp)
 juce_add_bundle_resources_directory(FATSTACK_VST3 "${CMAKE_CURRENT_SOURCE_DIR}/../plugins/Fatstack/Content")
 target_include_directories(FATSTACK PRIVATE "${MPC_SDK_DIR}/framework")
 target_compile_features(FATSTACK PRIVATE cxx_std_17)
+# Preserve the measured Float rounding boundaries in the SDK and processor.
+if(CMAKE_CXX_COMPILER_ID MATCHES "Clang|GNU")
+    target_compile_options(FATSTACK PRIVATE -fno-fast-math -fno-associative-math -ffp-contract=off)
+endif()
 target_compile_definitions(FATSTACK PUBLIC
     JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_VST3_CAN_REPLACE_VST2=0)
 target_link_libraries(FATSTACK PRIVATE juce::juce_audio_utils
@@ -51,6 +55,9 @@ set_target_properties(FatstackGainStateTest PROPERTIES EXCLUDE_FROM_ALL TRUE)
 target_sources(FatstackGainStateTest PRIVATE GainStateTest.cpp)
 target_include_directories(FatstackGainStateTest PRIVATE "${MPC_SDK_DIR}/framework")
 target_compile_features(FatstackGainStateTest PRIVATE cxx_std_17)
+if(CMAKE_CXX_COMPILER_ID MATCHES "Clang|GNU")
+    target_compile_options(FatstackGainStateTest PRIVATE -fno-fast-math -fno-associative-math -ffp-contract=off)
+endif()
 target_compile_definitions(FatstackGainStateTest PRIVATE
     JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_VST3_CAN_REPLACE_VST2=0)
 target_link_libraries(FatstackGainStateTest PRIVATE juce::juce_audio_utils)

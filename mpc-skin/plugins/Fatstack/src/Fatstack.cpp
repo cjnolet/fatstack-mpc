@@ -3,6 +3,7 @@
 #include <chrono>
 #include <cstdio>
 #include <memory>
+#include <limits>
 #include <thread>
 #include <vector>
 
@@ -41,6 +42,10 @@ class FatstackSkin final : public mpc::Plugin {
             core.prepare(rate * factor, frames * factor);
             reset();
         }
+        void resizeScratch(int frames) {
+            for (auto& values : upsampled) values.resize(static_cast<size_t>(frames * maximumFactor));
+        }
+        void publicRateNotify(double rate) { core.publicRateNotify(rate * factor); }
         void reset() {
             core.reset(); inputCursor = highCursor = 0;
             for (auto& v : inputHistory) v.fill(0);
@@ -265,18 +270,36 @@ public:
         }
         return 1; // Returning zero tells the host to stop the idle timer.
     }
+    bool lifecyclePrepared() const { return capacity > 0; }
+    void deferSdkPrepare() { sdkPrepareHandled = true; }
+    void publicRateNotify(double rate) {
+        if (!lifecyclePrepared()) return;
+        updateRateConstants(rate);
+        for (auto& engine : engines) engine.publicRateNotify(sampleRate);
+    }
+    void reserveBlock(int maxFrames) {
+        const int requested = std::max(512, maxFrames);
+        if (requested <= capacity) return;
+        for (auto& engine : engines) engine.resizeScratch(requested);
+        for (auto& values : wet) values.resize(static_cast<size_t>(requested));
+        for (auto& values : oldWet) values.resize(static_cast<size_t>(requested));
+        capacity = requested;
+    }
     void prepare(double rate, int maxFrames) override {
+        if (lifecyclePrepared()) {
+            if (sdkPrepareHandled) sdkPrepareHandled = false;
+            else publicRateNotify(rate);
+            // Host block changes only grow scratch storage. Engine FIR,
+            // delay, dry/wet and compensation histories remain continuous.
+            reserveBlock(maxFrames);
+            return;
+        }
         sampleRate = std::isfinite(rate) ? std::clamp(rate, 8000.0, 384000.0) : 44100;
         capacity = std::max(512, maxFrames);
         for (size_t i = 0; i < engines.size(); ++i) engines[i].prepare(sampleRate, capacity, 1 << i);
         for (auto& v : wet) v.resize(static_cast<size_t>(capacity));
         for (auto& v : oldWet) v.resize(static_cast<size_t>(capacity));
-        smooth = 1 - std::exp(-1 / (.02 * sampleRate));
-        // Match average programme level without riding individual drum hits.
-        energySmooth = 1 - std::exp(-1 / (1.0 * sampleRate));
-        meterRelease = std::exp(-1 / (.3 * sampleRate));
-        meterUpdateInterval = std::max(1, static_cast<int>(std::lround(sampleRate / 30)));
-        clipHoldSamples = std::max(1, static_cast<int>(std::lround(.75 * sampleRate)));
+        updateRateConstants(sampleRate);
         reset();
     }
     void reset() override {
@@ -341,7 +364,11 @@ public:
                 for (int channel = 0; channel < std::min(context.numOutputs, 2); ++channel) {
                     const double compensated = effected[channel] * (1 + autoBlend * (autoLevel - 1));
                     const double value = (delayed[channel] * (1 - mix) + compensated * mix) * outputLevel;
-                    context.outputs[channel][offset + n] = static_cast<float>(value);
+                    // Bound in Double before conversion: dry input plus positive
+                    // Output trim can exceed Float even when every input is finite.
+                    constexpr double maximum = std::numeric_limits<float>::max();
+                    context.outputs[channel][offset + n] = std::isnan(value) ? 0.f
+                        : static_cast<float>(std::clamp(value, -maximum, maximum));
                     updateClip(channel + 2, std::abs(context.outputs[channel][offset + n]));
                     meterPeaks[static_cast<size_t>(channel + 2)] = std::max(std::abs(value), meterPeaks[static_cast<size_t>(channel + 2)] * meterRelease);
                 }
@@ -373,6 +400,15 @@ public:
         result = text; return true;
     }
 private:
+    void updateRateConstants(double rate) {
+        sampleRate = std::isfinite(rate) ? std::clamp(rate, 8000.0, 384000.0) : 44100;
+        smooth = 1 - std::exp(-1 / (.02 * sampleRate));
+        // Match average programme level without riding individual drum hits.
+        energySmooth = 1 - std::exp(-1 / (1.0 * sampleRate));
+        meterRelease = std::exp(-1 / (.3 * sampleRate));
+        meterUpdateInterval = std::max(1, static_cast<int>(std::lround(sampleRate / 30)));
+        clipHoldSamples = std::max(1, static_cast<int>(std::lround(.75 * sampleRate)));
+    }
     void updateClip(int channel, double magnitude) {
         const auto i = static_cast<size_t>(channel);
         auto& hold = clipFrames[i];
@@ -403,6 +439,7 @@ private:
     std::thread popupWorker;
     size_t dryCursor = 0;
     int capacity = 0, activeMode = 0, previousMode = 0, transition = 0;
+    bool sdkPrepareHandled = false;
     int meterUpdateFrames = 0, meterUpdateInterval = 1470;
     static_assert(std::atomic<uint32_t>::is_always_lock_free, "Meter generation must be real-time safe");
     std::atomic<uint32_t> meterGeneration{0};
@@ -482,6 +519,21 @@ VstIntPtr fatstackSkinDispatcher(AEffect* effect, VstInt32 opcode, VstInt32 inde
     }
     if (opcode == effIdle_Deprecated && plugin)
         return skin->serviceMeterIdle();
+    if (skin && skin->lifecyclePrepared()) {
+        if (opcode == effSetSampleRate) {
+            skin->publicRateNotify(option);
+            skin->deferSdkPrepare();
+        } else if (opcode == effSetBlockSize) {
+            // The host calls this outside process(): grow scratch here so the
+            // deferred SDK prepare on the next audio callback does not allocate.
+            skin->reserveBlock(static_cast<int>(value));
+            skin->deferSdkPrepare();
+        }
+        if (opcode == effMainsChanged && value != 0) {
+            skin->armMetersOnResume();
+            return 0; // Repeated mains-on must not invoke the SDK's full reset.
+        }
+    }
     const bool validProgram = plugin && value >= 0 && value < plugin->numPrograms();
     // Prevent background refreshes from exposing partially restored controls.
     const bool restoring = skin && (opcode == effSetChunk || (opcode == effSetProgram && validProgram));
