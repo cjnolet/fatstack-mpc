@@ -39,7 +39,7 @@ See `measurements/equivalence-2026-12-14/README.md` for the broader comparison s
 
 ### Gain state regression
 
-The unreleased Gain mapping uses −36…+36 dB internally. Saved plain-value XML and MPC chunks retain their level within Float precision; external normalized automation and host-normalized snapshots change meaning outside the center and cannot be identified automatically. Reference controls in the study are normalized; these units do not assert its displayed dB labels. See [Gain validation](../measurements/gain-mapping-2026-12-18/REPORT.md).
+The current Gain mapping uses −36…+36 dB internally. Saved plain-value XML and MPC chunks retain their level within Float precision; external normalized automation and host-normalized snapshots change meaning outside the center and cannot be identified automatically. Reference controls in the study are normalized; these units do not assert its displayed dB labels. See [Gain validation](../measurements/gain-mapping-2026-12-18/REPORT.md).
 
 ```sh
 cmake --build build-mac --target FatstackGainStateTest -j 4
@@ -50,7 +50,7 @@ This exercises legacy XML, normalized Gain transport, unchanged non-Gain mapping
 
 ### Color regression
 
-The unreleased Color update retains the Gain state contract above. Run the standalone arithmetic, forcing and sleep/resume checks with:
+The 1.1 Color update retains the Gain state contract above. Run the standalone arithmetic, forcing and sleep/resume checks with:
 
 ```sh
 python3 plugins/Fatstack/tests/run_color_regressions.py \

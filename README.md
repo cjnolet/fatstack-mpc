@@ -14,12 +14,12 @@ Add weight, warmth, and punch to drums, bass, synths, and full mixes. Fatstack b
 
 On MPC, **Mix** blends the effect with your original signal, **Auto Gain** helps balance the level, and **Output** sets the final volume. **Oversampling** helps reduce unwanted high-frequency artifacts when you push the effect harder. It starts at 1×; 2×, 4×, and 8× are optional.
 
-Tested on MPC XL (Gen2), MPC OS 3.11.0.12. The 1.0.0 hardware check covers the UI, audio, controls, presets, popups, Q-Links and project save/reload. Gen1 hardware is unverified.
+Tested on MPC XL (Gen2), MPC OS 3.11.0.12. The 1.1.0 hardware check covers the UI, audio, controls, presets, popups, Q-Links and project save/reload. Gen1 hardware is unverified.
 
 ## Get Fatstack
 
 - **MPC:** [Download the MPC plugin](https://github.com/cjnolet/fatstack-mpc/releases).
-- **macOS VST3:** [Build and install Fatstack for your DAW](desktop/README.md).
+- **macOS VST3:** [Download the universal Mac VST3](https://github.com/cjnolet/fatstack-mpc/releases/tag/fatstack-mpc-v1.1.0) or [build from source](desktop/README.md).
 
 ### Install on MPC
 

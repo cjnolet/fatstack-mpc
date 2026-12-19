@@ -1,4 +1,4 @@
-# Fatstack 1.0.1 — unreleased
+# Fatstack 1.1
 
 Make your leads bigger, your bass hit harder, and your drums demand attention. Fatstack adds body, punch, and attitude to put your sound front and center.
 
@@ -19,4 +19,4 @@ MIT licensed. Full original, SDK/tooling MIT and BSD fastapprox notices ship in 
 
 All seven factory presets select 1×. Saved projects retain their saved oversampling mode. Native animation filmstrips use 65 frames to stay below the OpenMPC texture-size limit.
 
-This unreleased source includes the Color correction. The Gen2 confirmation and published archives in docs/release-1.0 apply to version 1.0.0.
+Version 1.1 improves Color, Gain, sleep/wake and host lifecycle behavior. The 285 native and 81 Mac VST3 recording panels are sample-exact; a 384 kHz reference-NaN case remains a mismatch. Panels overlap and universal identity is not claimed. See the version-specific release notes and tested.json records in the source repository.

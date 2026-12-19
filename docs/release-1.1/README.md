@@ -1,0 +1,11 @@
+# Fatstack 1.1 release record
+
+Version 1.1.0 packages the validated DSP from main 43d569ca with version metadata updated to 1.1.0 / 1100. Plugin UID CnFs, all 17 MPC parameter IDs, seven factory presets, approved interface and 1× defaults are preserved.
+
+The 100-agent study reports 285/285 native recordings and 81/81 actual Mac VST3 recordings exact, in overlapping panels. One 384 kHz original-reference NaN case remains a whole-record mismatch. No universal identity, Gen1 test or ARM reference-sample comparison is claimed. See the [complete study](../../measurements/binary100-refinement-2026-12-18/README.md).
+
+The 1.1 archives are rebuilt, checked against source payloads and tested locally before installation. The user confirmed “All checks passed on my MPC XL” on 2026-12-18 after installation of the exact SDK ZIP, 39 byte-identical read-back files and the explicitly approved app restart. New-instance 1×, audio and all controls, seven presets, both popups, Q-Links, meters after silence, project save/reload and usable CPU/stability passed. tested.json records 1.1.0 on MPC XL (Gen2), OS 3.11.0.12; the 1.0.0 record is retained. This is user-reported functional verification, not a CPU benchmark or Gen1 verification. The installed SDK ZIP SHA-256 is `f6c3942f951fb52bf6ae31e4bb515b79fd4e9f3a0b3e75371fea3d241b65a50c`. Validation and archive hashes accompany this record.
+
+The rebuilt universal Mac VST3 passes 21/21 reference recordings, 6,812,874 Float values and 49,264 zero-latency queries on Apple Silicon. Native and Rosetta functional/state hosts pass; each Gain-state run has 593,388 checks with zero failures. The Mac download is locally ad-hoc signed and not notarized; exact desktop/JUCE/SDK source and licences accompany it. ARM builds and portable archives pass their local validators; ARM reference sample equality is not claimed.
+
+The corresponding desktop-source ZIP was extracted and independently built into a universal VST3 using only its included JUCE/SDK sources and the installed compiler tools. Source hashes remained unchanged; the resulting signature and architecture checks passed. Reproducible binary bytes across builds/toolchains are not claimed.

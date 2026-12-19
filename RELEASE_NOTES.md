@@ -1,11 +1,14 @@
 # Release notes
 
-## 1.0.1 — Unreleased
+## 1.1 (1.1.0)
 
-- Correct Color's fast power mapping, Q-derived peaking coefficients, Float interpolation and conditional bypass/sleep recovery. All 102 measured weak Color timelines now match completely; large steady and automated discrepancies are substantially reduced. See [Color validation](measurements/color-correction-2026-12-18/README.md).
-- Match the reference callback/filter forcing, Float Gain/compressor/limiter arithmetic and limiter wake behavior. All 42 complete Gain comparisons match exactly, including actual Mac VST3 renders; 113/141 broader recordings are exact. See [binary-informed validation](measurements/binary-refinement-2026-12-18/README.md).
-- Preserve the published 1.0.0 interface, 65-frame filmstrips, stable parameter IDs, 1× defaults and corrected Gain mapping.
-- Whole-plugin sample identity remains unproven; the broader corpus retains documented Color/makeup control and numerical differences. The 1.0.0 hardware verification applies to that released artifact. This update is not installed or published as a release.
+User-verified on MPC XL (Gen2), OS 3.11.0.12, 2026-12-18: new-instance 1×, audio and controls, seven presets, both popups, Q-Links, meters after silence, save/reload and usable CPU/stability all passed. The exact installed SDK ZIP and all 39 read-back files were verified. Gen1 remains unverified.
+
+- Match precise Float control targets, independent sleeping-controller clocks and the Color dirty-reset sequence. All 285 native regression recordings and 81 final Mac VST3 recordings match the measured reference sample for sample; the panels overlap. See [complete validation](measurements/binary100-refinement-2026-12-18/README.md).
+- Preserve reference lifecycle behavior across host resets, repeated activation, block-size changes and sample-rate notifications. Preserve MPC wrapper histories and reserve scratch storage outside audio processing.
+- Contain final MPC output overflow before conversion to Float, including extreme dry input with positive Output trim.
+- Retain the 1.0 interface, stable IDs, 65-frame filmstrips, 1× defaults, Gain mapping, Output-preserving presets and 32-frame MPC wrapper latency.
+- One measured 384 kHz stress case remains a mismatch: the reference emits NaNs and FATSTACK stays finite. Universal identity is not claimed. Hardware verification is version-specific in tested.json; see [1.1 release record](docs/release-1.1/README.md).
 
 ## 1.0.0
 
