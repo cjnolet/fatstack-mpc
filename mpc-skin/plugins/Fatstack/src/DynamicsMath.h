@@ -16,7 +16,9 @@ inline float multiply(float input,float gain) {
     return finiteSample(input*gain);
 }
 inline float threshold(float fatness) {
-    return fatstackMath::pow(10.f,std::fma(-34.f,fatness,-1.f)*.05f);
+    volatile float attenuation=34.f*fatness;
+    volatile float decibels=-1.f-attenuation;
+    return fatstackMath::pow(10.f,decibels/20.f);
 }
 inline double decay(bool rising) {
     const float seconds=rising?.00269f:.0329f;

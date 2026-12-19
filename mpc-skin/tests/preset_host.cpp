@@ -31,12 +31,13 @@ static VstIntPtr callback(AEffect* e,VstInt32 op,VstInt32 index,VstIntPtr,void*,
 static void require(bool ok,const char* message) {if(!ok)throw std::runtime_error(message);}
 int main(int argc,char**argv) {
  try {
-    require(argc==2,"Expected built plugin path");
+    require(argc==2||(argc==3&&std::string(argv[2])=="--refresh-only"),"Expected built plugin path and optional --refresh-only");
+    const bool refreshOnly=argc==3;
     void* library=dlopen(argv[1],RTLD_NOW|RTLD_LOCAL);require(library,"Cannot load built plugin");
     using Entry=AEffect*(*)(audioMasterCallback);
     auto entry=reinterpret_cast<Entry>(dlsym(library,"VSTPluginMain"));require(entry,"Missing entry");
     AEffect* e=entry(callback);require(e&&e->numPrograms==7&&e->numParams>=11,"Factory bank identity changed");
-    require(e->getParameter(e,4)==0.f,"New instance must default to 1x oversampling");
+    if(!refreshOnly)require(e->getParameter(e,4)==0.f,"New instance must default to 1x oversampling");
     Screen model;screen=&model;
     e->dispatcher(e,effOpen,0,0,nullptr,0);
     e->dispatcher(e,effSetSampleRate,0,0,nullptr,48000);
@@ -57,6 +58,7 @@ int main(int argc,char**argv) {
         const int before=model.controls,displayBefore=model.displays;
         e->dispatcher(e,effSetProgram,0,program,nullptr,0);
         require(model.controls-before==7,"Preset selection did not publish all seven screen controls");
+        if(refreshOnly){e->dispatcher(e,effMainsChanged,0,0,nullptr,0);e->dispatcher(e,effClose,0,0,nullptr,0);screen=nullptr;dlclose(library);return 0;}
         require(model.displays==displayBefore+1&&!model.incomplete,"Preset display refresh is missing or precedes the complete state");
         std::array<float,7> actual{};
         for(int i=0;i<7;++i) {

@@ -54,3 +54,11 @@ target_compile_features(FatstackGainStateTest PRIVATE cxx_std_17)
 target_compile_definitions(FatstackGainStateTest PRIVATE
     JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_VST3_CAN_REPLACE_VST2=0)
 target_link_libraries(FatstackGainStateTest PRIVATE juce::juce_audio_utils)
+
+# JUCE creates moduleinfo.json after its initial signature check. Include that
+# final generated resource in the local ad-hoc signature.
+if(APPLE)
+    add_custom_command(TARGET FATSTACK_VST3 POST_BUILD
+        COMMAND /usr/bin/codesign --force --sign - "$<TARGET_BUNDLE_DIR:FATSTACK_VST3>"
+        VERBATIM)
+endif()

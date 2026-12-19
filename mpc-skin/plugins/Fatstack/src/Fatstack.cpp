@@ -6,6 +6,9 @@
 #include <thread>
 #include <vector>
 
+// The oversampling wrapper owns its FIR constant independently of the core.
+namespace { constexpr double pi = 3.14159265358979323846; }
+
 // Skin-feature snapshot. The first four parameter IDs retain compatibility.
 // Polyphase FIR oversampling, aligned dry/wet mixing, loudness compensation,
 // and four non-automatable peak-meter parameters are added around the core.

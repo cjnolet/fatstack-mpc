@@ -19,6 +19,7 @@ def digest(path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--sdk', type=Path, required=True)
+    parser.add_argument('--plugin',type=Path,help='built native library, including an isolated stage')
     parser.add_argument('--python', type=Path, required=True)
     parser.add_argument('--old-v023', type=Path, required=True)
     parser.add_argument('--old-v024', type=Path, required=True)
@@ -33,19 +34,17 @@ def main():
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=False)
     sdk = args.sdk.resolve()
-    plugin = SKIN / 'plugins/Fatstack/build/native/fatstack.dylib'
+    plugin = args.plugin.resolve() if args.plugin else SKIN / 'plugins/Fatstack/build/native/fatstack.dylib'
     audio_baseline = args.audio_baseline.resolve() if args.audio_baseline else args.old_meter_baseline.resolve()
     if bool(args.audio_baseline) != bool(args.audio_baseline_source):
         parser.error('--audio-baseline and --audio-baseline-source must be supplied together')
-    baseline_source_hashes = ({name: digest(args.audio_baseline_source / name)
-                              for name in (('Fatstack.cpp', 'FatstackCore.h', 'FastApproxMath.h')
-                                           + tuple(name for name in ('FloatGainMapping.h', 'ColorFilter.h', 'ColorRamp.h')
-                                                   if (args.audio_baseline_source / name).exists()))}
+    baseline_source_hashes = ({path.name:digest(path) for path in args.audio_baseline_source.iterdir()
+                              if path.suffix in ('.h','.cpp')}
                              if args.audio_baseline_source else {})
     audio_baseline_sha = digest(audio_baseline)
     env = os.environ.copy()
     env['ZIG_GLOBAL_CACHE_DIR'] = str(sdk.parent / '.zig-global-cache-fatstack021')
-    env['ZIG_LOCAL_CACHE_DIR'] = str(SKIN / 'plugins/Fatstack/build/.zig-cache')
+    env['ZIG_LOCAL_CACHE_DIR'] = str(args.output.resolve() / '.zig-cache')
     records = []
 
     def run(name, command, expected=0, error_contains=None):
@@ -68,6 +67,7 @@ def main():
                     SKIN / 'plugins/Fatstack/src/ColorFilter.h', SKIN / 'plugins/Fatstack/src/ColorRamp.h',
                     SKIN / 'tests/meter_idle.cpp',
                     SKIN / 'tests/meter_aware_host.py', Path(__file__)]
+    source_files += list((SKIN/'plugins/Fatstack/src').glob('*.h'))
     hashes = {str(file.relative_to(SKIN)): digest(file) for file in source_files}
     native_sha = digest(plugin)
     common = ['clang++', '-std=c++17', '-O2', '-ffp-contract=off', '-fno-omit-frame-pointer',
@@ -85,7 +85,7 @@ def main():
                 run('gain-state-native', [gain_host, args.old_gain_baseline.resolve(), plugin, args.output / 'gain-state-native.json'])
             preset = temporary / 'preset_host'
             run('compile-preset-host', [*common, SKIN / 'tests/preset_host.cpp', '-o', preset])
-            run('negative-control-v024-preset-refresh', [preset, args.old_v024.resolve()], expected=1,
+            run('negative-control-v024-preset-refresh', [preset, args.old_v024.resolve(), '--refresh-only'], expected=1,
                 error_contains='Preset selection did not publish all seven screen controls')
             run('preset-host-native', [preset, plugin])
             meter = temporary / 'meter_host'
@@ -126,10 +126,8 @@ def main():
                                                    cwd=SKIN.parent))
                 (baseline_sources / name).write_bytes(content)
             if args.audio_baseline_source:
-                for name in ('FloatGainMapping.h', 'ColorFilter.h', 'ColorRamp.h'):
-                    path = args.audio_baseline_source / name
-                    if path.exists():
-                        (baseline_sources / name).write_bytes(path.read_bytes())
+                for path in args.audio_baseline_source.glob('*.h'):
+                    (baseline_sources/path.name).write_bytes(path.read_bytes())
             baseline_asan = temporary / 'fatstack-baseline-sanitized.dylib'
             run('compile-sanitized-audio-baseline', [*common, '-fsanitize=address,undefined', '-shared', '-dynamiclib',
                                                    baseline_sources / 'Fatstack.cpp', '-o', baseline_asan])

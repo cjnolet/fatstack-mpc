@@ -286,6 +286,16 @@ int main(int argc, char** argv)
                 plugin->reset();
                 actualParameters = parameterDescriptions(*plugin);
                 const int latency = plugin->getLatencySamples();
+                int lastLatency=latency,latencyQueries=1,latencyBlocks=0,latencyWarmupBlocks=0,latencyEvents=0;
+                juce::Array<juce::var> latencyChanges;
+                const auto pollLatency=[&](int frame,const char* phase) {
+                    const int current=plugin->getLatencySamples();++latencyQueries;
+                    if(current!=lastLatency) {
+                        auto change=object();set(change,"frame",frame);set(change,"phase",phase);
+                        set(change,"previous_samples",lastLatency);set(change,"samples",current);
+                        latencyChanges.add(change);lastLatency=current;
+                    }
+                };
                 const auto outputFile = destination.getChildFile(input.path.getFileName());
                 require(overwrite || !outputFile.existsAsFile(), "Output exists: " + outputFile.getFullPathName());
                 const auto temporaryFile = outputFile.getSiblingFile(outputFile.getFileNameWithoutExtension() + ".tmp.wav");
@@ -312,13 +322,17 @@ int main(int argc, char** argv)
                         midi.clear();
                         juce::ScopedNoDenormals noDenormals;
                         plugin->processBlock(block, midi);
+                        ++latencyWarmupBlocks;pollLatency(offset+count,"warmup");
                     }
                 double energy = 0.0, peak = 0.0;
                 size_t eventIndex = 0;
                 for (int offset = 0; offset < input.samples.getNumSamples();)
                 {
-                    while (eventIndex < renderCase.events.size() && renderCase.events[eventIndex].frame == offset)
+                    while (eventIndex < renderCase.events.size() && renderCase.events[eventIndex].frame == offset) {
+                        pollLatency(offset,"before_event");
                         applyParameters(*plugin, renderCase.events[eventIndex++].parameters);
+                        ++latencyEvents;pollLatency(offset,"after_event");
+                    }
                     int end = offset + std::min(blockSize, input.samples.getNumSamples() - offset);
                     if (eventIndex < renderCase.events.size()) end = std::min(end, renderCase.events[eventIndex].frame);
                     const int count = end - offset;
@@ -331,6 +345,7 @@ int main(int argc, char** argv)
                         juce::ScopedNoDenormals noDenormals;
                         plugin->processBlock(block, midi);
                     }
+                    ++latencyBlocks;pollLatency(offset+count,"after_process");
                     for (int channel = 0; channel < 2; ++channel)
                         for (int frame = 0; frame < count; ++frame)
                         {
@@ -342,6 +357,7 @@ int main(int argc, char** argv)
                     require(writer->writeFromAudioSampleBuffer(block, 0, count), "Cannot write WAV samples");
                     offset += count;
                 }
+                pollLatency(input.samples.getNumSamples(),"final");
                 writer.reset();
                 require(temporaryFile.moveFileTo(outputFile), "Cannot finalize WAV output");
                 plugin->releaseResources();
@@ -350,6 +366,12 @@ int main(int argc, char** argv)
                 set(record, "input", input.path.getFullPathName());
                 set(record, "frames", input.samples.getNumSamples());
                 set(record, "latency_samples", latency);
+                set(record,"final_latency_samples",lastLatency);
+                set(record,"latency_query_count",latencyQueries);
+                set(record,"latency_process_blocks",latencyBlocks);
+                set(record,"latency_warmup_blocks",latencyWarmupBlocks);
+                set(record,"latency_event_groups",latencyEvents);
+                set(record,"latency_changes",latencyChanges);
                 set(record, "peak", peak);
                 set(record, "rms", std::sqrt(energy / (2.0 * input.samples.getNumSamples())));
                 records.add(record);

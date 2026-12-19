@@ -45,8 +45,7 @@ with tempfile.TemporaryDirectory(prefix='fatstack-dsp-regressions-') as folder:
              helper.replace('return finiteSample(input*gain);','return input*gain;'),
              'positive finite gain overflow must saturate'),
             ('omit_limiter_wake','limiter_knee_lifecycle',
-             source.replace('            if(limitWasAsleep && limitAwake && limitQuiet>=static_cast<uint64_t>(sampleRate))kneeState=targetKnee;\n','')
-                   .replace('            else if(limitWasAsleep && limitAwake)kneeState=replayShortWake(.9f,targetKnee,controlDecay,limitQuiet);\n',''),helper,
+             source.replace('            if(limitWasAsleep && limitAwake)kneeState=kneeLazyWake?.9f:targetKnee;\n',''),helper,
              'wake knee must snap after long silence or replay the CURRENT target'),
         ]
         for name,test,mutant,math,failure in mutations:
