@@ -39,6 +39,6 @@ Add Fatstack to a track or bus. Start with modest Fatness and Color near zero, t
 - [User guide](docs/USER_GUIDE.md)
 - [Build from source](docs/BUILD.md)
 - [Release notes](RELEASE_NOTES.md)
-- [Current Color matching results](measurements/color-correction-2026-12-18/README.md)
+- [Current original-binary matching results](measurements/binary100-refinement-2026-12-18/README.md)
 
 [MIT license](LICENSE) · [Third-party notices](plugins/Fatstack/Content/THIRD_PARTY_NOTICES.txt)

@@ -1,5 +1,7 @@
 # Binary-informed Float and lifecycle refinement
 
+Historical checkpoint: the [100-agent follow-up](../binary100-refinement-2026-12-18/README.md) supersedes the remaining-discrepancy counts below.
+
 Fatstack now matches Sausage Fattener sample for sample on all 102 complete weak Color timelines and all 42 complete Gain timelines. The actual built Mac VST3 independently reproduces all 42 Gain references exactly. The former worst broad case, `v7/v7ref84/0947`, is now completely exact.
 
 This is a measured improvement in the unreleased 1.0.1 candidate. Whole-plugin equivalence and a formal identity release remain unestablished.

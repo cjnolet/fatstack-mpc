@@ -1,0 +1,511 @@
+{
+  "core": {
+    "status": "PASS",
+    "source_changed": false,
+    "groups": [
+      {
+        "test": "core_sync",
+        "status": "PASS",
+        "exit_codes": [
+          0
+        ]
+      },
+      {
+        "test": "core_parity",
+        "status": "PASS",
+        "exit_codes": [
+          0,
+          0
+        ]
+      },
+      {
+        "test": "features",
+        "status": "PASS",
+        "exit_codes": [
+          0,
+          0
+        ]
+      },
+      {
+        "test": "autogain",
+        "status": "PASS",
+        "exit_codes": [
+          0,
+          0
+        ]
+      },
+      {
+        "test": "skin",
+        "status": "PASS",
+        "exit_codes": [
+          0
+        ]
+      },
+      {
+        "test": "meter_clipping",
+        "status": "PASS",
+        "exit_codes": [
+          0,
+          0
+        ]
+      },
+      {
+        "test": "lifecycle",
+        "status": "PASS",
+        "exit_codes": [
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "actual_plugin_hosts": {
+    "status": "PASS",
+    "source_changed": false,
+    "checks": [
+      {
+        "check": "meter-aware-host",
+        "status": "PASS",
+        "exit_code": 0,
+        "expected_exit_code": 0,
+        "expected_error_contains": null
+      },
+      {
+        "check": "compile-preset-host",
+        "status": "PASS",
+        "exit_code": 0,
+        "expected_exit_code": 0,
+        "expected_error_contains": null
+      },
+      {
+        "check": "negative-control-v024-preset-refresh",
+        "status": "PASS",
+        "exit_code": 1,
+        "expected_exit_code": 1,
+        "expected_error_contains": "Preset selection did not publish all seven screen controls"
+      },
+      {
+        "check": "preset-host-native",
+        "status": "PASS",
+        "exit_code": 0,
+        "expected_exit_code": 0,
+        "expected_error_contains": null
+      },
+      {
+        "check": "compile-meter-host",
+        "status": "PASS",
+        "exit_code": 0,
+        "expected_exit_code": 0,
+        "expected_error_contains": null
+      },
+      {
+        "check": "meter-host-native-and-legacy-state",
+        "status": "PASS",
+        "exit_code": 0,
+        "expected_exit_code": 0,
+        "expected_error_contains": null
+      },
+      {
+        "check": "compile-meter-idle-host",
+        "status": "PASS",
+        "exit_code": 0,
+        "expected_exit_code": 0,
+        "expected_error_contains": null
+      },
+      {
+        "check": "negative-control-v0210-meter-wake",
+        "status": "PASS",
+        "exit_code": 1,
+        "expected_exit_code": 1,
+        "expected_error_contains": "Meters did not recover after idle without reopening the editor"
+      },
+      {
+        "check": "negative-control-same-core-meter-wake",
+        "status": "PASS",
+        "exit_code": 1,
+        "expected_exit_code": 1,
+        "expected_error_contains": "Meters did not recover after idle without reopening the editor"
+      },
+      {
+        "check": "expected-historical-core-audio-mismatch",
+        "status": "PASS",
+        "exit_code": 1,
+        "expected_exit_code": 1,
+        "expected_error_contains": "Meter changes altered audio"
+      },
+      {
+        "check": "meter-idle-host-and-exact-audio",
+        "status": "PASS",
+        "exit_code": 0,
+        "expected_exit_code": 0,
+        "expected_error_contains": null
+      },
+      {
+        "check": "compile-sanitized-plugin",
+        "status": "PASS",
+        "exit_code": 0,
+        "expected_exit_code": 0,
+        "expected_error_contains": null
+      },
+      {
+        "check": "compile-sanitized-preset-host",
+        "status": "PASS",
+        "exit_code": 0,
+        "expected_exit_code": 0,
+        "expected_error_contains": null
+      },
+      {
+        "check": "preset-host-sanitized",
+        "status": "PASS",
+        "exit_code": 0,
+        "expected_exit_code": 0,
+        "expected_error_contains": null
+      },
+      {
+        "check": "compile-sanitized-meter-idle-host",
+        "status": "PASS",
+        "exit_code": 0,
+        "expected_exit_code": 0,
+        "expected_error_contains": null
+      },
+      {
+        "check": "compile-sanitized-audio-baseline",
+        "status": "PASS",
+        "exit_code": 0,
+        "expected_exit_code": 0,
+        "expected_error_contains": null
+      },
+      {
+        "check": "meter-idle-host-sanitized",
+        "status": "PASS",
+        "exit_code": 0,
+        "expected_exit_code": 0,
+        "expected_error_contains": null
+      }
+    ]
+  },
+  "color": {
+    "all_pass": true,
+    "results": [
+      {
+        "test": "color_ramp_header.cpp",
+        "passed": true
+      },
+      {
+        "test": "color_filter_header.cpp",
+        "passed": true
+      },
+      {
+        "test": "native",
+        "passed": true,
+        "output": "Color regressions: 1181 assertions passed"
+      },
+      {
+        "test": "ASan/UBSan",
+        "passed": true,
+        "output": "Color regressions: 1181 assertions passed"
+      },
+      {
+        "test": "negative-control/suppress_identity_forcing",
+        "correctly_rejected": true,
+        "output": "Color regression failed: identity passes tiny forcing"
+      },
+      {
+        "test": "negative-control/store_biased_input_history",
+        "correctly_rejected": true,
+        "output": "Color regression failed: forcing never enters clean input histories"
+      },
+      {
+        "test": "negative-control/omit_finite_recovery",
+        "correctly_rejected": true,
+        "output": "Color regression failed: multiply overflow returns finite zero"
+      },
+      {
+        "test": "negative-control/reset_every_sleep",
+        "correctly_rejected": true,
+        "output": "Color regression failed: settled sleep preserves active epoch"
+      },
+      {
+        "test": "negative-control/omit_resume_coefficient_copy",
+        "correctly_rejected": true,
+        "output": "Color regression failed: dirty resume removes previous coefficient debt"
+      },
+      {
+        "test": "negative-control/omit_prebegin_dirty_reset",
+        "correctly_rejected": true,
+        "output": "Color regression failed: dirty wake clears stale histories before gate activation"
+      },
+      {
+        "test": "negative-control/capture_dirty_after_absorption",
+        "correctly_rejected": true,
+        "output": "Color regression failed: dirty list precedes scan absorption and requests reset"
+      }
+    ]
+  },
+  "dsp": {
+    "all_pass": true,
+    "results": [
+      {
+        "test": "anti_denormal-native",
+        "passed": true,
+        "output": "PASS 6386 callback/filter forcing checks: Float addition, original callbacks, empty calls, mono/stereo, clean histories,32-frame phase, sleep/wake, reset/rate change"
+      },
+      {
+        "test": "overflow_guard-native",
+        "passed": true,
+        "output": "PASS 9570 finite-overflow checks: signed gain saturation,NaN domains,ratio clamp,stereo extremes,normal recovery"
+      },
+      {
+        "test": "limiter_knee_lifecycle-native",
+        "passed": true,
+        "output": "PASS 1709490 limiter checks: Float endpoints/order,cold wake,retained reentry,independent elapsed clock,first waveform sample,rate/reset,stagnation,finite mono/stereo audio"
+      },
+      {
+        "test": "anti_denormal-sanitized",
+        "passed": true,
+        "output": "PASS 6386 callback/filter forcing checks: Float addition, original callbacks, empty calls, mono/stereo, clean histories,32-frame phase, sleep/wake, reset/rate change"
+      },
+      {
+        "test": "overflow_guard-sanitized",
+        "passed": true,
+        "output": "PASS 9570 finite-overflow checks: signed gain saturation,NaN domains,ratio clamp,stereo extremes,normal recovery"
+      },
+      {
+        "test": "limiter_knee_lifecycle-sanitized",
+        "passed": true,
+        "output": "PASS 1709490 limiter checks: Float endpoints/order,cold wake,retained reentry,independent elapsed clock,first waveform sample,rate/reset,stagnation,finite mono/stereo audio"
+      },
+      {
+        "test": "negative-control/omit_callback_floor",
+        "correctly_rejected": true,
+        "output": "FAIL after 1 checks: first callback must use one negative Float floor across all internal chunks"
+      },
+      {
+        "test": "negative-control/omit_overflow_containment",
+        "correctly_rejected": true,
+        "output": "FAIL after 10 checks: positive finite gain overflow must saturate"
+      },
+      {
+        "test": "negative-control/omit_limiter_wake",
+        "correctly_rejected": true,
+        "output": "FAIL after 157 checks: wake knee must apply elapsed Float power to retained state before active stepping"
+      }
+    ]
+  },
+  "controls": {
+    "all_pass": true,
+    "source_pins_unchanged": true,
+    "rows": [
+      {
+        "label": "native",
+        "expected_rejection": false,
+        "compile_returncode": 0,
+        "passed": true,
+        "returncode": 0,
+        "output": "PASS 35604 control checks; collapsed_target_differences=794 serial_smoothing_differences=313 unfused_FMA_differences=183 pending_cases=19 lifecycle_cases=11 retained_cases=9"
+      },
+      {
+        "label": "sanitized",
+        "expected_rejection": false,
+        "compile_returncode": 0,
+        "passed": true,
+        "returncode": 0,
+        "output": "PASS 35604 control checks; collapsed_target_differences=794 serial_smoothing_differences=313 unfused_FMA_differences=183 pending_cases=19 lifecycle_cases=11 retained_cases=9"
+      },
+      {
+        "label": "negative-collapsed-target-test",
+        "expected_rejection": true,
+        "compile_returncode": 0,
+        "passed": true,
+        "returncode": 1,
+        "output": "FAIL after 30 checks: makeup must round multiply39, multiply.01, then add1"
+      },
+      {
+        "label": "negative-unfused-step-test",
+        "expected_rejection": true,
+        "compile_returncode": 0,
+        "passed": true,
+        "returncode": 1,
+        "output": "FAIL after 16525 checks: elapsed wake must perform one Float difference and FMA"
+      },
+      {
+        "label": "negative-serial-wake-test",
+        "expected_rejection": true,
+        "compile_returncode": 0,
+        "passed": true,
+        "returncode": 1,
+        "output": "FAIL after 33426 checks: input Gain first wake must use elapsed decay from retained state"
+      },
+      {
+        "label": "negative-envelope-alias-test",
+        "expected_rejection": true,
+        "compile_returncode": 0,
+        "passed": true,
+        "returncode": 1,
+        "output": "FAIL after 33582 checks: sleeping envelope must freeze while makeup node continues active"
+      },
+      {
+        "label": "negative-pre-limiter-alias-test",
+        "expected_rejection": true,
+        "compile_returncode": 0,
+        "passed": true,
+        "returncode": 1,
+        "output": "FAIL after 33423 checks: cold quiet must count every silent frame independently"
+      },
+      {
+        "label": "negative-compressor-debt-test",
+        "expected_rejection": true,
+        "compile_returncode": 0,
+        "passed": true,
+        "returncode": 1,
+        "output": "FAIL after 33584 checks: threshold wake must use compressor debt independently of makeup activity"
+      },
+      {
+        "label": "negative-makeup-input-test",
+        "expected_rejection": true,
+        "compile_returncode": 0,
+        "passed": true,
+        "returncode": 1,
+        "output": "FAIL after 33609 checks: makeup must wake from compressed output, never compressor input"
+      },
+      {
+        "label": "negative-missing-pending-reset-test",
+        "expected_rejection": true,
+        "compile_returncode": 0,
+        "passed": true,
+        "returncode": 1,
+        "output": "FAIL after 33587 checks: dirty wake must clear old envelope before its first detector update"
+      },
+      {
+        "label": "negative-premature-pending-reset-test",
+        "expected_rejection": true,
+        "compile_returncode": 0,
+        "passed": true,
+        "returncode": 1,
+        "output": "FAIL after 33622 checks: sleeping dirty threshold must retain reset intent without audio"
+      },
+      {
+        "label": "negative-poststep-dirty-test",
+        "expected_rejection": true,
+        "compile_returncode": 0,
+        "passed": true,
+        "returncode": 1,
+        "output": "FAIL after 33649 checks: current!=target must request reset before smoothing can erase dirty evidence"
+      },
+      {
+        "label": "negative-unconditional-wake-reset-test",
+        "expected_rejection": true,
+        "compile_returncode": 0,
+        "passed": true,
+        "returncode": 1,
+        "output": "FAIL after 33653 checks: unchanged-target wake must preserve detector memory regardless of expiry"
+      },
+      {
+        "label": "negative-boundary-skip-test",
+        "expected_rejection": true,
+        "compile_returncode": 0,
+        "passed": true,
+        "returncode": 1,
+        "output": "FAIL after 33579 checks: awake envelope must perform its final frame before sleeping"
+      },
+      {
+        "label": "negative-mains-resets-test",
+        "expected_rejection": true,
+        "compile_returncode": 0,
+        "passed": true,
+        "returncode": 1,
+        "output": "FAIL after 33835 checks: mains/block immediate continuity Input Gain"
+      },
+      {
+        "label": "negative-block-reprepares-test",
+        "expected_rejection": true,
+        "compile_returncode": 0,
+        "passed": true,
+        "returncode": 1,
+        "output": "FAIL after 34083 checks: mains/block next complete callback must equal uninterrupted graph"
+      },
+      {
+        "label": "negative-rate-full-reset-test",
+        "expected_rejection": true,
+        "compile_returncode": 0,
+        "passed": true,
+        "returncode": 1,
+        "output": "FAIL after 35089 checks: rate immediate continuity Input Gain"
+      },
+      {
+        "label": "negative-sleep-reset-input-test",
+        "expected_rejection": true,
+        "compile_returncode": 0,
+        "passed": true,
+        "returncode": 1,
+        "output": "FAIL after 35485 checks: sleep retains nondefault Input Gain state"
+      },
+      {
+        "label": "negative-wake-quiet-debt-test",
+        "expected_rejection": true,
+        "compile_returncode": 0,
+        "passed": true,
+        "returncode": 1,
+        "output": "FAIL after 33426 checks: input Gain first wake must use elapsed decay from retained state"
+      },
+      {
+        "label": "negative-rate-asleep-clocks-test",
+        "expected_rejection": true,
+        "compile_returncode": 0,
+        "passed": true,
+        "returncode": 1,
+        "output": "FAIL after 35494 checks: changed rate retains asleep elapsed frame counts"
+      },
+      {
+        "label": "negative-color-prebegin-pending-test",
+        "expected_rejection": true,
+        "compile_returncode": 0,
+        "passed": true,
+        "returncode": 1,
+        "output": "FAIL after 35602 checks: dirty sleeping Color resets activity before hot begin scan"
+      },
+      {
+        "label": "negative-rate-current-color-test",
+        "expected_rejection": true,
+        "compile_returncode": 0,
+        "passed": true,
+        "returncode": 1,
+        "output": "FAIL after 35202 checks: same rate reuses last requested Color coefficients; changed rate uses CURRENT controls"
+      }
+    ]
+  },
+  "desktop_gain_state": {
+    "checks": 593388,
+    "failures": 0,
+    "XML_states": 1094,
+    "normalized_controls": 20000,
+    "nonGain_controls": 60000,
+    "audio_words": 430080,
+    "maximum_plain_recall_error_db": 1.9073486328125e-06,
+    "errors": []
+  },
+  "mpc_gain_migration": {
+    "status": "PASS",
+    "source_and_binary_pins_unchanged": true,
+    "summary": {
+      "checks": 101237,
+      "failures": 0,
+      "old_v1_cases": 541,
+      "old_v2_cases": 541,
+      "new_v2_exact_norm_cases": 13336,
+      "malformed_or_adversarial_cases": 45,
+      "repair_eligible_cases": 543,
+      "old_v1_max_plain_delta_db": 4.76837158203125e-06,
+      "old_v2_max_plain_delta_db": 3.814697265625e-06,
+      "errors": []
+    },
+    "historical_ui20_binary_sha256": "2f57c4e4567a2b57742040cd0c7411d0a209fb89936c58f32847d4f31db5f9e1",
+    "final_native_binary_sha256": "41379f3959d2133ec06e9141d3242959a701be5f9676ed70977654d5b70cbffa"
+  },
+  "mac_validation": [
+    "PASS VST3 scan, load, four controls, seven presets",
+    "PASS all presets: mono/stereo, 44.1/48/96 kHz, 32/128/512 frames",
+    "PASS state round trip and invalid state handling",
+    "PASS unload"
+  ]
+}
