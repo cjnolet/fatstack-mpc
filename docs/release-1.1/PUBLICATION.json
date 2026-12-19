@@ -1,0 +1,112 @@
+{
+  "status": "PASS",
+  "url": "https://github.com/cjnolet/fatstack-mpc/releases/tag/fatstack-mpc-v1.1.0",
+  "tag": "fatstack-mpc-v1.1.0",
+  "release_id": 488746757,
+  "release_commit": "068580b57a4f5c48c0db76fdfdecaedc7d389d78",
+  "draft": false,
+  "prerelease": false,
+  "assets_verified": 8,
+  "assets": {
+    "Fatstack-1.1.0-desktop-source.zip": {
+      "bytes": 12818311,
+      "sha256": "b1a6b8a2bf6358631569f1a59aeda37861660ce5c7f7e1ee14b68a4202d8ca24",
+      "url": "https://github.com/cjnolet/fatstack-mpc/releases/download/fatstack-mpc-v1.1.0/Fatstack-1.1.0-desktop-source.zip"
+    },
+    "Fatstack-1.1.0-macos-universal-vst3.zip": {
+      "bytes": 7122724,
+      "sha256": "b4385fcc5da9f44c5a7c17ba8195ee1f3bf7dc198b63d66078cd21d30650cbcd",
+      "url": "https://github.com/cjnolet/fatstack-mpc/releases/download/fatstack-mpc-v1.1.0/Fatstack-1.1.0-macos-universal-vst3.zip"
+    },
+    "Fatstack-1.1.0-mpc-aarch64.zip": {
+      "bytes": 11967274,
+      "sha256": "39749a7cc6c8fbdd13b0ec6be976d17c10c21eb0b0a953a31ea6ebcbe348c1e9",
+      "url": "https://github.com/cjnolet/fatstack-mpc/releases/download/fatstack-mpc-v1.1.0/Fatstack-1.1.0-mpc-aarch64.zip"
+    },
+    "Fatstack-1.1.0-mpc-armv7.zip": {
+      "bytes": 11955966,
+      "sha256": "c19676c5d3b21841cb8ddc4eca02eb611df0af65365f46e14c927108cfc2c606",
+      "url": "https://github.com/cjnolet/fatstack-mpc/releases/download/fatstack-mpc-v1.1.0/Fatstack-1.1.0-mpc-armv7.zip"
+    },
+    "Fatstack-1.1.0-mpc-sdk.zip": {
+      "bytes": 12050574,
+      "sha256": "dd4e0201573835cf4d174497affcb71b5220949ecce1d71b7e9d691a9e175ba1",
+      "url": "https://github.com/cjnolet/fatstack-mpc/releases/download/fatstack-mpc-v1.1.0/Fatstack-1.1.0-mpc-sdk.zip"
+    },
+    "Fatstack-1.1.0-mpc.zip": {
+      "bytes": 12052966,
+      "sha256": "f6c3942f951fb52bf6ae31e4bb515b79fd4e9f3a0b3e75371fea3d241b65a50c",
+      "url": "https://github.com/cjnolet/fatstack-mpc/releases/download/fatstack-mpc-v1.1.0/Fatstack-1.1.0-mpc.zip"
+    },
+    "SHA256SUMS": {
+      "bytes": 662,
+      "sha256": "d9973476c5217cc822ff9aa469cf48fc47640ff32b21959ba0b8bf05522be231",
+      "url": "https://github.com/cjnolet/fatstack-mpc/releases/download/fatstack-mpc-v1.1.0/SHA256SUMS"
+    },
+    "VALIDATION.json": {
+      "bytes": 15456,
+      "sha256": "2334d44b1e3c7ffa2de70f0af87cf0ea50682cb8bc468fddcdfa4b32bc2c9503",
+      "url": "https://github.com/cjnolet/fatstack-mpc/releases/download/fatstack-mpc-v1.1.0/VALIDATION.json"
+    }
+  },
+  "catalog_pr": {
+    "url": "https://github.com/open-mpc/mpc-vst-plugins/pull/1815",
+    "number": 1815,
+    "draft": false,
+    "changed_files": 1,
+    "head": "c915af7839a296269011464eb04491f096108940",
+    "ready_for_review": true,
+    "checks": [
+      {
+        "link": "https://github.com/open-mpc/mpc-vst-plugins/actions/runs/50439516162/job/155632146312",
+        "name": "precheck",
+        "state": "SUCCESS",
+        "workflow": "Catalog pre-check"
+      },
+      {
+        "link": "https://github.com/open-mpc/mpc-vst-plugins/actions/runs/50439219665/job/155631635819",
+        "name": "deploy",
+        "state": "SKIPPED",
+        "workflow": "Catalog build"
+      },
+      {
+        "link": "https://github.com/open-mpc/mpc-vst-plugins/actions/runs/50439219665/job/155631636410",
+        "name": "mirror-org",
+        "state": "SKIPPED",
+        "workflow": "Catalog build"
+      },
+      {
+        "link": "https://github.com/open-mpc/mpc-vst-plugins/actions/runs/50439219665/job/155631635724",
+        "name": "mirror",
+        "state": "SKIPPED",
+        "workflow": "Catalog build"
+      },
+      {
+        "link": "https://github.com/open-mpc/mpc-vst-plugins/actions/runs/50439219665/job/155631190729",
+        "name": "build",
+        "state": "SUCCESS",
+        "workflow": "Catalog build"
+      }
+    ],
+    "catalog_build": "PASS"
+  },
+  "catalog_import": {
+    "status": "PASS",
+    "upstream_commit": "d8e52af0503f4ba6cbf4e2a7f973206e8e68bf71",
+    "version": "1.1.0",
+    "tier": "verified",
+    "verified_on": [
+      "gen2"
+    ],
+    "problems": [],
+    "archive_warnings": [],
+    "quality_bar_missing": [
+      "cpu-bench",
+      "tested"
+    ],
+    "limits": "Gen1 hardware and measured CPU benchmark remain unverified."
+  },
+  "desktop_source_files_match_release_tag": 32,
+  "source_ci": "Audio hygiene succeeded on release commit068580b5",
+  "asset_verification": "GitHub SHA-256 digests and sizes match all eight audited local files."
+}
